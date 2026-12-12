@@ -8,6 +8,7 @@ import Mathlib.Tactic.NormNum
 selected-generator transitions are certified; there is no ambient product
 table. Singular codes are allowed as codes, never asserted invertible. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.GeneralFourTwoMatrixEncoding
 
@@ -28,7 +29,7 @@ def decode (c : Fin 65536) : Mat :=
 
 theorem encode_injective : Function.Injective encode := by
   intro A B h
-  simpa only [decode_encode] using congrArg decode h
+  simpa only [decode_encode] using! congrArg decode h
 
 def encoding {ι : Type} (generators : ι → Ambient) :
     GeneratorEncoding generators (Fin 65536) where
@@ -46,6 +47,6 @@ theorem ambient_card : Nat.card Ambient = 20160 := by
   letI : Fact (Nat.Prime 2) := ⟨by decide⟩
   have h := Matrix.card_GL_field (𝔽 := ZMod 2) 4
   norm_num [Fin.prod_univ_succ] at h
-  simpa only [Ambient, Nat.card_eq_fintype_card] using h
+  simpa only [Ambient, Nat.card_eq_fintype_card] using! h
 
 end SymmetricSubgroupAsymptotics.GeneralFourTwoMatrixEncoding

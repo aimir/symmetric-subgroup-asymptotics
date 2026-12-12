@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleSmallDegreeOuterMultiplicity
-import SymmetricSubgroupAsymptotics.TraceyCoarseCeilingMonotonicity
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleSmallDegreeOuterMultiplicity
+public import SymmetricSubgroupAsymptotics.TraceyCoarseCeilingMonotonicity
+
+@[expose] public section
 
 /-! Actual multi-factor socles in local degree32..127 have two uniform
 parameter bands. The constraints follow from the SAME degree form and
 outer packet, not a finite classification or supplied rank certificate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleSmallDegreeMultipleHeadParameters
 open PrimitiveSocleRawStructure

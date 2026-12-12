@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckScalarTuple
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortTorusConjugation
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckTorusHom
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSignedTorusConjugation
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelEnvelope
-import SymmetricSubgroupAsymptotics.CFSGProductTorusAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckScalarTuple
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortTorusConjugation
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckTorusHom
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSignedTorusConjugation
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelEnvelope
+public import SymmetricSubgroupAsymptotics.CFSGProductTorusAction
+
+@[expose] public section
 
 /-! The four literal D4 rank-one tori realize the folded G2 Cartan
 scalar map on both signs. Compatible tuples factor as the actual short
 orbit torus and the central-node torus; this is a matrix-word identity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -99,7 +104,7 @@ theorem rawProductTorus_signed_action (x : Fin 4→Kˣ) (neg : Bool) (j : Fin 4)
     have hp : powerHom (G:=Kˣ) (-A) x j=(powerHom (G:=Kˣ) A x j)⁻¹ := by
       simp only [powerHom_apply,Matrix.neg_apply,zpow_neg,Finset.prod_inv_distrib]
     rw [hp] at he
-    simpa only [if_true,Units.val_inv_eq_inv_val] using he
+    simpa only [if_true,Units.val_inv_eq_inv_val] using! he
 
 theorem rawProductTorus_orbit_factors (x : Fin 2→Kˣ) :
     rawProductTorus K (scalarTupleHom x)=shortTorusWord K (RingEquiv.refl K) (x 0)*

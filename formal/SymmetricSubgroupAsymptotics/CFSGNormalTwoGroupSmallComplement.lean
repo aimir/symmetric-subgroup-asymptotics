@@ -7,6 +7,9 @@ import Mathlib.Data.Set.Card
 is trivial. Restriction to an invariant subset with at most one outside
 point is faithful, so the same conclusion applies to the original group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical Pointwise
 
@@ -21,7 +24,7 @@ theorem normal_two_subgroup_eq_bot {Y : Type*} [Fintype Y] [DecidableEq Y]
   letI : Nontrivial H := H.nontrivial_iff_ne_bot.mpr hne
   have hAlt : alternatingGroup Y ≤ H := alternatingGroup_le_of_normal hsize inferInstance
   have hthree : 2 < (Set.univ : Set Y).ncard := by
-    simpa only [Set.ncard_univ] using (show 2 < Nat.card Y by omega)
+    simpa only [Set.ncard_univ] using! (show 2 < Nat.card Y by omega)
   rw [Set.two_lt_ncard_iff] at hthree
   obtain ⟨a, b, c, _, _, _, hab, hac, hbc⟩ := hthree
   let t : Perm Y := Equiv.swap a b * Equiv.swap a c
@@ -70,7 +73,7 @@ theorem eq_bot_of_normal_restriction {X : Type*} [Fintype X] [DecidableEq X]
     have hm : rho ⟨x, hx⟩ ∈ rho.range := ⟨⟨x, hx⟩, rfl⟩
     rw [hbot] at hm
     exact hm
-  have he : (⟨x, hx⟩ : P) = 1 := hinj (by simpa only [map_one] using hr)
+  have he : (⟨x, hx⟩ : P) = 1 := hinj (by simpa only [map_one] using! hr)
   exact congrArg Subtype.val he
 
 end SymmetricSubgroupAsymptotics.CFSGNormalTwoGroupSmallComplement

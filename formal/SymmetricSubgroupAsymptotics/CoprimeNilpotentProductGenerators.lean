@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CoprimeNormalGeneratorSharing
-import Mathlib.Data.Fintype.Option
-import Mathlib.Data.Nat.GCD.BigOperators
+module
+
+public import SymmetricSubgroupAsymptotics.CoprimeNormalGeneratorSharing
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Data.Nat.GCD.BigOperators
+
+@[expose] public section
 
 /-! Finite nilpotent factors of pairwise coprime orders reuse the same
 ordinary generator positions.  This is an actual finite-product bound,
 with no permutation-generator hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CoprimeNilpotentProductGenerators
 

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierSmallSupportProfiles
-import SymmetricSubgroupAsymptotics.OrbitProfileUpperUnion
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierSmallSupportProfiles
+public import SymmetricSubgroupAsymptotics.OrbitProfileUpperUnion
+
+@[expose] public section
 
 /-! The literal physical union of all original thirteen-color profiles
 at one positive noncritical support. The finite profile box is proved
@@ -8,6 +12,7 @@ presentations is handled by a union upper bound, with original normalizer
 weights; no separation, transitivity or unique-presentation hypothesis
 is needed here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

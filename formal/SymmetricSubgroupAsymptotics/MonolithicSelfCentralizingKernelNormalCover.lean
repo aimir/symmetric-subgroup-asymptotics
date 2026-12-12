@@ -5,6 +5,7 @@ Its literal monolith therefore lies in every nontrivial normal denominator.
 This is the group passage used after the concrete module monolith proof. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 namespace SymmetricSubgroupAsymptotics
 

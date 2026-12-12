@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawONanScott
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawONanScott
+
+@[expose] public section
 
 /-! Internal choices and centerlessness for the bare O'Nan--Scott chart.
 Neither a least index nor a semisimple numerical profile is a raw field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure
@@ -23,7 +28,7 @@ theorem centerless_of_nonabelian_simple (T : Type) [Group T]
   have hxcenter : x ∈ Subgroup.center T :=
     Subgroup.mem_center_iff.mpr (fun y => (hx y).symm)
   rcases Subgroup.Normal.eq_bot_or_eq_top
-      (H := Subgroup.center T) inferInstance with hbot | htop
+      (H := Subgroup.center T) with hbot | htop
   · rw [hbot, Subgroup.mem_bot] at hxcenter
     exact hxcenter
   · exact False.elim (hnc (isMulCommutative_iff.mpr (fun a b => by

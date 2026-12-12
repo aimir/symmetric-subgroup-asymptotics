@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairOriginalCoordinateRepresentation
 coordinate injectivity and the full semidirect-product cardinality. No
 action table or normal-subgroup enumeration is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 

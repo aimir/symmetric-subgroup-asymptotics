@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2OutsideOrbitMenu
-import SymmetricSubgroupAsymptotics.OrdinaryFrontierClosure
+module
+
+public import SymmetricSubgroupAsymptotics.Non2OutsideOrbitMenu
+public import SymmetricSubgroupAsymptotics.OrdinaryFrontierClosure
+
+@[expose] public section
 
 /-!
 # Ambient-degree adapter and disjoint width split for the outside frontier
@@ -12,6 +16,7 @@ charged to both the small and growing sectors.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

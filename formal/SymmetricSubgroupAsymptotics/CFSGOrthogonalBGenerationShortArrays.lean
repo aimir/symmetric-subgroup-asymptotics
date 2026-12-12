@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationElements
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationElements
+
+@[expose] public section
 
 /-! Uniform signed-coordinate short-root units. These literal quadratic
 arrays will be transported from the terminal original B roots by actual
 SL-chain words; no membership is asserted merely from their shape. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationShortArrays

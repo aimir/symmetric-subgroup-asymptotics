@@ -7,6 +7,7 @@ orders. They apply to the four excluded primitive eight-point stabilizers.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -17,7 +18,7 @@ theorem simpleHom_eq_one_of_card_lt
     {G Q : Type} [Group G] [Finite G] [IsSimpleGroup G]
     [Group Q] [Finite Q] (f : G →* Q) (hcard : Nat.card Q < Nat.card G) :
     ∀ g : G, f g = 1 := by
-  rcases IsSimpleGroup.eq_bot_or_eq_top_of_normal f.ker inferInstance with hk | hk
+  rcases IsSimpleGroup.eq_bot_or_eq_top_of_normal f.ker with hk | hk
   · have hi : Function.Injective f := (MonoidHom.ker_eq_bot_iff f).mp hk
     exact False.elim (Nat.not_le_of_gt hcard (Nat.card_le_card_of_injective f hi))
   · intro g

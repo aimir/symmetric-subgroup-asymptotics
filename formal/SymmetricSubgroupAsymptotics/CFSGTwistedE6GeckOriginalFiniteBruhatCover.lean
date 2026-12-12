@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6FiniteFixedBruhatCover
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalPairNormalizer
-import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedPositiveCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6FiniteFixedBruhatCover
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalPairNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedPositiveCardinality
+
+@[expose] public section
 
 /-! The actual generic-sigma E6 fixed Bruhat cover passes to ORIGINAL
 twisted E6 through its own literal J projection. The coarse upper bound
@@ -52,7 +56,7 @@ theorem exists_original_finite_cell (q:CFSG.PrimePower)
   refine ⟨⟨_,huO⟩,⟨_,hdO⟩,i,⟨_,hvO⟩,?_⟩
   have hx : x=U*D*W*V := Subtype.ext he
   have hm := congrArg (generatedToOriginal q) hx
-  simpa only [map_mul,originalMenuWord,W] using hm
+  simpa only [map_mul,originalMenuWord,W] using! hm
 
 theorem originalPositiveSylow_card_le (q:CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.TwistedE6 q)] :

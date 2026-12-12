@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalChainStarRows
-import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
-import SymmetricSubgroupAsymptotics.CFSGExceptionalLongChainStarData
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalChainStarRows
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalLongChainStarData
+
+@[expose] public section
 
 /-! Actual field-power proper-index bounds for the ORIGINAL E6/E7/E8
 projective Serre models: q⁵, q⁶ and q⁷ respectively. Their concrete
@@ -8,6 +12,7 @@ integral chain stars discharge the chart, injection and row equations.
 Every field characteristic is retained. No index formula or source
 recognition assumption is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction
@@ -48,7 +53,7 @@ theorem typeE6_field_fifth_le_index (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.E6 q)] (H : Subgroup (CFSG.Models.E6 q)) (hH:H≠⊤) :
     q.order^5≤H.index := by
   letI : Fact q.prime.Prime := ⟨q.prime_isPrime⟩
-  simpa only [q.card_field] using serreTypeE6_field_fifth_le_index q.Field q.prime H hH
+  simpa only [q.card_field] using! serreTypeE6_field_fifth_le_index q.Field q.prime H hH
 
 theorem serreTypeE7_field_sixth_le_index (K : Type) [Field K] [Finite K]
     (p : ℕ) [Fact p.Prime] [CharP K p] [IsSimpleGroup (Projective CartanMatrix.E₇ K)]
@@ -64,7 +69,7 @@ theorem typeE7_field_sixth_le_index (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.E7 q)] (H : Subgroup (CFSG.Models.E7 q)) (hH:H≠⊤) :
     q.order^6≤H.index := by
   letI : Fact q.prime.Prime := ⟨q.prime_isPrime⟩
-  simpa only [q.card_field] using serreTypeE7_field_sixth_le_index q.Field q.prime H hH
+  simpa only [q.card_field] using! serreTypeE7_field_sixth_le_index q.Field q.prime H hH
 
 theorem serreTypeE8_field_seventh_le_index (K : Type) [Field K] [Finite K]
     (p : ℕ) [Fact p.Prime] [CharP K p] [IsSimpleGroup (Projective CartanMatrix.E₈ K)]
@@ -80,6 +85,6 @@ theorem typeE8_field_seventh_le_index (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.E8 q)] (H : Subgroup (CFSG.Models.E8 q)) (hH:H≠⊤) :
     q.order^7≤H.index := by
   letI : Fact q.prime.Prime := ⟨q.prime_isPrime⟩
-  simpa only [q.card_field] using serreTypeE8_field_seventh_le_index q.Field q.prime H hH
+  simpa only [q.card_field] using! serreTypeE8_field_seventh_le_index q.Field q.prime H hH
 
 end SymmetricSubgroupAsymptotics.CFSGReduction

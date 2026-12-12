@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticOddOuterCardinality
-import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyActionFaithfulness
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticOddOuterCardinality
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyActionFaithfulness
+
+@[expose] public section
 
 /-! A root-family-preserving subgroup of the actual projective
 symplectic automorphism group is counted through PGSp and field maps.
 Its actual index is charged before cancelling the inner group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped LinearAlgebra.Projectivization
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticPointRootLabels

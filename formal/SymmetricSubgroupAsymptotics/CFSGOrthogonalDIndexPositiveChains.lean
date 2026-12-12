@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveRoots
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexHighestShear
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSLDouble
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveRoots
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexHighestShear
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSLDouble
+
+@[expose] public section
 
 /-! Positive chain test elements lie in the SAME actual D-unipotent
 subgroup. Its arbitrary central element therefore has exactly the
 highest paired-root matrix shape, with its original scalar parameter. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

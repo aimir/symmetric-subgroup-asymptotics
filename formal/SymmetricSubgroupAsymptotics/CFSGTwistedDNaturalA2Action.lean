@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedA2
-import SymmetricSubgroupAsymptotics.CFSGTwistedDA2MatrixWitness
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDImageRealization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedA2
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDA2MatrixWitness
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDImageRealization
+
+@[expose] public section
 
 /-! The original fixed/derived words act on the SAME integral natural-D
 image as literal A2 matrix words. No simplicity of the ambient untwisted
 group, or faithfulness of its Lie realization, is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -88,7 +93,7 @@ theorem positiveWord_image (q : CFSG.PrimePower) :
     (coordinate_ne s (by decide)) 1,
       chain (q.Extension 2) (s + 4) (coordinate s 1) (coordinate s 2)
         (coordinate_ne s (by decide)) 1⁆ = _
-  simpa only [mul_one] using congrArg (naturalAction s q)
+  simpa only [mul_one] using! congrArg (naturalAction s q)
     (chain_commutator (q.Extension 2) (s + 4) (coordinate s 0) (coordinate s 1) (coordinate s 2)
       (coordinate_ne s (by decide)) (coordinate_ne s (by decide)) (coordinate_ne s (by decide)) 1 1)
 
@@ -103,7 +108,7 @@ theorem negativeWord_image (q : CFSG.PrimePower) :
     (coordinate_ne s (by decide)) 1,
       chain (q.Extension 2) (s + 4) (coordinate s 1) (coordinate s 0)
         (coordinate_ne s (by decide)) 1⁆ = _
-  simpa only [mul_one] using congrArg (naturalAction s q)
+  simpa only [mul_one] using! congrArg (naturalAction s q)
     (chain_commutator (q.Extension 2) (s + 4) (coordinate s 2) (coordinate s 1) (coordinate s 0)
       (coordinate_ne s (by decide)) (coordinate_ne s (by decide)) (coordinate_ne s (by decide)) 1 1)
 

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4MiddleCube
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDiagramCovariance
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightCommutator
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4MiddleCube
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDiagramCovariance
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightCommutator
+
+@[expose] public section
 
 /-! The actual D4 root words of positive middle degree commute modulo
 one literal highest root subgroup. The highest subgroup commutes with

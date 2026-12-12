@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
 trivial outer group. This is a scalar theorem, with every integer top and
 its actual rounded ceiling retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ElevenHeadTrivialOuterBlockScaling
 open ActualWreathChiefUnitMinimumRate
@@ -27,8 +28,8 @@ theorem small_local_cost_le (r t : ℕ) (hr : 2 ≤ r) (hsmall : r < 1024)
   have hw : 0 < w := Real.sqrt_pos.mpr (add_pos_of_nonneg_of_pos hL he)
   have hlu : L ≤ 10 := by
     have hh := IntegerLogSquareRootCeilingCertificate.log_upper r 1 10
-      (by omega) (by decide) (by simpa only [pow_one] using (show r ≤ 2^10 by omega))
-    simpa only [Nat.cast_one,div_one] using hh
+      (by omega) (by decide) (by simpa only [pow_one] using! (show r ≤ 2^10 by omega))
+    simpa only [Nat.cast_one,div_one] using! hh
   have hu1 : u1 ≤ (7/2 : ℝ) := Real.sqrt_le_iff.mpr
     ⟨by norm_num,by linarith only [hlu]⟩
   have hu4 : u4 ≤ (4 : ℝ) := Real.sqrt_le_iff.mpr

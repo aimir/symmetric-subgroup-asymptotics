@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NeighborFlags
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ThreeIncidence
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NeighborFlags
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ThreeIncidence
+
+@[expose] public section
 
 /-! Literal Grassmann triangles in the D4 neighbour residue. Distinct
 intersection points force equality of the singular three-spaces;
 every adjacent pair has an actual common maximal singular extension. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

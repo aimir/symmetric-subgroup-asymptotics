@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOppositeCartanActions
-import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveCartanKernel
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalGoodSylow
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOppositeIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOppositeCartanActions
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveCartanKernel
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalGoodSylow
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOppositeIntersection
+
+@[expose] public section
 
 /-! The actual positive and negative folded F4 groups have DISJOINT
 images in the SAME original action image. Equality of actions is tested
@@ -9,6 +13,7 @@ on the actual four tensor-lattice Cartans, then opposite triangular
 supports and the proved positive Cartan centralizer force triviality.
 No central-kernel assertion for the full folded group is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical TensorProduct
@@ -68,7 +73,7 @@ theorem positive_eq_one_of_opposite_action_eq (K : Type) [Field K]
       exact opposite_equal_cartan_action_fixes ambientHeight g.val h.val hp hn
         (fun a : Index=>(cartanFunctional i (rootWeight a) : K)) hv
     have hm := congrArg (fun M : Matrix Index Index K=>M * (g.val : Matrix Index Index K)) hd
-    simpa only [mul_assoc,Units.inv_mul,mul_one] using hm
+    simpa only [mul_assoc,Units.inv_mul,mul_one] using! hm
   let u : Positive K := ⟨g.val,hg⟩
   have hu : u=1 := positive_cartan_centralizer_trivial K u hc
   apply Subtype.ext

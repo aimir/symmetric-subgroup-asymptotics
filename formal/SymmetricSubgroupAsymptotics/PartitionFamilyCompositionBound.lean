@@ -5,6 +5,7 @@ Every multiplicity is positive on the actual support, so a nonempty
 family retains one power-of-two saving. No partition-number table or
 false general partition supermultiplicativity is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators

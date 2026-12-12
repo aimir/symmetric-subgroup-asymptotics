@@ -16,6 +16,7 @@ be sent to their already integrated small-pair owners.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -42,7 +43,7 @@ theorem degreeTwoException_small
   letI : Nontrivial block.Fibre :=
     Finite.one_lt_card_iff_nontrivial.mp (by omega)
   have hwidth : 2 * Nat.card block.Points = w := by
-    simpa only [hr] using (width_eq block).symm
+    simpa only [hr] using! (width_eq block).symm
   have hpoints : 3 ≤ Nat.card block.Points := by omega
   have hsplit :
       (Nat.card block.Points = 3 ∨ Nat.card block.Points = 4 ∨

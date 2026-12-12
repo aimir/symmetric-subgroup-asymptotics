@@ -15,6 +15,7 @@ therefore does not import the final `outerOrder` equality from the catalogue.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

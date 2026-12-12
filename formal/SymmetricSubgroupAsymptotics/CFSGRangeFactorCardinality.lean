@@ -1,7 +1,12 @@
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-! A literal factor on ranges cannot increase finite cardinality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGRangeFactorCardinality
 

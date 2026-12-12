@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGPolarSubspacePoints
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPolarSubspacePoints
+
+@[expose] public section
 
 /-! A literal point/plane incidence equivalence transports every singular
 subspace. Closure under addition is proved from the actual plane map;
 the image is not assumed to be a linear subspace. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGPolarSubspacePoints
 open CFSGSingularPlaneTriangle
@@ -17,8 +22,8 @@ def imageSubmodule (W : Subspaces B) : Submodule K V where
   add_mem' := by
     rintro x y (rfl|⟨P,hP,hx⟩) (rfl|⟨Q,hQ,hy⟩)
     · exact Or.inl (zero_add 0)
-    · exact Or.inr ⟨Q,hQ,by simpa only [zero_add] using hy⟩
-    · exact Or.inr ⟨P,hP,by simpa only [add_zero] using hx⟩
+    · exact Or.inr ⟨Q,hQ,by simpa only [zero_add] using! hy⟩
+    · exact Or.inr ⟨P,hP,by simpa only [add_zero] using! hx⟩
     by_cases hz : x+y=0
     · exact Or.inl hz
     by_cases he : P=Q
@@ -32,7 +37,7 @@ def imageSubmodule (W : Subspaces B) : Submodule K V where
     let R := ray B (x+y) hz ((l L).property.2 (x+y) hxy (x+y) hxy)
     have hr : R.val ≤ (l L).val := (Submodule.span_singleton_le_iff_mem _ _).mpr hxy
     have hi : (f.symm R).val ≤ L.val := (hinc (f.symm R) L).mp (by
-      simpa only [f.apply_symm_apply] using hr)
+      simpa only [f.apply_symm_apply] using! hr)
     refine Or.inr ⟨f.symm R,hi.trans (sup_le hP hQ),?_⟩
     rw [f.apply_symm_apply]
     exact Submodule.subset_span (by simp)
@@ -50,7 +55,7 @@ theorem point_le_image_iff (W : Subspaces B) (P : Points B) :
     rcases h hv with hz|⟨Q,hQ,hvQ⟩
     · exact False.elim (hv0 hz)
     · have he := f.injective (point_eq_of_common_nonzero B (f P) (f Q) v hv hvQ hv0)
-      simpa only [he] using hQ
+      simpa only [he] using! hQ
   · intro h v hv
     exact Or.inr ⟨P,h,hv⟩
 

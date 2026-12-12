@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeEightActualConsumerFact
 /-! Actual degree8 order/composition consequences for the unchanged
 imprimitive component tower. No bundled8/16 locator is requested. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.DegreeEightActual
@@ -18,7 +19,7 @@ theorem degreeEight_affineQuotientTrace_abelianLength_eq_zero
     [Nontrivial block.Fibre]
     (P : PrimitiveAffineProfile block.Component block.Fibre)
     (hr : Nat.card block.Fibre=8)
-    (hn : ¬IsSolvable (P.complement (origin block))) :
+    (hn : ¬Group.IsSolvable (P.complement (origin block))) :
     (affineQuotientTrace hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P).tower.abelianLength=0 := by
   let Q := affineQuotientTrace hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P
   let e := P.quotientComplementEquiv (origin block)
@@ -45,7 +46,7 @@ private theorem degreeEight_translationDimension
     C.equiv.symm.injective
   have hdegree : 8 = P.p ^ C.d := by
     rw [← hr]
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using!
       P.degree_eq_prime_pow_finrank C.equiv (origin block)
   exact (prime_pow_positive_injective (d := C.d) (e := 3)
     P.p_prime Nat.prime_two C.d_pos (by norm_num)
@@ -56,7 +57,7 @@ theorem component_card_dvd_168_of_degreeEight_soluble
       (A := preE7NonPairAction w U) basePoint)
     (P : PrimitiveAffineProfile block.Component block.Fibre)
     (hr : Nat.card block.Fibre = 8)
-    (hsolvable : IsSolvable (P.complement (origin block))) :
+    (hsolvable : Group.IsSolvable (P.complement (origin block))) :
     Nat.card block.Component ∣ 168 := by
   have hcomp :=
     PrimitiveAffineDegreeEightActualConsumerFacts.soluble_card_dvd_twentyOne
@@ -65,7 +66,7 @@ theorem component_card_dvd_168_of_degreeEight_soluble
   have hfactor := (P.isComplement'_complement (origin block)).card_mul
   have hV : Nat.card P.V = Nat.card block.Fibre := P.card_eq (origin block)
   rw [hfactor.symm, hV, hr]
-  simpa using Nat.mul_dvd_mul_left 8 hcomp
+  simpa using! Nat.mul_dvd_mul_left 8 hcomp
 
 namespace ComponentSource
 open _root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.ComponentSource
@@ -78,7 +79,7 @@ variable (hTraceyHalf : TraceyAffineHalfInducedModuleInput)
 
 noncomputable def of_degreeEight_nonsoluble
     (hr : Nat.card block.Fibre = 8)
-    (hnonsolvable : ¬ IsSolvable (P.complement (origin block))) :
+    (hnonsolvable : ¬ Group.IsSolvable (P.complement (origin block))) :
     ComponentSource hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P := by
   letI primitiveAffineDegreeEightActualComponentCapacity_instance3 : Nontrivial block.Fibre :=
     Finite.one_lt_card_iff_nontrivial.mp block.degrees_ge_two.1
@@ -94,13 +95,13 @@ noncomputable def of_degreeEight_nonsoluble
       degreeEight_translationDimension block P hr]
     omega
   have hv : T.envelope.v = Nat.card block.Points := by
-    simpa only [T, tower, Fintype.card_eq_nat_card] using
+    simpa only [T, tower, Fintype.card_eq_nat_card] using!
       ActualWreathCompressionTower.envelope_v T
   change preE7CharacterRho * (w : ℝ) ≤
     ((evenWidth w : ℝ) - (T.envelope.v : ℝ)) / 8 - T.envelope.eta
   rw [hv]
   apply smallAffine_budget_margin 8 (Nat.card block.Points) w
-    block.degrees_ge_two.2 (by simpa only [hr] using width_eq block)
+    block.degrees_ge_two.2 (by simpa only [hr] using! width_eq block)
     ((3 / 2 : ℝ) * fixedTargetCompositionGamma) T.envelope.eta
   · have hgamma := fixedTargetCompositionGamma_lt_seventeen_thirtyTwo.le
     unfold preE7CharacterRho
@@ -115,7 +116,7 @@ noncomputable def of_degreeEight_nonsoluble
     calc
       T.envelope.eta ≤ fixedTargetCompositionGamma *
           ((Nat.card block.Points : ℝ) / 2) * T.abelianLength := by
-        simpa only [Fintype.card_eq_nat_card] using heta
+        simpa only [Fintype.card_eq_nat_card] using! heta
       _ ≤ fixedTargetCompositionGamma *
           ((Nat.card block.Points : ℝ) / 2) * 3 :=
         mul_le_mul_of_nonneg_left (by exact_mod_cast hlen) hfactor

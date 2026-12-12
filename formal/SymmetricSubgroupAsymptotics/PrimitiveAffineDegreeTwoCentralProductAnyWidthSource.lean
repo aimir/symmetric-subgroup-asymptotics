@@ -15,6 +15,7 @@ reused unchanged for the `A4 x C2` and `S4 x C2` rows at width eight.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -49,9 +50,10 @@ noncomputable def pairSummedSource :
       (D.quotientSummedEnvelope.summed b)
     unfold fusionCompleteSourceSum completeQuotientWeight completeQuotientCount
     rw [Nat.cast_sum]
-    exact Finset.sum_le_sum (fun N _ =>
+    convert Finset.sum_le_sum (s := Finset.univ) (fun N _ =>
       fusionSurvivingEpiCount_le_groupEpimorphism_card
-        (preE7NonPairAction w U) P N J)
+        (preE7NonPairAction w U) P N J) using 1 <;>
+      congr 1 <;> ext N <;> simp
 
 end PreE7CentralProductRankTailData
 end Non2UnipotentPrefixFiniteMenu

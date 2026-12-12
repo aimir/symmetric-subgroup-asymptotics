@@ -10,6 +10,7 @@ import SymmetricSubgroupAsymptotics.S8Seed11CanonicalCoverage
 is retained. This source has no classification premise; all seed modules
 must exist and pass their separate checks before this assembly can compile. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8AboveEightBinarySeedCanonicalCoverage

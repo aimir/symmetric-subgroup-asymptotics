@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAQuadraticTrace
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.Tactic.FieldSimp
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAQuadraticTrace
+public import Mathlib.LinearAlgebra.Span.Basic
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-! Explicit signed fixed lines and paired coordinates in the actual
 quadratic coefficient field.  Minus signs are retained in characteristic
 two.  All cardinalities come from actual linear equivalences, rather
 than a fixed-space dimension or fixed-quotient lifting assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGQuadraticSignedFixedCoordinates
@@ -38,7 +43,7 @@ theorem exists_signed_nonzero (q : CFSG.PrimePower) (eps : ℤ)
   · obtain ⟨t, ht, hs⟩ := exists_skew_nonzero q
     refine ⟨⟨t, ?_⟩, ht⟩
     change definingFieldAutomorphism q 2 t = ((-1 : ℤ) : q.Extension 2) * t
-    simpa only [Int.cast_neg, Int.cast_one, neg_one_mul] using hs
+    simpa only [Int.cast_neg, Int.cast_one, neg_one_mul] using! hs
 
 def lineMap (q : CFSG.PrimePower) (eps : ℤ) (delta : signedLine q eps) :
     fixedField q →ₗ[fixedField q] signedLine q eps :=

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.BinaryOrderSevenCharacterDirectFusion
-import SymmetricSubgroupAsymptotics.BinaryPhysicalPairParameters
-import SymmetricSubgroupAsymptotics.BinarySevenCharacterInstalled
-import SymmetricSubgroupAsymptotics.FusionEpimorphismTransport
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryOrderSevenCharacterDirectFusion
+public import SymmetricSubgroupAsymptotics.BinaryPhysicalPairParameters
+public import SymmetricSubgroupAsymptotics.BinarySevenCharacterInstalled
+public import SymmetricSubgroupAsymptotics.FusionEpimorphismTransport
+
+@[expose] public section
 
 /-!
 # A width-uniform original-weight direct entry
@@ -17,6 +21,7 @@ no action-cover assertion; physical coverage remains a separate theorem.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -205,7 +210,7 @@ theorem direct_recurrence (n : ℕ) (hn : 2*h ≤ n)
   · intro _ N J
     exact (C N).original_envelope P J
   · intro _ N
-    simpa only [momentWeight, prefixDegree, pow_one, one_mul] using
+    simpa only [momentWeight, prefixDegree, pow_one, one_mul] using!
       (C N).moment_le (n-2*h) 1
 
 /-- The complete selected row has a positive exponential rate. -/

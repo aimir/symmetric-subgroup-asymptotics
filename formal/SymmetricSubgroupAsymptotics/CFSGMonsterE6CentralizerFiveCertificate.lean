@@ -2,6 +2,7 @@ import SymmetricSubgroupAsymptotics.CFSGMonsterE6SelectedReflectionWords
 
 /-! ONE selected remaining literal Monster E6 relation; root data are not proof. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMonsterE6CentralizerFiveCertificate
@@ -79,7 +80,7 @@ theorem selected_conjugacy : reflection 5*generator 0*reflection 5=generator 0 :
   have hh := selected_identity
   rw [source_binding] at hh
   have he : (reflection 5*generator 0*reflection 5)*generator 0=1 := by
-    simpa only [reflection,value_append,value,List.map_cons,List.map_nil,List.prod_cons,List.prod_nil,mul_one,mul_assoc] using hh
+    simpa only [reflection,value_append,value,List.map_cons,List.map_nil,List.prod_cons,List.prod_nil,mul_one,mul_assoc] using! hh
   have hi : (generator 0)⁻¹=generator 0 := inv_eq_of_mul_eq_one_right (CFSGMonsterE8BraidBinding.generator_square 0)
   apply mul_inv_eq_one.mp
   rw [hi]
@@ -89,6 +90,6 @@ theorem selected_mem_centralizer : reflection 5∈nodeCentralizer := by
   change reflection 5∈Subgroup.centralizer {generator 0}
   apply Subgroup.mem_centralizer_singleton_iff.mpr
   have hh := congrArg (fun z : Bimonster => z*reflection 5) selected_conjugacy
-  simpa only [mul_assoc,CFSGMonsterE6SelectedReflectionWords.reflection_square,mul_one] using hh
+  simpa only [mul_assoc,CFSGMonsterE6SelectedReflectionWords.reflection_square,mul_one] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGMonsterE6CentralizerFiveCertificate

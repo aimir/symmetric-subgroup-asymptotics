@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.PermutationOrbitCoverGenerators
 bound two. Restriction to the actual Sylow three has at most two original
 point orbits, and its order is invertible in the original binary field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -23,7 +24,7 @@ namespace SymmetricSubgroupAsymptotics
   have hle : Fintype.card O ≤ 2 := by
     have h : Fintype.card O*3 ≤ 6 := by
       simpa only [O,Nat.card_fin,show Nat.factorization 6 3=1 by decide +kernel,
-        pow_one,Fintype.card_fin] using hcount
+        pow_one,Fintype.card_fin] using! hcount
     omega
   let e : O ≃ Fin (Fintype.card O) := Fintype.equivFin O
   let orbitAt : Fin 2 → O := fun j =>

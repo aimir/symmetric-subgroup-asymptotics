@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalIntegralRootCoordinates
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalIntegralCartanCoordinates
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalIntegralSpan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalIntegralRootCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalIntegralCartanCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalIntegralSpan
+
+@[expose] public section
 
 /-! An actual integral left inverse for the SAME original F4 Serre
 representation. Primitive root and Cartan coordinates give Kronecker

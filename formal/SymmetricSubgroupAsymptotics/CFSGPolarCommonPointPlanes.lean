@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwoPlaneIntersectionPartition
-import Mathlib.LinearAlgebra.BilinearForm.Basic
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwoPlaneIntersectionPartition
+public import Mathlib.LinearAlgebra.BilinearForm.Basic
+public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! A transverse singular vector orthogonal to a singular two-plane
 produces an adjacent plane through the SAME point. Plane equality keeps
 the exact proportional-vector fibre, via an actual linear left inverse. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGPolarCommonPointPlanes
 variable {K V W : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]

@@ -1,10 +1,15 @@
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.Data.Fin.VecNotation
+module
+
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.Data.Fin.VecNotation
+
+@[expose] public section
 
 /-! The actual independent basis pair of a two-dimensional submodule,
 for an arbitrary ambient vector space rather than a function carrier. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwoDimensionalLinearBasis
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [Module.Finite K V]
@@ -35,7 +40,7 @@ theorem exists_pair (P : Submodule K V) (hdim : Module.finrank K P = 2) :
     let x0 : P := ⟨x, hx⟩
     have he : x = b.repr x0 0 • v + b.repr x0 1 • w := by
       have hh := congrArg Subtype.val (b.sum_repr x0).symm
-      simpa only [Fin.sum_univ_two, Submodule.coe_add, Submodule.coe_smul] using hh
+      simpa only [Fin.sum_univ_two, Submodule.coe_add, Submodule.coe_smul] using! hh
     rw [he]
     exact (Submodule.span K {v, w}).add_mem
       ((Submodule.span K {v, w}).smul_mem _ hvs)

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleInversionCoverage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleInversionCoverage
+
+@[expose] public section
 
 /-! The actual middle fixed inversion block is the previously
 constructed two-parameter middle fixed subgroup, of cardinal q squared.
 This identifies one block only, not a whole positive group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFixedInversion

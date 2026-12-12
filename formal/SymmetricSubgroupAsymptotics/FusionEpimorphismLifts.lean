@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FusionGoursatCount
-import SymmetricSubgroupAsymptotics.Non2SchurBound
+module
+
+public import SymmetricSubgroupAsymptotics.FusionGoursatCount
+public import SymmetricSubgroupAsymptotics.Non2SchurBound
+
+@[expose] public section
 
 /-!
 # Actual quotient epimorphisms and surviving extension fibres

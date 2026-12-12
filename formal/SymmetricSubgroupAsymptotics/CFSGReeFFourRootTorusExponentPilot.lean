@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGE6FiniteRootMenu
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6FiniteRootMenu
+
+@[expose] public section
 
 /-! A bounded integer pilot for the two fixed-torus exponents on the
 ambient E6 root lattice. The first pair belongs to the first torus unit,
@@ -6,6 +10,7 @@ the second to the second unit; each pair consists of its untwisted and
 alpha-power coefficients. This is arithmetic only, not yet a theorem
 about conjugation or full-positive derived membership. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourRootTorusExponentPilot
 open CFSGNormTwoRootPairing CFSGExceptionalCartanPositiveDefinite

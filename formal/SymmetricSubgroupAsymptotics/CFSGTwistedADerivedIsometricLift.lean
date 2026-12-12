@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedASimilitudeCentralRatio
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalDeterminant
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedASimilitudeCentralRatio
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalDeterminant
+
+@[expose] public section
 
 /-! Every element of the ORIGINAL fixed-group commutator has an actual
 determinant-one isometric natural lift with the same action on the

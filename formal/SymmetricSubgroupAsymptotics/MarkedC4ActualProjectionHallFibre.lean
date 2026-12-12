@@ -6,6 +6,7 @@ Every original subgroup with that projection is injectively identified with
 a literal full-second subgroup. This supplies the real Hall encoding step;
 no encoding or enumeration callback is accepted as a premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualProjectionHallFibre

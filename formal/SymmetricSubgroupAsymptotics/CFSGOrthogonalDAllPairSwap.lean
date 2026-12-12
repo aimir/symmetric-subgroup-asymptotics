@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalFieldTwist
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticForm
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalFieldTwist
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticForm
+
+@[expose] public section
 
 /-! The actual all-pairs exchange is a quadratic isometry and is
 literally defining-fixed. Its elementary/component membership is not
 asserted or needed for relative frame elimination. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

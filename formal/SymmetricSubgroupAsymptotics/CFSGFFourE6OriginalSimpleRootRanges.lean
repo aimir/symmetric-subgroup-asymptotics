@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalRootIntersection
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalSimpleParameters
-import SymmetricSubgroupAsymptotics.CFSGE6GeckNegativeOrbitRootGroups
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalRootIntersection
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalSimpleParameters
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckNegativeOrbitRootGroups
+
+@[expose] public section
 
 /-! Complete intrinsic singleton/paired root subgroups equal the ranges
 of the actual native F4 simple parameters. Both signs are covered; no
 root-length preservation is inferred. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

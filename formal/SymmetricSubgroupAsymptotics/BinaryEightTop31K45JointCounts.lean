@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.BinaryRegularEightNaturalRegistryCharts
 Each finite test uses128 reversible kernel coordinates or64 actual top
 rows. No degree16 source/lift/normal family is enumerated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1000000
@@ -45,20 +48,20 @@ theorem fixed_card_le (i : Fin 12) :
     Nat.card {v : V // v ∈ chart45.space ∧ ∀ t : H,
       rho t v-v ∈ (axes i).2.space} ≤ fixedBound i :=
   BinaryCoordinateFixedTopCardBounds.fixed_card_le_coordinate_count rho chart45 (axes i).2
-    generators (fixedBound i) (by simpa only [Nat.card_eq_fintype_card] using fixed_counts i)
+    generators (fixedBound i) (by simpa only [Nat.card_eq_fintype_card] using! fixed_counts i)
 
 theorem top_card_le (i : Fin 12) :
     Nat.card {t : H // ∀ v, v ∈ chart45.space → rho t v-v ∈ (axes i).2.space} ≤ topBound i := by
-  simpa only [true_and] using BinaryCoordinateFixedTopCardBounds.top_card_le rho chart45
+  simpa only [true_and] using! BinaryCoordinateFixedTopCardBounds.top_card_le rho chart45
     (axes i).2 rowEquiv (fun _ => True) (topBound i)
-      (by simpa only [Nat.card_eq_fintype_card,true_and] using top_counts i)
+      (by simpa only [Nat.card_eq_fintype_card,true_and] using! top_counts i)
 
 theorem central_top_card_le (i : Fin 12) :
     Nat.card {t : H // t ∈ Subgroup.center H ∧
       ∀ v, v ∈ chart45.space → rho t v-v ∈ (axes i).2.space} ≤ centralBound i := by
   have hb := BinaryCoordinateFixedTopCardBounds.top_card_le rho chart45 (axes i).2 rowEquiv
     centralGenerators (centralBound i)
-      (by simpa only [Nat.card_eq_fintype_card] using central_counts i)
+      (by simpa only [Nat.card_eq_fintype_card] using! central_counts i)
   let f : {t : H // t ∈ Subgroup.center H ∧
       ∀ v, v ∈ chart45.space → rho t v-v ∈ (axes i).2.space} →
       {t : H // centralGenerators t ∧

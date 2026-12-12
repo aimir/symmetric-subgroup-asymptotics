@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2RootTransfer
-import SymmetricSubgroupAsymptotics.CFSGTwistedAFixedNaturalImage
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalUnitTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2RootTransfer
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAFixedNaturalImage
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalUnitTwist
+
+@[expose] public section
 
 /-! A converse to the natural fixed-image equation in actual rank two.
 It uses the explicit original-lattice basis, and therefore constructs
@@ -69,7 +73,12 @@ theorem elementaryToModel_mem_fixed_of_unit_fixed (q : CFSG.PrimePower)
         (elementaryToModel_action K u)
     change (imageRepresentation (realizationData 2) K g
       ((baseChange (realizationData 2) K).rangeRestrict x)).val = _ at he
-    simpa only [imageRepresentation_intertwines] using he
+    simp only [imageRepresentation_intertwines, naturalElementaryAction,
+      elementaryImageAction_apply] at he
+    change baseChange (realizationData 2) K (g.val x) =
+      (u.val : Mat K 2) * baseChange (realizationData 2) K x *
+        (↑(u.val⁻¹) : Mat K 2) at he
+    exact he
   apply (model_mem_fixed_iff_natural_equation q g).mpr
   intro x
   rw [hinter]

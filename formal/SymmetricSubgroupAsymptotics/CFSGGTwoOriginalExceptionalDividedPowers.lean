@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoExceptionalAllCoefficients
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalExceptionalCoefficientBinding
-import Mathlib.LinearAlgebra.Matrix.ToLin
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoExceptionalAllCoefficients
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalExceptionalCoefficientBinding
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+@[expose] public section
 
 /-! Full exceptional divided-power covariance on the ORIGINAL tensor
 space. The finite coefficient tables are applied to the proved original

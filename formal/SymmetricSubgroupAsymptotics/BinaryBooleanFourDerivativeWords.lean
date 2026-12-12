@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.ModuleLeadingOperatorWords
 /-! Prescribed difference words remove any desired subset of four
 variables. Only sixteen-by-sixteen leading labels are checked finitely. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 namespace SymmetricSubgroupAsymptotics.BinaryBooleanFourPolynomialCoordinates
 
 open BinaryElementaryPairMonomialWidth

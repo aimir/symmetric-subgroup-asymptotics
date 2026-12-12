@@ -8,6 +8,8 @@ coordinates. Only a displayed injected submodule and its actual quotient
 map remain as structural arguments. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra
 namespace SymmetricSubgroupAsymptotics

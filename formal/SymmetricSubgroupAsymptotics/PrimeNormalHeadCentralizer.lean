@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PrimeSubdirectNormalRank
-import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalPresentation
-import Mathlib.GroupTheory.Subgroup.Centralizer
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeSubdirectNormalRank
+public import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalPresentation
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+
+@[expose] public section
 
 /-! One literal centralizer bounds the relative heads of every original
 normal subgroup inside a given subgroup. The commutator map is only a set
@@ -8,6 +12,7 @@ map: its fibres are centralizer cosets, even for nonabelian groups. No
 enumeration, p-group hypothesis or homomorphism claim for that map is used.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 

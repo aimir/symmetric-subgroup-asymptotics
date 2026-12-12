@@ -10,6 +10,7 @@ stabilizer. The checked original elementary/full-isometry index and
 literal central quotient then bound the SAME projective D model.
 No subgroup class-count monotonicity or class table is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

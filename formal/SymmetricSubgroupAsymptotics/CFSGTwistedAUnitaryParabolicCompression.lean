@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryParabolicArrays
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperCompression
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalRadicalSupport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryParabolicArrays
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperCompression
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalRadicalSupport
+
+@[expose] public section
 
 /-! Actual middle compression for a defining-fixed matrix whose first
 column is e0. The determinant-one and smaller defining-fixed equations
@@ -86,6 +90,9 @@ theorem normalizedMiddleNatural_fixed (q : CFSG.PrimePower) (s : ℕ)
   change ((middleBlock s (g.val.val : Mat (q.Extension 2) (s + 2))).map
     (definingFieldAutomorphism q 2)).transpose * (signedReversalUnit (q.Extension 2) s : Mat (q.Extension 2) s) *
       middleBlock s (g.val.val : Mat (q.Extension 2) (s + 2)) = _
+  change ((middleBlock s (g.val.val : Mat (q.Extension 2) (s + 2))).map
+      (definingFieldAutomorphism q 2)).transpose * middleForm q s *
+      middleBlock s (g.val.val : Mat (q.Extension 2) (s + 2)) = middleForm q s at hm
   simpa only [middleForm, mul_neg, neg_mul, neg_neg] using congrArg Neg.neg hm
 
 def normalizedMiddleFixed (q : CFSG.PrimePower) (s : ℕ)

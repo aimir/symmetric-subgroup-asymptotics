@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGCosetDataIndex
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
-import Mathlib.Algebra.Group.PUnit
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCosetDataIndex
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+public import Mathlib.Algebra.Group.PUnit
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Count outer automorphisms by finite labels of actual inner-normalized
 representatives. Labels need not descend to cosets, and no subgroup of
 field automorphisms or injective torus parameterization is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGOuterCardinalityNormalizedLabels
 open PrimitiveSocleRawStructure CFSGCosetDataIndex
@@ -32,6 +37,6 @@ theorem outer_card_le_of_normalized_labels
       rw [hfactor]
       exact (Inner G).mul_mem ((Inner G).inv_mem ⟨a,rfl⟩) ⟨b,rfl⟩)
   rw [Subgroup.index_top,one_mul] at hindex
-  simpa only [Subgroup.index_eq_card] using hindex
+  simpa only [Subgroup.index_eq_card] using! hindex
 
 end SymmetricSubgroupAsymptotics.CFSGOuterCardinalityNormalizedLabels

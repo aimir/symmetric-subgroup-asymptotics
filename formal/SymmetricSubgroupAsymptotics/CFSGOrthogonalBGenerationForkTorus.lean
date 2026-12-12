@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationLongElements
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationForkTorus
-import SymmetricSubgroupAsymptotics.CFSGMatrixIdentityExtension
-import Mathlib.Algebra.Group.Units.Hom
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationLongElements
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationForkTorus
+public import SymmetricSubgroupAsymptotics.CFSGMatrixIdentityExtension
+public import Mathlib.Algebra.Group.Units.Hom
+
+@[expose] public section
 
 /-! The genuine long fork torus in odd-characteristic B. Its defining
 D-shaped sparse word is lifted only after every one of its long-root
 factors is proved to be an actual B short-root commutator. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationForkTorus

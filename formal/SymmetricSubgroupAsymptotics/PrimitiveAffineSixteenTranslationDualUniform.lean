@@ -45,10 +45,10 @@ theorem sixteen_translation_dual_uniform
   let C := localTranslationChart block Q
   let D := ActualWreathAffineCapacity.refinedCapacityData S
     (localMap block Q) C traceyRefinedInducedModuleInput_proved
-    (by simpa only [Fintype.card_eq_nat_card] using block.degrees_ge_two.2) block.base
+    (by simpa only [Fintype.card_eq_nat_card] using! block.degrees_ge_two.2) block.base
   have hd : Module.finrank (ZMod C.p) C.V=4 := by
     simpa only [C,localTranslationChart,chart,PrimitiveAffineProfile.ElementaryChart.d]
-      using (Q.degreeSixteen_prime_dimension block.component_preprimitive (origin block) hr).2
+      using! (Q.degreeSixteen_prime_dimension block.component_preprimitive (origin block) hr).2
   have hhalf := D.bounds.half
   change (D.H : ℝ) ≤ (Module.finrank (ZMod C.p) C.V : ℝ)*Fintype.card block.Points/2 at hhalf
   rw [hd] at hhalf

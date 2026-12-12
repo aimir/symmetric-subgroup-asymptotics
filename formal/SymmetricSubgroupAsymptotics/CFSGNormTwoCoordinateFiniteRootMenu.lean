@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootGenerators
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRootWordOrbit
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootGenerators
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRootWordOrbit
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-! A finite reflection-stable menu bounds the literal integral roots.
 Coverage follows from the proved root-word orbit theorem, so an emitted

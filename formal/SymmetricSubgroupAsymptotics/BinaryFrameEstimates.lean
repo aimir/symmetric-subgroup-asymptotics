@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryFrameIncidence
-import SymmetricSubgroupAsymptotics.GaussianEstimates
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryFrameIncidence
+public import SymmetricSubgroupAsymptotics.GaussianEstimates
+
+@[expose] public section
 
 /-!
 # Quantitative conversion from ordered maps to subspace incidences

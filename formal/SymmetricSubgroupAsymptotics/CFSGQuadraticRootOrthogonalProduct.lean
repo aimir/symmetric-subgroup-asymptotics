@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Tactic.Abel
+module
+
+public import Mathlib.Algebra.Algebra.Basic
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! A division-free multiplication identity for two quadratic root
 polynomials. The three mixed products are actual algebra equalities. -/

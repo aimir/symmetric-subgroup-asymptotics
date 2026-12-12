@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierDerivedCharacters16T1332
-import SymmetricSubgroupAsymptotics.PrimeDerivedCommutatorPairing
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDerivedCharacters16T1332
+public import SymmetricSubgroupAsymptotics.PrimeDerivedCommutatorPairing
+
+@[expose] public section
 
 /-! Literal commutators of the five original 16T1332 generators.
 All twenty-five group equations are checked on the original sixteen
@@ -7,6 +11,7 @@ points. Their scalar values use the complete whole-group invariant
 derived-character chart, even though the derived subgroup is nonabelian.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -15,10 +20,10 @@ namespace SymmetricSubgroupAsymptotics.BinaryCarrierCommutatorWords16T1332
 
 open BinaryCarrierDerivedCharacters16T1332
 
-private abbrev g := BinaryActionData16.node1332Generators
-private abbrev words := BinaryCarrierDerivedOrder16T1332.basisWords
+abbrev g := BinaryActionData16.node1332Generators
+abbrev words := BinaryCarrierDerivedOrder16T1332.basisWords
 
-private def commutatorWords (i j : Fin 5) : List (Fin 6) :=
+def commutatorWords (i j : Fin 5) : List (Fin 6) :=
   ![![[], [], [0], [], [1]],
     ![[], [], [2], [2], [3]],
     ![[0], [2], [], [0], [4]],

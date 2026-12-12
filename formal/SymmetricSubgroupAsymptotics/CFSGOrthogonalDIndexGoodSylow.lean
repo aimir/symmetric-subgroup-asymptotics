@@ -9,6 +9,9 @@ type-D simple model. The literal U, its soluble original normalizer,
 and its actual Coxeter conjugate are retained through the original
 central quotient and proved Serre realization. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction
@@ -16,9 +19,9 @@ open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDBinaryElements
 open CFSGOrthogonalDIndexUnipotent CFSGOrthogonalDIndexSylow
 
 theorem orthogonalD_normalizer_unipotent_soluble (K : Type) [Field K] (s : ℕ) :
-    IsSolvable (Subgroup.normalizer
+    Group.IsSolvable (Subgroup.normalizer
       (unipotent K (s + 4) : Set (elementaryRootGroup K (s + 4)))) := by
-  letI : IsSolvable (borel K (s + 4)) := borel_soluble K (s + 4)
+  letI : Group.IsSolvable (borel K (s + 4)) := borel_soluble K (s + 4)
   exact solvable_of_solvable_injective
     (f := Subgroup.inclusion (CFSGOrthogonalDIndexComponentNormalizer.normalizer_le_borel K s))
     (Subgroup.inclusion_injective _)

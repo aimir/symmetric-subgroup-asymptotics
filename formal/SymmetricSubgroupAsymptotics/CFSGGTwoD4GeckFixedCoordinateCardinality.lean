@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedTailCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedTailCardinality
+
+@[expose] public section
 
 /-! Exact height-coordinate cardinality for the identity field twist.
 Each long singleton and each three-root diagram orbit contributes ONE
 independent K parameter. The coordinate equivalence uses the actual
 fixed-section chart, not exactness of an abstract fixed-point functor. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

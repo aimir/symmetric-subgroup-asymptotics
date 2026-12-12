@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CocycleLifts
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
-import Mathlib.LinearAlgebra.Quotient.Card
+module
+
+public import SymmetricSubgroupAsymptotics.CocycleLifts
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+public import Mathlib.LinearAlgebra.Quotient.Card
+
+@[expose] public section
 
 /-!
 # Exact cardinalities of cocycles and coboundaries

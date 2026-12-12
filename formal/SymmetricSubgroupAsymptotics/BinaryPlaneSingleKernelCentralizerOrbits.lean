@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryPlaneSingleKernelScalarAction
-import SymmetricSubgroupAsymptotics.NormalSubgroupOrbitIndex
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPlaneSingleKernelScalarAction
+public import SymmetricSubgroupAsymptotics.NormalSubgroupOrbitIndex
+
+@[expose] public section
 
 /-! The actual cubic centralizer has one or two actual block orbits,
 and the latter are of equal size. This does not replace them by a
 transitive action on the original block set. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneSingleKernelCentralizerOrbits

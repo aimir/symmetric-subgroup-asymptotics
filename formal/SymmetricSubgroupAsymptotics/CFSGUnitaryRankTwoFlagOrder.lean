@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoUpperFlag
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperCardinality
-import SymmetricSubgroupAsymptotics.CFSGKernelFlagProductCard
-import SymmetricSubgroupAsymptotics.CFSGSubgroupProductInside
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoUpperFlag
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperCardinality
+public import SymmetricSubgroupAsymptotics.CFSGKernelFlagProductCard
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupProductInside
+
+@[expose] public section
 
 /-! The actual original rank-two quotient contains a flag subgroup
 whose product with the opposite q^3 group has full product cardinality.
 This also proves injectivity of both unipotent images, using the
 literal flag kernel containment rather than a centre formula. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

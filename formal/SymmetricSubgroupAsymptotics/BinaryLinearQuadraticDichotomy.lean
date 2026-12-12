@@ -8,6 +8,7 @@ independent successive orbit vectors, is an involution, or satisfies
 T^2+T+I=0. The proof uses a union of TWO subspaces, not a minimal
 polynomial or a rational canonical form. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.BinaryLinearQuadraticDichotomy
@@ -32,16 +33,16 @@ theorem submodule_eq_top_or_eq_top_of_cover (A B : Submodule K V)
   right
   obtain ⟨x, hx⟩ : ∃x : V, x ∉ A := by
     by_contra hn
-    exact hA (Submodule.eq_top_iff'.mpr (by simpa only [not_exists, not_not] using hn))
+    exact hA (Submodule.eq_top_iff'.mpr (by simpa only [not_exists, not_not] using! hn))
   have hxB : x ∈ B := (h x).resolve_left hx
   apply Submodule.eq_top_iff'.mpr
   intro y
   rcases h y with hy | hy
   · have hxy : x+y ∉ A := by
       intro hxy
-      exact hx (by simpa using A.sub_mem hxy hy)
+      exact hx (by simpa using! A.sub_mem hxy hy)
     have hxyB := (h (x+y)).resolve_left hxy
-    simpa using B.sub_mem hxyB hxB
+    simpa using! B.sub_mem hxyB hxB
   · exact hy
 
 theorem pointwise_quadratic (hK : Nat.card K=2)
@@ -51,7 +52,7 @@ theorem pointwise_quadratic (hK : Nat.card K=2)
   obtain ⟨g, hrel, hn⟩ := Fintype.not_linearIndependent_iff.mp hv
   have hrel' : g 0 • v + g 1 • e v + g 2 • e (e v)=0 := by
     simpa only [Fin.sum_univ_three, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val_two] using hrel
+      Matrix.cons_val_one, Matrix.cons_val_two] using! hrel
   have hnon : g 0 ≠ 0 ∨ g 1 ≠ 0 ∨ g 2 ≠ 0 := by
     obtain ⟨i, hi⟩ := hn
     fin_cases i <;> simp_all
@@ -66,7 +67,7 @@ theorem pointwise_quadratic (hK : Nat.card K=2)
     rcases scalar_eq_zero_or_one hK (g 2) with h2 | h2
   all_goals simp only [h0, h1, h2, zero_smul, one_smul, zero_add, add_zero] at hrel'
   · exact False.elim (by simpa only [h0, h1, h2, ne_eq, not_true_eq_false,
-      or_self] using hnon)
+      or_self] using! hnon)
   · have he0 : e v=0 := e.injective (hrel'.trans (map_zero e).symm)
     have hv0 : v=0 := e.injective (he0.trans (map_zero e).symm)
     exact Or.inl (by simp only [hv0, map_zero])

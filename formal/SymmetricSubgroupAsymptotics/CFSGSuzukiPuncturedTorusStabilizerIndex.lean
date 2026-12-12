@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.ScalarInvariantSubspaceCardIndex
 quadratic/torus stabilizer index from (q-1)2^(m+1) to q*2^(m+1).
 No change to the actual vector image or its anisotropy bound is made. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSuzukiPuncturedTorusStabilizerIndex

@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryPlaneRankOneOddGenerator
 V4. The Sylow centralizer has faithful block action: its block kernel is
 both binary and locally cubic, hence trivial. No affine splitting is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -62,7 +65,7 @@ theorem centralizer_block_injective
       · intro h
         apply BinaryPlaneRankOneOddGenerator.local_nontrivial C e htrans i
         apply toThree_injective
-        simpa only [map_one] using h
+        simpa only [map_one] using! h
       · have he := congrArg (fun z : C => (z : W (R := Blocks) (I := Blocks)).left i) hcomm
         change (((g : W (R := Blocks) (I := Blocks))*
           ((k : C) : W (R := Blocks) (I := Blocks))).left i)=
@@ -72,7 +75,7 @@ theorem centralizer_block_injective
           ht,top_one C k,inv_one,one_smul] at he
         change (g : W (R := Blocks) (I := Blocks)).left i*localLinear C i k=
           localLinear C i k*(g : W (R := Blocks) (I := Blocks)).left i at he
-        simpa only [map_mul] using congrArg toThree he
+        simpa only [map_mul] using! congrArg toThree he
     · change PermutationalWreathProduct.rightHom
         ((g : W (R := Blocks) (I := Blocks))^3)=1
       rw [map_pow]
@@ -81,7 +84,7 @@ theorem centralizer_block_injective
   have hp3 : (x : (P : Subgroup C))^3=1 := Subtype.ext hg3
   have hp1 : (x : (P : Subgroup C))=1 := by
     apply (P.isPGroup'.powEquiv (by decide : Nat.Coprime 2 3)).injective
-    simpa only [IsPGroup.powEquiv_apply,one_pow] using hp3
+    simpa only [IsPGroup.powEquiv_apply,one_pow] using! hp3
   exact Subgroup.mem_bot.mpr (Subtype.ext hp1)
 
 include e in

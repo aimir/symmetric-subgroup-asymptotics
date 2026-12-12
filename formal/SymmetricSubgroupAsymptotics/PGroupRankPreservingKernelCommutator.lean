@@ -5,6 +5,9 @@ rank-preserving epimorphism has kernel in the original derived subgroup.
 The proof compares full abelianization orders and uses the induced actual
 map; it does not replace the quotient by its elementary Frattini image. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics

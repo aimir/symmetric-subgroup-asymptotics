@@ -92,7 +92,7 @@ theorem binarySocle_normalGen_le_two_of_noTernaryQuotient
   let sigma : Representation (ZMod 2) (Q ⧸ E) C.V := C.quotientRepresentation.ρ
   letI : Finite C.V := Module.finite_of_finite (ZMod 2)
   letI : IsSemisimpleModule (ZMod 2)[Q ⧸ E] sigma.asModule := by
-    simpa only [E, C, sigma] using
+    simpa only [E, C, sigma] using!
       selectedPrimeSoclePart_quotientRepresentation_isSemisimple
         2 (G := Q) (fun _ ↦ True)
   let f : Multiplicative C.V →* Q := E.subtype.comp C.equiv.symm.toMonoidHom
@@ -113,13 +113,13 @@ theorem binarySocle_normalGen_le_two_of_noTernaryQuotient
         hnoQuotient sigma hdim hfixed)
   have hnormal : MarkedC4.normalGen E ≤ 2 :=
     normalGen_le_of_elementaryQuotientRepresentation_generated E C 2 hgen
-  simpa only [E, true_and] using hnormal
+  simpa only [E, true_and] using! hnormal
 
 /-- Two generators for the whole literal socle, under the inherited
 solvability and order-three quotient obstruction. The odd socle shares
 the binary slots. -/
 theorem socleNormalGeneratorBound_two_of_isSolvable_noTernaryQuotient
-    {Q : Type} [Group Q] [Finite Q] [IsSolvable Q] {a : ℕ}
+    {Q : Type} [Group Q] [Finite Q] [Group.IsSolvable Q] {a : ℕ}
     (hno : NoTernaryQuotient Q)
     (hsection : PrimeSectionalRankBound 2 Q 6)
     (hcentral : Module.finrank (ZMod 2) (Additive (binaryCentralOmega Q)) ≤ 2)

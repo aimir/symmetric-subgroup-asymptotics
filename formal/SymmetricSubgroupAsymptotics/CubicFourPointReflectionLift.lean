@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.BinaryFourCubicNormalizerPointShapes
 when the original kernel has no Sylow-centralizing element. The lift
 retains the actual Sylow subgroup and actual group elements. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CubicFourPointReflectionLift

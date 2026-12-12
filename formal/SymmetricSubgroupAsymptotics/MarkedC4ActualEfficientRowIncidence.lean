@@ -7,6 +7,7 @@ come from ALL recovering lifts, and the numerator consists of triangular
 arrays in the original physical product. This retains the diagonal tuple
 for subsequent correlated Hall summation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualEfficientRowIncidence

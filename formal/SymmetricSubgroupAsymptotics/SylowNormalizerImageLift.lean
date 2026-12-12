@@ -4,6 +4,7 @@ import Mathlib.GroupTheory.Sylow
 preimage of the desired quotient normalizer, taking N to be the preimage
 of its normal Sylow subgroup. No splitting or chosen complement is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.SylowNormalizerImageLift

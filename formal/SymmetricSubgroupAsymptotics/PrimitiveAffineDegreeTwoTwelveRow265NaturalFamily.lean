@@ -6,6 +6,7 @@ row265 occur unchanged in seven further original tuples. The cyclic
 group-algebra operator therefore supplies all eight natural fields. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

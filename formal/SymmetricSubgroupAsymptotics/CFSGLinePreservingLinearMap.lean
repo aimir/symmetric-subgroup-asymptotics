@@ -1,9 +1,14 @@
-import Mathlib.LinearAlgebra.StdBasis
+module
+
+public import Mathlib.LinearAlgebra.StdBasis
+
+@[expose] public section
 
 /-! A linear endomorphism preserving every literal vector line is
 scalar. The scalar is fixed by one basis vector and compared on sums
 of two basis vectors. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGLinePreservingLinearMap
 variable {K n : Type*} [Field K] [Fintype n] [DecidableEq n]

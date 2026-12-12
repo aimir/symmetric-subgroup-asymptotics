@@ -14,6 +14,7 @@ nontriviality of the retained quotient excludes the full intersection.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -109,8 +110,8 @@ theorem degreeThreeFourBlockTwoSignSectionNormalSpace_ne_bot_of_finrank_four
       have hz :
           (chart.kernelCoordinates pi
             (elementaryChart block P).quotientRepresentation k).toAdd = 0 := by
-        simpa only [Submodule.mem_bot] using hmem
-      simpa only [map_one, toAdd_one] using hz
+        simpa only [Submodule.mem_bot] using! hmem
+      simpa only [map_one, toAdd_one] using! hz
     · exact bot_le
   have hdisjoint : Disjoint M (E block P) := by
     rw [Subgroup.disjoint_def]
@@ -137,7 +138,7 @@ theorem degreeThreeFourBlockTwoSignSectionNormalSpace_ne_bot_of_finrank_four
             exact (hcommute x hx e he).eq)
       have hx1 : x = 1 := by
         exact Subgroup.disjoint_def.mp hdisjoint hx hxE
-      simpa only [Subgroup.mem_bot] using hx1
+      simpa only [Subgroup.mem_bot] using! hx1
     · exact bot_le
   exact N.2 hMbot
 

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticMaximalSingularGallery
-import SymmetricSubgroupAsymptotics.CFSGTwistedDSingularDimensionBound
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorParametrization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticMaximalSingularGallery
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDSingularDimensionBound
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorParametrization
+
+@[expose] public section
 
 /-! One literal untouched positive fixed-field space has dimension
 r-1 and is maximal by the proved nonsplit Witt ceiling. Generic maximal
 Q-gallery dimension constancy then gives the same dimension for EVERY
 inclusion-maximum, and completion of every actual singular subspace. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDMaximalSingularDimension
@@ -61,7 +66,7 @@ theorem positiveEmbedding_injective (n : ℕ) (q : CFSG.PrimePower) :
   have hv := congrArg (fun v : fixedSpace n q => v.val (Sum.inl j.castSucc)) he
   change fromParameters n q (x, (0, 0)) (Sum.inl j.castSucc) =
     fromParameters n q (y, (0, 0)) (Sum.inl j.castSucc) at hv
-  simpa only [fromParameters, Fin.lastCases_castSucc] using hv
+  simpa only [fromParameters, Fin.lastCases_castSucc] using! hv
 
 def positiveSpace (n : ℕ) (q : CFSG.PrimePower) :
     Submodule (fixedField q) (fixedSpace n q) := LinearMap.range (positiveEmbedding n q)

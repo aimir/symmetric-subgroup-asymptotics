@@ -1,12 +1,17 @@
-import Mathlib.LinearAlgebra.QuadraticForm.Basic
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.LinearAlgebra.QuadraticForm.Basic
+public import Mathlib.Tactic.Module
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Hyperbolic-pole shears retaining the actual quadratic form in every
 characteristic. The parameter norm is Q(z), so division by two is never
 used. This supplies companion normalization after fixing a singular
 axis, without a classical-group recognition theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGQuadraticHyperbolicShear

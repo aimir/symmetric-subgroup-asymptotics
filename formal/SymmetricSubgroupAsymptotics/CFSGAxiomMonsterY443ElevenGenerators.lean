@@ -1,8 +1,12 @@
+module
+
 /-
 Copyright (c) AxiomMath contributors. All rights reserved.
 SPDX-License-Identifier: Apache-2.0
 -/
-import SymmetricSubgroupAsymptotics.CFSGYSectionGeneration
+public import SymmetricSubgroupAsymptotics.CFSGYSectionGeneration
+
+@[expose] public section
 
 /-!
 The literal definitions below are an isolated minimal-import port of

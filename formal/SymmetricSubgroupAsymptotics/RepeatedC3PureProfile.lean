@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.RepeatedC3TailPhysical
-import SymmetricSubgroupAsymptotics.OrbitProfileUpperWeights
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedC3TailPhysical
+public import SymmetricSubgroupAsymptotics.OrbitProfileUpperWeights
+
+@[expose] public section
 
 /-!
 # Original-weight profiles consisting only of regular C3 orbits
@@ -10,6 +14,7 @@ general profile theorem retain the exact divisor `6^c c!`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicBlockMatrices
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryGroup
-import Mathlib.Data.Matrix.Basis
-import Mathlib.Tactic.Abel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicBlockMatrices
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryGroup
+public import Mathlib.Data.Matrix.Basis
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! Sparse operator transport for the literal last-pair block extension.
 Every root parameter is retained, while no target root-subgroup membership
 or fixed-group recognition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicBlockOperators

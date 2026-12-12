@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalRealization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalRealization
+
+@[expose] public section
 
 /-! The common commutant of the literal adjacent positive and negative
 A-root matrices is scalar. This all-characteristic statement needs neither
@@ -22,7 +26,8 @@ theorem natural_commutant_scalar (hr : 1 ≤ r) (M : Mat K r)
     simpa only [rootMatrix, if_true, negative, positive, Matrix.transpose_single] using hroot true i
   have hdiag (i : Fin r) : M i.castSucc i.castSucc = M i.succ i.succ := by
     have h := congrArg (fun A : Mat K r => A i.castSucc i.succ) (hpos i)
-    dsimp only at h
+    change (M * Matrix.single i.castSucc i.succ (1 : K)) i.castSucc i.succ =
+      (Matrix.single i.castSucc i.succ (1 : K) * M) i.castSucc i.succ at h
     simpa only [Matrix.mul_single_apply_same, Matrix.single_mul_apply_same, mul_one, one_mul] using h
   have hoff : ∀ a b : Fin (r + 1), a ≠ b → M a b = 0 := by
     intro a b hab
@@ -32,14 +37,16 @@ theorem natural_commutant_scalar (hr : 1 ≤ r) (M : Mat K r)
       have hi0 : i.castSucc = (0 : Fin (r + 1)) := by apply Fin.ext; simp [i]
       have hai : a ≠ i.castSucc := by rwa [hi0]
       have h := congrArg (fun A : Mat K r => A a i.succ) (hpos i)
-      dsimp only at h
+      change (M * Matrix.single i.castSucc i.succ (1 : K)) a i.succ =
+        (Matrix.single i.castSucc i.succ (1 : K) * M) a i.succ at h
       have hz : (Matrix.single i.castSucc i.succ (1 : K) * M) a i.succ = 0 :=
         Matrix.single_mul_apply_of_ne (1 : K) i.castSucc i.succ a i.succ hai M
       rw [Matrix.mul_single_apply_same, hz] at h
       simpa only [hi0, mul_one] using h
     | succ i =>
       have h := congrArg (fun A : Mat K r => A a i.castSucc) (hneg i)
-      dsimp only at h
+      change (M * Matrix.single i.succ i.castSucc (1 : K)) a i.castSucc =
+        (Matrix.single i.succ i.castSucc (1 : K) * M) a i.castSucc at h
       have hz : (Matrix.single i.succ i.castSucc (1 : K) * M) a i.castSucc = 0 :=
         Matrix.single_mul_apply_of_ne (1 : K) i.succ i.castSucc a i.castSucc hab M
       rw [Matrix.mul_single_apply_same, hz] at h

@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawONanScottProof
-import SymmetricSubgroupAsymptotics.PrimitiveAffineCoarseOrdinaryComplete
-import SymmetricSubgroupAsymptotics.PrimitiveSocleLargeOneFactorOrdinaryCFSGReduction
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexPacketOrTitsSporadic
-import SymmetricSubgroupAsymptotics.PrimitiveSocleMultipleFactorOrdinaryTail
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawONanScottProof
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineCoarseOrdinaryComplete
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleLargeOneFactorOrdinaryCFSGReduction
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexPacketOrTitsSporadic
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleMultipleFactorOrdinaryTail
+
+@[expose] public section
 
 /-! The whole actual large primitive ordinary-generator branch.
 The proved raw socle dichotomy, complete affine branch, all proved
@@ -12,6 +16,7 @@ Only actual Tits/sporadic simple-model witnesses remain. This is not a
 global coarse theorem: no same-degree permutation bound is assumed or
 deduced for arbitrary imprimitive actions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveLargeOrdinaryCFSGReduction
 open PrimitiveSocleRawStructure TraceyStrictlySmallerTransitiveActions
@@ -26,7 +31,7 @@ theorem genRank_le_ceiling_or_actual_remaining_model
       ∃ D : NonaffineData J (Fin n), ∃ i : CFSG.Index,
         RemainingModel i ∧ Nonempty (D.Simple ≃* i.Model) := by
   letI : Nontrivial (Fin n) := Finite.one_lt_card_iff_nontrivial.mp
-    (by simpa only [Nat.card_fin] using (show 1 < n by omega))
+    (by simpa only [Nat.card_fin] using! (show 1 < n by omega))
   letI : MulAction.IsPreprimitive J (Fin n) := hprimitive
   obtain ⟨P⟩ := publishedONanScottStructure J (Fin n)
   cases P with
@@ -36,8 +41,8 @@ theorem genRank_le_ceiling_or_actual_remaining_model
   | inl D =>
     by_cases hk : D.factorCount = 1
     · rcases PrimitiveSocleLargeOneFactorOrdinaryCFSGReduction.genRank_le_ceiling_or_actual_remaining_model
-          D hCFSG hk (by simpa only [Nat.card_fin] using hn) with hb | ⟨i, hi, he⟩
-      · exact Or.inl (by simpa only [Nat.card_fin] using hb)
+          D hCFSG hk (by simpa only [Nat.card_fin] using! hn) with hb | ⟨i, hi, he⟩
+      · exact Or.inl (by simpa only [Nat.card_fin] using! hb)
       · exact Or.inr ⟨D, i, hi, he⟩
     · have hk2 : 2 ≤ D.factorCount := by have := D.factorCount_pos; omega
       rcases CFSGSimpleIndexPacketOrTitsSporadic.factor_packet_or_actual_remaining_model
@@ -45,9 +50,9 @@ theorem genRank_le_ceiling_or_actual_remaining_model
       · obtain ⟨ell, hell⟩ := exists_leastProperIndex D.Simple
         obtain ⟨horder, houter⟩ := hb ell hell
         have h := PrimitiveSocleMultipleFactorOrdinaryTail.genRank_le_ceiling
-          D ell (by simpa only [Nat.card_fin] using hbelow) hell hk2 horder
-          (by simpa only [Nat.card_fin] using hn) houter
-        exact Or.inl (by simpa only [Nat.card_fin] using h)
+          D ell (by simpa only [Nat.card_fin] using! hbelow) hell hk2 horder
+          (by simpa only [Nat.card_fin] using! hn) houter
+        exact Or.inl (by simpa only [Nat.card_fin] using! h)
       · exact Or.inr ⟨D, i, hi, he⟩
 
 theorem exists_generating_finset_or_actual_remaining_model

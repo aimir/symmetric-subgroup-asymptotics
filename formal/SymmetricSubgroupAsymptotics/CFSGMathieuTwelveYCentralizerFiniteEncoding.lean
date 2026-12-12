@@ -5,6 +5,7 @@ import Mathlib.Data.Fin.VecNotation
 The24 four-point permutations and81 base-three phase vectors only number
 this chart; they are not a table or membership test for original M12. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators Classical

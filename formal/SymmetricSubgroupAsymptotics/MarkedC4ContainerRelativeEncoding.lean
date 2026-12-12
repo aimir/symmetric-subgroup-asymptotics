@@ -5,6 +5,7 @@ generator. The unmarked alphabet is the dependent union of the actual
 container tuple spaces. This keeps the partition/container cost additive
 in the exponent when applying the large-orbit reduction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ContainerRelativeEncoding
@@ -70,7 +71,7 @@ theorem moment_le (r : ℕ) :
     (fun a => source a) K (fun a => Finset.univ.image (tuple a)) c
     (fun z : Target P × Words (l := l) D =>
       (Nat.card (z.1.1 →* Multiplicative (ZMod 4)) : ℝ)^r)
-    1 l r (fun a => by simpa using hgen a)
+    1 l r (fun a => by simpa using! hgen a)
     (fun a => (Finset.card_image_le).trans (by simp)) (fun _ => by positivity)
     (fun a => by
       let e := (K a).equivMapOfInjective (source a).subtype Subtype.coe_injective

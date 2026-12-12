@@ -1,7 +1,11 @@
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.NormNum
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.NormNum
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Integer arithmetic for the local ternary grid-width coefficient.
 No assertion about an induced representation is assumed here. -/

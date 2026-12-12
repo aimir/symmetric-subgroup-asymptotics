@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularComponents
-import Mathlib.GroupTheory.Index
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
-import Lean.Elab.Tactic.Omega
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularComponents
+public import Mathlib.GroupTheory.Index
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Genuine maximal-singular parity gives at most two components in
 the ACTUAL quadratic isometry group. The index bound follows from the
 proved triple parity, with no orthogonal-group classification or
 characteristic restriction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGQuadraticIsometryComponentIndex

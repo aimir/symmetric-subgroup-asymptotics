@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticIntrinsicRootLines
-import SymmetricSubgroupAsymptotics.CFSGSymplecticPolarity
-import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticIntrinsicRootLines
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticPolarity
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyAction
+
+@[expose] public section
 
 /-! Literal projective points label exactly the original natural-root
 subgroups. The label is injective in every characteristic, and odd-field
 projective automorphisms preserve this actual labelled family. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped LinearAlgebra.Projectivization
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticPointRootLabels

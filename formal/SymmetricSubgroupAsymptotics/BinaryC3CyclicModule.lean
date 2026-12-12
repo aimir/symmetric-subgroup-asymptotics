@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCoordinateSpaces
-import SymmetricSubgroupAsymptotics.OutsideOrbitDegreeThree
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCoordinateSpaces
+public import SymmetricSubgroupAsymptotics.OutsideOrbitDegreeThree
+
+@[expose] public section
 
 /-!
 # Cyclic binary modules on three coordinates
@@ -13,6 +17,7 @@ not permutation groups or transitive actions.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 
@@ -198,7 +203,8 @@ theorem binaryThree_subrepresentation_cyclic
             exact x.2
         refine ⟨[], ?_⟩
         apply Subtype.ext
-        simpa only [List.map_nil, List.sum_nil] using hx.symm
+        simp only [List.map_nil, List.sum_nil]
+        exact hx.symm
 
 end SymmetricSubgroupAsymptotics
 

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNegative
-import SymmetricSubgroupAsymptotics.CFSGGeckIntegralOpposition
-import SymmetricSubgroupAsymptotics.CFSGSerreSquareZeroMatrixData
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNegative
+public import SymmetricSubgroupAsymptotics.CFSGGeckIntegralOpposition
+public import SymmetricSubgroupAsymptotics.CFSGSerreSquareZeroMatrixData
+
+@[expose] public section
 
 /-! Actual integral halves and polynomial identities for both signs of a
 norm-two Geck root. Rational casting is injective; no division is performed

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNormalizedEntries
-import SymmetricSubgroupAsymptotics.CFSGGeckIntegralMatrices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNormalizedEntries
+public import SymmetricSubgroupAsymptotics.CFSGGeckIntegralMatrices
+
+@[expose] public section
 
 /-! Both original integral Geck root operators have an actual unit
 coefficient. These entries certify primitivity before any base change. -/
@@ -19,7 +23,6 @@ theorem integer_E_unit_entry (i : b.support) :
   apply (Int.cast_injective (α:=ℚ))
   have hh := congrArg (fun M : Matrix (b.support⊕Roots A) (b.support⊕Roots A) ℚ=>
     M (.inl i) (.inr (negativeIndex A hs hp i))) (CFSGGeckIntegralMatrices.map_E b i)
-  dsimp only at hh
   change (CFSGGeckIntegralMatrices.E b i (.inl i) (.inr (negativeIndex A hs hp i)):ℚ)=_ at hh
   rw [hh,E_inl_inr]
   simp
@@ -29,7 +32,6 @@ theorem integer_F_unit_entry (i : b.support) :
   apply (Int.cast_injective (α:=ℚ))
   have hh := congrArg (fun M : Matrix (b.support⊕Roots A) (b.support⊕Roots A) ℚ=>
     M (.inl i) (.inr (i:Roots A))) (CFSGGeckIntegralMatrices.map_F b i)
-  dsimp only at hh
   change (CFSGGeckIntegralMatrices.F b i (.inl i) (.inr (i:Roots A)):ℚ)=_ at hh
   rw [hh]
   simp [RootPairing.GeckConstruction.f]

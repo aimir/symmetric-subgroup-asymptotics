@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveWeylJoin
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateElementaryRootParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveWeylJoin
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateElementaryRootParameters
+
+@[expose] public section
 
 /-! The complement normalizer identity in the ACTUAL elementary group,
 with the full positive normalizer and literal negative-root subgroup. -/

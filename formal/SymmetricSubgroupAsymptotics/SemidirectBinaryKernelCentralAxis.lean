@@ -13,6 +13,7 @@ ambient group itself need not be a 2-group.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -73,13 +74,13 @@ noncomputable def mapDomainEquiv
     rw [Subgroup.mem_center_iff]
     intro y
     obtain ⟨x, rfl⟩ := e.surjective y
-    simpa only [map_mul] using congrArg e
+    simpa only [map_mul] using! congrArg e
       (Subgroup.mem_center_iff.mp (A.C_le_center hc) x)
   have hCnormal : C'.Normal := by
     constructor
     intro z hz y
     have hzc := hCcenter hz
-    simpa [Subgroup.mem_center_iff.mp hzc y, mul_assoc] using hz
+    simpa [Subgroup.mem_center_iff.mp hzc y, mul_assoc] using! hz
   letI : C'.Normal := hCnormal
   refine
     { C := C'
@@ -92,7 +93,7 @@ noncomputable def mapDomainEquiv
     apply MonoidHom.mem_ker.mpr
     have h := congrArg (fun f : G →* Q => f c) hpi
     simpa only [MonoidHom.comp_apply,
-      MonoidHom.mem_ker.mp (A.C_le_kernel hc)] using h
+      MonoidHom.mem_ker.mp (A.C_le_kernel hc)] using! h
   · exact (Nat.card_congr
       (A.C.equivMapOfInjective e.toMonoidHom e.injective).toEquiv).symm.trans
         A.C_card
@@ -149,7 +150,7 @@ noncomputable def ofTopKernel
       MonoidHom.mem_ker.mp (S.C_le_K c.property)
     have h := DFunLike.ext_iff.mp (hcompat (c : H)) n
     simpa only [MonoidHom.comp_apply, hc, map_one,
-      MulAut.one_apply, MulEquiv.coe_toMonoidHom] using h
+      MulAut.one_apply, MulEquiv.coe_toMonoidHom] using! h
   have hCcenter : C ≤ Subgroup.center (N ⋊[phi] H) := by
     intro z hz
     obtain ⟨c, hc, rfl⟩ := hz
@@ -162,13 +163,13 @@ noncomputable def ofTopKernel
       exact (congrArg (fun a : MulAut N => a x.left)
         (haction ⟨c, hc⟩)).symm
     · simpa only [SemidirectProduct.mul_right,
-        SemidirectProduct.right_inr] using
+        SemidirectProduct.right_inr] using!
           Subgroup.mem_center_iff.mp (S.C_le_center hc) x.right
   have hCnormal : C.Normal := by
     constructor
     intro z hz x
     have hzc := hCcenter hz
-    simpa [Subgroup.mem_center_iff.mp hzc x, mul_assoc] using hz
+    simpa [Subgroup.mem_center_iff.mp hzc x, mul_assoc] using! hz
   letI : C.Normal := hCnormal
   refine
     { C := C
@@ -182,7 +183,7 @@ noncomputable def ofTopKernel
     apply SemidirectProduct.ext
     · simp [i]
     · simpa only [SemidirectProduct.map_right,
-        SemidirectProduct.right_inr] using
+        SemidirectProduct.right_inr] using!
           MonoidHom.mem_ker.mp (S.C_le_K hc)
   · exact (Nat.card_congr
       (S.C.equivMapOfInjective i SemidirectProduct.inr_injective).toEquiv).symm.trans

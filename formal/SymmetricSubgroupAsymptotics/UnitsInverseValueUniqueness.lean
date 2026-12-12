@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Group.Units.Defs
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 namespace SymmetricSubgroupAsymptotics.UnitsInverseValueUniqueness
 

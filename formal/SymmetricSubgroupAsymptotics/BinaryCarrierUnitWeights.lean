@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierWordWeightMass
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWordWeightMass
+
+@[expose] public section
 
 /-! Unit weights count the literal original normal histories. They do not
 include action normalizers, orbit-profile factorials or owner weights.
 The complete normal multiplicity is bounded from the actual factor orders.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

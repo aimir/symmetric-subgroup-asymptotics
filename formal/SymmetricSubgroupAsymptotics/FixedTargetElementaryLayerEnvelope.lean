@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineBottomFibre
-import SymmetricSubgroupAsymptotics.OriginalKernelArbitraryNormalQuotient
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelToolkit
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineBottomFibre
+public import SymmetricSubgroupAsymptotics.OriginalKernelArbitraryNormalQuotient
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelToolkit
+
+@[expose] public section
 
 /-!
 # A complete fixed-target envelope across one elementary normal layer
@@ -14,6 +18,7 @@ after this retained-axis estimate gives one fixed target constant times
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -28,6 +33,7 @@ variable (E : OriginalKernelModuleChart π A)
 /-- The fixed constant left after summing the exact section module and
 cohomology factors over all literal normal axes. -/
 def elementaryLayerEnvelopeConstant : ℝ :=
+  letI : Fintype (Subgroup G) := Fintype.ofFinite _
   letI : Fintype {N : Subgroup G // N.Normal} :=
     Subtype.fintype Subgroup.Normal
   ∑ N : {N : Subgroup G // N.Normal},
@@ -123,6 +129,7 @@ theorem completeQuotientWeight_le_elementaryLayer
       elementaryLayerEnvelopeConstant p π A E *
         (p : ℝ) ^ ((Module.finrank (ZMod p) A : ℝ) * ((b : ℝ) / p)) *
         completeQuotientWeight (R := B) J := by
+  letI : Fintype (Subgroup G) := Fintype.ofFinite _
   letI : Fintype {N : Subgroup G // N.Normal} :=
     Subtype.fintype Subgroup.Normal
   unfold completeQuotientWeight completeQuotientCount

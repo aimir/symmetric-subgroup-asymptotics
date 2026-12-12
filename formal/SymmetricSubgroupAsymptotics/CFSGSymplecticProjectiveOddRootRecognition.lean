@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveUnipotent
-import SymmetricSubgroupAsymptotics.CFSGSymplecticOddRootRecognition
-import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveNaturalRootLines
-import SymmetricSubgroupAsymptotics.CFSGSylowCenterQuotients
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveUnipotent
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticOddRootRecognition
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveNaturalRootLines
+public import SymmetricSubgroupAsymptotics.CFSGSylowCenterQuotients
+
+@[expose] public section
 
 /-! Intrinsic odd-characteristic root-element recognition directly
 in the original projective C group. No automorphism of the projective
 quotient is assumed to lift to the elementary covering group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveOddRootRecognition

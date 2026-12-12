@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleTwistOperators
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDiagramIndices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleTwistOperators
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDiagramIndices
+
+@[expose] public section
 
 /-! Triality preserves the literal middle-coordinate grading, so its
 matrix-field twist commutes with the first-layer projection. In
@@ -32,7 +36,7 @@ theorem middleWeight_triality (i : GeckIndex) :
 
 private theorem middleWeight_triality_symm (i : GeckIndex) :
     middleWeight (trialityIndex.symm i) = middleWeight i := by
-  simpa only [Equiv.apply_symm_apply] using (middleWeight_triality (trialityIndex.symm i)).symm
+  simpa only [Equiv.apply_symm_apply] using! (middleWeight_triality (trialityIndex.symm i)).symm
 
 theorem matrixTwist_firstPart (K : Type) [Field K] (sigma : K ≃+* K) (M : Mat K) :
     matrixTwist K sigma (firstPart middleWeight M) =

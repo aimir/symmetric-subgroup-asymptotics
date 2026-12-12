@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckEvenOrderRefinement
-import SymmetricSubgroupAsymptotics.CFSGFFourModelEvenOrder
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckEvenOrderRefinement
+public import SymmetricSubgroupAsymptotics.CFSGFFourModelEvenOrder
+
+@[expose] public section
 
 /-! Removes precisely the original untwisted F4 branch. The remaining
 pinned twisted and other exceptional model obligations stay explicit. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction
@@ -35,7 +40,7 @@ theorem odd_order_solvable_of_cfsg_and_remaining_models_after_fFour
     (hCFSG : CFSG.CFSGClassification)
     (remaining : ∀(i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
       ¬IsMulCommutative i.Model→RemainingEvenOrderModelAfterFFour i→Even (Nat.card i.Model))
-    (G : Type) [Group G] [Finite G] (hG : Odd (Nat.card G)) : IsSolvable G := by
+    (G : Type) [Group G] [Finite G] (hG : Odd (Nat.card G)) : Group.IsSolvable G := by
   apply odd_order_solvable_of_cfsg_even_models hCFSG ?_ G hG
   intro i _ _ hn
   rcases evenOrder_model_or_remaining_after_fFour i hn with h|h

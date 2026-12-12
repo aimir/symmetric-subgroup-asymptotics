@@ -6,6 +6,7 @@ charts. Two displayed involutions generate it, and one involution has
 two point orbits, giving uniform binary permutation bound two. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

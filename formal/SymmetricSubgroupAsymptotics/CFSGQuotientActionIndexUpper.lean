@@ -1,9 +1,14 @@
-import Mathlib.GroupTheory.Index
+module
+
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! A moved point gives an actual proper subgroup of a quotient,
 with index at most the size of the original action set. Transitivity
 and faithfulness are unnecessary. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGQuotientActionIndexUpper
 variable {G Q X : Type*} [Group G] [Group Q] [Finite X] [MulAction G X]

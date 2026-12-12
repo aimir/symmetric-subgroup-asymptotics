@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryOriginalWideRow
-import SymmetricSubgroupAsymptotics.BinaryPairZeroCutFusion
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryOriginalWideRow
+public import SymmetricSubgroupAsymptotics.BinaryPairZeroCutFusion
+
+@[expose] public section
 
 /-!
 # Literal zero cuts in the complete original wide menu
@@ -11,6 +15,7 @@ No new action, representation, normalizer or cut-count hypothesis is used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -40,7 +45,6 @@ theorem prefix_eq (hpower : h = 2^(Nat.log 2 h)) (hlarge : 11 ≤ Nat.log 2 h) :
 theorem cost_eq : (entry h i p N).cost = p.chosenFrame.zeroCutLiftConstant N.1 := by
   simp only [entry, BinaryOriginalMenuEntry.cost, BinaryPairFrame.centralCutCost,
     BinaryPairFrame.zeroCutLiftConstant, BinaryPairFrame.zeroCutModule, Nat.cast_mul]
-  rfl
 
 theorem capacity_eq : (entry h i p N).capacity = p.chosenFrame.zeroCutCapacity N.1 := rfl
 

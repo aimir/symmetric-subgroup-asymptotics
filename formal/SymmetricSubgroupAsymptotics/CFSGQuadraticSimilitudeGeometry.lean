@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarFieldCoherence
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarFieldCoherence
+
+@[expose] public section
 
 /-! Genuine quadratic similitudes act on literal Q-singular points and
 planes. Their zero loci and polar orthogonality are transported with an
 actual nonzero multiplier, retaining characteristic-two quadratic data.
 Postcomposition transports actual semilinear representatives as well. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGQuadraticSimilitudeGeometry
 open CFSGOrthogonalDIndexQuadraticSubspacePoints

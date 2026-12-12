@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticForm
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticForm
+
+@[expose] public section
 
 /-! The actual quadratic D action preserves its polar pairing and
 therefore the paired bivector root operators. This is a direct

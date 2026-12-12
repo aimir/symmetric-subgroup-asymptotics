@@ -29,6 +29,7 @@ Thus the importer does not hide the universal lift behind an unexplained
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -162,7 +163,7 @@ noncomputable def paddedTwoPointNumerics
     (fun _ _ => le_rfl) (fun _ _ => le_rfl)
     (by
       rintro w ⟨_, rfl⟩
-      simpa using hmargin)
+      simpa using! hmargin)
   let j : ι (2 * s) := ⟨(), rfl⟩
   let v := paddedComparatorDegree preE7CharacterRho 2 (2 * s)
   let delta := paddedComparatorDelta preE7CharacterRho 0 2 (2 * s)
@@ -187,9 +188,9 @@ noncomputable def paddedTwoPointNumerics
       degree_lower := hP.degree_lower (2 * s) j
       degree_width := hP.degree_width (2 * s) j
       cold_slope := by
-        simpa [cutoff, v, delta] using hP.cold_slope (2 * s) j
+        simpa [cutoff, v, delta] using! hP.cold_slope (2 * s) j
       cold_gap := by
-        simpa [cutoff, v, delta] using hP.cold_gap (2 * s) j
+        simpa [cutoff, v, delta] using! hP.cold_gap (2 * s) j
       tail_gap := le_rfl }
 
 /-- Install all original-normal relative envelopes as one ordinary
@@ -210,12 +211,12 @@ noncomputable def comparatorCertificate
   cutoff := M.cutoff
   alpha := M.alpha
   theta := preE7CharacterWindow (2 * s)
-  alpha_eq := by simpa using M.alpha_eq
+  alpha_eq := by simpa using! M.alpha_eq
   coefficient_nonneg := fun _ _ => le_rfl
   tail_nonneg := fun _ N => D.tailCoefficient_nonneg N
   broad_axis_envelope := by
     intro b N J
-    simpa using D.broad_axis_envelope b hs N J
+    simpa using! D.broad_axis_envelope b hs N J
 
 /-- The sum of finitely many target constants is automatically a polynomial
 bounded-width tail (degree zero).  No false normalization of those constants

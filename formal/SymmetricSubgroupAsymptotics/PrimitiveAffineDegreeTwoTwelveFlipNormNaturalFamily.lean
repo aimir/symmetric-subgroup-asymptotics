@@ -8,6 +8,7 @@ are explicitly weaker cap-two bounds for a flexible capacity package.
 The original row27 action also inherits cap two from the row6 subtuple. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveFlipNormNaturalFamily

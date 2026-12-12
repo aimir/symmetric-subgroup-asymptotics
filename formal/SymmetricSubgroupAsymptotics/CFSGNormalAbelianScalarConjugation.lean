@@ -9,6 +9,8 @@ an abelian normal restriction. The kernel ideal is preserved because
 the group-algebra action is intertwined by the original linear operator. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra IsMulCommutative
 
@@ -36,7 +38,7 @@ def algebraConjugation (g : G) : k[H] ≃ₐ[k] k[H] :=
 
 theorem algebraConjugation_one :
     (algebraConjugation (k := k) H 1).toAlgHom = AlgHom.id k k[H] := by
-  apply MonoidAlgebra.algHom_ext
+  refine MonoidAlgebra.algHom_ext ?_ (Subsingleton.elim _ _)
   intro a
   change MonoidAlgebra.domCongr k k (MulAut.conjNormal (1 : G))
     (MonoidAlgebra.single a 1) = MonoidAlgebra.single a 1
@@ -46,7 +48,7 @@ theorem algebraConjugation_one :
 theorem algebraConjugation_mul (g h : G) :
     (algebraConjugation (k := k) H (g * h)).toAlgHom =
       (algebraConjugation (k := k) H g).toAlgHom.comp (algebraConjugation (k := k) H h).toAlgHom := by
-  apply MonoidAlgebra.algHom_ext
+  refine MonoidAlgebra.algHom_ext ?_ (Subsingleton.elim _ _)
   intro a
   change MonoidAlgebra.domCongr k k (MulAut.conjNormal (g * h))
     (MonoidAlgebra.single a 1) =
@@ -60,7 +62,7 @@ theorem representation_conjugation (g : G) :
     (restriction rho H).asAlgebraHom.comp (algebraConjugation (k := k) H g).toAlgHom =
       ((operatorHom rho g).conjAlgEquiv k).toAlgHom.comp
         (restriction rho H).asAlgebraHom := by
-  apply MonoidAlgebra.algHom_ext
+  refine MonoidAlgebra.algHom_ext ?_ (Subsingleton.elim _ _)
   intro a
   apply LinearMap.ext
   intro v

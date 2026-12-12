@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualOrderedSubdirectTransport
 /-! Exact Hall fibre transport along the actual physical reordering.
 The target, including its one global marker, is unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualHallSourceTransport
 

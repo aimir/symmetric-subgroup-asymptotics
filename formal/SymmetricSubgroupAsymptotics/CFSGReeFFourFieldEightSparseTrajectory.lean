@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourNormCertificateSparseWords
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightKrylovFirstStep
-import SymmetricSubgroupAsymptotics.SelectedFiniteFunctionTrajectory
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourNormCertificateSparseWords
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightKrylovFirstStep
+public import SymmetricSubgroupAsymptotics.SelectedFiniteFunctionTrajectory
+
+@[expose] public section
 
 /-! The checked intermediate root steps certify the actual ordered
 linear word. This helper is applied to the literal selected first
 trajectory here; later trajectories use the same proof. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightSparseTrajectory
@@ -46,6 +51,6 @@ theorem first_word_action :
     wordEnd Element (RingHom.id Element) selectedLetters (vectors 0) = vectors 1 := by
   have h := wordEnd_eq_last CFSGReeFFourFieldEightKrylovFirstStep.stages
     (fun i => funext (step_certificate i))
-  simpa only [stage_initial, stage_final] using h
+  simpa only [stage_initial, stage_final] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightSparseTrajectory

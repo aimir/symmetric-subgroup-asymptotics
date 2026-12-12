@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.ExceptionalGaussianBound
+module
+
+public import SymmetricSubgroupAsymptotics.ExceptionalGaussianBound
+
+@[expose] public section
 
 /-! The two-column Gaussian sum for C2^r × C4^a, in the annihilator
 index used by the exact lift theorem. This file proves the numerical
 bound; the identification with actual subgroups is a separate theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

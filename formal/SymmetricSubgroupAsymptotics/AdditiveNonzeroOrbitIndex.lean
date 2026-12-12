@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.SubgroupInvariantSetOrbitIndex
-import Mathlib.Algebra.Group.Action.End
-import Mathlib.Data.Fintype.Card
-import Mathlib.Tactic.Linarith
+module
+
+public import SymmetricSubgroupAsymptotics.SubgroupInvariantSetOrbitIndex
+public import Mathlib.Algebra.Group.Action.End
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! A nonzero additive subgroup, invariant under an actual subgroup of
 an automorphism group transitive on nonzero vectors, controls that SAME

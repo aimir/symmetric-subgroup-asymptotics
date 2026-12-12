@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.FiniteCyclicNormalizerCardBound
 /-! Exact divisibility for the actual normalizer conjugation homomorphism.
 This retains prime valuations, unlike a mere normalizer order inequality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

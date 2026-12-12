@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPointStars
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPlaneActionFaithful
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPointStars
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPlaneActionFaithful
+
+@[expose] public section
 
 /-! A coherent faithful action of the SAME original twisted-D model's
 automorphism group on all actual fixed-field singular points. The action
 is reconstructed from intrinsic root subgroups, with no projective-
 automorphism lift or polar-action hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDPointAction

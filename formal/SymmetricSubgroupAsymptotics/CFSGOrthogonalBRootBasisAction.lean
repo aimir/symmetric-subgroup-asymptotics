@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreMatrices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreMatrices
+
+@[expose] public section
 
 /-! Basis propagation for the original natural type-B root matrices.
 The terminal short root has its genuine factors two and minus one. -/

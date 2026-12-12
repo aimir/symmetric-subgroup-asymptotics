@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.BinaryPlaneWreathActualOddKernelStructure
-import SymmetricSubgroupAsymptotics.RankOneCubicSylowCentralizer
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPlaneWreathActualOddKernelStructure
+public import SymmetricSubgroupAsymptotics.RankOneCubicSylowCentralizer
+
+@[expose] public section
 
 /-! A generator of the ACTUAL rank-one odd kernel is nontrivial on every
 local plane. This claim is deliberately restricted to a single cubic line. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -36,13 +41,13 @@ theorem local_nontrivial
       (generator C e).property))
     have he := congrArg e hgen
     have hn : cubicGenerator≠1 := by decide +kernel
-    exact hn (by simpa only [generator,MulEquiv.apply_symm_apply,map_one] using he)
+    exact hn (by simpa only [generator,MulEquiv.apply_symm_apply,map_one] using! he)
   obtain ⟨g,hg⟩ := all_local_nontrivial C hO htrans i
   obtain ⟨n,hn⟩ := (by decide +kernel : ∀ z : Cubic,
     ∃ n : Fin 3, cubicGenerator^n.val=z) (e g)
   have hword : g=(generator C e)^n.val := by
     apply e.injective
-    simpa only [generator,map_pow,MulEquiv.apply_symm_apply] using hn.symm
+    simpa only [generator,map_pow,MulEquiv.apply_symm_apply] using! hn.symm
   intro hz
   apply hg
   rw [hword,map_pow,hz,one_pow]

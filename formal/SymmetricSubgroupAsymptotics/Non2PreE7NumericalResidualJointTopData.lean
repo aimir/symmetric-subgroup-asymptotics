@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7NumericalEarlierPackage
-import SymmetricSubgroupAsymptotics.FusionCarrierWeightedIncidence
-import SymmetricSubgroupAsymptotics.FusionCarrierYonedaTopFamily
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7NumericalEarlierPackage
+public import SymmetricSubgroupAsymptotics.FusionCarrierWeightedIncidence
+public import SymmetricSubgroupAsymptotics.FusionCarrierYonedaTopFamily
+
+@[expose] public section
 
 /-!
 # Numerical residual joint-top data
@@ -11,6 +15,7 @@ pointwise numerical exceptional catalogue or its older T1 closure.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

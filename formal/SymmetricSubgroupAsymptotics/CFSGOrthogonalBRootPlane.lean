@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBHighestRootCoordinates
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.Span.Defs
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBHighestRootCoordinates
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.Span.Defs
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! The literal displacement image of a nonidentity B highest root is
 the original positive two-plane. This labels planes, not vector points. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

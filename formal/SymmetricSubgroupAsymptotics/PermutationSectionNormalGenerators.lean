@@ -16,6 +16,7 @@ the literal top section is retained explicitly.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -34,7 +35,7 @@ theorem genRank_le_of_surjective
   have hT : Subgroup.closure (T : Set B) = ⊤ := by
     have hmap := congrArg (Subgroup.map f) hS
     simpa only [T, Finset.coe_image, MonoidHom.map_closure,
-      Subgroup.map_top_of_surjective f hf] using hmap
+      Subgroup.map_top_of_surjective f hf] using! hmap
   calc
     genRank B ≤ T.card := genRank_le hT
     _ ≤ S.card := Finset.card_image_le

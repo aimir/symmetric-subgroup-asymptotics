@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSimilitudeCardinality
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSimilitudeCardinality
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! Scalar linear maps are exactly the kernel of the actual similitude
 point action. Cancelling this literal kernel yields the projective
 similitude order, without counting the larger projective linear group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped LinearAlgebra.Projectivization
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticSimilitudeGroup
@@ -73,7 +78,7 @@ theorem scalarToKernel_bijective (n : ℕ) (hn : 0 < n) :
       z.val.val (Pi.single (Sum.inl (⟨0, hn⟩ : Fin n)) 1) (Sum.inl (⟨0, hn⟩ : Fin n))) he
     change ((c : K) • Pi.single (Sum.inl (⟨0, hn⟩ : Fin n)) 1) (Sum.inl (⟨0, hn⟩ : Fin n)) =
       ((d : K) • Pi.single (Sum.inl (⟨0, hn⟩ : Fin n)) 1) (Sum.inl (⟨0, hn⟩ : Fin n)) at hh
-    simpa only [Pi.smul_apply, smul_eq_mul, Pi.single_eq_same, mul_one] using hh
+    simpa only [Pi.smul_apply, smul_eq_mul, Pi.single_eq_same, mul_one] using! hh
   · intro g
     obtain ⟨c, hc⟩ := exists_scalar_of_mem_ker n hn g.val g.property
     exact ⟨c, Subtype.ext hc⟩

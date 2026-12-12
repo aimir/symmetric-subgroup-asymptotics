@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.LargePrimePermutationClassFourthBound
 /-! The actual ternary permutation class bound by a prime-index original
 block quotient and its commuting-pair estimate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TernaryPermutationClassFourthBound
 open PermutationCharacterRankSplit PrimeCyclePointBlocks
@@ -56,7 +59,7 @@ private theorem transitive_step
     (MulAction.stabilizer G x₀) ⊤ le_top
   have hdegree : Nat.card X = 3^s.length := by
     simpa only [Subgroup.relIndex_top_right,
-      MulAction.index_stabilizer_of_transitive G x₀] using s.relIndex
+      MulAction.index_stabilizer_of_transitive G x₀] using! s.relIndex
   have hk : 1 < s.length := by
     by_contra h
     have hp := Nat.pow_le_pow_right (by decide : 0 < 3) (by omega : s.length ≤ 1)
@@ -67,7 +70,7 @@ private theorem transitive_step
   let m := 3^r
   have hr : 1 ≤ r := by dsimp [r]; omega
   have hdegree' : Nat.card X = 3^(r+1) := by
-    simpa only [show r+1=s.length by dsimp [r]; omega] using hdegree
+    simpa only [show r+1=s.length by dsimp [r]; omega] using! hdegree
   have hdeg : Nat.card X = 3*m := by rw [hdegree',pow_succ]; dsimp [m]; ring
   have hm : 3 ≤ m := by
     dsimp [m]
@@ -80,15 +83,15 @@ private theorem transitive_step
   let S := selected D
   have hS : Nat.card S=m := selected_card D
   have hC : Nat.card ↥(Sᶜ)=2*m := by
-    simpa only [show 3-1=2 by decide] using complement_card D hdegree'
+    simpa only [show 3-1=2 by decide] using! complement_card D hdegree'
   let N := Kernel S
   let H := Image S
   letI : FaithfulSMul N ↥(Sᶜ) := kernel_complement_faithful S
   have hN : Nat.card (ConjClasses N)^4 ≤ 5^(2*m) := by
-    simpa only [hC] using ih N ↥(Sᶜ) (kernel_isPGroup S 3 (hG.to_subgroup K))
+    simpa only [hC] using! ih N ↥(Sᶜ) (kernel_isPGroup S 3 (hG.to_subgroup K))
       (by rw [hC,hdeg]; omega)
   have hH : Nat.card (ConjClasses H)^4 ≤ 5^m := by
-    simpa only [hS] using ih H S (image_isPGroup S 3 (hG.to_subgroup K))
+    simpa only [hS] using! ih H S (image_isPGroup S 3 (hG.to_subgroup K))
       (by rw [hS,hdeg]; omega)
   let A := Nat.card (ConjClasses N) * Nat.card (ConjClasses H)
   have hA : A^4 ≤ 5^Nat.card X := by
@@ -100,7 +103,7 @@ private theorem transitive_step
   have hv : 2*v+1=m := ternary_factorial_valuation r
   have hvpos : 1 ≤ v := by omega
   have horder : Nat.card H ≤ 3^v := by
-    simpa only [hS] using sylow_order_bound H S (image_isPGroup S 3 (hG.to_subgroup K))
+    simpa only [hS] using! sylow_order_bound H S (image_isPGroup S 3 (hG.to_subgroup K))
   have hfour : 4 ≤ 3^(v+1) := by
     have he := Nat.pow_le_pow_right (by decide : 0 < 3) (by omega : 2 ≤ v+1)
     norm_num at he

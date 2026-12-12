@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.MarkedC4BoundedWordAssembly
-import SymmetricSubgroupAsymptotics.MarkedC4PublishedEncodingReduction
-import SymmetricSubgroupAsymptotics.MarkedC4PublishedBoundedWordReduction
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4BoundedWordAssembly
+public import SymmetricSubgroupAsymptotics.MarkedC4PublishedEncodingReduction
+public import SymmetricSubgroupAsymptotics.MarkedC4PublishedBoundedWordReduction
+
+@[expose] public section
 
 /-!
 # Assembly of the RDT structural inputs into the global marked moment
@@ -28,6 +32,7 @@ calculation and exports the exact proposition consumed by F20.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -60,7 +65,7 @@ theorem boundedWord_errorBound (C : ℕ) :
     MarkedMomentErrorBound (D.boundedWordCount C)
       (boundedWordError (D.boundedWordCases C).A) := by
   intro b r
-  simpa only [boundedWordError] using
+  simpa only [boundedWordError] using!
     (D.boundedWordCases C).count_le_explicit b r
 
 /-- A fixed cutoff has the marked quadratic with a uniform negligible error.

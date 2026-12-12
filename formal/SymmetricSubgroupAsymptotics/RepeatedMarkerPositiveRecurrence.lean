@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.RepeatedMarkerPositiveFamily
-import SymmetricSubgroupAsymptotics.MarkerDegreeForwardRow
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedMarkerPositiveFamily
+public import SymmetricSubgroupAsymptotics.MarkerDegreeForwardRow
+
+@[expose] public section
 
 /-!
 # The actual positive-defect marker family in the ordinary recurrence
@@ -13,6 +17,7 @@ in the separate corollaries below.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical

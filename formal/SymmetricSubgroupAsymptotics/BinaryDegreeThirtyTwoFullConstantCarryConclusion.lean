@@ -14,6 +14,8 @@ factors in the full abelianization. -/
 set_option autoImplicit false
 set_option Elab.async false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped commutatorElement Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -40,11 +42,11 @@ theorem fullconstant_case_genRank_ten
   have hcontains := (F.fullconstant_normal_contains_kernel_and_index_two E hU
     hzero hH hK N hS hB hindex hcomm).1
   have hInf : N ⊓ F.top.ker = F.top.ker := inf_eq_right.mpr hcontains
-  have hBwhole : MarkedC4.normalGen F.top.ker = 4 := by simpa only [hInf] using hB
+  have hBwhole : MarkedC4.normalGen F.top.ker = 4 := by simpa only [hInf] using! hB
   have hSwhole : (E.originalCoordinateSubrepresentation
       (F.axisNaturalSubrepresentation F.top.ker)).toSubmodule =
         BinarySplitRegular46FullConstantStabilizer.state.space := by
-    simpa only [hInf] using hS
+    simpa only [hInf] using! hS
   have hAb := F.fullconstant_normal_abelianization_card E hU hzero hH hK N
     hS hB hindex hcomm hN
   letI : MulAction.IsPretransitive F.top.range (Fin 16) := F.top_pretransitive

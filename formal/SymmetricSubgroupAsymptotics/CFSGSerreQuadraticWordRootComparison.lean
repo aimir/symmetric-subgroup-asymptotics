@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticWordRootTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticWordRootTransport
+
+@[expose] public section
 
 /-! Exact comparison of two literal Weyl-word root parametrizations.
 Rational coefficient-line equality gives the parameter change, and an

@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.FiniteGeneratorEquivWordCertificate
 /-! Selected literal low adjunctions lie in the SAME regularE8 normalizer.
 Only bidirectional conjugation words enter the proof; low orders do not. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.S8Seed3LowNormalizerChunk2

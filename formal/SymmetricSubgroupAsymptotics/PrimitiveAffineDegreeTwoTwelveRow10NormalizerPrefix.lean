@@ -11,6 +11,7 @@ quotient of every row-10 realization.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveRow10NormalizerPrefix
@@ -40,7 +41,7 @@ theorem literalTopCertificate :
     obtain ⟨g, rfl⟩ := modelEquiv.surjective t
     have hg : g ^ 3 = 1 := by
       apply modelEquiv.injective
-      simpa only [map_pow, map_one] using ht
+      simpa only [map_pow, map_one] using! ht
     have hgne : g ≠ 1 := by
       intro h
       exact htne ((congrArg modelEquiv h).trans modelEquiv.map_one)

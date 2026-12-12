@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.MarkerNormalizedKernel
-import SymmetricSubgroupAsymptotics.RepeatedMarkerProfileSmall
+module
+
+public import SymmetricSubgroupAsymptotics.MarkerNormalizedKernel
+public import SymmetricSubgroupAsymptotics.RepeatedMarkerProfileSmall
+
+@[expose] public section
 
 /-!
 # Exact zero-defect marker weights
@@ -12,6 +16,7 @@ or odd error transfer is asserted here.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 attribute [local instance] Fintype.ofFinite

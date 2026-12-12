@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.DegreeTwelveImprimitiveBlockReductionWithout
 /-! The original12-point top geometries on the actual imprimitive branch.
 Primitive degree12 is deliberately retained for its semisimple owner. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -44,7 +45,7 @@ theorem degreeTwelve_high_imprimitive_top_geometry_without_catalogue
   let T := originalNormalRange D.topMap N
   have hTRank : Module.finrank (ZMod 3)
       (primeRelativeCharacters 3 T) = 1 := by
-    simpa only [T] using ht
+    simpa only [T] using! ht
   refine ⟨ω₀, D, c, ?_, hv, ht, hd⟩
   rcases horient with h34 | h43
   · exact Or.inl ⟨h34.1, h34.2,

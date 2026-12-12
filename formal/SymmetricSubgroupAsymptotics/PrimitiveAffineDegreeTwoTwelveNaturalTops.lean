@@ -15,6 +15,7 @@ enumerating either permutation group.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -45,7 +46,7 @@ theorem row300_eq_alternating : Row300Top = alternatingGroup (Fin 12) := by
     have hrotate : row300Generators 0 * Equiv.swap (10 : Fin 12) 11 =
         finRotate 12 := by decide +kernel
     rw [hrotate]
-    simpa only [show finRotate 12 (10 : Fin 12) = 11 from rfl] using
+    simpa only [show finRotate 12 (10 : Fin 12) = 11 from rfl] using!
       Equiv.Perm.closure_cycle_adjacent_swap
         (isCycle_finRotate_of_le (by decide))
         (support_finRotate_of_le (by decide)) (10 : Fin 12)
@@ -70,7 +71,7 @@ theorem row301_eq_top : Row301Top = (⊤ : Subgroup (Equiv.Perm (Fin 12))) := by
       · exact ⟨1, h1⟩
   change Subgroup.closure (Set.range row301Generators) = _
   rw [hrange]
-  simpa only [finRotate_apply_zero] using
+  simpa only [finRotate_apply_zero] using!
     Equiv.Perm.closure_cycle_adjacent_swap
       (isCycle_finRotate_of_le (by decide))
       (support_finRotate_of_le (by decide)) (0 : Fin 12)

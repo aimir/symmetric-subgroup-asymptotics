@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.OriginalAffineBlockCharacteristicHead
-import SymmetricSubgroupAsymptotics.PrimitiveAffineComplementDefiningValuation
-import SymmetricSubgroupAsymptotics.CharacteristicChiefOrderProductBound
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalAffineBlockCharacteristicHead
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineComplementDefiningValuation
+public import SymmetricSubgroupAsymptotics.CharacteristicChiefOrderProductBound
+
+@[expose] public section
 
 /-! A characteristic-sensitive ordinary cost on the SAME original
 binary affine block action. The translation head is separated before
@@ -9,6 +13,7 @@ cost is controlled by the complement order, not the full affine order.
 No generator estimate for the top, Tracey input, or local census is used.
 The only degree specialization is the literal top degree `2^e`. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineCharacteristicCost
 open OriginalAffineBlockCharacteristicHead
@@ -56,7 +61,7 @@ theorem tail_other_cost_le {c : ℕ}
   have hlog' : Real.logb 2 (Nat.card (block.Component ⧸ P.V) : ℝ) ≤
       (translationDimension J block P : ℝ)^2 := by
     simpa only [Real.logb_pow, Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),
-      mul_one, Nat.cast_pow] using hlog
+      mul_one, Nat.cast_pow] using! hlog
   exact hh.trans hlog'
 
 private theorem triangular_cast (d : ℕ) :
@@ -66,7 +71,7 @@ private theorem triangular_cast (d : ℕ) :
     calc
       d + d*(d-1)/2 = d*(d-1)/2+d := Nat.add_comm _ _
       _ = (d+1)*d/2 := by
-        simpa only [Finset.sum_range_id, Nat.add_sub_cancel] using hs.symm
+        simpa only [Finset.sum_range_id, Nat.add_sub_cancel] using! hs.symm
       _ = d*(d+1)/2 := by rw [Nat.mul_comm (d+1) d]
   calc
     _ = ((d+d*(d-1)/2 : ℕ) : ℝ) := (Nat.cast_add _ _).symm

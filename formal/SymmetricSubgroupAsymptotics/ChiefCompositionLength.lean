@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.AbelianCompositionWeights
-import SymmetricSubgroupAsymptotics.SubgroupSeriesValuation
+module
+
+public import SymmetricSubgroupAsymptotics.AbelianCompositionWeights
+public import SymmetricSubgroupAsymptotics.SubgroupSeriesValuation
+
+@[expose] public section
 
 /-! An actual chief chain's ternary weight is bounded by the length of
 an actual composition refinement. This comparison needs no invariance

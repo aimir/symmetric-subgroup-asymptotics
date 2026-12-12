@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualWholeWordNormalization
 menus. The source may have vertical marks. The marker remains one group;
 all quotient factors retain their separately supplied original degrees. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualWholeWordPackets
@@ -78,7 +79,7 @@ theorem card_menu_le (K : ℕ) (hK : ∀ i,Nat.card (F i)≤K) : Nat.card (Menu 
       have hsub := Nat.card_le_card_of_injective
         (fun N : {N : Subgroup (F i) // N.Normal} => N.val) Subtype.val_injective
       have hmenu : Nat.card (Subgroup (F i))≤2^K := by
-        simpa only [Nat.card_eq_fintype_card] using
+        simpa only [Nat.card_eq_fintype_card] using!
           ActualQuotientTableauMenus.subgroup_menu_le F K hK i
       exact hsub.trans hmenu
     _=(2^K)^t := by simp only [Finset.prod_const,Finset.card_univ,Fintype.card_fin]

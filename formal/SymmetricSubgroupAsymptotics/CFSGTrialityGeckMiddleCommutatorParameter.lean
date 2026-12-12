@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleAllCommutators
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleScalarPairing
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleHighestSecondLayer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleAllCommutators
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleScalarPairing
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleHighestSecondLayer
+
+@[expose] public section
 
 /-! The actual D4 middle-radical commutator is the highest-root word
 with parameter equal to the proved scalar pairing of its first layers.
 This raw identity works in every characteristic and assumes no fixedness. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -40,7 +45,7 @@ theorem middle_pairing_commutator (K : Type) [Field K] (u v : middleRadical K)
     (middle_le_strict K u.property) (middle_le_strict K v.property)
   have hproject : P (u.val*v.val*u.val⁻¹*v.val⁻¹) =
       P (selectedRootElement A hd hs hp ho K (longRoot 2) t) := by
-    simpa only [commutatorElement_def] using congrArg P ht.symm
+    simpa only [commutatorElement_def] using! congrArg P ht.symm
   have htop : P (selectedRootElement A hd hs hp ho K (longRoot 2) t) =
       t • selectedFieldCoefficient A hd hs hp ho K (longRoot 2) := highest_secondLayer K t
   have hbr := h2.symm.trans (hproject.trans htop)

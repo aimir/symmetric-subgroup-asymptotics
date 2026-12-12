@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.BinaryFourCanonicalBottomAugmentationMaps
 as the proper-nonbottom quotient source. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryFourBlockAugmentation

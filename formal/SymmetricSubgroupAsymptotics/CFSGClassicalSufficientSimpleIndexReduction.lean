@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDFourOuterCardinality
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDFourSufficientSimpleIndex
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDHigherRankSimpleIndexReduction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDFourOuterCardinality
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDFourSufficientSimpleIndex
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDHigherRankSimpleIndexReduction
+
+@[expose] public section
 
 /-! The sufficient internal simple-index boundary is proved for ALL
 original untwisted classical models, including D4 in every characteristic.
@@ -9,6 +13,7 @@ six only where the checked primitive consumers permit it. Other original
 models remain explicit; neither the stronger published theorem nor the
 whole CFSG-only T1 theorem is asserted here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction
 open PrimitiveSocleRawStructure
@@ -63,7 +68,7 @@ theorem sufficientSimpleIndexBounds_of_mulEquiv {G H : Type} [Group G] [Group H]
       SufficientOuterOrderBudget ell (Nat.card (Outer G)) := by
   intro ell hell
   have h := hH ell (leastProperIndex_of_mulEquiv e ell hell)
-  simpa only [Nat.card_congr e.toEquiv,outer_card_congr e] using h
+  simpa only [Nat.card_congr e.toEquiv,outer_card_congr e] using! h
 
 theorem sufficientSimpleIndexBounds_of_cfsg_and_remaining_nonclassical_models
     (hCFSG : CFSG.CFSGClassification)

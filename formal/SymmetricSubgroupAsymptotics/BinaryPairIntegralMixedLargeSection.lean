@@ -6,6 +6,8 @@ nontrivial actual top image. The denominator is the full integral
 commutator intersection, with no reduction modulo two. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped commutatorElement
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -30,13 +32,13 @@ theorem sectionTop_trivial_on_normal_of_commutator_intersection_le
       rw [Subgroup.commutator_comm] at hc0
       change (k : U)⁻¹ * e * (k : U) * e⁻¹ ∈ ⁅E, (⊤ : Subgroup U)⁆ at hc0
       change (k : U)⁻¹ * (e * (k : U) * e⁻¹) ∈ ⁅E, (⊤ : Subgroup U)⁆
-      simpa only [mul_assoc] using hc0
+      simpa only [mul_assoc] using! hc0
     have hd : d ∈ (F.sectionMap L).ker := by
       rw [F.sectionMap_ker L]
       exact hcut ⟨hc, d.property⟩
     have hd1 : F.sectionMap L (k⁻¹ * MulAut.conjNormal e k) = 1 := hd
     symm
-    simpa only [map_mul, map_inv, inv_mul_eq_one] using hd1
+    simpa only [map_mul, map_inv, inv_mul_eq_one] using! hd1
   apply DFunLike.ext
   intro v
   obtain ⟨k, hk⟩ := F.sectionMap_surjective L (Multiplicative.ofAdd v)
@@ -57,7 +59,7 @@ theorem normal_le_kernel_of_large_section_and_commutator_cut
   intro e he
   have ht : F.top.rangeRestrict e = 1 := by
     apply F.sectionTop_injective_of_large L hU i hlarge
-    simpa only [map_one] using
+    simpa only [map_one] using!
       F.sectionTop_trivial_on_normal_of_commutator_intersection_le E L hcut e he
   exact congrArg Subtype.val ht
 

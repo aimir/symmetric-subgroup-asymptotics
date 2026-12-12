@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.ActualWreathSixOrderChooseCost
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathSixOrderChooseCost
+
+@[expose] public section
 
 /-! Arbitrary actual primary divisors on the SAME order-six chief trace.
 This extends the existing binary presentation of the cost to every
 prime, retaining a fixed cost proof for later simultaneous estimates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ActualWreathSixOrderDivisorCost
 open ActualWreathChiefWeightedPrimeBudget ActualWreathChooseDivisorCapacity

@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoLongTorusAction
-import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalProjectiveModel
-import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoLongTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalProjectiveModel
+public import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+
+@[expose] public section
 
 /-! The original pinned simple G2 model has proper-subgroup index at
 least the field cardinality. The actual long-node torus conjugates all
 nonzero parameters of the short root, so Burnside's orbit identity pays
 the entire field size in every nontrivial coset action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoPermutationDegree
@@ -28,7 +33,7 @@ theorem original_torus_edge (t : Kˣ) (a : K) :
       originalShortHom K hcard (Multiplicative.ofAdd a) *
       (naturalEquivOriginal K hcard (longTorus t))⁻¹ =
     originalShortHom K hcard (Multiplicative.ofAdd (a*(t⁻¹ : Kˣ))) := by
-  simpa only [map_mul, map_inv] using
+  simpa only [map_mul, map_inv] using!
     congrArg (naturalEquivOriginal K hcard) (longTorus_short_root t a)
 
 theorem field_card_le_of_root_movement {X : Type*} [Finite X]
@@ -51,7 +56,7 @@ theorem field_card_le_of_root_movement {X : Type*} [Finite X]
     have ht : (1 : K)*(t⁻¹ : Kˣ) = a.toAdd := by
       simp only [t, inv_inv, Units.val_mk0, one_mul]
     rw [ht] at he
-    simpa only [MulAction.fixedBy, MulAction.compHom_smul_def] using he.symm
+    simpa only [MulAction.fixedBy, MulAction.compHom_smul_def] using! he.symm
   · obtain ⟨x,hx⟩ := hmove
     exact ⟨Multiplicative.ofAdd 1,x,hx⟩
 

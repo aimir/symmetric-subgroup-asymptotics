@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSoclePointStabilizerCoordinates
-import SymmetricSubgroupAsymptotics.PrimitiveSocleInvariantColor
-import SymmetricSubgroupAsymptotics.PrimitiveStabilizerInvariantInterval
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSoclePointStabilizerCoordinates
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleInvariantColor
+public import SymmetricSubgroupAsymptotics.PrimitiveStabilizerInvariantInterval
+
+@[expose] public section
 
 /-! The exact two degree forms for an actual homogeneous minimal normal
 subgroup of a faithful primitive action. The original point stabilizer is
 used throughout; diagonal correlations are never discarded. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleONanScottHelpers
@@ -18,7 +23,7 @@ theorem mem_pointStabilizerCoordinates
   · rintro ⟨u,hu,he⟩
     change e u=z at he
     have hu' : e.symm z=u := by rw [←he,e.symm_apply_apply]
-    simpa only [hu'] using hu
+    simpa only [hu'] using! hu
   · intro hz
     exact ⟨e.symm z,hz,e.apply_symm_apply z⟩
 
@@ -40,7 +45,7 @@ theorem coordinateConjugation_preserves_stabilizer
   constructor
   · intro h
     have hh := congrArg (fun y : X => p⁻¹ • y) h
-    simpa only [inv_smul_smul,hpi] using hh
+    simpa only [inv_smul_smul,hpi] using! hh
   · intro h
     rw [h,hp']
 
@@ -71,7 +76,7 @@ theorem proper_projectionClosure_eq_stabilizer
     have h := projectionClosure_automorphism hT K
       (coordinateConjugation E k e p) hK hu
     change e (MulAut.conjNormal p (e.symm (e u)))∈projectionClosure K at h
-    simpa only [e.symm_apply_apply] using h
+    simpa only [e.symm_apply_apply] using! h
   have hCne : C≠E := by
     intro hC
     apply hproper
@@ -81,7 +86,7 @@ theorem proper_projectionClosure_eq_stabilizer
     obtain ⟨u,hu,he⟩ := hz
     have heq : u=e.symm z := Subtype.ext he
     change e u∈projectionClosure K at hu
-    simpa only [heq,e.apply_symm_apply] using hu
+    simpa only [heq,e.apply_symm_apply] using! hu
   have hC : C=E⊓MulAction.stabilizer G x :=
     (primitive_stabilizer_interval x E C hCE hcap hnorm).resolve_right hCne
   apply le_antisymm _ (le_projectionClosure K)
@@ -90,7 +95,7 @@ theorem proper_projectionClosure_eq_stabilizer
   have hm : ((e.symm z : E) : G)∈C := by
     refine ⟨e.symm z,?_,rfl⟩
     change e (e.symm z)∈projectionClosure K
-    simpa only [e.apply_symm_apply] using hz
+    simpa only [e.apply_symm_apply] using! hz
   rw [hC] at hm
   exact hm.2
 
@@ -125,7 +130,7 @@ theorem minimalNormal_pointStabilizer_degree_forms
       apply top_unique
       intro t _
       have hm : Pi.mulSingle i t∈projectionClosure K := by rw [ht]; trivial
-      simpa only [Pi.mulSingle_eq_same] using (mem_projectionClosure K _).mp hm i
+      simpa only [Pi.mulSingle_eq_same] using! (mem_projectionClosure K _).mp hm i
     have hclosure : projectionClosure K=K :=
       proper_projectionClosure_eq_stabilizer E hT k e x hproper
     have hcolor : ∀ j, (coordinateImage K j).index=(coordinateImage K i).index := by

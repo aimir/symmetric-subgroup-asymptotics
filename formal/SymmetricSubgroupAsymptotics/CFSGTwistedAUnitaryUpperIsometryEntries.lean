@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperIsometry
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperIsometry
+
+@[expose] public section
 
 /-! Necessary signed-form equations on the actual radical entries.
 These are extracted from literal matrix equality; no converse unitary
@@ -18,7 +22,6 @@ theorem upperArray_isometry_left_entry (f : K →+* K) (eps : K)
   rw [mul_assoc, blockForm_mul_upper] at h
   have he := congrArg (fun M : Matrix (Index J) (Index J) K =>
     M (.inr (.inl i)) (.inr (.inr ()))) h
-  dsimp only at he
   simpa [Matrix.mul_apply, Matrix.map_apply, Matrix.transpose_apply,
     Fintype.sum_sum_type, blockForm, formTimesUpper, upperArray, apply_ite, ite_mul, mul_ite] using he
 
@@ -29,7 +32,6 @@ theorem upperArray_isometry_central_entry (f : K →+* K) (eps : K)
   rw [mul_assoc, blockForm_mul_upper] at h
   have he := congrArg (fun M : Matrix (Index J) (Index J) K =>
     M (.inr (.inr ())) (.inr (.inr ()))) h
-  dsimp only at he
   simpa [Matrix.mul_apply, Matrix.map_apply, Matrix.transpose_apply,
     Fintype.sum_sum_type, blockForm, formTimesUpper, upperArray, dotProduct,
     Function.comp_def, add_assoc] using he

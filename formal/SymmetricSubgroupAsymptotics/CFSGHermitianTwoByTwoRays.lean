@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoParameters
+
+@[expose] public section
 
 /-! Exact ray and polarization coordinates in the additive Hermitian
 two-by-two carrier. Diagonal axes and normalized rank-one rays generate
@@ -6,6 +10,7 @@ the whole group. The same displayed polarization identity supplies the
 first-entry and crossed off-diagonal equations for scalar-centroid
 reconstruction, also in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

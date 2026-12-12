@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.OrbitProfilePairMarks
-import SymmetricSubgroupAsymptotics.BinaryDuplicatePairModelCount
-import SymmetricSubgroupAsymptotics.RepeatedMarkerMergedProfile
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.OrbitProfilePairMarks
+public import SymmetricSubgroupAsymptotics.BinaryDuplicatePairModelCount
+public import SymmetricSubgroupAsymptotics.RepeatedMarkerMergedProfile
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # Physical duplicate-pair incidence with the original one-quarter weight
@@ -15,6 +19,7 @@ the original normalizer two and the original occurrence factorials.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 attribute [local instance] Fintype.ofFinite
@@ -137,7 +142,8 @@ theorem model_sameAction_iff (p : ℕ) (Y : SignFamily Ω m U p) (j l : Fin p) :
       (Subgroup.mem_map.mpr ⟨y.val, y.property, rfl⟩)
     change (binaryMarkerLocalEquiv (y.val.1 j) = 1 ↔
       binaryMarkerLocalEquiv (y.val.1 l) = 1) at hy
-    simpa only [binaryMarkerLocalEquiv.map_eq_one_iff] using hy
+    simp only [binaryMarkerLocalEquiv.map_eq_one_iff] at hy
+    exact hy
   · intro h d hd
     obtain ⟨y, hy, rfl⟩ := Subgroup.mem_map.mp hd
     have he := congrArg (fun χ : Y.val →* Sign => χ ⟨y, hy⟩) h

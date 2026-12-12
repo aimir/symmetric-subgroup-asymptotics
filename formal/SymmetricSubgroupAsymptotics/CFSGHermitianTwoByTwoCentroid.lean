@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoScalars
-import SymmetricSubgroupAsymptotics.CFSGFixedScalarCrossRigidity
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoScalars
+public import SymmetricSubgroupAsymptotics.CFSGFixedScalarCrossRigidity
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! Scalar-centroid reconstruction from the actual Hermitian rank-one
 lines. Additivity and preservation of each individual fixed-scalar root
@@ -8,6 +12,7 @@ line force ONE common scalar. No fixed-field linearity of the map is
 assumed. Polarization and a genuine trace-one element work in
 characteristic two as well as odd characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -34,7 +39,7 @@ theorem constant_ray_coefficient (sigma : K ≃+* K)
         (by rw [map_mul, ha, tracePair_fixed sigma hsigma])) := by
     have hh := congrArg psi (congrArg (fixedScaleHom sigma a ha)
       (ray_polar sigma hsigma x y))
-    simpa only [map_add, map_sub, he, fixedScaleHom_axis1] using hh
+    simpa only [map_add, map_sub, he, fixedScaleHom_axis1] using! hh
   have hadd (x y : K) : b (x + y) + b 0 = b x + b y := by
     obtain ⟨d, hd, hpd⟩ := haxis (a * (x * sigma y + y * sigma x))
       (by rw [map_mul, ha, tracePair_fixed sigma hsigma])
@@ -62,7 +67,7 @@ private theorem scaled_polar (sigma : K ≃+* K) (hsigma : ∀ x, sigma (sigma x
     axis1 sigma (c * (x * sigma y + y * sigma x))
       (by rw [map_mul, hc, tracePair_fixed sigma hsigma]) := by
   have hh := congrArg (fixedScaleHom sigma c hc) (ray_polar sigma hsigma x y)
-  simpa only [map_add, map_sub, fixedScaleHom_axis1] using hh
+  simpa only [map_add, map_sub, fixedScaleHom_axis1] using! hh
 
 theorem scalar_of_ray_lines (sigma : K ≃+* K)
     (hsigma : ∀ x, sigma (sigma x) = x) (hnonfixed : ∃ t, sigma t ≠ t)
@@ -84,11 +89,11 @@ theorem scalar_of_ray_lines (sigma : K ≃+* K)
     have hbconst := constant_ray_coefficient sigma hsigma hnonfixed psi haxis a ha b hb he
     refine ⟨b 0, hb 0, ?_⟩
     intro x
-    simpa only [hbconst x] using he x
+    simpa only [hbconst x] using! he x
   obtain ⟨c, hc, hcone⟩ := hconst 1 (map_one sigma)
   have hr (x : K) : psi (ray sigma hsigma x) =
       fixedScaleHom sigma c hc (ray sigma hsigma x) := by
-    simpa only [fixedScaleHom_one] using hcone x
+    simpa only [fixedScaleHom_one] using! hcone x
   have htrace (a : K) (ha : sigma a = a) :
       (1 : K) * sigma (a * theta) + (a * theta) * sigma 1 = a := by
     rw [map_mul, ha, map_one]
@@ -110,7 +115,7 @@ theorem scalar_of_ray_lines (sigma : K ≃+* K)
       (ray_polar sigma hsigma 1 theta))
     simp only [map_add, map_sub, hcb, fixedScaleHom_axis1] at hh
     have ht : (1 : K) * sigma theta + theta * sigma 1 = 1 := by
-      simpa only [map_one, one_mul, mul_one, add_comm] using htheta
+      simpa only [map_one, one_mul, mul_one, add_comm] using! htheta
     simp only [ht, mul_one] at hh
     rw [haxis_exact, fixedScaleHom_axis1] at hh
     have hp := scaled_polar sigma hsigma b hb 1 theta
@@ -141,9 +146,9 @@ theorem scalar_of_rankOne_lines (sigma : K ≃+* K)
   apply scalar_of_ray_lines sigma hsigma hnonfixed theta htheta psi
   · intro a ha
     obtain ⟨b, hb, he⟩ := hline a ha ![0, 1]
-    exact ⟨b, hb, by simpa only [← axis1_eq_rankOne sigma hsigma] using he⟩
+    exact ⟨b, hb, by simpa only [← axis1_eq_rankOne sigma hsigma] using! he⟩
   · intro a ha x
     obtain ⟨b, hb, he⟩ := hline a ha ![1, sigma x]
-    exact ⟨b, hb, by simpa only [← fixedScaleHom_ray sigma hsigma] using he⟩
+    exact ⟨b, hb, by simpa only [← fixedScaleHom_ray sigma hsigma] using! he⟩
 
 end SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoRankOne

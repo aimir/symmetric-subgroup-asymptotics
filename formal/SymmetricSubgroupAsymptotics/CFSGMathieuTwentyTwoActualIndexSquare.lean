@@ -9,6 +9,7 @@ selected period11 give440 divisibility; Sylow11 excludes order440. No
 known sporadic order, identification, action catalogue or enumeration is
 assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyTwoActualIndexSquare
@@ -39,7 +40,7 @@ private theorem a_period_five : (a^5) (0 : Fin 22)=0 := by
     exact List.formPerm_apply_lt_getElem l (by decide) 3 (by decide)
   have h15 : a (15 : Fin 22)=0 := by
     apply (a_first 15 (by decide) (by decide) (by decide)).trans
-    simpa [l] using List.formPerm_apply_getElem l (by decide) 4 (by decide)
+    simpa [l] using! List.formPerm_apply_getElem l (by decide) 4 (by decide)
   simp only [pow_succ,pow_zero,Equiv.Perm.mul_apply,Equiv.Perm.one_apply,h0,h11,h4,h5,h15]
 
 theorem five_dvd_order : 5 ∣ Nat.card CFSG.Models.Mathieu22 := by
@@ -58,7 +59,7 @@ theorem five_dvd_order : 5 ∣ Nat.card CFSG.Models.Mathieu22 := by
 private theorem eight_dvd_of_powers {G : Type} [Group G] (x : G)
     (h4 : x^4≠1) (h8 : x^8=1) : 8 ∣ Nat.card G := by
   have ho : orderOf x=8 :=
-    orderOf_eq_prime_pow (p:=2) (n:=2) (by simpa using h4) (by simpa using h8)
+    orderOf_eq_prime_pow (p:=2) (n:=2) (by simpa using! h4) (by simpa using! h8)
   rw [←ho]
   exact orderOf_dvd_natCard x
 
@@ -94,14 +95,14 @@ private theorem not_simple_order_four_forty {G : Type} [Group G] [Finite G]
     have hh := (P : Subgroup G).card_mul_index
     rw [hPcard,hcard] at hh
     omega
-  have hd : Nat.card (Sylow 11 G) ∣ 40 := by simpa only [hindex] using P.card_dvd_index
+  have hd : Nat.card (Sylow 11 G) ∣ 40 := by simpa only [hindex] using! P.card_dvd_index
   have hm := card_sylow_modEq_one 11 G
   have hc : Nat.card (Sylow 11 G)=1 := by
     change Nat.card (Sylow 11 G)%11=1%11 at hm
     exact divisor_forty_mod_eleven _ hd hm
   letI : Subsingleton (Sylow 11 G) := Finite.card_le_one_iff_subsingleton.mp hc.le
   letI : (P : Subgroup G).Normal := Sylow.normal_of_subsingleton P
-  rcases IsSimpleGroup.eq_bot_or_eq_top_of_normal (P : Subgroup G) inferInstance with h|h
+  rcases IsSimpleGroup.eq_bot_or_eq_top_of_normal (P : Subgroup G) with h|h
   · have hh : Nat.card P=1 := by rw [h,Subgroup.card_bot]
     omega
   · have hh : Nat.card P=Nat.card G := by rw [h,Subgroup.card_top]
@@ -126,7 +127,7 @@ theorem least_index_le_twenty_two (ell : ℕ)
     rw [selectedWord_coe] at he
     exact CFSGMathieuTwentyTwoSelectedTraceTransitions.moved_zero he
   have hi : K.index ≤ 22 := by
-    simpa only [Nat.card_fin] using
+    simpa only [Nat.card_fin] using!
       (MulAction.index_stabilizer CFSG.Models.Mathieu22 (0 : Fin 22)).trans_le
         (Set.ncard_le_card _)
   exact (hell.2 K hK).trans hi

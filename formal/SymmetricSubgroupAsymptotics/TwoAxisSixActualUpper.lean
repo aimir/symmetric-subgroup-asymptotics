@@ -2,6 +2,7 @@ import SymmetricSubgroupAsymptotics.SixPointTernaryAxesNormalGenerators
 import SymmetricSubgroupAsymptotics.SmallBinaryTopProperRelativeHead
 import SymmetricSubgroupAsymptotics.OddDerivedKernelProperRelativeHead
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 namespace SymmetricSubgroupAsymptotics.TwoAxisSixActualUpper
@@ -38,7 +39,7 @@ theorem toModel_action (p : P) : literalAction (toModel P hle p)=(p : Equiv.Perm
 theorem toModel_injective : Function.Injective (toModel P hle) := by
   intro p q h
   apply Subtype.ext
-  simpa only [toModel_action] using congrArg literalAction h
+  simpa only [toModel_action] using! congrArg literalAction h
 def projection : P →* Upper := modelProjection.comp (toModel P hle)
 theorem projection_code (p : P) (g : Model) (he : literalAction g=(p : Equiv.Perm (Fin 6))) :
     projection P hle p=modelProjection g := by

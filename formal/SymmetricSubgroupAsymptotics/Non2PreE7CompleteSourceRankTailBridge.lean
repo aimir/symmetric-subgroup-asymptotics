@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7RankTailSourceDichotomyClosure
-import SymmetricSubgroupAsymptotics.Non2PreE7CompleteSourceComparator
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7RankTailSourceDichotomyClosure
+public import SymmetricSubgroupAsymptotics.Non2PreE7CompleteSourceComparator
+
+@[expose] public section
 
 /-!
 # Complete-source witnesses at the T1 structural boundary
@@ -11,6 +15,7 @@ to a pointwise normal-axis estimate occurs on this path.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

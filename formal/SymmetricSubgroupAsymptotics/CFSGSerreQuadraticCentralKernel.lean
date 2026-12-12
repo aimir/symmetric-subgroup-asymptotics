@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRoots
-import Mathlib.GroupTheory.Subgroup.Centralizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRoots
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+
+@[expose] public section
 
 /-! A kernel element of the action on the SAME original tensor image
 commutes with every original root generator. If the second coefficients
@@ -33,6 +37,8 @@ theorem kernel_commutes_root (g : canonicalElementaryGroup D K)
   change (g.val : Matrix I I K) * y.val * (↑(g.val⁻¹) : Matrix I I K) = y.val at hh
   rw [hy] at hh
   have hm := congrArg (fun M : Matrix I I K => M * (g.val : Matrix I I K)) hh
+  change (g.val : Matrix I I K) * fieldRoot D K neg i =
+    fieldRoot D K neg i * (g.val : Matrix I I K)
   simpa only [mul_assoc, Units.inv_mul, mul_one] using hm
 
 theorem kernel_le_center_of_second

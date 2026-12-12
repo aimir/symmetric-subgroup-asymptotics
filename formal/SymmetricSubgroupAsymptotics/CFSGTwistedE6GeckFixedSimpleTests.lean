@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeRootGenerated
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingHom
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeRootGenerated
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingHom
+
+@[expose] public section
 
 /-! Four genuine fixed simple-orbit tests, uniformly for every field
 automorphism. Their actual first-height coordinates prove nontriviality
 in every characteristic, including characteristic two. -/
 set_option autoImplicit false
 set_option Elab.async false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedSimpleTests
@@ -18,7 +23,7 @@ local notation "hs" => CartanMatrix.E₆_transpose
 local notation "hp" => E6_positive_definite
 local notation "ho" => CartanMatrix.E₆_off_diag_nonpos
 
-private def simplePositive (K : Type) [Field K] (i : Fin 6) : Positive K :=
+def simplePositive (K : Type) [Field K] (i : Fin 6) : Positive K :=
   positiveRoot A hd hs hp ho K i 1
 
 def orbitPositive (K : Type) [Field K] (a : Fin 4) : Positive K :=

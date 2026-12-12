@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.GeneratedCarrierNormal8T27.Registry
-import SymmetricSubgroupAsymptotics.GeneratedCarrierNormal8T27.Radicals
-import SymmetricSubgroupAsymptotics.RelativeAmbientTransport
+module
+
+public import SymmetricSubgroupAsymptotics.GeneratedCarrierNormal8T27.Registry
+public import SymmetricSubgroupAsymptotics.GeneratedCarrierNormal8T27.Radicals
+public import SymmetricSubgroupAsymptotics.RelativeAmbientTransport
+
+@[expose] public section
 
 /-! Actual J head, order, and second-radical-head bindings for every original normal.
 Generated only by export_lean_carrier_j_radicals.py. All finite equations
 are kernel checked; no stored numerical carrier profile is a premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement

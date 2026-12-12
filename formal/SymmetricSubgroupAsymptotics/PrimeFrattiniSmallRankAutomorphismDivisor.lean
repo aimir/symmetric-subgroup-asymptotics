@@ -7,6 +7,9 @@ The genuine prime-Frattini action has p-group kernel. A common divisor
 for the possible linear image orders therefore bounds the automorphism
 order, with that same prime-power kernel factor retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -38,7 +41,7 @@ theorem automorphism_card_dvd (p r C : ℕ) [Fact p.Prime] {N : Type*} [Group N]
     exact DFunLike.congr_fun ha (primeAbelianizationMap p N (Additive.ofMul n))
   obtain ⟨a,ha⟩ := IsPGroup.iff_card.mp hk
   have hd : d ≤ r := by
-    simpa only [d,W,Subspace.dual_finrank_eq] using hr
+    simpa only [d,W,Subspace.dual_finrank_eq] using! hr
   have himage : Nat.card f.range ∣ C :=
     f.range.card_subgroup_dvd_card.trans (hGL d hd)
   have hprod : Nat.card f.ker * Nat.card f.range = Nat.card (MulAut N) := by

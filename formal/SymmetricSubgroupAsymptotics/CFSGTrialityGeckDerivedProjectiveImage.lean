@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveNoncommute
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDerivedSylowNormalizer
-import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveNoncommute
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDerivedSylowNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+
+@[expose] public section
 
 /-! The literal ORIGINAL simple triality projective model is equivalent
 to the central quotient of its SAME Derived action image. A genuinely
@@ -8,6 +12,7 @@ noncommuting fixed-positive A2 pair proves nontriviality of that quotient.
 The actual soluble Sylow normalizer then transfers to the original model.
 Two-conjugate-Sylow generation is not asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -53,7 +58,7 @@ def originalProjectiveImageEquiv (q : CFSG.PrimePower)
 theorem original_exists_sylow_soluble_normalizer (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.TrialityD4 q)] :
     ∃ P : Sylow q.prime (CFSG.Models.TrialityD4 q),
-      IsSolvable (Subgroup.normalizer (P : Set (CFSG.Models.TrialityD4 q))) := by
+      Group.IsSolvable (Subgroup.normalizer (P : Set (CFSG.Models.TrialityD4 q))) := by
   let H := (derivedImageAction q).range
   letI : Finite H := Finite.of_surjective (preimageToImage q) (preimageToImage_surjective q)
   let e := originalProjectiveImageEquiv q

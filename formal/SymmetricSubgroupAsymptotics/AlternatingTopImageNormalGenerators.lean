@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.NormalGeneratorQuotientSocles
 
 /-! Every actual block image containing A4 is A4 or S4 and normally cyclic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.AlternatingTopImageNormalGenerators
@@ -13,7 +14,7 @@ theorem above_alternating (B : Subgroup (Equiv.Perm (Fin 4)))
   have hm := Subgroup.relIndex_mul_index hAB
   rw [alternatingGroup.index_eq_two] at hm
   have hd : B.index∣2 := ⟨(alternatingGroup (Fin 4)).relIndex B,
-    by simpa only [Nat.mul_comm] using hm.symm⟩
+    by simpa only [Nat.mul_comm] using! hm.symm⟩
   rcases (Nat.dvd_prime Nat.prime_two).mp hd with h | h
   · exact Or.inr (Subgroup.index_eq_one.mp h)
   · left

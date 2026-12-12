@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7NoPairNoC3ConcreteInterface
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7NoPairNoC3ConcreteInterface
+
+@[expose] public section
 
 /-!
 # Ordered earlier-owner catalogue for the final pre-E7 residual
@@ -15,6 +19,7 @@ owner families.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

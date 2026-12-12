@@ -8,6 +8,7 @@ admissible alternate profile, such as (1,3). The literal cyclic/PID theorem
 is shared; no equality with a historical capacity is asserted. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveThreeOrbitNaturalBounds

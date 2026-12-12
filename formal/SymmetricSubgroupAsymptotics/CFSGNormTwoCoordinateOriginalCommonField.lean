@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSimpleParameters
-import SymmetricSubgroupAsymptotics.CFSGConnectedRootParameterField
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOffDiagonalCollecting
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSimpleParameters
+public import SymmetricSubgroupAsymptotics.CFSGConnectedRootParameterField
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOffDiagonalCollecting
+
+@[expose] public section
 
 /-! One field automorphism acts on ALL literal original simple-root
 parameters when their actual subgroups are fixed. Adjacent incidence is
 proved in the original group; propagation uses connected Cartan paths.
 No preservation of higher root groups is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalCommonField

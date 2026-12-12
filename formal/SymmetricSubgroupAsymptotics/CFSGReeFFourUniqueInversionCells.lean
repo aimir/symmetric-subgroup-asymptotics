@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalInversionFactors
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedWordBruhatCells
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPositiveNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalInversionFactors
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedWordBruhatCells
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPositiveNormalizer
+
+@[expose] public section
 
 /-! Original enlarged-envelope/inversion coordinates are injective. The
 actual Ree automorphism preserves both coordinate spaces when the word
 is fixed, so a fixed original group element has genuinely fixed factors.
 This descends coordinates by uniqueness, not by fixed-point surjectivity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -25,7 +30,7 @@ theorem modelEnvelope_negative_disjoint (m : ℕ) :
   have hraw : rawHom (Field m) x=1 := Subgroup.disjoint_def.mp
     (CFSGTwistedE6GeckCentralTwistedCellFactors.envelope_negative_disjoint (Field m)) hx hn
   apply rawHom_injective (Field m)
-  simpa only [map_one] using hraw
+  simpa only [map_one] using! hraw
 
 theorem model_envelope_inversion_factors_injective (m : ℕ)
     (W : Model CartanMatrix.F₄ (Field m)) :
@@ -50,7 +55,7 @@ theorem fixed_original_inversion_cell_coordinates (m : ℕ)
     ⟨reeAutomorphism m v.val,modelInversion_twist_mem m W hW v.val v.property⟩
   have hp : bt.val*W*vt.val=b.val*W*v.val := by
     change reeAutomorphism m b.val*W*reeAutomorphism m v.val=b.val*W*v.val
-    simpa only [map_mul,hW] using hfix
+    simpa only [map_mul,hW] using! hfix
   have he := model_envelope_inversion_factors_injective m W (a₁ := (bt,vt)) (a₂ := (b,v)) hp
   exact ⟨congrArg (fun z : modelEnvelope (Field m) × modelInversion m W=>z.1.val) he,
     congrArg (fun z : modelEnvelope (Field m) × modelInversion m W=>z.2.val) he⟩

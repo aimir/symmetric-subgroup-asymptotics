@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.IntrinsicRadicalIndexTwoOrbitWitnessKernel
 /-! Original pair coordinates retain the whole radical when applying the
 three-orbit-image argument to the SAME actual index-two subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩

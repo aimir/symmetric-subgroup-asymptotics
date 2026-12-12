@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreFixedRootElements
-import SymmetricSubgroupAsymptotics.CFSGSerreOrdinaryTwistModels
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreFixedRootElements
+public import SymmetricSubgroupAsymptotics.CFSGSerreOrdinaryTwistModels
+
+@[expose] public section
 
 /-! The first two original chain nodes are fixed by the literal D-fork
 twist in every rank at least four. Their roots belong to the original
 fixed subgroup; derived membership is supplied only by explicit words. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDFixedA2
@@ -28,7 +33,7 @@ def root (s : ℕ) (q : CFSG.PrimePower) (neg : Bool) (i : Fin 2)
     (t : q.Extension 2) (ht : definingFieldAutomorphism q 2 t = t) : Fixed s q :=
   fixedRoot (CartanMatrix.D (s + 4)) (q.Extension 2) CFSG.Models.dTwist
     (fun _ => q.order) neg (node s i) t (node_fixed s i)
-    (by simpa only [definingFieldAutomorphism_apply] using ht)
+    (by simpa only [definingFieldAutomorphism_apply] using! ht)
 
 def toModel (s : ℕ) (q : CFSG.PrimePower) :
     Fixed s q →* Model (CartanMatrix.D (s + 4)) (q.Extension 2) :=

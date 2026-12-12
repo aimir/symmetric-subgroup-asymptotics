@@ -18,6 +18,7 @@ structure.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -77,7 +78,7 @@ theorem normalGen_normalSubgroup_le_halfDegree_of_permutationSection
     ⟨hjrange, jinc.rangeRestrict_surjective⟩
   have hnot : s = 3 → jinc.range ≠ ⊤ := by
     intro hs
-    simpa only [H, J, jinc] using hexception hs
+    simpa only [H, J, jinc] using! hexception hs
   obtain ⟨X, hX, hXcard⟩ := hMN s jinc.range hnot
   let e : K ≃* H := MulEquiv.ofBijective f.rangeRestrict
     ⟨fun x y h ↦ hf (congrArg Subtype.val h),

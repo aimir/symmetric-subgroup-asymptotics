@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.GeneratedCarrierNormal8T27.HeadMaxima
-import SymmetricSubgroupAsymptotics.GeneratedCarrierNormal8T27.QuotientProfiles
-import Mathlib.Data.Nat.Log
+module
+
+public import SymmetricSubgroupAsymptotics.GeneratedCarrierNormal8T27.HeadMaxima
+public import SymmetricSubgroupAsymptotics.GeneratedCarrierNormal8T27.QuotientProfiles
+public import Mathlib.Data.Nat.Log
+
+@[expose] public section
 
 /-! All six exact carrier fields of every original J=8T27 normal.
 A single complete-registry index retains the same actual subgroup in
 every field. Equal numerical profiles do not identify original normals,
 and this module makes no assertion about physical weights or owners. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierNormalProfiles8T27

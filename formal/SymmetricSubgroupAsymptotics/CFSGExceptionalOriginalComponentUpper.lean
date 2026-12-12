@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsParameters
 uniform field-power ceilings. The loose cubic outer ceiling includes
 the field of two and uses only the already-proved actual outer bounds. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGExceptionalOriginalComponentUpper

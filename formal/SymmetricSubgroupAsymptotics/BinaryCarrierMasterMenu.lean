@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierMasterEnvelopes
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierMasterEnvelopes
+
+@[expose] public section
 
 /-! Fourteen scalar envelope labels for the five original degree-sixteen
 masters: the twelve displayed H16 rows and two proved star envelopes.
 Every label has physical scale two. Labels are not normal subgroups, and
 their number does not bound the number or total weight of original axes. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierMasterMenu

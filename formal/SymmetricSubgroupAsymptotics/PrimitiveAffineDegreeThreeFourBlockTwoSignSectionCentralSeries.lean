@@ -13,6 +13,7 @@ generic `QStar` comparison without assuming that the section itself is a
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -214,7 +215,7 @@ theorem degreeThreeFourBlockTwoSignSectionWreathMap_injective_of_topKernel_eq_bo
   apply hsplit
   apply DegreeSixS3Wreath.semidirectEquiv.symm.injective
   simpa only [degreeThreeFourBlockTwoSignSectionWreathMap,
-    MonoidHom.comp_apply, MulEquiv.apply_symm_apply] using hxy
+    MonoidHom.comp_apply, MulEquiv.apply_symm_apply] using! hxy
 
 /-- The central order-two axis transported back to the actual quotient
 section. -/

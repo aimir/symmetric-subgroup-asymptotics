@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianRectangleRatio
-import SymmetricSubgroupAsymptotics.CFSGHermitianIsotropicRectangle
-import SymmetricSubgroupAsymptotics.CFSGHermitianRankTwoMixedSpace
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianRectangleRatio
+public import SymmetricSubgroupAsymptotics.CFSGHermitianIsotropicRectangle
+public import SymmetricSubgroupAsymptotics.CFSGHermitianRankTwoMixedSpace
+
+@[expose] public section
 
 /-! Mixed-ray ratios agree on any two independent directions of an
 opposed plane. The isotropic rectangle and its actual maximal extension
 are constructed from the original form. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -24,7 +29,7 @@ private theorem maximal_contains_orthogonal_pair
     intro v hv
     obtain ⟨a, rfl⟩ := Submodule.mem_span_singleton.mp hv
     have hh := hermitianPair_smul sigma H 1 a z w
-    simpa only [one_smul, map_one, one_mul, hzw, mul_zero] using hh
+    simpa only [one_smul, map_one, one_mul, hzw, mul_zero] using! hh
   have hwz' : Orthogonal sigma H (K ∙ w) (K ∙ z) := by
     intro v hv u hu
     exact (hswap u v).mp (hzw' u hu v hv)

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
-import SymmetricSubgroupAsymptotics.CoprimeNilpotentProductGenerators
-import Mathlib.Algebra.Group.Action.End
-import Mathlib.Data.Finite.Perm
+module
+
+public import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
+public import SymmetricSubgroupAsymptotics.CoprimeNilpotentProductGenerators
+public import Mathlib.Algebra.Group.Action.End
+public import Mathlib.Data.Finite.Perm
+
+@[expose] public section
 
 /-! Independent strictly-smaller-degree transport for the coarse
 transitive ordinary-generator induction. Unlike sharp MN induction, the
@@ -9,6 +13,7 @@ hypothesis concerns only faithful transitive actions, has no S3 exception,
 and is never supplied by a global Tracey theorem. The actual original
 group and degree are retained through its literal permutation image. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TraceyStrictlySmallerTransitiveActions
 

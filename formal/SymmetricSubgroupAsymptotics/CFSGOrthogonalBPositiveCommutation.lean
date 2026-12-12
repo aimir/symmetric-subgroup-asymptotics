@@ -1,9 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreEF
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreEF
+
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+@[expose] public section
 
 /-! Nonadjacent distinct actual B simple roots have zero products.
 Distinctness is essential: a terminal short root has nonzero square. -/
 set_option autoImplicit false
 set_option Elab.async false
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreMatrices
 variable (R : Type*) [CommRing R] (r : ℕ)
 

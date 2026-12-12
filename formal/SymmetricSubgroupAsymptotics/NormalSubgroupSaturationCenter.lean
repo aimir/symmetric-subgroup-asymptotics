@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.NormalSubgroupSaturationCommutators
-import SymmetricSubgroupAsymptotics.FiniteQuotientDerivedIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.NormalSubgroupSaturationCommutators
+public import SymmetricSubgroupAsymptotics.FiniteQuotientDerivedIntersection
+
+@[expose] public section
 
 /-! Nonempty saturation also controls the actual quotient-center
 preimage. The starting element need not belong to the original normal
 subgroup: its first commutator belongs there, and all later original
 commutators remain there by whole-ambient normality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 open scoped commutatorElement
 
 namespace SymmetricSubgroupAsymptotics

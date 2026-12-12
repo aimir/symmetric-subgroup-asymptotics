@@ -1,10 +1,15 @@
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.Tactic.Group
+module
+
+public import Mathlib.GroupTheory.Commutator.Basic
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Conjugating a literal positive A2 relation gives its opposite-simple
 incidence. The Weyl self-root and square-sign equalities are retained as
 the exact interfaces used by the actual root-word consumers. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 namespace SymmetricSubgroupAsymptotics.CFSGA2MixedCommutator

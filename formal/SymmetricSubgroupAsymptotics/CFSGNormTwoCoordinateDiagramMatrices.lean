@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDiagramIndices
-import Mathlib.LinearAlgebra.Matrix.Reindex
-import Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Relations
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDiagramIndices
+public import Mathlib.LinearAlgebra.Matrix.Reindex
+public import Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Relations
+
+@[expose] public section
 
 /-! A genuine Cartan diagram permutation acts on the actual coordinate
 Geck matrices by simultaneous basis reindexing. The proof uses the

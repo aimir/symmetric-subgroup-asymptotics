@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7NoPairNoC3ConcreteInterface
-import SymmetricSubgroupAsymptotics.Non2PreE7NonPairMenuMassAggregation
-import SymmetricSubgroupAsymptotics.GrowingQuotientAdditiveTail
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7NoPairNoC3ConcreteInterface
+public import SymmetricSubgroupAsymptotics.Non2PreE7NonPairMenuMassAggregation
+public import SymmetricSubgroupAsymptotics.GrowingQuotientAdditiveTail
+
+@[expose] public section
 
 /-!
 # Additive-tail interface for the final pre-E7 residual
@@ -18,6 +22,7 @@ class.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical

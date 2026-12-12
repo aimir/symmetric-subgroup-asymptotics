@@ -12,6 +12,7 @@ as the terminal comparator of the one-layer complete-source envelope.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
@@ -85,13 +86,13 @@ noncomputable def degreeFourZeroCoreSource_of_jointCapacity
       (mul_nonneg (div_nonneg hlog (by positivity)) H.capacity_nonneg)
       le_rfl
   · simpa only [T, translationLayerEnvelopeOver_v, Q,
-      RelativeCompleteSourceEnvelope.identity] using block.degrees_ge_two.2
+      RelativeCompleteSourceEnvelope.identity] using! block.degrees_ge_two.2
   · simpa only [T, translationLayerEnvelopeOver_v,
       translationLayerEnvelopeOver_eta, Q,
-      RelativeCompleteSourceEnvelope.identity, add_zero] using hm
+      RelativeCompleteSourceEnvelope.identity, add_zero] using! hm
   · intro b
     simpa only [T, translationLayerEnvelopeOver_coefficient, Q,
-      RelativeCompleteSourceEnvelope.identity, mul_one] using hcoeff b
+      RelativeCompleteSourceEnvelope.identity, mul_one] using! hcoeff b
 
 end PrimitiveAffineImprimitiveBlockTransfer
 end Non2UnipotentPrefixFiniteMenu

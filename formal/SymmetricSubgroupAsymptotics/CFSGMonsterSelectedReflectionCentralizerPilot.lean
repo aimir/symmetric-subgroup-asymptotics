@@ -2,6 +2,7 @@ import SymmetricSubgroupAsymptotics.CFSGMonsterE8BraidBinding
 
 /-! ONE literal selected reflection0 centralizer certificate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMonsterSelectedReflectionCentralizerPilot
 open CFSG.Models.MonsterConstruction InvolutionBraidTrace CFSGMonsterE8BraidBinding
@@ -35,12 +36,12 @@ theorem selected_conjugacy : selectedReflection*generator 0*selectedReflection=g
     start trace [0] certificate
   rw [source_binding] at hh
   simpa only [selectedReflection,value_append,value,List.map_cons,List.map_nil,
-    List.prod_cons,List.prod_nil,mul_one] using hh
+    List.prod_cons,List.prod_nil,mul_one] using! hh
 
 theorem selected_mem_centralizer : selectedReflection∈nodeCentralizer := by
   change selectedReflection∈Subgroup.centralizer {generator 0}
   apply Subgroup.mem_centralizer_singleton_iff.mpr
   have hh := congrArg (fun z : Bimonster => z*selectedReflection) selected_conjugacy
-  simpa only [mul_assoc,selected_square,mul_one] using hh
+  simpa only [mul_assoc,selected_square,mul_one] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGMonsterSelectedReflectionCentralizerPilot

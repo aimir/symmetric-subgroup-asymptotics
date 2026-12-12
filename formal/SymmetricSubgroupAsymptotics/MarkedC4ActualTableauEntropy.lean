@@ -5,6 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Base
 The denominator is the actual recovering-array multiplicity. No subgroup
 count, source-column capacity, or entropy estimate is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualTableauEntropy
@@ -42,12 +43,12 @@ theorem card_le_two_pow_entropy (H : TableauFamily F D T) :
   have hnum : ((∏ i : Fin t,(∏ j : Fin t,Nat.card (T i j))^normalGen (D i) : ℕ) : ℝ)=
       (2 : ℝ)^U := by
     symm
-    simpa only [U,rowLog,Nat.cast_prod,Nat.cast_pow] using
+    simpa only [U,rowLog,Nat.cast_prod,Nat.cast_pow] using!
       two_pow_sum_log (fun i : Fin t => ∏ j : Fin t,Nat.card (T i j))
         (fun i => normalGen (D i)) (fun i => Finset.prod_pos (fun j _ => Nat.card_pos))
   have hmult : (multiplicity F D H.val : ℝ)=(2 : ℝ)^V := by
     symm
-    simpa only [V,prefixLog,ActualPrefixOrders.multiplicity,Nat.cast_prod,Nat.cast_pow] using
+    simpa only [V,prefixLog,ActualPrefixOrders.multiplicity,Nat.cast_prod,Nat.cast_pow] using!
       two_pow_sum_log (fun i : Fin t => Nat.card («prefix» F H.val.val i.val))
         (fun i => normalGen (D i)) (fun i => Nat.card_pos)
   have hi : (Nat.card (TableauFamily F D T) : ℝ)*(multiplicity F D H.val : ℝ) ≤

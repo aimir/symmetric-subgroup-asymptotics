@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PointPeriodTwicePrimeOrder
-import Mathlib.Algebra.Module.Equiv.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.PointPeriodTwicePrimeOrder
+public import Mathlib.Algebra.Module.Equiv.Basic
+
+@[expose] public section
 
 /-! Transport of a selected period through an ABSTRACT original linear
 action. The action, group element, endomorphism and vector are parameters;
 no concrete matrix entries or expanded unit powers enter this proof.
 Concrete consumers supply one genuine endomorphism equality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.LinearActionSelectedPointPeriod
 

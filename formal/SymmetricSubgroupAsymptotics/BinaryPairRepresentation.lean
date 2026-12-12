@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.SchurPGroupCapacity
-import Mathlib.Algebra.Module.ZMod
-import Mathlib.GroupTheory.GroupAction.ConjAct
+module
+
+public import SymmetricSubgroupAsymptotics.SchurPGroupCapacity
+public import Mathlib.Algebra.Module.ZMod
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+
+@[expose] public section
 
 /-! Actual normal-section representations for pair certificates.
 The supplied chart is an onto map on the literal normal K with exact
@@ -16,7 +20,7 @@ variable (q : K →* Multiplicative V) (hq : Function.Surjective q)
 variable (hker : q.ker=N.subgroupOf K)
 
 include hker in
-private theorem normalSection_conj_ker (g : U) :
+theorem BinaryPairRepresentation.normalSection_conj_ker (g : U) :
     q.ker ≤ (q.comp ((MulAut.conjNormal (H := K)) g).toMonoidHom).ker := by
   intro x hx
   apply MonoidHom.mem_ker.mpr
@@ -29,7 +33,7 @@ private theorem normalSection_conj_ker (g : U) :
 
 def normalSectionConjugateHom (g : U) : Multiplicative V →* Multiplicative V :=
   q.liftOfSurjective hq ⟨q.comp ((MulAut.conjNormal (H := K)) g).toMonoidHom,
-    normalSection_conj_ker K N q hker g⟩
+    BinaryPairRepresentation.normalSection_conj_ker K N q hker g⟩
 
 @[simp] theorem normalSectionConjugateHom_apply (g : U) (k : K) :
     normalSectionConjugateHom K N q hq hker g (q k)=q (MulAut.conjNormal g k) := by

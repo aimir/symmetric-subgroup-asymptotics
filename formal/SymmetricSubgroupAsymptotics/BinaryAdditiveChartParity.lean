@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryAdditiveTwoOrbitChart
-import SymmetricSubgroupAsymptotics.BinaryFourTranslationMoments
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryAdditiveTwoOrbitChart
+public import SymmetricSubgroupAsymptotics.BinaryFourTranslationMoments
+
+@[expose] public section
 
 /-! The additive chart's first parity is an original orbit sum.
 
@@ -9,6 +13,7 @@ sum equals the sum on the literal original orbit subtype, independently
 of the auxiliary regular-coordinate choice.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -54,7 +59,7 @@ theorem first_parity_eq_orbitSum [Finite X] (f : X → ZMod 2) :
   letI : Fintype X := Fintype.ofFinite X
   simpa only [BinaryTranslationMoments.parity,BinaryTranslationMoments.leftFunction,
     PermutationBinaryTwoOrbitSplit.orbitSum,LinearMap.coe_mk,AddHom.coe_mk,
-    leftOrbitEquiv_val] using
+    leftOrbitEquiv_val] using!
     (Equiv.sum_comp (leftOrbitEquiv H C) (fun x => f x.val))
 
 end SymmetricSubgroupAsymptotics.BinaryAdditiveTwoOrbitChart

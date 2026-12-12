@@ -31,7 +31,7 @@ theorem card_aut_dvd_fortyEight {P : Type} [Group P] [Finite P]
     rw [IsCyclic.card_mulAut,hP]
     decide +kernel
   have hcomm : ∀ a b : P,a*b=b*a :=
-    IsPGroup.commutative_of_card_eq_prime_sq (p := 3) (by simpa using hP)
+    IsPGroup.commutative_of_card_eq_prime_sq (p := 3) (by simpa using! hP)
   letI : CommGroup P := { (inferInstance : Group P) with mul_comm := hcomm }
   have hexp (x : P) : x ^ 3 = 1 := by
     have hd : orderOf x ∣ 9 := hP ▸ orderOf_dvd_natCard x
@@ -50,7 +50,7 @@ theorem card_aut_dvd_fortyEight {P : Type} [Group P] [Finite P]
     apply Nat.pow_right_injective (by decide : 1 < (3 : ℕ))
     have h := Module.natCard_eq_pow_finrank (K := ZMod 3) (V := Additive P)
     have hcard : Nat.card (Additive P) = 9 := hP
-    simpa only [Nat.card_zmod,hcard] using h.symm
+    simpa only [Nat.card_zmod,hcard] using! h.symm
   let aLin : MulAut P →* (Additive P ≃ₗ[ZMod 3] Additive P) :=
     { toFun := fun a =>
         { a.toAdditive with map_smul' := fun c x => ZMod.map_smul a.toAdditive c x }
@@ -73,7 +73,7 @@ theorem card_aut_dvd_fortyEight {P : Type} [Group P] [Finite P]
   have hGL : Nat.card
       (Matrix.GeneralLinearGroup (Fin (Module.finrank (ZMod 3) (Additive P))) (ZMod 3)) = 48 := by
     rw [Matrix.card_GL_field,hdim]
-    simpa only [ZMod.card] using gl_two_three_card_receipt
+    simpa only [ZMod.card] using! gl_two_three_card_receipt
   exact hGL ▸ Subgroup.card_dvd_of_injective phi hphi
 
 end SymmetricSubgroupAsymptotics.OrderNineAutomorphismDivisor

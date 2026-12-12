@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryInducedHead
-import SymmetricSubgroupAsymptotics.PermutationSubrepresentationHead
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryInducedHead
+public import SymmetricSubgroupAsymptotics.PermutationSubrepresentationHead
+
+@[expose] public section
 
 /-! The original transitive permutation-function module injects into
 coinduction from its actual point stabilizer. The resulting Boolean-width
 bound applies to each original subrepresentation and its own invariant
 forms, rather than to the ambient module's head. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -73,7 +78,8 @@ theorem twoGroup_permutationSubrepresentationCharacterHead_le_width
     (hG : IsPGroup 2 G) (t : ℕ) (hcard : Nat.card X=2^t) (x : X)
     (M : Subrepresentation (permutationFunctionRepresentation (ZMod p) G X)) :
     Module.finrank (ZMod p)
-      (primeActionCharacters p (representationGroupAction M.toRepresentation))≤
+      (primeActionCharacters p (A := G) (G := Multiplicative M.toSubmodule)
+        (representationGroupAction M.toRepresentation))≤
         t.choose (t/2) := by
   letI := Fintype.ofFinite X
   rw [representationCharacterHead_finrank_eq_coinvariants,

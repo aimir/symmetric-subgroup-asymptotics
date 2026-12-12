@@ -13,6 +13,7 @@ decaying scalar after pointing at the original physical width.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped Classical
@@ -253,7 +254,7 @@ noncomputable def prependSignedQuotientGrowth_exceptional
     (U := U) R G.package.envelope.exceptionalRaw_nonneg
     H.coefficient_nonneg htau
   simpa only [S, PreE7DegreeTwoPairSummedSource.exceptionalScalar,
-    prependSignedQuotientSummedSource, tau] using h
+    prependSignedQuotientSummedSource, tau] using! h
 
 end PrimitiveAffineImprimitiveBlockTransfer
 end Non2UnipotentPrefixFiniteMenu

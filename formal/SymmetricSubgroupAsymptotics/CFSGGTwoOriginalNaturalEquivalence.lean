@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalFieldBasis
-import SymmetricSubgroupAsymptotics.CFSGSerreFaithfulImageRepresentation
-import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalImageFaithful
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalFieldBasis
+public import SymmetricSubgroupAsymptotics.CFSGSerreFaithfulImageRepresentation
+public import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalImageFaithful
+
+@[expose] public section
 
 /-! The literal original G2 Model is the actual native folded root group,
 without an ordinary-G2 simplicity assumption. Both faithful actions are

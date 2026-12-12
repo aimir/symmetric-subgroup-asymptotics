@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticIsometryComponentIndex
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexComponentMatrices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticIsometryComponentIndex
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexComponentMatrices
+
+@[expose] public section
 
 /-! The actual even-component MATRIX subgroup has index at most two
 in the SAME literal split-quadratic isometry group, in every field and
 rank. This is the first factor in the later elementary-index problem;
 no elementary/component equality or determinant criterion is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

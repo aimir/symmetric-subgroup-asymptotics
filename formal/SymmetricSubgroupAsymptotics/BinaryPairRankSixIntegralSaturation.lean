@@ -13,6 +13,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairFullConstantOriginalState
 rank and axis head, not a normal-rank hypothesis. Integral saturation
 therefore reuses the checked mixed-radical index-two argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -87,9 +90,9 @@ theorem rank_six_four_axis_integral_saturation_index_two
   have hsat' : normalIntegralCoinvariantOrder N=
       2^MarkedC4.normalGen (N⊓F.top.rangeRestrict.ker)*
         normalIntegralCoinvariantOrder (N.map F.top.rangeRestrict) := by
-    simpa only [MonoidHom.ker_rangeRestrict] using hsat
+    simpa only [MonoidHom.ker_rangeRestrict] using! hsat
   have hcomm : ⁅F.top.ker,N⁆≤primeRelativeRadical 2 (N⊓F.top.ker) := by
-    simpa only [MonoidHom.ker_rangeRestrict] using
+    simpa only [MonoidHom.ker_rangeRestrict] using!
       kernel_mixed_commutator_le_radical_of_integral_saturation 2 hU
         F.top.rangeRestrict F.top.rangeRestrict_surjective hpow N hsat'
   obtain ⟨E,hzero,hmodels⟩ := F.rank_six_four_axis_actual_zero_templates hU hTopRank N hB

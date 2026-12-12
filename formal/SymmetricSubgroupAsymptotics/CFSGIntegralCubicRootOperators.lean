@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegralQuadraticRootOperators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegralQuadraticRootOperators
+
+@[expose] public section
 
 /-! All seven integral coefficients of conjugation by a literal cubic
 root polynomial. Degree three and the higher coefficients are retained;
 vanishing on a particular Lie image must be proved separately. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGIntegralCubicRootOperators
 open scoped BigOperators
 variable (R : Type*) [CommRing R] {B : Type*} [Ring B] [Algebra R B]
@@ -82,6 +87,6 @@ theorem truncated_sum_eq_conjugation (t : R) (e d c x : B)
     (∑k∈Finset.range 4,t^k • operator R e d c k x)=
       exponential R e d c t*x*exponential R e d c (-t) := by
   have h := operator_sum_eq_conjugation R t e d c x
-  simpa only [Finset.sum_range_succ,h4,h5,h6,smul_zero,add_zero] using h
+  simpa only [Finset.sum_range_succ,h4,h5,h6,smul_zero,add_zero] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGIntegralCubicRootOperators

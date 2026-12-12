@@ -6,6 +6,7 @@ literal representatives. The subgroup need not be normal. Local edges in
 both generator directions prove coverage of the actual ambient group. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -32,20 +33,20 @@ theorem covers (hgen : Subgroup.closure (Set.range generators) = ⊤) (g : G) :
     ∃ i : Fin q, g * (C.representatives i)⁻¹ ∈ H := by
   let S : Set G := {x | ∃ i : Fin q, x * (C.representatives i)⁻¹ ∈ H}
   have hOne : (1 : G) ∈ S :=
-    ⟨C.identity, by simpa only [one_mul] using H.inv_mem C.identity_mem⟩
+    ⟨C.identity, by simpa only [one_mul] using! H.inv_mem C.identity_mem⟩
   let R : Subgroup G := {
     carrier := {a | (∀ x ∈ S, x * a ∈ S) ∧ (∀ x ∈ S, x * a⁻¹ ∈ S)}
-    one_mem' := by constructor <;> intro x hx <;> simpa using hx
+    one_mem' := by constructor <;> intro x hx <;> simpa using! hx
     mul_mem' := by
       intro a b ha hb
       constructor
       · intro x hx
-        simpa only [mul_assoc] using hb.1 (x * a) (ha.1 x hx)
+        simpa only [mul_assoc] using! hb.1 (x * a) (ha.1 x hx)
       · intro x hx
-        simpa only [mul_inv_rev, mul_assoc] using ha.2 (x * b⁻¹) (hb.2 x hx)
+        simpa only [mul_inv_rev, mul_assoc] using! ha.2 (x * b⁻¹) (hb.2 x hx)
     inv_mem' := by
       intro a ha
-      exact ⟨ha.2, by simpa only [inv_inv] using ha.1⟩ }
+      exact ⟨ha.2, by simpa only [inv_inv] using! ha.1⟩ }
   have hle : Subgroup.closure (Set.range generators) ≤ R := by
     apply (Subgroup.closure_le _).mpr
     rintro _ ⟨j, rfl⟩
@@ -59,7 +60,7 @@ theorem covers (hgen : Subgroup.closure (Set.range generators) = ⊤) (g : G) :
       have he := H.mul_mem hi (C.inverse_step_mem i j)
       convert he using 1; group
   have hg : g ∈ R := hle (by rw [hgen]; exact Subgroup.mem_top g)
-  simpa only [one_mul] using hg.1 1 hOne
+  simpa only [one_mul] using! hg.1 1 hOne
 
 theorem adjoin_eq_of_same_left_coset (x y : G) (hxy : x * y⁻¹ ∈ H) :
     H ⊔ Subgroup.closure {x} = H ⊔ Subgroup.closure {y} := by
@@ -69,7 +70,7 @@ theorem adjoin_eq_of_same_left_coset (x y : G) (hxy : x * y⁻¹ ∈ H) :
     have hy : y ∈ H ⊔ Subgroup.closure {y} :=
       (show Subgroup.closure {y} ≤ H ⊔ Subgroup.closure {y} from le_sup_right)
         (Subgroup.subset_closure (by simp))
-    simpa only [mul_assoc, inv_mul_cancel, mul_one] using
+    simpa only [mul_assoc, inv_mul_cancel, mul_one] using!
       (H ⊔ Subgroup.closure {y}).mul_mem hh hy
   have hright : y ∈ H ⊔ Subgroup.closure {x} := by
     have hh : (x * y⁻¹)⁻¹ ∈ H ⊔ Subgroup.closure {x} :=
@@ -77,7 +78,7 @@ theorem adjoin_eq_of_same_left_coset (x y : G) (hxy : x * y⁻¹ ∈ H) :
     have hx : x ∈ H ⊔ Subgroup.closure {x} :=
       (show Subgroup.closure {x} ≤ H ⊔ Subgroup.closure {x} from le_sup_right)
         (Subgroup.subset_closure (by simp))
-    simpa only [mul_inv_rev, inv_inv, mul_assoc, inv_mul_cancel, mul_one] using
+    simpa only [mul_inv_rev, inv_inv, mul_assoc, inv_mul_cancel, mul_one] using!
       (H ⊔ Subgroup.closure {x}).mul_mem hh hx
   apply le_antisymm
   · apply sup_le le_sup_left

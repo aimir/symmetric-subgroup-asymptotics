@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.BinaryFiveLinearOrderFour
-import SymmetricSubgroupAsymptotics.FiniteGroupPrimeMultiplicityGeneratorSaving
-import SymmetricSubgroupAsymptotics.PrimitiveAffineLinearOrderDivisor
-import SymmetricSubgroupAsymptotics.PrimitiveAffineOrdinaryGeneratorRank
-import SymmetricSubgroupAsymptotics.PrimitiveAffineComplementGLDivisibility
-import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryFiveLinearOrderFour
+public import SymmetricSubgroupAsymptotics.FiniteGroupPrimeMultiplicityGeneratorSaving
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineLinearOrderDivisor
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineOrdinaryGeneratorRank
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineComplementGLDivisibility
+public import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+
+@[expose] public section
 
 /-! The literal degree-thirty-two primitive-affine ordinary-generator bound.
 The original point stabilizer embeds faithfully in binary GL5. No finite
 primitive catalogue, global permutation bound, or classification input occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -45,14 +50,14 @@ theorem genRank_le_fifteen (hprimitive : MulAction.IsPreprimitive G X)
     (fun v : C.V => C.equiv.symm (Multiplicative.ofAdd v)) C.equiv.symm.injective
   have hpow : P.p ^ C.d = 32 := by
     have he := P.degree_eq_prime_pow_finrank C.equiv x
-    simpa only [PrimitiveAffineProfile.ElementaryChart.d,hdegree] using he.symm
+    simpa only [PrimitiveAffineProfile.ElementaryChart.d,hdegree] using! he.symm
   have hpdiv : P.p ∣ 2 ^ 5 := by
     change P.p ∣ 32
     rw [←hpow]
     exact dvd_pow_self _ C.d_pos.ne'
   have hp : P.p = 2 := Nat.prime_eq_prime_of_dvd_pow P.p_prime (by decide) hpdiv
   have hd : C.d = 5 := Nat.pow_right_injective (by decide : 2 ≤ 2)
-    (by simpa only [hp] using hpow)
+    (by simpa only [hp] using! hpow)
   let f0 : P.complement x →* Matrix.GeneralLinearGroup (Fin C.d) (ZMod P.p) :=
     FaithfulFiniteLinearRepresentationOrder.matrixHom
       (P.complementRepresentationCore hprimitive C x).ρ

@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOppositeDisjoint
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperCardinality
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOriginalSylow
-import SymmetricSubgroupAsymptotics.CFSGDisjointSylowProjectiveOrder
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOppositeDisjoint
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperCardinality
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOriginalSylow
+public import SymmetricSubgroupAsymptotics.CFSGDisjointSylowProjectiveOrder
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
+
+@[expose] public section
 
 /-! The actual original unitary central quotient has at least the
 square of its literal upper Sylow's order. No group-order formula,
 model recognition, or assumption about the centre is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -58,7 +63,7 @@ theorem twistedA_shifted_order_lower_exp (q : CFSG.PrimePower) (s : ℕ) :
   have h := twistedA_shifted_order_lower q s
   have he : ((s + 3) * (s + 4) / 2) * 2 = (s + 3) * (s + 4) := by
     have hs : s + 4 - 1 = s + 3 := by omega
-    simpa only [Finset.sum_range_id, hs, Nat.mul_comm] using
+    simpa only [Finset.sum_range_id, hs, Nat.mul_comm] using!
       Finset.sum_range_id_mul_two (s + 4)
   rwa [← pow_mul, he] at h
 

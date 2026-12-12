@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.ScalarFourHeadDefinitions
-import SymmetricSubgroupAsymptotics.BinaryTargetOrderEnvelope
-import SymmetricSubgroupAsymptotics.JointSourceGraphs
-import SymmetricSubgroupAsymptotics.EpimorphismKernelLabels
+module
+
+public import SymmetricSubgroupAsymptotics.ScalarFourHeadDefinitions
+public import SymmetricSubgroupAsymptotics.BinaryTargetOrderEnvelope
+public import SymmetricSubgroupAsymptotics.JointSourceGraphs
+public import SymmetricSubgroupAsymptotics.EpimorphismKernelLabels
+
+@[expose] public section
 
 /-!
 # Scalar `F₄` heads over index-three kernels
@@ -20,6 +24,7 @@ an index-three extension of a central binary layer by copies of the natural
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical commutatorElement
 
@@ -69,7 +74,7 @@ theorem scalarFourTwist_zero (v : ScalarFour) : scalarFourTwist 0 v = v :=
 theorem scalarFourTwist_fixed {c : ZMod 3} {v : ScalarFour} (hv : v ≠ 1)
     (h : scalarFourTwist c v = v) : c = 0 :=
   twistAdd_fixed c (Multiplicative.toAdd v)
-    (fun h0 => hv (by simpa using congrArg Multiplicative.ofAdd h0)) h
+    (fun h0 => hv (by simpa using! congrArg Multiplicative.ofAdd h0)) h
 
 /-- An `ω`-stable subgroup of `F₄` containing a nonzero vector is
 everything. -/
@@ -79,21 +84,21 @@ theorem scalarFour_stable_eq_top (A : Subgroup ScalarFour)
   rw [eq_top_iff]
   intro u _
   have hv0 : Multiplicative.toAdd v ≠ 0 :=
-    fun h0 => hv1 (by simpa using congrArg Multiplicative.ofAdd h0)
+    fun h0 => hv1 (by simpa using! congrArg Multiplicative.ofAdd h0)
   rcases twistAdd_span (Multiplicative.toAdd v) hv0 (Multiplicative.toAdd u) with
     h | h | h | h
-  · have : u = 1 := by simpa using congrArg Multiplicative.ofAdd h
+  · have : u = 1 := by simpa using! congrArg Multiplicative.ofAdd h
     rw [this]
     exact A.one_mem
-  · have : u = v := by simpa using congrArg Multiplicative.ofAdd h
+  · have : u = v := by simpa using! congrArg Multiplicative.ofAdd h
     rw [this]
     exact hv
   · have : u = scalarFourTwist 1 v := by
-      simpa [scalarFourTwist] using congrArg Multiplicative.ofAdd h
+      simpa [scalarFourTwist] using! congrArg Multiplicative.ofAdd h
     rw [this]
     exact hA v hv
   · have : u = v * scalarFourTwist 1 v := by
-      simpa [scalarFourTwist] using congrArg Multiplicative.ofAdd h
+      simpa [scalarFourTwist] using! congrArg Multiplicative.ofAdd h
     rw [this]
     exact A.mul_mem hv (hA v hv)
 
@@ -105,7 +110,7 @@ theorem scalarFour_eq_of_fst {u u' : ScalarFour}
       scalarFourFst (scalarFourTwist 1 u')) : u = u' := by
   have := twistAdd_fst (Multiplicative.toAdd u) (Multiplicative.toAdd u')
     (congrArg Multiplicative.toAdd h₁) (congrArg Multiplicative.toAdd h₂)
-  simpa using congrArg Multiplicative.ofAdd this
+  simpa using! congrArg Multiplicative.ofAdd this
 
 /-! ## Twisted homomorphisms -/
 
@@ -134,7 +139,7 @@ theorem twistedHom_card_le {F : Type*} [Group F] [Finite F] (α : F → F)
       (f : F → Multiplicative (ZMod 2))) DFunLike.coe_injective
   have hcard := Nat.card_le_card_of_injective _ hinj
   rw [binaryAbelianizationGroupHom_card] at hcard
-  simpa using hcard
+  simpa using! hcard
 
 
 /-! ## Heads over index-three kernels -/
@@ -319,7 +324,7 @@ theorem scalarFourHeads_jointly_surjective {J : Type*} [Group J] [Finite J]
         rw [(H j).derived_twisted] at hk'
         have hkne : (H j).derived k ≠ 1 := hne1
         have h0 := scalarFourTwist_fixed hkne hk'
-        simpa using congrArg Multiplicative.ofAdd h0
+        simpa using! congrArg Multiplicative.ofAdd h0
       have heq : (H i).top.ker = (H j).top.ker :=
         Subgroup.eq_of_le_of_card_ge hle
           (cyclicThree_ker_card_eq _ _ (H j).top_surjective
@@ -373,7 +378,7 @@ theorem scalarFourHeads_card_le {J : Type*} [Group J] [Finite J]
     simp only [χ, MonoidHom.finsetProd_apply, MonoidHom.comp_apply] at hval
     rw [Finset.prod_eq_single i, Finset.prod_eq_single i] at hval
     · rw [hk i (Finset.mem_univ i)] at hval
-      simpa [scalarFourDot] using congrArg Multiplicative.toAdd hval
+      simpa [scalarFourDot] using! congrArg Multiplicative.toAdd hval
     all_goals first
       | (intro l _ hl
          rw [hk l (Finset.mem_univ l), Pi.mulSingle_eq_of_ne hl, map_one])

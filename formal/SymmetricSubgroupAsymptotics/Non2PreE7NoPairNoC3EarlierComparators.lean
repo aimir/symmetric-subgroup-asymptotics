@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7NoPairNoC3EarlierOwnerCatalogue
-import SymmetricSubgroupAsymptotics.Non2PreE7NonPairConcreteInterface
-import SymmetricSubgroupAsymptotics.Non2PreE7NoPairNoC3AdditiveTailInterface
-import SymmetricSubgroupAsymptotics.C1DegreeNineSourcePatternRelabel
-import SymmetricSubgroupAsymptotics.RepeatedMarkerOwnerBound
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7NoPairNoC3EarlierOwnerCatalogue
+public import SymmetricSubgroupAsymptotics.Non2PreE7NonPairConcreteInterface
+public import SymmetricSubgroupAsymptotics.Non2PreE7NoPairNoC3AdditiveTailInterface
+public import SymmetricSubgroupAsymptotics.C1DegreeNineSourcePatternRelabel
+public import SymmetricSubgroupAsymptotics.RepeatedMarkerOwnerBound
+
+@[expose] public section
 
 /-!
 # Restricting the earlier-owner envelopes to the no-C3 source
@@ -20,6 +24,7 @@ verbatim.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

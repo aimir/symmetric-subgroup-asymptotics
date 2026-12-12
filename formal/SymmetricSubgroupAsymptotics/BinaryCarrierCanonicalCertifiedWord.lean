@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierCertifiedRetention
-import SymmetricSubgroupAsymptotics.BinaryCarrierCanonicalOrbitPhysicalEncoding
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierCertifiedRetention
+public import SymmetricSubgroupAsymptotics.BinaryCarrierCanonicalOrbitPhysicalEncoding
+
+@[expose] public section
 
 /-!
 # Certified words on canonical literal-orbit axes
@@ -17,6 +21,7 @@ the original subgroup, rather than an extra component of a counted family.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleAction
+
+@[expose] public section
 
 /-! The literal two-step array subgroup and its actual additive vector
 quotient. The middle action and quotient map are proved on matrices;

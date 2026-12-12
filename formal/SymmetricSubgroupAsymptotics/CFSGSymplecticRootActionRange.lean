@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryImageAction
-import SymmetricSubgroupAsymptotics.CFSGSymplecticImageRepresentation
-import SymmetricSubgroupAsymptotics.CFSGSerreModelRootGeneration
-import SymmetricSubgroupAsymptotics.CFSGGeneratedActionRange
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryImageAction
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticImageRepresentation
+public import SymmetricSubgroupAsymptotics.CFSGSerreModelRootGeneration
+public import SymmetricSubgroupAsymptotics.CFSGGeneratedActionRange
+
+@[expose] public section
 
 /-! The original type-C Serre model and the literal elementary matrix
 group have exactly the SAME action range on the SAME integral image.

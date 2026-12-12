@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.RepresentationGeneratorRestrictionMaschke
 an actual finite subgroup of invertible order makes that generator bound
 uniform by Maschke, including coordinate-dependent signs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical MonoidAlgebra BigOperators
 namespace SymmetricSubgroupAsymptotics.TernaryMonomialTransitiveMaschkeUniform
@@ -34,7 +35,7 @@ theorem generatedBy_orbitCover {n : ℕ} (representative : Fin n → X)
     rw [single,hg,mul_one] at hm
     have hn := S.toSubmodule.smul_mem ((d g x)⁻¹) hm
     simpa only [← Pi.single_smul,smul_eq_mul,
-      inv_mul_cancel₀ (coefficient_ne_zero b d hone hmul g x)] using hn
+      inv_mul_cancel₀ (coefficient_ne_zero b d hone hmul g x)] using! hn
   have hall (v : X → ZMod 3) : v ∈ S := by
     have he : (∑ i, v i • (Pi.single i 1 : X → ZMod 3)) = v := by
       calc

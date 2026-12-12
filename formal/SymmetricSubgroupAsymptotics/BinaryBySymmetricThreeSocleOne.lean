@@ -7,6 +7,7 @@ has a normally cyclic whole socle. The binary socle cannot project to a
 nontrivial normal binary subgroup of S3; the odd socle costs one position,
 and the two prime types share that same position. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryBySymmetricThreeSocleOne
@@ -20,7 +21,7 @@ local instance : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
     dsimp only [A]
     rw [nat_card_alternatingGroup]
     norm_num [Nat.card_fin]
-  have hternary : IsPGroup 3 A := IsPGroup.of_card (n := 1) (by simpa using hcard)
+  have hternary : IsPGroup 3 A := IsPGroup.of_card (n := 1) (by simpa using! hcard)
   have hd : Disjoint H A := IsPGroup.disjoint_of_ne 2 3 (by decide) H A hbinary hternary
   rcases NaturalFourNormalChains.symmetric_three_normal_total H A hH inferInstance with hHA | hAH
   · apply le_antisymm _ bot_le

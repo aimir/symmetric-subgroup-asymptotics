@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+module
+
+public import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+
+@[expose] public section
 
 /-! Five unavoidable tiny scalar top degrees. Only integer logarithmic
 ceiling certificates are checked; no groups, subgroups or actions are
 enumerated. Actual chief costs are bound separately in the consumer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OrderSixTinyCoarseCeilingCertificates
 

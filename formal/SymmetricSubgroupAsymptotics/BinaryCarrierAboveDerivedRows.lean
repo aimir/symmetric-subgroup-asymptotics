@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierWordHistory
-import SymmetricSubgroupAsymptotics.BinaryCarrierAbelianQuotient
-import SymmetricSubgroupAsymptotics.PrimeDerivedIntersectionImage
-import SymmetricSubgroupAsymptotics.PrimeEvaluationKernelOrder
-import SymmetricSubgroupAsymptotics.JointCapacityRowEnvelope
-import Lean.Elab.Tactic.Omega
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWordHistory
+public import SymmetricSubgroupAsymptotics.BinaryCarrierAbelianQuotient
+public import SymmetricSubgroupAsymptotics.PrimeDerivedIntersectionImage
+public import SymmetricSubgroupAsymptotics.PrimeEvaluationKernelOrder
+public import SymmetricSubgroupAsymptotics.JointCapacityRowEnvelope
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Exact original quotient fields for the entire above-derived branch.
 The only head estimate supplied by the data is an actual original-group
@@ -11,6 +15,7 @@ theorem, separately from the proved order and quotient transports. The
 normal subgroup and its ambient conjugation are retained in every field.
 No numerical normal menu, weights or global coverage is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierAboveDerivedRows

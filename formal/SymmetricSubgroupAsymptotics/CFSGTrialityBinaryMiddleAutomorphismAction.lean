@@ -7,6 +7,7 @@ its literal tensor quotient. In the binary case every additive action
 is linear over the actual two-element fixed field. No image assertion
 about a larger linear group is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityBinaryMiddleAutomorphismAction
@@ -18,13 +19,13 @@ private theorem invariant (q : CFSG.PrimePower) (f : MulAut (fixedMiddle q)) :
   CentralExtensionScalarPairingCharacteristicKernel.projection_ker_map_eq (extensionData q) f
 
 def additiveAction (q : CFSG.PrimePower) :
-    MulAut (fixedMiddle q) →* AddAut (fullEnvelope q) :=
+    MulAut (fixedMiddle q) →* Multiplicative (AddAut (fullEnvelope q)) :=
   CFSGInvariantQuotientAutomorphism.quotientAddAutHom (projection q)
     (projection_surjective q) (MonoidHom.id _) (invariant q)
 
 theorem additiveAction_coordinate (q : CFSG.PrimePower) (f : MulAut (fixedMiddle q))
     (u : fixedMiddle q) :
-    additiveAction q f (coordinate q u)=coordinate q (f u) :=
+    (additiveAction q f).toAdd (coordinate q u)=coordinate q (f u) :=
   CFSGInvariantQuotientAutomorphism.quotientAddAut_first (projection q)
     (projection_surjective q) (MonoidHom.id _) (invariant q) f u
 
@@ -38,19 +39,19 @@ private theorem binary_smul {k V : Type*} [Field k] [AddCommGroup V] [Module k V
   rcases hc with rfl | rfl <;> simp only [zero_smul,one_smul,map_zero]
 
 private def binaryLinearAction {k V A : Type*} [Field k] [AddCommGroup V]
-    [Module k V] [Monoid A] (hk : Nat.card k=2) (rho : A →* AddAut V) :
+    [Module k V] [Monoid A] (hk : Nat.card k=2) (rho : A →* Multiplicative (AddAut V)) :
     A →* (V ≃ₗ[k] V) where
-  toFun a := (rho a).toLinearEquiv (binary_smul hk (rho a))
+  toFun a := (rho a).toAdd.toLinearEquiv (binary_smul hk (rho a).toAdd)
   map_one' := by
     apply LinearEquiv.ext
     intro v
-    change rho 1 v=v
+    change (rho 1).toAdd v=v
     rw [map_one]
     rfl
   map_mul' a b := by
     apply LinearEquiv.ext
     intro v
-    change rho (a*b) v=rho a (rho b v)
+    change (rho (a*b)).toAdd v=(rho a).toAdd ((rho b).toAdd v)
     rw [map_mul]
     rfl
 

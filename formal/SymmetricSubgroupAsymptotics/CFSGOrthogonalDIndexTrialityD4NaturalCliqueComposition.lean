@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NaturalCliqueAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NaturalTypeTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NaturalCliqueAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NaturalTypeTransport
+
+@[expose] public section
 
 /-! Actual elementary images compose, and preserve the natural label
 of EVERY original maximal clique with a specified original vertex. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace
@@ -40,7 +45,7 @@ theorem naturalImage_type_of_maximal_clique [Finite K] (h : elementaryRootGroup 
     rw [← hg, naturalPlaneImage_inv_cancel]
   have he : T = naturalCliqueImage K g T0 := by
     have hc : naturalCliqueImage K g T0 = T := by
-      simpa only [inv_inv] using naturalCliqueImage_inv_cancel K g⁻¹ T
+      simpa only [inv_inv] using! naturalCliqueImage_inv_cancel K g⁻¹ T
     exact hc.symm
   calc
     naturalCliqueType K (naturalCliqueImage K h T) =

@@ -13,6 +13,7 @@ these six binary coordinates; no original top or subgroup registry is used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -111,7 +112,7 @@ instance (s : Fin 5) (q : Frame) : Decidable (allowed s q) := by
 def shape : Fin 8 → Fin 5 := ![0, 1, 0, 0, 1, 2, 3, 4]
 
 def binarySubgroup (s : Fin 5) : Subgroup Frame where
-  carrier := allowed s
+  carrier := {x | allowed s x}
   one_mem' := by
     change allowed s 1
     fin_cases s <;> decide +kernel

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoLatticeReflections
-import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixPairing
-import Mathlib.LinearAlgebra.RootSystem.IsValuedIn
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoLatticeReflections
+public import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixPairing
+public import Mathlib.LinearAlgebra.RootSystem.IsValuedIn
+
+@[expose] public section
 
 /-! The actual rational root pairing of the norm-two integer lattice.
 Its index is the literal norm-two vector subtype and its reflections are

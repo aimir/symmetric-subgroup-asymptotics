@@ -5,6 +5,7 @@ import Mathlib.LinearAlgebra.Prod
 product. The source of its kernel quotient need not be semisimple. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

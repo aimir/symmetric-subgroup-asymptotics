@@ -9,6 +9,7 @@ isometry order bound over the actual quadratic finite-field extension.
 The faithful original representation is retained; an orthonormal basis
 is structural input, not a cardinality or class-budget assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

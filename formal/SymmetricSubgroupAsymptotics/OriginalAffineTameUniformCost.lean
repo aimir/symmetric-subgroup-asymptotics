@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.OriginalAffineBlockCharacteristicHead
-import SymmetricSubgroupAsymptotics.ActualWreathUniformLocalOrderCost
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalAffineBlockCharacteristicHead
+public import SymmetricSubgroupAsymptotics.ActualWreathUniformLocalOrderCost
+
+@[expose] public section
 
 /-! Tame uniform costs on the original affine block action, at every
 profile prime. The literal translation head costs its actual dimension d,
@@ -7,6 +11,7 @@ not log₂|V|. Only the SAME compressed quotient is charged to its genuine
 order, at most p^(d²). This retains d(1+log₂r), which is smaller than the
 whole-component order bound. No permutation-generator input is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalAffineTameUniformCost
 open OriginalAffineBlockCharacteristicHead
@@ -36,7 +41,7 @@ theorem quotient_log_le_dimension_mul_degree_log :
   calc
     Real.logb 2 (Nat.card (block.Component ⧸ P.V) : ℝ) ≤
         ((d^2 : ℕ) : ℝ)*Real.logb 2 (P.p : ℝ) := by
-      simpa only [Real.logb_pow] using hh
+      simpa only [Real.logb_pow] using! hh
     _ = (translationDimension J block P : ℝ)*Real.logb 2 (Nat.card block.Fibre : ℝ) := by
       rw [hr,Real.logb_pow,Nat.cast_pow]
       change (d : ℝ)^2*Real.logb 2 (P.p : ℝ) =
@@ -61,9 +66,9 @@ theorem genRank_le_half_cost (i : block.Points) :
   let t : ℝ := Fintype.card block.Points
   let s := Real.logb 2 (Nat.card block.Fibre : ℝ)
   have hI : 2 ≤ Fintype.card block.Points := by
-    simpa only [Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have hhead : ((headCharge J block P i).capacity : ℝ) ≤ (d : ℝ)*t/2 := by
-    simpa only [headCharge_dimension] using (headCharge J block P i).half
+    simpa only [headCharge_dimension] using! (headCharge J block P i).half
   have htail := ActualWreathUniformLocalOrderCost.genRank_le_half_local_log
     (quotientState J block P) i hI
   change (MarkedC4.genRank (quotientState J block P).A : ℝ) ≤
@@ -73,7 +78,7 @@ theorem genRank_le_half_cost (i : block.Points) :
   have htail' : (MarkedC4.genRank (quotientState J block P).A : ℝ) ≤
       (d : ℝ)*s*t/2+MarkedC4.genRank block.Top := by
     have hm : Real.logb 2 (Nat.card (block.Component ⧸ P.V) : ℝ)*t/2 ≤ (d : ℝ)*s*t/2 := by
-      convert hmul using 1 <;> dsimp only [d,s] <;> ring
+      convert hmul using 1 <;> dsimp -failIfUnchanged only [d,s] <;> ring
     exact htail.trans (add_le_add hm le_rfl)
   have hh := (rank_le_head_add_quotient J block P i).trans (add_le_add hhead htail')
   convert hh using 1 <;> dsimp only [d,t,s] <;> ring
@@ -86,10 +91,10 @@ theorem genRank_le_log_cost (i : block.Points) :
   let t : ℝ := Fintype.card block.Points
   let s := Real.logb 2 (Nat.card block.Fibre : ℝ)
   have hI : 2 ≤ Fintype.card block.Points := by
-    simpa only [Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have hhead : ((headCharge J block P i).capacity : ℝ) ≤
       2*(d : ℝ)*t/Real.sqrt (Real.logb 2 t) := by
-    simpa only [headCharge_dimension] using (headCharge J block P i).logarithmic
+    simpa only [headCharge_dimension] using! (headCharge J block P i).logarithmic
   have htail := ActualWreathUniformLocalOrderCost.genRank_le_log_local_log
     (quotientState J block P) i hI
   change (MarkedC4.genRank (quotientState J block P).A : ℝ) ≤
@@ -102,7 +107,7 @@ theorem genRank_le_log_cost (i : block.Points) :
       2*(d : ℝ)*s*t/Real.sqrt (Real.logb 2 t)+MarkedC4.genRank block.Top := by
     have hm : 2*Real.logb 2 (Nat.card (block.Component ⧸ P.V) : ℝ)*t/Real.sqrt (Real.logb 2 t) ≤
         2*(d : ℝ)*s*t/Real.sqrt (Real.logb 2 t) := by
-      convert hmul using 1 <;> dsimp only [d,s] <;> ring
+      convert hmul using 1 <;> dsimp -failIfUnchanged only [d,s] <;> ring
     exact htail.trans (add_le_add hm le_rfl)
   have hh := (rank_le_head_add_quotient J block P i).trans (add_le_add hhead htail')
   convert hh using 1 <;> dsimp only [d,t,s] <;> ring

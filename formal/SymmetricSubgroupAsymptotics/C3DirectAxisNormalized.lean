@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.C3DirectAxisCount
-import SymmetricSubgroupAsymptotics.FusionArbitraryWidth
+module
+
+public import SymmetricSubgroupAsymptotics.C3DirectAxisCount
+public import SymmetricSubgroupAsymptotics.FusionArbitraryWidth
+
+@[expose] public section
 
 /-!
 # The direct-axis regular C3 row
@@ -11,6 +15,7 @@ the resulting width-three row has a uniform exponential contraction.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped Classical

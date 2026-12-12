@@ -9,6 +9,7 @@ import Mathlib.LinearAlgebra.Quotient.Card
 M of the literal odd-B point semidirect product pay the natural-orbit bound.
 J is only a prime-field subspace, never a larger-field subspace. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

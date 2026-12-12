@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.SmallAffineJointTinyCertificates
+module
+
+public import SymmetricSubgroupAsymptotics.SmallAffineJointTinyCertificates
+
+@[expose] public section
 
 /-! The two remaining literal-order arithmetic specializations of the
 checked small-primary engine. The domain is the same exact divisor set;
 there is no new finite group or permutation enumeration. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SmallAffineJointTinyMoreCertificates
 open SmallAffineJointTinyCertificates

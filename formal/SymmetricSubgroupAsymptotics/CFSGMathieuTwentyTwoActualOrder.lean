@@ -7,6 +7,7 @@ and transitivity of the SAME original22-point generated subgroup.
 Its order11 elements have no fixed point. No named-model identification,
 simplicity, outer budget, or Sylow-generation premise occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyTwoActualOrder
@@ -26,7 +27,7 @@ theorem stabilizer_card (x : Fin 22) :
     Nat.card (MulAction.stabilizer CFSG.Models.Mathieu22 x)=20160 := by
   letI : MulAction.IsPretransitive CFSG.Models.Mathieu22 (Fin 22) := isPretransitive
   have hi : (MulAction.stabilizer CFSG.Models.Mathieu22 x).index=22 := by
-    simpa only [Nat.card_fin] using
+    simpa only [Nat.card_fin] using!
       MulAction.index_stabilizer_of_transitive CFSG.Models.Mathieu22 x
   have hh := (MulAction.stabilizer CFSG.Models.Mathieu22 x).card_mul_index
   rw [hi,card] at hh

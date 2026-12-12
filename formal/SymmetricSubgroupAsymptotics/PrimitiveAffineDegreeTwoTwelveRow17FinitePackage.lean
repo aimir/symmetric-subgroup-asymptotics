@@ -7,6 +7,7 @@ socle bound comes from its exact affine image; its natural module is
 uniformly cyclic by the literal matrix units and algebra projector. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

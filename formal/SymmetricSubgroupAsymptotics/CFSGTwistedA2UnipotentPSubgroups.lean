@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnitriangularSimilitude
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentNormalizerSoluble
-import SymmetricSubgroupAsymptotics.CFSGUpperTriangularPSubgroups
-import Mathlib.GroupTheory.Sylow
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnitriangularSimilitude
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentNormalizerSoluble
+public import SymmetricSubgroupAsymptotics.CFSGUpperTriangularPSubgroups
+public import Mathlib.GroupTheory.Sylow
+
+@[expose] public section
 
 /-! Every defining-characteristic p-subgroup of the ORIGINAL normalizer
 lies in the original q^3 unipotent subgroup. A Sylow upstairs maps onto
@@ -20,7 +24,6 @@ theorem pGroup_upper_diagonal_one {K G : Type} [Field K] [Group G]
   obtain ⟨k, hk⟩ := hG g
   have hp : rho g ^ (p ^ k) = 1 := by rw [← map_pow, hk, map_one]
   have he := congrArg (fun M : Mat K 2 => M i i) hp
-  dsimp only at he
   rw [CFSGUpperUnitriangular.upper_diag_pow (hupper g), Matrix.one_apply_eq] at he
   apply iterateFrobenius_inj K p k
   simpa only [iterateFrobenius_def, one_pow] using he
@@ -65,7 +68,7 @@ theorem original_normalizer_pSubgroups (q : CFSG.PrimePower) (hq : 3 ≤ q.order
     · exact Subtype.ext hu
   let S : Sylow q.prime R := default
   have htop : ((S.mapSurjective hf : Sylow q.prime P) : Subgroup P) = ⊤ :=
-    ((S.mapSurjective hf).3 (hP.to_subgroup ⊤) le_top).symm
+    (S.mapSurjective hf).maximal_isPGroup.eq_of_le (hP.to_subgroup ⊤) le_top
   intro g hg
   have hgmap : (⟨g, hg⟩ : P) ∈ (S : Subgroup R).map f := by
     rw [← Sylow.coe_mapSurjective hf S, htop]

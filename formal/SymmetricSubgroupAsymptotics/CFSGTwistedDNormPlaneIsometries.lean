@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAnisotropicNormForm
-import SymmetricSubgroupAsymptotics.CFSGQuadraticFixedCoefficients
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAnisotropicNormForm
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticFixedCoefficients
+
+@[expose] public section
 
 /-! Literal linear norm-plane isometries are norm-one multiplication,
 possibly followed by the actual quadratic field conjugation. The proof
 uses one genuine nonfixed element, its norm/trace polynomial, and the
 proved fixed-field coefficients; it applies in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDNormPlaneIsometries
@@ -25,13 +30,13 @@ theorem one_fixed_classification (q : CFSG.PrimePower)
       normForm q (a + b) - normForm q a - normForm q b
     rw [← T.map_add, hT, hT, hT]
   have htrace := congrArg (fun x : fixedField q => (x : q.Extension 2)) (hB 1 theta)
-  dsimp only at htrace
+  dsimp -failIfUnchanged only at htrace
   rw [h1] at htrace
   rw [polar_coe, polar_coe] at htrace
   simp only [map_one, one_mul, mul_one] at htrace
   change sigma (T theta) + T theta = sigma theta + theta at htrace
   have hnorm := congrArg (fun x : fixedField q => (x : q.Extension 2)) (hT theta)
-  dsimp only at hnorm
+  dsimp -failIfUnchanged only at hnorm
   rw [normForm_apply, normForm_apply, norm_coe, norm_coe] at hnorm
   change T theta * sigma (T theta) = theta * sigma theta at hnorm
   have hp : (T theta - theta) * (T theta - sigma theta) = 0 := by
@@ -91,7 +96,7 @@ theorem scalar_classification (q : CFSG.PrimePower)
     exact inv_mul_cancel₀ hc
   have hNU (a : q.Extension 2) : normForm q (U a) = normForm q a := by
     rw [hU, normForm_apply, normForm_apply, map_mul, Algebra.norm_inv, hNc, inv_one, one_mul]
-    simpa only [normForm_apply] using hT a
+    simpa only [normForm_apply] using! hT a
   have hTU (a : q.Extension 2) : T a = c * U a := by
     rw [hU, ← mul_assoc, mul_inv_cancel₀ hc, one_mul]
   refine ⟨c, hc, hNc, ?_⟩

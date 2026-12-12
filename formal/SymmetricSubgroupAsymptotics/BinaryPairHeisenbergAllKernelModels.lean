@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairDegreeEightSaturatedExponent
 /-! The fifteen natural-kernel states and their full intrinsic radicals
 are the SAME original correlated pair kernel, for arbitrary affine lifts. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 open BinaryHeisenbergEightNaturalHeads

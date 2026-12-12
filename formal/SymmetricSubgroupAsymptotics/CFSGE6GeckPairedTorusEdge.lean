@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckPairedParameterizedWeyl
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckTorusConjugation
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckPairedParameterizedWeyl
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckTorusConjugation
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Along the paired-paired edge the literal second paired torus acts
 on the first paired root by an arbitrary inverse extension-field scalar.
 This is an actual matrix identity in every characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -35,8 +40,8 @@ private theorem edge_torus_root (K : Type) [Field K] (i j : Fin 2) (t : Kˣ) (a 
     E6_positive_definite E6Base E6Index K (![2,4] i) (![0,5] j) t a
   rw [edge_pairing] at hh
   by_cases hij : i = j
-  · simpa only [if_pos hij, zpow_neg_one] using hh
-  · simpa only [if_neg hij, zpow_zero, mul_one] using hh
+  · simpa only [if_pos hij, zpow_neg_one] using! hh
+  · simpa only [if_neg hij, zpow_zero, mul_one] using! hh
 
 theorem pairedTorus_second_on_first (K : Type) [Field K] (sigma : RingAut K)
     (t : Kˣ) (a : K) :

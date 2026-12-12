@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryQuadraticField
-import Mathlib.RepresentationTheory.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryQuadraticField
+public import Mathlib.RepresentationTheory.Basic
+
+@[expose] public section
 
 /-! Scalar linearity is derived from actual commutation with omega.
 Use this only on the actual cubic centralizer subgroup; a larger S4
 normalizer can act semilinearly and is not asserted scalar-linear. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryCubicScalarLinearRepresentation
 open BinaryQuadraticField (Scalar omega)
@@ -19,7 +24,7 @@ include hk hcentral in
 theorem omega_commutes (h : H) (v : V) : rho h (omega • v)=omega • rho h v := by
   rw [← hk,← hk]
   have hh := congrArg (fun g : H => rho g v) (hcentral h).eq
-  simpa only [map_mul,Module.End.mul_apply] using hh
+  simpa only [map_mul,Module.End.mul_apply] using! hh
 
 /-- Every operator of the actual centralizing subgroup is scalar-linear
 because Scalar is binary-spanned by 1 and omega. -/

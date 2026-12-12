@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRootSections
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCartanDiagramWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRootSections
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCartanDiagramWords
+
+@[expose] public section
 
 /-! The constructed relative source section has exactly its displayed
 root label and diagram-partner label. Fixedness of its chosen simple seed
@@ -7,6 +11,7 @@ is equivalent to fixedness of the actual root, proved from the original
 integral Weyl action; no relative-root classification is assumed. -/
 set_option autoImplicit false
 set_option Elab.async false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSectionDiagramLabels

@@ -1,6 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalMatrices
-import SymmetricSubgroupAsymptotics.CFSGDiagonalMatrixLie
-import Mathlib.Data.Matrix.Cartan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalMatrices
+public import SymmetricSubgroupAsymptotics.CFSGDiagonalMatrixLie
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+@[expose] public section
 
 /-! Symbolic Cartan and mixed-root identities for the natural rank-r A
 matrices. All ranks use the same sparse matrix-unit proofs; no rank census
@@ -10,6 +13,7 @@ set_option autoImplicit false
 set_option Elab.async false
 
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedANaturalMatrices
+attribute [local instance 100] LieRing.ofAssociativeRing
 variable (R : Type*) [CommRing R] (r : ℕ)
 
 theorem cartan_eq (i : Fin r) :
@@ -20,7 +24,12 @@ theorem cartan_eq (i : Fin r) :
 theorem cartan_eq_diagonal (i : Fin r) :
     cartan R r i = Matrix.diagonal
       (Pi.single i.castSucc (1 : R) - Pi.single i.succ 1) := by
-  simpa only [← Matrix.diagonal_single, Matrix.diagonal_sub] using cartan_eq R r i
+  have h := cartan_eq R r i
+  simp only [← Matrix.diagonal_single, Matrix.diagonal_sub] at h
+  refine h.trans ?_
+  apply congrArg Matrix.diagonal
+  funext j
+  rfl
 
 theorem cartan_transpose (i : Fin r) : (cartan R r i).transpose = cartan R r i := by
   simp only [cartan_eq, Matrix.transpose_sub, Matrix.transpose_single]

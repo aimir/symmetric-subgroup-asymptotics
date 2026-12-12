@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckGeneratedOppositeAlignment
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalSimpleParameters
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckImageSylows
-import SymmetricSubgroupAsymptotics.CFSGQuotientOppositeAlignment
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckGeneratedOppositeAlignment
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalSimpleParameters
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckImageSylows
+public import SymmetricSubgroupAsymptotics.CFSGQuotientOppositeAlignment
+
+@[expose] public section
 
 /-! Genuine positive-conjugator alignment descends to the same
 original G2 model through its actual central cover. Both original

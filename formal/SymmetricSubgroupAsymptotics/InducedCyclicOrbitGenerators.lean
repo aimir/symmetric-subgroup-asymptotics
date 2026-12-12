@@ -57,6 +57,6 @@ theorem induced_cyclic_orbit_uniform_one_each
     (inducedMackeySubmoduleCoordinate H N rho M)
     (inducedMackeySubmoduleCoordinate_injective H N rho M)
   apply RepresentationGeneratedBy.of_comp M.toRepresentation N.subtype
-  simpa only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,mul_one] using h
+  simpa only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,mul_one] using! h
 
 end SymmetricSubgroupAsymptotics

@@ -8,6 +8,7 @@ sum. Every Hall source is an actual subgroup from the SAME tableau family.
 Only local physical density/nonexcess conditions are premises; no moment,
 source-column capacity, enumeration or encoding bound is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualCorrelatedTableauHall
@@ -67,9 +68,9 @@ theorem offDiagonal_add_actualHall_le (H : TableauFamily F D T) (c n : ℕ → �
   rw [offDiagonal_eq_actual F D T H]
   apply entropy_add_actualHall_le F H.val.val H.val.property.1 n c ha hr hn hc0 hc1 hmono
   · intro m hm
-    simpa only [layerOrder,dif_pos hm,H.val.property.2.2 ⟨m,hm⟩] using hclog ⟨m,hm⟩
+    simpa only [layerOrder,dif_pos hm,H.val.property.2.2 ⟨m,hm⟩] using! hclog ⟨m,hm⟩
   · intro m hm
-    simpa only [rankAt,dif_pos hm,H.val.property.2.2 ⟨m,hm⟩] using hnonexcess ⟨m,hm⟩
+    simpa only [rankAt,dif_pos hm,H.val.property.2.2 ⟨m,hm⟩] using! hnonexcess ⟨m,hm⟩
 
 /-- The actual source-family cardinality pays precisely off-diagonal
 entropy plus the linear diagonal cost of bounded physical factors. -/
@@ -91,7 +92,7 @@ theorem card_le_offDiagonal_selfCost (H : TableauFamily F D T) (c n : ℕ → �
   simp only [add_mul,Finset.sum_add_distrib]
   unfold offDiagonal
   have hdiagSum : (∑ i : Fin t,c i.val*n i.val*(normalGen (D i) : ℝ))≤(t : ℝ)*B^2 := by
-    simpa only [hdiag,Fintype.card_fin] using hs
+    simpa only [hdiag,Fintype.card_fin] using! hs
   linarith
 
 /-- The SAME actual tableau family and its actual first two source

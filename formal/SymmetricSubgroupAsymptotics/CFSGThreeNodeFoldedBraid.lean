@@ -1,19 +1,24 @@
-import Mathlib.Algebra.Group.Basic
-import Mathlib.Algebra.Group.Commute.Defs
-import Mathlib.Tactic.Group
+module
+
+public import Mathlib.Algebra.Group.Basic
+public import Mathlib.Algebra.Group.Commute.Defs
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Small group identities for folding an A3 chain at its two commuting
 end nodes. No representation, root-group recognition or finite census is
 used in this symbolic braid calculation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGThreeNodeFoldedBraid
 variable {G : Type*} [Group G]
 
 theorem braid_of_involutions_cube (x y : G) (hx : x^2=1) (hy : y^2=1)
     (hc : (x*y)^3=1) : x*y*x=y*x*y := by
-  have hxx : x*x=1 := by simpa only [pow_two] using hx
-  have hyy : y*y=1 := by simpa only [pow_two] using hy
+  have hxx : x*x=1 := by simpa only [pow_two] using! hx
+  have hyy : y*y=1 := by simpa only [pow_two] using! hy
   have hxi : x⁻¹=x := inv_eq_of_mul_eq_one_right hxx
   have hyi : y⁻¹=y := inv_eq_of_mul_eq_one_right hyy
   have hprod : (x*y*x)*(y*x*y)=1 := by

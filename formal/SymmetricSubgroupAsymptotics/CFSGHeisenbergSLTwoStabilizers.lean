@@ -9,6 +9,7 @@ A nonzero additive vector image cannot be invariant under the whole
 actual SL2 when its actual central intersection is proper. No linearity
 of the stabilizer image over the coefficient field is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHeisenbergSLTwoStabilizers
@@ -99,6 +100,6 @@ theorem projected_ne_top_of_nonzero_vector
   have hmem := vectorImage_pairing_mem J (u.a, u.b) ⟨u, hu, rfl⟩ (v.a, v.b) ⟨v, hv, rfl⟩
   change dot u.b v.a - dot v.b u.a ∈ centralPreimage J at hmem
   simpa only [dot, Fin.sum_univ_one, hua, hub, hva, hvb,
-    mul_one, zero_mul, sub_zero] using hmem
+    mul_one, zero_mul, sub_zero] using! hmem
 
 end SymmetricSubgroupAsymptotics.CFSGHeisenbergSLTwoStabilizers

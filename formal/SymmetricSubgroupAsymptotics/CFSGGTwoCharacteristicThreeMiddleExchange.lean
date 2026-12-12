@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleLayerCounts
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalHigherRootCovariance
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleLayerCounts
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalHigherRootCovariance
+
+@[expose] public section
 
 /-! The second actual source is the image under the checked exceptional
 automorphism of the SAME original Model. It centralizes the exchanged
 short central parameter pointwise. No automorphism is lifted from a
 projective quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleExchange
@@ -47,6 +52,6 @@ theorem exchangedSource_centralizes_third (a : K) : exchangedSource K ≤
   apply Subgroup.mem_centralizer_singleton_iff.mpr
   have hc := Subgroup.mem_centralizer_singleton_iff.mp (source_centralizes_high K a hg)
   have he := congrArg (exceptionalModelEquiv K) hc
-  simpa only [map_mul,exceptional_highest] using he
+  simpa only [map_mul,exceptional_highest] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleExchange

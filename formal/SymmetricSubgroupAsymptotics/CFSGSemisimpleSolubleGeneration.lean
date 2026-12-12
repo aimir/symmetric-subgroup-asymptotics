@@ -50,7 +50,12 @@ theorem sylow_normalizers_conjugate_across {G H : Type*} [Group G] [Group H]
   obtain ⟨g, hg⟩ := MulAction.exists_smul_eq H Q R
   have hsub : (R : Subgroup H) = (Q : Subgroup H).map (MulAut.conj g).toMonoidHom := by
     have h := congrArg (fun A : Sylow p H => (A : Subgroup H)) hg
-    simpa only [Sylow.smul_def, Sylow.pointwise_smul_def, Subgroup.pointwise_smul_def] using h.symm
+    have hconj : MulDistribMulAction.toMonoidEnd (MulAut H) H (MulAut.conj g) =
+        (MulAut.conj g).toMonoidHom := by
+      ext z
+      rfl
+    simpa only [Sylow.smul_def, Sylow.pointwise_smul_def,
+      Subgroup.pointwise_smul_def, hconj] using h.symm
   refine ⟨g, ?_⟩
   calc
     _ = Subgroup.normalizer (((P : Subgroup G).map e.toMonoidHom) : Set H) :=
@@ -150,7 +155,7 @@ theorem semisimple_soluble_generation_of_equiv {I : Type*} [Fintype I]
   letI semisimpleGeneration_originalSoluble : IsSolvable H := hsol
   let a := H.equivMapOfInjective e.toMonoidHom e.injective
   have hmapSol : IsSolvable (H.map e.toMonoidHom) :=
-    solvable_of_solvable_injective (f := a.symm.toMonoidHom) a.symm.injective
+    @Group.isSolvable_of_isSolvable_injective _ _ _ _ a.symm.toMonoidHom a.symm.injective hsol
   refine ⟨H.map e.toMonoidHom, e g, hmapSol, intravariant_map_equiv e H hinv, ?_,
     two_conjugates_generate_map e H g hgen⟩
   rw [← Subgroup.map_equiv_normalizer_eq, hself]

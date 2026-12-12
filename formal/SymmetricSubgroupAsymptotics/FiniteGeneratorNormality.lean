@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryGeneratorWords
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryGeneratorWords
+
+@[expose] public section
 
 /-! Relative normality from literal generator conjugates in a finite
 ambient group. Only forward conjugates of lower generators by upper
 generators are checked. Finiteness supplies inverse preservation, and
 closure supplies all words. No multiplication table is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

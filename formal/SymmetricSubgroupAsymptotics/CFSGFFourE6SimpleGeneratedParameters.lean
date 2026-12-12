@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6GeneratedOriginalProjection
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalSimpleParameters
-import SymmetricSubgroupAsymptotics.CFSGE6GeckRelativeSimpleHom
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6GeneratedOriginalProjection
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalSimpleParameters
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckRelativeSimpleHom
+
+@[expose] public section
 
 /-! Native F4 signed simple parameters and their rank-one Weyl words
 inside the SAME diagram-fixed E6 root-generated subgroup J. -/

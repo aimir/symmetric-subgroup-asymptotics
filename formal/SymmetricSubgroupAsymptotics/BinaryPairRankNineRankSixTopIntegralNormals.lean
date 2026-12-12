@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.QuotientCenterIntegralCoinvariants
 FULL integral proper-normal orders at most256. The normal preimage of an
 arbitrary nonabelian quotient centre is retained exactly. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -19,7 +22,7 @@ theorem rank_nine_rank_six_top_proper_normal_integral_order_le_256
     (hTopRank : 6≤MarkedC4.genRank F.top.range)
     (N : Subgroup U) [N.Normal] (hproper : N≠⊤) :
     normalIntegralCoinvariantOrder N≤256 := by
-  have hdegree : Nat.card X=32 := by simpa only [Nat.card_fin] using F.card_points
+  have hdegree : Nat.card X=32 := by simpa only [Nat.card_fin] using! F.card_points
   have hexp := binary_degree_thirty_two_rank_nine_abelianization_exponent U hU hdegree hrank
   have hAb : Nat.card (Abelianization U)=512 := by
     rw [pGroup_abelianization_card_eq_pow_genRank 2 hU hexp,hrank]

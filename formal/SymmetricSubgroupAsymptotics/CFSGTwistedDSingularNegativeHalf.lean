@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalQuadraticTwist
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalQuadraticTwist
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 /-! On the actual fork-fixed vector carrier, the final paired plane is
 anisotropic. Thus vanishing untouched negative coordinates of a singular
 vector forces the whole negative half and both final coordinates to vanish. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDSingularNegativeHalf
@@ -24,12 +29,12 @@ theorem vanishing_negative_half (K : Type) [Field K] (s : ℕ) (σ : K ≃+* K)
       apply Finset.sum_eq_zero
       intro i _
       rw [hn i, mul_zero]
-    simpa only [hs, zero_add, last] using hQ
+    simpa only [hs, zero_add, last] using! hQ
   have hp : v (Sum.inl (last s)) = 0 := by
     rw [fixed_last_pair K s σ v hv] at hnorm
     rcases mul_eq_zero.mp hnorm with h | h
     · exact h
-    · exact σ.injective (by simpa only [map_zero] using h)
+    · exact σ.injective (by simpa only [map_zero] using! h)
   refine ⟨hp, ?_⟩
   funext i
   rcases Fin.eq_castSucc_or_eq_last i with ⟨j, rfl⟩ | rfl

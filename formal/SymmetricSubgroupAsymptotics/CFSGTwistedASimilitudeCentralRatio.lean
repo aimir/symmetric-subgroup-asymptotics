@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAFixedLiftPullback
-import SymmetricSubgroupAsymptotics.CFSGTwistedACentralDerivedLift
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAFixedLiftPullback
+public import SymmetricSubgroupAsymptotics.CFSGTwistedACentralDerivedLift
+
+@[expose] public section
 
 /-! The scalar ambiguity of every actual fixed natural lift is central.
 Consequently it disappears on the SAME pullback commutator subgroup. -/

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianCorrectionRange
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitarySubspaceCompression
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRankTwoSingularSpan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianCorrectionRange
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitarySubspaceCompression
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRankTwoSingularSpan
+
+@[expose] public section
 
 /-! The actual five-space head correction parametrizes the WHOLE joint
 perpendicular and retains the original three-space residual norm. Literal
 singular spanning then supplies an outside singular witness whenever the
 actual correction range is not contained in the specified submodule. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

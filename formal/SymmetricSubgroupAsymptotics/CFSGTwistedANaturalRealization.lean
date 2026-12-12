@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalSerre
-import SymmetricSubgroupAsymptotics.CFSGSerreSquareZeroMatrixActions
-import SymmetricSubgroupAsymptotics.CFSGSerreFixedRootElements
-import SymmetricSubgroupAsymptotics.CFSGSerreOrdinaryTwistModels
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalSerre
+public import SymmetricSubgroupAsymptotics.CFSGSerreSquareZeroMatrixActions
+public import SymmetricSubgroupAsymptotics.CFSGSerreFixedRootElements
+public import SymmetricSubgroupAsymptotics.CFSGSerreOrdinaryTwistModels
+
+@[expose] public section
 
 /-!
 # The original arbitrary-rank Serre A action on its actual matrix image
@@ -108,7 +112,7 @@ theorem naturalAction_root (K : Type) [Field K] (r : ℕ)
     (naturalAction K r (CFSGSerreModelRootGeneration.modelRoot (CartanMatrix.A r)
       K neg i t) y).val =
       (1 + t • rootMatrix K r neg i) * y.val * (1 - t • rootMatrix K r neg i) := by
-  simpa only [realizationData_fieldRoot] using
+  simpa only [naturalAction,realizationData_fieldRoot] using
     CFSGSerreSquareZeroMatrix.imageRepresentation_root (realizationData r) K neg i t y
 
 def twistedFixedAction (r : ℕ) (q : CFSG.PrimePower) :

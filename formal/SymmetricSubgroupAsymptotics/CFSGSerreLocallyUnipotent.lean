@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Module.LinearMap.End
-import Mathlib.Algebra.Module.Submodule.Equiv
-import Mathlib.Algebra.Ring.GeomSum
+module
+
+public import Mathlib.Algebra.Module.LinearMap.End
+public import Mathlib.Algebra.Module.Submodule.Equiv
+public import Mathlib.Algebra.Ring.GeomSum
+
+@[expose] public section
 
 /-! A pointwise locally nilpotent perturbation of the identity is an
 actual linear equivalence, with a finite geometric inverse at each point.

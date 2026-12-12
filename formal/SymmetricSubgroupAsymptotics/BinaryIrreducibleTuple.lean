@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CentralCharacterConstituent
-import SymmetricSubgroupAsymptotics.BinaryCentralOmegaDetection
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.CentralCharacterConstituent
+public import SymmetricSubgroupAsymptotics.BinaryCentralOmegaDetection
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! A finite binary group has a jointly faithful tuple of irreducible
 representations indexed by a basis of its actual central involutions.
@@ -86,7 +90,8 @@ theorem binaryOmegaCoordinate_faithful [Finite G] (z : binaryCentralOmega G)
   apply (Module.finBasis (ZMod 2) (Additive (binaryCentralOmega G))).repr.injective
   apply Finsupp.ext
   intro i
-  simpa only [map_zero,Finsupp.zero_apply] using congrArg Multiplicative.toAdd (hz i)
+  simp only [map_zero, Finsupp.zero_apply]
+  exact congrArg Multiplicative.toAdd (hz i)
 
 def binaryOmegaScalarCharacter [Finite G]
     (i : Fin (Module.finrank (ZMod 2) (Additive (binaryCentralOmega G)))) :

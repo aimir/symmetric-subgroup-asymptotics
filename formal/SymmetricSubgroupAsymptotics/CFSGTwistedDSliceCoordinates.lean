@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicCoordinates
+
+@[expose] public section
 
 /-! Literal reassociation of the original fixed coordinates into a
 hyperbolic part and the anisotropic norm coordinate. The hyperbolic form
 and every slice vector are actual linear restrictions of the SAME Q. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDSliceCoordinates

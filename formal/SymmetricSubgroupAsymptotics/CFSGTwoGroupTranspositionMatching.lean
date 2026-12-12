@@ -6,6 +6,9 @@ two different partners of one point would produce an element of order
 three. A fixed-point-free pairing whose every pair flip lies in the
 two-group is therefore preserved by its full normalizer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

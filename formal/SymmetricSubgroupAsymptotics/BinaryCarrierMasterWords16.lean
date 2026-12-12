@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierMasterMenuHistory
-import SymmetricSubgroupAsymptotics.BinaryCarrierMasterEnvelopeCoverage16
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierMasterMenuHistory
+public import SymmetricSubgroupAsymptotics.BinaryCarrierMasterEnvelopeCoverage16
+
+@[expose] public section
 
 /-! Arbitrary ordered words, with repetitions, in the five literal
 degree-sixteen masters. Every original normal history receives the proved
 numerical reserve. Original subgroup weights and arbitrary survival tests
 remain explicit; no owner coverage or physical weight bound is inferred. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierMasterWords16

@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Algebra.Module.LinearMap.Defs
+module
+
+public import Mathlib.LinearAlgebra.TensorProduct.Tower
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Algebra.Module.LinearMap.Defs
+
+@[expose] public section
 
 /-! Canonical scalar extension from literal integer matrices to matrices
 over a commutative ring, constructed on the actual tensor product. -/

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.C3PhysicalOwnerFirstFusion
-import SymmetricSubgroupAsymptotics.TernaryHighActionDegrees
+module
+
+public import SymmetricSubgroupAsymptotics.C3PhysicalOwnerFirstFusion
+public import SymmetricSubgroupAsymptotics.TernaryHighActionDegrees
+
+@[expose] public section
 
 /-!
 # Finite widths for the high-C3 first-owner cover
@@ -12,6 +16,7 @@ first-owner fusion chart.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

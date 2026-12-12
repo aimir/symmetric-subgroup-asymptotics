@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2FactorLines
-import SymmetricSubgroupAsymptotics.CFSGTypeATransvectionFamilies
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2FactorLines
+public import SymmetricSubgroupAsymptotics.CFSGTypeATransvectionFamilies
+
+@[expose] public section
 
 /-! Complete exhaustion of original residual maximal singular planes
 by the two actual ruling families. A determinant-zero submodule has
 one uniform column line or one uniform row line; dimension two then
 forces equality with the corresponding literal ruling plane. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2Coordinates

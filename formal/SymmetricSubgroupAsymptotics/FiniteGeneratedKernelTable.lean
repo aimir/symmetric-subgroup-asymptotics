@@ -5,6 +5,9 @@ import Mathlib.SetTheory.Cardinal.Finite
 and generator conjugations are literal identities in that group; the whole
 generated group is never enumerated and the kernel need not be central. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -59,7 +62,7 @@ theorem normal (hsource : Subgroup.closure (Set.range source)=⊤) : C.subgroup.
       obtain ⟨i,rfl⟩ := C.chart_surjective k
       rw [C.conjugateKernel_chart]
       exact C.conjugate_eq j i)
-  simpa only [Subgroup.range_subtype] using hn
+  simpa only [Subgroup.range_subtype] using! hn
 
 instance subgroupFinite [Finite I] : Finite C.subgroup :=
   Finite.of_equiv I C.chartEquiv

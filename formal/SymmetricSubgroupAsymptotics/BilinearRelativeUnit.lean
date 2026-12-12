@@ -6,6 +6,7 @@ import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 Symmetry makes it selfadjoint, common invariance retains the original
 centralizer, and an actual isometry has adjoint equal to its inverse. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -62,6 +63,6 @@ theorem isometry_adjoint_inverse (hSymm : B.IsSymm)
   change B (B.leftAdjointOfNondegenerate hB A.toLinearMap x) y = B (A.symm x) y
   calc
     _ = B x (A y) := adjoint_apply B hB _ x y
-    _ = _ := by simpa only [A.apply_symm_apply] using hA (A.symm x) y
+    _ = _ := by simpa only [A.apply_symm_apply] using! hA (A.symm x) y
 
 end SymmetricSubgroupAsymptotics.BilinearRelativeUnit

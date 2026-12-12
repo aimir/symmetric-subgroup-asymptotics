@@ -1,6 +1,10 @@
-import Mathlib.Data.Matrix.Mul
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Exact sparse products for a weighted permutation Gram matrix. -/
 set_option autoImplicit false

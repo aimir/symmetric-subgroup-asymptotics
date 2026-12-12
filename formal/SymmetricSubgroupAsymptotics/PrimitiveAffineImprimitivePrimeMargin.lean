@@ -20,6 +20,7 @@ abelian composition factors.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped ArithmeticFunction.Omega Classical
 
@@ -78,7 +79,7 @@ theorem component_card_dvd_prime_mul_pred
   have hAut : Nat.card (MulAut P.V) = r - 1 := by
     rw [IsCyclic.card_mulAut, hVcard, Nat.totient_prime hr]
   have hcomp' : Nat.card (P.complement x) ∣ r - 1 := by
-    simpa only [hAut] using hcomp
+    simpa only [hAut] using! hcomp
   have hfactor := (P.isComplement'_complement x).card_mul
   rw [hVcard] at hfactor
   rw [← hfactor]
@@ -214,15 +215,15 @@ theorem weightedAbelianFactorBudget_fortyTwo :
       (1 : ℝ) / 2 + Real.logb 2 3 / 3 + Real.logb 2 7 / 7 := by
   have h2 : weightedAbelianFactorBudget 2 =
       (1 : ℝ) * (Real.logb 2 2 / 2) := by
-    simpa using weightedAbelianFactorBudget_prime_pow
+    simpa using! weightedAbelianFactorBudget_prime_pow
       (p := 2) (a := 1) Nat.prime_two
   have h3 : weightedAbelianFactorBudget 3 =
       (1 : ℝ) * (Real.logb 2 3 / 3) := by
-    simpa using weightedAbelianFactorBudget_prime_pow
+    simpa using! weightedAbelianFactorBudget_prime_pow
       (p := 3) (a := 1) Nat.prime_three
   have h7 : weightedAbelianFactorBudget 7 =
       (1 : ℝ) * (Real.logb 2 7 / 7) := by
-    simpa using weightedAbelianFactorBudget_prime_pow
+    simpa using! weightedAbelianFactorBudget_prime_pow
       (p := 7) (a := 1) (by norm_num)
   rw [show 42 = 2 * 21 by norm_num,
     weightedAbelianFactorBudget_mul (by norm_num) (by norm_num),
@@ -329,7 +330,7 @@ noncomputable def of_primeElevenToTwentyThree
     have heta : T.tower.envelope.eta ≤
         fixedTargetCompositionGamma * ((s : ℝ) / 2) *
           T.tower.abelianLength := by
-      simpa only [s, Fintype.card_eq_nat_card] using
+      simpa only [s, Fintype.card_eq_nat_card] using!
         ActualWreathCompressionTower.envelope_eta_le_abelianLength T.tower
     have hgamma0 : 0 ≤ fixedTargetCompositionGamma := by
       unfold fixedTargetCompositionGamma
@@ -341,7 +342,7 @@ noncomputable def of_primeElevenToTwentyThree
       exact heta.trans (mul_le_mul_of_nonneg_left (by exact_mod_cast hlen)
         (mul_nonneg hgamma0 (by positivity)))
     have hv : T.tower.envelope.v = s := by
-      simpa only [s, Fintype.card_eq_nat_card] using
+      simpa only [s, Fintype.card_eq_nat_card] using!
         ActualWreathCompressionTower.envelope_v T.tower
     change preE7CharacterRho * w ≤
       ((evenWidth w : ℝ) - T.tower.envelope.v) / 8 - T.tower.envelope.eta
@@ -366,7 +367,7 @@ noncomputable def of_primeSeven
       norm_num
     have hdiv : Nat.card block.Component ∣ 42 := by
       have h := component_card_dvd_prime_mul_pred block P hrPrime
-      simpa only [hr] using h
+      simpa only [hr] using! h
     have hbudget : weightedAbelianFactorBudget (Nat.card block.Component) ≤
         weightedAbelianFactorBudget 42 :=
       weightedAbelianFactorBudget_mono_of_dvd
@@ -395,13 +396,13 @@ noncomputable def of_primeSeven
         _ = ((s / 2 : ℕ) : ℝ) * weightedAbelianFactorBudget 42 := by
           simp only [s, Fintype.card_eq_nat_card]
     have hv : T.tower.envelope.v = s := by
-      simpa only [s, Fintype.card_eq_nat_card] using
+      simpa only [s, Fintype.card_eq_nat_card] using!
         ActualWreathCompressionTower.envelope_v T.tower
     change preE7CharacterRho * w ≤
       ((evenWidth w : ℝ) - T.tower.envelope.v) / 8 - T.tower.envelope.eta
     rw [hv]
     apply primeSeven_weightedMargin s w block.degrees_ge_two.2
-    · simpa only [hr] using width_eq block
+    · simpa only [hr] using! width_eq block
     · exact heta
 
 end ComponentSource

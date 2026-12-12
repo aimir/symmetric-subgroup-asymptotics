@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7TwoFourDiagonalHead
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7TwoFourDiagonalHead
+
+@[expose] public section
 
 /-!
 # The classes `Xc` and `Xs`
@@ -13,6 +17,7 @@ projection and the block exchange map `Xc` onto `A₄ × C₂` and `Xs` onto
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 
@@ -90,7 +95,8 @@ theorem diag_mem (X : Subgroup W4) (hA : gA ∈ X) (hS : gS ∈ X) (hV : VW ≤ 
         apply Subtype.ext
         rw [hwW, show (w : W4).left = 1 from Prod.ext h1 (he ▸ h1), map_one]
         rfl
-      · convert hwN using 1
+      · change w ∈ N at hwN
+        convert hwN using 1
         apply Subtype.ext
         show inl ((w : W4).left.1, (w : W4).left.1) = (w : W4)
         rw [hwW, left_inl]

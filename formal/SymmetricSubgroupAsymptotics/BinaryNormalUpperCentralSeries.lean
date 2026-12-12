@@ -6,6 +6,9 @@ import Mathlib.GroupTheory.Nilpotent
 upper central term. Its quotient-centre preimage lies in the NEXT term,
 and its exact original order pays the quotient-centre cardinality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -19,7 +22,7 @@ theorem binary_normal_le_upperCentralSeries_of_card_le
   induction k generalizing L with
   | zero =>
     rw [Subgroup.upperCentralSeries_zero]
-    exact le_of_eq (L.eq_bot_of_card_le (by simpa only [pow_zero] using hcard))
+    exact le_of_eq (L.eq_bot_of_card_le (by simpa only [pow_zero] using! hcard))
   | succ k ih =>
     by_cases hbot : L=⊥
     · exact hbot ▸ bot_le

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwoPlaneIntersectionPartition
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootPlaneAdjacency
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularPlaneAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwoPlaneIntersectionPartition
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootPlaneAdjacency
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularPlaneAction
+
+@[expose] public section
 
 /-! The exact original-carrier partition of distinct nonadjacent B
 singular two-planes: disjoint, or meeting in a point with nonsingular sum.
 No distance-two census or common-neighbour count is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneFamilyAction
@@ -29,7 +34,7 @@ theorem intersectingNonadjacent_ne (s : ℕ) (P Q : SingularPlanes (K := K) s)
     (h : IntersectingNonadjacent s P Q) : P ≠ Q := by
   intro he
   subst Q
-  exact h.2 (by simpa only [sup_idem] using P.property.2)
+  exact h.2 (by simpa only [sup_idem] using! P.property.2)
 
 theorem intersectingNonadjacent_not_adjacent (s : ℕ) (P Q : SingularPlanes (K := K) s)
     (h : IntersectingNonadjacent s P Q) : ¬PlaneAdjacent s P.val Q.val :=

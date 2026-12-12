@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedCentralLowest
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLowestBracketPeeling
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckLongRootFamilyCover
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedCentralLowest
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLowestBracketPeeling
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckLongRootFamilyCover
+
+@[expose] public section
 
 /-! A central element of the genuine triality-fixed positive group has
 no coordinates below the highest D4 root. Four literal height steps use
@@ -10,6 +14,7 @@ set_option Elab.async false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedCentralPeeling
+attribute [local instance] CFSGTrialityGeckHeightQuotientTwist.quotientGroup
 open CFSGTrialityD4NormTwo CFSGTrialityD4PositiveRootOrbits CFSGTrialityD4PositiveRootIndex
 open CFSGTrialityGeckDiagramCovariance CFSGTrialityGeckFixedCentralLowest
 open CFSGTrialityGeckShortLowestCommutant CFSGTrialityGeckHeightQuotientTwist

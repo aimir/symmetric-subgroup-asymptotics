@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimeRelativeRadical
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeRelativeRadical
+
+@[expose] public section
 
 /-! The literal kernel of a whole-group invariant character on an original
 normal subgroup. Its normality is in the whole original ambient group.
 For a nonzero character the original subgroup has index p over this kernel;
 neither a chosen quotient model nor an order premise is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

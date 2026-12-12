@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailOperators
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationElements
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailOperators
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationElements
+
+@[expose] public section
 
 /-! The actual B tail root group embeds in the next original B group.
 Every original root word is carried to its actual successor-index root
 word; membership of the full group follows from the original closure. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailCoordinates
@@ -14,14 +19,14 @@ variable (K : Type) [Field K]
 theorem zeroTailLinear_rootMatrix (n : ℕ) (neg : Bool) (i : Fin n) :
     zeroTailLinear K n (rootMatrix K n neg i) = rootMatrix K (n + 1) neg i.succ := by
   cases neg
-  · simpa only [rootMatrix, Bool.false_eq_true, if_false] using zeroTailLinear_positive K n i
-  · simpa only [rootMatrix, if_true] using zeroTailLinear_negative K n i
+  · simpa only [rootMatrix, Bool.false_eq_true, if_false] using! zeroTailLinear_positive K n i
+  · simpa only [rootMatrix, if_true] using! zeroTailLinear_negative K n i
 
 theorem zeroTailLinear_rootSecond (n : ℕ) (neg : Bool) (i : Fin n) :
     zeroTailLinear K n (rootSecond K n neg i) = rootSecond K (n + 1) neg i.succ := by
   cases neg
-  · simpa only [rootSecond, Bool.false_eq_true, if_false] using zeroTailLinear_positiveSecond K n i
-  · simpa only [rootSecond, if_true] using zeroTailLinear_negativeSecond K n i
+  · simpa only [rootSecond, Bool.false_eq_true, if_false] using! zeroTailLinear_positiveSecond K n i
+  · simpa only [rootSecond, if_true] using! zeroTailLinear_negativeSecond K n i
 
 theorem tailUnitHom_rootTransvection (n : ℕ) (neg : Bool) (i : Fin n) (a : K) :
     tailUnitHom K n (rootTransvection K n neg i a) = rootTransvection K (n + 1) neg i.succ a := by

@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalBruhatUniqueness
-import SymmetricSubgroupAsymptotics.CFSGGTwoWeylMonomial
-import SymmetricSubgroupAsymptotics.CFSGMatrixUnitInverseTranspose
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoOrdinaryBorelTwist
-import SymmetricSubgroupAsymptotics.CFSGRankTwoSixBraidWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalBruhatUniqueness
+public import SymmetricSubgroupAsymptotics.CFSGGTwoWeylMonomial
+public import SymmetricSubgroupAsymptotics.CFSGMatrixUnitInverseTranspose
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoOrdinaryBorelTwist
+public import SymmetricSubgroupAsymptotics.CFSGRankTwoSixBraidWords
+
+@[expose] public section
 
 /-! Exact native monomial coordinates of original Weyl words and their
 Ree images. The field-dependent row weights are retained, while the
 permutation is computed solely from the two literal finite permutations. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoOriginalWeylMonomials

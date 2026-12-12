@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.OriginalNonaffineSmallUnitaryBlockOrdinaryStep
-import SymmetricSubgroupAsymptotics.CFSGUnitaryBinaryRankThreeFrattiniHead
-import SymmetricSubgroupAsymptotics.NonaffineFourGeneratorEightDegreeOrdinaryAggregate
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalNonaffineSmallUnitaryBlockOrdinaryStep
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryBinaryRankThreeFrattiniHead
+public import SymmetricSubgroupAsymptotics.NonaffineFourGeneratorEightDegreeOrdinaryAggregate
+
+@[expose] public section
 
 /-! Whole original unitary imprimitive ordinary induction. The sole
 small binary rank-three state uses its actual Frattini-shear head4 and
@@ -8,6 +12,7 @@ actual outer cardinal2. All other states are supplied by the previously
 checked original unitary reduction; only strictly smaller TRANSITIVE
 ordinary bounds are used, with the SAME source, socle and top. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalNonaffineUnitaryBlockOrdinaryStep
 open PrimitiveSocleRawStructure TraceyStrictlySmallerTransitiveActions
@@ -41,10 +46,10 @@ private theorem source_head_cost (i : block.Points) (hk : D.factorCount = 1)
   have htop : (MarkedC4.genRank block.Top : ℝ) ≤ traceyPermutationGeneratorCeiling t := by
     letI : MulAction.IsPretransitive block.Top block.Points := block.top_pretransitive
     have hh := rank_of_faithful_transitive_action n hbelow block.Top block.Points
-      block.degrees_ge_two.2 (by simpa only [Nat.card_fin] using block.degrees_lt.2)
+      block.degrees_ge_two.2 (by simpa only [Nat.card_fin] using! block.degrees_lt.2)
     exact_mod_cast hh
   have hI : 2 ≤ Fintype.card block.Points := by
-    simpa only [Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have hsource := genRank_le_simple_add_outer_rate_of_one_factor (initialState J block) D i hI hk
   simp only [Fintype.card_eq_nat_card] at hsource
   change (MarkedC4.genRank J : ℝ) ≤ (MarkedC4.genRank D.Simple : ℝ)+
@@ -75,12 +80,12 @@ theorem genRank_le_ceiling (rank : ℕ) (q : CFSG.PrimePower)
   obtain ⟨ell,hell⟩ := exists_leastProperIndex D.Simple
   have hm := CFSGReduction.leastProperIndex_of_mulEquiv e ell hell
   have horder : ell^2 < Nat.card D.Simple := by
-    simpa only [Nat.card_congr e.toEquiv] using
+    simpa only [Nat.card_congr e.toEquiv] using!
       CFSGTwistedAUnitaryCoordinates.twistedA_admissible_leastIndex_square_lt 3 (by omega) q
         (by omega) ell hm
   have hfield := CFSGTwistedAUnitaryCoordinates.twistedA_admissible_order_power_le_leastProperIndex
     3 (by omega) q (by omega) ell hm
-  have hell8 : 8 ≤ ell := by simpa only [hq2] using hfield
+  have hell8 : 8 ≤ ell := by simpa only [hq2] using! hfield
   have hr8 := hell8.trans (PrimitiveSocleLeastIndexDegreeComparison.least_index_le_degree D ell hell)
   have hdegree := primitiveSocle_power_le_degree (show 5 ≤ ell by omega) horder (D.degreeForm hell)
   have hk : D.factorCount = 1 := by
@@ -104,11 +109,11 @@ theorem genRank_le_ceiling (rank : ℕ) (q : CFSG.PrimePower)
   let t := Nat.card block.Points
   have hc0 := source_head_cost J block D i hk 4 1 hhead hout hbelow
   have hc : (MarkedC4.genRank J : ℝ) ≤ 4+1*rate t+traceyPermutationGeneratorCeiling t := by
-    simpa only [Nat.cast_ofNat,Nat.cast_one] using hc0
+    simpa only [Nat.cast_ofNat,Nat.cast_one] using! hc0
   have hreal := hc.trans (NonaffineFourGeneratorEightDegreeOrdinaryAggregate.cost_le r t
     hr8 hsmall block.degrees_ge_two.2 4 1
     (by norm_num) (le_refl _) (by norm_num) (le_refl _))
-  have hproduct : r*t = n := by simpa only [Nat.card_fin] using block.degree_product
+  have hproduct : r*t = n := by simpa only [Nat.card_fin] using! block.degree_product
   have hproductR : (r : ℝ)*(t : ℝ) = (n : ℝ) := by exact_mod_cast hproduct
   simp only [hproductR] at hreal
   have hh := hreal.trans (Nat.le_ceil ((n : ℝ)/Real.sqrt (Real.logb 2 (n : ℝ))))

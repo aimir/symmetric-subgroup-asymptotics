@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckOppositionUpperNormalizer
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOppositionSimpleRatio
-import SymmetricSubgroupAsymptotics.CFSGE6GeckMinimalOvergroups
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckOppositionUpperNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOppositionSimpleRatio
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckMinimalOvergroups
+
+@[expose] public section
 
 /-! The displayed opposite orbit parabolics are conjugates of the
 already intrinsic positive minimal parabolics. The actual opposition
 commutator is retained in the whole negative normalizer, rather than
 being asserted to lie in a generated torus. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -32,7 +37,7 @@ private theorem conjugate_sup_closure {G : Type*} [Group G] (B N : Subgroup G)
   have hw : w∈H := by
     have hh := H.mul_mem (H.inv_mem (hN hdN)) hwH
     rw [he] at hh
-    simpa only [inv_mul_cancel_left] using hh
+    simpa only [inv_mul_cancel_left] using! hh
   apply le_antisymm
   · rw [Subgroup.map_sup,hB]
     apply sup_le le_sup_left

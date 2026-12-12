@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4StarCliqueEquivalence
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4PointTypeStabilizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4StarCliqueEquivalence
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4PointTypeStabilizer
+
+@[expose] public section
 
 /-! The ACTUAL index-three point-type stabilizer acts on original
 star sets and their proved injective geometric labels, preserving the
 intrinsic two-common-plane relation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace
@@ -27,7 +32,7 @@ def nonTopCliquePermutation (f : naturalPointTypeStabilizer K p) : Equiv.Perm (N
   invFun T := ⟨automorphismCliqueImage K p (f⁻¹).val T.val,
     automorphismCliqueImage_maximal K p (f⁻¹).val T.val T.property.1, pointType_non_top_image K p f⁻¹ T⟩
   left_inv T := Subtype.ext (automorphismCliqueImage_inv_cancel K p f.val T.val)
-  right_inv T := Subtype.ext (by simpa only [inv_inv] using automorphismCliqueImage_inv_cancel K p (f⁻¹).val T.val)
+  right_inv T := Subtype.ext (by simpa only [inv_inv] using! automorphismCliqueImage_inv_cancel K p (f⁻¹).val T.val)
 
 def nonTopCliqueAction : naturalPointTypeStabilizer K p →* Equiv.Perm (NonTopMaximalCliques K) where
   toFun := nonTopCliquePermutation K p
@@ -68,6 +73,6 @@ theorem starLabelAction_shared_pair (f : naturalPointTypeStabilizer K p) (S T : 
 theorem starLabelAction_shared_path (f : naturalPointTypeStabilizer K p) (S T : PointStarLabels K)
     (h : Relation.ReflTransGen (SharedStarPair K) S T) :
     Relation.ReflTransGen (SharedStarPair K) (starLabelAction K p f S) (starLabelAction K p f T) :=
-  Relation.ReflTransGen.lift (starLabelAction K p f) (fun _ _ => starLabelAction_shared_pair K p f _ _) h
+  Relation.ReflTransGen.lift (starLabelAction K p f) (fun _ _ => starLabelAction_shared_pair K p f _ _) S T h
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

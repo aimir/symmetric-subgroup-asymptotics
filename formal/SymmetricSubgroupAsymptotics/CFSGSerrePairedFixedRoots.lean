@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreCrossNodeCommutation
-import SymmetricSubgroupAsymptotics.CFSGSerreFixedRootElements
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreCrossNodeCommutation
+public import SymmetricSubgroupAsymptotics.CFSGSerreFixedRootElements
+
+@[expose] public section
 
 /-! A genuine orthogonal two-node orbit gives fixed root words in the
 ORIGINAL generated twist graph. Commutation is on the original integral

@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierMasterWords16
-import SymmetricSubgroupAsymptotics.BinaryCarrierNormalRows8T26
-import SymmetricSubgroupAsymptotics.BinaryCarrierNormalRows8T27
-import SymmetricSubgroupAsymptotics.BinaryCarrierNormalRows8T35
-import SymmetricSubgroupAsymptotics.BinaryCarrierFullMenuHistory
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierMasterWords16
+public import SymmetricSubgroupAsymptotics.BinaryCarrierNormalRows8T26
+public import SymmetricSubgroupAsymptotics.BinaryCarrierNormalRows8T27
+public import SymmetricSubgroupAsymptotics.BinaryCarrierNormalRows8T35
+public import SymmetricSubgroupAsymptotics.BinaryCarrierFullMenuHistory
+
+@[expose] public section
 
 /-! Ordered words in the literal X, J, P and five original degree-sixteen masters.
 Every original normal axis is covered by the proved full numerical menu.
 Scale one or two belongs to each original factor occurrence, independently
 of normal-axis choices. Repeated labels never identify axes or positions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

@@ -8,6 +8,7 @@ import Mathlib.Tactic.NormNum
 invert the displayed eleven-cycle and have odd sign. No group enumeration
 or action-table certificate is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 open Equiv
 namespace SymmetricSubgroupAsymptotics.ElevenCycleOddInverter
 

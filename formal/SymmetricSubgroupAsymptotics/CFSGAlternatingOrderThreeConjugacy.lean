@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGAlternatingOrderThreeCentralizers
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingOrderThreeCentralizers
+
+@[expose] public section
 
 /-! Order-three cycle types do not split into two alternating-group
 conjugacy classes: their symmetric centralizer contains an odd element. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

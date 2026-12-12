@@ -5,6 +5,7 @@ The quadratic coordinate constraint is part of the subgroup definition;
 no complement to its translation kernel is assumed. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -73,7 +74,7 @@ theorem row10Condition_mul {g h : Ambient}
     ring
 
 def row10Submonoid : Submonoid Ambient where
-  carrier := row10Condition
+  carrier := {x | row10Condition x}
   one_mem' := row10Condition_one
   mul_mem' := row10Condition_mul
 
@@ -96,7 +97,7 @@ theorem row12Condition_mul {g h : Ambient}
   rw [augmentation_mul, hg, hh, rotate_cycle, localCycle.map_add]
 
 def row12Submonoid : Submonoid Ambient where
-  carrier := row12Condition
+  carrier := {x | row12Condition x}
   one_mem' := row12Condition_one
   mul_mem' := row12Condition_mul
 
@@ -189,7 +190,7 @@ theorem row12Quotient_kernel (g : Row12Model) :
     refine ⟨hr, ?_⟩
     have hh := congrArg Multiplicative.toAdd hd
     change tailSum g.val.left.toAdd + quadratic g.val.right.left.toAdd = 0 at hh
-    simpa [hr, quadratic] using hh
+    simpa [hr, quadratic] using! hh
   · rintro ⟨hr, hd⟩
     refine ⟨hr, ?_⟩
     apply Multiplicative.toAdd.injective

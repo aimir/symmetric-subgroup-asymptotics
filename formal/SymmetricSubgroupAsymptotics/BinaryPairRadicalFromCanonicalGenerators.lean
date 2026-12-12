@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.RepresentationCoordinateChangeRadical
 radical on the original source, using only generator/basis columns.
 Canonical labels retain every original point and actual group element. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame

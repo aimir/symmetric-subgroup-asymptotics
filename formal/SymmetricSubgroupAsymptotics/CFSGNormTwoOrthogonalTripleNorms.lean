@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoPairingBounds
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoPairingBounds
+
+@[expose] public section
 
 /-! Four-step norm gaps in three mutually orthogonal actual norm-two
 roots. The coefficients are nonnegative integers with sum four; no
 finite root census or characteristic restriction is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoOrthogonalTripleNorms
 open CFSGIntegerMatrixPairing CFSGNormTwoRootPairing CFSGNormTwoPairingBounds

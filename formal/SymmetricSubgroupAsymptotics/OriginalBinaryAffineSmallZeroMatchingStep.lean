@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineExactChooseDivisorCost
-import SymmetricSubgroupAsymptotics.SmallPrimaryLcmEntropy
-import SymmetricSubgroupAsymptotics.SmallPrimaryZeroMatchingCeiling
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineSmallPrimaryFrontier
-import SymmetricSubgroupAsymptotics.BinaryGeneralLinearSmallPrimeSupport
-import Mathlib.Tactic.IntervalCases
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineExactChooseDivisorCost
+public import SymmetricSubgroupAsymptotics.SmallPrimaryLcmEntropy
+public import SymmetricSubgroupAsymptotics.SmallPrimaryZeroMatchingCeiling
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineSmallPrimaryFrontier
+public import SymmetricSubgroupAsymptotics.BinaryGeneralLinearSmallPrimeSupport
+public import Mathlib.Tactic.IntervalCases
+
+@[expose] public section
 
 /-! Actual small-primary zero-matching steps. The matching coefficient
 is the literal binary GL factorization, and unsupported dominant primes
@@ -12,6 +16,7 @@ a supported SMALL dominant primary; other top prime factors are not
 silently restricted to the GL support. This is not a completed Tracey
 theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineSmallZeroMatchingStep
 open OriginalAffineBlockCharacteristicHead OriginalBinaryAffineExactChooseDivisorCost
@@ -45,7 +50,7 @@ theorem genRank_le_ceiling_of_small_zero_matching (hp : P.p = 2) (i : block.Poin
   let M := q^a
   let C : ℝ := totalMultiplicity d
   have ht : 2 ≤ t := by
-    simpa only [t,Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [t,Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have ht0 : t ≠ 0 := by omega
   have hprime := Nat.prime_of_mem_primeFactors hq
   have hd1 : 1 ≤ d := by
@@ -73,7 +78,7 @@ theorem genRank_le_ceiling_of_small_zero_matching (hp : P.p = 2) (i : block.Poin
   have htopR : (MarkedC4.genRank block.Top : ℝ) ≤
       (traceyPermutationGeneratorCeiling t : ℝ) := by
     exact_mod_cast (show MarkedC4.genRank block.Top ≤ traceyPermutationGeneratorCeiling t by
-      simpa only [t,Fintype.card_eq_nat_card] using htop)
+      simpa only [t,Fintype.card_eq_nat_card] using! htop)
   change (MarkedC4.genRank block.Top : ℝ) ≤
     (⌈(t : ℝ)/Real.sqrt (Real.logb 2 (t : ℝ))⌉₊ : ℝ) at htopR
   have hentropy := SmallPrimaryLcmEntropy.degree_log_le t M ht0
@@ -84,7 +89,7 @@ theorem genRank_le_ceiling_of_small_zero_matching (hp : P.p = 2) (i : block.Poin
   have hn : n = 2^d*t := by
     calc
       n = Nat.card block.Fibre*Nat.card block.Points := by
-        simpa only [Nat.card_fin] using block.degree_product.symm
+        simpa only [Nat.card_fin] using! block.degree_product.symm
       _ = 2^d*t := by
         rw [fibre_card_eq_prime_pow_dimension J block P,hp]
         simp only [d,t,Fintype.card_eq_nat_card]
@@ -119,7 +124,7 @@ theorem genRank_le_ceiling_of_small_primary_outside_GL_support (hp : P.p = 2)
       exact (hprime.dvd_iff_one_le_factorization (Nat.mem_primeFactors.mp hq).2.2).mp
         (Nat.dvd_of_mem_primeFactors hq)
     have hqM : q ≤ q^(Fintype.card block.Points).factorization q := by
-      simpa only [pow_one] using Nat.pow_le_pow_right hprime.pos ha1
+      simpa only [pow_one] using! Nat.pow_le_pow_right hprime.pos ha1
     have hzero := BinaryGeneralLinearSmallPrimeSupport.matchingMultiplicity_eq_zero
       (translationDimension J block P) q hd6 hsupport
     exact genRank_le_ceiling_of_small_zero_matching J block P hp i q hq hmax

@@ -8,6 +8,8 @@ proved excess-one exponent theorem. No E8 containment or top catalogue is
 assumed;11 and21 are included. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 
@@ -59,7 +61,7 @@ theorem small_pair_top_rank_five_rank_preserving_unit
       rw [Nat.card_congr (RDTDegreeEightExceptionalTransport.centerEquiv e).toEquiv]
       exact F.original_center_le_two_of_large_kernel hU (by omega)
     have hcard : Nat.card (U ⧸ N) ≤ 4096 := by
-      simpa using F.section_order_le_of_finrank_le N 7 32 (by omega) htop
+      simpa using! F.section_order_le_of_finrank_le N 7 32 (by omega) htop
     exact BinaryRankFiveCardUnitBounds.unit_of_card_le_fourThousand_center_le_two
       hQ (by omega) hcard hcenter
 

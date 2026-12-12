@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryForkAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryCyclePermutation
-import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialMatrices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryForkAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryCyclePermutation
+public import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialMatrices
+
+@[expose] public section
 
 /-! The actual binary D Coxeter matrix is its literal coordinate
 permutation. This binds the original D word to the star-root orbit. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix CharTwo
@@ -86,11 +91,11 @@ theorem coxeter_binary_monomial (s : ℕ) :
   simp only [Matrix.mulVec_single_one, Matrix.col_apply] at hh
   by_cases hi : i = cyclePerm s j
   · subst i
-    simpa [monomial_apply] using hh
+    simpa [monomial_apply] using! hh
   · have hi' : (cyclePerm s).symm i ≠ j := by
       intro he
       apply hi
       exact ((cyclePerm s).apply_symm_apply i).symm.trans (congrArg (cyclePerm s) he)
-    simpa [monomial_apply, hi', Pi.single_apply, hi, Ne.symm hi] using hh
+    simpa [monomial_apply, hi', Pi.single_apply, hi, Ne.symm hi] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryCoxeterMatrix

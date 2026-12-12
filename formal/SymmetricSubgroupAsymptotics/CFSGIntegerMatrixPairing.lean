@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.Matrix.BilinearForm
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.LinearAlgebra.PerfectPairing.Basic
+module
+
+public import Mathlib.LinearAlgebra.Matrix.BilinearForm
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.LinearAlgebra.PerfectPairing.Basic
+
+@[expose] public section
 
 /-! Integer matrix pairings and their rational scalar extension. -/
 set_option autoImplicit false

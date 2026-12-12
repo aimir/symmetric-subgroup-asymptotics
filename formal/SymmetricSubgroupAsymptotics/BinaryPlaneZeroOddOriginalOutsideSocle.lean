@@ -10,6 +10,8 @@ import SymmetricSubgroupAsymptotics.SelectedBinarySocleCubicRestriction
 outside branch. All intersection and image maps use the original N. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneZeroOddOriginalOutsideSocle
 open BinaryPlanePermutationAffineEquiv
@@ -52,7 +54,7 @@ theorem binarySocle_bound (U : Subgroup (Equiv.Perm (Fin 16)))
   have hinj := BinaryPlaneZeroOddOriginalGeometry.top_injective U C rho pi hlinear
     pointChart hpoint hzero heven hNoPair
   have hcardB : Nat.card (U ⧸ (pi.ker ⊔ N))∣2^3*3 := by
-    have hd := Subgroup.card_dvd_of_surjective s hs
+    have hd := Subgroup.card_dvd_of_surjective (f := s) hs
     rcases BinaryPlaneFaithfulOriginalOrder.linear_card C hinj heven with hc | hc
     · exact hd.trans (by rw [hc]; norm_num)
     · exact hd.trans (by rw [hc]; norm_num)
@@ -74,7 +76,7 @@ theorem binarySocle_bound (U : Subgroup (Equiv.Perm (Fin 16)))
   let f : H →* U ⧸ N := (QuotientGroup.mk' N).comp H.subtype
   have hzc : z^3=1 := by
     apply Subtype.ext
-    simpa only [Subgroup.coe_pow,Subgroup.coe_one] using hgc
+    simpa only [Subgroup.coe_pow,Subgroup.coe_one] using! hgc
   have hzgen : ∀ h : H, ∃ n : ℕ, h=z^n := by
     intro h
     have hm : (h : U)∈Submonoid.powers g := mem_powers_iff_mem_zpowers.mpr h.property

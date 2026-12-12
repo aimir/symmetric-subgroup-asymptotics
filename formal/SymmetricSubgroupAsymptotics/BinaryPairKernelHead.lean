@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PermutationSubrepresentationHead
-import SymmetricSubgroupAsymptotics.BinaryPairFrameEquivariance
-import SymmetricSubgroupAsymptotics.RelativeSecondIsomorphism
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationSubrepresentationHead
+public import SymmetricSubgroupAsymptotics.BinaryPairFrameEquivariance
+public import SymmetricSubgroupAsymptotics.RelativeSecondIsomorphism
+
+@[expose] public section
 
 /-!
 # The relative head of the original correlated pair kernel

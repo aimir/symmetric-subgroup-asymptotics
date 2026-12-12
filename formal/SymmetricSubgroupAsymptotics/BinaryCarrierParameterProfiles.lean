@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierSmallSupportPhysical
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierSmallSupportPhysical
+
+@[expose] public section
 
 /-! Complete original profile bins with fixed C4 multiplicity a and
 carrier scale T. The same finite physical union and exact denominator
 are used by both the Hall and reserve regimes. No counting estimate is
 part of the bin definition or of its completeness proof. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -52,7 +57,9 @@ theorem physicalDegree (R a T : ℕ) (i : ProfileIndex R a T) :
   let j : BinaryCarrierSmallSupportPhysical.ProfileIndex R (2*a+4*T) :=
     ⟨i.1, ⟨i.2.1, (BinaryCarrierSmallSupportPhysical.mem_profilesAtSupport _ _).mpr
       (support_eq a T i.2)⟩⟩
-  simpa only [Nat.add_assoc] using BinaryCarrierSmallSupportPhysical.physicalDegree R (2*a+4*T) j
+  have h := BinaryCarrierSmallSupportPhysical.physicalDegree R (2*a+4*T) j
+  simp only [Nat.add_assoc] at h ⊢
+  exact h
 
 def weightedSum (R a T : ℕ) : ℝ :=
   ∑ p : criticalProfiles R, ∑ q ∈ profilesAtParameters a T,

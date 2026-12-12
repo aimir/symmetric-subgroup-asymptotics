@@ -1,10 +1,15 @@
-import Mathlib.GroupTheory.GroupAction.Defs
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import Mathlib.GroupTheory.GroupAction.Defs
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-! Two actual axis charts and an injected pointwise pair stabilizer
 give a product lower bound for a finite group. The selectors are chosen
 from proved orbit witnesses; no transitivity or order formula is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwoAxisChartCardinality
 variable {G H X A B : Type*} [Group G] [Group H] [MulAction G X]
@@ -39,6 +44,6 @@ theorem product_card_le [Finite G] [Finite A] [Finite B] [Finite H]
     have hh : h = h' := hι (mul_left_cancel he')
     subst h'
     rfl
-  simpa only [Nat.card_prod] using Nat.card_le_card_of_injective F hinj
+  simpa only [Nat.card_prod] using! Nat.card_le_card_of_injective F hinj
 
 end SymmetricSubgroupAsymptotics.CFSGTwoAxisChartCardinality

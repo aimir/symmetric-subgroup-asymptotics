@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.RepeatedMarkerFixedProfileBound
-import SymmetricSubgroupAsymptotics.OrdinaryRemainderAssembly
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedMarkerFixedProfileBound
+public import SymmetricSubgroupAsymptotics.OrdinaryRemainderAssembly
+
+@[expose] public section
 
 /-!
 # Complete ordinary targets for the positive-defect marker row
@@ -17,6 +21,7 @@ of original markers; pure fixed-point removal is a separate operation.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.DegreeSixBinaryBlockCoordinates
-import SymmetricSubgroupAsymptotics.DegreeSixOddIndexEpiBound
-import SymmetricSubgroupAsymptotics.DegreeSixBinaryBlockOwner
+module
+
+public import SymmetricSubgroupAsymptotics.DegreeSixBinaryBlockCoordinates
+public import SymmetricSubgroupAsymptotics.DegreeSixOddIndexEpiBound
+public import SymmetricSubgroupAsymptotics.DegreeSixBinaryBlockOwner
+
+@[expose] public section
 
 /-!
 # Every quotient of a degree-six binary-block owner
@@ -19,6 +23,7 @@ applies.  No quotient is classified.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeSimpleWeyl
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeSimpleWeyl
+
+@[expose] public section
 
 /-! Literal original-model inverses of the two relative reflections.
 The characteristic-two Weyl squares are transported through the proved
 injective original E6 matrix homomorphism. No equality of source words
 is inferred from their lattice actions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -54,7 +59,7 @@ theorem original_weyl_square (K : Type) [_root_.Field K] [Finite K] [CharP K 2]
 theorem original_weyl_inv (K : Type) [_root_.Field K] [Finite K] [CharP K 2]
     (i : Fin 4) : (weyl K i)⁻¹=weyl K i := by
   exact (eq_inv_of_mul_eq_one_left (show weyl K i*weyl K i=1 by
-    simpa only [pow_two] using original_weyl_square K i)).symm
+    simpa only [pow_two] using! original_weyl_square K i)).symm
 
 theorem outerRelativeWeyl_inv (m : ℕ) :
     (outerRelativeWeyl m)⁻¹=outerRelativeWeyl m := by
@@ -64,6 +69,6 @@ theorem outerRelativeWeyl_inv (m : ℕ) :
 theorem middleRelativeWeyl_inv (m : ℕ) :
     (middleRelativeWeyl m)⁻¹=middleRelativeWeyl m := by
   simp only [middleRelativeWeyl,mul_inv_rev,original_weyl_inv]
-  simpa only [mul_assoc] using (middle_weyl_braid (Field m)).symm
+  simpa only [mul_assoc] using! (middle_weyl_braid (Field m)).symm
 
 end SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeWeylInvolutions

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.PermutationBinaryFourSection
-import SymmetricSubgroupAsymptotics.RepresentationDisplacementCharacters
-import SymmetricSubgroupAsymptotics.PrimeCharacterKernelOrbits
-import SymmetricSubgroupAsymptotics.PermutationBinaryLargeSection
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationBinaryFourSection
+public import SymmetricSubgroupAsymptotics.RepresentationDisplacementCharacters
+public import SymmetricSubgroupAsymptotics.PrimeCharacterKernelOrbits
+public import SymmetricSubgroupAsymptotics.PermutationBinaryLargeSection
+
+@[expose] public section
 
 /-! An extremal fixed quotient of the original permutation module forces
 the original action to be regular elementary abelian. In particular, at
@@ -10,6 +14,7 @@ to have order four and exponent two. The proof retains all displacement
 characters and the original point stabilizer; no list of permutation
 groups or binary-group classification is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite
@@ -149,8 +154,8 @@ theorem regular_four_of_fixed_quotient_finrank_two (hcard : Nat.card X=4)
       ∀ x : X, MulAction.stabilizer G x=⊥ := by
   haveI : Nonempty X := (Nat.card_pos_iff.mp (by omega : 0<Nat.card X)).1
   let x : X := Classical.choice inferInstance
-  have hc : Nat.card X=2^2 := by simpa using hcard
-  exact ⟨by simpa using card_eq_degree_of_maximal_fixed_quotient x 2 hc hdim,
+  have hc : Nat.card X=2^2 := by simpa using! hcard
+  exact ⟨by simpa using! card_eq_degree_of_maximal_fixed_quotient x 2 hc hdim,
     pow_two_eq_one_of_maximal_fixed_quotient x 2 hc hdim,
     fun y => stabilizer_eq_bot_of_maximal_fixed_quotient y 2 hc hdim⟩
 

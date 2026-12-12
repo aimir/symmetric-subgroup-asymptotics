@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSubgroups
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSubgroups
+
+@[expose] public section
 
 /-! A unit preserving each literal grading block normalizes the subgroup
 acting trivially on the associated graded space. -/

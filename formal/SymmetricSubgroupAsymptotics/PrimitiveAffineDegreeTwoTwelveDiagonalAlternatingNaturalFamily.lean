@@ -11,6 +11,7 @@ these words to the checked row20 A4×C3 module, retaining each target top.
 Only natural-module bounds are transported through these embeddings. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

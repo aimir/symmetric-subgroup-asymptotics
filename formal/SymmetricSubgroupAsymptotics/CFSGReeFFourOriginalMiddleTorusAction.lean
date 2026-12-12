@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedMiddleTorusAction
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalRootCoordinates
-import SymmetricSubgroupAsymptotics.CFSGSuzukiTorusFirstLayer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedMiddleTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalRootCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiTorusFirstLayer
+
+@[expose] public section
 
 /-! The actual Suzuki-coordinate middle group embeds in the SAME
 original Ree quotient. All genuine fixed-torus actions on it are the
 literal native Suzuki torus actions with the proved inverse scalar. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalMiddleTorusAction
@@ -63,7 +68,7 @@ theorem original_fixed_torus_middle_action (m : ℕ) (hm : 0<m)
       originalMiddleEmbedding m hm (CFSGSuzukiUnipotent.coordinateElement m a c)*
       (fixedToOriginal m hm (fixedTorus m u v))⁻¹
   rw [torus_inverse_coordinate,originalMiddleEmbedding_coordinate,originalMiddleEmbedding_coordinate]
-  simpa only [map_mul,map_inv] using congrArg (fixedToOriginal m hm)
+  simpa only [map_mul,map_inv] using! congrArg (fixedToOriginal m hm)
     (fixed_torus_middle_parameter_action m u v a c).symm
 
 end SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalMiddleTorusAction

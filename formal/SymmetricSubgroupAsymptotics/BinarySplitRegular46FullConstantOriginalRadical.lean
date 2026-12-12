@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.RepresentationCoordinateChangeRadical
 intrinsic radical of the same original invariant point submodule. No
 separate displacement census or replacement module is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinarySplitRegular46FullConstantOriginalRadical
 open BinarySplitRegular46FullConstantStabilizer

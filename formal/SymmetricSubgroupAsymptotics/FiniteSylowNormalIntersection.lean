@@ -1,10 +1,15 @@
-import Mathlib.GroupTheory.Sylow
-import Mathlib.GroupTheory.GroupAction.ConjAct
+module
+
+public import Mathlib.GroupTheory.Sylow
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+
+@[expose] public section
 
 /-! A Sylow subgroup meets every normal subgroup in a Sylow subgroup.
 The construction conjugates a Sylow of the normal subgroup inside the
 ambient finite group; it does not require containment of the ambient Sylow. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteSylowNormalIntersection

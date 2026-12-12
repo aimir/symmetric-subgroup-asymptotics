@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualSubdirectFiltration
 The new group is the literal coordinate-reindexed image. Its prefix and
 diagonal entries are identified with the original residual image entries. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualOrderedSubdirectTransport

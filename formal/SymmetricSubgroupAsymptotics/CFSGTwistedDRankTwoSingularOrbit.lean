@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeNormScaling
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRankTwoWeyl
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDAllRankQuadraticPreservation
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTwistedDForkClear
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeNormScaling
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRankTwoWeyl
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDAllRankQuadraticPreservation
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDForkClear
+
+@[expose] public section
 
 /-! Genuine rank-two singular-vector normalization. The witnesses are
 paired relative roots, their Weyl word, and the actual finite-field norm
 torus. No PSL2/SO3 or fixed-group recognition is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -33,7 +38,7 @@ theorem exists_normalize_singular (q : CFSG.PrimePower)
   let σ := definingFieldAutomorphism q 2
   have hσ : Function.Involutive σ := by
     intro a
-    simpa only [σ, definingFieldAutomorphism_apply] using
+    simpa only [σ, definingFieldAutomorphism_apply] using!
       CFSGTwistedANaturalMatrices.extension_two_pow_twice q a
   have hpair : v (Sum.inr 1) = σ (v (Sum.inl 1)) :=
     fixed_last_pair (q.Extension 2) 0 σ v hv
@@ -69,8 +74,8 @@ theorem exists_normalize_singular (q : CFSG.PrimePower)
     let a : relativeRootGroup 0 q := ⟨pairedRoot 0 q false t, paired_mem 0 q false t⟩
     let w := (a.val : Mat (q.Extension 2) 2) *ᵥ v
     have ha : a.val = CFSGOrthogonalDForkPairAction.forkPair (q.Extension 2) 0 t (σ t) := rfl
-    have hwp : w (Sum.inl 1) = 0 := by simpa only [ha] using hp
-    have hwn : w (Sum.inr 1) = 0 := by simpa only [ha] using hn
+    have hwp : w (Sum.inl 1) = 0 := by simpa only [ha] using! hp
+    have hwn : w (Sum.inr 1) = 0 := by simpa only [ha] using! hn
     have hwy : w (Sum.inr 0) = v (Sum.inr 0) := by
       change ((a.val : Mat (q.Extension 2) 2) *ᵥ v) (Sum.inr 0) = _
       rw [ha, CFSGOrthogonalDForkPairAction.forkPair_mulVec]

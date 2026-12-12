@@ -10,6 +10,7 @@ an exhaustive geometric reduction, independent of finite top catalogues.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

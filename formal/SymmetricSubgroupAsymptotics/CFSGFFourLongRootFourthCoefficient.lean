@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourIntegralRealization
-import SymmetricSubgroupAsymptotics.CFSGFFourRationalImage
-import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBasedForm
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSelectedImageConstraint
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourIntegralRealization
+public import SymmetricSubgroupAsymptotics.CFSGFFourRationalImage
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBasedForm
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSelectedImageConstraint
+
+@[expose] public section
 
 /-! Long F4 node 2 is literally E6 node 3. The checked E6 height form
 therefore cancels its fourth coefficient on the SAME folded F4 image.
 No short-root cancellation or target-group recognition is assumed. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

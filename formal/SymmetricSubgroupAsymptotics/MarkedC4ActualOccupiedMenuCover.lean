@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualGlobalMenuCover
 essential: their representative supplies the greedy density inequalities
 for the whole fixed-tableau family; arbitrary unused menus need not do so. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualOccupiedMenuCover
@@ -41,7 +42,7 @@ theorem occupied_menu_card_le (K : ℕ) (hK : ∀ i,Nat.card (F i)≤K) :
   have h := Nat.card_le_card_of_injective
     (fun q : Occupied F weight => q.val) Subtype.val_injective
   apply h.trans
-  simpa only [Nat.card_eq_fintype_card] using
+  simpa only [Nat.card_eq_fintype_card] using!
     ActualQuotientTableauMenus.card_order_rows_le F K hK
 
 end SymmetricSubgroupAsymptotics.MarkedC4.ActualOccupiedMenuCover

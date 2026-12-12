@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryS16UnrecordedOrbitImageAccessor
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryS16UnrecordedOrbitImageAccessor
+
+@[expose] public section
 
 /-!
 # Turning a one-cell image computation into a source-orbit image theorem
@@ -11,6 +15,7 @@ literally the original source restriction image.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 noncomputable section
 open scoped Classical
@@ -47,7 +52,7 @@ theorem targetOrbitImage_eq_sourceOrbitImage_of_uniqueCell
         BinaryS16FusionNaturalPointChart.assemble H hH
           ⟨q,BinaryS16FusionNaturalPointChart.slotChart H hH q ⟨c,y⟩⟩) :
     ∃ p : OrbitProfileFromOrbits.Orbit G, ∃ hp : p.orbit = q.1.orbit,
-      relabelSubgroup (Equiv.setCongr hp)
+      relabelSubgroup (Set.equivOfEq hp)
           (OrbitProfileFromOrbits.orbitImage G p) =
         OrbitProfileFromOrbits.orbitImage H q.1 := by
   obtain ⟨z,hz,chart,himage,hchart⟩ :=

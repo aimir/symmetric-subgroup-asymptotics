@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.FiniteGroupPrimeMultiplicityGenerators
-import SymmetricSubgroupAsymptotics.CoprimeNilpotentProductGenerators
-import Mathlib.GroupTheory.OrderOfElement
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteGroupPrimeMultiplicityGenerators
+public import SymmetricSubgroupAsymptotics.CoprimeNilpotentProductGenerators
+public import Mathlib.GroupTheory.OrderOfElement
+
+@[expose] public section
 
 /-! A genuine element of order four saves an ordinary generator over
 the prime-multiplicity bound. The relative greedy construction begins
 with its actual cyclic subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -19,11 +24,11 @@ theorem genRank_add_one_le_of_order_four
   let R := Subgroup.zpowers g
   obtain ⟨S,_,hgen,hcard⟩ := exists_relative_generating_finset R ⊤ le_top
   have hR : ArithmeticFunction.cardFactors (Nat.card R)=2 := by
-    have hc : Nat.card R=4 := by simpa only [R,Nat.card_zpowers] using hg
+    have hc : Nat.card R=4 := by simpa only [R,Nat.card_zpowers] using! hg
     rw [hc]
     decide +kernel
   have hbound : S.card+2 ≤ ArithmeticFunction.cardFactors (Nat.card G) := by
-    simpa only [hR,Subgroup.card_top] using hcard
+    simpa only [hR,Subgroup.card_top] using! hcard
   have hT : Subgroup.closure ((insert g S : Finset G) : Set G)=⊤ := by
     rw [Finset.coe_insert,Set.insert_eq,Subgroup.closure_union,
       ←Subgroup.zpowers_eq_closure,sup_comm]
@@ -54,7 +59,7 @@ theorem genRank_add_one_le_of_injective_into_order_four
       by_contra h
       have he : Nat.card f.range=Nat.card G := by omega
       apply htop
-      exact Subgroup.eq_of_le_of_card_ge le_top (by simpa only [Subgroup.card_top] using he.ge)
+      exact Subgroup.eq_of_le_of_card_ge le_top (by simpa only [Subgroup.card_top] using! he.ge)
     have hOmega := cardFactors_add_one_le_of_dvd_lt (Nat.card_pos (α := f.range))
       (Subgroup.card_subgroup_dvd_card f.range) hlt
     rw [←hc] at hOmega

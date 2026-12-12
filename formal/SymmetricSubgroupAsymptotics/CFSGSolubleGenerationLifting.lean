@@ -11,6 +11,9 @@ which generate that normalizer, fuses with the two-conjugate generation of
 the retained normal subgroup. No simplicity or classification is used here.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGReduction
@@ -47,7 +50,7 @@ theorem two_conjugates_generate_of_normalizer_supplement
       exact Subgroup.mem_map_equiv.mp (hHy.symm ▸ hh)
     have hz := hSxy (Subgroup.mem_map.mpr
       ⟨(MulAut.conj y).symm h, hHS hyh, rfl⟩)
-    simpa [MulAut.conj_apply, MulAut.conj_symm_apply, mul_assoc] using hz
+    simpa [MulAut.conj_apply, MulAut.conj_symm_apply, mul_assoc] using! hz
   have hEK : E ≤ K := by
     rw [← hE]
     exact (Subgroup.closure_le K).mpr (Set.union_subset (hHS.trans hS) hHx)
@@ -57,7 +60,7 @@ theorem two_conjugates_generate_of_normalizer_supplement
     have hz := hSxy (Subgroup.mem_map.mpr ⟨s, hs, rfl⟩)
     have hz' := K.mul_mem
       (K.mul_mem (K.inv_mem hxK) hz) hxK
-    simpa [MulAut.conj_apply, mul_assoc] using hz'
+    simpa [MulAut.conj_apply, mul_assoc] using! hz'
   have hNK : Subgroup.normalizer H ≤ K := by
     rw [← hN]
     exact (Subgroup.closure_le K).mpr (Set.union_subset hS hSy)

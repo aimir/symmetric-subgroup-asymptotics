@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.BinarySymmetricSquareDualOrbit
 It gives q(q-1)^2 <= 2|orbit| uniformly, and q² <= |orbit| for q>=4.
 No conic or small-field orbit classification is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -38,7 +39,7 @@ theorem generalLinear_card [Finite K] :
   have hGL : Nat.card (GeneralLinear (K := K)) = (q ^ 2 - 1) * (q ^ 2 - q) := by
     dsimp only [q]
     simpa only [Fin.prod_univ_two, Fin.val_zero, Fin.val_one, pow_zero, pow_one,
-      Nat.card_eq_fintype_card] using (Matrix.card_GL_field (𝔽 := K) 2)
+      Nat.card_eq_fintype_card] using! (Matrix.card_GL_field (𝔽 := K) 2)
   calc
     Nat.card (GeneralLinear (K := K)) = (q ^ 2 - 1) * (q ^ 2 - q) := hGL
     _ = q * r ^ 2 * (q + 1) := by rw [hfac, hsub]; ring

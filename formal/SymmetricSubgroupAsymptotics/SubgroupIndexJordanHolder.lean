@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.MaximalNormalQuotient
-import Mathlib.GroupTheory.Index
-import Mathlib.Order.JordanHolder
+module
+
+public import SymmetricSubgroupAsymptotics.MaximalNormalQuotient
+public import Mathlib.GroupTheory.Index
+public import Mathlib.Order.JordanHolder
+
+@[expose] public section
 
 /-! The Jordan–Hölder lattice axioms for actual subgroup inclusions,
 retaining the orders of their simple quotients. The pair relation is
@@ -115,9 +119,17 @@ prime-factor multiplicities used by the chosen-chief-weight bound. -/
   lt_of_isMaximal h := h.lt
   sup_eq_of_isMaximal := NormalCompositionCover.sup_eq
   isMaximal_inf_left_of_isMaximal_sup _ hK := NormalCompositionCover.inf_left hK
-  Iso x y := x.1.relIndex x.2 = y.1.relIndex y.2
-  iso_symm h := h.symm
-  iso_trans h h' := h.trans h'
-  second_iso := NormalCompositionCover.second_index
+
+/-- The generated interval equivalence preserves the literal quotient order. -/
+theorem subgroupIndexJordanHolder_iso {G : Type*} [Group G]
+    {x y : Subgroup G × Subgroup G}
+    (h : @JordanHolderLattice.Iso (Subgroup G) inferInstance
+      (subgroupIndexJordanHolder G) x y) :
+    x.1.relIndex x.2 = y.1.relIndex y.2 := by
+  letI := subgroupIndexJordanHolder G
+  exact JordanHolderLattice.Iso.rel
+    (fun x y : Subgroup G × Subgroup G => x.1.relIndex x.2 = y.1.relIndex y.2)
+    rfl (fun h => h.symm) (fun h h' => h.trans h')
+    NormalCompositionCover.second_index h
 
 end SymmetricSubgroupAsymptotics

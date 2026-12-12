@@ -8,6 +8,9 @@ Only the zero and constant-line kernel denominators need these cuts.
 Their selected central flip is lifted from the ACTUAL affine cocycle;
 the extension and all other original offsets need not split. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 open BinaryRegularEightNaturalRegistry (chart0 chart9 chart23 chart26 chart37 chart45)
@@ -43,7 +46,7 @@ private theorem top31_selected_proper_unit
     apply Subgroup.mem_center_iff.mpr
     intro t
     obtain ⟨r,rfl⟩ := e.surjective t
-    simpa only [map_mul] using congrArg e
+    simpa only [map_mul] using! congrArg e
       (Subgroup.mem_center_iff.mp BinaryEightTop31ProperFLinear.z_central r)
   have hderived : z ∈ commutator F.top.range := by
     have hzmap : z ∈ (commutator BinaryEightTop31CoordinateAction.H).map e.toMonoidHom :=
@@ -95,7 +98,7 @@ theorem top31_kernel45_zero_axis_unit
   have hn : Nat.card N = 1 := by
     have hc := F.axis_card_eq_kernel_intersection N
     rw [inf_eq_right.mpr hN,haxis,chart0.card] at hc
-    simpa using hc.symm
+    simpa using! hc.symm
   apply F.top31_selected_proper_unit hH hK chart37.space chart9.space chart0.space
     (chart37.le_of_basis_mem _ (by decide +kernel))
     BinaryEightTop31ProperFLinear.envelope_le_layer

@@ -7,6 +7,7 @@ for every original subgroup. The actual elementary translation chart,
 faithful complement action and literal semidirect equivalence discharge
 all linear and counting inputs; there is no finite-group census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineBinarySmallClassBound
@@ -41,8 +42,8 @@ theorem subgroup_class_card_bound (hprimitive : MulAction.IsPreprimitive G X)
       (Nat.card X=16 ∧ Nat.card (ConjClasses H) ≤ 2312) := by
   have hp : P.p=2 := by
     rcases hdegree with h8 | h16
-    · exact profile_prime_eq_two_of_degree_pow P x 3 (by simpa using h8)
-    · exact profile_prime_eq_two_of_degree_pow P x 4 (by simpa using h16)
+    · exact profile_prime_eq_two_of_degree_pow P x 3 (by simpa using! h8)
+    · exact profile_prime_eq_two_of_degree_pow P x 4 (by simpa using! h16)
   letI : IsMulCommutative P.V := P.isMulCommutative hprimitive
   letI : CommGroup P.V := inferInstance
   let C := P.elementaryChart hprimitive

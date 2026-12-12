@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CriticalOccurrenceQuotients
-import SymmetricSubgroupAsymptotics.CriticalProfileEstimates
-import SymmetricSubgroupAsymptotics.ProductCanonicalLifts
+module
+
+public import SymmetricSubgroupAsymptotics.CriticalOccurrenceQuotients
+public import SymmetricSubgroupAsymptotics.CriticalProfileEstimates
+public import SymmetricSubgroupAsymptotics.ProductCanonicalLifts
+
+@[expose] public section
 
 /-! Uniform canonical and complete-model estimates on the actual critical profiles. -/
 

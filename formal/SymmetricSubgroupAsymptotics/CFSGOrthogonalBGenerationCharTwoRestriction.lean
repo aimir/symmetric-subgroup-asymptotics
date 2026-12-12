@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationElements
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationBlockRestriction
-import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryGroup
-import Mathlib.Algebra.CharP.Reduced
-import Mathlib.Algebra.CharP.Two
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationElements
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationBlockRestriction
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryGroup
+public import Mathlib.Algebra.CharP.Reduced
+public import Mathlib.Algebra.CharP.Two
+
+@[expose] public section
 
 /-! Characteristic-two restriction of the literal B matrices to the
 invariant 2r-coordinate hyperplane. The quadratic terminal parameter
 becomes t² in the actual C root subgroup; no scalar-commutant assertion
 for the reducible odd-dimensional representation is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped CharTwo

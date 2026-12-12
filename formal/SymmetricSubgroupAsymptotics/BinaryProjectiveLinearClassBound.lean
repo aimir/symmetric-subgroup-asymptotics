@@ -7,6 +7,7 @@ and full-center projective SL models. Over a field of order two every
 invertible determinant is one; all transfers are literal surjective group
 maps, without exceptional simple-group identifications. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryProjectiveLinearClassBound
 variable {K I : Type*} [Field K] [Fintype K] [Fintype I] [DecidableEq I]
@@ -33,7 +34,7 @@ theorem general_class_card_le_codes (hK : Fintype.card K = 2) :
   have hc := Nat.card_le_card_of_surjective (ConjClasses.map E.symm.toMonoidHom)
     (ConjClasses.map_surjective E.symm.surjective)
   refine hc.trans ?_
-  simpa only [Module.finrank_pi] using
+  simpa only [Module.finrank_pi] using!
     BinaryLinearCyclicClassCode.class_card_le_codes (V := I → K) hK
 
 theorem special_class_card_le_codes (hK : Fintype.card K = 2) :
@@ -53,12 +54,12 @@ theorem projective_class_card_le_codes (hK : Fintype.card K = 2) :
 
 theorem projective_four_class_card_le (hK : Fintype.card K = 2) :
     Nat.card (ConjClasses (Matrix.ProjectiveSpecialLinearGroup (Fin 4) K)) ≤ 18 := by
-  simpa only [Fintype.card_fin, BinaryWeightedMultisetCodes.card_codes_four] using
+  simpa only [Fintype.card_fin, BinaryWeightedMultisetCodes.card_codes_four] using!
     projective_class_card_le_codes (I := Fin 4) hK
 
 theorem projective_six_class_card_le (hK : Fintype.card K = 2) :
     Nat.card (ConjClasses (Matrix.ProjectiveSpecialLinearGroup (Fin 6) K)) ≤ 104 := by
-  simpa only [Fintype.card_fin, BinaryWeightedMultisetCodes.card_codes_six] using
+  simpa only [Fintype.card_fin, BinaryWeightedMultisetCodes.card_codes_six] using!
     projective_class_card_le_codes (I := Fin 6) hK
 
 end SymmetricSubgroupAsymptotics.BinaryProjectiveLinearClassBound

@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitConjugationPolynomial
-import Mathlib.Algebra.Group.Int.Units
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Data.Rat.Cast.CharZero
-import Mathlib.Tactic.NoncommRing
-import Mathlib.Tactic.NormNum
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitConjugationPolynomial
+public import Mathlib.Algebra.Group.Int.Units
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Data.Rat.Cast.CharZero
+public import Mathlib.Tactic.NoncommRing
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! An integral unimodular conjugation between primitive integral
 matrix lines has rational scalar +1 or -1. One unit coefficient in each
@@ -46,7 +50,6 @@ theorem scalar_eq_sign (u : (Matrix I I ℤ)ˣ) (A B : Matrix I I ℤ)
           ((Int.castRingHom ℚ).mapMatrix (((u⁻¹ : (Matrix I I ℤ)ˣ) : Matrix I I ℤ))*
             (Int.castRingHom ℚ).mapMatrix (u : Matrix I I ℤ)) := by noncomm_ring
         _=_ := by rw [hv,one_mul,mul_one]
-    dsimp only at hh
     rw [hl] at hh
     simpa only [D,map_mul,smul_mul_assoc,mul_smul_comm] using hh
   have hab : C ib jb*D ia ja=1 := by

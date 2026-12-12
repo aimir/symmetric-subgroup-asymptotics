@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierMenuSlots
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierMenuSlots
+
+@[expose] public section
 
 /-!
 # Recovery of varying axes from transported carriers
@@ -17,6 +21,7 @@ literal; in particular it applies to nonabelian proper subdirect carriers.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -44,7 +49,7 @@ theorem carrierAxis_carrierTransport_eq_ker [Finite ι] [DecidableEq ι]
       intro j hji
       change α j (u j) = 1
       have hj := congrFun hu j
-      simpa [carrierProductMap,hji] using hj
+      simpa [carrierProductMap,hji] using! hj
     let uoff : ∀ j, U j := Function.update u i 1
     have huoffH : uoff ∈ H := by
       apply Subgroup.pi_mem_of_mulSingle_mem
@@ -54,7 +59,7 @@ theorem carrierAxis_carrierTransport_eq_ker [Finite ι] [DecidableEq ι]
       by_cases hji : j = i
       · subst j
         simp [uoff]
-      · simpa [uoff,hji] using huoff j hji
+      · simpa [uoff,hji] using! huoff j hji
     have hui : u i ∈ carrierAxis H i := by
       change MonoidHom.mulSingle U i (u i) ∈ H
       have hm := H.mul_mem huH (H.inv_mem huoffH)
@@ -72,7 +77,7 @@ theorem carrierAxis_carrierTransport_eq_ker [Finite ι] [DecidableEq ι]
     have hi := congrFun hu i
     calc
       β i p = α i (u i) := by
-        simpa [carrierProductMap] using hi.symm
+        simpa [carrierProductMap] using! hi.symm
       _ = 1 := hai
   · intro hp
     change carrierProductMap β (MonoidHom.mulSingle P i p) ∈
@@ -81,7 +86,7 @@ theorem carrierAxis_carrierTransport_eq_ker [Finite ι] [DecidableEq ι]
       funext j
       by_cases hji : j = i
       · subst j
-        simpa [carrierProductMap] using hp
+        simpa [carrierProductMap] using! hp
       · simp [carrierProductMap,hji]
     rw [hmap]
     exact (H.map (carrierProductMap α)).one_mem

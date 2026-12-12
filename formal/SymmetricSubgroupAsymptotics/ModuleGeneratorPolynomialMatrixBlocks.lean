@@ -77,7 +77,7 @@ theorem one_of_polynomial_matrix_blocks
             (Pi.single j (value j) : ∀ i, Fin (n i) → V i) := by
         have hs := congrArg (LinearMap.single k (fun i ↦ Fin (n i) → V i) j)
           (LinearMap.sum_single_apply (fun _ : Fin (n j) ↦ V j) (value j))
-        simpa only [map_sum, LinearMap.single_apply] using hs
+        simpa only [map_sum, LinearMap.single_apply] using! hs
       simp_rw [hinner]
       exact LinearMap.sum_single_apply (fun i ↦ Fin (n i) → V i) value
     exact congrFun (congrFun he i) r
@@ -137,7 +137,7 @@ theorem one_of_polynomial_matrix_blocks
         congr 1
         have hs := congrArg (LinearMap.single k (fun j ↦ Fin (n j) → V j) i)
           (LinearMap.sum_single_apply (fun _ : Fin (n i) ↦ V i) (e x i))
-        simpa only [map_sum, LinearMap.single_apply] using hs
+        simpa only [map_sum, LinearMap.single_apply] using! hs
       simp_rw [hinner]
       rw [← map_sum, LinearMap.sum_single_apply (fun i ↦ Fin (n i) → V i),
         e.symm_apply_apply]

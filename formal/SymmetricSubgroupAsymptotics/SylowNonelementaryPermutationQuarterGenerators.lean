@@ -8,6 +8,7 @@ theorem restricts and then enlarges back to the original acting group.
 This pays a correlated original binary kernel without a whole-source
 two-group hypothesis or any current-degree generator bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.SylowNonelementaryPermutationQuarterGenerators

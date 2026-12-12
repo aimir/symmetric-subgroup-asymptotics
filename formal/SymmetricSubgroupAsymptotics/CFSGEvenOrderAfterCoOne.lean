@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGEvenOrderAfterCoThree
-import SymmetricSubgroupAsymptotics.CFSGCoOneSelectedInvolutionPeriod
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGEvenOrderAfterCoThree
+public import SymmetricSubgroupAsymptotics.CFSGCoOneSelectedInvolutionPeriod
+
+@[expose] public section
 
 /-! Cumulative parity reduction preserving every previous closed branch.
 Only actual Co1 is removed from the remaining even-model callback. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction
@@ -26,7 +31,7 @@ theorem odd_order_solvable_of_cfsg_and_remaining_after_co1
     (remaining : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
       ¬IsMulCommutative i.Model → RemainingEvenOrderModelAfterCoOne i →
         Even (Nat.card i.Model))
-    (G : Type) [Group G] [Finite G] (hG : Odd (Nat.card G)) : IsSolvable G := by
+    (G : Type) [Group G] [Finite G] (hG : Odd (Nat.card G)) : Group.IsSolvable G := by
   apply odd_order_solvable_of_cfsg_even_models hCFSG ?_ G hG
   intro i _ _ hn
   rcases evenOrder_model_or_remaining_after_co1 i hn with h | h

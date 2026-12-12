@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7ComparatorAbelianTowerTemplate
-import SymmetricSubgroupAsymptotics.Non2PreE7ExceptionalCatalogue
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7ComparatorAbelianTowerTemplate
+public import SymmetricSubgroupAsymptotics.Non2PreE7ExceptionalCatalogue
+
+@[expose] public section
 
 /-!
 # The sixteen comparator/abelian-tower families
@@ -15,6 +19,7 @@ literal action; no ledger label is promoted to a subgroup predicate.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.RelativeAmbientTransport
 /-! The fixed-free translation branch reduces each original relative
 binary head to its actual normal image in the unchanged top quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer

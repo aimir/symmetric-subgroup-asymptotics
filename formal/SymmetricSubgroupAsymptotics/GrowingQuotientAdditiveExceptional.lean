@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.GrowingQuotientAdditiveTail
+module
+
+public import SymmetricSubgroupAsymptotics.GrowingQuotientAdditiveTail
+
+@[expose] public section
 
 /-!
 # Growing quotient transfer with source-summed exceptional scalars
@@ -13,6 +17,7 @@ invoked.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical

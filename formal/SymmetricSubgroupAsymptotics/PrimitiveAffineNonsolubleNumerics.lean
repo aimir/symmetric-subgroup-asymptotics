@@ -10,6 +10,7 @@ elementary logarithm estimate puts it inside the global pre-`E7` window.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -39,7 +40,7 @@ theorem nonsolubleEnvelopeSlope_le_compositionBound
     (hprimitive : MulAction.IsPreprimitive U (Fin w))
     (x : Fin w) (C : A.ElementaryChart hprimitive)
     (T : FixedTargetCompositionTrace (A.complement x))
-    (hnonsolvable : ¬ IsSolvable (A.complement x)) :
+    (hnonsolvable : ¬ Group.IsSolvable (A.complement x)) :
     fixedTargetCompositionGamma * T.envelope.abelianLength +
         A.bottomHalfSlope ≤
       fixedTargetCompositionGamma *
@@ -97,7 +98,7 @@ theorem PrimitiveAffineProfile.nonsolubleEnvelope_exponent_margin_large
     (hprimitive : MulAction.IsPreprimitive U (Fin w))
     (x : Fin w) (C : A.ElementaryChart hprimitive)
     (T : FixedTargetCompositionTrace (A.complement x))
-    (hnonsolvable : ¬ IsSolvable (A.complement x)) :
+    (hnonsolvable : ¬ Group.IsSolvable (A.complement x)) :
     Non2UnipotentPrefixFiniteMenu.preE7CharacterRho * w ≤
       ((evenWidth w : ℝ) - 2) / 8 -
         (fixedTargetCompositionGamma * T.envelope.abelianLength +
@@ -108,7 +109,7 @@ theorem PrimitiveAffineProfile.nonsolubleEnvelope_exponent_margin_large
   have hd : (1 : ℝ) ≤ C.d := by exact_mod_cast C.d_pos
   have hgamma0 : 0 ≤ fixedTargetCompositionGamma := by
     have := half_le_logThreeThird
-    simpa [fixedTargetCompositionGamma] using this.trans' (by norm_num : (0 : ℝ) ≤ 1 / 2)
+    simpa [fixedTargetCompositionGamma] using! this.trans' (by norm_num : (0 : ℝ) ≤ 1 / 2)
   have harg :
       (8 / 3 : ℝ) * Real.logb 2 w - C.d - 11 / 6 ≤
         (w : ℝ) / 6 - 17 / 6 := by

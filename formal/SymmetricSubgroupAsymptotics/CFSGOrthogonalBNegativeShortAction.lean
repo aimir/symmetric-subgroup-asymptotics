@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBVectorCoordinates
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationShortMembership
-import Mathlib.Tactic.FieldSimp
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBVectorCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationShortMembership
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-! The actual negative short root kills the middle coordinate while
 preserving every positive coordinate. Its quadratic negative-coordinate
 term is retained throughout. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

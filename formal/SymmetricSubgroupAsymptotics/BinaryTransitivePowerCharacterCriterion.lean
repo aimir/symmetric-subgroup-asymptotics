@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryTransitiveCentralCriterion
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryTransitiveCentralCriterion
+
+@[expose] public section
 
 /-!
 # Exact character gaps for nonregular power-of-two actions
@@ -12,6 +16,7 @@ estimate over varying physical widths.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -23,7 +28,7 @@ theorem binary_character_gap_of_eight_mul_le (w z : ℕ)
     38^(8*z) < 2^w * 25^(8*z) := by
   by_cases hzero : z = 0
   · subst z
-    simpa only [Nat.mul_zero, pow_zero, mul_one] using
+    simpa only [Nat.mul_zero, pow_zero, mul_one] using!
       (Nat.pow_lt_pow_right (by decide : 1 < 2) hw)
   · calc
       38^(8*z) < 50^(8*z) :=
@@ -70,7 +75,7 @@ def binaryTransitivePower_characterCriterion (k : ℕ) (hk : 4 ≤ k)
   cardinal := binaryCentralOmega_card_eq_pow_finrank
   gap := binary_character_gap_power_degree k _ hk
     (binaryCentralOmega_finrank_lt_of_nonregular (G := G) (X := X) k hdegree
-      (by simpa only [hdegree] using hlarge))
+      (by simpa only [hdegree] using! hlarge))
 
 /-- The literal bottom quotient of the original permutation subgroup.
 Only `quotientBot` transports the criterion; the original points are kept. -/

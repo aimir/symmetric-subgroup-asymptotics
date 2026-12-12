@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGMonomialUnitRootAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMonomialUnitRootAction
+
+@[expose] public section
 
 /-! Exact monomial transport of sparse two-entry root matrices. This
 generic matrix lemma retains both coefficient ratios; applications to D

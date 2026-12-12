@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDTailCrossingSpace
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootComponents
-import SymmetricSubgroupAsymptotics.CFSGTwistedDResidualPlane
-import SymmetricSubgroupAsymptotics.CFSGTwistedDResidualDiagonal
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDTailCrossingSpace
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootComponents
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDResidualPlane
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDResidualDiagonal
+
+@[expose] public section
 
 /-! The antidiagonal final-plane residue crosses exactly one positive
 coordinate. Actual elementary D matrices have even crossing distance,
 so this residue is excluded also in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix BigOperators

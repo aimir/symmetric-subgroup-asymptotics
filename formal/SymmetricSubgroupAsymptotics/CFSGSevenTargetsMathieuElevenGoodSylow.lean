@@ -6,6 +6,9 @@ remaining good-Sylow callback. The26-sporadic numerical guard and all
 other published and numerical payloads remain explicit. This is not a
 CFSG-only T1 endpoint. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

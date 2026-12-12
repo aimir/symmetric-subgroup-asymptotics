@@ -5,6 +5,7 @@ import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
 The prime and dimension are derived from the actual translation-module
 cardinal, not supplied as a degree-specific linear/composition datum. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineProfile
@@ -46,7 +47,7 @@ theorem degreeTwentySeven_prime_dimension
         _=Nat.card C.V := Nat.card_congr C.equiv.toEquiv
         _=P.p^Module.finrank (ZMod P.p) C.V := by
           rw [Module.natCard_eq_pow_finrank (K := ZMod P.p) (V := C.V),Nat.card_zmod]
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using hcard.symm
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using! hcard.symm
   exact twentySeven_primePower_unique P.p_prime (by norm_num : Nat.Prime 3)
     C.d_pos (by norm_num) hdegree
 
@@ -64,7 +65,7 @@ theorem exists_complementLinearEmbedding_degreeTwentySeven
   have hp_hd := P.degreeTwentySeven_prime_dimension hprimitive x
   have hp : P.p=3 := hp_hd.1
   have hfin : Module.finrank (ZMod P.p) C.V=3 := by
-    simpa [C,PrimitiveAffineProfile.ElementaryChart.d] using hp_hd.2
+    simpa [C,PrimitiveAffineProfile.ElementaryChart.d] using! hp_hd.2
   let basis : Module.Basis (Fin 3) (ZMod P.p) C.V :=
     Module.finBasisOfFinrankEq (ZMod P.p) C.V hfin
   let rho := (P.complementRepresentationCore hprimitive C x).ρ
@@ -76,7 +77,7 @@ theorem exists_complementLinearEmbedding_degreeTwentySeven
     apply P.complementRepresentationCore_injective hprimitive C x
     have hab' : Representation.asGroupHom rho a=Representation.asGroupHom rho b := by
       exact (Matrix.GeneralLinearGroup.toLin' basis).symm.injective (by
-        simpa [phi0] using hab)
+        simpa [phi0] using! hab)
     exact congrArg Units.val hab'
   let e : ZMod P.p ≃+* ZMod 3 := ZMod.ringEquivCongr hp
   let phi : P.complement x →* Matrix.GeneralLinearGroup (Fin 3) (ZMod 3) :=
@@ -88,7 +89,7 @@ theorem exists_complementLinearEmbedding_degreeTwentySeven
   ext i j
   apply e.injective
   have hij := congrArg (fun g : Matrix.GeneralLinearGroup (Fin 3) (ZMod 3) => g i j) hab
-  simpa [phi] using hij
+  simpa [phi] using! hij
 
 noncomputable def complementLinearMap_degreeTwentySeven
     (P : PrimitiveAffineProfile L (Fin 27))

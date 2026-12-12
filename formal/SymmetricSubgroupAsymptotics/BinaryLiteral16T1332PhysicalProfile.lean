@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierParameterProfiles
-import SymmetricSubgroupAsymptotics.BinarySelectedCatalogueModel16T1332
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierParameterProfiles
+public import SymmetricSubgroupAsymptotics.BinarySelectedCatalogueModel16T1332
+
+@[expose] public section
 
 /-!
 # The literal 16T1332 carrier as an original physical profile
@@ -12,6 +16,7 @@ degree-sixteen catalogue owner.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Pointwise
 
@@ -148,7 +153,7 @@ theorem carrier_full : OrbitProfileFullOn actionFamily chart Original := by
           · exact ⟨u,fun _ => rfl⟩
           · exact Fin.elim0 j
 
-private theorem assembledWitnessOfMultiplicityEq
+theorem assembledWitnessOfMultiplicityEq
     {m : CriticalActionKind ⊕ Target → ℕ} (hm : m=multiplicity) :
     ∃ e : OrbitProfilePoints pointFamily m ≃ Fin 16, ∃ K,
       OrbitProfileFull (m := m) actionFamily 1 K ∧ relabelSubgroup e K=Original := by
@@ -156,7 +161,7 @@ private theorem assembledWitnessOfMultiplicityEq
   let K := relabelSubgroup chart.symm Original
   refine ⟨chart,K,?_,?_⟩
   · apply (orbitProfileFullOn_iff actionFamily 1 K).mp
-    simpa only [Equiv.self_trans_symm] using carrier_full.relabel chart.symm
+    simpa only [Equiv.self_trans_symm] using! carrier_full.relabel chart.symm
   · exact relabelSubgroup_symm chart.symm _
 
 /-- The literal carrier belongs to the exact parameter bin used by the
@@ -165,7 +170,7 @@ def carrierPhysicalFamily :
     BinaryCarrierParameterProfiles.PhysicalFamily 0 0 2 (Fin 16) := by
   refine ⟨Original,?_⟩
   refine ⟨index,?_⟩
-  simpa only [BinaryCarrierParameterProfiles.profilePredicate] using
+  simpa only [BinaryCarrierParameterProfiles.profilePredicate] using!
     assembledWitnessOfMultiplicityEq indexed_multiplicity
 
 /-- Conjugating the selected carrier changes only its physical labels and
@@ -178,7 +183,7 @@ def transportedPhysicalFamily
   refine ⟨U,?_⟩
   obtain ⟨e,K,hK,he⟩ := assembledWitnessOfMultiplicityEq indexed_multiplicity
   refine ⟨index,e.trans g.symm,K,?_,?_⟩
-  · simpa only [BinaryCarrierParameterProfiles.profilePredicate] using hK
+  · simpa only [BinaryCarrierParameterProfiles.profilePredicate] using! hK
   · rw [← relabelSubgroup_trans,he,← hg]
     exact relabelSubgroup_symm g U
 

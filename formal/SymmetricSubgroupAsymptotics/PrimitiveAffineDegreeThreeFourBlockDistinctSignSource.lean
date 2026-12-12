@@ -24,6 +24,7 @@ paid from the actual extension order: `|E| = 3^4`, while `U/E` embeds in
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -192,7 +193,7 @@ theorem degreeThreeFourBlock_distinctSign_completeWeight
       (preE7NonPairAction w U) (E block P)
       (degreeThreeFourBlock_signedQuotientDerivedLength
         block P hr hs hcomponent hbinary).t 3 := by
-    simpa only [hp] using T
+    simpa only [hp] using! T
   have htail := T3.epi_card_le_ternary J
   calc
     completeQuotientWeight (R := preE7NonPairAction w U) J ≤
@@ -247,7 +248,7 @@ noncomputable def degreeThreeFourBlock_distinctSignExceptionalSource
     omega)
   complete_bound := by
     intro b J
-    simpa only [zero_mul, Real.rpow_zero, mul_one, one_mul] using
+    simpa only [zero_mul, Real.rpow_zero, mul_one, one_mul] using!
       degreeThreeFourBlock_distinctSign_completeWeight
         block P hr hs hcomponent hbinary hfour J
   main_menu := fun b ↦ by

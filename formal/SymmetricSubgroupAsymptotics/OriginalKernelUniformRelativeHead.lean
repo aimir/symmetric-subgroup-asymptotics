@@ -1,6 +1,7 @@
 import SymmetricSubgroupAsymptotics.OriginalKernelElementaryChart
 import SymmetricSubgroupAsymptotics.PrimeRelativeHeadNormalGenerators
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalKernelModuleChart
 variable {p : ℕ} [Fact p.Prime] {G B : Type} [Group G] [Finite G] [Group B]

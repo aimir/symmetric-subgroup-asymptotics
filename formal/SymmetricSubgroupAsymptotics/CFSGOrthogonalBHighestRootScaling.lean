@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotentCenterTorus
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotentRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotentCenterTorus
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotentRoots
+
+@[expose] public section
 
 /-! The original determinant-one chain torus scales the literal
 highest B long-root group by every unit of the original field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotent

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6PrimitiveWeights
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6DiagramRootOrthogonality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6PrimitiveWeights
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6DiagramRootOrthogonality
+
+@[expose] public section
 
 /-! The four actual folded Cartan weights of every positive E6 root
 have an integral linear combination equal to one. Consequently at least
 one weight survives in EVERY nontrivial coefficient ring. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -43,12 +48,12 @@ theorem foldedWeights_generate_one (k : PositiveRoot) :
     h 3 * foldedWeight k 2 + h 1 * foldedWeight k 3 = 1
   have hp := primitiveTest_pairing k
   rw [fixed_vector_decomposition (primitiveTest k) (primitiveTest_fixed k)] at hp
-  simpa only [map_add,map_smul,smul_eq_mul,foldedWeight,h] using hp
+  simpa only [map_add,map_smul,smul_eq_mul,foldedWeight,h] using! hp
 
 theorem exists_foldedWeight_ne_zero (R : Type*) [CommRing R] [Nontrivial R] (k : PositiveRoot) :
     ∃i : Fin 4,(foldedWeight k i : R)≠0 := by
   by_contra hn
-  have hz : ∀i : Fin 4,(foldedWeight k i : R)=0 := by simpa only [not_exists,not_not] using hn
+  have hz : ∀i : Fin 4,(foldedWeight k i : R)=0 := by simpa only [not_exists,not_not] using! hn
   obtain ⟨a,ha⟩ := foldedWeights_generate_one k
   have he := congrArg (Int.cast : ℤ → R) ha
   simp only [Int.cast_add,Int.cast_mul,Int.cast_one,hz,mul_zero,add_zero] at he

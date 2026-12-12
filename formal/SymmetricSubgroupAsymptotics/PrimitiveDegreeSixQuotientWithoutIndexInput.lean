@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveSixExactProfileNormalGenerators
 /-! Direct normal-subgroup consumers on the actual primitive six-point
 top. The elementary minimum-order theorem supplies the socle exclusion; no A5/S5/A6/S6 model classification is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics
@@ -27,7 +28,7 @@ theorem nonaffine_socle_quotient_card_le_two
   have hd : Nat.card G∣720 := by
     have h := Subgroup.card_dvd_of_injective (MulAction.toPermHom G (Fin 6))
       (show Function.Injective (MulAction.toPermHom G (Fin 6)) from MulAction.toPerm_injective)
-    simpa only [Nat.card_perm,Nat.card_fin] using h
+    simpa only [Nat.card_perm,Nat.card_fin] using! h
   have hle : Nat.card G≤720 := Nat.le_of_dvd (by decide) hd
   have hm := (finiteGroupSocle G).card_mul_index
   have hcard := D.degreeSix_socle_card_without_index

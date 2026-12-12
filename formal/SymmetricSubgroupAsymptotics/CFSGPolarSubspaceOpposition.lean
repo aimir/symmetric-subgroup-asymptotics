@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGPolarSubspaceEquivalence
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPolarSubspaceEquivalence
+
+@[expose] public section
 
 /-! Opposition of actual singular subspaces is recovered from point
 incidence. A maximal-dimensional singular space has no nonzero singular
 orthogonal vector outside it; consequently two disjoint such spaces pair
 nondegenerately. No building or polar-space recognition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGPolarSubspacePoints
 open CFSGSingularPlaneTriangle

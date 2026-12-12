@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankHyperbolicPairs
-import SymmetricSubgroupAsymptotics.CFSGSplitQuadraticBasisParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankHyperbolicPairs
+public import SymmetricSubgroupAsymptotics.CFSGSplitQuadraticBasisParameters
+
+@[expose] public section
 
 /-! Actual defining-fixed quadratic isometries admit first-pair
 normalization by literal relative-root words in every rank at least two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -67,11 +72,11 @@ theorem exists_normalize_first_pair (n : ℕ) (q : CFSG.PrimePower)
   have he0 : e ≠ 0 := by
     intro h
     have hv := congrFun h (Sum.inl 0)
-    exact one_ne_zero (by simpa only [e, Pi.single_eq_same, Pi.zero_apply] using hv)
+    exact one_ne_zero (by simpa only [e, Pi.single_eq_same, Pi.zero_apply] using! hv)
   have hue0 : (u : Mat K (n + 2)) *ᵥ e ≠ 0 := by
     intro h
     have hi := congrArg (fun v : Index (n + 2) → K => (↑(u⁻¹) : Mat K (n + 2)) *ᵥ v) h
-    dsimp only at hi
+    dsimp -failIfUnchanged only at hi
     rw [Matrix.mulVec_mulVec, Units.inv_mul, Matrix.one_mulVec, Matrix.mulVec_zero] at hi
     exact he0 hi
   have hB (v w : Index (n + 2) → K) :

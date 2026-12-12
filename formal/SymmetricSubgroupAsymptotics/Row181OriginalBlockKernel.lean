@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCata
 are related by the checked word graph, not ordinary point conjugacy.
 This file does not supply a socle bound or alter an original denominator. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.Row181OriginalBlockKernel
@@ -84,6 +85,7 @@ theorem kernelGenerators_generate :
   rw [← hgen]
   apply (Subgroup.closure_le _).mpr
   rintro _ ⟨⟨q,j⟩, rfl⟩
+  rw [SetLike.mem_coe]
   rcases top_cases q with rfl | rfl
   · fin_cases j
     · convert hmem 0 using 1 <;> apply Subtype.ext <;>

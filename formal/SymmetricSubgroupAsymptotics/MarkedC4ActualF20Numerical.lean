@@ -6,6 +6,7 @@ numerical owner. This removes the project-owned RDT reduction input from
 this branch. The remaining catalogue/exhaustion obligations are unchanged;
 no full T1 theorem is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualF20Numerical
 open RDTOriginalWordStructure RDTNormalFInterface OrdinaryNilpotentGeneration

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSelectedRootElement
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSelectedRootElement
+
+@[expose] public section
 
 /-! Opaque range membership for actual selected root elements. Later
 normalizer/quotient proofs can use this without unfolding the chosen

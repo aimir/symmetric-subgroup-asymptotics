@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryThreeFixedSubgroups
-import Mathlib.Algebra.Group.Subgroup.Pointwise
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryThreeFixedSubgroups
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+
+@[expose] public section
 
 /-! Fixed vector and fixed dual vector flags pull back under actual matrix
 conjugation. The explicit transformed vectors retain their nonzero proofs. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 open scoped Matrix Pointwise
 
 namespace SymmetricSubgroupAsymptotics.BinaryThreeInvariantSubspaces

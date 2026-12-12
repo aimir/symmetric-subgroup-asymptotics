@@ -7,6 +7,7 @@ The cross coefficient is nonzero and the level is nonzero. No conic
 classification, splitting-field choice, characteristic restriction,
 or enumeration of the coefficient field is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -31,7 +32,7 @@ theorem quadratic_fibre_card_le_two (a b c t : K) (ha : a ≠ 0) :
       · exact Or.inl (sub_eq_zero.mp h)
       · apply Or.inr
         have hs : y.val + u.val = (-b) / a :=
-          (eq_div_iff ha).2 (by simpa only [mul_comm] using eq_neg_of_add_eq_zero_left h)
+          (eq_div_iff ha).2 (by simpa only [mul_comm] using! eq_neg_of_add_eq_zero_left h)
         exact eq_sub_iff_add_eq.mpr hs
     let code : {y : K // a * y ^ 2 + b * y + c = t} → Bool :=
       fun y => decide (y.val = u.val)
@@ -56,16 +57,16 @@ theorem fixed_first_fibre_card_le_two [Finite K] (a b c t x : K) (hb : b ≠ 0) 
   · by_cases hx : x = 0
     · letI : IsEmpty {y : K // eval a b c (x, y) = t} :=
         ⟨fun y => ht (by simpa only [eval, hx, hc, zero_pow (by decide : 2 ≠ 0),
-          mul_zero, zero_mul, zero_add] using y.property.symm)⟩
+          mul_zero, zero_mul, zero_add] using! y.property.symm)⟩
       simp only [Nat.card_of_isEmpty, Nat.zero_le]
     · let code : {y : K // eval a b c (x, y) = t} → Fin 1 := fun _ => 0
       have hinj : Function.Injective code := by
         intro y z _
         have he : a * x ^ 2 + (b * x) * y.val = a * x ^ 2 + (b * x) * z.val := by
-          simpa only [eval, hc, zero_mul, add_zero] using y.property.trans z.property.symm
+          simpa only [eval, hc, zero_mul, add_zero] using! y.property.trans z.property.symm
         exact Subtype.ext (mul_left_cancel₀ (mul_ne_zero hb hx) (add_left_cancel he))
       calc
-        _ ≤ 1 := by simpa only [Nat.card_fin] using Nat.card_le_card_of_injective code hinj
+        _ ≤ 1 := by simpa only [Nat.card_fin] using! Nat.card_le_card_of_injective code hinj
         _ ≤ 2 := by decide
   · let encode : {y : K // eval a b c (x, y) = t} →
         {y : K // c * y ^ 2 + (b * x) * y + a * x ^ 2 = t} := fun y =>

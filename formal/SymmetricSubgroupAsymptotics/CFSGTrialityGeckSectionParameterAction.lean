@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionHeightMembership
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionHeightMembership
+
+@[expose] public section
 
 /-! Exact parameter action on the literal conjugated root words used
 for fixed-height sections. No scalar-sign choice or root-space action
 is supplied as an assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

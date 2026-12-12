@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.SimpleProductAutomorphismWreath
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.SimpleProductAutomorphismWreath
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! Coordinate projection products and their behavior under the literal
 automorphism wreath chart. These lemmas retain the original subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleONanScottHelpers
@@ -45,7 +50,7 @@ theorem coordinateImage_automorphism
     exact (congrArg a hzu).trans hut
   · rintro t ⟨z,hz,hzt⟩
     refine ⟨(e.symm z) (q.symm i),⟨e.symm z,?_,rfl⟩,?_⟩
-    · exact (hK (e.symm z)).mp (by simpa only [MulEquiv.apply_symm_apply] using hz)
+    · exact (hK (e.symm z)).mp (by simpa only [MulEquiv.apply_symm_apply] using! hz)
     · have h := SimpleProductAutomorphismWreath.coordinateFormula hT e (e.symm z) i
       change a ((e.symm z) (q.symm i))=t
       exact h.symm.trans ((congrFun (e.apply_symm_apply z) i).trans hzt)

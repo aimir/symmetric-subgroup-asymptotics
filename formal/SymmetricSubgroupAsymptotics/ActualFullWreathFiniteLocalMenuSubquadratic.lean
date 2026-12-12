@@ -5,6 +5,7 @@ threshold. In particular all literal local permutation subgroups up to a
 fixed degree are covered. This is finite bookkeeping, not an extra
 bounded-local counting hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.ActualFullWreathFiniteLocalMenuSubquadratic

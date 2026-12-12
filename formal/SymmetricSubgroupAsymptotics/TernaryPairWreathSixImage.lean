@@ -1,6 +1,7 @@
 import SymmetricSubgroupAsymptotics.TernaryLocalWreathSixFaithful
 import SymmetricSubgroupAsymptotics.PrimePairWreathNormalGenerators
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TernaryPairWreathSixImage
 open SemidirectProduct
@@ -48,9 +49,9 @@ theorem range_card : Nat.card action.range=18 := by
   norm_num [Ternary,TernarySwapUpperNormalGenerators.Ternary,
     TernarySwapUpperNormalGenerators.Binary,Nat.card_eq_fintype_card]
 
-theorem isSolvable : IsSolvable action.range := by
-  letI : IsSolvable SixPairLocalWreathSocles.Model := TernaryLocalWreathProperRelativeHead.isSolvable
-  letI : IsSolvable Model := solvable_of_solvable_injective embed_injective
+theorem isSolvable : Group.IsSolvable action.range := by
+  letI : Group.IsSolvable SixPairLocalWreathSocles.Model := TernaryLocalWreathProperRelativeHead.isSolvable
+  letI : Group.IsSolvable Model := solvable_of_solvable_injective embed_injective
   exact solvable_of_surjective (f := canonicalEquiv.toMonoidHom) canonicalEquiv.surjective
 
 theorem normal_generating_pairs : ∀ N : Subgroup action.range, N.Normal →

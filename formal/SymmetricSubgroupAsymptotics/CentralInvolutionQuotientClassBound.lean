@@ -6,6 +6,7 @@ is {1,z}. Its quotient has the central-translation class-count formula.
 The full central quotient is reached only by a surjective homomorphism;
 no identification of the full centre with {1,z} is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CentralInvolutionQuotientClassBound
 variable {G : Type*} [Group G]
@@ -50,7 +51,7 @@ instance pairSubgroupNormal (z : G) (hz : z ∈ Subgroup.center G) (hzz : z*z=1)
   conj_mem := by
     intro x hx g
     have hc := Subgroup.mem_center_iff.mp (pairSubgroup_le_center z hz hzz hx) g
-    simpa only [hc,mul_assoc,mul_inv_cancel,mul_one] using hx
+    simpa only [hc,mul_assoc,mul_inv_cancel,mul_one] using! hx
 
 theorem quotient_class_formula [Finite G]
     (z : G) (hz : z ∈ Subgroup.center G) (hzz : z*z=1) :

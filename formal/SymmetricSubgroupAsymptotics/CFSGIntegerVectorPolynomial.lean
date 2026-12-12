@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Polynomial.Coeff
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.LinearAlgebra.Pi
+module
+
+public import Mathlib.Algebra.Polynomial.Coeff
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.LinearAlgebra.Pi
+
+@[expose] public section
 
 /-! Integer coordinate vectors are encoded injectively as polynomials.
 Evaluation is the positive-power weighted linear functional used to

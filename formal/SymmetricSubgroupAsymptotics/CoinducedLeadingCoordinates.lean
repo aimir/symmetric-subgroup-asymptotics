@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.OrderedCosetTransversal
-import SymmetricSubgroupAsymptotics.RepresentationLeadingAntichain
-import Mathlib.RepresentationTheory.Coinduced
-import Mathlib.RepresentationTheory.Subrepresentation
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.OrderedCosetTransversal
+public import SymmetricSubgroupAsymptotics.RepresentationLeadingAntichain
+public import Mathlib.RepresentationTheory.Coinduced
+public import Mathlib.RepresentationTheory.Subrepresentation
+public import Mathlib.Logic.Equiv.Fin.Basic
+
+@[expose] public section
 
 /-!
 # Actual coinduced coordinates for the intrinsic-head antichain argument

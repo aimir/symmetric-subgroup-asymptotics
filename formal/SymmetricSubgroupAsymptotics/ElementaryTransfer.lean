@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.AsymptoticTransfer
-import SymmetricSubgroupAsymptotics.Constants
-import SymmetricSubgroupAsymptotics.SaddleEstimates
+module
+
+public import SymmetricSubgroupAsymptotics.AsymptoticTransfer
+public import SymmetricSubgroupAsymptotics.Constants
+public import SymmetricSubgroupAsymptotics.SaddleEstimates
+
+@[expose] public section
 
 /-!
 # From logarithmic estimates to the elementary relative estimate
@@ -11,6 +15,7 @@ without changing either the correction or the error rate.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 open Filter

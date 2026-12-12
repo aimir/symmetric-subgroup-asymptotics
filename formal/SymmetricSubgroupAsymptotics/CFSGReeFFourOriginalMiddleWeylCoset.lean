@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalDiagonalNormalizer
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalParabolicLabels
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleParabolicWordMenu
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeMiddleCoordinates
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalOuterWeylCoset
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalDiagonalNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalParabolicLabels
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleParabolicWordMenu
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeMiddleCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalOuterWeylCoset
+
+@[expose] public section
 
 /-! The actual middle reflection coset is intrinsic in the original
 Ree quotient. The parabolic flag reduces the finite word menu to two
 actions; diagonal invariance excludes the identity coset. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalMiddleWeylCoset

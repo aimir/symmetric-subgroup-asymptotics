@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryGroup
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDRootCentralizer
-import Mathlib.GroupTheory.Subgroup.Center
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryGroup
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDRootCentralizer
+public import Mathlib.GroupTheory.Subgroup.Center
+
+@[expose] public section
 
 /-! The actual centre of the literal D elementary root group consists
 exactly of scalar matrices, by the proved original-root commutant. -/

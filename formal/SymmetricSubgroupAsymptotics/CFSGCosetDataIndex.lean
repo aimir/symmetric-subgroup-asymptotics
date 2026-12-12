@@ -1,11 +1,16 @@
-import Mathlib.GroupTheory.Index
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import Mathlib.GroupTheory.Index
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-! Separate group cosets by arbitrary chosen data. The data need not
 descend to cosets: applying it to inverse representatives gives an
 injection whenever equality of the data forces a left subgroup factor.
 No normality of either subgroup is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGCosetDataIndex
 variable {A D S : Type*} [Group A] [Group D] [Finite D] [Finite S]
@@ -21,7 +26,7 @@ theorem index_le_of_coset_data (T : Subgroup A) (C : Subgroup D)
     intro x y h
     have hT := hsep (x.out⁻¹) (y.out⁻¹) (congrArg Prod.fst h) (congrArg Prod.snd h)
     have he : (x.out : A ⧸ T) = y.out :=
-      QuotientGroup.eq.mpr (by simpa only [inv_inv] using hT)
+      QuotientGroup.eq.mpr (by simpa only [inv_inv] using! hT)
     exact x.out_eq'.symm.trans (he.trans y.out_eq')
   calc
     T.index = Nat.card (A ⧸ T) := T.index_eq_card

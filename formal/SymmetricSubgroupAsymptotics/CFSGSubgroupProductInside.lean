@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGDisjointSubgroupProductCard
-import Mathlib.Algebra.Group.Subgroup.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGDisjointSubgroupProductCard
+public import Mathlib.Algebra.Group.Subgroup.Finite
+
+@[expose] public section
 
 /-! Product cardinalities inside an actual containing subgroup, and
 the preservation of conjugate-subgroup cardinalities under a homomorphism. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGSubgroupProductInside
@@ -16,7 +21,7 @@ theorem card_mul_le (B P T : Subgroup G) [Finite B]
     apply bot_unique
     rintro x ⟨hxP, hxT⟩
     have hh : x.val ∈ P ⊓ T := ⟨hxP, hxT⟩
-    have he : x.val = 1 := by simpa only [hPT, Subgroup.mem_bot] using hh
+    have he : x.val = 1 := by simpa only [hPT, Subgroup.mem_bot] using! hh
     exact Subtype.ext he
   have hh := CFSGDisjointSubgroupProductCard.card_mul_le (P.subgroupOf B) (T.subgroupOf B) hbot
   have hp : Nat.card (P.subgroupOf B) = Nat.card P :=

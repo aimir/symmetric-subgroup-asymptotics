@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeARootGeometryAction
-import SymmetricSubgroupAsymptotics.CFSGTypeATransvectionHighestRoot
-import SymmetricSubgroupAsymptotics.CFSGInnerActionFaithfulness
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeARootGeometryAction
+public import SymmetricSubgroupAsymptotics.CFSGTypeATransvectionHighestRoot
+public import SymmetricSubgroupAsymptotics.CFSGInnerActionFaithfulness
+
+@[expose] public section
 
 /-! One literal elementary matrix moves an original point-root group.
 For a simple original PSL this proves that the complete automorphism
 representation on its root geometry is faithful. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization
@@ -24,7 +29,7 @@ theorem exists_inner_moving_root (p : ℕ) [Fact p.Prime] [CharP F p] (hn : 3≤
   have hv : v≠0 := by
     intro he
     have hh := congrArg (fun w : Fin n→F => w j) he
-    exact (one_ne_zero : (1 : F)≠0) (by simpa only [v,Pi.single_eq_same,Pi.zero_apply] using hh)
+    exact (one_ne_zero : (1 : F)≠0) (by simpa only [v,Pi.single_eq_same,Pi.zero_apply] using! hh)
   let A : Matrix.SpecialLinearGroup (Fin n) F := elementary hij (1 : F)
   have hAv : A.toLin' v≠0 := by
     intro he
@@ -32,15 +37,15 @@ theorem exists_inner_moving_root (p : ℕ) [Fact p.Prime] [CharP F p] (hn : 3≤
     exact A.toLin'.injective (he.trans (map_zero A.toLin').symm)
   have hdiff : pointRoot (A.toLin' v)≠pointRoot v := by
     intro he
-    have hc := (pointRoot_eq_iff_centre (by simpa using hn) hAv hv).mp he
+    have hc := (pointRoot_eq_iff_centre (by simpa using! hn) hAv hv).mp he
     have hm : A.toLin' v∈F ∙ v := by
       rw [←hc]
       exact Submodule.mem_span_singleton_self _
     obtain ⟨c,hc⟩ := Submodule.mem_span_singleton.mp hm
     have hh := congrArg (fun w : Fin n→F => w i) hc
-    dsimp only at hh
+    dsimp -failIfUnchanged only at hh
     rw [show A.toLin' v=v+(1*v j) • Pi.single i 1 from elementary_apply hij 1 v] at hh
-    have hz : (0 : F)=1 := by simpa [v,hij,Ne.symm hij] using hh
+    have hz : (0 : F)=1 := by simpa [v,hij,Ne.symm hij] using! hh
     exact zero_ne_one hz
   refine ⟨CFSGTypeAProjectivePointRoots.projection A,?_⟩
   intro he
@@ -48,7 +53,7 @@ theorem exists_inner_moving_root (p : ℕ) [Fact p.Prime] [CharP F p] (hn : 3≤
   have hh := rootLabel_rootPermutation p hn (MulAut.conj (CFSGTypeAProjectivePointRoots.projection A)) (Sum.inl q)
   rw [he] at hh
   change pointLabel q=(pointLabel q).map (MulAut.conj (CFSGTypeAProjectivePointRoots.projection A)).toMonoidHom at hh
-  rw [pointLabel_mk (by simpa using hn),pointRoot_map_conjugate] at hh
+  rw [pointLabel_mk (by simpa using! hn),pointRoot_map_conjugate] at hh
   exact hdiff hh.symm
 
 theorem rootPermutationHom_injective (p : ℕ) [Fact p.Prime] [CharP F p] (hn : 3≤n)

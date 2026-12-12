@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGMathieuTwelveActualRepresentation
 representation surjective. Together with injectivity from inherited pinned
 simplicity, this gives an equivalence and exact pinned order95040. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwelveActualEquivalence
@@ -17,17 +18,17 @@ theorem representation_surjective : Function.Surjective representation := by
     refine ⟨recoverAWord (PresentedGroup.of (0 : Fin 2))
       (PresentedGroup.of (1 : Fin 2)), ?_⟩
     simpa only [recoverAWord, map_mul, map_inv, representation_of_zero, representation_of_one]
-      using recoverAWord_eq_originalA
+      using! recoverAWord_eq_originalA
   have hb : originalB ∈ R := by
     refine ⟨recoverBWord (PresentedGroup.of (0 : Fin 2))
       (PresentedGroup.of (1 : Fin 2)), ?_⟩
     simpa only [recoverBWord, map_mul, map_inv, representation_of_zero, representation_of_one]
-      using recoverBWord_eq_originalB
+      using! recoverBWord_eq_originalB
   have hc : originalC ∈ R := by
     refine ⟨recoverCWord (PresentedGroup.of (0 : Fin 2))
       (PresentedGroup.of (1 : Fin 2)), ?_⟩
     simpa only [recoverCWord, map_mul, map_inv, representation_of_zero, representation_of_one]
-      using recoverCWord_eq_originalC
+      using! recoverCWord_eq_originalC
   have hmap : M12Subgroup ≤ R.map M12Subgroup.subtype := by
     change Subgroup.closure ({m12a, m12b, m12c} : Set _) ≤ R.map M12Subgroup.subtype
     apply (Subgroup.closure_le (R.map M12Subgroup.subtype)).mpr

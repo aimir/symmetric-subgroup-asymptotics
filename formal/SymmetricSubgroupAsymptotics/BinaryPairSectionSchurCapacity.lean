@@ -17,6 +17,7 @@ uses the actual quotient action supplied by `BinaryPairFrame`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -50,7 +51,7 @@ theorem sectionRepresentation_schurCapacity_le_of_uniformDual
     representationSchurCapacity_le_of_dual_generated tau H hgenerated
   simpa only [tau,
     representationSchurCapacity_comp (F.sectionTopQuotient N)
-      (F.sectionTopQuotient_surjective N)] using hcapacity
+      (F.sectionTopQuotient_surjective N)] using! hcapacity
 
 /-- The finite generator certificate may stay on an isomorphic literal top.
 Pull the actual section back along the specified top equivalence, apply the
@@ -93,7 +94,7 @@ theorem sectionRepresentation_schurCapacity_le_of_uniformDualEquiv
             ⟨rho g v.1, sigmaSub.apply_mem_toSubmodule g v.2⟩ =
           tauTop (e g)
             ((F.sectionTopIntertwiner N) v)
-        simpa only [he] using
+        simpa only [he] using!
           (Representation.IntertwiningMap.isIntertwining
             _ _ (F.sectionTopIntertwiner N) (e g) v) }
   have hquotient : Function.Surjective quotient := by
@@ -108,11 +109,11 @@ theorem sectionRepresentation_schurCapacity_le_of_uniformDualEquiv
   have hcapacityTop :
       representationSchurCapacity tauTop ≤ H := by
     simpa only [tau,
-      representationSchurCapacity_comp e.toMonoidHom e.surjective] using
+      representationSchurCapacity_comp e.toMonoidHom e.surjective] using!
         hcapacityPullback
   simpa only [tauTop,
     representationSchurCapacity_comp (F.sectionTopQuotient N)
-      (F.sectionTopQuotient_surjective N)] using hcapacityTop
+      (F.sectionTopQuotient_surjective N)] using! hcapacityTop
 
 end BinaryPairFrame
 end SymmetricSubgroupAsymptotics

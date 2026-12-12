@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.Polynomial.Eval.Coeff
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Algebra.CharZero.Infinite
+module
+
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Algebra.Polynomial.Eval.Coeff
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Algebra.CharZero.Infinite
+
+@[expose] public section
 
 /-! Exact parameter-polynomial transport. Equality at EVERY rational
 parameter first proves equality of the actual integer polynomials, then

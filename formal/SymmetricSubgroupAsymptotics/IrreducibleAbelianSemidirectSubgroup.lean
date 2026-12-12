@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.IrreducibleAbelianSemidirectNormalGenerators
-import SymmetricSubgroupAsymptotics.NormalGeneratorTypeSharing
+module
+
+public import SymmetricSubgroupAsymptotics.IrreducibleAbelianSemidirectNormalGenerators
+public import SymmetricSubgroupAsymptotics.NormalGeneratorTypeSharing
+
+@[expose] public section
 
 /-! An arbitrary subgroup of an abelian semidirect product retains a
 positive normal-generator bound from its actual projection image when
@@ -9,6 +13,7 @@ by a retained translation; no splitting of the original subgroup is
 assumed. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -109,7 +114,7 @@ theorem actualMap_surjective_of_translations_top
     simp [v]
   · apply Subtype.ext
     change (inl v * (x : V ⋊[φ] H)).right = (y.right : H)
-    simpa only [mul_right, right_inl, one_mul] using congrArg Subtype.val hx
+    simpa only [mul_right, right_inl, one_mul] using! congrArg Subtype.val hx
 
 def actualEquiv (htop : translations φ K = ⊤) :
     K ≃* (V ⋊[imageAction φ K] Image φ K) :=

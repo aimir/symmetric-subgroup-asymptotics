@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.SubgroupTailFibre
-import Mathlib.GroupTheory.Abelianization.Defs
+module
+
+public import SymmetricSubgroupAsymptotics.SubgroupTailFibre
+public import Mathlib.GroupTheory.Abelianization.Defs
+
+@[expose] public section
 
 /-! Exact quotient graphs over an arbitrary abelian first factor.
 The second image is the literal original subgroup, and the first image
@@ -8,6 +12,7 @@ the Hall-mixture argument; it does not assert the Hall subgroup formula
 or a numerical bound for subgroups of an arbitrary finite p-group.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -18,26 +23,27 @@ variable {E B : Type*} [CommGroup E] [Group B]
 abbrev FullSecond (E B : Type*) [Group E] [Group B] :=
   {H : Subgroup (E × B) // H.map (MonoidHom.snd E B) = ⊤}
 
-private def second (H : FullSecond E B) : H.1 →* B :=
+def second (H : FullSecond E B) : H.1 →* B :=
   (MonoidHom.snd E B).comp H.1.subtype
 
-private theorem second_surjective (H : FullSecond E B) :
+theorem second_surjective (H : FullSecond E B) :
     Function.Surjective (second H) := by
   intro b
   have hb : b ∈ H.1.map (MonoidHom.snd E B) := by rw [H.2]; trivial
   obtain ⟨x,hx,he⟩ := Subgroup.mem_map.mp hb
   exact ⟨⟨x,hx⟩,he⟩
 
-private def firstQuotient (H : FullSecond E B) : H.1 →* E ⧸ H.1.goursatFst :=
+def firstQuotient (H : FullSecond E B) : H.1 →* E ⧸ H.1.goursatFst :=
   (QuotientGroup.mk' H.1.goursatFst).comp ((MonoidHom.fst E B).comp H.1.subtype)
 
-private theorem second_ker_le (H : FullSecond E B) :
+theorem second_ker_le (H : FullSecond E B) :
     (second H).ker ≤ (firstQuotient H).ker := by
   intro x hx
   have hs : x.1.2 = 1 := hx
   apply (QuotientGroup.eq_one_iff (N := H.1.goursatFst) _).mpr
   apply Subgroup.mem_goursatFst.mpr
-  simpa only [← hs] using x.2
+  simp only [← hs]
+  exact x.2
 
 /-- The actual quotient map on the entire second factor. It need not be onto. -/
 def quotientCharacter (H : FullSecond E B) : B →* E ⧸ H.1.goursatFst :=
@@ -100,10 +106,10 @@ theorem quotientCharacter_recovers (H : FullSecond E B) :
   · intro hx
     exact (quotientCharacter_apply H ⟨x,hx⟩).symm
 
-private def parameterMap : (Σ K : Subgroup E, B →* E ⧸ K) → FullSecond E B :=
+def parameterMap : (Σ K : Subgroup E, B →* E ⧸ K) → FullSecond E B :=
   fun d => ⟨quotientGraph d.1 d.2,quotientGraph_full d.1 d.2⟩
 
-private theorem parameterMap_injective :
+theorem parameterMap_injective :
     Function.Injective (parameterMap (E := E) (B := B)) := by
   rintro ⟨K,f⟩ ⟨K',f'⟩ he
   have hgraph : quotientGraph K f = quotientGraph K' f' := congrArg Subtype.val he
@@ -120,7 +126,7 @@ private theorem parameterMap_injective :
   subst f'
   rfl
 
-private theorem parameterMap_surjective :
+theorem parameterMap_surjective :
     Function.Surjective (parameterMap (E := E) (B := B)) := by
   intro H
   exact ⟨⟨H.1.goursatFst,quotientCharacter H⟩,Subtype.ext (quotientCharacter_recovers H)⟩
@@ -132,7 +138,7 @@ def fullClassification : FullSecond E B ≃ (Σ K : Subgroup E, B →* E ⧸ K) 
 @[simp] theorem fullClassification_symm (K : Subgroup E) (f : B →* E ⧸ K) :
     ((fullClassification (E := E) (B := B)).symm ⟨K,f⟩).1 = quotientGraph K f := rfl
 
-private def unrestrictedTailEquiv :
+def unrestrictedTailEquiv :
     SubgroupTailFibre.CoreFamily (A := E) (B := B) (fun _ => True) (fun _ => True) ≃
       (Σ L : Subgroup B, FullSecond E L) :=
   Equiv.sigmaCongr (Equiv.subtypeUnivEquiv (fun _ => True.intro)) (fun _ =>

@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.TernaryFourMonomialUniform
 four-ternary affine group whose actual block image contains A4. Both
 binary signs and ternary offsets may be nonsplit and correlated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.AlternatingFourTernaryActualSubgroupNormalGenerators

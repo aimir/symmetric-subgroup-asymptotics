@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourReducedPositiveIntersection
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryMiddleGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourReducedPositiveIntersection
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryMiddleGenerators
+
+@[expose] public section
 
 /-! The OTHER length-seven position is the WHOLE literal middle block.
 The existing last-peel inclusion and exact intersection count prove this
 for all field parameters. At the binary parameter the block is cyclic
 of order four. Intrinsic fixation of its Weyl representative is separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourPenultimateMiddleIntersection
@@ -34,7 +39,7 @@ theorem middle_le_penultimate_intersection (m : ℕ) :
     (CFSGReeFFourOppositionFixedPositiveNegative.fixedNegative m)
     (fixedPairedWord m [true])≤residual (fixedPositive m) (step m false) 7 at h
   rw [simple_inversion_eq_block] at h
-  simpa only [if_true,fixedMiddleInversion_eq_middleFixedSubgroup] using h
+  simpa only [if_true,fixedMiddleInversion_eq_middleFixedSubgroup] using! h
 
 theorem penultimate_intersection_card (m : ℕ) :
     Nat.card (shortPositiveIntersection m (13 : Fin 16))=(2^(2*m+1))^2 := by

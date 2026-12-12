@@ -8,6 +8,7 @@ along an actual intertwining linear equivalence, providing the cyclic
 summand link needed for a PID conjugacy code. No irreducibility,
 classification, or finite-field hypothesis is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

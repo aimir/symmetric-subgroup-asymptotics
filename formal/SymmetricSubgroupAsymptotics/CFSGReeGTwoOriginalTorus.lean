@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalRankTwoTorus
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedModelEquivalence
-import Mathlib.Algebra.Group.Units.Equiv
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalRankTwoTorus
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedModelEquivalence
+public import Mathlib.Algebra.Group.Units.Equiv
+
+@[expose] public section
 
 /-! The actual original rank-two torus is stable under the prescribed
 Ree involution. Its fixed part is parametrized faithfully by one field
 unit. Neither an ordinary G2 simplicity hypothesis nor a torus-normalizer
 identification is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalTorus
@@ -95,7 +100,7 @@ theorem fixedTorusHom_val (m : ℕ) (t : (Field m)ˣ) :
 theorem fixedTorusHom_injective (m : ℕ) : Function.Injective (fixedTorusHom m) := by
   intro a b h
   have he := congrArg (fun g : originalModelFixed m => g.val) h
-  dsimp only at he
+  dsimp -failIfUnchanged only at he
   rw [fixedTorusHom_val, fixedTorusHom_val] at he
   exact congrArg Prod.fst (torusPair_injective (Field m) he)
 

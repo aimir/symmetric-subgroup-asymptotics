@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGRootParameterAutomorphism
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldScalarNormalizer
-import Mathlib.Algebra.Group.Subgroup.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGRootParameterAutomorphism
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldScalarNormalizer
+public import Mathlib.Algebra.Group.Subgroup.Finite
+
+@[expose] public section
 
 /-! A genuine group automorphism preserving an actual scalar-acting
 subgroup normalizes the corresponding field-scalar action on an
 injective additive root parameter. Both the scalar upper action and
 realization of every scalar remain explicit model obligations. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGRootParameterScalarNormalizer
@@ -22,8 +27,8 @@ theorem parameterAut_mem_scalar_normalizer
     (hfull : ∀c:Kˣ,∃d∈T,∀t,d*u (Multiplicative.ofAdd t)*d⁻¹=
       u (Multiplicative.ofAdd ((c:K)*t)))
     (hfT : T.map f.toMonoidHom=T) :
-    parameterAut u hu f hf∈Subgroup.normalizer (scalarSubgroup K : Set (AddAut K)) := by
-  let A := parameterAut u hu f hf
+    parameterAut u hu f hf∈Subgroup.normalizer (scalarSubgroup K : Set (Multiplicative (AddAut K))) := by
+  let A : Multiplicative (AddAut K) := parameterAut u hu f hf
   have hA (t:K) : u (Multiplicative.ofAdd (A t))=f (u (Multiplicative.ofAdd t)) :=
     parameterAut_apply u hu f hf t
   have hconj (c:Kˣ) : ∃b:Kˣ,
@@ -44,9 +49,14 @@ theorem parameterAut_mem_scalar_normalizer
         _=u (Multiplicative.ofAdd ((b:K)*A t)) := hbt (A t)
     refine ⟨b,?_⟩
     ext t
-    change A ((c:K)*A.symm t)=(b:K)*t
-    rw [hact,A.apply_symm_apply]
+    change A ((c:K)*A.toAdd.symm t)=(b:K)*t
+    rw [hact,A.toAdd.apply_symm_apply]
   let H := scalarSubgroup K
+  letI : Finite H := Finite.of_injective (fun x : H => (x.val : K → K)) (by
+    intro x y hxy
+    apply Subtype.ext
+    apply Multiplicative.toAdd.injective
+    exact DFunLike.coe_injective hxy)
   let e := MulAut.conj A
   have hle : H.map e.toMonoidHom≤H := by
     rintro _ ⟨_,⟨c,rfl⟩,rfl⟩
@@ -55,7 +65,7 @@ theorem parameterAut_mem_scalar_normalizer
   have hcard : Nat.card (H.map e.toMonoidHom)=Nat.card H :=
     (Nat.card_congr (H.equivMapOfInjective e.toMonoidHom e.injective).toEquiv).symm
   have heq : H.map e.toMonoidHom=H := Subgroup.eq_of_le_of_card_ge hle hcard.ge
-  apply Subgroup.mem_normalizer_iff_conj_image_eq.mpr
-  exact congrArg (fun S:Subgroup (AddAut K)=>(S:Set (AddAut K))) heq
+  apply (Subgroup.mem_normalizer_iff_conj_image_eq (G := Multiplicative (AddAut K))).mpr
+  exact congrArg (fun S:Subgroup (Multiplicative (AddAut K))=>(S:Set (Multiplicative (AddAut K)))) heq
 
 end SymmetricSubgroupAsymptotics.CFSGRootParameterScalarNormalizer

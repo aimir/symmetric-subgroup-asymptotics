@@ -8,6 +8,7 @@ owner sector, the new actual semisimple sector, and the direct/low residual
 sector. All three forward estimates are proved, with the complete subgroup,
 normal axes, original complement degree and benchmark weights retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped Classical BigOperators
@@ -116,7 +117,7 @@ theorem c3CompleteOrdinaryPhysical_three_sector_card_le (b : ℕ) :
       · exact ⟨1,h⟩
       · exact ⟨2,h⟩)
   simpa only [Fin.sum_univ_succ,Fin.sum_univ_zero,c3CompleteActualPhysicalBranchFamily,
-    add_zero,add_assoc] using hh
+    add_zero,add_assoc] using! hh
 
 theorem c3CompleteOrdinaryRatio_le_three_sectors (n : ℕ) (hn : 3≤n) :
     c3CompleteOrdinaryRatio n≤

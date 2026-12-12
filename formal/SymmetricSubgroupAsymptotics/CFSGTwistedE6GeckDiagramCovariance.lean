@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDiagramIntegral
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticDiagramIntertwining
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSourceCoefficients
-import SymmetricSubgroupAsymptotics.CFSGSerreConcreteDiagrams
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDiagramIntegral
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticDiagramIntertwining
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSourceCoefficients
+public import SymmetricSubgroupAsymptotics.CFSGSerreConcreteDiagrams
+
+@[expose] public section
 
 /-! The pinned E6 diagram involution intertwines with the SAME original
 E6 Serre realization on its rational quotient, integral lattice and

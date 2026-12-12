@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.EpimorphismKernelLabels
-import SymmetricSubgroupAsymptotics.PermutationThreeGroupRank
-import Mathlib.GroupTheory.Sylow
+module
+
+public import SymmetricSubgroupAsymptotics.EpimorphismKernelLabels
+public import SymmetricSubgroupAsymptotics.PermutationThreeGroupRank
+public import Mathlib.GroupTheory.Sylow
+
+@[expose] public section
 
 /-!
 # One coprime character labels every epimorphism kernel
@@ -21,6 +25,7 @@ used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical commutatorElement
 

@@ -1,10 +1,14 @@
-import SymmetricSubgroupAsymptotics.TernaryBlockKernelCoordinates
-import SymmetricSubgroupAsymptotics.MonomialPolynomialOrbitGenerators
-import SymmetricSubgroupAsymptotics.LinearSemidirectUniformNormalGenerators
-import SymmetricSubgroupAsymptotics.RepresentationDualSubquotientGenerators
-import SymmetricSubgroupAsymptotics.AbelianKernelOrdinaryGeneration
-import SymmetricSubgroupAsymptotics.PermutationOrdinarySmallerActions
-import SymmetricSubgroupAsymptotics.TransitiveBlockQuotient
+module
+
+public import SymmetricSubgroupAsymptotics.TernaryBlockKernelCoordinates
+public import SymmetricSubgroupAsymptotics.MonomialPolynomialOrbitGenerators
+public import SymmetricSubgroupAsymptotics.LinearSemidirectUniformNormalGenerators
+public import SymmetricSubgroupAsymptotics.RepresentationDualSubquotientGenerators
+public import SymmetricSubgroupAsymptotics.AbelianKernelOrdinaryGeneration
+public import SymmetricSubgroupAsymptotics.PermutationOrdinarySmallerActions
+public import SymmetricSubgroupAsymptotics.TransitiveBlockQuotient
+
+@[expose] public section
 
 /-! All three-point block components satisfy the sharp ordinary-generator
 induction. Sign compression gives a genuinely faithful quotient action
@@ -12,6 +16,7 @@ on twice the number of blocks. Its kernel is the actual correlated
 ternary rotation subspace, with destination-dependent monomial signs.
 Only this proved abelian kernel uses ambient normal generators. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.TernaryBlockOrdinaryGeneratorInduction
@@ -71,7 +76,7 @@ theorem half_degree_of_ternary_fibres [Nontrivial X]
     2 * MarkedC4.genRank G ≤ Nat.card Ω := by
   have hfibre : Nat.card (originalBlockFibre b x₀) = 3 := by
     have hh := (Nat.card_congr e).symm
-    simpa only [Nat.card_fin] using hh
+    simpa only [Nat.card_fin] using! hh
   have hdegree : Nat.card Ω = 3 * Nat.card X := by
     have hh := Nat.card_congr (ActualBlockWreathEmbedding.productEquiv b hb x₀)
     rw [Nat.card_prod,hfibre] at hh
@@ -132,8 +137,8 @@ theorem subgroup_half_degree_generators (n : ℕ) (J : Subgroup (Equiv.Perm (Fin
   letI : Nontrivial (J ⧸ H) := Finite.one_lt_card_iff_nontrivial.mp
     (Subgroup.one_lt_index_of_ne_top hproper.ne)
   have hbase : SmallerActionBound (Nat.card (Fin n)) := by
-    simpa only [Nat.card_fin] using smallerActionBound_of_subgroup_generators n hbelow
+    simpa only [Nat.card_fin] using! smallerActionBound_of_subgroup_generators n hbelow
   have hh := exists_half_degree_generators b hb x₀ e hbase
-  simpa only [Nat.card_fin] using hh
+  simpa only [Nat.card_fin] using! hh
 
 end SymmetricSubgroupAsymptotics.TernaryBlockOrdinaryGeneratorInduction

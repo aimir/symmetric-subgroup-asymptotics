@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.RepeatedMarkerAggregateProfile
-import SymmetricSubgroupAsymptotics.MarkerNormalizedKernel
-import SymmetricSubgroupAsymptotics.RepeatedMarkerProfileSmall
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedMarkerAggregateProfile
+public import SymmetricSubgroupAsymptotics.MarkerNormalizedKernel
+public import SymmetricSubgroupAsymptotics.RepeatedMarkerProfileSmall
+
+@[expose] public section
 
 /-!
 # The actual profile coefficient equals the complete normalized marker kernel
@@ -14,6 +18,7 @@ the complete ordinary subgroup ratios.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

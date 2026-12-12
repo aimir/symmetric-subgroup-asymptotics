@@ -12,6 +12,7 @@ This file records that pre-padding form for affine-layer composition.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -68,7 +69,9 @@ theorem below_epimorphism_sum_le (lit : PreE7CharacterLiterature) {b : ℕ}
       Finset.sum_le_sum (fun N _ => haxis N)
     _ = D.tailConstant * (2 : ℝ) ^ (D.theta * b) := by
       rw [← Finset.sum_mul]
-      rfl
+      congr 1
+      unfold tailConstant
+      congr 1 <;> ext N <;> simp
 
 /-- Pointwise complete quotient weight of the literal target, compressed to
 one complete quotient weight of `U/E` and one additive character tail. -/
@@ -87,13 +90,15 @@ theorem completeQuotientWeight_le_rawEnvelope
         ∑ N : RawNormalAxis U, f N := by
       unfold completeQuotientWeight completeQuotientCount
       rw [Nat.cast_sum]
+      congr 1 <;> ext N <;> simp
     _ = (∑ N : {N : RawNormalAxis U // Q N}, f N.1) +
         ∑ N : {N : RawNormalAxis U // ¬ Q N}, f N.1 := hsplit.symm
     _ ≤ completeQuotientWeight (R := U ⧸ D.E) J +
-        D.tailConstant * (2 : ℝ) ^ (D.theta * b) :=
-      add_le_add
-        (normalAxisAbove_epimorphism_sum_le_completeQuotientWeight D.E J)
-        (D.below_epimorphism_sum_le lit J)
+        D.tailConstant * (2 : ℝ) ^ (D.theta * b) := by
+      apply add_le_add
+      · convert normalAxisAbove_epimorphism_sum_le_completeQuotientWeight D.E J using 1 <;>
+          congr 1 <;> ext N <;> simp
+      · exact D.below_epimorphism_sum_le lit J
 
 /-- Source-summed raw character interval, before any physical pointing. -/
 noncomputable def quotientSummedEnvelope
@@ -112,7 +117,7 @@ noncomputable def quotientSummedEnvelope
     have h := Finset.sum_le_sum (s := Finset.univ)
       (fun (J : Subgroup (Equiv.Perm (Fin b))) _ =>
         D.completeQuotientWeight_le_rawEnvelope lit J)
-    simpa only [zero_mul, Real.rpow_zero, mul_one, one_mul, add_zero] using h
+    simpa only [zero_mul, Real.rpow_zero, mul_one, one_mul, add_zero] using! h
 
 end CompleteCharacterIntervalData
 end SymmetricSubgroupAsymptotics

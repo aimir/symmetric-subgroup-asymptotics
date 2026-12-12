@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.CFSGNormalTwoGroupDisjointThreeCycle
 normalizer that has at least three points. Displacing such a class gives
 an actual normalizing three-cycle with disjoint conjugate support. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalPairedA2
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterizedCollecting
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalPairedA2
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterizedCollecting
+
+@[expose] public section
 
 /-! The singleton edge is an actual coefficient-one A2 over the fixed
 coefficient subfield, inside the ORIGINAL twisted E6 group. Its two
 parameters are independent, including in characteristics two and three. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -66,7 +71,7 @@ theorem original_singleton_adjacent_commutator (q : CFSG.PrimePower)
         canonicalRoot rawData (q.Extension 2) false (node j) ((a*b : Coefficient q) : q.Extension 2)*
         ((simpleWeylGenerated q (singletonOrbit i)).val)⁻¹
     rw [hw]
-    simpa only [mul_comm (b : q.Extension 2) (a : q.Extension 2)] using hraw
-  simpa only [map_mul,map_inv] using congrArg (generatedToOriginal q) hJ
+    simpa only [mul_comm (b : q.Extension 2) (a : q.Extension 2)] using! hraw
+  simpa only [map_mul,map_inv] using! congrArg (generatedToOriginal q) hJ
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalSingletonA2

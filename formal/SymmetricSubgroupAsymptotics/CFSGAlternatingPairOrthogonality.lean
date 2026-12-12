@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGAlternatingPairOperator
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingPairOperator
+
+@[expose] public section
 
 /-! Skew pair operators and literal mixed-zero products control
 orthogonality of their actual image subspaces. No incidence or polar
 recognition theorem is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGAlternatingPairOperator
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]

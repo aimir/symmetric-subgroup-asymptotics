@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalFiniteCertificate
-import SymmetricSubgroupAsymptotics.BinaryCarrierDerivedOrder16T1082
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalFiniteCertificate
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDerivedOrder16T1082
+
+@[expose] public section
 
 /-! Two literal original-point rows certify the relative radical of the
 actual derived subgroup. This retains conjugation by the original group;
 the intrinsic Frattini subgroup of the derived group is not substituted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement

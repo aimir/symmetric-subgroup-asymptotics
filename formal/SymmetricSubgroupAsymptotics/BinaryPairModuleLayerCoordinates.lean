@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairModuleLayerGraph
 Both its pair layers and all affine offsets of the original action remain
 visible. No splitting of the original permutation group is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 
@@ -31,7 +34,7 @@ def pairLayerCoordinateEquiv : (X → ZMod 2) ≃ₗ[ZMod 2]
   left_inv f := by
     funext x
     obtain ⟨⟨i, b⟩, rfl⟩ := F.frame.surjective x
-    simpa only [Equiv.symm_apply_apply] using (F.pair_value_eq_zero_add_sum f i b).symm
+    simpa only [Equiv.symm_apply_apply] using! (F.pair_value_eq_zero_add_sum f i b).symm
   right_inv a := by
     apply Prod.ext
     · funext i
@@ -60,7 +63,7 @@ theorem pairZeroRestriction_action (u : U) (f : X → ZMod 2) :
   funext i
   change f ((u⁻¹ : U).val (F.frame (i, 0))) = _
   rw [F.action_frame]
-  simpa only [zero_add, map_inv] using
+  simpa only [zero_add, map_inv] using!
     F.pair_value_eq_zero_add_sum f (F.top u⁻¹ i) (F.offset u⁻¹ i)
 
 end SymmetricSubgroupAsymptotics.BinaryPairFrame

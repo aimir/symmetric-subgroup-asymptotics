@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHalfDecomposition
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMixedPencil
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHalfDecomposition
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMixedPencil
+
+@[expose] public section
 
 /-! Literal opposed projection in every odd vector dimension at least five.
 The central signed norm is retained; its sign is not assumed positive. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

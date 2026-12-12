@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveSylow
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalPositiveCenter
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveSylow
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalPositiveCenter
+
+@[expose] public section
 
 /-! The actual original-projective image of U is the displayed mapped
 Sylow, not just an unspecified existential good-Sylow witness. Exact

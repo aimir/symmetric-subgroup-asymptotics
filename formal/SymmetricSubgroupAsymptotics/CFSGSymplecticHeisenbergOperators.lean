@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticTransvectionGeometry
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticTransvectionGeometry
+
+@[expose] public section
 
 /-! A uniform Heisenberg operator is a product of three actual natural
 transvections. The formulas use no division and hold in every
 characteristic. Oddness enters only when the original central parameter
 is later mapped to minus twice its value. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

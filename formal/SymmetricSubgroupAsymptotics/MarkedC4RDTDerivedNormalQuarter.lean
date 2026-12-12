@@ -6,6 +6,7 @@ For a NONABELIAN original transitive binary Gi and N≤Gi', the proof states
 |Gi:N|>2 and concludes d_Gi(N)≤ni/4. Abelian originals are handled here
 by their trivial derived subgroup. No quotient/marked capacity is input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.RDTDerivedNormalQuarter

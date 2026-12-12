@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSignedLongCoverage
-import SymmetricSubgroupAsymptotics.CFSGSymplecticInitialLongRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSignedLongCoverage
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticInitialLongRoots
+
+@[expose] public section
 
 /-! Every natural coordinate long-root group is actually inside the
 literal elementary C subgroup. The proof uses signed Coxeter transport

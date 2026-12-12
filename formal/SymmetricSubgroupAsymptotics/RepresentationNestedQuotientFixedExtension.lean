@@ -61,7 +61,7 @@ theorem schurSocleMultiplicity_le_of_nonfixed_displacements
       i (e.symm ⟨w.1, hdisplacements w.2⟩) at h
     have he (z : LinearMap.range i.toLinearMap) : i (e.symm z) = z.1 :=
       congrArg Subtype.val (e.apply_symm_apply z)
-    simpa only [he] using h
+    simpa only [he] using! h
   exact schurSocleMultiplicity_le_of_nonfixed_coinvariantsKernel_injection
     sigma S hnonfixed rho tau j hj
 

@@ -1,14 +1,19 @@
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Algebra.Ring.Equiv
-import Mathlib.Algebra.Group.Subgroup.Lattice
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.Field.Basic
+public import Mathlib.Algebra.Ring.Equiv
+public import Mathlib.Algebra.Group.Subgroup.Lattice
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! In odd characteristic, every scalar is a difference of two squares.
 Thus square-scalar covariance already forces full field multiplication,
 and a nonzero additive subgroup stable under squares is the whole field.
 These statements require neither a finite field nor a chosen generator. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSquareScalarRigidity

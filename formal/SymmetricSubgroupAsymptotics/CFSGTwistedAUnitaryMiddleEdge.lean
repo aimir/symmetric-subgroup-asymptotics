@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleCoefficient
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOutsidePointConnectivity
-import SymmetricSubgroupAsymptotics.CFSGHermitianMiddleEdgeIndependence
-import SymmetricSubgroupAsymptotics.CFSGHermitianLocalPairPiece
-import SymmetricSubgroupAsymptotics.CFSGLinearMiddleRayComparison
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleCoefficient
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOutsidePointConnectivity
+public import SymmetricSubgroupAsymptotics.CFSGHermitianMiddleEdgeIndependence
+public import SymmetricSubgroupAsymptotics.CFSGHermitianLocalPairPiece
+public import SymmetricSubgroupAsymptotics.CFSGLinearMiddleRayComparison
+
+@[expose] public section
 
 /-! On each original outside generator line, its middle-zero difference
 is a fixed singular point. ONE local linear representative therefore
 forces its two normalized middle coefficients to agree. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
@@ -18,7 +23,7 @@ private theorem vector_decomposition (q : CFSG.PrimePower) (R : UnitaryRankFourO
     unitaryRankFourOutsideVector q R = unitaryRankFourProjection q (unitaryRankFourOutsideVector q R) +
       unitaryRankFourMiddle q := by
   have hh := unitaryRankFourProjection_decomposition q (unitaryRankFourOutsideVector q R)
-  simpa only [unitaryRankFourOutsideVector_middle, one_smul] using hh
+  simpa only [unitaryRankFourOutsideVector_middle, one_smul] using! hh
 
 private theorem chart_nonzero (q : CFSG.PrimePower) (R : UnitaryRankFourOutsidePoint q) (t : q.Extension 2) :
     unitaryRankFourProjection q (unitaryRankFourOutsideVector q R) + t • unitaryRankFourMiddle q ≠ 0 := by

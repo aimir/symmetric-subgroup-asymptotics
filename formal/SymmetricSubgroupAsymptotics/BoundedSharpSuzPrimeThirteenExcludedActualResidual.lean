@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.BoundedSharpRuPrimeThirteenExcludedActualRes
 removing actual Suz by its selected prime13 vector period. No full matrix
 order or extra numerical callback is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BoundedSharpSuzPrimeThirteenExcludedActualResidual
@@ -40,8 +41,8 @@ theorem refine_primitive (hCFSG : CFSG.CFSGClassification) (hhi : n ≤ 21)
   by_cases hs : s=.suz
   · subst s
     have hg := PrimitiveSocleSuzPrimeThirteenBoundedSharp.genRank_le_sharpFloor_of_suz
-      D hCFSG (by simpa only [Nat.card_fin] using hhi) e
-    exact Or.inl (by simpa only [Nat.card_fin] using hg)
+      D hCFSG (by simpa only [Nat.card_fin] using! hhi) e
+    exact Or.inl (by simpa only [Nat.card_fin] using! hg)
   · exact Or.inr ⟨hp,D,s,⟨e⟩,hglobal,hY,hnew,(fun hx => hx.elim hlarge hs),hmonster⟩
 
 theorem refine_original_nonaffine

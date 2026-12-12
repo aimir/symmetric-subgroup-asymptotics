@@ -13,6 +13,7 @@ on every original normal quotient, without enumerating any of these tops.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

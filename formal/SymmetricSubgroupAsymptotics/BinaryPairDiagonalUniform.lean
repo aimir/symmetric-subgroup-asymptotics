@@ -9,6 +9,7 @@ pair-image module. The original extension may have arbitrary offsets and
 correlated flips; no complement or cycle on the pair set is required. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -28,7 +29,7 @@ def pairDiagonalInclusion :
     change v ((F.top g)⁻¹ (F.frame.symm x).1) =
       v (F.frame.symm ((g : Equiv.Perm X)⁻¹ x)).1
     have h := F.intertwine g⁻¹ (F.frame.symm x)
-    simpa only [F.frame.apply_symm_apply, map_inv, Subgroup.coe_inv] using
+    simpa only [F.frame.apply_symm_apply, map_inv, Subgroup.coe_inv] using!
       (congrArg v h).symm
 
 theorem pairDiagonalInclusion_injective : Function.Injective F.pairDiagonalInclusion := by
@@ -37,7 +38,7 @@ theorem pairDiagonalInclusion_injective : Function.Injective F.pairDiagonalInclu
   have hi := congrFun h (F.frame (i, 0))
   change v (F.frame.symm (F.frame (i, 0))).1 =
     w (F.frame.symm (F.frame (i, 0))).1 at hi
-  simpa only [F.frame.symm_apply_apply] using hi
+  simpa only [F.frame.symm_apply_apply] using! hi
 
 theorem uniform_pair_action_of_original (t : ℕ)
     (huniform : UniformSubrepresentationGeneratorBound

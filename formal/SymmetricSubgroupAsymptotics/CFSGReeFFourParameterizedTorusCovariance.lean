@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalParameterizedTorus
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleRootCovariance
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalParameterizedTorus
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleRootCovariance
+
+@[expose] public section
 
 /-! The actual exceptional involution transports parameterized original
 F4 Weyl and torus words by the prescribed alpha/beta field maps. This is
 word covariance, not yet a claim that a product torus is fixed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourParameterizedTorusCovariance
@@ -13,7 +18,7 @@ open CFSGFFourOriginalParameterizedTorus CFSGFFourOriginalMiddleWords
 open CFSGReeFFourFieldParameters CFSGReeFFourOriginalAutomorphism
 open CFSGReeFFourMiddleRootCovariance
 
-private def parameterPower (m : ℕ) (i : Fin 4) : Field m→+*Field m :=
+def parameterPower (m : ℕ) (i : Fin 4) : Field m→+*Field m :=
   if i.val<2 then alpha m else beta m
 
 private theorem parameterPower_eq_power (m : ℕ) (i : Fin 4) (a : Field m) :

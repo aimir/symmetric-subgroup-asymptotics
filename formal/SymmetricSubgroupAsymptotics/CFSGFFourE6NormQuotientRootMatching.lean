@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedIndexRepresentatives
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedIndexRepresentatives
+
+@[expose] public section
 
 /-! A selected integral matching of the 24 norm-pair roots with the
 24 fixed roots. It exchanges the F4 relative root lengths and reverses

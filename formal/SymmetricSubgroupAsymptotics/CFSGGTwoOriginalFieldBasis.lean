@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalIntegralBasis
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalIntegralBasis
+
+@[expose] public section
 
 /-! A fourteen-vector coordinate inverse on the ORIGINAL tensor base
 change. The matrix map is injective in every characteristic because the

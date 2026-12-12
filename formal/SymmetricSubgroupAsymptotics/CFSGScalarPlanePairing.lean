@@ -1,12 +1,17 @@
-import Mathlib.LinearAlgebra.BilinearForm.Basic
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.LinearAlgebra.BilinearForm.Basic
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! The scalar multiple of the standard alternating plane pairing is
 nondegenerate exactly when its scalar is nonzero. The proof works in
 characteristic two as well and uses only its two actual coordinates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

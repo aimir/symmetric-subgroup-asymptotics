@@ -1,12 +1,17 @@
-import Mathlib.RepresentationTheory.Basic
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
-import Mathlib.GroupTheory.Coset.Card
+module
+
+public import Mathlib.RepresentationTheory.Basic
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
+public import Mathlib.GroupTheory.Coset.Card
+
+@[expose] public section
 
 /-! A genuine faithful finite-dimensional representation gives actual
 group-order divisibility into GL, via its unit lift and a real basis.
 No order-only recognition or guessed matrix action is involved. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.FaithfulFiniteLinearRepresentationOrder
@@ -34,7 +39,7 @@ theorem card_dvd_GL_order [Finite k] (hrho : Function.Injective rho) :
     Nat.card G ∣ ∏ i : Fin (Module.finrank k V),
       (Nat.card k ^ Module.finrank k V - Nat.card k ^ (i : ℕ)) := by
   letI : Fintype k := Fintype.ofFinite k
-  simpa only [Matrix.card_GL_field, Fintype.card_eq_nat_card] using
+  simpa only [Matrix.card_GL_field, Fintype.card_eq_nat_card] using!
     card_dvd_matrix_GL rho hrho
 
 end SymmetricSubgroupAsymptotics.FaithfulFiniteLinearRepresentationOrder

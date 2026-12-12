@@ -11,6 +11,7 @@ physical pointing is chosen.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -153,7 +154,7 @@ noncomputable def quotientSummedEnvelope :
             S + T = T + S := add_comm _ _
             _ ≤ D.literalExceptionalEnvelope b + S := h
             _ = S + D.literalExceptionalEnvelope b := add_comm _ _
-        simpa only [S, T, zero_mul, Real.rpow_zero, one_mul, mul_one] using h')
+        simpa only [S, T, zero_mul, Real.rpow_zero, one_mul, mul_one] using! h')
 
 end PreE7CentralProductRankTailData
 end Non2UnipotentPrefixFiniteMenu

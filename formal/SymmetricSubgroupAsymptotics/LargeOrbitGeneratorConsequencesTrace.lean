@@ -8,6 +8,8 @@ import SymmetricSubgroupAsymptotics.PermutationSectionNormalGenerators
 The unchanged top retains the other original point orbits. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical IsMulCommutative MonoidAlgebra
 
@@ -113,7 +115,7 @@ theorem genRank_le_compressed_add_capacity [Finite Q]
   have h := AbelianKernelOrdinaryGeneration.genRank_le_quotient_add_normalGen
     f (QuotientGroup.mk'_surjective _)
   have h' : genRank S.A ≤ genRank (S.quotient D' phi).A + normalGen (K S phi) := by
-    simpa only [f, QuotientGroup.ker_mk', WreathState.quotient] using h
+    simpa only [f, QuotientGroup.ker_mk', WreathState.quotient] using! h
   exact h'.trans (Nat.add_le_add_left hH _)
 
 /-- The literal local-chief trace bounds ordinary generators of the whole
@@ -122,12 +124,12 @@ actual abelian chief length of the local component. -/
 theorem exists_chief_ordinary_generator_bound [Finite Q]
     (hTracey : TraceyRefinedInducedModuleInput)
     (hs : 2 ≤ Fintype.card I)
-    (S : WreathState Q I) [IsSolvable S.D] :
+    (S : WreathState Q I) [Group.IsSolvable S.D] :
     ∃ c : ActualChiefSeries S.D,
       genRank S.A ≤ genRank Q + traceyInducedGeneratorCeiling 1 (Fintype.card I) *
         actualChiefSeriesAbelianLength c := by
   have hmain : ∀ n : ℕ, ∀ T : WreathState Q I,
-      IsSolvable T.D → Nat.card T.D = n →
+      Group.IsSolvable T.D → Nat.card T.D = n →
       ∃ c : ActualChiefSeries T.D,
         genRank T.A ≤ genRank Q +
           traceyInducedGeneratorCeiling 1 (Fintype.card I) *
@@ -136,11 +138,11 @@ theorem exists_chief_ordinary_generator_bound [Finite Q]
     induction n using Nat.strong_induction_on with
     | h n ih =>
       intro T hsol hcard
-      letI : IsSolvable T.D := hsol
+      letI : Group.IsSolvable T.D := hsol
       rcases subsingleton_or_nontrivial T.D with ht | ht
       · letI : Subsingleton T.D := ht
         refine ⟨trivialChiefSeries T.D, ?_⟩
-        simpa [actualChiefSeriesAbelianLength, trivialChiefSeries] using
+        simpa [actualChiefSeriesAbelianLength, trivialChiefSeries] using!
           T.genRank_le_top
       · letI : Nontrivial T.D := ht
         obtain ⟨M, hM⟩ := exists_minimalNormal T.D
@@ -149,14 +151,14 @@ theorem exists_chief_ordinary_generator_bound [Finite Q]
         let phi : T.D →* D' := QuotientGroup.mk' M
         have hphi : Function.Surjective phi := QuotientGroup.mk'_surjective M
         have hker : phi.ker = M := QuotientGroup.ker_mk' M
-        have hkerne : phi.ker ≠ ⊥ := by simpa [hker] using hM.2.1
+        have hkerne : phi.ker ≠ ⊥ := by simpa [hker] using! hM.2.1
         have hmin : ∀ K : Subgroup T.D, K.Normal → K ≤ phi.ker →
             K = ⊥ ∨ K = phi.ker := by
           intro K hKn hKM
           by_cases hK : K = ⊥
           · exact Or.inl hK
           · right
-            exact (hM.2.2 K hKn hK (by simpa [hker] using hKM)).trans hker.symm
+            exact (hM.2.2 K hKn hK (by simpa [hker] using! hKM)).trans hker.symm
         have hcomm : IsMulCommutative phi.ker := by
           rw [hker]
           exact minimalNormal_isMulCommutative_of_isSolvable M hM
@@ -169,7 +171,7 @@ theorem exists_chief_ordinary_generator_bound [Finite Q]
             (M.one_lt_card_iff_ne_bot.mpr hM.2.1)
         let T' := T.quotient D' phi
         obtain ⟨c, hc⟩ := ih (Nat.card D') (by omega) T'
-          (show IsSolvable D' by infer_instance) rfl
+          (show Group.IsSolvable D' by infer_instance) rfl
         obtain ⟨H, hb, hH⟩ := exists_kernel_normalGen_bound T phi C
           hTracey hs (Classical.choice (inferInstance : Nonempty I))
         have hcost : H ≤ Module.finrank (ZMod C.p) C.V *

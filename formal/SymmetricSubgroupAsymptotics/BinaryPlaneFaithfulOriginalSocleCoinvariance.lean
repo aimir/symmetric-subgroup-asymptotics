@@ -7,6 +7,8 @@ unless the complete quotient socle is already in the translation kernel.
 No abstract monolith hypothesis or capacity premise remains. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneFaithfulOriginalSocleCoinvariance
 open BinaryPlaneAlternatingKernelPartition (Frame)

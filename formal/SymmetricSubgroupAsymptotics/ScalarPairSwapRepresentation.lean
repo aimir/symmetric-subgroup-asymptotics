@@ -6,6 +6,7 @@ automorphism. This gives the exact diagonal or antidiagonal action used
 by the paired Singer complements, with a uniformly cyclic kernel module. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

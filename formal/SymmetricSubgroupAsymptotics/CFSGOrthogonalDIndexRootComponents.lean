@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexComponentMatrices
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveInvariant
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexComponentMatrices
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveInvariant
+
+@[expose] public section
 
 /-! Every literal D root lies in the genuine even-component subgroup.
 Chain and positive-fork roots fix the original positive space. The
@@ -66,7 +70,7 @@ theorem root_mem_componentMatrices (s : ℕ) (neg : Bool) (i : Fin (s + 4)) (a :
         change ((rootElement K (s + 4) true (last (s + 2)) a).val : Mat K (s + 4)) = _
         rw [forkRoot_coe K s true a]
         simpa only [minusArray, plusArray, Matrix.transpose_add, Matrix.transpose_sub,
-          Matrix.transpose_one, Matrix.transpose_single] using
+          Matrix.transpose_one, Matrix.transpose_single, if_true] using
           minusArray_eq_lower K (pen (s + 2)) (last (s + 2)) a
       change g ∈ componentMatrices K (s + 4)
       rw [hg] at hQ ⊢

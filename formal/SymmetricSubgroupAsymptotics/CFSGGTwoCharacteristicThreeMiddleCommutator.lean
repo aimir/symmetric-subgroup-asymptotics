@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleCentralCoordinates
-import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeCentralGraph
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleCentralCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeCentralGraph
+public import Mathlib.GroupTheory.Commutator.Basic
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! The actual two-endpoint scalar commutator of the ordinary middle
 complement, with the full three-coordinate centre retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleCommutator

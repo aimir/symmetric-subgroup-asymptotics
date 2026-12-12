@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDCharTwoQuantitative
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDCharTwoQuantitative
+
+@[expose] public section
 
 /-! The actual elementary D centre has order prime to the defining
 characteristic, including characteristic two where it is trivial. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDCenterPrimeCoprime
 open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDCenterCardinality

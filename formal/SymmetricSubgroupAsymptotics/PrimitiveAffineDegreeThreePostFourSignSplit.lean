@@ -11,6 +11,7 @@ and the low-sign counts `1`, `1/2`, and `1/2/3`, respectively.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -53,7 +54,7 @@ theorem coordinateSign_high_or_low_six_twelve_eighteen
     · exact Or.inr (Or.inr (Or.inl ⟨htwelve, by omega⟩))
   · by_cases hhigh : 6 ≤ q
     · exact Or.inl (Or.inr (Or.inr ⟨heighteen, hhigh⟩))
-    · have hqm : q * m = 18 := by simpa only [heighteen] using hproduct
+    · have hqm : q * m = 18 := by simpa only [heighteen] using! hproduct
       have hqdvd : q ∣ 18 := ⟨m, hqm.symm⟩
       have hlow : q = 1 ∨ q = 2 ∨ q = 3 := by
         interval_cases q

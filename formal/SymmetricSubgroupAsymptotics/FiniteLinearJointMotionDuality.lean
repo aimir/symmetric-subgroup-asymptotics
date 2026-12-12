@@ -8,6 +8,7 @@ dimension of its dual kernel. The resulting cardinal identity is the
 linear ingredient for exact joint-motion counts; it assumes no group
 action, orbit classification or character-theoretic formula. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteLinearJointMotionDuality

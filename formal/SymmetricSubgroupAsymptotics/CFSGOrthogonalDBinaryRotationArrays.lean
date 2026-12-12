@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreMatrices
-import Mathlib.Algebra.CharP.Two
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreMatrices
+public import Mathlib.Algebra.CharP.Two
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Sparse binary D identities. An A1 rotation on two hyperbolic pairs
 has order three. A root on two disjoint pairs has order two, so powers
 separate their product. All matrices preserve the original D pairing;
 no individual long-root transvection from type C is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped CharTwo

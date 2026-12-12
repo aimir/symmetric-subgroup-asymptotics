@@ -5,6 +5,7 @@ branches. Original components were already excluded by the SAME global
 prime guards. Preserve every earlier Y, Mathieu and J4 refinement and
 all original D/block data; no outer/model-order callback is added. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BoundedSharpLargePrimePairsExcludedActualResidual
@@ -41,8 +42,8 @@ theorem refine_primitive (hCFSG : CFSG.CFSGClassification) (hhi : n ≤ 21)
   obtain ⟨hp,D,s,⟨e⟩,hglobal,hY,hnew⟩ := h
   by_cases hs : LargePrimePairTag s
   · have hg := PrimitiveSocleLargePrimePairBoundedSharp.genRank_le_sharpFloor_of_model
-      D hCFSG (by simpa only [Nat.card_fin] using hhi) s hs e
-    exact Or.inl (by simpa only [Nat.card_fin] using hg)
+      D hCFSG (by simpa only [Nat.card_fin] using! hhi) s hs e
+    exact Or.inl (by simpa only [Nat.card_fin] using! hg)
   · exact Or.inr ⟨hp,D,s,⟨e⟩,hglobal,hY,hnew,hs⟩
 
 theorem refine_original_nonaffine

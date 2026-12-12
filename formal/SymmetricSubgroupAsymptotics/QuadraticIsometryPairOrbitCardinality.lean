@@ -7,6 +7,7 @@ import Mathlib.GroupTheory.GroupAction.Quotient
 of a polar pair and its actual pointwise fixer. The ambient quadratic
 form may have a radical. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization
@@ -24,7 +25,7 @@ def isometries (Q : QuadraticForm K V) : Subgroup (V ≃ₗ[K] V) where
   inv_mem' := by
     intro e he v
     have h := he (e.symm v)
-    simpa only [LinearEquiv.apply_symm_apply] using h.symm
+    simpa only [LinearEquiv.apply_symm_apply] using! h.symm
 
 theorem preserves_polar (Q : QuadraticForm K V) (e : isometries Q) (x y : V) :
     Q.polarBilin (e.val x) (e.val y) = Q.polarBilin x y := by
@@ -53,7 +54,7 @@ theorem exists_nonzero_level_pair [CharP K 2] (Q : QuadraticForm K V)
   have hy0 : Q y = 0 := not_ne_iff.mp hy
   have hsum : Q (x + y) = 1 := by
     have hp : Q (x + y) - Q x - Q y = 1 := hxy
-    simpa only [hx0, hy0, sub_zero] using hp
+    simpa only [hx0, hy0, sub_zero] using! hp
   refine ⟨x + y, x, ?_, ?_⟩
   · rw [hsum]
     exact one_ne_zero
@@ -95,7 +96,7 @@ theorem card_le_projective_mul_polar_fibre_mul_complement
     (Nat.card_le_card_of_injective first hfirstinj).trans
       (CharacteristicTwoQuadraticLevelProjectiveBound.level_card_le_projective_card
         Q (map_zero Q) (fun a v => by
-          simpa only [smul_eq_mul, pow_two] using Q.map_smul a v) (Q u) hu)
+          simpa only [smul_eq_mul, pow_two] using! Q.map_smul a v) (Q u) hu)
   let second : MulAction.orbit S w →
       {v : V // Q.polarBilin u v = 1 ∧ Q v = Q w} := fun y =>
     ⟨y.val, by
@@ -136,6 +137,6 @@ theorem card_le_projective_mul_polar_fibre_mul_complement
     exact (Nat.card_congr (MulAction.orbitProdStabilizerEquivGroup S w)).symm
   change Nat.card O ≤ _
   rw [hO, hS]
-  simpa only [Nat.mul_assoc] using Nat.mul_le_mul hfirst (Nat.mul_le_mul hsecond hfixer)
+  simpa only [Nat.mul_assoc] using! Nat.mul_le_mul hfirst (Nat.mul_le_mul hsecond hfixer)
 
 end SymmetricSubgroupAsymptotics.QuadraticIsometryPairOrbitCardinality

@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedHeightGeneration
-import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveOrbitFactors
-import SymmetricSubgroupAsymptotics.CFSGComplementGradingFactor
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSubgroups
-import Mathlib.Algebra.Group.Subgroup.Pointwise
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedHeightGeneration
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveOrbitFactors
+public import SymmetricSubgroupAsymptotics.CFSGComplementGradingFactor
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSubgroups
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+
+@[expose] public section
 
 /-! Diagram-fixed positive sections detect an actual preserving factor.
 The hypotheses give section membership, normalization, and two disjoint
 matrix grading subgroups. Coverage is a conclusion of fixed-height
 generation and the literal subgroup product, not a hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Pointwise

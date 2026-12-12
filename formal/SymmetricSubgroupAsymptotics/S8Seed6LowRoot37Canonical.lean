@@ -7,6 +7,7 @@ import Mathlib.Tactic.FinCases
 ordinary words retain the literal conjugator and canonical Top22 action.
 No low-row normalizer fixation or catalogue completeness is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed6LowRoot37Canonical

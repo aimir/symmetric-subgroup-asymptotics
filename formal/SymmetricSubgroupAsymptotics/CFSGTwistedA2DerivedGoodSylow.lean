@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2OriginalDerivedGeneration
-import SymmetricSubgroupAsymptotics.CFSGGoodSylowPrime
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2OriginalDerivedGeneration
+public import SymmetricSubgroupAsymptotics.CFSGGoodSylowPrime
+
+@[expose] public section
 
 /-! Good Sylow data in the SAME original fixed-source derived group.
 The checked original U is restricted to that group, and the conjugator
 is the displayed originalWeyl word, not a replacement witness. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -55,7 +60,7 @@ theorem originalDerived_goodSylowPrime (q : CFSG.PrimePower) (hq : 3 ≤ q.order
     have hh := UH.le_normalizer_map D.subtype
     rw [hUmap] at hh
     exact hh
-  letI : IsSolvable NO := originalUnipotent_normalizer_soluble q hq
+  letI : Group.IsSolvable NO := originalUnipotent_normalizer_soluble q hq
   let f : NI →* NO :=
     { toFun := fun x => ⟨x.val.val, hnormal ⟨x.val, x.property, rfl⟩⟩
       map_one' := rfl
@@ -66,7 +71,7 @@ theorem originalDerived_goodSylowPrime (q : CFSG.PrimePower) (hq : 3 ≤ q.order
     apply Subtype.ext
     exact congrArg (fun z : NO => z.val) he
   refine ⟨q.prime_isPrime, P, w, ?_, ?_⟩
-  · change IsSolvable NI
+  · change Group.IsSolvable NI
     exact solvable_of_solvable_injective (f := f) hf
   · change Subgroup.closure ((UH : Set D) ∪ UH.map (MulAut.conj w).toMonoidHom) = ⊤
     rw [← Subgroup.sup_eq_closure, ← hVeq]

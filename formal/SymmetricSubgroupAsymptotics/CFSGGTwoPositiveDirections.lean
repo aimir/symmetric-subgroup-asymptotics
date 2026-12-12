@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoWeylMonomial
-import SymmetricSubgroupAsymptotics.CFSGGTwoPositivePGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoWeylMonomial
+public import SymmetricSubgroupAsymptotics.CFSGGTwoPositivePGroup
+
+@[expose] public section
 
 /-! Six actual Weyl-conjugate positive directions, with their SAME inner
 words and row-monomial coordinates. These are distinguished from the
 positive SIMPLE-root closure; no bad-prime equality of those groups is
 assumed. Strict support and normalizer arguments are separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

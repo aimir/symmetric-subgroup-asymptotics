@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightLeading
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightCommutator
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootElementRange
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSelectedRootAdditive
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightLeading
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightCommutator
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootElementRange
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSelectedRootAdditive
+
+@[expose] public section
 
 /-! Literal positive root parameters are injective over every field,
 and the actual positive root subgroup has cardinality exactly the field
@@ -21,7 +25,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
     [Fintype (Roots A)] [DecidableEq (Roots A)]
     [(rootPairing A hs hp).IsReduced] [(rootPairing A hs hp).IsIrreducible]
 local notation "b₀" => coordinateBase A hd hs hp ho
-private abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
+abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
 
 theorem selectedRootHom_range (K : Type) [Field K] (k : Roots A) :
     (selectedRootHom A hd hs hp ho K k).range=rootSubgroup A hd hs hp ho K k := by
@@ -42,7 +46,7 @@ theorem selected_positive_rootHom_injective (K : Type) [Field K] (k : Roots A)
   have hp' := congrArg (fun u : (CoordMat A hd hs hp ho K)ˣ=>
     degreePart (heightWeight A hd hs hp ho) (CFSGIntegerHeightSign.height k.val)
       ((u : CoordMat A hd hs hp ho K)-1)) he
-  dsimp only at hp'
+  dsimp (config := { failIfUnchanged := false }) only at hp'
   rw [(selected_root_cut_and_leading A hd hs hp ho K k hh a.toAdd).2,
     (selected_root_cut_and_leading A hd hs hp ho K k hh b.toAdd).2] at hp'
   have hab : a.toAdd=b.toAdd := smul_left_injective K

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalHeightFiveCoefficientBlock
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalHeightFiveCoefficientBlock
+
+@[expose] public section
 
 /-! A second selected sparse integral block. The new entries raise roots
 13--15 and lower roots16--17; the adjacent rows come from the preceding
@@ -10,9 +14,9 @@ set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGFFourOriginalHeightSixCoefficientBlock
 open CFSGFFourOriginalRootFamilyProfile CFSGIntegralRootActionEntries
 
-private abbrev oldRaise := CFSGFFourOriginalHeightFiveCoefficientBlock.raisingEntry
-private abbrev oldLower := CFSGFFourOriginalHeightFiveCoefficientBlock.loweringEntry
-private abbrev zeroEntry := CFSGFFourOriginalHeightFiveCoefficientBlock.zeroEntry
+abbrev oldRaise := CFSGFFourOriginalHeightFiveCoefficientBlock.raisingEntry
+abbrev oldLower := CFSGFFourOriginalHeightFiveCoefficientBlock.loweringEntry
+abbrev zeroEntry := CFSGFFourOriginalHeightFiveCoefficientBlock.zeroEntry
 
 def raisingEntry (i:Fin 4) : Slot→Slot×ℤ
   | .inr b=>oldRaise i (.inr b)

@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateChainStarStrings
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSignedRootCollecting
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSimpleRootParametrization
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePairCommute
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordRootElementSign
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateChainStarStrings
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSignedRootCollecting
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSimpleRootParametrization
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePairCommute
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordRootElementSign
+
+@[expose] public section
 
 /-! Actual root-element conjugation on the chain-star generators.
 A simple positive root adds the next star coordinate with a proved
@@ -10,6 +14,7 @@ integral unit coefficient and fixes all other root elements. Its actual
 Weyl word swaps the adjacent labels with proved integral unit signs.
 Every identity holds before passing to the original projective group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateChainStarRootActions
@@ -77,6 +82,6 @@ theorem simple_weyl_sign (j : Fin n) (k : Fin (n+1)) :
   intro K _ a
   have hh := he K a
   rw [reflected_root A hd hs hp ho C j k] at hh
-  simpa only [canonicalWord,mul_one] using hh
+  simpa only [canonicalWord,mul_one] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateChainStarRootActions

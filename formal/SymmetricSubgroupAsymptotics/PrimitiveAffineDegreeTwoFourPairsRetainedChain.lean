@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoFourPairsNormalCover
 The first kernel need not itself be the final comparator kernel. This is
 what allows the Y2--Y5 central quotient to be compressed a second time. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace Non2UnipotentPrefixFiniteMenu

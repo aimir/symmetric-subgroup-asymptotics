@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailMatrixEmbedding
-import Mathlib.Data.Matrix.Basis
-import Mathlib.Tactic.Abel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailMatrixEmbedding
+public import Mathlib.Data.Matrix.Basis
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! Literal D tail root operators extend to their successor-index
 operators. The real guard n>=2 is retained: the rank-one terminal D

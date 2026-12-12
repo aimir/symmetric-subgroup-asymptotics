@@ -100,7 +100,7 @@ theorem fixedFreeTranslation_physical_head
       _ = s^2 := by group
   have hrel : g*s=s^2*g := by
     have h := congrArg (fun t : preE7NonPairAction 16 U => t*g) hgs
-    simpa only [mul_assoc,inv_mul_cancel,mul_one,hinv] using h
+    simpa only [mul_assoc,inv_mul_cancel,mul_one,hinv] using! h
   have hconj2 : g*s^2*g⁻¹=s := by
     calc
       g*s^2*g⁻¹ = (g*s*g⁻¹)^2 :=
@@ -113,12 +113,12 @@ theorem fixedFreeTranslation_physical_head
           _=s := by rw [hs3,one_mul]
   have hrel2 : g*s^2=s*g := by
     have h := congrArg (fun t : preE7NonPairAction 16 U => t*g) hconj2
-    simpa only [mul_assoc,inv_mul_cancel,mul_one] using h
+    simpa only [mul_assoc,inv_mul_cancel,mul_one] using! h
   have hflip (y : Fin 16) : g • (s • y)=s^2 • (g • y) := by
-    simpa only [mul_smul] using congrArg
+    simpa only [mul_smul] using! congrArg
       (fun t : preE7NonPairAction 16 U => t • y) hrel
   have hflip2 (y : Fin 16) : g • (s^2 • y)=s • (g • y) := by
-    simpa only [mul_smul] using congrArg
+    simpa only [mul_smul] using! congrArg
       (fun t : preE7NonPairAction 16 U => t • y) hrel2
   let F := BinaryFourCubicFibreTransportGauge.pointEquiv pi s fixed moving hpi (by simp)
   have hsF : F.symm.permCongrHom

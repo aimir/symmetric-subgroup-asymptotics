@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeOpposition
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveFamilies
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOppositeWord
-import SymmetricSubgroupAsymptotics.CFSGConjugateComap
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeOpposition
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveFamilies
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOppositeWord
+public import SymmetricSubgroupAsymptotics.CFSGConjugateComap
+
+@[expose] public section
 
 /-! Actual opposition of the positive and negative preimages in the
 original exceptional-fixed group and the pinned fixedSubgroup. Preimage
 transport uses an arbitrary homomorphism; no injectivity, quotient lift,
 whole positive-group recognition, or derived-group claim is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

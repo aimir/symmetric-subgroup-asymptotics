@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineSixteenGenericTranslationSour
 consumers; degree16 stops at its original elementary translation kernel.
 No bundled binary catalogue or degree16 classification is a parameter. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 
 noncomputable section
 

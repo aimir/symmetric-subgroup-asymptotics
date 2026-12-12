@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.BinaryCoverage
-import SymmetricSubgroupAsymptotics.CentralTwoPairFrame
-import SymmetricSubgroupAsymptotics.BinaryPairRankThreeSection
-import SymmetricSubgroupAsymptotics.BinaryPairFixedLiftKernel
-import SymmetricSubgroupAsymptotics.PermutationBinaryFourImage
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCoverage
+public import SymmetricSubgroupAsymptotics.CentralTwoPairFrame
+public import SymmetricSubgroupAsymptotics.BinaryPairRankThreeSection
+public import SymmetricSubgroupAsymptotics.BinaryPairFixedLiftKernel
+public import SymmetricSubgroupAsymptotics.PermutationBinaryFourImage
+
+@[expose] public section
 
 /-! The original eight-point rank-three residual has small original
 source order whenever its actual section action is nonfaithful. All pair
@@ -10,6 +14,7 @@ coordinates are constructed from a central subgroup of its actual action
 kernel. The original correlated subspaces and original quotient remain
 unchanged throughout the argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 attribute [local instance] Fintype.ofFinite
@@ -46,7 +51,7 @@ theorem permutationBinary_rankThree_nonfaithful_order
   have hCcenter : C≤Subgroup.center G := Subgroup.zpowers_le.mpr hzcenter
   have hCcard : Nat.card C=2 := (Nat.card_zpowers z).trans hzorder
   letI : C.Normal := ⟨fun a ha b => by
-    simpa only [Subgroup.mem_center_iff.mp (hCcenter ha) b,mul_inv_cancel_right] using ha⟩
+    simpa only [Subgroup.mem_center_iff.mp (hCcenter ha) b,mul_inv_cancel_right] using! ha⟩
   have hz_ne : z≠1 := by
     intro h
     rw [h,orderOf_one] at hzorder
@@ -120,7 +125,7 @@ theorem permutationBinary_rankThree_nonfaithful_order
     exact heq.symm.trans hq
   have htop : Nat.card F.top.range=4 := by
     have h := PermutationBinaryFourRegular.image_card_eq_degree_of_maximal_fixed_quotient
-      (G := G) i 2 (by simpa using hY) hqmax
+      (G := G) i 2 (by simpa using! hY) hqmax
     exact h
   refine ⟨F.card_le_eight_of_fixed_lift m.1 hm hfixed i htop,?_⟩
   have hdim := (L.toSubmodule.comap M.toSubmodule.subtype).finrank_quotient_add_finrank

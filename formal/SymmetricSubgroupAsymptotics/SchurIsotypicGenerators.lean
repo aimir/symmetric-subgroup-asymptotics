@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.TraceyPrimePowerInput
-import Mathlib.RingTheory.SimpleModule.Basic
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.Data.Fintype.EquivFin
+module
+
+public import SymmetricSubgroupAsymptotics.TraceyPrimePowerInput
+public import Mathlib.RingTheory.SimpleModule.Basic
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.Data.Fintype.EquivFin
+
+@[expose] public section
 
 /-!
 # Generators of one finite isotypic module
@@ -19,6 +23,7 @@ not assume that the Schur division ring is the ground field.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -47,7 +52,7 @@ theorem congr (e : M ≃ₗ[R] N) {t : ℕ} :
   rw [Submodule.map_top, LinearMap.range_eq_top.mpr e.surjective,
     Submodule.map_span] at hmap
   rw [← Set.range_comp] at hmap
-  simpa only [Function.comp_apply] using hmap
+  simpa only [Function.comp_apply] using! hmap
 
 end ModuleGeneratedBy
 
@@ -56,7 +61,7 @@ section OneIsotypicRow
 variable {R X : Type u} [Ring R] [AddCommGroup X] [Module R X]
   [IsSimpleModule R X]
 
-private abbrev SchurRing := Module.End R X
+abbrev SchurRing := Module.End R X
 
 /-- The packed coordinate vectors attached to an embedding
 `Fin m ↪ Fin t × Fin e`. -/
@@ -95,7 +100,7 @@ theorem schurPi_moduleGeneratedBy_of_multiplicity_le
     Module.Finite.of_basis b
   let j : Fin m ↪ Fin t × Fin e :=
     Classical.choice (Function.Embedding.nonempty_of_card_le (by
-      simpa only [Fintype.card_fin, Fintype.card_prod] using hm))
+      simpa only [Fintype.card_fin, Fintype.card_prod] using! hm))
   let v : Fin t → (Fin m → X) :=
     fun a ↦ schurPackedVector b j a
   refine ⟨v, top_unique ?_⟩

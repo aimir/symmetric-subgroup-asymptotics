@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveChains
-import SymmetricSubgroupAsymptotics.CFSGMatrixFlagNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveChains
+public import SymmetricSubgroupAsymptotics.CFSGMatrixFlagNormalizer
+
+@[expose] public section
 
 /-! The actual D-unipotent action recovers successive positive flag
 prefixes up to dimension r-1. The final two coordinates are deliberately
 not separated: the missing central-pair root is not a D root. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -90,7 +95,7 @@ theorem prefix_succ_of_fixed (s k : ℕ) (hk : k + 1 < s + 4)
     exact he
   have hneg (j : Fin (s + 4)) : v (Sum.inr j) = 0 := by
     by_cases hji : j = i
-    · simpa only [hji] using hnegi
+    · simpa only [hji] using! hnegi
     · have he := hv (pairInU K s i j (Ne.symm hji) 1) (Sum.inl i) hrow
       rw [pairInU_val, one_smul] at he
       simp [pairedUpper, Matrix.add_mulVec, Matrix.sub_mulVec, Matrix.one_mulVec,

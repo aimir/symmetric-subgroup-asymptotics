@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.PerfectSmallPermutationEmbedding
-import SymmetricSubgroupAsymptotics.CFSGAlternatingOuterBound
-import SymmetricSubgroupAsymptotics.CFSGAlternatingGeneration
-import SymmetricSubgroupAsymptotics.CoprimeNilpotentProductGenerators
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+module
+
+public import SymmetricSubgroupAsymptotics.PerfectSmallPermutationEmbedding
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingOuterBound
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingGeneration
+public import SymmetricSubgroupAsymptotics.CoprimeNilpotentProductGenerators
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+
+@[expose] public section
 
 /-! A nonabelian simple group with actual least index5 and its SAME
 index-square order inequality is actually A5. The faithful coset action
@@ -10,6 +14,7 @@ lands in A5 by perfectness; Lagrange leaves order30/60, and order30 would
 give an impossible index-two subgroup of simple A5. No model-order input,
 classification catalogue or global PublishedSimpleIndexBounds is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.SimpleLeastIndexFiveRecognition
@@ -51,7 +56,7 @@ theorem exists_mulEquiv_alternating_five (hnc : ¬ IsMulCommutative T)
     rw [← hA]
     exact Subgroup.card_dvd_of_injective j hj
   have ht : Nat.card T = 60 := by
-    rcases divisor_sixty (Nat.card T) (by simpa using horder) hd with ht | ht
+    rcases divisor_sixty (Nat.card T) (by simpa using! horder) hd with ht | ht
     · let J := j.range
       have hJ : Nat.card J = 30 :=
         (Nat.card_congr (MonoidHom.ofInjective hj).toEquiv).symm.trans ht

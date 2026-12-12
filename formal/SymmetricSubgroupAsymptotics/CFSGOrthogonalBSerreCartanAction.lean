@@ -1,9 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBCartanWeights
-import SymmetricSubgroupAsymptotics.CFSGDiagonalMatrixLie
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBCartanWeights
+public import SymmetricSubgroupAsymptotics.CFSGDiagonalMatrixLie
+
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+@[expose] public section
 
 /-! The two Cartan-action relations for the actual B matrices. -/
 set_option autoImplicit false
 set_option Elab.async false
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreMatrices
 
 theorem HE_integer (r : ℕ) (i j : Fin r) :

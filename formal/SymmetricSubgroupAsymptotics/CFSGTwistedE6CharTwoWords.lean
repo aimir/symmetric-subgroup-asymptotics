@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6A2CanonicalAction
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSingerSeven
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckA2Braid
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldOpposition
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRootAdditive
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6A2CanonicalAction
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSingerSeven
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckA2Braid
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldOpposition
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRootAdditive
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalTransport
+
+@[expose] public section
 
 /-! Literal matrix A2 words at the two fixed nodes of original twisted E6
 in characteristic two. All relations are installed from the actual E6
 integral Geck data; no source group relation is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedA2
@@ -46,11 +51,11 @@ theorem charTwoRoots_braid (q : CFSG.PrimePower) [CharP (q.Extension 2) 2] :
   have hraw := CFSGNormTwoGeckA2Braid.canonical_weyl_product_cube CartanMatrix.E₆
     CartanMatrix.E₆_transpose E6_positive_definite E6Base E6Index (q.Extension 2) 3 1 reversed_pairing
   have hh : (canonicalWeyl E6Data (q.Extension 2) 3*canonicalWeyl E6Data (q.Extension 2) 1)^3=1 := by
-    simpa only [E6Data,canonicalWeyl_transportSource] using hraw
+    simpa only [E6Data,canonicalWeyl_transportSource] using! hraw
   change ((canonicalRoot E6Data (q.Extension 2) false 3 1*canonicalRoot E6Data (q.Extension 2) true 3 1*
     canonicalRoot E6Data (q.Extension 2) false 3 1)*(canonicalRoot E6Data (q.Extension 2) false 1 1*
       canonicalRoot E6Data (q.Extension 2) true 1 1*canonicalRoot E6Data (q.Extension 2) false 1 1))^3=1
-  simpa only [canonicalWeyl,CharTwo.neg_eq] using hh
+  simpa only [canonicalWeyl,CharTwo.neg_eq] using! hh
 
 theorem charTwoRoots_singer (q : CFSG.PrimePower) [CharP (q.Extension 2) 2] :
     (charTwoRoots q false 0*(charTwoRoots q false 0*charTwoRoots q true 0*charTwoRoots q false 0)*
@@ -59,12 +64,12 @@ theorem charTwoRoots_singer (q : CFSG.PrimePower) [CharP (q.Extension 2) 2] :
     CartanMatrix.E₆_transpose E6_positive_definite E6Base E6Index (q.Extension 2) 3 1 reversed_pairing
   have hh : (canonicalRoot E6Data (q.Extension 2) false 3 1*
       canonicalWeyl E6Data (q.Extension 2) 3*canonicalWeyl E6Data (q.Extension 2) 1)^7=1 := by
-    simpa only [E6Data,canonicalRoot_transportSource,canonicalWeyl_transportSource] using hraw
+    simpa only [E6Data,canonicalRoot_transportSource,canonicalWeyl_transportSource] using! hraw
   change (canonicalRoot E6Data (q.Extension 2) false 3 1*
     (canonicalRoot E6Data (q.Extension 2) false 3 1*canonicalRoot E6Data (q.Extension 2) true 3 1*
       canonicalRoot E6Data (q.Extension 2) false 3 1)*(canonicalRoot E6Data (q.Extension 2) false 1 1*
         canonicalRoot E6Data (q.Extension 2) true 1 1*canonicalRoot E6Data (q.Extension 2) false 1 1))^7=1
-  simpa only [canonicalWeyl,CharTwo.neg_eq] using hh
+  simpa only [canonicalWeyl,CharTwo.neg_eq] using! hh
 
 theorem charTwoRoots_opposition (q : CFSG.PrimePower) (neg : Bool) (i : Fin 2) :
     charTwoOmega q*charTwoRoots q neg i*(charTwoOmega q)⁻¹=charTwoRoots q (!neg) i := by
@@ -72,6 +77,6 @@ theorem charTwoRoots_opposition (q : CFSG.PrimePower) (neg : Bool) (i : Fin 2) :
     CartanMatrix.E₆_transpose E6_positive_definite E6Base E6Index (q.Extension 2) neg (node i.rev) 1
   change charTwoOmega q*canonicalRoot E6Data (q.Extension 2) neg (node i.rev) 1*
     (charTwoOmega q)⁻¹=canonicalRoot E6Data (q.Extension 2) (!neg) (node i.rev) 1
-  simpa only [charTwoOmega,E6Data,canonicalRoot_transportSource] using hh
+  simpa only [charTwoOmega,E6Data,canonicalRoot_transportSource] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedA2

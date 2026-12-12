@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.RepeatedOddMarkerModelSum
-import SymmetricSubgroupAsymptotics.DiagonalFullSubmoduleWeights
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedOddMarkerModelSum
+public import SymmetricSubgroupAsymptotics.DiagonalFullSubmoduleWeights
+
+@[expose] public section
 
 /-!
 # Original repeated-marker count as an exact product of isotype factors
@@ -11,6 +15,7 @@ No canonical bases, physical relabellings, or normalizer factors are added.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

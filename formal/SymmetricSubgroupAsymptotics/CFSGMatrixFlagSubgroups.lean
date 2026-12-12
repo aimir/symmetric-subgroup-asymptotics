@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGStrictUpperNilpotence
-import Mathlib.LinearAlgebra.Matrix.Reindex
-import Mathlib.GroupTheory.PGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGStrictUpperNilpotence
+public import Mathlib.LinearAlgebra.Matrix.Reindex
+public import Mathlib.GroupTheory.PGroup
+
+@[expose] public section
 
 /-! Actual upper triangular and unitriangular subgroups of matrix
 units in an explicitly specified complete coordinate flag. The
@@ -11,7 +15,7 @@ noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMatrixFlagSubgroups
 variable {I : Type*} [Fintype I] [DecidableEq I] {K : Type*} [Field K] {m : ℕ}
 
-private theorem upper_inverse (e : I ≃ Fin m) (A : (Matrix I I K)ˣ)
+theorem upper_inverse (e : I ≃ Fin m) (A : (Matrix I I K)ˣ)
     (hA : (A : Matrix I I K).BlockTriangular e) :
     (↑(A⁻¹) : Matrix I I K).BlockTriangular e := by
   letI matrixFlag_invertible : Invertible (A : Matrix I I K) := A.invertible
@@ -52,7 +56,6 @@ def unipotentUnits (e : I ≃ Fin m) : Subgroup ((Matrix I I K)ˣ) where
     have hi := upper_inverse e A hA.1
     refine ⟨hi, fun i => ?_⟩
     have h := congrArg (fun M : Matrix I I K => M i i) (Units.inv_mul A)
-    dsimp only at h
     simp only [Matrix.one_apply_eq] at h
     change ((↑(A⁻¹) : Matrix I I K) * (A : Matrix I I K)) i i = 1 at h
     rw [upper_diag_mul e hi hA.1, hA.2, mul_one] at h
@@ -79,7 +82,7 @@ theorem unipotentUnits_isPGroup (e : I ≃ Fin m) (p : ℕ) [Fact p.Prime] [Char
       intro i j hij
       change (A.val : Matrix I I K) (e.symm i) (e.symm j) = 0
       apply A.property.1
-      simpa only [Equiv.apply_symm_apply] using hij
+      simpa only [Equiv.apply_symm_apply, id_eq] using hij
     have hdiag : ∀ i, M i i = 1 := fun i => A.property.2 (e.symm i)
     have hp := CFSGStrictUpperNilpotence.unitriangular_pow_prime_pow M hM hdiag (p := p)
     refine ⟨m + 1, ?_⟩

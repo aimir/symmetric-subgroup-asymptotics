@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDImageTwist
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDImageRealization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDImageTwist
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDImageRealization
+
+@[expose] public section
 
 /-! The actual natural group action on the SAME matrix image intertwines
 its genuine natural diagram--field automorphism. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalImageCovariance

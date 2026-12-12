@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRootPlaneImage
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveRootLift
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRootPlaneImage
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveRootLift
+
+@[expose] public section
 
 /-! Exact fixed-field two-plane labels for the SAME projective relative
 root family. Ambient scalar uniqueness removes only a possible central
 scalar between two actual relative roots; all plane labels remain over
 the fixed field. No arbitrary quotient automorphism is lifted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDProjectivePlaneLabel

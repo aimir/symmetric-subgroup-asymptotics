@@ -9,6 +9,8 @@ reindexing. The original group, points, module, and all lift offsets stay
 unchanged. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 
@@ -20,7 +22,7 @@ theorem reindex_kernelSpace_map (p : Equiv.Perm (Fin 8)) :
   apply le_antisymm
   · rintro v ⟨a, rfl⟩
     let k : E.top.ker := ⟨a.toMul.val, by
-      simpa only [E.reindex_top_ker p] using a.toMul.property⟩
+      simpa only [E.reindex_top_ker p] using! a.toMul.property⟩
     have he : E.reindexKernel p k = a.toMul := Subtype.ext rfl
     refine ⟨E.bits k, ⟨Additive.ofMul k, rfl⟩, ?_⟩
     funext x

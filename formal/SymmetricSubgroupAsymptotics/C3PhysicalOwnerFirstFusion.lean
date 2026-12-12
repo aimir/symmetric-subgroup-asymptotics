@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.C3PhysicalOwnerFusionCover
-import SymmetricSubgroupAsymptotics.Non2FirstOwnerPhysicalFrontier
+module
+
+public import SymmetricSubgroupAsymptotics.C3PhysicalOwnerFusionCover
+public import SymmetricSubgroupAsymptotics.Non2FirstOwnerPhysicalFrontier
+
+@[expose] public section
 
 /-!
 # First-owner non-2 fusion charts for the high-C3 branches
@@ -11,6 +15,7 @@ reconstruction of the original physical subgroup.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialMatrices
-import Mathlib.GroupTheory.Perm.Fin
-import Lean.Elab.Tactic.Omega
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialMatrices
+public import Mathlib.GroupTheory.Perm.Fin
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Uniform actual coordinate cycles and their determinant-one signed
 lifts. The proofs use the cycle length and sign, with no dimensional
 case table. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -25,7 +30,7 @@ theorem predecessor_ne (hn : 2≤Fintype.card n)
     (σ : Equiv.Perm n) (hσ : σ.IsCycleOn (Finset.univ : Finset n)) (i : n) : i≠σ.symm i := by
   intro he
   have hh := (hσ.inv.pow_apply_eq (Finset.mem_univ i)).mp
-    (show ((σ⁻¹)^1) i=i by simpa only [pow_one,Equiv.Perm.inv_def] using he.symm)
+    (show ((σ⁻¹)^1) i=i by simpa only [pow_one,Equiv.Perm.inv_def] using! he.symm)
   rw [Finset.card_univ] at hh
   have hl := Nat.le_of_dvd (by decide : 0<1) hh
   omega

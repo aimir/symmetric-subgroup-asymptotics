@@ -19,6 +19,7 @@ at the final published boundary. No new classification or capacity premise
 is introduced. Entries retain the original action and both proved capacities. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -150,7 +151,7 @@ noncomputable def previous (D : RemainingData)
     by_cases hadd : j ∈ additionalIndices
     · exact additionalPackage socle primitiveCatalogue j hadd
     · exact D.row j (by simpa only [installedIndices, Finset.mem_union,
-        not_or] using And.intro hold hadd) hbranch
+        not_or] using! And.intro hold hadd) hbranch
 
 noncomputable def resolution (D : RemainingData)
     (socle : PublishedPrimitiveSocleDichotomyInput)

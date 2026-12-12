@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalPresentation
-import SymmetricSubgroupAsymptotics.PrimeRelativeHeadChain
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalPresentation
+public import SymmetricSubgroupAsymptotics.PrimeRelativeHeadChain
+
+@[expose] public section
 
 /-!
 # Zero relative head absorbs an elementary normal section
@@ -17,6 +21,7 @@ replacement module.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 

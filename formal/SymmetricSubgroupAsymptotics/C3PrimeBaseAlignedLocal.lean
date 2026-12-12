@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.C3PhysicalOwnerAlignedContinuation
-import SymmetricSubgroupAsymptotics.C1TernaryPrimeBaseCanonicalBound
+module
+
+public import SymmetricSubgroupAsymptotics.C3PhysicalOwnerAlignedContinuation
+public import SymmetricSubgroupAsymptotics.C1TernaryPrimeBaseCanonicalBound
+
+@[expose] public section
 
 /-!
 # The prime-base subbranch on an aligned high-C3 cell
@@ -11,6 +15,7 @@ bound without a recognition or top-map premise.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

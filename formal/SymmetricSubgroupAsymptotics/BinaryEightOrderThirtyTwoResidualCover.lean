@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.BinaryEightHighTopReduction
 /-! The checked eight-point action registry reduces an actual order32
 rank-three top without an eight-cycle to four literal actions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical Pointwise
 namespace SymmetricSubgroupAsymptotics.BinaryEightOrderThirtyTwoResidualCover

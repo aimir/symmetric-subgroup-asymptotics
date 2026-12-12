@@ -6,6 +6,7 @@ import Mathlib.Tactic.FinCases
 word equations exhibit an actual point-conjugate of original8T35 inside
 the root adjunction. No order calculation is a theorem premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed30Root13Contains128
@@ -41,7 +42,7 @@ theorem contains_seed :
     (H ⊔ Subgroup.closure {representatives (S8Seed30NormalizerRoots.roots 13)} : Subgroup Ambient)
   rw [← certificate.equations j]
   have h := (certificate.words j).eval_mem_closure sourceGenerators
-  simpa only [sourceGenerators, Matrix.range_cons, Subgroup.closure_union, sup_comm] using h
+  simpa only [sourceGenerators, Matrix.range_cons, Subgroup.closure_union, sup_comm] using! h
 
 end SymmetricSubgroupAsymptotics.S8Seed30Root13Contains128
 end

@@ -80,7 +80,7 @@ theorem representationGeneratedBy_of_algebraPolynomial
     rw [hQ]
     exact Submodule.mem_top
   have hm := (mem_representationAlgebraPolynomialSubmodule rho a S _).mp hx
-  simpa only [LinearEquiv.symm_apply_apply] using hm
+  simpa only [LinearEquiv.symm_apply_apply] using! hm
 
 /-- An actual polynomial spanning tuple for any specified group-algebra
 operator bounds every subrepresentation with the same number of generators. -/

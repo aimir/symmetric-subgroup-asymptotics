@@ -7,6 +7,7 @@ import Mathlib.Tactic.FinCases
 words prove its selected-normalizer invariance and an actual canonical
 point binding. No numerical order is a theorem premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed26LowRowPilot

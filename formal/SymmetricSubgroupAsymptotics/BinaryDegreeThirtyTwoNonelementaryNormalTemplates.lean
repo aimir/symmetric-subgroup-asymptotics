@@ -10,6 +10,9 @@ source selects three literal inner zero-frame states. The submodule is
 the actual intersection N∩ker throughout; no independent normal subgroup
 or action-classification assumption enters the conclusion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame

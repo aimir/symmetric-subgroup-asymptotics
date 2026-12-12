@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordAlgebra
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordAlgebra
+
+@[expose] public section
 
 /-! Literal root-reflection words and their conjugated root units belong
 to the original canonical elementary matrix group. No abstract Weyl-group

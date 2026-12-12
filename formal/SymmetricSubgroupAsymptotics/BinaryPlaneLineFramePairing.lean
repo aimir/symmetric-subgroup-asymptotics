@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.TransitivePairingCount
 partner involution, including arbitrary original affine translations.
 Its transport keeps the original points and original subgroup action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneLineFramePairing
 open BinaryPlanePermutationAffineEquiv
@@ -63,12 +66,12 @@ def originalPairing {X : Type} (U : Subgroup (Equiv.Perm X))
       · intro x hx
         apply partner_ne v hv (chart.symm x)
         have he := congrArg chart.symm hx
-        simpa only [chart.symm_apply_apply] using he
+        simpa only [chart.symm_apply_apply] using! he
       · intro u x
         have hx : chart.symm ((u : Equiv.Perm X) x)=
             BinaryPlanePermutationWreathCoordinates.pointAction (rho u) (chart.symm x) := by
           have he := congrArg chart.symm (hpoint u (chart.symm x))
-          simpa only [chart.symm_apply_apply,chart.apply_symm_apply] using he.symm
+          simpa only [chart.symm_apply_apply,chart.apply_symm_apply] using! he.symm
         change chart (partner v (chart.symm ((u : Equiv.Perm X) x)))=
           (u : Equiv.Perm X) (chart (partner v (chart.symm x)))
         rw [hx,partner_equivariant v (rho u) (hline u)]

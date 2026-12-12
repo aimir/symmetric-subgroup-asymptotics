@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingCliques
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingCliques
+
+@[expose] public section
 
 /-! Every maximal clique in a SURJECTIVE Hamming pullback is the full
 inverse image of an actual coordinate axis. In particular the entire
 twin fibre is retained. This is proved, not a maximal-clique callback. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingTwins
 variable {A B C X : Type*} [Nontrivial A] [Nontrivial B] [Nontrivial C]
@@ -43,7 +48,7 @@ theorem maximal_pullback_eq_axis (f : X → A × (B × C)) (hf : Function.Surjec
       exact Or.inl ⟨rfl, rfl⟩
     have hm := hS.2 {x} hsingle (by rw [he]; exact Set.empty_subset _)
     have hxS := hm (show x ∈ ({x} : Set X) from rfl)
-    simpa only [he, Set.mem_empty_iff_false] using hxS
+    simpa only [he, Set.mem_empty_iff_false] using! hxS
   obtain ⟨a, ha⟩ := hnon
   have hex : ∃ b ∈ S, f a ≠ f b := by
     by_contra hn

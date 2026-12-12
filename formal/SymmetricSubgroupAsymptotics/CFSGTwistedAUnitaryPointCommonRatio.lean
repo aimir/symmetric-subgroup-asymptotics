@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPointRatioFixed
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryLowRankPointFixedRatio
-import SymmetricSubgroupAsymptotics.CFSGHermitianOpposedScalarCoherence
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPointRatioFixed
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryLowRankPointFixedRatio
+public import SymmetricSubgroupAsymptotics.CFSGHermitianOpposedScalarCoherence
+
+@[expose] public section
 
 /-! A single fixed-field mixed ratio works on the opposed halves in
 EVERY original unitary rank at least three. The genuine rank-two and
 higher-rank ratio engines are both discharged on the literal form. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

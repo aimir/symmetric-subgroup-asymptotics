@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoIndexPointUpper
-import SymmetricSubgroupAsymptotics.CFSGRankOneSylowAlignment
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoIndexPointUpper
+public import SymmetricSubgroupAsymptotics.CFSGRankOneSylowAlignment
+
+@[expose] public section
 
 /-! The actual derived subgroup itself has a rank-one two-cell cover.
 Its opposition is an actual torus translate of the original opposition,
 obtained inside the derived group, not assumed to belong to it. This
 supplies inner Sylow-pair alignment without full-fixed-group perfectness. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Pointwise

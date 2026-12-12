@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalProductTorus
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNegativeSimpleRootLine
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSignedGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalProductTorus
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNegativeSimpleRootLine
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSignedGeneration
+
+@[expose] public section
 
 /-! The literal projected product torus preserves every original root
 line, and hence both U and V. This verifies the actual inner lift needed
 in the semilinear coset count. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalProductTorusRoots

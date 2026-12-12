@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.RelativeAmbientTransport
 /-! The actual A4 branch of the dynamic sixteen-point frame has zero
 relative binary head when its unchanged translation action is fixed-free. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer

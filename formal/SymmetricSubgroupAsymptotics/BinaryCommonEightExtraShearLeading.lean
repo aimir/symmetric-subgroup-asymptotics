@@ -6,6 +6,9 @@ The literal kernel vector120 is135 plus the constant255, so it is present
 in both models. In Boolean labels it shears the physical variable by
 variable3. Its leading behavior uses pointwise, not convolution, product. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryCommonEightExtraShearLeading

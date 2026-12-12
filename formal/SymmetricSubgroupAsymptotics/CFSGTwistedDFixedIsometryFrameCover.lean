@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedIsometryFirstPair
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNormPlaneLift
-import SymmetricSubgroupAsymptotics.CFSGTwistedDBasePairTailIsometry
-import SymmetricSubgroupAsymptotics.CFSGTwistedDOpposedPairAlignment
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedIsometryFirstPair
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNormPlaneLift
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDBasePairTailIsometry
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDOpposedPairAlignment
+
+@[expose] public section
 
 /-! Direct fixed-field frame elimination of EVERY actual Q-isometry.
 One literal relative-root word leaves exactly a linear isometry of the
 anisotropic norm plane. The induction never assumes a K-linear lift or
 membership in the ambient elementary component. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDFixedIsometryFrameCover

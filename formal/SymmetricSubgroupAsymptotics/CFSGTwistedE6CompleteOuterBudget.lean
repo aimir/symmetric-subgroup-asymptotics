@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6OriginalOuterBound
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPermutationDegree
-import SymmetricSubgroupAsymptotics.CFSGExceptionalFieldOuterNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6OriginalOuterBound
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPermutationDegree
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalFieldOuterNumerics
+
+@[expose] public section
 
 /-! Complete outer-order budget for ORIGINAL twisted E6. The actual
 inner-aligned torus index is at most three, and one literal quadratic
 field-automorphism factor has order 2f. The proved q^2 index lower bound
 discharges all logarithmic and small-degree clauses. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedE6CompleteOuterBudget
@@ -21,7 +26,7 @@ theorem typeTwistedE6_outer_card_le_six_exponent (q : CFSG.PrimePower)
     card_galoisField_ringAut q.prime (2*q.exponent) (by have := q.exponent_pos; omega)
   have hh := typeTwistedE6_outer_card_le q
   rw [hc] at hh
-  simpa only [← Nat.mul_assoc, show (3 : ℕ)*2=6 by decide] using hh
+  simpa only [← Nat.mul_assoc, show (3 : ℕ)*2=6 by decide] using! hh
 
 theorem typeTwistedE6_sufficient_outer_budget (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.TwistedE6 q)] (ell : ℕ)

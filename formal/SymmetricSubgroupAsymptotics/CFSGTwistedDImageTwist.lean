@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFieldDiagramIntertwining
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFieldDiagramIntertwining
+
+@[expose] public section
 
 /-! The SAME actual natural matrix image of the original tensor lattice
 is preserved by the diagram--field twist. Its genuine semilinear image
 equivalence is constructed explicitly, including its inverse. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDImageTwist
@@ -48,7 +53,7 @@ def rangeTwist (s : ℕ) (σ : K ≃+* K) :
   invFun M := ⟨matrixTwist K (s + 2) σ.symm M.val, range_preserves K s σ.symm M.val M.property⟩
   left_inv M := by
     apply Subtype.ext
-    simpa only [RingEquiv.symm_symm] using matrixTwist_inverse K (s + 2) σ.symm M.val
+    simpa only [RingEquiv.symm_symm] using! matrixTwist_inverse K (s + 2) σ.symm M.val
   right_inv M := Subtype.ext (matrixTwist_inverse K (s + 2) σ M.val)
   map_add' M N := Subtype.ext ((matrixTwist K (s + 2) σ).map_add M.val N.val)
   map_smul' a M := Subtype.ext (matrixTwist_smul K (s + 2) σ a M.val)

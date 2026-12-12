@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.AlternatingFourBinaryActualPolynomialUniform
 normal subgroup of a faithful A4/S4 quartet image. Only displayed
 permutation commutator and conjugacy identities are finite facts. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneFaithfulTopMonolith
 open BinaryPlaneAlternatingKernelPartition (Frame)
@@ -40,13 +43,13 @@ theorem range_le_nontrivial_normal (C : Subgroup Frame)
     apply hgn
     apply Subtype.ext
     apply hinj
-    simpa only [map_one] using h
+    simpa only [map_one] using! h
   obtain ⟨s,hs,r,hr,hrn⟩ := commutator_regular (top C (g : C)) hp
   obtain ⟨h,hh⟩ := heven ⟨s,hs⟩
   let x : C := (g : C)*h*(g : C)⁻¹*h⁻¹
   have hx : x∈D := by
     have hc := hD.conj_mem ((g : C)⁻¹) (D.inv_mem g.property) h
-    simpa only [x,mul_assoc] using D.mul_mem g.property hc
+    simpa only [x,mul_assoc] using! D.mul_mem g.property hc
   have hxt : top C x=regular r := by
     dsimp only [x]
     simp only [map_mul,map_inv]
@@ -61,7 +64,7 @@ theorem range_le_nontrivial_normal (C : Subgroup Frame)
     rw [he]
     exact D.one_mem
   · have he : l t=a^j.val*x*(a^j.val)⁻¹ := hinj (by
-      simpa only [map_mul,map_inv,map_pow,ht,hxt,hat] using hj)
+      simpa only [map_mul,map_inv,map_pow,ht,hxt,hat] using! hj)
     rw [he]
     exact hD.conj_mem x hx (a^j.val)
 

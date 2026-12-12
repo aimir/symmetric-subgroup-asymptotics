@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.JointCapacitySupport
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import SymmetricSubgroupAsymptotics.JointCapacitySupport
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+@[expose] public section
 
 /-! Finite histories of the coupled numerical support function. Rows are
 arbitrary data: this module supplies no identification with actual groups,
 normal subgroups, or a finite carrier catalogue. Subtraction of the terminal
 mark takes place in the reals, including when the initial first mark is negative. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

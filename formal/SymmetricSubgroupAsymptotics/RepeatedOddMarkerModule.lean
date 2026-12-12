@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.RepeatedOddMarkerKernel
-import SymmetricSubgroupAsymptotics.OddMarkerTernaryChart
-import SymmetricSubgroupAsymptotics.DiagonalIsotypeProjection
-import Mathlib.Algebra.Module.ZMod
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedOddMarkerKernel
+public import SymmetricSubgroupAsymptotics.OddMarkerTernaryChart
+public import SymmetricSubgroupAsymptotics.DiagonalIsotypeProjection
+public import Mathlib.Algebra.Module.ZMod
+
+@[expose] public section
 
 /-!
 # Ternary coordinates for the actual repeated-marker joint kernel
@@ -19,6 +23,7 @@ No product-kernel identity or physical counting statement is asserted.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

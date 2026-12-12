@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckAdjacentWeylConjugacy
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckAdjacentWeylConjugacy
+
+@[expose] public section
 
 /-! A narrow Cartan-entry interface to the integral Weyl-square sign.
 Keeping the rational pairing conversion here avoids reducing the whole
 adjacent collecting packet while elaborating a root-unit equality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoGeckAdjacentCartanSign

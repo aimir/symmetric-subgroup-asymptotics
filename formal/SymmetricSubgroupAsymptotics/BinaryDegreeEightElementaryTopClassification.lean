@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.BinaryActionCoverage8
-import SymmetricSubgroupAsymptotics.BinaryConjugacyTransport
-import SymmetricSubgroupAsymptotics.GeneratedSplitTopNormals.ElementaryIndexTwoExclusions
-import SymmetricSubgroupAsymptotics.GeneratedSplitTopNormals.SelectedElementaryAxes
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryActionCoverage8
+public import SymmetricSubgroupAsymptotics.BinaryConjugacyTransport
+public import SymmetricSubgroupAsymptotics.GeneratedSplitTopNormals.ElementaryIndexTwoExclusions
+public import SymmetricSubgroupAsymptotics.GeneratedSplitTopNormals.SelectedElementaryAxes
+
+@[expose] public section
 
 /-!
 # Degree-eight tops with an elementary index-two axis
@@ -18,6 +22,7 @@ action registry.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 
@@ -53,7 +58,7 @@ private theorem transitive_conjugate_iff {Ω : Type*}
   · intro h
     have h' := permutationSubgroupTransitive_conjugate g⁻¹
       (MulAut.conj g • A) h
-    simpa [← mul_smul] using h'
+    simpa [← mul_smul] using! h'
   · exact permutationSubgroupTransitive_conjugate g A
 
 /-- An exact literal-axis classifier transports through the same ambient
@@ -79,7 +84,7 @@ private theorem selected_axis_after_conjugacy
   have hexponentN : ∀ x : N,x^2=1 := by
     intro x
     have hp := congrArg eH (hexponent (eH.symm x))
-    simpa only [map_pow,map_one,MulEquiv.apply_symm_apply] using hp
+    simpa only [map_pow,map_one,MulEquiv.apply_symm_apply] using! hp
   apply hcomplete N hindexN hexponentN
   rw [actionConjugacyNormal_ambient]
   intro h
@@ -150,7 +155,7 @@ private theorem impossible_of_registry
         (MulEquiv.subgroupCongr hi)
     have hpull := congrArg en.symm (hexponent (en x))
     apply hx
-    simpa only [map_pow,map_one,MulEquiv.symm_apply_apply] using hpull
+    simpa only [map_pow,map_one,MulEquiv.symm_apply_apply] using! hpull
 
 /-- A transitive degree-eight 2-group of order 16 or 32 with a normal
 index-two exponent-two subgroup is ambient-conjugate to exactly one of the
@@ -176,7 +181,7 @@ theorem complete
   have hexponentN : ∀ x : N, x^2=1 := by
     intro x
     have hp := congrArg eH (hexponent (eH.symm x))
-    simpa only [map_pow,map_one,MulEquiv.apply_symm_apply] using hp
+    simpa only [map_pow,map_one,MulEquiv.apply_symm_apply] using! hp
   have hcard : Nat.card T=actionOrder i :=
     (Nat.card_congr e.toEquiv).trans (action_card i)
   have hallowed : actionOrder i=16 ∨ actionOrder i=32 := by
@@ -201,8 +206,8 @@ theorem complete
     exact (impossible_of_registry BinaryNormal8T8.registry
       BinaryNormal8T8.source_isPGroup BinaryMenuCayley8T8.originalEquiv
       N hnormalN hindexN hexponentN BinaryNormal8T8.no_elementary_index_two).elim
-  · exact ⟨0,g,by simpa [elementaryTops,actions] using hg⟩
-  · exact ⟨1,g,by simpa [elementaryTops,actions] using hg⟩
+  · exact ⟨0,g,by simpa [elementaryTops,actions] using! hg⟩
+  · exact ⟨1,g,by simpa [elementaryTops,actions] using! hg⟩
   · letI : Group BinaryNormal8T11.Source := BinaryMenuCayley8T11.group
     exact (impossible_of_registry BinaryNormal8T11.registry
       BinaryNormal8T11.source_isPGroup BinaryMenuCayley8T11.originalEquiv
@@ -219,7 +224,7 @@ theorem complete
     exact (impossible_of_registry BinaryNormal8T17.registry
       BinaryNormal8T17.source_isPGroup BinaryMenuCayley8T17.originalEquiv
       N hnormalN hindexN hexponentN BinaryNormal8T17.no_elementary_index_two).elim
-  · exact ⟨2,g,by simpa [elementaryTops,actions] using hg⟩
+  · exact ⟨2,g,by simpa [elementaryTops,actions] using! hg⟩
   · letI : Group BinaryNormal8T19.Source := BinaryMenuCayley8T19.group
     exact (impossible_of_registry BinaryNormal8T19.registry
       BinaryNormal8T19.source_isPGroup BinaryMenuCayley8T19.originalEquiv

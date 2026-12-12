@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckActionRangeTwist
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMatrixActionCentralKernel
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveDerivedImage
-import SymmetricSubgroupAsymptotics.CFSGCentralTwistedCommutatorLift
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckActionRangeTwist
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMatrixActionCentralKernel
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveDerivedImage
+public import SymmetricSubgroupAsymptotics.CFSGCentralTwistedCommutatorLift
+
+@[expose] public section
 
 /-! Actions of the DERIVED original fixed subgroup admit actual fixed
 matrix lifts.  This uses the genuine central kernel and covariance, not
@@ -9,6 +13,7 @@ surjectivity on arbitrary fixed points or pointwise fixedness of the kernel.
 It does not identify the entire fixed matrix group with its positive and
 negative root generators. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

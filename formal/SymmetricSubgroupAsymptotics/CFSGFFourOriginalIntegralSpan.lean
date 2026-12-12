@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalSignedSourceActions
-import SymmetricSubgroupAsymptotics.CFSGSerreIntegralCubicFamilySpan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalSignedSourceActions
+public import SymmetricSubgroupAsymptotics.CFSGSerreIntegralCubicFamilySpan
+
+@[expose] public section
 
 /-! Exact spanning of the SAME original F4 integral Serre lattice by
 the52 displayed divided-power vectors. The signed source table gives

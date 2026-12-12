@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularPairOrbit
-import SymmetricSubgroupAsymptotics.CFSGTwoDimensionalSubmoduleBasis
-import Mathlib.LinearAlgebra.Span.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularPairOrbit
+public import SymmetricSubgroupAsymptotics.CFSGTwoDimensionalSubmoduleBasis
+public import Mathlib.LinearAlgebra.Span.Basic
+
+@[expose] public section
 
 /-! Every two-dimensional submodule singular for the original split Q
 is an original D root-plane label. This includes characteristic two;
 polar isotropy alone is deliberately not substituted for Q-singularity.
 There is no projective/building reconstruction or triality claim here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

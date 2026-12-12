@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairArbitraryNormalCenter
 /-! Actual mixed commutator cuts can also be detected by a small faithful
 top-kernel capacity, including the exact half-dimensional boundary. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped commutatorElement
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -29,7 +32,7 @@ theorem normal_top_card_le_displacement_capacity
       rw [Subgroup.commutator_comm] at hc0
       change (k : U)⁻¹ * e * (k : U) * e⁻¹ ∈ ⁅E, (⊤ : Subgroup U)⁆ at hc0
       change (k : U)⁻¹ * (e * (k : U) * e⁻¹) ∈ ⁅E, (⊤ : Subgroup U)⁆
-      simpa only [mul_assoc] using hc0
+      simpa only [mul_assoc] using! hc0
     have hv := (F.bits_mem_ambientAxis L d).mpr (hcut ⟨hc, d.property⟩)
     change F.bits (k⁻¹ * MulAut.conjNormal e k) ∈ F.ambientAxis L at hv
     rwa [F.bits_commutator] at hv
@@ -68,7 +71,7 @@ theorem integral_order_le_two_mul_top_of_displacement_gap
   rw [inf_eq_left.mpr hL] at hc
   apply normalIntegralCoinvariantOrder_le_of_actual_intersection_budget
     F.top.rangeRestrict F.top.rangeRestrict_surjective E 2
-  simpa only [MonoidHom.ker_rangeRestrict] using
+  simpa only [MonoidHom.ker_rangeRestrict] using!
     (show Nat.card (E ⊓ F.top.ker : Subgroup U) ≤
       2 * Nat.card (⁅E, (⊤ : Subgroup U)⁆ ⊓ F.top.ker : Subgroup U) by omega)
 

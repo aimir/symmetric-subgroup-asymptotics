@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGCubicNormMonomialSeparation
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.Pi
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCubicNormMonomialSeparation
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.Pi
+
+@[expose] public section
 
 /-! Linear spanning consequences of the cubic norm monomial separation.
 The scalar field here is the full extension field K. Descent to the
 Frobenius-fixed tensor space requires its own dimension argument; this
 module does not identify that space with all of K^8 over the fixed field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGCubicNormCurveSpan
@@ -24,17 +29,17 @@ private theorem span_eq_top_of_coefficients_zero
   have hv (t : T) : f (v t) = 0 := by
     have hm : f (v t) ∈ (Submodule.span K (Set.range v)).map f :=
       Submodule.mem_map.mpr ⟨v t, Submodule.subset_span ⟨t, rfl⟩, rfl⟩
-    simpa only [hzero, Submodule.mem_bot] using hm
+    simpa only [hzero, Submodule.mem_bot] using! hm
   have hc : ∀ i, f (fun j => if i = j then 1 else 0) = 0 := by
     apply h
     intro t
     have ht := LinearMap.pi_apply_eq_sum_univ f (v t)
-    simpa only [hv, smul_eq_mul, mul_comm] using ht.symm
+    simpa only [hv, smul_eq_mul, mul_comm] using! ht.symm
   apply hf
   apply LinearMap.ext
   intro x
   simpa only [hc, smul_zero, Finset.sum_const_zero, LinearMap.zero_apply]
-    using LinearMap.pi_apply_eq_sum_univ f x
+    using! LinearMap.pi_apply_eq_sum_univ f x
 
 theorem normCurve_span_eq_top (K : Type*) [Field K] [Finite K]
     (q : ℕ) (hq : 2 ≤ q) (hcard : Nat.card K = q^3) :
@@ -60,7 +65,7 @@ theorem augmentation_coefficients_zero (K : Type*) [Field K] [Finite K]
   have hc := coefficients_zero K q hq hcard (Fin.cases 0 c) (by
     intro t
     simpa only [Fin.sum_univ_succ, Fin.cases_zero, Fin.cases_succ, zero_mul,
-      zero_add, augmentationCurve, normCurve_zero_succ K q hq, sub_zero] using h t)
+      zero_add, augmentationCurve, normCurve_zero_succ K q hq, sub_zero] using! h t)
   intro i
   exact hc i.succ
 

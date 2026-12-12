@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalFiniteCertificate
-import SymmetricSubgroupAsymptotics.BinaryCarrierDerivedOrder16T1547
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalFiniteCertificate
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDerivedOrder16T1547
+
+@[expose] public section
 
 /-! Selected original relative-derived radical certificate. Its 8
 rows are actual words in generator squares and mixed commutators. The
 whole original ambient tuple is retained for every normality test. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -13,29 +18,29 @@ namespace SymmetricSubgroupAsymptotics.BinaryCarrierDerivedRadical16T1547
 
 abbrev Original := BinaryCarrierDerivedOrder16T1547.Original
 abbrev D := commutator Original
-private abbrev g := BinaryActionData16.node1547Generators
-private abbrev words := BinaryCarrierDerivedOrder16T1547.basisWords
-private abbrev ambient := closureGenerators g
-private abbrev basis := derivedWordGenerators g words
+abbrev g := BinaryActionData16.node1547Generators
+abbrev words := BinaryCarrierDerivedOrder16T1547.basisWords
+abbrev ambient := closureGenerators g
+abbrev basis := derivedWordGenerators g words
 
 def ambientBasis (j : Fin 5) : Equiv.Perm (Fin 16) := (words j).eval g
-private def seed : Fin 3 → Fin 5 ⊕ (Fin 5 × Fin 6) :=
+def seed : Fin 3 → Fin 5 ⊕ (Fin 5 × Fin 6) :=
   ![.inl 1,.inr (0,0),.inr (0,1)]
-private def candidate (j : Fin 3) : Original :=
+def candidate (j : Fin 3) : Original :=
   primeRelativeFiniteGenerators 2 ambient basis (seed j)
-private def ambientCandidate (j : Fin 3) : Equiv.Perm (Fin 16) :=
+def ambientCandidate (j : Fin 3) : Equiv.Perm (Fin 16) :=
   primeRelativeFiniteGenerators 2 g ambientBasis (seed j)
-private def rowWords : Fin 8 → List (Fin 3) :=
+def rowWords : Fin 8 → List (Fin 3) :=
   ![[],[0],[1],[2],[0,1],[0,2],[1,2],[0,1,2]]
 def elements (i : Fin 8) : Original := ((rowWords i).map candidate).prod
 def ambientRows (i : Fin 8) : Equiv.Perm (Fin 16) :=
   ((rowWords i).map ambientCandidate).prod
-private def next (i : Fin 8) (j : Fin 3) : Fin 8 :=
+def next (i : Fin 8) (j : Fin 3) : Fin 8 :=
   ![![1,2,3],![0,4,5],![4,0,6],![5,6,0],![2,1,7],![3,7,1],![7,3,2],![6,5,4]] i j
-private def conjugateRow (i : Fin 6) (j : Fin 3) : Fin 8 :=
+def conjugateRow (i : Fin 6) (j : Fin 3) : Fin 8 :=
   ![![1,2,3],![1,2,3],![1,2,3],![1,2,5],![1,4,3],![1,2,3]] i j
-private def powerRow : Fin 5 → Fin 8 := ![0,1,0,1,0]
-private def mixedRow (j : Fin 5) (i : Fin 6) : Fin 8 :=
+def powerRow : Fin 5 → Fin 8 := ![0,1,0,1,0]
+def mixedRow (j : Fin 5) (i : Fin 6) : Fin 8 :=
   ![![2,3,0,0,1,4],![5,4,4,0,1,2],![0,0,0,4,3,0],![5,4,4,1,1,2],![2,3,0,0,0,4]] j i
 
 theorem basis_coe (j : Fin 5) :
@@ -74,7 +79,7 @@ private theorem mixed_pointwise : ∀ (j : Fin 5) (i : Fin 6) (x : Fin 16),
 private theorem rows_injective_pointwise : ∀ (i j : Fin 8),
     (∀ x : Fin 16, ambientRows i x = ambientRows j x) → i = j := by decide +kernel
 
-private def cayley : FiniteCayleyCertificate candidate 8 where
+def cayley : FiniteCayleyCertificate candidate 8 where
   elements := elements
   identity := 0
   identity_eq := rfl

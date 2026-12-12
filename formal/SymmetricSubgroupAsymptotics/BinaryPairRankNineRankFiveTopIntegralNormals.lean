@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.QuotientCenterIntegralCoinvariants
 full integral proper-normal orders at most256, hence the same bound on
 the center of every nonabelian original normal quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 

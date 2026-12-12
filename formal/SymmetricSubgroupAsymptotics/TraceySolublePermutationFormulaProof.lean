@@ -10,6 +10,8 @@ proved uniform capacities on the same original module: the actual
 mixed-prime grid and the actual odd Hall subgroup. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite
@@ -23,7 +25,7 @@ theorem traceySolublePermutationFormulaRawInput_proved : TraceySolublePermutatio
   · refine ⟨0,?_,?_⟩
     · rw [hx0]
       simp [TraceyBinarySolubleFormulaBounds,traceyBinaryK]
-    · simpa only [hx0] using
+    · simpa only [hx0] using!
         (PermutationStabilizerInduced.uniform_card (k := ZMod 2) (G := G) (X := X))
   · obtain ⟨x⟩ := (Nat.card_pos_iff.mp (Nat.pos_of_ne_zero hx0)).1
     let H := MulAction.stabilizer G x
@@ -38,7 +40,7 @@ theorem traceySolublePermutationFormulaRawInput_proved : TraceySolublePermutatio
     letI : NeZero (Nat.card P : ZMod 2) := ⟨oddHall_order_cast_ne_zero P hP⟩
     let b := Fintype.card Q
     have hHall : UniformSubrepresentationGeneratorBound (Representation.ind H.subtype rho) b := by
-      simpa only [Module.finrank_self,mul_one] using induced_coprime_subgroup_uniform H P rho
+      simpa only [Module.finrank_self,mul_one] using! induced_coprime_subgroup_uniform H P rho
     have hb : b≤ordProj[2] H.index := oddHall_doubleCoset_count H P hP
     have hi : H.index=Nat.card X := MulAction.index_stabilizer_of_transitive G x
     let d := min w b
@@ -50,8 +52,8 @@ theorem traceySolublePermutationFormulaRawInput_proved : TraceySolublePermutatio
         exact (Nat.mul_le_mul_left _ (min_le_left w b)).trans hw
     have hInd : UniformSubrepresentationGeneratorBound (Representation.ind H.subtype rho) d := by
       by_cases hwb : w≤b
-      · simpa only [d,Nat.min_eq_left hwb] using hBin
-      · simpa only [d,Nat.min_eq_right (Nat.le_of_lt (lt_of_not_ge hwb))] using hHall
+      · simpa only [d,Nat.min_eq_left hwb] using! hBin
+      · simpa only [d,Nat.min_eq_right (Nat.le_of_lt (lt_of_not_ge hwb))] using! hHall
     exact ⟨d,hformula,hInd.of_injective (PermutationStabilizerInduced.toInduced x)
       (PermutationStabilizerInduced.toInduced_injective x)⟩
 

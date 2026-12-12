@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.BinaryKernelRankTailNumerics
 normal axes or comparator. The only additional certificates are explicit
 numerical margins and coefficient growth. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.FixedColdRankSourceInstallation
@@ -37,7 +38,7 @@ def numericalMargin
   combined_summed := by
     intro b P
     have hs := S.summed b P
-    simpa only [hmain,hcold,heta,htheta] using hs
+    simpa only [hmain,hcold,heta,htheta] using! hs
   exceptional := by
     intro hc
     let a : ℝ := Nat.card (Subgroup.normalizer

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryMixturePolynomialDecay
-import SymmetricSubgroupAsymptotics.MarkerQuadraticDeficit
-import Mathlib.Order.Interval.Finset.Nat
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryMixturePolynomialDecay
+public import SymmetricSubgroupAsymptotics.MarkerQuadraticDeficit
+public import Mathlib.Order.Interval.Finset.Nat
+
+@[expose] public section
 
 /-!
 # Summing the quantitative marker defect envelope
@@ -11,6 +15,7 @@ proving that kernel's stated pointwise envelope with one constant C.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators

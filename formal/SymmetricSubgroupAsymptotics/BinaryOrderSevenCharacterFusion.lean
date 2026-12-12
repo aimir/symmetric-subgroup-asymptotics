@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinarySevenCharacterEnvelope
-import SymmetricSubgroupAsymptotics.BinaryTargetOrderFusion
-import SymmetricSubgroupAsymptotics.FusionDirectPhysicalUnion
+module
+
+public import SymmetricSubgroupAsymptotics.BinarySevenCharacterEnvelope
+public import SymmetricSubgroupAsymptotics.BinaryTargetOrderFusion
+public import SymmetricSubgroupAsymptotics.FusionDirectPhysicalUnion
+
+@[expose] public section
 
 /-!
 # Direct original-axis fusion with the new binary class rate
@@ -13,6 +17,7 @@ the actual binary permutation theorem, never the old nilpotent 38/25 input.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.DerivedGeneratorWords
 The four conjugates of the first translation span all four binary kernel
 coordinates. This is a finite word identity, not a whole-socle assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace FourPairXgCyclicKernelWords

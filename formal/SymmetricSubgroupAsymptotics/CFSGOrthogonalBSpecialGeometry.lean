@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGPolarIsometryGeometry
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSpecialFormGroup
-import SymmetricSubgroupAsymptotics.CFSGMatrixSubspaceUnitAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPolarIsometryGeometry
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSpecialFormGroup
+public import SymmetricSubgroupAsymptotics.CFSGMatrixSubspaceUnitAction
+
+@[expose] public section
 
 /-! The literal original B special isometry group acts on the SAME
 singular points and planes. The action is by actual matrix submodule
 images and composes in the original matrix order. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBSpecialGeometry
 open CFSGOrthogonalBSerreMatrices CFSGOrthogonalBSpecialFormGroup CFSGPolarSubspacePoints

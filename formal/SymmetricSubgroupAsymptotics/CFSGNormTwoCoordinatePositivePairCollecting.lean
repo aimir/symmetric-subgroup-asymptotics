@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePairOrbit
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordRootElementSign
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSimpleRootParametrization
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSignedRootCollecting
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePairOrbit
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordRootElementSign
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSimpleRootParametrization
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSignedRootCollecting
+
+@[expose] public section
 
 /-! General adjacent POSITIVE-root collecting on the original lattice
 model. An actual simultaneous reflection descent reaches a simple/positive
@@ -38,7 +42,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
 local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "s₀" => coordinateIndexEquiv A hd hs hp ho
 local notation "D" => realizationData A hs hp b₀ s₀
-private abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
+abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
 
 theorem positive_pair_commutator_sign (k l : Roots A)
     (hk : ∀t,0≤k.val t) (hl : ∀t,0≤l.val t)

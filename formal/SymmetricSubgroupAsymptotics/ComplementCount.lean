@@ -1,4 +1,10 @@
-import SymmetricSubgroupAsymptotics.GaussianCount
+module
+
+public import SymmetricSubgroupAsymptotics.GaussianCount
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
+public import Mathlib.FieldTheory.Finiteness
+
+@[expose] public section
 
 /-!
 # Complements and retained annihilator weights
@@ -100,7 +106,7 @@ variable {E : Type*} [AddCommGroup E] [Module (ZMod 2) E] [Finite E]
 
 attribute [local instance] Fintype.ofFinite
 
-private instance : Finite (Module.Dual (ZMod 2) E) :=
+local instance : Finite (Module.Dual (ZMod 2) E) :=
   Finite.of_injective (fun f : Module.Dual (ZMod 2) E ↦ (f : E → ZMod 2))
     DFunLike.coe_injective
 
@@ -175,7 +181,7 @@ theorem retainedAnnihilator_weight_sum_eq_gaussian
         (2 : ℚ) ^ (k * Module.finrank (ZMod 2) B) :=
       Fintype.sum_equiv (retainedAnnihilatorSubspaceEquiv Q) _ _
         (fun W ↦ by rw [retainedAnnihilator_finrank Q W])
-    _ = _ := binary_subspace_weight_sum k
+    _ = _ := binary_subspace_weight_sum (E := Q.dualAnnihilator) k
 
 end BinaryWeights
 

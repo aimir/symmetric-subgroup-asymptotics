@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.ActualWreathSemisimpleCoefficientAutSquare
 /-! The actual original-block affine component transfer with exactly the
  checked coefficient, from AutSquare rather than a generating-set input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option maxHeartbeats 2000000
 noncomputable section
 open scoped Classical
@@ -34,7 +37,7 @@ theorem tower_coefficient_le_explicit_of_autSquare
   have hs0 := T.semisimpleLogBudget_nonneg
   have hm0 : 0 ≤ m := by positivity
   have hsBlocks : 2 ≤ Fintype.card block.Points := by
-    simpa only [Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have hraw := T.envelope_coefficient_le_two_rpow_linearSemisimpleBudget_of_autSquare
     hAut hsBlocks b
   have hraw' : T.envelope.coefficient b ≤ (2 : ℝ) ^
@@ -49,7 +52,7 @@ theorem tower_coefficient_le_explicit_of_autSquare
           3 * Nat.card block.Points * T.semisimpleLogBudget +
           2 * Nat.card block.Points * T.semisimpleLogBudget *
             Real.logb 2 (b + 1)) := by
-    simpa only [Fintype.card_eq_nat_card, initialState] using hraw
+    simpa only [Fintype.card_eq_nat_card, initialState] using! hraw
   refine hraw'.trans (Real.rpow_le_rpow_of_exponent_le (by norm_num) ?_)
   have hsqrt : 0 < Real.sqrt (Real.logb 2 (Nat.card block.Points)) :=
     Real.sqrt_pos.2 (Real.logb_pos (by norm_num)
@@ -100,14 +103,14 @@ noncomputable def preE7Margin_of_autSquare
     RelativeCompleteSourceEnvelope.PreE7Margin
       (envelope hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P) where
   eta_nonneg := by
-    simpa only [envelope, tower] using
+    simpa only [envelope, tower] using!
       ActualWreathCompressionTower.envelope_eta_nonneg
         (tower hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P)
   seedDegree_two_le := by
     rw [envelope, ActualWreathCompressionTower.envelope_v]
-    simpa using block.degrees_ge_two.2
+    simpa using! block.degrees_ge_two.2
   margin := by
-    simpa only [envelope, tower, trace, capacity] using S.margin
+    simpa only [envelope, tower, trace, capacity] using! S.margin
   coefficient_bound := coefficient_bound_of_autSquare
     hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P hAut
 

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckSimpleParameters
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalProjection
-import SymmetricSubgroupAsymptotics.CFSGCentralKernelPElements
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckSimpleParameters
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalProjection
+public import SymmetricSubgroupAsymptotics.CFSGCentralKernelPElements
+
+@[expose] public section
 
 /-! All four literal signed simple charts inject into the same
 original G2 model. The original central kernel is separated on actual

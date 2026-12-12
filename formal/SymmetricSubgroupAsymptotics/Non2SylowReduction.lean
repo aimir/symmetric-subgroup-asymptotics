@@ -1,4 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2LiftBound
+module
+
+public import Mathlib.GroupTheory.Sylow
+public import SymmetricSubgroupAsymptotics.Non2LiftBound
+
+@[expose] public section
 
 /-!
 # The actual Sylow source in the non-2 lift reduction
@@ -39,7 +44,7 @@ theorem sylow_image_eq_range [Finite F] {p : ℕ} [Fact p.Prime]
     (P : Subgroup F).map f = f.range := by
   let P' := P.mapSurjective f.rangeRestrict_surjective
   have hp' : (P' : Subgroup f.range) = ⊤ :=
-    (P'.is_maximal' ((hA.to_subgroup f.range).to_subgroup ⊤) le_top).symm
+    (P'.maximal_isPGroup.eq_of_ge ((hA.to_subgroup f.range).to_subgroup ⊤) le_top).symm
   have hm := congrArg (Subgroup.map f.range.subtype) hp'
   change ((P : Subgroup F).map f.rangeRestrict).map f.range.subtype = _ at hm
   rw [Subgroup.map_map, show f.range.subtype.comp f.rangeRestrict = f from rfl] at hm

@@ -7,6 +7,7 @@ An automorphism fixing every pair is globally identity or inversion;
 therefore the kernel of a faithful complement's pair action has order
 at most two. This uses no guessed projective scalar recognition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.AbelianAutomorphismInversionPairs
@@ -89,25 +90,25 @@ theorem kernel_card_le_two (hφ : Function.Injective φ) : Nat.card (pairAction 
     by_cases hh:φ h.val=1
     · by_cases hk:φ k.val=1
       · exact hh.trans hk.symm
-      · have hbad : (false:Bool)=true := by simpa only [tag,if_pos hh,if_neg hk] using he
+      · have hbad : (false:Bool)=true := by simpa only [tag,if_pos hh,if_neg hk] using! he
         cases hbad
     · by_cases hk:φ k.val=1
-      · have hbad : (true:Bool)=false := by simpa only [tag,if_neg hh,if_pos hk] using he
+      · have hbad : (true:Bool)=false := by simpa only [tag,if_neg hh,if_pos hk] using! he
         cases hbad
       · exact ((kernel_scalar φ h).resolve_left hh).trans
           ((kernel_scalar φ k).resolve_left hk).symm
   have hh := Nat.card_le_card_of_injective tag hinj
-  simpa using hh
+  simpa using! hh
 
 theorem kernel_genRank_le_one [Finite H] (hφ : Function.Injective φ) :
     MarkedC4.genRank (pairAction φ).ker≤1 :=
   FiniteGroupBinaryOrderGenerators.genRank_le_of_card_le_two_pow (pairAction φ).ker 1
-    (by simpa using kernel_card_le_two φ hφ)
+    (by simpa using! kernel_card_le_two φ hφ)
 
 theorem two_mul_pairCard_le [Finite V] (hfree : ∀v:V,v≠1→v⁻¹≠v) :
     2*Nat.card (PairCarrier V)≤Nat.card V-1 := by
   have hh := FreeInvolutionPairQuotient.two_mul_card_le (inversion V)
     (inversion_involutive V) (fun v h=>hfree v.val v.property (congrArg Subtype.val h))
-  simpa only [punctured_card] using hh
+  simpa only [punctured_card] using! hh
 
 end SymmetricSubgroupAsymptotics.AbelianAutomorphismInversionPairs

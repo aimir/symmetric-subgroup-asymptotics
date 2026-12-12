@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortOrbitCommutator
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckLongDerivedImage
-import SymmetricSubgroupAsymptotics.CFSGTrialityCubicFieldWitness
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortOrbitCommutator
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckLongDerivedImage
+public import SymmetricSubgroupAsymptotics.CFSGTrialityCubicFieldWitness
+
+@[expose] public section
 
 /-! Every extension-field short root acts as an element of the DERIVED
 original fixed subgroup.  The actual cubic-field torus parameter exists
 even at q=2; the extraction uses a²-1, never a Cartan denominator. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical commutatorElement

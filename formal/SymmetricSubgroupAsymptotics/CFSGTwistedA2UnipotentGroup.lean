@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentNatural
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentParameters
-import Mathlib.GroupTheory.PGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentNatural
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentParameters
+public import Mathlib.GroupTheory.PGroup
+
+@[expose] public section
 
 /-! The actual natural elementary upper-unipotent subgroup, with exact
 parameter equivalence and q^3 order. These are subgroup/cardinality

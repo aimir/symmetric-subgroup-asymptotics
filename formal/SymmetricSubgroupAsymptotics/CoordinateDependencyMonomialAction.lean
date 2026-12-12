@@ -39,7 +39,7 @@ def twist (hdep : Depends rho) (q : Q) (x : X) : MulAut A where
   invFun := coordinateValue rho q⁻¹ (q • x)
   left_inv := inverse_value rho hdep q x
   right_inv a := by
-    simpa only [inv_inv,inv_smul_smul] using inverse_value rho hdep q⁻¹ (q • x) a
+    simpa only [inv_inv,inv_smul_smul] using! inverse_value rho hdep q⁻¹ (q • x) a
   map_mul' a b := congrFun ((rho q).map_mul (fun _ : X => a) (fun _ : X => b)) (q • x)
 
 theorem monomial_law (hdep : Depends rho) (q : Q) (f : X → A) (x : X) :

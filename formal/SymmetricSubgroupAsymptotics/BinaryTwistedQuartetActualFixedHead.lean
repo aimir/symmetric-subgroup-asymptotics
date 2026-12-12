@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryTwistedQuartetFixedHead
 /-! The fixed projector uses the same binary subspace and original
 surjective section map as the active projector. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryTwistedQuartetActualFixedHead
 open BinaryTwistedQuartetPolynomial (Bit)

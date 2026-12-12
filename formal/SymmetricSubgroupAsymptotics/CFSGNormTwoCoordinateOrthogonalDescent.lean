@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateInversionCount
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateInversionCount
+
+@[expose] public section
 
 /-! Actual orthogonal coordinate reflections commute and preserve each
 other's simple root. Consequently a pair of negative orthogonal simple

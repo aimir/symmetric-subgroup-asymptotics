@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalOuterNegativeOne
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalOuterWeylCoset
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalOuterSemilinear
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalOuterNegativeOne
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalOuterWeylCoset
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalOuterSemilinear
+
+@[expose] public section
 
 /-! The normalized original outer Weyl element is fixed, and the same
 field map acts on both signed outer parameters. This uses the genuine
 negative-one constraint, not faithfulness of positive restrictions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalSignedOuterField
@@ -47,7 +52,7 @@ theorem original_outer_weyl_word (m : ℕ) (hm : 0<m) :
         outerFixedReflection m := by
     rw [fixedNegativeOuterHom_value]
     have he : fixedOuterWeyl m 1=outerFixedReflection m := Subtype.ext (fixedOuterWeyl_one_val m)
-    simpa only [fixedOuterWeyl,Units.val_one,inv_one] using he
+    simpa only [fixedOuterWeyl,Units.val_one,inv_one] using! he
   exact (map_triple_eq (fixedToOriginal m hm) _ _ _ hs).trans
     (originalOuterWeyl_projection m hm).symm
 
@@ -80,7 +85,7 @@ theorem original_negative_outer_field_action (m : ℕ) (hm : 0<m) (f : pairStabi
   have h1 : f.val (originalOuterHom m hm (Multiplicative.ofAdd 1))=
       originalOuterHom m hm (Multiplicative.ofAdd 1) := by
     have hh := hX (Multiplicative.ofAdd 1)
-    simpa only [toAdd_ofAdd,map_one] using hh
+    simpa only [toAdd_ofAdd,map_one] using! hh
   have hW := original_outer_weyl_fixed m hm f.val
     (original_negative_root_block_map_eq m hm f.val
       (pair_preserves_positive m hm f) (pair_preserves_negative m hm f) false) h1

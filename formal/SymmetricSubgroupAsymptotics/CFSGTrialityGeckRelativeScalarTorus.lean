@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMixedTorusConjugation
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSignedSimpleParameters
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMixedTorusConjugation
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSignedSimpleParameters
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! A literal word in the same triality generated group realizes every
 pair of nonzero scalar actions on the two positive simple parameter
@@ -47,7 +51,7 @@ theorem middleTorus_mem_generated (q : CFSG.PrimePower) (a : (fixedField q)ˣ) :
       (central_root_mem_generated _ _ false _ hb)
   have h1 : parameterWeyl (CartanMatrix.D 4) (CartanMatrix.D_transpose 4)
       D4_positive_definite Base Index (q.Extension 3) 1 1∈J := by
-    simpa only [map_one] using hw 1
+    simpa only [map_one] using! hw 1
   exact J.mul_mem (hw a) (J.inv_mem h1)
 
 def relativeTorusWord (q : CFSG.PrimePower)
@@ -123,8 +127,8 @@ theorem exists_scalar_word (q : CFSG.PrimePower)
   obtain ⟨⟨c,a⟩,hca⟩ := scalarMap_surjective q (x,y)
   refine ⟨relativeTorusWord q c a,relativeTorusWord_mem_generated q c a,?_,?_⟩
   · intro t
-    simpa only [hca] using relativeTorusWord_short q c a t
+    simpa only [hca] using! relativeTorusWord_short q c a t
   · intro t
-    simpa only [hca] using relativeTorusWord_middle q c a t
+    simpa only [hca] using! relativeTorusWord_middle q c a t
 
 end SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeScalarTorus

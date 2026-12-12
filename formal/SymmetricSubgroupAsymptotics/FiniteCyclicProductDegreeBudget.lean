@@ -7,6 +7,7 @@ import Lean.Elab.Tactic.Omega
 actions. At least two factors of order at least two have total regular
 sum at most six whenever the original product order is eight or nine. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics
 
 private theorem twice_add_le_mul_add_four {a b : ℕ} (ha : 2≤a) (hb : 2≤b) :
@@ -49,7 +50,7 @@ theorem twice_sum_le_prod_add_four {I : Type} (n : I→ℕ) :
           apply hi
           rw [he,hj]
           exact Finset.mem_singleton_self j
-        simpa only [hj,Finset.sum_pair hij,Finset.prod_pair hij,Nat.mul_add] using hb
+        simpa only [hj,Finset.sum_pair hij,Finset.prod_pair hij,Nat.mul_add] using! hb
 
 /-- This is a sum-degree statement; it never multiplies action degrees
 whose original group factors are already independent coordinates. -/
@@ -57,7 +58,7 @@ theorem cyclicProduct_sum_le_six_of_order_eight_or_nine
     {I : Type} [Fintype I] (n : I→ℕ) (hn : ∀ i,2≤n i)
     (hI : 2≤Fintype.card I) (hprod : (∏ i,n i)=8 ∨ (∏ i,n i)=9) :
     (∑ i,n i)≤6 := by
-  have h := twice_sum_le_prod_add_four n Finset.univ (fun i _ => hn i) (by simpa using hI)
+  have h := twice_sum_le_prod_add_four n Finset.univ (fun i _ => hn i) (by simpa using! hI)
   change 2*(∑ i,n i)≤(∏ i,n i)+4 at h
   rcases hprod with hp|hp <;> rw [hp] at h <;> omega
 

@@ -15,6 +15,7 @@ class-size exhaustion are all rechecked by Lean.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 -- The 1536-row retained table uses a bounded larger elaboration budget.
 -- The external checker retains the same 16 GiB memory and wall limits.

@@ -10,6 +10,7 @@ the result is a pointwise estimate for every permutation source.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -59,7 +60,7 @@ theorem completeQuotientWeight_le_nonsolubleEnvelope
     (hprimitive : MulAction.IsPreprimitive L Ω)
     (x : Ω) (C : P.ElementaryChart hprimitive)
     (T : FixedTargetCompositionTrace (P.complement x))
-    (hnonsolvable : ¬ IsSolvable (P.complement x))
+    (hnonsolvable : ¬ Group.IsSolvable (P.complement x))
     (b : ℕ) (J : Subgroup (Equiv.Perm (Fin b))) :
     completeQuotientWeight (R := L) J ≤
       (Nat.card {N : Subgroup L // N.Normal} : ℝ) *
@@ -92,7 +93,7 @@ theorem completeQuotientWeight_le_nonsolubleEnvelope
     · exact_mod_cast P.p_prime.one_lt.le
     · positivity
   have hR : completeQuotientWeight (R := R) J ≤ A * E := by
-    simpa [R, A, E] using T.envelope.bound b J
+    simpa [R, A, E] using! T.envelope.bound b J
   have hepiR : (Nat.card (GroupEpimorphism J R) : ℝ) ≤
       completeQuotientWeight (R := R) J := by
     exact card_groupEpimorphism_le_completeQuotientWeight J
@@ -103,7 +104,7 @@ theorem completeQuotientWeight_le_nonsolubleEnvelope
     calc
       (Nat.card (GroupEpimorphism J L) : ℝ) ≤
           Nat.card (GroupEpimorphism J R) * K * F := by
-        simpa [R, K, F, mul_assoc] using
+        simpa [R, K, F, mul_assoc] using!
           P.bottom_epimorphism_card_le_schur_half hprimitive C x
             (noncommutative_of_not_isSolvable hnonsolvable) J
       _ ≤ completeQuotientWeight (R := R) J * K * F :=
@@ -133,7 +134,7 @@ theorem completeQuotientWeight_le_nonsolubleEnvelope
         (Nat.card {N : Subgroup L // N.Normal} : ℝ) *
           ((Nat.card (GroupEpimorphism J L) : ℝ) +
             completeQuotientWeight (R := R) J) := by
-      simpa [R] using hnormal
+      simpa [R] using! hnormal
     _ ≤ (Nat.card {N : Subgroup L // N.Normal} : ℝ) *
           (A * E * (K + 1) * F) :=
       mul_le_mul_of_nonneg_left hsum (by positivity)
@@ -142,7 +143,7 @@ theorem completeQuotientWeight_le_nonsolubleEnvelope
             ((fixedTargetCompositionGamma * T.envelope.abelianLength +
                 P.bottomHalfSlope) * b) := by
       rw [show F = (2 : ℝ) ^ (P.bottomHalfSlope * b) by
-        simpa [F] using P.bottomHalf_rpow_eq_two_rpow b]
+        simpa [F] using! P.bottomHalf_rpow_eq_two_rpow b]
       have hEF : E * (2 : ℝ) ^ (P.bottomHalfSlope * b) =
           (2 : ℝ) ^
             ((fixedTargetCompositionGamma * T.envelope.abelianLength +

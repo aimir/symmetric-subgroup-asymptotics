@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticTransvectionGeometry
-import SymmetricSubgroupAsymptotics.CFSGSymplecticFirstLowerLongRoot
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticTransvectionGeometry
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticFirstLowerLongRoot
+
+@[expose] public section
 
 /-! The new natural transvection geometry contains the SAME actual
 upper/lower long-root matrices of the original elementary model. This

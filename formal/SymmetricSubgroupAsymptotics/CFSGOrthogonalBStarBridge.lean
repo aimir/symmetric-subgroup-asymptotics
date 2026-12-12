@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBStarVectorAvoidance
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneIntersectionPartition
-import SymmetricSubgroupAsymptotics.CFSGSingularPairSpan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBStarVectorAvoidance
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneIntersectionPartition
+public import SymmetricSubgroupAsymptotics.CFSGSingularPairSpan
+
+@[expose] public section
 
 /-! Actual local bridge on the original B singular-plane star: any three
 planes through an original singular point admit a fourth that meets each
 in that point with nonsingular sum. This discharges the local bridge
 required for point reconstruction, without an Out or recognition input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneFamilyAction
 open CFSGOrthogonalBSerreMatrices CFSGOrthogonalBUnipotent
@@ -51,7 +56,7 @@ theorem exists_star_bridge (h2 : (2 : K) ≠ 0) (s : ℕ)
       intro h
       have hz : u∈(⊥ : Submodule K (Index (s+3) → K)) :=
         (disjoint_iff.mp h) ▸ (show u∈A.val⊓R.val from ⟨huA,huR⟩)
-      exact hu (by simpa only [Submodule.mem_bot] using hz)
+      exact hu (by simpa only [Submodule.mem_bot] using! hz)
     refine ⟨CFSGTwoPlaneIntersectionPartition.inf_finrank_eq_one_of_not_disjoint
       A.val R.val A.property.1 R.property.1 hne hd,?_⟩
     intro hs

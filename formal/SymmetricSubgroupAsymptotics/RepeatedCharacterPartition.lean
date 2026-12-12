@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.RepeatedCharacterCollapse
-import Mathlib.Data.Setoid.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedCharacterCollapse
+public import Mathlib.Data.Setoid.Basic
+
+@[expose] public section
 
 /-!
 # Canonical partitions for repeated original coordinate characters
@@ -16,6 +20,7 @@ nor assert a physical counting formula for those presentations.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.RepeatedCharacterPartition

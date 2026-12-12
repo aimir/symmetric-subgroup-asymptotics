@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGAlternatingPairOperator
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingPairOperator
+
+@[expose] public section
 
 /-! Exact additivity in the two literal vector arguments of the skew
 pair operator, used for the actual shared-point root-product identity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGAlternatingPairOperator
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]

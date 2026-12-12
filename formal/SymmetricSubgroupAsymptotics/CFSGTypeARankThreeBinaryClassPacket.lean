@@ -9,6 +9,7 @@ outer ceiling two, and proper index at least eight. The scaled24 packet
 is asserted only for an ACTUAL proper index at least twelve. The lower
 indices are retained, not discarded or relabelled as natural actions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeARankThreeBinaryClassPacket
@@ -34,19 +35,19 @@ theorem component_class_card_le_twentyEight (q : CFSG.PrimePower) (hq : q.order=
       Nat.card (Outer (CFSG.Models.A 3 q))≤28 := by
   have hf := (prime_exponent q hq).2
   have ho : Nat.card (Outer (CFSG.Models.A 3 q))≤2 := by
-    simpa only [hq,hf] using
+    simpa only [hq,hf] using!
       CFSGTypeAOuterGcdCardinality.typeA_higher_outer_card_le_gcd 3 (by decide) q
   exact (Nat.mul_le_mul (class_card_le_fourteen q hq) ho).trans_eq (by decide : 14*2=28)
 
 theorem proper_index_ge_eight (q : CFSG.PrimePower) (hq : q.order=2)
     [IsSimpleGroup (CFSG.Models.A 3 q)]
     (H : Subgroup (CFSG.Models.A 3 q)) (hH : H≠⊤) : 8≤H.index := by
-  simpa only [hq] using
+  simpa only [hq] using!
     CFSGTypeAProperIndexOrderBudget.typeA_higher_field_power_le_proper_index 3 (by decide) q H hH
 
 theorem proper_index_dvd_20160 (q : CFSG.PrimePower) (hq : q.order=2)
     (H : Subgroup (CFSG.Models.A 3 q)) : H.index ∣ 20160 := by
-  simpa only [CFSGTypeARankThreeCardTwo.order_eq_20160 q hq] using H.index_dvd_card
+  simpa only [CFSGTypeARankThreeCardTwo.order_eq_20160 q hq] using! H.index_dvd_card
 
 theorem scaled_class_cube_le_proper_index_of_twelve_le (q : CFSG.PrimePower) (hq : q.order=2)
     [IsSimpleGroup (CFSG.Models.A 3 q)]

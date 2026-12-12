@@ -30,7 +30,7 @@ def binaryCentralOmegaMap (pi : Q →* B) (hpi : Function.Surjective pi) :
     apply Subgroup.mem_center_iff.mpr
     intro b
     obtain ⟨q, rfl⟩ := hpi b
-    simpa only [map_mul] using
+    simpa only [map_mul] using!
       congrArg pi (Subgroup.mem_center_iff.mp z.val.property q)⟩, by
         apply Subtype.ext
         change pi (binaryCentralOmegaEmbedding z) ^ 2 = 1

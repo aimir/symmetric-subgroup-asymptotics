@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTitsFourOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.CFSGTitsCompleteOuterBudget
-import SymmetricSubgroupAsymptotics.CFSGTitsOriginalIndexSquare
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
-import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorFourOrdinaryFromTwelve
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTitsFourOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.CFSGTitsCompleteOuterBudget
+public import SymmetricSubgroupAsymptotics.CFSGTitsOriginalIndexSquare
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorFourOrdinaryFromTwelve
+
+@[expose] public section
 
 /-! Actual Tits facts transported to the SAME nonaffine simple factor.
 No model callback or supplied numerical budget occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleTitsActualOrdinaryPacket
 open PrimitiveSocleRawStructure CFSGReduction
@@ -55,6 +60,6 @@ theorem packet (ell : ℕ) (hell : LeastProperIndex D.Simple ell) :
   have hm := leastProperIndex_of_mulEquiv e0 ell hell
   have hi := CFSGTitsOriginalIndexSquare.index_square hn ell hm
   have ho := CFSGTitsCompleteOuterBudget.tits_sufficient_outer_budget ell hm
-  simpa only [Nat.card_congr e0.toEquiv,outer_card_congr e0] using And.intro hi ho
+  simpa only [Nat.card_congr e0.toEquiv,outer_card_congr e0] using! And.intro hi ho
 
 end SymmetricSubgroupAsymptotics.PrimitiveSocleTitsActualOrdinaryPacket

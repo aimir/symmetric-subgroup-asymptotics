@@ -1,10 +1,15 @@
-import Mathlib.FieldTheory.Finiteness
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+module
+
+public import Mathlib.FieldTheory.Finiteness
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+
+@[expose] public section
 
 /-! A faithful finite-field linear action is bounded by its actual
 basis-image tuples. No group order formula or chosen natural-model
 identification is involved. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteLinearActionOrderBound

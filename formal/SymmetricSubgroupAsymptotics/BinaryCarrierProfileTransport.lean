@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryTransport
-import SymmetricSubgroupAsymptotics.BinaryCarrierParameterProfiles
-import SymmetricSubgroupAsymptotics.BinaryCarrierMixtureCompletion
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryTransport
+public import SymmetricSubgroupAsymptotics.BinaryCarrierParameterProfiles
+public import SymmetricSubgroupAsymptotics.BinaryCarrierMixtureCompletion
+
+@[expose] public section
 
 /-!
 # Simultaneous carrier transport into a physical mixture profile
@@ -20,6 +24,7 @@ source coordinate may remain nonabelian and proper subdirect.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -114,7 +119,8 @@ def ProfileDisplay.pullback
       exact (L i j).apply_symm_apply v
     have htarget := D.full_map
       (H.map (displayedProductEquiv L).toMonoidHom) hfull
-    simpa only [Subgroup.map_map] using htarget
+    simp only [Subgroup.map_map] at htarget
+    exact htarget
 
 end ChangeDisplayedGroups
 
@@ -164,8 +170,7 @@ def assignedProductEquiv
     assignedProductEquiv A m e f (e c).1 (e c).2 = f c.1 c.2 := by
   have h := piReindex_symm_apply (fun o : Σ g, Fin (m g) => A o.1) e
     (displayedCurry A m e f) c
-  simpa only [assignedProductEquiv,profileCurry,displayedCurry,
-    MulEquiv.trans_apply] using h
+  exact h
 
 /-- Cellwise fullness becomes target-profile fullness solely by reindexing.
 This is the fusion-natural constructor used by a simultaneous carrier word:

@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPairRootRealization
-import SymmetricSubgroupAsymptotics.CFSGTwistedDIntrinsicRootProduct
-import SymmetricSubgroupAsymptotics.CFSGTwoDimensionalLinearCompanion
-import SymmetricSubgroupAsymptotics.CFSGLinearPairActionProduct
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPairRootRealization
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDIntrinsicRootProduct
+public import SymmetricSubgroupAsymptotics.CFSGTwoDimensionalLinearCompanion
+public import SymmetricSubgroupAsymptotics.CFSGLinearPairActionProduct
+
+@[expose] public section
 
 /-! Actual adjacent fixed-field singular root planes supply commuting
 nonidentity elements in their SAME relative root lines whose product
 is an actual relative root. All pair parameters and realizing words
 remain over the actual fixed field, including characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDAdjacentRootProducts
@@ -89,13 +94,13 @@ theorem adjacent_planes_have_root_product (s : ℕ) (q : CFSG.PrimePower)
   let z := c * highestRoot s q 1 * c⁻¹
   have hx (t : fixedSpace (s + 2) q) :
       fixedLinearHom (s + 2) q x t = t + pairOperator B u v t := by
-    simpa only [one_smul] using ha 1 t
+    simpa only [one_smul] using! ha 1 t
   have hy (t : fixedSpace (s + 2) q) :
       fixedLinearHom (s + 2) q y t = t + pairOperator B u w t := by
-    simpa only [one_smul] using hb 1 t
+    simpa only [one_smul] using! hb 1 t
   have hz (t : fixedSpace (s + 2) q) :
       fixedLinearHom (s + 2) q z t = t + pairOperator B u (v + w) t := by
-    simpa only [one_smul] using hc 1 t
+    simpa only [one_smul] using! hc 1 t
   have hAC : (pairOperator B u v).comp (pairOperator B u w) = 0 :=
     pairOperator_comp_eq_zero_of_orthogonal B u v w
       (hsB u huS u huS) (hsB v hvS u huS) (hsB u huS w hwS) (hsB v hvS w hwS)
@@ -106,7 +111,7 @@ theorem adjacent_planes_have_root_product (s : ℕ) (q : CFSG.PrimePower)
     (fixedLinearHom (s + 2) q) (fixedLinearHom_injective (s + 2) q) B u v w x y z hx hy hz hAC
   have hyx : y * x = z := CFSGLinearPairActionProduct.mul_eq_of_pair_actions
     (fixedLinearHom (s + 2) q) (fixedLinearHom_injective (s + 2) q) B u w v y x z hy hx
-      (fun t => by simpa only [add_comm w v] using hz t) hCA
+      (fun t => by simpa only [add_comm w v] using! hz t) hCA
   have hxL : x ∈ conjugateRootLine s q g := by
     rw [← conjugateRootLine_eq_of_plane_eq s q a g (haP.trans hvspan)]
     exact (mem_conjugateRootLine_iff s q a x).mpr ⟨1, rfl⟩

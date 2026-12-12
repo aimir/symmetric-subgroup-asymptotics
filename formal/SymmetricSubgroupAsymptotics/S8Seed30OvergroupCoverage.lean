@@ -29,6 +29,7 @@ every strict adjunction contains an actual conjugate of original8T35.
 Every proper overgroup therefore uses the already checked H128 classifier.
 No finite catalogue classification is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed30OvergroupCoverage
@@ -96,7 +97,7 @@ theorem complete (U : Subgroup Ambient) (hHU : H ≤ U) :
         U.map (MulAut.conj c⁻¹).toMonoidHom
       exact Subgroup.map_mono hc
     have hlarge : LargerSeed ≤ MulAut.conj c⁻¹ • U := by
-      simpa only [map_inv, inv_smul_smul] using hmap
+      simpa only [map_inv, inv_smul_smul] using! hmap
     obtain ⟨i, d, hd⟩ := S8Sylow128OvergroupCoverage.complete _ hlarge
     refine ⟨i, d * c⁻¹, ?_⟩
     rw [map_mul, mul_smul, hd]
@@ -114,7 +115,7 @@ theorem complete_of_conjugate (U Q : Subgroup Ambient) (hQU : Q ≤ U)
   · left
     have hsame : MulAut.conj c • U = MulAut.conj c • Q := heq.trans hc.symm
     have h := congrArg (fun W : Subgroup Ambient => MulAut.conj c⁻¹ • W) hsame
-    simpa only [map_inv, inv_smul_smul] using h
+    simpa only [map_inv, inv_smul_smul] using! h
   · right
     refine ⟨i, d * c, ?_⟩
     rw [map_mul, mul_smul, hd]

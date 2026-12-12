@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterWedgeRootActions
-import SymmetricSubgroupAsymptotics.CFSGAdditiveParameterConjugation
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSelectedRootAdditive
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterWedgeRootActions
+public import SymmetricSubgroupAsymptotics.CFSGAdditiveParameterConjugation
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSelectedRootAdditive
+
+@[expose] public section
 
 /-! The commuting six-root parameter group and its exact middle-simple
 conjugation actions. This is the node-1 component required for the WHOLE
 outer-word y/r identity; it is not an intrinsic head-rank identification.
 No selected E6 factor is asserted exceptional-fixed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix
@@ -21,9 +26,9 @@ local notation "hd" => CartanMatrix.E₆_diag
 local notation "hs" => CartanMatrix.E₆_transpose
 local notation "hp" => E6_positive_definite
 local notation "ho" => CartanMatrix.E₆_off_diag_nonpos
-private abbrev Mat (K : Type) := Matrix GeckIndex GeckIndex K
+abbrev Mat (K : Type) := Matrix GeckIndex GeckIndex K
 
-private theorem roots_commute (K : Type) [Field K] :
+theorem roots_commute (K : Type) [Field K] :
     Pairwise (fun i j : Fin 6=>∀a b : Multiplicative K,
       Commute (selectedRootHom A hd hs hp ho K (wedgeRoot i).val a)
         (selectedRootHom A hd hs hp ho K (wedgeRoot j).val b)) := by
@@ -58,11 +63,11 @@ private theorem wedgeHom_add (K : Type) [Field K] (v w : Fin 6→K) :
       wedgeHom K (Multiplicative.ofAdd v)*wedgeHom K (Multiplicative.ofAdd w) :=
   (wedgeHom K).map_mul _ _
 
-private theorem target_source_ne (j : Fin 3) (b : Fin 2) :
+theorem target_source_ne (j : Fin 3) (b : Fin 2) :
     raiseTarget j b≠raiseSource j b := by
   fin_cases j <;> fin_cases b <;> decide
 
-private abbrev elementaryShear (K : Type) [Field K] (j : Fin 3) (b : Fin 2) (t : K) :
+abbrev elementaryShear (K : Type) [Field K] (j : Fin 3) (b : Fin 2) (t : K) :
     AddAut (Fin 6→K) :=
   (CFSGTypeAElementaryMatrices.elementary (target_source_ne j b) t).toLin'.toAddEquiv
 
@@ -72,7 +77,7 @@ private theorem elementaryShear_apply (K : Type) [Field K] (j : Fin 3) (b : Fin 
   CFSGAdditiveParameterConjugation.elementary_apply (target_source_ne j b) t v
 
 def shearCoordinates (K : Type) [Field K] (j : Fin 3) (t : K) : AddAut (Fin 6→K) :=
-  elementaryShear K j 0 t*elementaryShear K j 1 t
+  elementaryShear K j 0 t + elementaryShear K j 1 t
 
 private theorem shear_single (K : Type) [Field K] (j : Fin 3) (k : Fin 6) (t a : K) :
     shearCoordinates K j t (Pi.single k a)=
@@ -80,7 +85,7 @@ private theorem shear_single (K : Type) [Field K] (j : Fin 3) (k : Fin 6) (t a :
       else if k=raiseSource j 1 then Pi.single k a+Pi.single (raiseTarget j 1) (t*a)
       else Pi.single k a := by
   fin_cases j <;> fin_cases k <;> ext l <;> fin_cases l <;>
-    simp [shearCoordinates,elementaryShear_apply,AddAut.mul_apply,
+    simp [shearCoordinates,elementaryShear_apply,AddAut.add_apply,
       raiseSource,raiseTarget,Pi.single_apply]
 
 def swapCoordinates (K : Type) [Field K] (j : Fin 3) : AddAut (Fin 6→K) where

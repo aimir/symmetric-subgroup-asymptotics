@@ -1,7 +1,12 @@
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Data.Int.Interval
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Data.Int.Interval
+public import Mathlib.Algebra.Order.Ring.Abs
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! An injective integer Gram embedding has finite norm level sets.
 The proof bounds its actual output coordinates and pulls back a finite

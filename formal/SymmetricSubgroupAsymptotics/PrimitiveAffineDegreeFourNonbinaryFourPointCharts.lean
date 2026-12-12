@@ -6,6 +6,7 @@ import Mathlib.GroupTheory.Perm.Subgroup
 The elementary order/index argument leaves exactly natural A4 and S4. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -19,7 +20,7 @@ theorem nonbinary_fourPoint_eq_alternating_or_top
   · exact Or.inr htop
   · left
     have hindex : (MulAction.stabilizer A (0 : Fin 4)).index = 4 := by
-      simpa only [Nat.card_fin] using
+      simpa only [Nat.card_fin] using!
         MulAction.index_stabilizer_of_transitive A (0 : Fin 4)
     have hmul := (MulAction.stabilizer A (0 : Fin 4)).card_mul_index
     rw [hindex] at hmul
@@ -61,11 +62,11 @@ theorem nonbinary_fourPoint_eq_alternating_or_top
       · norm_num at hk ⊢
         exact hk
       · have hf : Fintype.card A = 16 := by
-          simpa [Nat.card_eq_fintype_card] using hk
+          simpa [Nat.card_eq_fintype_card] using! hk
         rw [hf] at hdiv
         norm_num at hdiv
       · have hf : Fintype.card A = 20 := by
-          simpa [Nat.card_eq_fintype_card] using hk
+          simpa [Nat.card_eq_fintype_card] using! hk
         rw [hf] at hdiv
         norm_num at hdiv
       · exact False.elim (hne24 (by omega))

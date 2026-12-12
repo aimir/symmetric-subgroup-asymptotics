@@ -7,6 +7,9 @@ All cycle points are in one orbit. Two explicit cross images absorb two
 outsiders; if only one point remains, any group element moving it absorbs it
 as well. This is an action proof, not a subgroup census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

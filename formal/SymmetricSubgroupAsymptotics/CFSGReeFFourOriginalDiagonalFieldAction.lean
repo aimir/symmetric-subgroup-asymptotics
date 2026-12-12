@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPositiveNormalization
-import SymmetricSubgroupAsymptotics.CFSGReeFFourTorusScalarCoordinates
-import SymmetricSubgroupAsymptotics.CFSGSemilinearConjugationCharacters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPositiveNormalization
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourTorusScalarCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGSemilinearConjugationCharacters
+
+@[expose] public section
 
 /-! The actual original diagonal action transports its two scalar
 characters by the two fields in a normalized positive-layer description.
 The image torus word is obtained from intrinsic diagonal invariance. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalDiagonalFieldAction
@@ -46,8 +51,8 @@ theorem outer_character_of_torus_image (m : ℕ) (hm : 0<m) (f : pairStabilizer 
     (fixedToOriginal m hm (fixedTorus m a b)) id tau.toRingHom
     (outerScalar m a b : Field m) (outerScalar m c d : Field m)
     (outerRestriction_intertwines m hm f)
-    (fun x=>by simpa only [mul_comm] using (original_fixed_torus_outer_action m hm a b x).symm)
-    (fun x=>by rw [himage];simpa only [mul_comm] using
+    (fun x=>by simpa only [mul_comm] using! (original_fixed_torus_outer_action m hm a b x).symm)
+    (fun x=>by rw [himage];simpa only [mul_comm] using!
       (original_fixed_torus_outer_action m hm c d x).symm)
     htau (fun _=>rfl) (fun _=>rfl) 1 rfl
 

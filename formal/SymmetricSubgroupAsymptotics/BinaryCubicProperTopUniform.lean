@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.BinaryCubicScalarGeneratorTransfer
-import SymmetricSubgroupAsymptotics.RepresentationScalarBasisGenerators
-import SymmetricSubgroupAsymptotics.RepresentationGeneratorRestrictionMaschke
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCubicScalarGeneratorTransfer
+public import SymmetricSubgroupAsymptotics.RepresentationScalarBasisGenerators
+public import SymmetricSubgroupAsymptotics.RepresentationGeneratorRestrictionMaschke
+
+@[expose] public section
 
 /-! An actual omega operator makes every binary invariant subspace
 scalar closed. In scalar dimension at most two, proper subspaces cost
 one generator; an actual cyclic ambient witness handles the top. The
 larger group need not act scalar-linearly. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryCubicProperTopUniform

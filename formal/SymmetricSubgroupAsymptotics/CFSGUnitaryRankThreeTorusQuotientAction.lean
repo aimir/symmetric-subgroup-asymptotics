@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGUnitaryDiagonalRadicalNormalizer
 normalizer as the middle SU2. Its vector action retains both distinct
 weights; it is not silently replaced by scalar multiplication. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -50,6 +51,6 @@ theorem rankThreeTorusNormalizer_vector_action (q : CFSG.PrimePower)
     simpa [rankThreeTorusNormalizer, rankThreeTorusWeights, splitEquiv, splitIndex,
       Units.val_inv_eq_inv_val,
       Matrix.cons_val_two, Matrix.vecHead, Matrix.vecTail, div_eq_mul_inv,
-      pow_two, mul_comm, mul_left_comm, mul_assoc] using hi
+      pow_two, mul_comm, mul_left_comm, mul_assoc] using! hi
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

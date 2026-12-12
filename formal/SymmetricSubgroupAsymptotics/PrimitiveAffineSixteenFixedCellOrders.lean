@@ -6,6 +6,7 @@ import Mathlib.Data.Fintype.Perm
 translation cells. Only injectivity into the literal local wreath product
 is used; correlated kernels are never replaced by the full product. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer
@@ -26,7 +27,7 @@ theorem sixteen_complement_order_le : Nat.card (P.complement (origin block)) ≤
 include P hr in
 theorem sixteen_component_order_le : Nat.card block.Component ≤ 2^19 := by
   have hfactor : Nat.card block.Component=16*Nat.card (P.complement (origin block)) := by
-    simpa only [P.card_eq (origin block),hr] using
+    simpa only [P.card_eq (origin block),hr] using!
       (P.isComplement'_complement (origin block)).card_mul.symm
   rw [hfactor]
   exact (Nat.mul_le_mul_left 16 (sixteen_complement_order_le block P hr)).trans (by norm_num)
@@ -70,9 +71,9 @@ theorem sixteen_twoBlock_order_budgets (hs : Nat.card block.Points=2) :
     Nat.card (preE7NonPairAction w U) ≤ 2^39 ∧
       Nat.card (preE7NonPairAction w U ⧸ E block P) ≤ 2^31 := by
   constructor
-  · simpa only [hs,Nat.reduceMul,Nat.factorial_two,←pow_succ] using
+  · simpa only [hs,Nat.reduceMul,Nat.factorial_two,←pow_succ] using!
       sixteen_original_order_le block P hr
-  · simpa only [hs,Nat.reduceMul,Nat.factorial_two,←pow_succ] using
+  · simpa only [hs,Nat.reduceMul,Nat.factorial_two,←pow_succ] using!
       sixteen_translation_quotient_order_le block P hr
 
 include P hr in

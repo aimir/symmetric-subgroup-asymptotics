@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.FiniteBilinearIsometryOrderBound
-import SymmetricSubgroupAsymptotics.CFSGHermitianPairTransport
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteBilinearIsometryOrderBound
+public import SymmetricSubgroupAsymptotics.CFSGHermitianPairTransport
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+
+@[expose] public section
 
 /-! A faithful finite matrix group preserving an actual nonsingular
 sesquilinear pairing satisfies the same basis-prefix bound as a bilinear
 isometry group. No involution or unitary order formula is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianIsometryOrderBound
@@ -46,9 +51,9 @@ theorem card_le_pairing_power [Finite K] [Finite G]
       funext i
       have hi := hxy i
       simp only [Pi.basisFun_apply] at hi
-      simpa only [hermitianPair_single] using hi
+      simpa only [hermitianPair_single] using! hi
     have hi := congrArg (fun v : Fin n → K => H⁻¹.val *ᵥ v) hh
-    simpa only [Matrix.mulVec_mulVec, Units.inv_mul, Matrix.one_mulVec] using hi
+    simpa only [Matrix.mulVec_mulVec, Units.inv_mul, Matrix.one_mulVec] using! hi
   · intro g x y
     simp only [matrixLinearHom_apply]
     exact hermitianPair_isometry sigma H.val (rho g).val (hpres g) x y

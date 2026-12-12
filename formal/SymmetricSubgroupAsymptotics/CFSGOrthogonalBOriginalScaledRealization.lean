@@ -10,6 +10,7 @@ integer doubled coordinates give a genuine scaled retraction. No source
 simplicity, integral saturation, or model-recognition premise occurs. -/
 set_option autoImplicit false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBOriginalScaledRealization
 open CFSG.Models.Chevalley CFSGOrthogonalBSerreMatrices
 open CFSGOrthogonalBOriginalRootCandidates CFSGOrthogonalBDoubledFamilyCoordinates

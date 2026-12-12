@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadical
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadical
+
+@[expose] public section
 
 /-! Actual Gaussian-clearing parameters for a signed-Hermitian
 hyperbolic column. Isotropy proves the precise radical central equation;

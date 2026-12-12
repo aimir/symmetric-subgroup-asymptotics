@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.FusionPhysicalCount
+module
+
+public import SymmetricSubgroupAsymptotics.FusionPhysicalCount
+
+@[expose] public section
 
 /-!
 # Source-restricted physical fusion families
@@ -12,6 +16,7 @@ consumer.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

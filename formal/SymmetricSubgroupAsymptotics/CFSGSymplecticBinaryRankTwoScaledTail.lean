@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.CFSGConjugacyMinimumIndexBound
 over every field of size at least8, using its actual square index,
 literal quadratic order bound and existing outer reconstruction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryRankTwoScaledTail
@@ -30,7 +31,7 @@ theorem scaled_class_cube_le_proper_index (q : CFSG.PrimePower) (hp : q.prime=2)
     (q.order^2) (pow_pos (by omega : 0 < q.order) 2) hz hindex).trans
       (Nat.add_le_add_right (Nat.div_le_div_right horder) 1)
   have hout : Nat.card (Outer (CFSG.Models.C 2 q)) ≤ 3*q.exponent := by
-    simpa only [CFSGFiniteFieldAutomorphisms.primePower_card_ringAut q] using
+    simpa only [CFSGFiniteFieldAutomorphisms.primePower_card_ringAut q] using!
       typeC_outer_card_le 2 (by decide) q
   have hf : q.exponent ≤ q.order := q.exponent.lt_two_pow_self.le.trans
     (Nat.pow_le_pow_left q.prime_isPrime.two_le q.exponent)

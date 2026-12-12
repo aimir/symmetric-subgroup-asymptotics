@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckActionCentralKernel
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedSylow
-import SymmetricSubgroupAsymptotics.CFSGCentralKernelPSubgroups
-import SymmetricSubgroupAsymptotics.CFSGDisjointSylowProjectiveCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckActionCentralKernel
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedSylow
+public import SymmetricSubgroupAsymptotics.CFSGCentralKernelPSubgroups
+public import SymmetricSubgroupAsymptotics.CFSGDisjointSylowProjectiveCardinality
+
+@[expose] public section
 
 /-! Named opposite Sylows of the SAME original G2 folded action image.
 Both carriers are the images of actual J root parts; the proved
 opposite-image separation survives the range restriction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

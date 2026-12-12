@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.TransitiveBinaryGenerators
-import SymmetricSubgroupAsymptotics.BinarySylowCoverage
-import SymmetricSubgroupAsymptotics.BinaryPermutationOrder
+module
+
+public import SymmetricSubgroupAsymptotics.TransitiveBinaryGenerators
+public import SymmetricSubgroupAsymptotics.BinarySylowCoverage
+public import SymmetricSubgroupAsymptotics.BinaryPermutationOrder
+
+@[expose] public section
 
 /-! Counting a finite family of actual permutation actions by tuples in
 one chosen Sylow subgroup. Every tuple is obtained by original ambient
@@ -9,6 +13,7 @@ tuples forces actual permutation conjugacy, so a conjugacy-separated
 family injects into the tuple space. No abstract-isomorphism test or
 normalizer identification is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics
@@ -20,8 +25,9 @@ theorem subgroup_generating_tuple_closure {G : Type*} [Group G]
     (hg : Subgroup.closure (Set.range g)=⊤) :
     Subgroup.closure (Set.range (fun j => (g j : G)))=H := by
   have h := congrArg (Subgroup.map H.subtype) hg
-  simpa only [MonoidHom.map_closure,← Set.range_comp',Function.comp_def,
-    ← MonoidHom.range_eq_map,Subgroup.range_subtype] using h
+  simp only [MonoidHom.map_closure,← Set.range_comp',Function.comp_def,
+    ← MonoidHom.range_eq_map,Subgroup.range_subtype] at h
+  exact h
 
 /-- Literal conjugation transports the original generating tuple and
 its whole closure, not just the abstract group isomorphism type. -/
@@ -32,8 +38,9 @@ theorem conjugated_generating_tuple_closure {G : Type*} [Group G]
       MulAut.conj c • H := by
   have h := congrArg (Subgroup.map (MulAut.conj c).toMonoidHom)
     (subgroup_generating_tuple_closure H g hg)
-  simpa only [MonoidHom.map_closure,← Set.range_comp',Function.comp_def,
-    Subgroup.pointwise_smul_def] using h
+  simp only [MonoidHom.map_closure,← Set.range_comp',Function.comp_def,
+    Subgroup.pointwise_smul_def] at h ⊢
+  exact h
 
 /-- The only family separation assumption is injectivity modulo actual
 ambient conjugacy. Source subgroups may repeat only when their labels

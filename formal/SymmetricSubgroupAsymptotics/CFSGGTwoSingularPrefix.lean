@@ -1,15 +1,20 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoShortRootVectorActions
-import SymmetricSubgroupAsymptotics.CFSGGTwoLongRootVectorActions
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexUnipotent
-import SymmetricSubgroupAsymptotics.CFSGMatrixFlagNormalizer
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoShortRootVectorActions
+public import SymmetricSubgroupAsymptotics.CFSGGTwoLongRootVectorActions
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexUnipotent
+public import SymmetricSubgroupAsymptotics.CFSGMatrixFlagNormalizer
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! The actual two simple positive units recover the first three
 singular prefixes. The test is their full I+X+Y action at parameter one.
 The extra fixed direction has nonzero quadratic norm, including in
 characteristic two, so no polar-form substitution is made. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -59,13 +64,13 @@ theorem prefix_succ_of_singular_fixed (k : ℕ) (hk : k ≤ 2) (v : Index → K)
   have hlast : v (pos 3) * v (neg 3) = 0 := by
     rw [splitQuadraticForm_apply] at hvQ
     simpa [splitQ, leftPart, rightPart, dotProduct, Function.comp_apply,
-      Fin.sum_univ_succ, hn0, hn1, hn2, pos, neg] using hvQ
+      Fin.sum_univ_succ, hn0, hn1, hn2, pos, neg] using! hvQ
   have hp3 : v (pos 3) = 0 := by
     rcases mul_eq_zero.mp hlast with h | h
     · exact h
-    · simpa only [h, add_zero] using hsum
+    · simpa only [h, add_zero] using! hsum
   have hn3 : v (neg 3) = 0 := by
-    simpa only [hp3, zero_add] using hsum
+    simpa only [hp3, zero_add] using! hsum
   have hp1 (hzero : k = 0) : v (pos 1) = 0 := by
     have h := hshort (pos 0) (by change k ≤ 0; omega)
     change (((rootTransvection K false 0 1 : Mat K) *ᵥ v) (pos 0) - v (pos 0)) = 0 at h

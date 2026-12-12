@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticRootIntertwining
-import SymmetricSubgroupAsymptotics.CFSGSerreImageRepresentation
-import SymmetricSubgroupAsymptotics.CFSGSerreRootOperatorInvertible
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticRootIntertwining
+public import SymmetricSubgroupAsymptotics.CFSGSerreImageRepresentation
+public import SymmetricSubgroupAsymptotics.CFSGSerreRootOperatorInvertible
+
+@[expose] public section
 
 /-! An actual representation of the pinned type-C root-generated model
 on the image of its genuine integral matrix representation. Its original

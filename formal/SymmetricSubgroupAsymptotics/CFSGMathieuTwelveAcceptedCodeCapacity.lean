@@ -18,6 +18,7 @@ varying capacities sum to eleven. The dependent-sum evaluation counts
 actual fixed-generator automorphisms without requiring disjoint covers or
 a presentation converse. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -49,7 +50,7 @@ theorem fixed_pair_generates :
     Subgroup.closure ({secondElement,firstElement} : Set M12) = ⊤ := by
   have h := InvolutionTernaryProductShortRecovery.closure_product_conjugate_eq_top
     x y relator_zero relator_one original_pair_generates
-  simpa only [firstElement,secondElement,Set.pair_comm] using h
+  simpa only [firstElement,secondElement,Set.pair_comm] using! h
 
 def acceptedPrefix (i : Fin 12) : Finset M12 :=
   match i.val with

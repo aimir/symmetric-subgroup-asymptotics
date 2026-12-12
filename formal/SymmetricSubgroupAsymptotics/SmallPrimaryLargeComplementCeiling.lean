@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.SmallPrimaryLargeComplementMargins
-import SymmetricSubgroupAsymptotics.SmallPrimaryZeroMatchingCeiling
+module
+
+public import SymmetricSubgroupAsymptotics.SmallPrimaryLargeComplementMargins
+public import SymmetricSubgroupAsymptotics.SmallPrimaryZeroMatchingCeiling
+
+@[expose] public section
 
 /-! A uniform ceiling bridge for the actual two-divisor total rate C/v.
 The coprime dominant and complementary primary powers give v^2<=t;
 this retains the genuine natural-ceiling error. No scalar fitting or
 assumed current-degree generator bound is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SmallPrimaryLargeComplementCeiling
 
@@ -28,7 +33,7 @@ theorem aggregate_le (v d t : ℕ) (hv : 5 ≤ v) (hd : 4 ≤ d) (hproduct : v^2
       rw [show (16 : ℝ) = 2^4 by norm_num,Real.logb_pow,
         Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),mul_one]
       norm_num
-    simpa only [heq,L] using hh
+    simpa only [heq,L] using! hh
   have hL0 : 0 < L := by linarith only [hL]
   have hscaled := SmallPrimaryLargeComplementMargins.envelope_le (v : ℝ) d hvR hd C L hC0 hC hL hentropy
   have hratio : Real.sqrt ((d : ℝ)+L)/Real.sqrt L = Real.sqrt (1+(d : ℝ)/L) := by
@@ -38,7 +43,7 @@ theorem aggregate_le (v d t : ℕ) (hv : 5 ≤ v) (hd : 4 ≤ d) (hproduct : v^2
   have hceil : (⌈(t : ℝ)/Real.sqrt L⌉₊ : ℝ) ≤ (t : ℝ)/Real.sqrt L+1 :=
     (Nat.ceil_lt_add_one (div_nonneg ht0.le (Real.sqrt_nonneg _))).le
   have hunit : (1 : ℝ) ≤ (t : ℝ)/(v : ℝ)^2 :=
-    (le_div_iff₀ (pow_pos hv0 2)).mpr (by simpa only [one_mul] using hproductR)
+    (le_div_iff₀ (pow_pos hv0 2)).mpr (by simpa only [one_mul] using! hproductR)
   have hg : g ≤ (t : ℝ)*C/(v : ℝ)+(t : ℝ)/Real.sqrt L+(t : ℝ)/(v : ℝ)^2 := by
     change g ≤ (t : ℝ)*C/(v : ℝ)+(⌈(t : ℝ)/Real.sqrt L⌉₊ : ℝ) at hcost
     linarith only [hcost,hceil,hunit]

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCharacterEnvelope
-import SymmetricSubgroupAsymptotics.FusionWidthPhysical
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCharacterEnvelope
+public import SymmetricSubgroupAsymptotics.FusionWidthPhysical
+
+@[expose] public section
 
 /-!
 # A separate binary character envelope at rate 5^(2/7)

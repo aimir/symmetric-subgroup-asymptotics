@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticIntegralRepresentation
-import SymmetricSubgroupAsymptotics.CFSGIntegralSquareZeroOperators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticIntegralRepresentation
+public import SymmetricSubgroupAsymptotics.CFSGIntegralSquareZeroOperators
+
+@[expose] public section
 
 /-! The genuine integral type-C representation intertwines every actual
 source divided power with an explicit integral matrix polynomial. -/

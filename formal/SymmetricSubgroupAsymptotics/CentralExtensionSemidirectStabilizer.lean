@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergIndex
-import Mathlib.GroupTheory.SemidirectProduct
-import Mathlib.GroupTheory.Subgroup.Center
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergIndex
+public import Mathlib.GroupTheory.SemidirectProduct
+public import Mathlib.GroupTheory.Subgroup.Center
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! A subgroup of a semidirect product with a nonabelian radical.
 The projected subgroup preserves the intersection with a central layer
 and the image in an abelian quotient. It need not preserve the radical
 intersection itself. All three indices below belong to the same M. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

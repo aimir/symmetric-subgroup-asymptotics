@@ -7,6 +7,8 @@ not merely solubility. Both it and the conjugation kernel inject into the
 original irreducible linear centralizer. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical IsMulCommutative
 
@@ -26,7 +28,7 @@ theorem card_dvd_prime_mul_pred_of_abelian_normal
   letI : Representation.IsIrreducible (rho.comp N.subtype) :=
     CFSGCliffordBinaryPrimeDimension.normal_restriction_irreducible rho hrho hf hd N hN
   have hcentral : Nat.card (linearCentralizer (rho.comp N.subtype)) ∣ p := by
-    simpa only [hcard] using centralizer_card_dvd_nonzero_card (rho.comp N.subtype)
+    simpa only [hcard] using! centralizer_card_dvd_nonzero_card (rho.comp N.subtype)
   have hncomm (x y : N) : (x : G) * y = y * x :=
     congrArg Subtype.val (mul_comm x y)
   have hNdiv : Nat.card N ∣ p :=
@@ -43,7 +45,7 @@ theorem card_dvd_prime_mul_pred_of_abelian_normal
     have hn := congrArg (fun f : MulAut N => (f n : G)) he
     change (d : G) * n * (d : G)⁻¹ = n at hn
     have hh := congrArg (fun z : G => z * (d : G)) hn
-    simpa only [mul_assoc, inv_mul_cancel, mul_one] using hh
+    simpa only [mul_assoc, inv_mul_cancel, mul_one] using! hh
   have hker : Nat.card theta.ker ∣ p :=
     (Subgroup.card_dvd_of_injective (commutingSubgroupHom rho N theta.ker hkcomm)
       (commutingSubgroupHom_injective rho hf N theta.ker hkcomm)).trans hcentral
@@ -66,6 +68,6 @@ theorem card_dvd_nineHundredThirty_of_abelian_normal
   have hcard : Nat.card V - 1 = 31 := by
     rw [Module.natCard_eq_pow_finrank (K := ZMod 2), Nat.card_zmod, hd]
     decide
-  simpa using card_dvd_prime_mul_pred_of_abelian_normal rho hrho hf hp hcard N hN
+  simpa using! card_dvd_prime_mul_pred_of_abelian_normal rho hrho hf hp hcard N hN
 
 end SymmetricSubgroupAsymptotics.CFSGPrimeBinaryAbelianNormalOrder

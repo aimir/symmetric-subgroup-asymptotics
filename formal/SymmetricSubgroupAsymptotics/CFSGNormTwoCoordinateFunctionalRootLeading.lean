@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightLeading
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightLeading
+
+@[expose] public section
 
 /-! Exact leading coefficients for any positive integral root functional.
 The original lattice support is transported before reduction to the
 field. This retains higher quadratic corrections and applies to the
 outside grading, whose zero roots prevent use of ordinary root height. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateFunctionalRootLeading
@@ -21,7 +26,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
     [(rootPairing A hs hp).IsReduced] [(rootPairing A hs hp).IsIrreducible]
 local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "ell" => latticeWeight A hs hp b₀
-private abbrev Mat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
+abbrev Mat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
 
 theorem selected_functional_cut_and_leading (K : Type) [Field K]
     (f : (Fin r→ℤ)→+ℤ) (k : Roots A) (hk : 0<f k.val) (a : K) :

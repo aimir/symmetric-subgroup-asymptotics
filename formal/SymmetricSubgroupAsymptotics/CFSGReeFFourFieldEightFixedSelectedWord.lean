@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightCertificateField
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFixedWords
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterFixedRoot
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeSimpleWeyl
-import Mathlib.FieldTheory.Finite.GaloisField
-import Mathlib.Tactic.NormNum
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightCertificateField
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFixedWords
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterFixedRoot
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeSimpleWeyl
+public import Mathlib.FieldTheory.Finite.GaloisField
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! The selected two-block word is an element of the literal original
 fixed group. The finite-field identification is an actual ring equivalence;
 no action certificate or model recognition is assumed here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightFixedSelectedWord
@@ -17,14 +22,14 @@ open CFSGReeFFourFixedModelEquivalence CFSGReeFFourOriginalAutomorphism
 open CFSGReeFFourMiddleFixedWords CFSGReeFFourOuterFixedRoot
 open CFSGReeFFourRelativeSimpleWeyl
 
-private instance : Fintype (Field 1) := Fintype.ofFinite _
+instance : Fintype (Field 1) := Fintype.ofFinite _
 
 def fieldEquiv : Element ≃+* Field 1 :=
   FiniteField.ringEquivOfCardEq (by
     have hcard : Nat.card Element = Nat.card (Field 1) := by
       rw [card, field_card]
       norm_num
-    simpa only [Nat.card_eq_fintype_card] using hcard)
+    simpa only [Nat.card_eq_fintype_card] using! hcard)
 
 def selectedBlock (a b c : Element) : originalModelFixed 1 :=
   ⟨outerWord 1 (fieldEquiv a) * fixedMiddleWord 1 (fieldEquiv b) (fieldEquiv c) *

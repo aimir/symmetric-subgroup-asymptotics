@@ -8,6 +8,7 @@ import Mathlib.Tactic.Ring
 free action away from the kernel identity. Every joint quotient-pair
 fibre is counted, including the exceptional identity pair. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.FrobeniusAbelianClassCount

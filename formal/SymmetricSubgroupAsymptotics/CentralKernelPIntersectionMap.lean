@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGCentralKernelPElements
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCentralKernelPElements
+
+@[expose] public section
 
 /-! Exact intersection transport through a central quotient, using proved
 separation of all p-elements. Separate injectivity on the two subgroups
 alone is not substituted for this separation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CentralKernelPIntersectionMap

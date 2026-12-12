@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoPairRestriction
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoAlignedAutomorphisms
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveAutomorphismLayers
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoPermutationDegree
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldSquareScalarNormalizerCard
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoPairRestriction
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoAlignedAutomorphisms
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveAutomorphismLayers
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoPermutationDegree
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldSquareScalarNormalizerCard
+
+@[expose] public section
 
 /-! The actual opposed-pair stabilizer acts on the literal central
 field axis. Squared torus elements are preserved as a family, so this
 additive action belongs to the proved square-scalar normalizer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoAlignedCentreAction
@@ -18,7 +23,7 @@ open CFSGReeGTwoDerivedPairNormalizer CFSGReeGTwoAlignedAutomorphisms
 open CFSGReeGTwoOriginalTorus CFSGFiniteFieldScalarNormalizer
 
 private theorem scalar_relation_of_conjugation {K G : Type*} [Field K] [Group G]
-    (z : Multiplicative K→*G) (hz : Function.Injective z) (F : MulAut G) (A : AddAut K)
+    (z : Multiplicative K→*G) (hz : Function.Injective z) (F : MulAut G) (A : Multiplicative (AddAut K))
     (hZ : ∀d,F (z (Multiplicative.ofAdd d))=z (Multiplicative.ofAdd (A d)))
     (r s : G) (a b : K)
     (hr : ∀d,r*z (Multiplicative.ofAdd d)*r⁻¹=z (Multiplicative.ofAdd (d*a)))
@@ -28,7 +33,7 @@ private theorem scalar_relation_of_conjugation {K G : Type*} [Field K] [Group G]
   rw [map_mul,map_mul,map_inv,hF,hZ,hZ,hs] at hh
   exact congrArg Multiplicative.toAdd (hz hh.symm)
 
-def alignedCentreAction (m : ℕ) (hm : 1≤m) : pairStabilizer m hm→*AddAut (Field m) :=
+def alignedCentreAction (m : ℕ) (hm : 1≤m) : pairStabilizer m hm→*Multiplicative (AddAut (Field m)) :=
   (centralAction m).comp (pairRestriction m hm)
 
 theorem pair_central_intertwine (m : ℕ) (hm : 1≤m) (f : pairStabilizer m hm) (d : Field m) :
@@ -76,7 +81,7 @@ private theorem centre_conjugate_square_mem (m : ℕ) (hm : 1≤m) (f : pairStab
     alignedCentreAction m hm f*squareScalarHom (Field m) r*(alignedCentreAction m hm f)⁻¹∈
       squareScalarSubgroup (Field m) := by
   obtain ⟨v,hv⟩ := pair_maps_square_torus m hm f r
-  let A : AddAut (Field m) := alignedCentreAction m hm f
+  let A : Multiplicative (AddAut (Field m)) := alignedCentreAction m hm f
   have hrel := scalar_relation_of_conjugation
     (centralDerivedHom m hm) (centralDerivedHom_injective m hm) f.val A
     (pair_central_intertwine m hm f)
@@ -85,19 +90,19 @@ private theorem centre_conjugate_square_mem (m : ℕ) (hm : 1≤m) (f : pairStab
   refine ⟨v,?_⟩
   apply AddEquiv.ext
   intro x
-  change (v:Field m)^2*x=A ((r:Field m)^2*A.symm x)
+  change (v:Field m)^2*x=A ((r:Field m)^2*A.toAdd.symm x)
   calc
     _ = x*(v:Field m)^2 := mul_comm _ _
-    _ = A (A.symm x*(r:Field m)^2) := by
-      have h := hrel (A.symm x)
-      rw [A.apply_symm_apply] at h
+    _ = A (A.toAdd.symm x*(r:Field m)^2) := by
+      have h := hrel (A.toAdd.symm x)
+      rw [A.toAdd.apply_symm_apply] at h
       exact h.symm
-    _ = A ((r:Field m)^2*A.symm x) := congrArg A (mul_comm _ _)
+    _ = A ((r:Field m)^2*A.toAdd.symm x) := congrArg A (mul_comm _ _)
 
 theorem alignedCentreAction_mem_square_normalizer (m : ℕ) (hm : 1≤m)
     (f : pairStabilizer m hm) : alignedCentreAction m hm f∈
-      Subgroup.normalizer (squareScalarSubgroup (Field m):Set (AddAut (Field m))) := by
-  have hforward : ∀(g : pairStabilizer m hm) (C : AddAut (Field m)),
+      Subgroup.normalizer (squareScalarSubgroup (Field m):Set (Multiplicative (AddAut (Field m)))) := by
+  have hforward : ∀(g : pairStabilizer m hm) (C : Multiplicative (AddAut (Field m))),
       C∈squareScalarSubgroup (Field m)→
       alignedCentreAction m hm g*C*(alignedCentreAction m hm g)⁻¹∈squareScalarSubgroup (Field m) := by
     rintro g C ⟨r,rfl⟩
@@ -115,7 +120,7 @@ theorem alignedCentreAction_mem_square_normalizer (m : ℕ) (hm : 1≤m)
     rwa [hid] at he
 
 def alignedCentreNormalizerHom (m : ℕ) (hm : 1≤m) : pairStabilizer m hm→*
-    Subgroup.normalizer (squareScalarSubgroup (Field m):Set (AddAut (Field m))) :=
+    Subgroup.normalizer (squareScalarSubgroup (Field m):Set (Multiplicative (AddAut (Field m)))) :=
   (alignedCentreAction m hm).codRestrict _ (alignedCentreAction_mem_square_normalizer m hm)
 
 end SymmetricSubgroupAsymptotics.CFSGReeGTwoAlignedCentreAction

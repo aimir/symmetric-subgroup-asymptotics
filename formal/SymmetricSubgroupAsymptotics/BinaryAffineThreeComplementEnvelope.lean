@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryAffineThreeComplementRootBounds
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryAffineThreeComplementRootBounds
+
+@[expose] public section
 
 /-! Two whole dimension/exponent ranges for complementary power three.
 The joint total/matching coefficient is preserved throughout. The
 uncovered small dimension-two exponents use actual shared-head bounds,
 not an assumed improvement to these scalar coefficients. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryAffineThreeComplementEnvelope
 open BinaryAffineThreeComplementMargins BinaryAffineThreeComplementRootBounds

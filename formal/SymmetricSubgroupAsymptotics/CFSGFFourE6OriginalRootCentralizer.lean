@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalRootFamily
-import Mathlib.GroupTheory.Subgroup.Centralizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalRootFamily
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+
+@[expose] public section
 
 /-! Full raw matrix root-line centralizers in the literal fixed E6 upper
 group project into the corresponding ORIGINAL F4 centralizers. This
 actual inclusion transfers capacity without full-source faithfulness. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -23,7 +28,7 @@ private theorem projected_centralizer_mem {G U Q : Type*} [Group G] [Group U] [G
   rintro _ ⟨x,hx,rfl⟩
   have he : x*i u=i u*x := Subtype.ext
     ((Subgroup.mem_centralizer_iff.mp hu) x.val (hS x hx))
-  simpa only [map_mul] using congrArg f he
+  simpa only [map_mul] using! congrArg f he
 
 def matrixRootCentralizer (K : Type) [Field K] (k : Roots CartanMatrix.E₆) :
     Subgroup (signedFixed K (RingEquiv.refl K) false) :=

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeTorus
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckMiddleGeneratedFactors
-import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddlePairedTorusScaling
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeTorus
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckMiddleGeneratedFactors
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddlePairedTorusScaling
+
+@[expose] public section
 
 /-! Literal J witnesses for the middle two factors and their torus
 scalars, followed by the SAME original projection. These calculations
 require neither source faithfulness nor a lift of an original Aut. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -43,7 +48,7 @@ theorem original_singleton_torus_middleShort (q : CFSG.PrimePower)
     generatedToOriginal q (singletonTorusGenerated q 1 t)*middleShortOriginalHom q (Multiplicative.ofAdd a)*
       (generatedToOriginal q (singletonTorusGenerated q 1 t))⁻¹=
       middleShortOriginalHom q (Multiplicative.ofAdd (a*((t : Coefficient q) : q.Extension 2))) := by
-  simpa only [map_mul,map_inv,middleShortInGenerated_original] using
+  simpa only [map_mul,map_inv,middleShortInGenerated_original] using!
     congrArg (generatedToOriginal q) (singleton_torus_middleShort q t a)
 
 theorem original_paired_torus_middleLong (q : CFSG.PrimePower)
@@ -51,7 +56,7 @@ theorem original_paired_torus_middleLong (q : CFSG.PrimePower)
     generatedToOriginal q (pairedTorusGenerated q 1 t)*middleLongOriginalHom q (Multiplicative.ofAdd a)*
       (generatedToOriginal q (pairedTorusGenerated q 1 t))⁻¹=
       middleLongOriginalHom q (Multiplicative.ofAdd (normCoefficient q (t : q.Extension 2)*a)) := by
-  simpa only [map_mul,map_inv,middleLongInGenerated_original] using
+  simpa only [map_mul,map_inv,middleLongInGenerated_original] using!
     congrArg (generatedToOriginal q) (paired_torus_middleLong q t a)
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalMiddleTorus

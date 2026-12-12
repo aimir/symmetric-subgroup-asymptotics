@@ -5,6 +5,7 @@ The actual orbit quotient is numbered, its positive degrees are retained,
 and the original point bijection is constructed. No list of orbit types or
 partition coverage is supplied as a premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.FiniteOrbitWordShapes
@@ -32,7 +33,7 @@ instance {C b : ℕ} : Fintype (Shape C b) := Fintype.ofFinite _
 abbrev Points {C b : ℕ} (S : Shape C b) := Σ i : Fin S.length.val,Fin (S.degrees i).val
 
 theorem card_points {C b : ℕ} (S : Shape C b) : Fintype.card (Points S)=b := by
-  simpa only [Fintype.card_sigma,Fintype.card_fin] using S.total
+  simpa only [Fintype.card_sigma,Fintype.card_fin] using! S.total
 
 def canonicalPoints {C b : ℕ} (S : Shape C b) : Points S ≃ Fin b :=
   (Fintype.equivFin (Points S)).trans (finCongr (card_points S))
@@ -46,7 +47,7 @@ def number : ActualBinaryOrbitWord.Index G ≃ Fin (length G) := Fintype.equivFi
 theorem length_le : length G ≤ b := by
   have h := Nat.card_le_card_of_injective
     (fun i : ActualBinaryOrbitWord.Index G => i.out) Quotient.out_injective
-  simpa only [length,Nat.card_eq_fintype_card,Fintype.card_fin] using h
+  simpa only [length,Nat.card_eq_fintype_card,Fintype.card_fin] using! h
 
 def actualDegrees (hG : OrbitCutoffFamilies.OrbitCutoff C G) :
     Fin (length G) → Fin C := fun i =>
@@ -65,7 +66,7 @@ def actualShape (hG : OrbitCutoffFamilies.OrbitCutoff C G) : Shape C b where
   positive i := ActualBinaryOrbitWord.positive_degree G ((number G).symm i)
   total := by
     have h := Fintype.card_congr (originalCoordinates G hG)
-    simpa only [Fintype.card_fin,Fintype.card_sigma] using h.symm
+    simpa only [Fintype.card_fin,Fintype.card_sigma] using! h.symm
 
 /-- This is the actual original label bijection to the selected finite word. -/
 def labels (hG : OrbitCutoffFamilies.OrbitCutoff C G) : Fin b ≃ Points (actualShape G hG) :=

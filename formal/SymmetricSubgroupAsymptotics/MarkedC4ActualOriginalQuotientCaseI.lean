@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualBinaryAbelianBudget
 and its actual quotient maps. All physical card/exponent/log/abelian budgets
 are derived here; no transitive action is assigned to a quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualOriginalQuotientCaseI

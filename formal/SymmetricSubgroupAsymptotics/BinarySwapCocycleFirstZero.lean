@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinarySwapCocycle
+module
+
+public import SymmetricSubgroupAsymptotics.BinarySwapCocycle
+
+@[expose] public section
 
 /-! Vanishing of either restricted parity coordinate forces both.
 
@@ -6,6 +10,7 @@ Conjugation by the same original outside element swaps the restricted
 cocycle values. Its square and the extension splitting are irrelevant.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

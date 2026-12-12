@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedUpperNormalizer
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedRangePreimage
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeOpposition
-import SymmetricSubgroupAsymptotics.CFSGE6GeckIntermediateOvergroup
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateOrbitCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedUpperNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedRangePreimage
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeOpposition
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckIntermediateOvergroup
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateOrbitCardinality
+
+@[expose] public section
 
 /-! The simultaneous normalizer of the genuine fixed opposed pair in
 J consists of actual diagonal Geck matrices. The negative inclusion is

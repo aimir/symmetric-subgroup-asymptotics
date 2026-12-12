@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.SchurCapacity
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.RingTheory.SimpleModule.Isotypic
-import Mathlib.Tactic.FieldSimp
+module
+
+public import SymmetricSubgroupAsymptotics.SchurCapacity
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.RingTheory.SimpleModule.Isotypic
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-!
 # Actual socle multiplicities over Schur division rings

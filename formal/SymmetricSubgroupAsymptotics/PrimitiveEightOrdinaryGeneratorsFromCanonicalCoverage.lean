@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.CoprimeNilpotentProductGenerators
 The existing exact subgroup coverage is used, not assumed. This does not
 close smaller-degree globally minimal failed actions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimitiveEightOrdinaryGeneratorsFromCanonicalCoverage

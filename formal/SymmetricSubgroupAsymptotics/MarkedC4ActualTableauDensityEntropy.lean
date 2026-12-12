@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualTableauEntropy
 are derived from the literal subgroup. Local density comparisons concern
 actual entry orders; an enumeration or entropy bound is never a premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualTableauDensityEntropy

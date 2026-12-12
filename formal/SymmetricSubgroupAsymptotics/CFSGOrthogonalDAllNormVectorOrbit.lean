@@ -5,6 +5,7 @@ import Mathlib.Tactic.Ring
 retaining its quadratic norm at the paired negative coordinate. The
 argument works in every characteristic, without orthogonal recognition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -43,7 +44,7 @@ theorem clear_negative_retaining_norm (s : ℕ) (v : Index (s + 2) → K)
   cases x with
   | inl i =>
     simpa [Matrix.fromBlocks_mulVec, Function.comp_def, positivePart,
-      normRepresentative] using congrFun hp i
+      normRepresentative] using! congrFun hp i
   | inr i =>
     simp only [Matrix.fromBlocks_mulVec, Matrix.one_mulVec, Sum.elim_inr]
     change (alternating (clearNegativeParameters K s z) *ᵥ

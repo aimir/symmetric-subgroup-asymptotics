@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticAugmentedCell
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCellIndexNumerics
-import SymmetricSubgroupAsymptotics.CFSGSymplecticMinimumIndexUpper
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCenterCardinality
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Algebra.CharP.CharAndCard
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticAugmentedCell
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCellIndexNumerics
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticMinimumIndexUpper
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCenterCardinality
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.Algebra.CharP.CharAndCard
+
+@[expose] public section
 
 /-! The squared least-index bound for the actual original C models.
 One augmented symmetric cell covers all permitted ranks and fields. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
 open PrimitiveSocleRawStructure CFSGReduction CFSGSymplecticCellIndexNumerics
@@ -26,13 +31,13 @@ theorem elementary_leastProperIndex_square_lt_card (r : ℕ) (hr : 0 < r)
     letI := Fintype.ofFinite K
     letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
     letI : CharP K 2 := charP_of_card_eq_prime
-      (by simpa only [Nat.card_eq_fintype_card] using hq)
+      (by simpa only [Nat.card_eq_fintype_card] using! hq)
     rw [center_eq_bot_of_char_two K r]
     simp
   · have h := elementary_leastProperIndex_le_naturalPoints K r ell hell
     exact (Nat.mul_le_mul_right (Nat.card K - 1) h).trans_eq
       (naturalPoints_card_mul_units K (r + 1))
-  · simpa only [Nat.add_assoc] using augmentedCell_projective_card_lower K r hr
+  · simpa only [Nat.add_assoc] using! augmentedCell_projective_card_lower K r hr
 
 theorem serreTypeC_leastProperIndex_square_lt_card (r : ℕ) (hr : 0 < r)
     (hs : r + 1 = 2 → Nat.card K ≠ 2)
@@ -44,7 +49,7 @@ theorem serreTypeC_leastProperIndex_square_lt_card (r : ℕ) (hr : 0 < r)
   let e := serreProjectiveEquivElementaryProjective K r
   have h := elementary_leastProperIndex_square_lt_card K r hr hs ell
     (leastProperIndex_of_mulEquiv e ell hell)
-  simpa only [Nat.card_congr e.toEquiv] using h
+  simpa only [Nat.card_congr e.toEquiv] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
 

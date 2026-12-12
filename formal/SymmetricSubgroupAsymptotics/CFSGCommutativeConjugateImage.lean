@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+
+@[expose] public section
 
 /-! Conjugating an actual subgroup inside its ambient group does not
 change its image under a homomorphism to a commutative group. -/

@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.PrimitiveSocleRawONanScottProof
 /-! Primitive degree≥45 chief weights from original orders, with no
 primitive composition-length or ordinary normal-generator premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 open PrimitiveSocleRawStructure

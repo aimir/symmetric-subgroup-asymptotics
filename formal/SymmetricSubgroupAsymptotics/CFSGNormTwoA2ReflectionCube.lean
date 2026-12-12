@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGA2ReflectionCube
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylCharTwoRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGA2ReflectionCube
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylCharTwoRoots
+
+@[expose] public section
 
 /-! The cube of two adjacent actual root reflections is identity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoA2ReflectionCube
 open CFSGIntegerMatrixPairing CFSGNormTwoRootPairing CFSGNormTwoGeckWeylCharTwoRoots
@@ -17,7 +22,7 @@ theorem adjacent_reflection_cube (i j : Roots A)
   apply Subtype.ext
   have hji : integerPairing A j.val i.val= -1 := by
     rw [integer_symmetric A hs];exact hij
-  simpa only [reflection_val,CFSGNormTwoLatticeReflections.reflection] using
+  simpa only [reflection_val,CFSGNormTwoLatticeReflections.reflection] using!
     CFSGA2ReflectionCube.reflection_cube (integerPairing A) i.val j.val
       i.property j.property hij hji k.val
 

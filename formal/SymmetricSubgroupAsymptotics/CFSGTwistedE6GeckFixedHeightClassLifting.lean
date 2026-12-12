@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedHeightOrbitLifting
-import SymmetricSubgroupAsymptotics.CFSGFiniteInvolutionGroupSubgroup
-import Mathlib.Data.Fintype.EquivFin
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedHeightOrbitLifting
+public import SymmetricSubgroupAsymptotics.CFSGFiniteInvolutionGroupSubgroup
+public import Mathlib.Data.Fintype.EquivFin
+
+@[expose] public section
 
 /-! EVERY fixed exact-height class has an actual fixed upper representative
 with an ORIGINAL fixed-source action witness. The finite involution-orbit
 product combines the already constructed singleton and paired sections.
 No twist-stable total root order or fixed-class lifting input is used. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

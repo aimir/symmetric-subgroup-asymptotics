@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.ImprimitiveMinimumRateScaling
 head and at most five outer prime factors. Every inherited top degree
 is retained. The proof uses two top ranges, not action-specific rows. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.NonaffineTripleSmallDegreeOrdinaryAggregate
 open ActualWreathChiefUnitMinimumRate
@@ -24,8 +25,8 @@ theorem cost_le (r t : ℕ) (hr : 20 ≤ r) (hsmall : r ≤ 31)
   have hL0 : 0 ≤ L := Real.logb_nonneg (by norm_num) (by linarith only [hr20])
   have hL5 : L ≤ 5 := by
     have hh := IntegerLogSquareRootCeilingCertificate.log_upper r 1 5 (by omega) (by decide)
-      (by simpa only [pow_one] using (show r ≤ 2^5 by omega))
-    simpa only [Nat.cast_one,div_one] using hh
+      (by simpa only [pow_one] using! (show r ≤ 2^5 by omega))
+    simpa only [Nat.cast_one,div_one] using! hh
   have he : 0 < e := Real.logb_pos (by norm_num) (by linarith only [ht2])
   have hv : 0 < v := Real.sqrt_pos.mpr he
   have hw : 0 < w := Real.sqrt_pos.mpr (add_pos_of_nonneg_of_pos hL0 he)
@@ -35,8 +36,8 @@ theorem cost_le (r t : ℕ) (hr : 20 ≤ r) (hsmall : r ≤ 31)
     by_cases hlarge : 4 ≤ t
     · have he2 : 2 ≤ e := by
         have hh := IntegerLogSquareRootCeilingCertificate.log_lower t 1 2 (by omega) (by decide)
-          (by simpa only [pow_one] using hlarge)
-        simpa only [Nat.cast_one,div_one] using hh
+          (by simpa only [pow_one] using! hlarge)
+        simpa only [Nat.cast_one,div_one] using! hh
       have hwv : w ≤ 2*v := by
         apply (sq_le_sq₀ (Real.sqrt_nonneg _) (by positivity)).mp
         dsimp only [w,v]
@@ -58,8 +59,8 @@ theorem cost_le (r t : ℕ) (hr : 20 ≤ r) (hsmall : r ≤ 31)
         _ ≤ (r : ℝ)*(t : ℝ) := mul_le_mul_of_nonneg_right hr20 ht0.le
     · have he2 : e ≤ 2 := by
         have hh := IntegerLogSquareRootCeilingCertificate.log_upper t 1 2 (by omega) (by decide)
-          (by simpa only [pow_one] using (show t ≤ 2^2 by omega))
-        simpa only [Nat.cast_one,div_one] using hh
+          (by simpa only [pow_one] using! (show t ≤ 2^2 by omega))
+        simpa only [Nat.cast_one,div_one] using! hh
       have hw3 : w ≤ 3 := Real.sqrt_le_iff.mpr ⟨by norm_num,by linarith only [hL5,he2]⟩
       have hrate : rate t ≤ (t : ℝ)/2 := min_le_left _ _
       have htop : (traceyPermutationGeneratorCeiling t : ℝ) ≤ t := by

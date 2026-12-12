@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckNegativeParabolicRootIntersection
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalParabolicAction
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalSimpleParameters
-import SymmetricSubgroupAsymptotics.CFSGKernelControlledIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckNegativeParabolicRootIntersection
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalParabolicAction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalSimpleParameters
+public import SymmetricSubgroupAsymptotics.CFSGKernelControlledIntersection
+
+@[expose] public section
 
 /-! Complete negative simple charts in the ORIGINAL twisted E6 group
 are intrinsic intersections with the positive minimal parabolics. A
 pair-preserving original automorphism therefore permutes this negative
 family, without a source lift or folded-abelianization premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalNegativeRootAction
@@ -42,7 +47,7 @@ theorem original_negative_inf_simpleParabolic (q : CFSG.PrimePower)
         S.map (generatedToOriginal q))
     (negative_rootPart_inf_parabolicGenerated (q.Extension 2)
       (definingFieldAutomorphism q 2) (coefficient_involutive q) a)
-  dsimp only at h
+  dsimp -failIfUnchanged only at h
   rw [map_inf_eq_of_kernel_le_right (generatedToOriginal q) _ _ hk,
     negativeOrbitRootGenerated_map_original] at h
   exact h

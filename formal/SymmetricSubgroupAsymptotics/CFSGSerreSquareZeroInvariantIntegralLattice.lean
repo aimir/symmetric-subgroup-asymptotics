@@ -7,6 +7,7 @@ This is the codomain installer for intrinsic D Cartan lattices.
 B uses quadratic-root Data and needs its separately typed analogue. -/
 set_option autoImplicit false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGSerreSquareZeroInvariantIntegralLattice
 open CFSG.Models.Chevalley CFSGSerreSquareZeroMatrix
 variable {n : ℕ} {A : Matrix (Fin n) (Fin n) ℤ}

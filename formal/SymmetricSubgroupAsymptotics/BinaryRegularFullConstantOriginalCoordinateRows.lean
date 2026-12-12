@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairCanonicalCoordinateAction
 operators. Only the inner proved zero model is used; the outer pair source
 and its arbitrary lift offsets are never split. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryRegularFullConstantOriginalCoordinateRows

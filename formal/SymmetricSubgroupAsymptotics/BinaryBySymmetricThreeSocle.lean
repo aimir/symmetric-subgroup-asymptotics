@@ -95,7 +95,7 @@ theorem binarySocle_normalGen_le_four_of_noTernaryQuotient
   let sigma : Representation (ZMod 2) (Q ⧸ E) C.V := C.quotientRepresentation.ρ
   letI : Finite C.V := Module.finite_of_finite (ZMod 2)
   letI : IsSemisimpleModule (ZMod 2)[Q ⧸ E] sigma.asModule := by
-    simpa only [E, C, sigma] using
+    simpa only [E, C, sigma] using!
       selectedPrimeSoclePart_quotientRepresentation_isSemisimple
         2 (G := Q) (fun _ ↦ True)
   let f : Multiplicative C.V →* Q := E.subtype.comp C.equiv.symm.toMonoidHom
@@ -116,13 +116,13 @@ theorem binarySocle_normalGen_le_four_of_noTernaryQuotient
         hnoQuotient sigma hdim hfixed)
   have hnormal : MarkedC4.normalGen E ≤ 4 :=
     normalGen_le_of_elementaryQuotientRepresentation_generated E C 4 hgen
-  simpa only [E, true_and] using hnormal
+  simpa only [E, true_and] using! hnormal
 
 /-- Four generators for the whole literal socle, under the inherited
 solvability and order-three quotient obstruction. The odd socle shares
 the binary slots. -/
 theorem socleNormalGeneratorBound_four_of_isSolvable_noTernaryQuotient
-    {Q : Type} [Group Q] [Finite Q] [IsSolvable Q] {a : ℕ}
+    {Q : Type} [Group Q] [Finite Q] [Group.IsSolvable Q] {a : ℕ}
     (hno : NoTernaryQuotient Q)
     (hsection : PrimeSectionalRankBound 2 Q 12)
     (hcentral : Module.finrank (ZMod 2) (Additive (binaryCentralOmega Q)) ≤ 4)
@@ -145,7 +145,7 @@ theorem socleNormalGeneratorBound_four_of_binary_kernel_symmetricThree
     (hcentral : Module.finrank (ZMod 2) (Additive (binaryCentralOmega Q)) ≤ 4)
     (hcard : Nat.card Q ∣ 2 ^ a * 3) :
     SocleNormalGeneratorBound Q 4 := by
-  letI : IsSolvable Q := isSolvable_of_binary_kernel_symmetricThree beta hker
+  letI : Group.IsSolvable Q := isSolvable_of_binary_kernel_symmetricThree beta hker
   exact socleNormalGeneratorBound_four_of_isSolvable_noTernaryQuotient
     (noTernaryQuotient_of_binary_kernel_symmetricThree beta hbeta hker)
     hsection hcentral hcard
@@ -180,8 +180,8 @@ theorem socleNormalGeneratorBound_four_of_original_binary_kernel_symmetricThree
     (hcentral : Module.finrank (ZMod 2) (Additive (binaryCentralOmega Q)) ≤ 4)
     (hcard : Nat.card Q ∣ 2 ^ a * 3) :
     SocleNormalGeneratorBound Q 4 := by
-  letI : IsSolvable G := isSolvable_of_binary_kernel_symmetricThree beta hker
-  letI : IsSolvable Q := solvable_of_surjective hpi
+  letI : Group.IsSolvable G := isSolvable_of_binary_kernel_symmetricThree beta hker
+  letI : Group.IsSolvable Q := solvable_of_surjective hpi
   have hno : NoTernaryQuotient Q :=
     (noTernaryQuotient_of_binary_kernel_symmetricThree beta hbeta hker).of_surjective
       pi hpi

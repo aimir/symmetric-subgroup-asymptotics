@@ -7,6 +7,9 @@ import Mathlib.Tactic.Group
 pair-kernel flip is constant and the full constant flip occurs. This binds
 the regular16 elementary branch to the existing regular8 pair-layer chart. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 
@@ -54,7 +57,7 @@ theorem kernelSpace_eq_constant_of_original_exponent_two
       rw [← map_mul, ← map_mul, hcomm]
     have hh := congrArg (fun p : Equiv.Perm (Fin 8) => p 0) hc
     change F.top u (F.top v 0) = F.top v (F.top u 0) at hh
-    simpa only [ht, hfix] using hh
+    simpa only [ht, hfix] using! hh
   let k : F.top.ker := ⟨u, htop⟩
   have hbit : F.bits k 0 = 1 := by
     have hh := F.kernel_action_frame k 0 0

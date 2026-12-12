@@ -8,6 +8,7 @@ import SymmetricSubgroupAsymptotics.RelativeAmbientTransport
 ambient binary relative head. The full-image sign contribution is kept
 separate by the signed-kernel argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TwelvePointRemainingStructural
 local instance symmetricTop_binaryPrimeFact : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
@@ -19,7 +20,7 @@ theorem proper_normal_le_alternating
       inferInstance inferInstance with h | h
   · exact h
   · have hd : M.index ∣ 2 := by
-      simpa only [alternatingGroup.index_eq_two] using Subgroup.index_dvd_of_le h
+      simpa only [alternatingGroup.index_eq_two] using! Subgroup.index_dvd_of_le h
     have hi : M.index = 2 := ((Nat.dvd_prime Nat.prime_two).mp hd).resolve_left
       (fun he => hne (Subgroup.index_eq_one.mp he))
     have hr := Subgroup.relIndex_mul_index h

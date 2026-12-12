@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.RepeatedMarkerMergedProfile
-import SymmetricSubgroupAsymptotics.RepeatedMarkerPresentationSum
-import SymmetricSubgroupAsymptotics.RepeatedOddMarkerPhysicalBinary
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedMarkerMergedProfile
+public import SymmetricSubgroupAsymptotics.RepeatedMarkerPresentationSum
+public import SymmetricSubgroupAsymptotics.RepeatedOddMarkerPhysicalBinary
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # Actual fixed-profile upper bound with original marker and pair weights
@@ -16,6 +20,7 @@ the zero-defect remainder target requires its separate restriction.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

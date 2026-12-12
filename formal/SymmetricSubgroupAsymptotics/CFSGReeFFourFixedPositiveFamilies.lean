@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFixedSubgroup
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterFixedRoot
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFixedSubgroup
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterFixedRoot
+
+@[expose] public section
 
 /-! The actual original exceptional-fixed positive subgroup, defined as
 the preimage of ambient E6 positivity. Its already-constructed outer and
 middle parameter subgroups lie in it. No generation or Sylow statement
 is made here, including at the Tits parameter. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

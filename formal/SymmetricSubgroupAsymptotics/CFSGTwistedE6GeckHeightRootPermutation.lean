@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRootSubgroupTwist
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPositiveTwist
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6DiagramRootOrthogonality
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateIntrinsicHeightLayer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRootSubgroupTwist
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPositiveTwist
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6DiagramRootOrthogonality
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateIntrinsicHeightLayer
+
+@[expose] public section
 
 /-! The E6 diagram involution acts on the ACTUAL exact-height root
 indices and gives literal isomorphisms of their root lines. Their positive
 group inclusions intertwine the actual matrix twist definitionally. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

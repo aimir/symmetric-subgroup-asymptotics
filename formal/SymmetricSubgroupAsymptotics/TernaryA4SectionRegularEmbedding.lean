@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.TernaryA4InvariantSubmodules
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.RepresentationTheory.Intertwining
+module
+
+public import SymmetricSubgroupAsymptotics.TernaryA4InvariantSubmodules
+public import Mathlib.LinearAlgebra.Quotient.Basic
+public import Mathlib.RepresentationTheory.Intertwining
+
+@[expose] public section
 
 /-!
 # Every descended section of the four-coordinate ternary module
@@ -18,6 +22,7 @@ hypotheses need not be manufactured inside the linear argument.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -199,12 +204,13 @@ theorem descended_groupAlgebra_embedding (B C : Submodule Scalar V)
     ∃ F : ρ.IntertwiningMap (Representation.leftRegular Scalar Q), Function.Injective F := by
   letI : Finite Q := Finite.of_surjective β hβ
   obtain ⟨F, hF⟩ := descended_regular_embedding B C hB hC β ρ hρ
-  let T : (Q → Scalar) ≃ₗ[Scalar] (Q →₀ Scalar) :=
-    (Finsupp.linearEquivFunOnFinite Scalar Scalar Q).symm
+  let T : (Q → Scalar) ≃ₗ[Scalar] MonoidAlgebra Scalar Q :=
+    (Finsupp.linearEquivFunOnFinite Scalar Scalar Q).symm.trans
+      (MonoidAlgebra.coeffLinearEquiv Scalar).symm
   have hT (q : Q) (f : Q → Scalar) :
       T (regularFunctions Scalar Q q f) = Representation.leftRegular Scalar Q q (T f) := by
     ext x
-    rw [Representation.ofMulAction_apply]
+    rw [Representation.coeff_ofMulAction]
     rfl
   let F' : ρ.IntertwiningMap (Representation.leftRegular Scalar Q) := {
     toLinearMap := T.toLinearMap.comp F.toLinearMap

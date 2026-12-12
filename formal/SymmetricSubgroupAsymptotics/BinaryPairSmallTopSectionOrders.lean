@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.PGroupRankPreservingKernelCommutator
 /-! Exact original section orders and full abelianization transport.
 These statements retain the actual top quotient and the same normal N. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -42,7 +45,7 @@ theorem section_order_eq :
         (Nat.card_congr (F.sectionKernelEquiv N).symm.toEquiv).trans
           (Nat.card_congr Multiplicative.toAdd)
       _ = _ := by
-        simpa only [Nat.card_zmod] using
+        simpa only [Nat.card_zmod] using!
           (Module.natCard_eq_pow_finrank (K := ZMod 2)
             (V := F.kernelSpace ⧸ F.normalSpace N))
   have hindex : (F.zeroCutBase N).ker.index = Nat.card (U ⧸ (F.top.ker ⊔ N)) :=

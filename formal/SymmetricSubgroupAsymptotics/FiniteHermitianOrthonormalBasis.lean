@@ -6,6 +6,7 @@ At each step norm surjectivity normalizes a nonisotropic vector; the
 literal perpendicular inside that SAME subspace is nondegenerate and
 has dimension one less. No named-group or order formula is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteHermitianOrthonormalBasis

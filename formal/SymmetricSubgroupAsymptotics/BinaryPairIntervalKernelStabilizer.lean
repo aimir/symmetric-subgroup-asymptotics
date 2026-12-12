@@ -9,6 +9,8 @@ full layer first kills the actual base permutation; the retained kernel
 then acts by POINTWISE multiplication, whose invariant annihilator is zero. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -28,7 +30,7 @@ theorem eq_one_of_interval_preimage_displacement
   letI : MulAction.IsPretransitive F.top.range (Fin w) := F.top_pretransitive
   have ht : F.top.rangeRestrict u=1 := by
     apply binary_permutation_eq_one_of_small_denominator (F.top_isPGroup hU) i A
-      (by simpa only [Nat.card_fin] using hsmall)
+      (by simpa only [Nat.card_fin] using! hsmall)
     intro a
     have hm := hdisplacement (F.pairConstant a) (by
       rw [F.pairSum_pairConstant]

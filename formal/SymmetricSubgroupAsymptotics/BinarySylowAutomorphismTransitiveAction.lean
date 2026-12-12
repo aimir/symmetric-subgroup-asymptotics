@@ -5,6 +5,7 @@ import Mathlib.GroupTheory.Transfer
 in their normalizers: the actual normalizer/centralizer quotient is both
 binary and odd. Burnside transfer then retains the original faithful action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 open Subgroup
@@ -47,8 +48,8 @@ theorem isPGroup_of_abelian_sylow_binary_automorphisms (P : Sylow 2 G)
   have hsup := (MonoidHom.ker_transferSylow_isComplement' P hnorm).sup_eq_top
   have htop : (P : Subgroup G) = ⊤ := by
     change K ⊔ (P : Subgroup G) = ⊤ at hsup
-    simpa only [hK,bot_sup_eq] using hsup
-  have hp : IsPGroup 2 (⊤ : Subgroup G) := htop ▸ P.2
+    simpa only [hK,bot_sup_eq] using! hsup
+  have hp : IsPGroup 2 (⊤ : Subgroup G) := htop ▸ P.isPGroup
   exact hp.of_equiv Subgroup.topEquiv
 
 theorem exists_larger_sylow_of_binary_automorphism_seed (H : Subgroup G)

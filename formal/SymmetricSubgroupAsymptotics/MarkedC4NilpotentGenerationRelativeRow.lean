@@ -5,6 +5,7 @@ import Mathlib.GroupTheory.Nilpotent
 /-! Ordinary nilpotent-core generation with a bounded finite set constructs
 an actual fixed-container relative row. No marked bound is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.NilpotentGenerationRelative

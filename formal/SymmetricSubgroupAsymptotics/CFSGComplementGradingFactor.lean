@@ -1,4 +1,8 @@
-import Mathlib.Algebra.Group.Subgroup.Basic
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Basic
+
+@[expose] public section
 
 /-! A factorization is detected by two subgroups with trivial
 intersection. This will be applied to the strict and preserving blocks

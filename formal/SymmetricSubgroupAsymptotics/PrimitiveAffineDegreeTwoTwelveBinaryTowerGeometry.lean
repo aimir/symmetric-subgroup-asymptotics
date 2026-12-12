@@ -11,6 +11,7 @@ or top-cardinality certificate is required.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -48,7 +49,7 @@ theorem equivariant (g : T) (x : Fin 12) :
     (F.first.frame.symm ((g : Equiv.Perm (Fin 12)) (F.first.frame v))).1).1 = _
   rw [F.first.intertwine]
   simpa only [project, beta, MonoidHom.comp_apply, F.first.frame.symm_apply_apply,
-    F.second.frame.apply_symm_apply, MonoidHom.coe_rangeRestrict] using hsecond
+    F.second.frame.apply_symm_apply, MonoidHom.coe_rangeRestrict] using! hsecond
 
 def toTopGeometry {D : DegreeTwoPairTopFiniteInterface 12}
     (F : Tower D.top) (honto : Function.Surjective F.beta) : TopGeometry D where
@@ -123,7 +124,7 @@ theorem ofGenerators_beta_onto (cycle swap : ι)
   rw [map_mul, map_pow, map_pow]
   change (ofGenerators frame1 frame2 generators tops6 tops3 h1 h2).beta c ^ a.val *
     (ofGenerators frame1 frame2 generators tops6 tops3 h1 h2).beta t ^ b.val = s
-  simpa only [c, t, ofGenerators_beta_generator] using hab
+  simpa only [c, t, ofGenerators_beta_generator] using! hab
 
 end Generators
 end DegreeTwoTwelveBinaryTowerGeometry

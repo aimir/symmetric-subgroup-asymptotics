@@ -6,6 +6,9 @@ import Mathlib.GroupTheory.SpecificGroups.Cyclic
 Conjugation transports projection kernels; constant kernel partition forces
 one cubic line, otherwise four-point geometry supplies the two colors. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -36,7 +39,7 @@ theorem conjugate_mem_iff (h : C) (g : oddKernel C) (i : R) :
   · intro he
     have hc := congrArg (fun z => ((h : W (R := R) (I := R)).left ((h : W (R := R) (I := R)).right*i))⁻¹*z*
       (h : W (R := R) (I := R)).left ((h : W (R := R) (I := R)).right*i)) he
-    simpa [mul_assoc] using hc
+    simpa [mul_assoc] using! hc
   · intro he
     rw [he,mul_one,mul_inv_cancel]
 
@@ -100,7 +103,7 @@ theorem rankOne_card (hO : oddKernel C≠⊥)
     apply localLinear_joint C
     intro i
     have hi : g∈localKernel C i := (he i).symm ▸ hg
-    simpa only [map_one] using hi
+    simpa only [map_one] using! hi
   let f : oddKernel C → {p : Equiv.Perm (Fin 3) // p^3=1} :=
     fun g => ⟨toThree (localLinear C 1 g),by rw [← map_pow,local_cubic,map_one]⟩
   have hf : Function.Injective f := by

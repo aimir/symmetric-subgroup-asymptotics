@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckNegativeOrbitRootGroups
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSignedCommutation
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalWeylCollecting
-import Mathlib.GroupTheory.Subgroup.Centralizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckNegativeOrbitRootGroups
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSignedCommutation
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalWeylCollecting
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+
+@[expose] public section
 
 /-! Distinct folded simple labels commute across opposite signs in the
 SAME actual E6 root groups. This uses the original rational EF relation
 and its integral two-parameter transport, not a mod-p weight argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

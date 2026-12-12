@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.AbelianKernelOrdinaryGeneration
 ordinary generators above its actual block top. The actual odd-coordinate
 kernel classes, their transporter, and both actual quotient maps are kept. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneTwoClassOrdinaryGenerators

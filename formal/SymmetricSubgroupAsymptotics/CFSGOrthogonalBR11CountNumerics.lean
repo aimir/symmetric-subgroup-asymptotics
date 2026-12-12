@@ -1,9 +1,14 @@
-import Mathlib.Tactic.Linarith
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Tactic.Linarith
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Coarse q-element fibres already separate the common-neighbour
 counts. Exact projective cone cardinalities are unnecessary. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBR11CountNumerics
 
 theorem quartic_gap (q : ℕ) (hq : 3 ≤ q) : q * (q + 1) ^ 2 + 1 < q ^ 4 := by

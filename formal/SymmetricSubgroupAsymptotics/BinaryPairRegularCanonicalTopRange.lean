@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairFrameConjugateTop
 /-! Canonical reindexing of an outer pair frame keeps the same physical
 source while identifying its actual top with the six original rows. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 variable {X : Type} {U : Subgroup (Equiv.Perm X)}

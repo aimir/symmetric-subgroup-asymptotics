@@ -7,6 +7,7 @@ nonzero transitivity to the dual. The exact semidirect/inertia identity
 then bounds the affine class number by the classes of the SAME group
 and its SAME actual nonzero-vector stabilizer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

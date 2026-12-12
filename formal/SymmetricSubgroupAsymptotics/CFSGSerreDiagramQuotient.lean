@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreDiagramFree
-import Mathlib.LinearAlgebra.Quotient.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreDiagramFree
+public import Mathlib.LinearAlgebra.Quotient.Basic
+
+@[expose] public section
 
 /-! A Cartan-preserving diagram permutation acts on the actual rational
 Serre quotient, with its actual inverse and divided-power intertwining. -/
@@ -12,7 +16,7 @@ variable {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ) (p : Equiv.Perm (Fin n))
     (hA : ∀ i j, A (p i) (p j) = A i j)
 include hA
 
-private theorem ideal_le_rename_ker :
+theorem ideal_le_rename_ker :
     (CartanMatrix.Relations.toIdeal ℚ A).toSubmodule ≤
       LinearMap.ker (((quotientMap A).comp (freeRename p)).toLinearMap) := by
   intro x hx
@@ -50,6 +54,8 @@ def rationalEquiv : RationalLie A ≃ₗ⁅ℚ⁆ RationalLie A where
   left_inv := rationalMap_inverse_apply A p hA
   right_inv := by
     intro x
+    change rationalMap A p hA
+      (rationalMap A p.symm (preserves_symm A p hA) x) = x
     simpa only [Equiv.symm_symm] using
       rationalMap_inverse_apply A p.symm (preserves_symm A p hA) x
 

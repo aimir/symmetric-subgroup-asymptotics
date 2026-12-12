@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPolePolar
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedQuadraticShell
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPolePolar
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedQuadraticShell
+
+@[expose] public section
 
 /-! A normalized hyperbolic pair and a third nonzero singular vector
 have a common nonorthogonal singular vector whenever the third vector
 is orthogonal to at least one axis. The actual smaller norm-plane shell
 makes this valid in the nonsplit rank-two residual case and over F2. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDNormalizedHyperbolicBridge
@@ -41,8 +46,8 @@ theorem exists_bridge (n : ℕ) (q : CFSG.PrimePower) (t : fixedSpace (n + 1) q)
         intro he
         have hboth : a = 0 ∧ b = 0 := by
           rcases mul_eq_zero.mp hab with ha | hb
-          · exact ⟨ha, by simpa only [ha, zero_add] using he⟩
-          · exact ⟨by simpa only [hb, add_zero] using he, hb⟩
+          · exact ⟨ha, by simpa only [ha, zero_add] using! he⟩
+          · exact ⟨by simpa only [hb, add_zero] using! he, hb⟩
         apply ht
         apply (poleEquiv n q).injective
         have hcoord : poleEquiv n q t = 0 := by
@@ -50,7 +55,7 @@ theorem exists_bridge (n : ℕ) (q : CFSG.PrimePower) (t : fixedSpace (n + 1) q)
           rw [hboth.1, hboth.2, hz]
           rfl
         exact hcoord.trans (map_zero _).symm
-      simpa only [hz, map_zero, LinearMap.zero_apply, add_zero] using hsum
+      simpa only [hz, map_zero, LinearMap.zero_apply, add_zero] using! hsum
     · obtain ⟨z', hz', hB⟩ := exists_quadratic_polar_values n q z hz hzQ
         (-1) (1 - (a + b))
       refine ⟨z', hz', ?_⟩

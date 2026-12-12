@@ -7,6 +7,7 @@ import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 order divisor of the original finite group. Injectivity, image order,
 and whole-operator powers are unnecessary. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix BigOperators
 namespace SymmetricSubgroupAsymptotics.LinearRepresentationSelectedPrimePeriod
@@ -34,7 +35,7 @@ variable {G R : Type*} [Group G] [CommRing R] {n : ℕ}
     rw [map_pow]
   apply PrimePeriodSimpleQuotientIndex.prime_dvd_card_of_point_period p hp g v
   · exact (hpow p).trans hreturn
-  · have hone : g • v=linearEnd ρ g v := by simpa only [pow_one] using hpow 1
+  · have hone : g • v=linearEnd ρ g v := by simpa only [pow_one] using! hpow 1
     exact fun he => hmoved (hone.symm.trans he)
 
  theorem packed_vector_step (p n bits : ℕ)

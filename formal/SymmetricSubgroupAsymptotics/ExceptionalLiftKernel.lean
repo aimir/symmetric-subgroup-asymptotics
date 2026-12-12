@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.GaussianEstimates
-import SymmetricSubgroupAsymptotics.ElementaryParity
+module
+
+public import SymmetricSubgroupAsymptotics.GaussianEstimates
+public import SymmetricSubgroupAsymptotics.ElementaryParity
+
+@[expose] public section
 
 /-!
 # Uniform summation of the exceptional-lift incidence kernel

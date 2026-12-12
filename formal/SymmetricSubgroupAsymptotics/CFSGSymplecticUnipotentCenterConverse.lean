@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentHighestRoot
-import SymmetricSubgroupAsymptotics.CFSGSymplecticMixedRootWord
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentHighestRoot
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticMixedRootWord
+
+@[expose] public section
 
 /-! The converse to the literal two-parameter centre calculation.
 The highest short root is central precisely when its doubled
 parameter vanishes. Thus this includes the actual two-dimensional
 Sylow centre in characteristic two without importing recognition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent
@@ -33,7 +38,7 @@ theorem unipotent_second_vector (r : ℕ) (hr : 0 < r) (g : unipotent K (r + 1))
     · by_cases hik : i = k
       · subst i
         have hdiag := g.property.2 (Sum.inl k)
-        simpa [Matrix.col_apply, Pi.single_apply, k] using hdiag
+        simpa [Matrix.col_apply, Pi.single_apply, k] using! hdiag
       · have hi : k.val < i.val := by
           have hne0 : i.val ≠ 0 := fun h => hi0 (Fin.ext h)
           have hne1 : i.val ≠ 1 := fun h => hik (Fin.ext h)
@@ -41,9 +46,9 @@ theorem unipotent_second_vector (r : ℕ) (hr : 0 < r) (g : unipotent K (r + 1))
           omega
         have hflag : flagEquiv (r + 1) (Sum.inl k) < flagEquiv (r + 1) (Sum.inl i) := hi
         have hz := g.property.1 hflag
-        simpa [Matrix.col_apply, Pi.single_apply, hi0, hik, Ne.symm hi0, Ne.symm hik] using hz
+        simpa [Matrix.col_apply, Pi.single_apply, hi0, hik, Ne.symm hi0, Ne.symm hik] using! hz
   | inr i =>
-    simpa [Matrix.col_apply, Pi.single_apply] using
+    simpa [Matrix.col_apply, Pi.single_apply] using!
       unipotent_lower_left_zero K (r + 1) g i k
 
 def highestShortInU (r : ℕ) (hr : 0 < r) (b : K) : unipotent K (r + 1) :=

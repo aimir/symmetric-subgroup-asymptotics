@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarAutomorphismCoefficients
-import SymmetricSubgroupAsymptotics.CFSGTwistedAQuadraticTrace
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarAutomorphismCoefficients
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAQuadraticTrace
+
+@[expose] public section
 
 /-! Actual scalar-centroid installation for the ORIGINAL automorphism
 stabilizer of a singular two-plane. Every fixed scalar is transported
@@ -7,6 +11,7 @@ to one common fixed scalar on the entire Hermitian star, using actual
 point-root covariance. This includes q=2 and ranks three and four;
 fixed-field linearity is a conclusion to be reconstructed, not an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -22,7 +27,7 @@ private theorem inverse_map_of_map_eq {A : Type*} [AddGroup A]
     rw [← he] at hy
     obtain ⟨z, hz, rfl⟩ := hy
     change E.symm (E z) ∈ L
-    simpa only [AddEquiv.symm_apply_apply] using hz
+    simpa only [AddEquiv.symm_apply_apply] using! hz
   · intro hx
     refine ⟨E x, ?_, E.symm_apply_apply x⟩
     rw [← he]

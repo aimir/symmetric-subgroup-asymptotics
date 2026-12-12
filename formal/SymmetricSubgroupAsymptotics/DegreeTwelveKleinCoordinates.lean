@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.DegreeTwelveNineTranslations
+module
+
+public import SymmetricSubgroupAsymptotics.DegreeTwelveNineTranslations
+
+@[expose] public section
 
 /-!
 # Klein-character coordinates of the degree-twelve binary core
@@ -15,6 +19,7 @@ are checked by kernel computation.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4NormTwo
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCartanDiagramRoots
-import SymmetricSubgroupAsymptotics.CFSGSerreConcreteDiagrams
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4NormTwo
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCartanDiagramRoots
+public import SymmetricSubgroupAsymptotics.CFSGSerreConcreteDiagrams
+
+@[expose] public section
 
 /-! Literal positive D4 triality root orbits. Each displayed vector is
 proved norm two and positive. The three triples are orthogonal and are
 cycled by the actual Cartan permutation; the three long roots are fixed.
 Exhaustiveness of this list is a separate subsequent theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityD4PositiveRootOrbits

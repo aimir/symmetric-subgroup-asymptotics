@@ -1,10 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreSquareZeroMatrixOperators
-import SymmetricSubgroupAsymptotics.CFSGSquareZeroConjugation
-import SymmetricSubgroupAsymptotics.CFSGSerreImageRepresentation
-import SymmetricSubgroupAsymptotics.CFSGSerreModelRootGeneration
-import SymmetricSubgroupAsymptotics.CFSGInvariantSubmoduleAction
-import SymmetricSubgroupAsymptotics.CFSGAlgebraConjugationAction
-import SymmetricSubgroupAsymptotics.CFSGGeneratedActionRange
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreSquareZeroMatrixOperators
+public import SymmetricSubgroupAsymptotics.CFSGSquareZeroConjugation
+public import SymmetricSubgroupAsymptotics.CFSGSerreImageRepresentation
+public import SymmetricSubgroupAsymptotics.CFSGSerreModelRootGeneration
+public import SymmetricSubgroupAsymptotics.CFSGInvariantSubmoduleAction
+public import SymmetricSubgroupAsymptotics.CFSGAlgebraConjugationAction
+public import SymmetricSubgroupAsymptotics.CFSGGeneratedActionRange
+
+@[expose] public section
 
 /-! Shared original-Serre-image and literal elementary-root actions.
 They have exactly the same range on the same integral tensor image. -/
@@ -101,7 +105,7 @@ theorem elementaryGroup_le_imageStabilizer :
         ((U neg i t)⁻¹) y∈(baseChange D K).range := by
       rw [root_inv D K U hU hUi]
       exact root_preserves_image D K U hU hUi neg i (-t) y hy
-    simpa only [map_inv] using hh
+    simpa only [map_inv,LinearEquiv.coe_inv] using hh
 
 def elementaryToImageStabilizer : elementaryGroup K U→*stabilizer (baseChange D K).range where
   toFun u := ⟨CFSGAlgebraConjugationAction.action K (Matrix I I K) u.val,

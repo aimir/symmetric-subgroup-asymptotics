@@ -11,6 +11,7 @@ rank-two theorem for every proper ternary section.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 noncomputable section
 open scoped Classical
@@ -100,7 +101,7 @@ noncomputable def degreeThreeFourBlockReindexedSubrepresentationStable
       W.apply_mem_toSubmodule q x.2⟩
   refine ⟨z, ?_⟩
   simpa only [C, e, A, q, z,
-    degreeThreeFourBlockReindexedSubrepresentationMap] using
+    degreeThreeFourBlockReindexedSubrepresentationMap] using!
       A.diagonal_action k x.1
 
 /-- Restrict one quotient-representation automorphism to an invariant
@@ -168,7 +169,7 @@ theorem degreeThreeFourBlockReindexedSubrepresentationAction_zero_iff
     block P hr hs hcomponent q (idx.symm i)
   have htop' : C.frame.top (C.sourceEquiv q) i =
       idx ((ambientEmbedding block a).right • idx.symm i) := by
-    simpa only [q, C, idx, idx.apply_symm_apply] using htop
+    simpa only [q, C, idx, idx.apply_symm_apply] using! htop
   have hv : v.1.1 (idx.symm i) = x.1 i := by
     have h := degreeThreeFourBlockReindexedSubrepresentationEquiv_apply
       block P hs W v i
@@ -192,7 +193,7 @@ theorem degreeThreeFourBlockReindexedSubrepresentationAction_zero_iff
       idx.symm_apply_apply]
     change (((QuotientRep block P) q v.1).1
         ((ambientEmbedding block a).right • idx.symm i)) = _
-    simpa only [q, L] using htransport
+    simpa only [q, L] using! htransport
   rw [hcoordinate, hv]
   constructor
   · intro hzero
@@ -200,7 +201,7 @@ theorem degreeThreeFourBlockReindexedSubrepresentationAction_zero_iff
       (localMap block P
         ((ambientEmbedding block a).left
           ((ambientEmbedding block a).right • idx.symm i)))).injective
-    simpa only [map_zero] using hzero
+    simpa only [map_zero] using! hzero
   · intro hzero
     rw [hzero, map_zero]
 
@@ -289,7 +290,7 @@ theorem degreeThreeFourBlockTwoSign_subrepresentation_components_equidimensional
   rw [← moduleEncode_finrank_eq_scalarized scalar stableK e a,
     ← moduleEncode_finrank_eq_scalarized scalar stableK e b]
   simpa only [stableK,
-    degreeThreeFourBlockReindexedSubrepresentationStable, K] using hmodule
+    degreeThreeFourBlockReindexedSubrepresentationStable, K] using! hmodule
 
 /-- Every invariant subrepresentation of the literal two-sign translation
 module has even rank. -/
@@ -344,7 +345,7 @@ theorem degreeThreeFourBlockTwoSignSectionNormalSpace_finrank_even
   have h := degreeThreeFourBlockTwoSign_subrepresentation_finrank_even
     block P hr hs hcomponent htwo W
   simpa only [W, OriginalKernelModuleChart.normalSubrepresentation,
-    degreeThreeFourBlockTwoSignSectionNormalSpace, pi, rho, chart] using h
+    degreeThreeFourBlockTwoSignSectionNormalSpace, pi, rho, chart] using! h
 
 /-- Every proper retained two-sign ternary section has rank exactly two. -/
 theorem degreeThreeFourBlockTwoSignSectionModule_finrank_eq_two

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryPairCertificateCapacity
-import SymmetricSubgroupAsymptotics.FusionCentralPrefix
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairCertificateCapacity
+public import SymmetricSubgroupAsymptotics.FusionCentralPrefix
+
+@[expose] public section
 
 /-! The actual quotient tower attached to a literal physical pair certificate.
 The first quotient starts on U/N and kills exactly the image of its retained

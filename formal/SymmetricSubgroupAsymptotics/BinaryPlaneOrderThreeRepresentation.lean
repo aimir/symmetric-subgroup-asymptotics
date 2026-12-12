@@ -29,6 +29,7 @@ on the six-element matrix model and transported to arbitrary binary planes.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 set_option maxHeartbeats 2000000
 noncomputable section
@@ -114,17 +115,17 @@ private theorem binaryPlane_orderThree_conjugate :
     intro h
     apply hAne
     apply e.symm.injective
-    simpa using h
+    simpa using! h
   have hBne' : e.symm B ≠ 1 := by
     intro h
     apply hBne
     apply e.symm.injective
-    simpa using h
+    simpa using! h
   obtain ⟨C, hC⟩ := binaryMatrix_orderThree_conjugate
     (e.symm A) (e.symm B) hA' hAne' hB' hBne'
   refine ⟨e C, ?_⟩
   apply e.symm.injective
-  simpa only [map_mul, e.symm_apply_apply] using hC
+  simpa only [map_mul, e.symm_apply_apply] using! hC
 
 /-- Two faithful actions of the same order-three group on two-dimensional
 binary spaces are linearly equivalent as representations. -/
@@ -166,8 +167,8 @@ noncomputable def binaryPlaneRepresentationEquiv_of_card_three
         representationGeneralLinear rho h := by
       apply (LinearMap.GeneralLinearGroup.congrLinearEquiv eV).injective
       simpa only [phi, coordinateGeneralLinearRepresentation,
-        MonoidHom.comp_apply] using hgh
-    simpa only [representationGeneralLinear] using congrArg Units.val hunits
+        MonoidHom.comp_apply] using! hgh
+    simpa only [representationGeneralLinear] using! congrArg Units.val hunits
   have hpsi_injective : Function.Injective psi := by
     intro g h hgh
     apply hsigma
@@ -175,8 +176,8 @@ noncomputable def binaryPlaneRepresentationEquiv_of_card_three
         representationGeneralLinear sigma h := by
       apply (LinearMap.GeneralLinearGroup.congrLinearEquiv eW).injective
       simpa only [psi, coordinateGeneralLinearRepresentation,
-        MonoidHom.comp_apply] using hgh
-    simpa only [representationGeneralLinear] using congrArg Units.val hunits
+        MonoidHom.comp_apply] using! hgh
+    simpa only [representationGeneralLinear] using! congrArg Units.val hunits
   have hphi_three : phi a ^ 3 = 1 := by
     rw [← map_pow, ← ha, pow_orderOf_eq_one, map_one]
   have hpsi_three : psi a ^ 3 = 1 := by
@@ -212,7 +213,7 @@ noncomputable def binaryPlaneRepresentationEquiv_of_card_three
       eW (sigma a (eW.symm (C.toLinearEquiv (eV v)))) at hCv
     apply eW.injective
     simpa only [e, LinearEquiv.trans_apply,
-      LinearEquiv.apply_symm_apply] using hCv
+      LinearEquiv.apply_symm_apply] using! hCv
   have hgenerates :
       Subgroup.closure (Set.range (fun _ : Unit ↦ a)) = ⊤ := by
     have hrange : Set.range (fun _ : Unit ↦ a) = {a} := by
@@ -261,7 +262,7 @@ theorem binaryPlaneGL_automorphism_inner :
     simp only [β, MulEquiv.trans_apply, e.apply_symm_apply]
   have hCA := hC (e.symm A)
   rw [hβ] at hCA
-  simpa only [map_mul, e.symm_apply_apply] using hCA
+  simpa only [map_mul, e.symm_apply_apply] using! hCA
 
 /-- Two faithful actions of the same order-six group on two-dimensional
 binary spaces are linearly equivalent as representations. -/
@@ -294,8 +295,8 @@ noncomputable def binaryPlaneRepresentationEquiv_of_card_six
         representationGeneralLinear rho h := by
       apply (LinearMap.GeneralLinearGroup.congrLinearEquiv eV).injective
       simpa only [phi, coordinateGeneralLinearRepresentation,
-        MonoidHom.comp_apply] using hgh
-    simpa only [representationGeneralLinear] using congrArg Units.val hunits
+        MonoidHom.comp_apply] using! hgh
+    simpa only [representationGeneralLinear] using! congrArg Units.val hunits
   have hpsi_injective : Function.Injective psi := by
     intro g h hgh
     apply hsigma
@@ -303,8 +304,8 @@ noncomputable def binaryPlaneRepresentationEquiv_of_card_six
         representationGeneralLinear sigma h := by
       apply (LinearMap.GeneralLinearGroup.congrLinearEquiv eW).injective
       simpa only [psi, coordinateGeneralLinearRepresentation,
-        MonoidHom.comp_apply] using hgh
-    simpa only [representationGeneralLinear] using congrArg Units.val hunits
+        MonoidHom.comp_apply] using! hgh
+    simpa only [representationGeneralLinear] using! congrArg Units.val hunits
   have hphi_surjective : Function.Surjective phi := by
     letI := Fintype.ofFinite G
     let e := Matrix.GeneralLinearGroup.toLin (n := Fin 2) (R := ZMod 2)
@@ -353,7 +354,7 @@ noncomputable def binaryPlaneRepresentationEquiv_of_card_six
       eW (sigma g (eW.symm (C.toLinearEquiv (eV v)))) at hCgv
     apply eW.injective
     simpa only [e, LinearEquiv.trans_apply,
-      LinearEquiv.apply_symm_apply] using hCgv
+      LinearEquiv.apply_symm_apply] using! hCgv
   exact Representation.Equiv.mk e
     (fun g ↦ LinearMap.ext (hintertwines g))
 

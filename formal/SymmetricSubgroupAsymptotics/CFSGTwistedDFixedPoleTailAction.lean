@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPoleShear
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeTailEmbedding
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedQuadraticAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPoleShear
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeTailEmbedding
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedQuadraticAction
+
+@[expose] public section
 
 /-! The actual all-rank relative tail embedding acts on literal fixed
 pole coordinates by the SAME fixed-field natural tail action. Hence it
 intertwines the full shears without a new form-recognition hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

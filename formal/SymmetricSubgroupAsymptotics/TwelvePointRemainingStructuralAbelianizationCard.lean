@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.OriginalRetainedTopQuotientEquiv
 share one order budget. This retains nonsplit extensions and avoids an
 assumption about extending scalar characters across a central subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TwelvePointRemainingStructural
 local instance abelianizationCard_binaryPrimeFact : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
@@ -46,7 +47,7 @@ theorem abelianization_card_le_elementary_kernel_coinvariants
     obtain ⟨k,rfl⟩ := normalChainMap_surjective D K x
     exact ⟨QuotientGroup.mk' _ k,rfl⟩
   have hH : Nat.card H ≤ 2 ^ Module.finrank (ZMod 2) (primeRelativeCharacters 2 K) := by
-    simpa only [primeRelativeRadical_quotient_card] using Nat.card_le_card_of_surjective u hu
+    simpa only [primeRelativeRadical_quotient_card] using! Nat.card_le_card_of_surjective u hu
   let e := QuotientGroup.quotientKerEquivOfSurjective beta hbeta
   have htop : (D.map (QuotientGroup.mk' K)).map e.toMonoidHom = commutator B := by
     rw [Subgroup.map_map]

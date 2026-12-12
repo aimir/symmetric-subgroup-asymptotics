@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
-import Mathlib.GroupTheory.GroupAction.MultipleTransitivity
-import Mathlib.GroupTheory.GroupAction.ConjAct
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+public import Mathlib.GroupTheory.GroupAction.MultipleTransitivity
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! Actual permutation-induced automorphisms of A_n. Conjugation by S_n
 is injective; its map to the literal outer-automorphism quotient has kernel
@@ -11,6 +15,7 @@ index of this conjugation image in Aut(A_n). This identity retains the
 possible exceptional degree-six overgroup; it does not assert that all
 automorphisms are permutation-induced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -27,7 +32,7 @@ inside the full symmetric group. -/
 theorem commuting_permutation_eq_one (n : ℕ) (hn : 5≤n)
     (g : Equiv.Perm (Fin n)) (hcomm : ∀ h : A n,g*h.val=h.val*g) : g=1 := by
   letI : MulAction.IsMultiplyPretransitive (A n) (Fin n) (n-2) := by
-    simpa only [Nat.card_fin] using alternatingGroup.isMultiplyPretransitive (Fin n)
+    simpa only [Nat.card_fin] using! alternatingGroup.isMultiplyPretransitive (Fin n)
   letI : MulAction.IsMultiplyPretransitive (A n) (Fin n) 2 :=
     MulAction.isMultiplyPretransitive_of_le (by omega : 2≤n-2) (by simp only [Nat.card_fin];omega)
   apply Equiv.ext
@@ -39,7 +44,7 @@ theorem commuting_permutation_eq_one (n : ℕ) (hn : 5≤n)
     omega
   obtain ⟨b,hb⟩ := Finset.card_pos.mp hbcard
   have hba : b≠a ∧ b≠g a := by
-    simpa only [Finset.mem_compl,Finset.mem_insert,Finset.mem_singleton,not_or] using hb
+    simpa only [Finset.mem_compl,Finset.mem_insert,Finset.mem_singleton,not_or] using! hb
   obtain ⟨h,hha,hhga⟩ := (MulAction.is_two_pretransitive_iff.mp
     (inferInstance : MulAction.IsMultiplyPretransitive (A n) (Fin n) 2)) (Ne.symm hga) hba.1.symm
   change h.val a=a at hha
@@ -61,7 +66,7 @@ theorem permutationConjugation_injective (n : ℕ) (hn : 5≤n) :
   have hp := congrArg (fun a : A n => a.val) he
   change g*h.val*g⁻¹=h.val at hp
   have hm := congrArg (fun p : Equiv.Perm (Fin n) => p*g) hp
-  simpa only [mul_assoc,inv_mul_cancel,mul_one] using hm
+  simpa only [mul_assoc,inv_mul_cancel,mul_one] using! hm
 
 /-- The actual inner automorphisms lie in the actual permutation-induced
 image, with the original element as their point-permutation witness. -/

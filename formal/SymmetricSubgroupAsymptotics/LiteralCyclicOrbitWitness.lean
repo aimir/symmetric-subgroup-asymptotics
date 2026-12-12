@@ -10,6 +10,7 @@ the finite certificate consists of one displayed equality per point.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

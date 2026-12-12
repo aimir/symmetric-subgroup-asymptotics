@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalizerEnvelope
-import SymmetricSubgroupAsymptotics.CFSGGradedDiagonalOppositeIntersection
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOppositeIntersection
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeight
-import SymmetricSubgroupAsymptotics.CFSGCentralTwistedProductCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalizerEnvelope
+public import SymmetricSubgroupAsymptotics.CFSGGradedDiagonalOppositeIntersection
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOppositeIntersection
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeight
+public import SymmetricSubgroupAsymptotics.CFSGCentralTwistedProductCoordinates
+
+@[expose] public section
 
 /-! The actual coordinate normalizer envelope meets the opposite
 unipotent group trivially, has unique positive/diagonal factors, and

@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryTransitiveAbelianizationQuarterPlusTwo
 abelianization order budget, so its full abelianization is elementary.
 This statement requires neither a zero outer model nor carry choices. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
@@ -19,6 +22,6 @@ theorem binary_degree_thirty_two_rank_ten_abelianization_exponent
   have hc := twoGroup_transitive_abelianization_card_le_quarter_add_two U hU
   rw [hdegree] at hc
   norm_num at hc
-  simpa only [hrank] using hc
+  simpa only [hrank] using! hc
 
 end SymmetricSubgroupAsymptotics

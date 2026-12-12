@@ -7,6 +7,7 @@ profile's block top. The fixed canonical catalogue is the sole published
 classification input. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 

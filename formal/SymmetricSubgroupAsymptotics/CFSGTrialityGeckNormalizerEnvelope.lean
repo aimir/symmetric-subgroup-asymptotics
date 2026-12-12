@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootLineNormalizers
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckAmbientPositiveSylow
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalizerSoluble
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOppositeNormalizerIntersection
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootLineNormalizers
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckAmbientPositiveSylow
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalizerSoluble
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOppositeNormalizerIntersection
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootIntersection
+
+@[expose] public section
 
 /-! The actual positive normalizer in the elementary D4 image factors
 as U times the simultaneous normalizer of U and V. The second factor
 is diagonal. This envelope may exceed the literal generated torus. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

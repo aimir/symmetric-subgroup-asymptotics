@@ -1,12 +1,17 @@
-import Mathlib.RepresentationTheory.Invariants
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.RepresentationTheory.Invariants
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Fixed vectors retain exactness at the first two terms of an actual
 sequence of intertwining maps. The dimension bound does not assume that
 the last map is onto, that invariant vectors lift through it, or that the
 source group is finite. No averaging or semisimplicity is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.RepresentationFixedExact

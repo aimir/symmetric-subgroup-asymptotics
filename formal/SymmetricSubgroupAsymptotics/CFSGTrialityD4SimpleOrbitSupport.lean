@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSimpleOrbitFlags
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOrthogonalRootSupport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSimpleOrbitFlags
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOrthogonalRootSupport
+
+@[expose] public section
 
 /-! A positive original D4 root on which one of the two relative
 complement functionals vanishes is a simple root in that orbit. The
 proof uses nonnegative coordinates and the generic orthogonal-support
 theorem, not a positive-root census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityD4SimpleOrbitSupport
@@ -46,7 +51,7 @@ theorem orbitHeight_zero_supported (a : Bool) (x : Fin 4 → ℤ)
     · exact hx i
   have hs := (Finset.sum_eq_zero_iff_of_nonneg hnonneg).mp hz
   intro i hi
-  simpa only [if_neg hi] using hs i (Finset.mem_univ i)
+  simpa only [if_neg hi] using! hs i (Finset.mem_univ i)
 
 theorem orbitWord_orthogonal (a : Bool) (i : Fin 4) (hi : i ∈ orbitWord a)
     (j : Fin 4) (hj : j ∈ orbitWord a) (hij : i ≠ j) : A j i = 0 := by

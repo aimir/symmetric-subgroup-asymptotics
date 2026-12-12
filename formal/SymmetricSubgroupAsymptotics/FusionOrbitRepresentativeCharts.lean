@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FusionActualOrbitCharts
-import SymmetricSubgroupAsymptotics.BinaryTransitiveActionClasses
+module
+
+public import SymmetricSubgroupAsymptotics.FusionActualOrbitCharts
+public import SymmetricSubgroupAsymptotics.BinaryTransitiveActionClasses
+
+@[expose] public section
 
 /-!
 # Original orbit charts at a chosen action representative
@@ -11,6 +15,7 @@ classes, rather than all conjugating charts, index the resulting cover.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Pointwise
 

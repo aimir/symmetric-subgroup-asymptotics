@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryS16JointCertifiedWord
-import SymmetricSubgroupAsymptotics.BinaryS16ResidualPartition
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryS16JointCertifiedWord
+public import SymmetricSubgroupAsymptotics.BinaryS16ResidualPartition
+
+@[expose] public section
 
 /-!
 # Direct unmarked S16 residual partition
@@ -10,6 +14,7 @@ profile, and no orbit or route marking, is used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationInitialElements
-import SymmetricSubgroupAsymptotics.CFSGDiagonalUnitRootAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationInitialElements
+public import SymmetricSubgroupAsymptotics.CFSGDiagonalUnitRootAction
+
+@[expose] public section
 
 /-! Exact diagonal action on the initial B roots. The quadratic short
 root uses weight l on its linear term and l² on its quadratic term;
 the proof is on actual units and never discards the middle coordinate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationDiagonalAction
@@ -32,7 +37,7 @@ private theorem quadratic_line_conjugation {I : Type*} [Fintype I] [DecidableEq 
     simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
     ring
   have hh := congrArg (fun Z : (Matrix I I K)ˣ => Z * T⁻¹) hm
-  simpa only [mul_assoc, mul_inv_cancel, mul_one] using hh
+  simpa only [mul_assoc, mul_inv_cancel, mul_one] using! hh
 
 theorem alpha_diagonal_conjugation (s : ℕ) (T : (Mat K (s + 3))ˣ)
     (d : Index (s + 3) → K) (hT : (T : Mat K (s + 3)) = Matrix.diagonal d) (l a : K)

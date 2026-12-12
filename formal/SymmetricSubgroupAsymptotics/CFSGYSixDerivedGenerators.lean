@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGYArmProductGeneration
-import SymmetricSubgroupAsymptotics.DerivedInvolutionCosetOrdinaryGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGYArmProductGeneration
+public import SymmetricSubgroupAsymptotics.DerivedInvolutionCosetOrdinaryGenerators
+
+@[expose] public section
 
 /-! SIX ordinary generators for the ACTUAL derived subgroup of any original
 Y group and its FULL centre quotient. The three displayed arm products
@@ -9,15 +13,16 @@ Together with the original central involution they generate the full Y
 group. The involutory Schreier family therefore has six elements.
 No finite/order/simple/model callback or abstract head premise is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGYSixDerivedGenerators
 open CFSG.Models.YGroups CFSGGeneration CFSGReduction CFSGYArmProductGeneration
 
-private abbrev centralGenerator (arms : Arms) : CFSG.Models.YGroups.Group arms :=
+abbrev centralGenerator (arms : Arms) : CFSG.Models.YGroups.Group arms :=
   PresentedGroup.of (rels := relations arms) none
 
-private theorem abelianization_arm_product (arms : Arms) (i : Fin 3) :
+theorem abelianization_arm_product (arms : Arms) (i : Fin 3) :
     Abelianization.of (armProduct arms i) =
       (Abelianization.of (centralGenerator arms))^(arms.length i) := by
   rw [armProduct,armList,map_list_prod,List.map_ofFn]
@@ -51,7 +56,7 @@ theorem normalized_generators_generate (arms : Arms) :
     have hh := H.mul_mem hg (H.inv_mem (H.pow_mem hr (arms.length i)))
     change (armProduct arms i*(centralGenerator arms)^(arms.length i))*
       ((centralGenerator arms)^(arms.length i))⁻¹ ∈ H at hh
-    simpa only [mul_inv_cancel_right] using hh
+    simpa only [mul_inv_cancel_right] using! hh
   apply top_unique
   rw [← fourGenerators_generate arms]
   apply (Subgroup.closure_le _).mpr
@@ -67,7 +72,7 @@ theorem exists_derived_generating_finset (arms : Arms) :
   obtain ⟨S,hS,hcard⟩ := DerivedInvolutionCosetOrdinaryGenerators.exists_generating_finset
     (derivedArmProduct arms) (centralGenerator arms) (normalized_generators_generate arms)
     (y_generator_sq arms none)
-  exact ⟨S,hS,by simpa only [Nat.card_fin] using hcard⟩
+  exact ⟨S,hS,by simpa only [Nat.card_fin] using! hcard⟩
 
 theorem derived_genRank_le_six (arms : Arms) :
     MarkedC4.genRank (commutator (CFSG.Models.YGroups.Group arms)) ≤ 6 := by

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.ElementaryClassical
-import SymmetricSubgroupAsymptotics.SaddleEstimates
+module
+
+public import SymmetricSubgroupAsymptotics.ElementaryClassical
+public import SymmetricSubgroupAsymptotics.SaddleEstimates
+
+@[expose] public section
 
 /-!
 # Exact residue normalization and the parity shift
@@ -68,6 +72,8 @@ theorem log_residueConstant (n : ℕ) :
   interval_cases h : n % 4 <;>
     simp (disch := positivity) [residueConstant, gaussianKappa, he, hh, h,
       Real.log_mul, Real.log_div, Real.log_rpow] <;> ring_nf <;> simp_all
+  all_goals
+    simp (disch := positivity) [Real.log_mul, Real.log_inv, Real.log_rpow, Real.log_exp] <;> ring
 
 /-- Exact logarithmic form of the elementary benchmark, before the parity
 shift from the rank scale is estimated. -/

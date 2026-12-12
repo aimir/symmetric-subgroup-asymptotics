@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCyclicFourSquareObstruction
-import SymmetricSubgroupAsymptotics.BinaryRankSums
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCyclicFourSquareObstruction
+public import SymmetricSubgroupAsymptotics.BinaryRankSums
+
+@[expose] public section
 
 /-! Exact two-column counting for the original group C4^a × C2^r.
 The first partition is by its actual mod-two image. Only after the
@@ -7,6 +11,7 @@ square obstruction and every fibre count are proved are images grouped
 by dimension. No Hall formula or subgroup-count estimate is assumed.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinarySmallClassBaseReduction
-import SymmetricSubgroupAsymptotics.BinaryMenuSmallCoverage
-import SymmetricSubgroupAsymptotics.FinitePermutationConjugacyCover
+module
+
+public import SymmetricSubgroupAsymptotics.BinarySmallClassBaseReduction
+public import SymmetricSubgroupAsymptotics.BinaryMenuSmallCoverage
+public import SymmetricSubgroupAsymptotics.FinitePermutationConjugacyCover
+
+@[expose] public section
 
 /-! Actual degree-two and degree-four class bases. Complete original-action
 coverage is supplied by the small finite registry. The sole nonabelian row
@@ -9,6 +13,7 @@ rows, verified on the original four points. Degree eight remains separate.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 

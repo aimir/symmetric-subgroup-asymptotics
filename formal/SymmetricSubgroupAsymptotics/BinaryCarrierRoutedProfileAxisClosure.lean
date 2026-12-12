@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierRoutedWordClosure
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRoutedWordClosure
+
+@[expose] public section
 
 /-!
 # Routed exact-axis closure for arbitrary physical action profiles
@@ -12,6 +16,7 @@ already be colours of the completed mixture alphabet.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

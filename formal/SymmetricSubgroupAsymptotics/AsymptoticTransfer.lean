@@ -1,4 +1,9 @@
-import SymmetricSubgroupAsymptotics.Foundations
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import SymmetricSubgroupAsymptotics.Foundations
+
+@[expose] public section
 
 /-!
 # Transfer from the exact benchmark to the analytic benchmarks
@@ -82,9 +87,10 @@ theorem firstCorrection_tendsto_zero : Tendsto firstCorrection atTop (nhds 0) :=
     Tendsto.const_mul_atTop (by norm_num) tendsto_natCast_atTop_atTop
   have hden : Tendsto (fun n : ℕ => (48 * (n : ℝ)) ^ (1 / 4 : ℝ)) atTop atTop :=
     (tendsto_rpow_atTop (by norm_num : (0 : ℝ) < 1 / 4)).comp hbase
-  simpa only [firstCorrection, div_eq_mul_inv] using
-    bdd_le_mul_tendsto_zero' 4 (Eventually.of_forall firstCorrection_numerator_bound)
-      hden.inv_tendsto_atTop
+  convert bdd_le_mul_tendsto_zero' 4
+    (Eventually.of_forall firstCorrection_numerator_bound) hden.inv_tendsto_atTop using 1
+  funext n
+  simp only [firstCorrection, div_eq_mul_inv, Pi.inv_apply]
 
 /-- Algebraic transfer with a bounded correction. The first estimate is
 measured relative to the nonzero intermediate benchmark `L`. -/

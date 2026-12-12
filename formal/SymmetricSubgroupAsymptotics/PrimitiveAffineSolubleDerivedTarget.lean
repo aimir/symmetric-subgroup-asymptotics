@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineProfileStructure
-import SymmetricSubgroupAsymptotics.Non2PreE7AffineModel
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineProfileStructure
+public import SymmetricSubgroupAsymptotics.Non2PreE7AffineModel
+
+@[expose] public section
 
 /-!
 # Soluble primitive affine groups as derived cyclic targets
@@ -12,6 +16,7 @@ the elementary-abelian regular subgroup supplies the separating character.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative commutatorElement
 
@@ -25,7 +30,7 @@ structure SolubleDerivedLength (G : Type) [Group G] where
 
 namespace SolubleDerivedLength
 
-theorem nonempty (G : Type) [Group G] [IsSolvable G] (hG : Nontrivial G) :
+theorem nonempty (G : Type) [Group G] [Group.IsSolvable G] (hG : Nontrivial G) :
     Nonempty (SolubleDerivedLength G) := by
   classical
   letI : Nontrivial G := hG
@@ -35,7 +40,7 @@ theorem nonempty (G : Type) [Group G] [IsSolvable G] (hG : Nontrivial G) :
   have hn0 : n ≠ 0 := by
     intro h0
     have : derivedSeries G 0 = ⊥ := h0 ▸ hn
-    simpa [derivedSeries_zero] using this
+    simpa [derivedSeries_zero] using! this
   refine ⟨⟨n - 1, ?_, ?_⟩⟩
   · rw [Nat.sub_add_cancel (Nat.pos_of_ne_zero hn0)]
     exact hn
@@ -78,7 +83,7 @@ theorem complementProjection_ker (x : Ω) :
     have hz : z = SemidirectProduct.inl z.left := by
       apply SemidirectProduct.ext
       · simp
-      · simpa [z] using hr
+      · simpa [z] using! hr
     have hvalue : g = (z.left : L) := by
       calc
         g = P.semidirectEquiv x z := by simp [z]
@@ -173,7 +178,7 @@ theorem derived_eq_translation
     have hyker : y ∈ π.ker := by
       rw [MonoidHom.mem_ker]
       exact Subgroup.mem_bot.mp hm
-    simpa [π, P.complementProjection_ker x] using hyker
+    simpa [π, P.complementProjection_ker x] using! hyker
   · have hcomm : ∀ k, k ≤ D.t → ⁅derivedSeries L k, P.V⁆ ≠ ⊥ := by
       intro k hk
       obtain ⟨r, hrt, hr⟩ := SolubleDerivedLength.exists_ne_one D
@@ -215,7 +220,7 @@ structure ElementaryChart
   equiv : P.V ≃* Multiplicative V
 
 attribute [instance]
-  ElementaryChart.primeFact ElementaryChart.addCommGroup ElementaryChart.module
+  ElementaryChart.addCommGroup ElementaryChart.module
   ElementaryChart.finiteDimensional ElementaryChart.nontrivial
 
 theorem elementaryChart_nonempty
@@ -286,7 +291,7 @@ theorem character_ne_one : character P C ≠ 1 := by
       (Multiplicative.toAdd (standardEquiv P C v) ⟨0, d_pos P C⟩) = 1 at hv
   have hz : z ⟨0, d_pos P C⟩ = 1 := Pi.single_eq_same _ _
   have h10 : (1 : ZMod P.p) = 0 :=
-    Multiplicative.ofAdd.injective (by simpa [v, z] using hv)
+    Multiplicative.ofAdd.injective (by simpa [v, z] using! hv)
   exact one_ne_zero h10
 
 end ElementaryChart

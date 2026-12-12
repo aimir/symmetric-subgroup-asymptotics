@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalSingletonA2
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSignedRootRigidity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalSingletonA2
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSignedRootRigidity
+
+@[expose] public section
 
 /-! A pair-preserving automorphism of the ORIGINAL twisted E6 group acts
 on both positive singleton simple-root charts by one field automorphism of
 the actual fixed coefficient subfield. The third A2 line is recovered from the
 proved coefficient-one commutator, rather than assumed invariant. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalSingletonField
@@ -28,7 +33,7 @@ theorem singleton_ranges_fixed (q : CFSG.PrimePower)
     (singletonOriginalHom q false j).range.map f.toMonoidHom=(singletonOriginalHom q false j).range := by
   have hh := original_pair_stabilizer_fixes_signed_roots q f hU hV false (singletonOrbit j)
   change (originalOrbitRoot q (singletonOrbit j)).map f.toMonoidHom=originalOrbitRoot q (singletonOrbit j) at hh
-  simpa only [originalOrbitRoot_singleton] using hh
+  simpa only [originalOrbitRoot_singleton] using! hh
 
 theorem singleton_parameters_common_field (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.TwistedE6 q)] (f : MulAut (CFSG.Models.TwistedE6 q))

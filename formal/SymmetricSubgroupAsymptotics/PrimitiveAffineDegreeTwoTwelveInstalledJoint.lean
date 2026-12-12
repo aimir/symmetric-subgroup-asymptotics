@@ -72,6 +72,7 @@ unproved fields, always at the original catalogue's exact stored capacities.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -292,7 +293,7 @@ noncomputable def socleFamily (D : RemainingData) (j : Fin 301)
   by_cases hchart249 : j = 249
   · subst j; exact DegreeTwoTwelveSecondPairChartFinitePackages.row250.topSocle
   apply D.socle j ?_ hbranch
-  simpa only [installedSocles, Finset.mem_insert, Finset.mem_singleton, not_or] using
+  simpa only [installedSocles, Finset.mem_insert, Finset.mem_singleton, not_or] using!
     (show j ≠ 0 ∧ j ≠ 1 ∧ j ≠ 2 ∧ j ≠ 3 ∧ j ≠ 4 ∧ j ≠ 10 ∧ j ≠ 11 ∧ j ≠ 12 ∧ j ≠ 13 ∧ j ≠ 14 ∧ j ≠ 15 ∧ j ≠ 16 ∧ j ≠ 17 ∧ j ≠ 18 ∧ j ≠ 19 ∧ j ≠ 27 ∧ j ≠ 28 ∧ j ≠ 30 ∧ j ≠ 37 ∧ j ≠ 38 ∧ j ≠ 40 ∧ j ≠ 41 ∧ j ≠ 42 ∧ j ≠ 43 ∧ j ≠ 44 ∧ j ≠ 50 ∧ j ≠ 54 ∧ j ≠ 69 ∧ j ≠ 70 ∧ j ≠ 71 ∧ j ≠ 72 ∧ j ≠ 77 ∧ j ≠ 78 ∧ j ≠ 80 ∧ j ≠ 82 ∧ j ≠ 85 ∧ j ≠ 86 ∧ j ≠ 88 ∧ j ≠ 90 ∧ j ≠ 93 ∧ j ≠ 105 ∧ j ≠ 115 ∧ j ≠ 117 ∧ j ≠ 118 ∧ j ≠ 119 ∧ j ≠ 120 ∧ j ≠ 124 ∧ j ≠ 129 ∧ j ≠ 130 ∧ j ≠ 131 ∧ j ≠ 132 ∧ j ≠ 133 ∧ j ≠ 134 ∧ j ≠ 140 ∧ j ≠ 141 ∧ j ≠ 142 ∧ j ≠ 155 ∧ j ≠ 166 ∧ j ≠ 168 ∧ j ≠ 169 ∧ j ≠ 174 ∧ j ≠ 175 ∧ j ≠ 176 ∧ j ≠ 177 ∧ j ≠ 184 ∧ j ≠ 185 ∧ j ≠ 188 ∧ j ≠ 192 ∧ j ≠ 193 ∧ j ≠ 210 ∧ j ≠ 214 ∧ j ≠ 216 ∧ j ≠ 218 ∧ j ≠ 221 ∧ j ≠ 230 ∧ j ≠ 232 ∧ j ≠ 233 ∧ j ≠ 234 ∧ j ≠ 242 ∧ j ≠ 243 ∧ j ≠ 244 ∧ j ≠ 247 ∧ j ≠ 249 ∧ j ≠ 257 ∧ j ≠ 263 ∧ j ≠ 265 ∧ j ≠ 266 ∧ j ≠ 270 ∧ j ≠ 273 ∧ j ≠ 288 ∧ j ≠ 292 ∧ j ≠ 299 ∧ j ≠ 300 from
       ⟨h0, h1, hpair2, h3, h4, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, h27, h28, h30, h37, h38, hsub40, h41, h42, h43, h44, hchart50, h54, h69, h70, h71, h72, hsub77, h78, h80, h82, hchart85, hsub86, hpair88, hpair90, h93, hpair105, h115, h117, h118, h119, h120, h124, h129, h130, h131, h132, hsub133, hpair134, hchart140, hchart141, hpair142, h155, h166, h168, h169, h174, h175, h176, h177, hchart184, hchart185, hchart188, hpair192, h193, hsign210, hsub214, h216, hsub218, hchart221, h230, h232, h233, hpair234, hsub242, hsub243, hsign244, hsign247, hchart249, h257, hsign263, hsub265, hsign266, hsub270, hsign273, hsign288, hsub292, h299, h300⟩)
 

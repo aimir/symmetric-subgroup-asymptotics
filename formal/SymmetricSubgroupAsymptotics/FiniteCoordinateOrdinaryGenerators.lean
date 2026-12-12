@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CoprimeNilpotentProductGenerators
-import Mathlib.Algebra.Group.Pi.Lemmas
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import SymmetricSubgroupAsymptotics.CoprimeNilpotentProductGenerators
+public import Mathlib.Algebra.Group.Pi.Lemmas
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 /-! Ordinary generator budgets for correlated finite coordinates. The
 source is filtered by its actual coordinate kernels and quotient images.
 Only ordinary extension subadditivity is used; no normal-generator
 number is substituted for an ordinary generator number. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.FiniteCoordinateOrdinaryGenerators
@@ -28,7 +33,7 @@ theorem genRank_le_coordinate_sum (n : ℕ)
       intro h _
       change h=1
       exact Subsingleton.elim _ _
-    simpa only [Finset.card_empty,Fin.sum_univ_zero] using MarkedC4.genRank_le hgen
+    simpa only [Finset.card_empty,Fin.sum_univ_zero] using! MarkedC4.genRank_le hgen
   | succ n ih =>
     let K := (f 0).ker
     let tail : ∀i:Fin n,K→*V i.succ := fun i=>(f i.succ).comp K.subtype
@@ -66,7 +71,7 @@ theorem genRank_le_finite_coordinate_sum {ι : Type} [Fintype ι]
     exact congrFun he j
   have h := genRank_le_coordinate_sum (Fintype.card ι)
     (fun j=>V (e j)) (fun j=>c (e j)) (fun j=>hc (e j)) H (fun j=>f (e j)) hi
-  simpa only [e.sum_comp] using h
+  simpa only [e.sum_comp] using! h
 
 theorem exists_generating_finset {ι : Type} [Fintype ι]
     (V : ι→Type) [∀i,Group (V i)] [∀i,Finite (V i)]

@@ -9,6 +9,7 @@ import Mathlib.Data.Fintype.Perm
 action is asserted for a quotient. Only its actual group order is used; the
 original physical degree remains an independent retained weight. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualQuotientTableauMenus
@@ -51,7 +52,7 @@ theorem subgroup_menu_le (K : ℕ) (hK : ∀ i,Nat.card (F i)≤K) (i : Fin t) :
   have h := Fintype.card_le_of_injective
     (fun U : Subgroup (F i) => (U : Set (F i))) SetLike.coe_injective
   rw [Fintype.card_set] at h
-  have hi : Fintype.card (F i)≤K := by simpa only [Nat.card_eq_fintype_card] using hK i
+  have hi : Fintype.card (F i)≤K := by simpa only [Nat.card_eq_fintype_card] using! hK i
   exact h.trans (pow_le_pow_right₀ (by omega : 1≤(2 : ℕ)) hi)
 
 /-- Uniform r-independent normal-tableau menu cost for literal quotients. -/

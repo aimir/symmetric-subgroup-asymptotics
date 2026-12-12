@@ -53,9 +53,10 @@ theorem lowering_of_mem (i : Fin r) (j : PositiveIndex r)
     (hmem : ⁅oppositeVector (CartanMatrix.D r) false i,source r hr j⁆∈span r hr) :
     ⁅oppositeVector (CartanMatrix.D r) false i,source r hr j⁆=
       Fintype.linearCombination ℚ (source r hr) (lowering r hr i j) := by
+  change ⁅rootVector (CartanMatrix.D r) true i,source r hr j⁆ ∈ span r hr at hmem
+  change ⁅rootVector (CartanMatrix.D r) true i,source r hr j⁆ = _
   have h:=source_eq_combination_of_mem r hr _ hmem
-  simpa only [oppositeVector,LieHom.map_lie,
-    rational_root_image,
-    source_image,rootMatrix,Bool.false_eq_true,if_true,lowering] using h
+  simpa only [LieHom.map_lie,rational_root_image,source_image,rootMatrix,
+    ite_true,lowering] using h
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDOriginalPositiveSpanCoefficients

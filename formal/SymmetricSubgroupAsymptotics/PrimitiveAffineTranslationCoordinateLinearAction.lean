@@ -11,6 +11,7 @@ introduced.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -59,7 +60,7 @@ theorem translationCoordinate_conjugation_linear_of_fixed
       (binaryAffineLocalLinearRepresentation block P).ρ
         (localMap block P ((ambientEmbedding block a).left i))
         (coordinate block P i e).toAdd := by
-  simpa only [hi] using
+  simpa only [hi] using!
     translationCoordinate_conjugation_linear block P a e i
 
 end PrimitiveAffineImprimitiveBlockTransfer

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleBoundedMultiplePairOrdinary
-import SymmetricSubgroupAsymptotics.PrimitiveSocleSmallDegreeMultipleHeadParameters
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleBoundedMultiplePairOrdinary
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleSmallDegreeMultipleHeadParameters
+
+@[expose] public section
 
 /-! Uniform bounded multifactor primitive induction without a generating
 pair premise. The simple head is paid by its strictly smaller transitive
 coset action. Only scalar degree bands are split, never action rows. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleSmallMultipleStrictOrdinary
 open PrimitiveSocleRawStructure TraceyStrictlySmallerTransitiveActions
@@ -15,7 +20,7 @@ private theorem log_power_bound (ell d u : ℕ) (hell : 0 < ell)
     (pow_pos (by exact_mod_cast hell : (0 : ℝ)<ell) d)
     (show (ell : ℝ)^d < (2 : ℝ)^u by exact_mod_cast h)
   simpa only [Real.logb_pow,Real.logb_self_eq_one (by norm_num : (1 : ℝ)<2),
-    mul_one] using hl
+    mul_one] using! hl
 
 variable {G X : Type} [Group G] [Finite G] [Finite X] [MulAction G X]
     [FaithfulSMul G X] [Nontrivial X] [MulAction.IsPreprimitive G X]
@@ -83,7 +88,7 @@ theorem bounded_genRank_le_ceiling (ell : ℕ)
           (by decide) (by decide) (by decide) (by decide) (by decide)
       exact h13.trans (hb.trans (TraceyCoarseCeilingMonotonicity.ceiling_mono (by decide) hn))
     · have he : ell=7 := by omega
-      have hl := log_power_bound ell 1 3 hell0 (by simpa only [he] using (by decide : 7^1<2^3))
+      have hl := log_power_bound ell 1 3 hell0 (by simpa only [he] using! (by decide : 7^1<2^3))
       norm_num at hl
       have ho := houter.log_three_of_small (by omega)
       have hN : Nat.card (Outer D.Simple)<2^(3+1) := by
@@ -95,7 +100,7 @@ theorem bounded_genRank_le_ceiling (ell : ℕ)
         exact IntegerLogSquareRootCeilingCertificate.ceil_le_of_square 7 1 2 5
           (by decide) (by decide) (by decide) (by decide) (by decide)
       have h17 : MarkedC4.genRank G≤17 := by omega
-      have h49 : 49≤Nat.card X := by simpa only [he] using hsquare
+      have h49 : 49≤Nat.card X := by simpa only [he] using! hsquare
       have hb : 17 ≤ traceyPermutationGeneratorCeiling 49 :=
         IntegerLogSquareRootCeilingCertificate.le_ceil_of_square 49 1 6 17
           (by decide) (by decide) (by decide) (by decide) (by decide)
@@ -113,7 +118,7 @@ theorem bounded_genRank_le_ceiling (ell : ℕ)
         have hp := Nat.pow_le_pow_left (show 12 ≤ ell by omega) 2
         norm_num at hp
         omega
-      have hl := log_power_bound ell 1 4 hell0 (by simpa using (show ell<16 by omega))
+      have hl := log_power_bound ell 1 4 hell0 (by simpa using! (show ell<16 by omega))
       norm_num at hl
       have ho := houter.log_three_of_small (by omega)
       have hN : Nat.card (Outer D.Simple)<2^(3+1) := by
@@ -129,7 +134,7 @@ theorem bounded_genRank_le_ceiling (ell : ℕ)
         IntegerLogSquareRootCeilingCertificate.le_ceil_of_square 64 1 6 19
           (by decide) (by decide) (by decide) (by decide) (by decide)
       exact h19.trans (hb.trans (TraceyCoarseCeilingMonotonicity.ceiling_mono (by decide) (by omega)))
-    · have hl := log_power_bound ell 1 5 hell0 (by simpa using hell32)
+    · have hl := log_power_bound ell 1 5 hell0 (by simpa using! hell32)
       norm_num at hl
       have ho := houter.log_six
       have hN : Nat.card (Outer D.Simple)<2^(4+1) := by

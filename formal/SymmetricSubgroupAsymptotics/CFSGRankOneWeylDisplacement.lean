@@ -1,8 +1,13 @@
-import Mathlib.GroupTheory.Sylow
+module
+
+public import Mathlib.GroupTheory.Sylow
+
+@[expose] public section
 
 /-! An automorphism preserving an actual opposite Sylow pair has Weyl
 displacement in the normalizer of that same ordered pair. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Pointwise

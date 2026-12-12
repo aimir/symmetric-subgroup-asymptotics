@@ -10,6 +10,7 @@ bound two, and an outer six-cycle gives quotient-socle bound three.
 No normal-generator bound is inherited from an ambient subgroup. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -36,7 +37,7 @@ theorem inner_symmetric_range (r s : P)
     (hr : E.top r = rotation) (hs : E.top s = reflection) : E.top.range = ⊤ := by
   have hgen : Subgroup.closure
       ({rotation,reflection} : Set (Equiv.Perm (Fin 3))) = ⊤ := by
-    simpa only [rotation,reflection,show finRotate 3 (0 : Fin 3) = 1 from rfl] using
+    simpa only [rotation,reflection,show finRotate 3 (0 : Fin 3) = 1 from rfl] using!
       Equiv.Perm.closure_cycle_adjacent_swap
         (isCycle_finRotate_of_le (by decide : 2 ≤ 3))
         (support_finRotate_of_le (by decide : 2 ≤ 3)) (0 : Fin 3)

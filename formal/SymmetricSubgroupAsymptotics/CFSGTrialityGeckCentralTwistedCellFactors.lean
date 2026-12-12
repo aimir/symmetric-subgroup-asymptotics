@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckEnvelopeOppositeIntersection
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckNormalizerEnvelopeTwist
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckEnvelopeBlocks
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedInversionFactors
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckEnvelopeOppositeIntersection
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckNormalizerEnvelopeTwist
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckEnvelopeBlocks
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedInversionFactors
+
+@[expose] public section
 
 /-! Unique inversion and positive/diagonal coordinates retain literal
 fixedness for centrally twisted elements. Only the diagonal coordinate
 carries the central difference. No fixed lift or torus recognition is
 assumed in this calculation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

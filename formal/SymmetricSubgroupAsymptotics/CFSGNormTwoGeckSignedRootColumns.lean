@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldWeylColumns
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldWeylColumns
+
+@[expose] public section
 
 /-! The actual Weyl word is a signed permutation on EVERY original
 root column in every coefficient ring. The sign is an integer unit;
@@ -29,12 +33,12 @@ theorem signed_root_column (K : Type*) [CommRing K] (i : Fin r) (k : Roots A) :
   by_cases heq : k=s i
   · subst k
     refine ⟨1,Or.inl rfl,?_⟩
-    simpa only [Int.cast_one,one_smul] using weyl_positive A hs hp b s K i
+    simpa only [Int.cast_one,one_smul,negativeIndex] using weyl_positive A hs hp b s K i
   by_cases hneg : k=negativeIndex A hs hp (s i)
   · subst k
     refine ⟨1,Or.inl rfl,?_⟩
     rw [negativeIndex,RootPairing.reflectionPerm_self]
-    simpa only [Int.cast_one,one_smul] using weyl_negative A hs hp b s K i
+    simpa only [Int.cast_one,one_smul,negativeIndex] using weyl_negative A hs hp b s K i
   have hopp : (s i:Roots A).val≠ -k.val := by
     intro h
     apply hneg

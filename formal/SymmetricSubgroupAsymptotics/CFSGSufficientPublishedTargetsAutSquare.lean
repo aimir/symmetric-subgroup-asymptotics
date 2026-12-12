@@ -9,6 +9,9 @@ sources are supplied by existing proved factories. No public facade changes.
 The CFSG variant explicitly retains its genuine nonclassical model callback;
 it is not a CFSG-only theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu

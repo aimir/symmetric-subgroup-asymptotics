@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorTenOrdinaryFromThirtyTwo
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorTenOrdinaryFromThirtyTwo
+
+@[expose] public section
 
 /-! Six actual simple-factor generators pay every one-factor primitive
 action from degree17, under the SAME already-retained outer budget.
 Only its stated small-index and log-six fields are used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorSixOrdinaryFromSeventeen
 open PrimitiveSocleRawStructure

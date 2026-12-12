@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.MarkedC4HallCount
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4HallCount
+
+@[expose] public section
 
 /-!
 # The real analysis of the Hall splice

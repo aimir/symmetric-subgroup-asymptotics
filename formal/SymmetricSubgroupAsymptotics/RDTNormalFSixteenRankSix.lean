@@ -10,6 +10,9 @@ import SymmetricSubgroupAsymptotics.BinaryDegreeSixteenHighRankTopModels
 sixteen-point source. Every quotient keeps its SAME original normal.
 There is no assumption about split lifts or a catalogue of original normals. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 variable {X : Type} [Finite X] {U : Subgroup (Equiv.Perm X)}

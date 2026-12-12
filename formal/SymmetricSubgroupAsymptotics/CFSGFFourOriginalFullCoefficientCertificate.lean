@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalInitialCoefficientBlock
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalUpperCoefficientCertificates
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalRootFamilyParents
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalInitialCoefficientBlock
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalUpperCoefficientCertificates
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalRootFamilyParents
+
+@[expose] public section
 
 /-! Assembly of the complete sparse integral F4 coefficient certificate.
 The mixed identities are transported from the checked small blocks by

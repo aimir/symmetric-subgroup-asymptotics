@@ -1,7 +1,11 @@
-import Mathlib.RepresentationTheory.FiniteIndex
-import Mathlib.RepresentationTheory.Subrepresentation
-import Mathlib.GroupTheory.DoubleCoset
-import Mathlib.Tactic
+module
+
+public import Mathlib.RepresentationTheory.FiniteIndex
+public import Mathlib.RepresentationTheory.Subrepresentation
+public import Mathlib.GroupTheory.DoubleCoset
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-! Actual orbit decomposition of an induced representation restricted
 to an original subgroup. We first split the coinduced function model by
@@ -18,12 +22,12 @@ variable (H P : Subgroup G) (ρ : Representation k H V)
 theorem inducedOrbitLabel_left (h : H) (g : G) :
     DoubleCoset.mk H P ((h:G)*g)=DoubleCoset.mk H P g := by
   symm
-  exact (DoubleCoset.eq H P g _).mpr ⟨h,h.2,1,P.one_mem,by simp⟩
+  exact DoubleCoset.eq.mpr ⟨h,h.2,1,P.one_mem,by simp⟩
 
 theorem inducedOrbitLabel_right (g : G) (p : P) :
     DoubleCoset.mk H P (g*(p:G))=DoubleCoset.mk H P g := by
   symm
-  exact (DoubleCoset.eq H P g _).mpr ⟨1,H.one_mem,p,p.2,by simp⟩
+  exact DoubleCoset.eq.mpr ⟨1,H.one_mem,p,p.2,by simp⟩
 
 /-- The actual restricted coinduced representation. -/
 abbrev coinducedRestriction : Representation k P (Representation.coindV H.subtype ρ) :=

@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualExcessHistoryUniversal
 selection conditions. Its chosen-head property survives taking a suffix;
 all actual subgroups in the schedule have the SAME current priorities. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualChosenHistorySchedule
@@ -51,7 +52,7 @@ theorem priority_eq_current (D : Data n G) (M : Type) [Group M]
   have hrem : remaining (1 : Equiv.Perm (Fin (t+1))) 0=Finset.univ := by
     ext j
     simp [remaining]
-  simpa only [hrem] using hh
+  simpa only [hrem] using! hh
 
 theorem head_maximum (D : Data n G) (hD : Chosen D) (M : Type) [Group M]
     (J : Family D M) :

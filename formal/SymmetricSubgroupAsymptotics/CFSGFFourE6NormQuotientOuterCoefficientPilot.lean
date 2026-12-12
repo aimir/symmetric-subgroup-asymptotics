@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientCoefficientPilot
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientCoefficientPilot
+
+@[expose] public section
 
 /-! The outer short/long pair uses the same sparse integral entry
 certificate as the checked middle pair. Only the selected 26 labels are

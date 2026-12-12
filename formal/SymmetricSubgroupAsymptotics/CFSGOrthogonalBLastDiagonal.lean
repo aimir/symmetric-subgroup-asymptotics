@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGeneralLinearForm
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailRootEmbedding
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGeneralLinearForm
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailRootEmbedding
+
+@[expose] public section
 
 /-! The literal last-hyperbolic-pair diagonal homomorphism. Its matrix
 is the actual GL determinant representative, and the original tail
 embedding transports it exactly to the next last pair. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

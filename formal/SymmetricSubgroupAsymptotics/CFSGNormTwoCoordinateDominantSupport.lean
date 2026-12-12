@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegerDominantSupport
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegerDominantSupport
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartan
+
+@[expose] public section
 
 /-! Actual Cartan connectivity forces every positive dominant root of
 the coordinate root system to have FULL support. No exceptional table

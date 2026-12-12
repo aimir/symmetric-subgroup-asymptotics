@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2IsotropicClearing
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnitriangularSimilitude
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2IsotropicClearing
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnitriangularSimilitude
+
+@[expose] public section
 
 /-! Actual first-column equations of signed-form isometries. The zero
 lower-pivot case is upper triangular; the nonzero case is eligible for

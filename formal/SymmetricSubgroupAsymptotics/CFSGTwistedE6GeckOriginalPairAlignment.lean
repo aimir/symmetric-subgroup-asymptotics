@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalOppositeAlignment
-import SymmetricSubgroupAsymptotics.CFSGOppositeSylowOfAlignment
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalOppositeAlignment
+public import SymmetricSubgroupAsymptotics.CFSGOppositeSylowOfAlignment
+
+@[expose] public section
 
 /-! Every automorphism of the SAME original simple twisted E6 group
 can be adjusted by an actual inner automorphism to preserve its literal
 positive and negative subgroups. The fixed negative target is proved
 Sylow from the actual alignment, rather than assumed to be so. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

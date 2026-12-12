@@ -9,6 +9,7 @@ at most ten classes on the SAME full-centre projective quotient. No
 class number, centre identification, or action classification is input.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -22,7 +23,7 @@ private def scalarCube (u : Kˣ) (hu : u^3=1) : Matrix.SpecialLinearGroup (Fin 3
         simp [Matrix.scalar_apply,Matrix.det_diagonal]
       _ = 1 := by
         have hh := congrArg (fun a : Kˣ => (a : K)) hu
-        simpa only [Units.val_pow_eq_pow_val,Units.val_one] using hh⟩
+        simpa only [Units.val_pow_eq_pow_val,Units.val_one] using! hh⟩
 
 omit [Finite K] [CharP K 2] in
 private theorem scalarCube_toGL (u : Kˣ) (hu : u^3=1) :
@@ -45,13 +46,13 @@ theorem class_card_le_ten (hK : Nat.card K=4) :
   obtain ⟨u,hu⟩ := exists_ne (1 : Kˣ)
   have hu3 : u^3=1 := by
     have hh := pow_card_eq_one (x := u)
-    simpa only [←Nat.card_eq_fintype_card,hUnits] using hh
+    simpa only [←Nat.card_eq_fintype_card,hUnits] using! hh
   let z := scalarCube u hu3
   have hz : z∈Subgroup.center (Matrix.SpecialLinearGroup (Fin 3) K) := by
     apply Matrix.SpecialLinearGroup.mem_center_iff.mpr
     refine ⟨(u : K),?_,rfl⟩
     have hh := congrArg (fun a : Kˣ => (a : K)) hu3
-    simpa only [Fintype.card_fin,Units.val_pow_eq_pow_val,Units.val_one] using hh
+    simpa only [Fintype.card_fin,Units.val_pow_eq_pow_val,Units.val_one] using! hh
   have hzGL : Matrix.SpecialLinearGroup.toGL z=Matrix.GeneralLinearGroup.scalar (Fin 3) u :=
     scalarCube_toGL u hu3
   have hz3 : z^3=1 := by
@@ -62,7 +63,7 @@ theorem class_card_le_ten (hK : Nat.card K=4) :
     apply hu
     apply Units.ext
     have hh := congrArg (fun A : Matrix.SpecialLinearGroup (Fin 3) K => A.val 0 0) he
-    simpa [z,scalarCube,Matrix.scalar_apply] using hh
+    simpa [z,scalarCube,Matrix.scalar_apply] using! hh
   letI : Fact (Nat.Prime 3) := ⟨by decide⟩
   have horder : orderOf z=3 := orderOf_eq_prime hz3 hzne
   have hfixed := SLThreeCentralScalarFixedClasses.fixed_class_card_le_one z hz u rfl hu

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.SymmetricChainBooleanReplacement
-import SymmetricSubgroupAsymptotics.FiniteSymmetricChainTransport
+module
+
+public import SymmetricSubgroupAsymptotics.SymmetricChainBooleanReplacement
+public import SymmetricSubgroupAsymptotics.FiniteSymmetricChainTransport
+
+@[expose] public section
 
 /-! Finite products of positive chains, their actual rank partitions,
 and the rank-preserving concatenation of Boolean grids. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics
@@ -81,7 +86,7 @@ def finiteChainGridSymmetricChains (l : List ℕ) (hl : FiniteChainGrid.Positive
 def binaryGridAppend : (m n : ℕ) →
     (PrimeCosetGrid 2 m×PrimeCosetGrid 2 n) ≃ PrimeCosetGrid 2 (m+n)
   | m,0 => by
-    simpa only [Nat.add_zero,PrimeCosetGrid] using Equiv.prodUnique (PrimeCosetGrid 2 m) Unit
+    simpa only [Nat.add_zero,PrimeCosetGrid] using! Equiv.prodUnique (PrimeCosetGrid 2 m) Unit
   | m,n+1 => {
       toFun := fun a => (a.2.1,binaryGridAppend m n (a.1,a.2.2))
       invFun := fun a => (((binaryGridAppend m n).symm a.2).1,

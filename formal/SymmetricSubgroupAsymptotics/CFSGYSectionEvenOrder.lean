@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGInvolutionDerivedEvenOrder
-import SymmetricSubgroupAsymptotics.CFSGYSectionGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGInvolutionDerivedEvenOrder
+public import SymmetricSubgroupAsymptotics.CFSGYSectionGeneration
+
+@[expose] public section
 
 /-! Uniform parity for the actual central quotients of Y-derived groups.
 The nonadjacency graph is connected for every triple of arms of length
 at least two. Odd-order quotients of the derived subgroup are therefore
 trivial. No catalogue order or simplicity certificate is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -64,7 +69,7 @@ theorem y_nonadjacent_product_sq (arms : Arms) (i j : Node arms)
   have h := PresentedGroup.one_of_mem (rels := relations arms)
     (x := (FreeGroup.of i * FreeGroup.of j) ^ 2)
     (Or.inr (Or.inr (Or.inl ⟨i,j,hij.1,hij.2,rfl⟩)))
-  simpa only [map_pow, map_mul, PresentedGroup.of] using h
+  simpa only [map_pow, map_mul, PresentedGroup.of] using! h
 
 theorem y_simpleSection_even_card (arms : Arms)
     (hn : ¬ IsMulCommutative (SimpleSection arms)) :
@@ -72,7 +77,7 @@ theorem y_simpleSection_even_card (arms : Arms)
   exact even_card_of_derived_involution_quotient
     (PresentedGroup.of (rels := relations arms)) none
     (PresentedGroup.closure_range_of _)
-    (fun i => by simpa only [pow_two] using y_generator_sq arms i)
+    (fun i => by simpa only [pow_two] using! y_generator_sq arms i)
     (y_abelianization_generators_equal arms)
     (yNonadjacent arms) (y_nonadjacent_product_sq arms)
     (y_nonadjacent_connected arms) (QuotientGroup.mk' _)

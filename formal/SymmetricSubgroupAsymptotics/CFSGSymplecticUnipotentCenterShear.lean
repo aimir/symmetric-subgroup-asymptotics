@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentRoots
-import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentCenterMatrices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentRoots
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentCenterMatrices
+
+@[expose] public section
 
 /-! Every actual central element of U is a symmetric upper shear.
 The proof tests against the original coordinate long-root words. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent
 open CFSGSymplecticSerreMatrices CFSGMatrixShearUnits

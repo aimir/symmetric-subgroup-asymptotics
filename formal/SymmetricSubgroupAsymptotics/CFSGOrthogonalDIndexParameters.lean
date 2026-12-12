@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSLDouble
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.LinearAlgebra.Matrix.Block
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSLDouble
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.LinearAlgebra.Matrix.Block
+
+@[expose] public section
 
 /-! Independent parameters for alternating block shears and an actual
 upper-unitriangular SL block. Zero diagonal is imposed before skew
 symmetry, so the parameterization is valid also in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -47,7 +52,7 @@ theorem alternating_injective : Function.Injective (alternating : Parameters K r
   rcases x with ⟨j, i⟩
   let a : Fin r := ⟨i.val, lt_trans i.isLt j.isLt⟩
   have he := congrArg (fun A : Matrix (Fin r) (Fin r) K => A a j) hpq
-  simpa only [alternating_apply_lt _ a j i.isLt] using he
+  simpa only [alternating_apply_lt _ a j i.isLt] using! he
 
 theorem entryIndex_card (r : ℕ) : Nat.card (EntryIndex r) = ∑ i ∈ Finset.range r, i := by
   rw [Nat.card_sigma]
@@ -82,6 +87,6 @@ theorem upperSL_injective : Function.Injective (upperSL K r) := by
   rcases x with ⟨j, i⟩
   let a : Fin r := ⟨i.val, lt_trans i.isLt j.isLt⟩
   have h := congrArg (fun A : Matrix (Fin r) (Fin r) K => A a j) hs
-  simpa only [strictUpper_apply_lt _ a j i.isLt] using h
+  simpa only [strictUpper_apply_lt _ a j i.isLt] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexParameters

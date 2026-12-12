@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Group.Subgroup.Map
-import Mathlib.GroupTheory.GroupAction.ConjAct
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Map
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+
+@[expose] public section
 
 /-! Injectivity of a genuine group homomorphism on a subgroup transfers
 to its actual conjugate. No assertion about the full homomorphism kernel
@@ -22,7 +26,7 @@ theorem injective_on_conjugate {G Q : Type*} [Group G] [Group Q]
   have hc : f g*f u*(f g)⁻¹=f g*f v*(f g)⁻¹ := by
     have hh := (congrArg f hux).trans (he.trans (congrArg f hvy).symm)
     change f (g*u*g⁻¹)=f (g*v*g⁻¹) at hh
-    simpa only [map_mul,map_inv] using hh
+    simpa only [map_mul,map_inv] using! hh
   have hfu : f u=f v := mul_left_cancel (mul_right_cancel hc)
   have huv : u=v := congrArg (fun z : U=>z.val)
     (hinj (show (f.comp U.subtype) ⟨u,hu⟩=(f.comp U.subtype) ⟨v,hv⟩ from hfu))

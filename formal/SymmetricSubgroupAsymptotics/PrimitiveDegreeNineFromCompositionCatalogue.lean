@@ -15,6 +15,9 @@ correspondence remains an explicit hypothesis.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -51,7 +54,7 @@ theorem primitiveCompositionBoundRow_degreeNine_order_cases
       primitiveCompositionBoundRow i ∈ primitiveCompositionBoundRows28To36.toList ∨
       primitiveCompositionBoundRow i ∈ primitiveCompositionBoundRows37To44.toList := by
     simpa only [primitiveCompositionBoundRows, Array.toList_append, List.mem_append,
-      or_assoc] using hmem
+      or_assoc] using! hmem
   rcases hchunks with hm | hm | hm | hm | hm
   · exact degreeNine_order_rows2To11 _ hm hdegree hkind
   · have hrange := primitiveCompositionBoundRows12To20_degree_range _ hm

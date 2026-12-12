@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckHeightRootPermutation
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckHeightQuotientTwist
-import SymmetricSubgroupAsymptotics.CFSGFinitePermutedGroupCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckHeightRootPermutation
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckHeightQuotientTwist
+public import SymmetricSubgroupAsymptotics.CFSGFinitePermutedGroupCoordinates
+
+@[expose] public section
 
 /-! Intrinsic root-line coordinates carry the ACTUAL E6 height-quotient
 twist. The proof checks literal one-coordinate inclusions and uses the
 finite Pi universal property; no scalar chart-sign formula is assumed. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

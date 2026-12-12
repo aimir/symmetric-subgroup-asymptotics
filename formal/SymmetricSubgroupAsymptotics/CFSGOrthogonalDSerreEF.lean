@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreMatrices
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSerreEF
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreMatrices
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSerreEF
+
+@[expose] public section
 
 /-! The literal D-root matrices satisfy the mixed EF relations. Shared
 chain cases reuse the already proved paired-chain matrix identities. -/

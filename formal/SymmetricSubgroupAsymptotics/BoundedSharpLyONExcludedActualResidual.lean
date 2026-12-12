@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.BoundedSharpThPrimeNineteenExcludedActualRes
 excluding Ly by prime67 and paying ON through its actual prime11 divisor.
 The remaining literal tags are J2, Co1 and Co2. No order or capacity premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BoundedSharpLyONExcludedActualResidual
@@ -56,12 +57,12 @@ theorem refine_primitive (hCFSG : CFSG.CFSGClassification) (hhi : n ≤ 21)
   by_cases hl : s=.ly
   · subst s
     exact (PrimitiveSocleLyPrimeSixtySevenExclusion.not_ly_of_degree_le_twentyOne
-      D (by simpa only [Nat.card_fin] using hhi) e).elim
+      D (by simpa only [Nat.card_fin] using! hhi) e).elim
   by_cases ho : s=.onan
   · subst s
     have hg := PrimitiveSocleONPrimeElevenBoundedSharp.genRank_le_sharpFloor_of_onan
-      D hCFSG (by simpa only [Nat.card_fin] using hhi) e
-    exact Or.inl (by simpa only [Nat.card_fin] using hg)
+      D hCFSG (by simpa only [Nat.card_fin] using! hhi) e
+    exact Or.inl (by simpa only [Nat.card_fin] using! hg)
   · exact Or.inr ⟨hp,D,s,⟨e⟩,hglobal,hY,hnew,hlarge,hmonster,hco3,hj1,hhn,hth,hl,ho⟩
 
 theorem refine_original_nonaffine

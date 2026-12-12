@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryLeviNativeWeylCoordinates
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryShortLeviWeylCentralAxes
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryLeviNativeWeylCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryShortLeviWeylCentralAxes
+
+@[expose] public section
 
 /-! The actual two short F4 Weyl matrices lift the corresponding native
 C3 actions on the SAME central chart. Every coordinate is paid by actual
 selected-root identities; no full symplectic lift is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -58,8 +63,8 @@ private theorem seven_axis_ext {K G : Type} [AddCommGroup K] [Group G]
     apply Prod.ext
     · simp
     · apply Prod.ext
-      · simpa using hu0
-      · simpa using hv0
+      · simpa using! hu0
+      · simpa using! hv0
   calc
     f x = f (Multiplicative.ofAdd (c,(0,0))) *
         f (Multiplicative.ofAdd (0,(Pi.single (0 : Fin 3) (u 0),0))) *

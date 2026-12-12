@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.OriginalEquivariantQuotientEmbedding
-import SymmetricSubgroupAsymptotics.ScalarFourHeadDefinitions
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalEquivariantQuotientEmbedding
+public import SymmetricSubgroupAsymptotics.ScalarFourHeadDefinitions
+
+@[expose] public section
 
 /-! Simultaneous coordinates on actual C3 module quotients. Maschke is
 applied once to the retained quotient map, so invariant and scalar parts
@@ -49,7 +53,7 @@ def ofInjective (D : CubicBinaryCoordinates rho)
     intro v w he
     exact hi (D.joint he)
 
-private instance cyclicThreeOdd : NeZero (Nat.card CyclicThree : ZMod 2) := by
+instance cyclicThreeOdd : NeZero (Nat.card CyclicThree : ZMod 2) := by
   constructor
   have hc : Nat.card CyclicThree = 3 := by
     norm_num [CyclicThree, Nat.card_eq_fintype_card]

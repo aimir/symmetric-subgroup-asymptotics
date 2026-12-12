@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimitiveProductOrdinaryTailNumerics
-import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveProductOrdinaryTailNumerics
+public import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+
+@[expose] public section
 
 /-! A real tail for the ordinary product-index recurrence. This is a
 scalar result only; the actual simple factor, quotient, and outer-order
 bound must still be supplied by an action installer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveProductOrdinaryRealTail
 
@@ -26,16 +31,16 @@ theorem aggregate_le (n : ℕ) (hn : 1024 ≤ n) :
   have hn0 : n ≠ 0 := by omega
   have hnR : (0 : ℝ) < n := by exact_mod_cast (show 0 < n by omega)
   have hm : 10 ≤ m := Nat.le_log_of_pow_le (by decide : 1 < 2)
-    (show 2^10 ≤ n by simpa only [show (2 : ℕ)^10 = 1024 by decide] using hn)
+    (show 2^10 ≤ n by simpa only [show (2 : ℕ)^10 = 1024 by decide] using! hn)
   have hp : (2 : ℝ)^m ≤ (n : ℝ) := by
     exact_mod_cast Nat.pow_log_le_self 2 hn0
   have hL : 0 < L := Real.logb_pos (by norm_num) (by exact_mod_cast (show 1 < n by omega))
   have hLu : L ≤ u := by
     have hh := IntegerLogSquareRootCeilingCertificate.log_upper n 1 (m+1)
       (by omega) (by decide)
-      (by simpa only [pow_one] using
+      (by simpa only [pow_one] using!
         (Nat.lt_pow_succ_log_self (by decide : 1 < 2) n).le)
-    simpa only [L,u,Nat.cast_add,Nat.cast_one,div_one] using hh
+    simpa only [L,u,Nat.cast_add,Nat.cast_one,div_one] using! hh
   have hu : 0 ≤ u := by dsimp only [u]; positivity
   have hlinear : 36*L ≤ (n : ℝ) := by
     have hh : 36*u ≤ (2 : ℝ)^m := by

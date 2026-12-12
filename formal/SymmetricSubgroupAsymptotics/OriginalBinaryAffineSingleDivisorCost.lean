@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineDominantDivisorCost
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineDominantDivisorCost
+
+@[expose] public section
 
 /-! The complementary-prime EMPTY case of the actual dominant-divisor
 cost. The value one is only a scalar bound for an empty complementary
 factorization; no prime chart with parameter one is invented. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineSingleDivisorCost
 open OriginalAffineBlockCharacteristicHead OriginalBinaryAffineWeightedOrderCost
@@ -65,12 +70,12 @@ theorem genRank_le_single_divisor_rates (hp : P.p = 2) (i : block.Points)
   let M := Nat.card (Matrix.GeneralLinearGroup (Fin d) (ZMod 2))
   let weight := divisorWeight t q a
   have ht : 2 ≤ t := by
-    simpa only [t,Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [t,Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have hprimary : weight q ≤ (t : ℝ)*primaryRate q a := by
-    simpa only [weight,divisorRate,if_pos rfl,primaryRate] using
+    simpa only [weight,divisorRate,if_pos rfl,primaryRate] using!
       divisorWeight_le_divisorRate t q a q ht hq ha hqd
   have hother (p : ℕ) (hpq : p ≠ q) : weight p ≤ (t : ℝ)/(q : ℝ)^a := by
-    simpa only [weight,divisorRate,if_neg hpq] using
+    simpa only [weight,divisorRate,if_neg hpq] using!
       divisorWeight_le_divisorRate t q a p ht hq ha hqd
   have hcost := head_weighted_le d M q weight ((t : ℝ)*primaryRate q a)
     ((t : ℝ)/(q : ℝ)^a) hprimary hother
@@ -78,6 +83,6 @@ theorem genRank_le_single_divisor_rates (hp : P.p = 2) (i : block.Points)
   have hcombined := hrank.trans (add_le_add hcost le_rfl)
   simpa only [twoDivisorCost,totalMultiplicity,matchingMultiplicity,
     Nat.cast_add,Nat.cast_ite,Nat.cast_zero,Nat.cast_one,one_pow,div_one,
-    min_eq_left (primaryRate_le_one q a hq ha),mul_assoc,mul_div_assoc,d,M,t,weight] using hcombined
+    min_eq_left (primaryRate_le_one q a hq ha),mul_assoc,mul_div_assoc,d,M,t,weight] using! hcombined
 
 end SymmetricSubgroupAsymptotics.OriginalBinaryAffineSingleDivisorCost

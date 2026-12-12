@@ -2,6 +2,9 @@ import SymmetricSubgroupAsymptotics.BinarySplitElementary16PhiZeroStabilizerData
 
 /-! Structural use of separately checked finite stabilizer facts. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinarySplitElementary16PhiZeroStabilizer
@@ -12,9 +15,9 @@ private theorem kill_state (i : Fin 16) (v : V) (hv : v ∈ state.space) :
   have h : v ∈ radical.space.comap ((rowAction i : V →ₗ[ZMod 2] V) - (LinearMap.id : V →ₗ[ZMod 2] V)) :=
     (state.le_of_basis_mem (radical.space.comap ((rowAction i : V →ₗ[ZMod 2] V) - (LinearMap.id : V →ₗ[ZMod 2] V))) (fun j => by
       change ((rowAction i : V →ₗ[ZMod 2] V) - (LinearMap.id : V →ₗ[ZMod 2] V)) (state.inclusion (Pi.single j 1)) ∈ radical.space
-      simpa only [LinearMap.sub_apply, LinearMap.id_apply] using kill_basis i j)) hv
+      simpa only [LinearMap.sub_apply, LinearMap.id_apply] using! kill_basis i j)) hv
   change ((rowAction i : V →ₗ[ZMod 2] V) - (LinearMap.id : V →ₗ[ZMod 2] V)) v ∈ radical.space at h
-  simpa only [LinearMap.sub_apply, LinearMap.id_apply] using h
+  simpa only [LinearMap.sub_apply, LinearMap.id_apply] using! h
 theorem count_bound (v : V) (hv : v ∉ state.space) :
     Nat.card {i : Fin 16 // rowAction i v - v ∈ radical.space} ≤ 2 :=
   linear_stabilizer_count_le_of_quotient_representatives rowAction state.space radical.space projection sectionMap
@@ -32,6 +35,6 @@ theorem kernel_le {H : Type} [Group H] (row : Fin 16 → H)
   apply submodule_le_of_small_stabilizer_rows row hrow rho state.space radical.space K 2
     _ D hD hfixed
   intro v hv
-  simpa only [hact] using count_bound v hv
+  simpa only [hact] using! count_bound v hv
 
 end SymmetricSubgroupAsymptotics.BinarySplitElementary16PhiZeroStabilizer

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarPlaneNormalization
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarNormalizedCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarPointSemilinearity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarPlaneNormalization
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarNormalizedCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarPointSemilinearity
+
+@[expose] public section
 
 /-! Actual semilinear representatives on EVERY maximal singular plane
 in natural dimensions4/5. Source and target normalization are literal
 original-group words, and their inverse coordinate changes are retained
 in the resulting semilinear map. No global field gluing is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -18,7 +23,7 @@ private theorem cancel_linear_image_span {K V : Type*} [Field K] [AddCommGroup V
     (e : V ≃ₗ[K] V) (S : Submodule K V) (v : V)
     (h : S.map e.toLinearMap = K ∙ v) : S = K ∙ e.symm v := by
   have he := congrArg (fun T : Submodule K V => T.map e.symm.toLinearMap) h
-  dsimp only at he
+  dsimp -failIfUnchanged only at he
   rw [← Submodule.map_comp] at he
   have hi : e.symm.toLinearMap.comp e.toLinearMap = LinearMap.id := by
     ext x
@@ -68,7 +73,7 @@ theorem exists_unitary_maximal_plane_semilinear (q : CFSG.PrimePower) (s : ℕ) 
       (unitarySingularPointActionHom q s (MulAut.conj (unitaryProjectiveCover q s g)) P) =
       unitarySingularPointActionHom q s (MulAut.conj (unitaryProjectiveCover q s h))
         (unitarySingularPointActionHom q s f P) := by
-    simpa only [Equiv.symm_apply_apply] using unitaryStarTransportAut_point q s f g h
+    simpa only [Equiv.symm_apply_apply] using! unitaryStarTransportAut_point q s f g h
       (unitarySingularPointActionHom q s (MulAut.conj (unitaryProjectiveCover q s g)) P)
   have hrel' : unitarySingularPointActionHom q s F (starPoint q s v hv) =
       unitarySingularPointActionHom q s (MulAut.conj (unitaryProjectiveCover q s h))

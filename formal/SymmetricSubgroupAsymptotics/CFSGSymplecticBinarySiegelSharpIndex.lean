@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.BinarySymmetricSquareSharpAnnihilatorIndex
 the SAME actual Siegel stabilizer. It gives a uniform scaled index bound,
 and q² from q>=4, without an assumed parabolic or coordinate stabilizer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

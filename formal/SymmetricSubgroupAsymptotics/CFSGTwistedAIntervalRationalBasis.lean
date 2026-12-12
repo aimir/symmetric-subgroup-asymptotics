@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAIntervalNaturalImages
-import SymmetricSubgroupAsymptotics.CFSGTwistedAIntervalMatrixCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAIntervalNaturalImages
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAIntervalMatrixCoordinates
+
+@[expose] public section
 
 /-! A genuine finite basis for the ORIGINAL rational Serre A quotient.
 Negative interval vectors are normalized by integer unit signs. The
@@ -10,6 +14,7 @@ set_option Elab.async false
 noncomputable section
 open scoped BigOperators Classical
 
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAIntervalSource
 open CFSGTwistedANaturalMatrices
 
@@ -39,6 +44,7 @@ theorem normalizedSpan_eq_top (r : ℕ) : normalizedSpan r = ⊤ := by
   rw [← finiteSpan_eq_top r]
   apply Submodule.span_le.mpr
   rintro v ⟨i, rfl⟩
+  change basisVectors r i ∈ normalizedSpan r
   have h := (normalizedSpan r).smul_mem (basisSign r i : ℚ)
     (Submodule.subset_span (s := Set.range (normalizedVectors r)) ⟨i, rfl⟩)
   simpa only [normalizedVectors, smul_smul, basisSign_square, one_smul] using h

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.NoncanonicalLifts
-import SymmetricSubgroupAsymptotics.RetainedQuadraticAnnihilator
-import SymmetricSubgroupAsymptotics.ExceptionalIncidence
+module
+
+public import SymmetricSubgroupAsymptotics.NoncanonicalLifts
+public import SymmetricSubgroupAsymptotics.RetainedQuadraticAnnihilator
+public import SymmetricSubgroupAsymptotics.ExceptionalIncidence
+
+@[expose] public section
 
 /-!
 # Exceptional bounds for actual subgroups of a central binary extension
@@ -11,6 +15,7 @@ with their complete subspaces and all lift weights retained.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

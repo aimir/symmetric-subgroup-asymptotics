@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CentralModuloNormalInvolutionJoin
-import Mathlib.Algebra.Group.Action.End
+module
+
+public import SymmetricSubgroupAsymptotics.CentralModuloNormalInvolutionJoin
+public import Mathlib.Algebra.Group.Action.End
+
+@[expose] public section
 
 /-! An automorphism acting by inversion preserves every subgroup of the
 layer. Its adjunction to an actual preserving subgroup therefore retains
 the same invariant layer, without linearity over a larger field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Pointwise

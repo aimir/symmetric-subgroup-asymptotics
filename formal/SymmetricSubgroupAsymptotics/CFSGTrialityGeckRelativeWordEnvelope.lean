@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckNormalizerEnvelope
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4FixedWordClassification
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckNormalizerEnvelope
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4FixedWordClassification
+
+@[expose] public section
 
 /-! Equal actual lattice actions give a matrix-word ratio in the
 proved simultaneous-normalizer envelope. Thus a triality-compatible
 Weyl word can be replaced by a genuinely fixed relative word without
 asserting that its lattice-kernel ratio lies in the generated torus. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -40,7 +45,7 @@ theorem same_action_word_ratio_mem (K : Type) [Field K]
   have hlin : linearAction (w ++ inverseWord v) = 1 := by
     rw [linearAction_append,linearAction_inverseWord,he,mul_inv_cancel]
   have hh := identity_word_mem_diagonalNormalizer K (w ++ inverseWord v) hlin
-  simpa only [wordUnit_append,wordUnit_inverseWord] using hh
+  simpa only [wordUnit_append,wordUnit_inverseWord] using! hh
 
 theorem exists_relative_matrix_factor (K : Type) [Field K]
     (w : List (Fin 4))

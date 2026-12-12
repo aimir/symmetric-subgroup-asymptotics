@@ -116,7 +116,7 @@ noncomputable def degreeTwoPairSchurLiftEnvelope_addRelative
           (extensionConstant *
             (2 : ℝ) ^
               (representationSchurCapacity M.ρ * ((b : ℝ) / 2))) := by
-      simpa only [extensionConstant] using hraw
+      simpa only [extensionConstant] using! hraw
     have hb : 0 ≤ (b : ℝ) := Nat.cast_nonneg b
     have hrelative : 0 ≤ (relative : ℝ) := Nat.cast_nonneg relative
     have hlog := half_le_logb_two_thirtyEight_div_twentyFive

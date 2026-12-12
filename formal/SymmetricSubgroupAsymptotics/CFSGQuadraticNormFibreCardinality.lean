@@ -7,6 +7,7 @@ import Mathlib.Tactic.Ring
 in its actual Frobenius fixed field. Cyclic-unit kernel counting gives
 q+1 at each nonzero value; no unitary group is identified or counted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGQuadraticNormFibreCardinality

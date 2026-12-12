@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourInnerBracketCandidateReplay
-import SymmetricSubgroupAsymptotics.CFSGReeFFourInnerBracketCorrectedReplay
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourInnerBracketCandidateReplay
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourInnerBracketCorrectedReplay
+
+@[expose] public section
 
 /-! The two frozen replay dictionaries evaluate to the SAME literal
 nineteen-root normal form. Equality is proved on roots before applying
 selected-root word evaluation; no matrices or fixedness are unfolded. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -35,7 +40,7 @@ theorem normal_values_eq (K : Type) [CommRing K] [CharP K 2] :
   have h := congrArg
     (value (fun k : Roots A => selectedRootElement A hd hs hp ho K k 1)) normal_roots_eq
   simpa only [value,List.map_map,CFSGNormTwoCharTwoRootWordRewrite.parameter,
-    Function.comp_def] using h
+    Function.comp_def] using! h
 
 theorem initial_values_eq (K : Type) [CommRing K] [CharP K 2] :
     value (CFSGNormTwoCharTwoRootWordRewrite.parameter A hd hs hp ho

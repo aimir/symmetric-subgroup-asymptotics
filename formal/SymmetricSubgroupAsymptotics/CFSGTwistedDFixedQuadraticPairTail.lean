@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDQuadraticPairTail
-import SymmetricSubgroupAsymptotics.CFSGTwistedDTailTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDQuadraticPairTail
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDTailTwist
+
+@[expose] public section
 
 /-! The first-pair stabilizer in the actual defining-fixed quadratic
 matrix group is a literal smaller defining-fixed quadratic group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDBasePoleCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTwistedDSingularSpanning
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDBasePoleCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDSingularSpanning
+
+@[expose] public section
 
 /-! Singular spanning in every actual fixed natural rank, including
 the genuine rank-two tail. Its anisotropic quadratic-extension norm
 plane is retained in the literal base pole coordinates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -35,7 +40,7 @@ theorem base_singular_span_eq_top (q : CFSG.PrimePower) :
   have hv := hle (show E v ∈ (⊤ : Submodule (fixedField q)
     (fixedField q × (q.Extension 2 × fixedField q))) from trivial)
   change E.symm (E v) ∈ S at hv
-  simpa only [LinearEquiv.symm_apply_apply] using hv
+  simpa only [LinearEquiv.symm_apply_apply] using! hv
 
 theorem singular_span_eq_top (n : ℕ) (q : CFSG.PrimePower) :
     Submodule.span (fixedField q) {v : fixedSpace n q | fixedQuadraticForm n q v = 0} = ⊤ := by

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPairedMonomial
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMonomialSupport
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleSupport
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalMiddleAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPairedMonomial
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMonomialSupport
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleSupport
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalMiddleAction
+
+@[expose] public section
 
 /-! An inner radical, including the small rank-two field-two radical,
 is transported into the large OUTER radical by the actual paired Weyl

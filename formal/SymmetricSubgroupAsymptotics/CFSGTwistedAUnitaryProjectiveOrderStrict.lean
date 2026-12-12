@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveOrderLower
-import SymmetricSubgroupAsymptotics.CFSGDisjointSylowProjectiveOrderStrict
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveOrderLower
+public import SymmetricSubgroupAsymptotics.CFSGDisjointSylowProjectiveOrderStrict
+
+@[expose] public section
 
 /-! Strict order growth of the actual original unitary central quotient,
 using its actual nontrivial opposite Sylows. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -42,12 +47,12 @@ theorem twistedA_shifted_order_strict_lower (q : CFSG.PrimePower) (s : ℕ) :
   have hexp : 0 < (s + 3) * (s + 4) / 2 := Nat.div_pos (by nlinarith) (by decide)
   have hnontriv : 1 < Nat.card P := by
     rw [hcard]
-    simpa only [pow_zero] using pow_lt_pow_right₀ hq hexp
+    simpa only [pow_zero] using! pow_lt_pow_right₀ hq hexp
   have h := quotient_center_card_strict_lower P Q hPQ hnontriv
   rw [hcard, ← pow_mul] at h
   have he : ((s + 3) * (s + 4) / 2) * 2 = (s + 3) * (s + 4) := by
     have hs : s + 4 - 1 = s + 3 := by omega
-    simpa only [Finset.sum_range_id, hs, Nat.mul_comm] using
+    simpa only [Finset.sum_range_id, hs, Nat.mul_comm] using!
       Finset.sum_range_id_mul_two (s + 4)
   rwa [he] at h
 

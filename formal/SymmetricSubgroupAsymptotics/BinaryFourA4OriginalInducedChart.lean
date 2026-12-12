@@ -67,7 +67,7 @@ def originalCoinducedChart_of_local_epi
     (fullCoordinatesRepresentation.comp eG.toMonoidHom) := by
   have hH : Nat.card H = 3 := sourceLocal_card H eH
   have hle : Nat.card L ≤ 3 := by
-    simpa only [hH] using Nat.card_le_card_of_surjective f hf
+    simpa only [hH] using! Nat.card_le_card_of_surjective f hf
   have htarget : Nat.card L = 3 := by omega
   have hfi : Function.Injective f :=
     ((Nat.bijective_iff_surjective_and_card f).mpr ⟨hf, hH.trans htarget.symm⟩).1

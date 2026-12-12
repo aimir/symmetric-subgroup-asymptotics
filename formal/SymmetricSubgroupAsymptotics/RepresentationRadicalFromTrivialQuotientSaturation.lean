@@ -7,6 +7,9 @@ import Lean.Elab.Tactic.Omega
 original radical. This avoids separate selected displacement witnesses
 when an original-row certificate already kills a state modulo R. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 variable {k G V : Type} [Field k] [Monoid G] [AddCommGroup V] [Module k V]

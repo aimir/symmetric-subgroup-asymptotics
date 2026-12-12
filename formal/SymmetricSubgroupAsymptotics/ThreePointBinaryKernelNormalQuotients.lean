@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.OriginalKernelSmallTopQuotientCard
 three-point group retains the original coarse kernel. The denominator may
 be any original normal subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ThreePointBinaryKernelNormalQuotients
 open OriginalKernelModuleChart
@@ -23,14 +24,14 @@ open OriginalKernelModuleChart
   have hr : IsPGroup 2 R := by
     have hp : 0<Nat.card R := Nat.card_pos
     by_cases h1 : Nat.card R=1
-    · exact IsPGroup.of_card (n := 0) (by simpa using h1)
+    · exact IsPGroup.of_card (n := 0) (by simpa using! h1)
     · have h2 : Nat.card R=2 := by omega
-      exact IsPGroup.of_card (n := 1) (by simpa only [pow_one] using h2)
+      exact IsPGroup.of_card (n := 1) (by simpa only [pow_one] using! h2)
   have hk : IsPGroup 2 f.ker :=
     hK.of_surjective (quotientKernelMap pi N) (quotientKernelMap_surjective pi N)
   have hh := (hr.to_subgroup (⊤ : Subgroup R)).comap_of_ker_isPGroup f hk
   have ht : IsPGroup 2 (⊤ : Subgroup (G ⧸ N)) := by
-    simpa only [Subgroup.comap_top] using hh
+    simpa only [Subgroup.comap_top] using! hh
   exact hQ (ht.of_equiv Subgroup.topEquiv)
 
 end SymmetricSubgroupAsymptotics.ThreePointBinaryKernelNormalQuotients

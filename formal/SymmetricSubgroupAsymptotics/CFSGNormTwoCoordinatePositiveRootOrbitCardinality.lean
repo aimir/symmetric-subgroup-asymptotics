@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootCentralizerCardinality
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveCardinality
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateOrbitCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootCentralizerCardinality
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveCardinality
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateOrbitCardinality
+
+@[expose] public section
 
 /-! The actual positive-group conjugacy orbit of every lattice-labelled
 root subgroup is small by the independently constructed commuting-root

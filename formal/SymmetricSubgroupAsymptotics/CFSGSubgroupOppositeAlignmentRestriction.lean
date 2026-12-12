@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGConjugateComap
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGConjugateComap
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+
+@[expose] public section
 
 /-! Restrict an actual ambient opposite-conjugate alignment to an
 injectively embedded group whose positive subgroup covers the full
@@ -20,7 +24,7 @@ theorem restrict_alignment {G H : Type*} [Group G] [Group H]
     ∃b∈U,U.map (MulAut.conj g).toMonoidHom=(S.comap i).map (MulAut.conj b).toMonoidHom := by
   have hraw : R⊓R.map (MulAut.conj (i g)).toMonoidHom=⊥ := by
     have hh := congrArg (fun T : Subgroup G=>T.map i) hdisj
-    dsimp only at hh
+    dsimp (config := { failIfUnchanged := false }) only at hh
     rwa [Subgroup.map_inf _ _ _ hi,map_conjugate,hU,Subgroup.map_bot] at hh
   obtain ⟨u,hu,he⟩ := halign g hraw
   have huim : u∈U.map i := hU.symm ▸ hu
@@ -29,7 +33,7 @@ theorem restrict_alignment {G H : Type*} [Group G] [Group H]
     rw [←hU,Subgroup.comap_map_eq_self_of_injective (f := i) hi]
   rw [←hbu] at he
   have hh := congrArg (fun T : Subgroup H=>T.comap i) he
-  dsimp only at hh
+  dsimp (config := { failIfUnchanged := false }) only at hh
   rw [comap_conjugate,comap_conjugate,hc] at hh
   exact ⟨b,hb,hh⟩
 

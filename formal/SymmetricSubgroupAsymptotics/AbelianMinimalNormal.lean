@@ -1,7 +1,11 @@
-import Mathlib.GroupTheory.Sylow
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Algebra.Module.ZMod
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+module
+
+public import Mathlib.GroupTheory.Sylow
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.Module.ZMod
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+
+@[expose] public section
 
 /-! A finite abelian minimal normal subgroup is either elementary at
 the specified prime or has order coprime to that prime. The proof uses

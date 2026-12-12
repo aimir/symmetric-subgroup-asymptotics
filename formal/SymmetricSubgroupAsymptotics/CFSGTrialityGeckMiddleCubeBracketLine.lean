@@ -1,15 +1,21 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeLiePairing
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeSpanActions
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeLiePairing
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeSpanActions
+
+@[expose] public section
 
 /-! The bracket of arbitrary original cube coefficients lies on the
 single primitive highest-root line. Two linear span inductions extend the
 checked root-pair identities; no word enumeration or new group presentation
 is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeBracketLine
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 open CFSGTrialityD4NormTwo CFSGTrialityD4PositiveRootOrbits CFSGTrialityD4MiddleCube
 open CFSGTrialityD4CubeComplement CFSGTrialityGeckDiagramCovariance

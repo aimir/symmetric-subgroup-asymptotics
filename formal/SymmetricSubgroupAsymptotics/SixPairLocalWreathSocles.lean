@@ -10,6 +10,7 @@ argument and has uniform bound one. The original correlated pair kernel
 therefore gives quotient-socle bound three. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

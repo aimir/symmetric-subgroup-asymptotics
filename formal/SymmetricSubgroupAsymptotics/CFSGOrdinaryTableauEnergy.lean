@@ -6,6 +6,9 @@ import Mathlib.Tactic.Linarith
 real log densities and therefore applies to every prime, without identifying
 binary ceiling logarithms or introducing a subgroup-counting hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGOrdinaryTableauEnergy
@@ -39,7 +42,7 @@ theorem energy_le_quarter_square (c n : I → ℝ)
     apply Finset.sum_le_sum
     intro j _
     by_cases hji : j<i
-    · simpa only [if_pos hji] using hpair i j
+    · simpa only [if_pos hji] using! hpair i j
     · simp only [if_neg hji,zero_add,le_refl]
   have hswap : (∑ i : I,∑ j : I,if j<i then f j i else 0)=
       ∑ i : I,∑ j : I,if i<j then f i j else 0 := by

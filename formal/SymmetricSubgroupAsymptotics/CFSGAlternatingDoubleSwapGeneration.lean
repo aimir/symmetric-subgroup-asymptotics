@@ -6,6 +6,9 @@ import Mathlib.Tactic.FinCases
 produce an adjacent three-cycle. Together with a full odd rotation this
 gives the actual alternating group by the proved normal-subgroup bridge. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -47,13 +50,13 @@ theorem alternating_le_of_cycle_doubleSwap [Fintype X]
     (h23 : g (f 2) = f 3) (h34 : g (f 3) = f 4) :
     alternatingGroup X ≤ G := by
   have hb : doubleSwap (f 3) (f 4) (f 5) (f 6) ∈ G := by
-    have hs0 : (g ^ 3) (f 0) = f 3 := by simpa using hshift (0 : Fin 4)
-    have hs1 : (g ^ 3) (f 1) = f 4 := by simpa using hshift (1 : Fin 4)
-    have hs2 : (g ^ 3) (f 2) = f 5 := by simpa using hshift (2 : Fin 4)
-    have hs3 : (g ^ 3) (f 3) = f 6 := by simpa using hshift (3 : Fin 4)
+    have hs0 : (g ^ 3) (f 0) = f 3 := by simpa using! hshift (0 : Fin 4)
+    have hs1 : (g ^ 3) (f 1) = f 4 := by simpa using! hshift (1 : Fin 4)
+    have hs2 : (g ^ 3) (f 2) = f 5 := by simpa using! hshift (2 : Fin 4)
+    have hs3 : (g ^ 3) (f 3) = f 6 := by simpa using! hshift (3 : Fin 4)
     have h := G.mul_mem (G.mul_mem (G.pow_mem hg 3) ha) (G.inv_mem (G.pow_mem hg 3))
     rw [conjugate_doubleSwap] at h
-    simpa only [hs0, hs1, hs2, hs3] using h
+    simpa only [hs0, hs1, hs2, hs3] using! h
   have ht : Equiv.swap (f 2) (f 3) * Equiv.swap (f 3) (f 4) ∈ G := by
     have h := G.pow_mem (G.mul_mem hb ha) 2
     rwa [overlap_square f hf] at h
@@ -62,7 +65,7 @@ theorem alternating_le_of_cycle_doubleSwap [Fintype X]
         Set (Equiv.Perm X)) = alternatingGroup X := by
     apply evenPairClosure_eq_alternating hsize g (Equiv.swap (f 3) (f 4)) _
       (Equiv.swap_inv _ _)
-    · simpa only [h34] using Equiv.Perm.closure_cycle_adjacent_swap hcycle hsupport (f 3)
+    · simpa only [h34] using! Equiv.Perm.closure_cycle_adjacent_swap hcycle hsupport (f 3)
     · exact heven
     · exact hcycle.ne_one
     · exact Or.inl (cycle_adjacent_commutator g (f 2) (f 3) (f 4) h23 h34)

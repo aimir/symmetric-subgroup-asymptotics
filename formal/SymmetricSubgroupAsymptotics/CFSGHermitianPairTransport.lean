@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergPairing
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergPairing
+
+@[expose] public section
 
 /-! Literal sesquilinear pairing transport. No involution, positivity,
 finite field, or nondegeneracy premise is needed for these identities. -/

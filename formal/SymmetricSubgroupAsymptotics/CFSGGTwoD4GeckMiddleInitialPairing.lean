@@ -1,16 +1,22 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleCubicCurveWords
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleFixedPairing
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeLiePairing
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortOrbitCommutator
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleCubicCurveWords
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleFixedPairing
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeLiePairing
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortOrbitCommutator
+
+@[expose] public section
 
 /-! The initial cubic coefficient pairs only with the final tensor
 vertex. The actual primitive root commutator proves its nonzero scalar;
 no table of all root-pair constants or guessed signs is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleInitialPairing
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 open CFSGTrialityD4NormTwo CFSGTrialityD4MiddleCube CFSGTrialityD4CubeComplement
 open CFSGTrialityGeckDiagramCovariance CFSGTrialityGeckMiddleFirstLayer
@@ -65,7 +71,7 @@ theorem initialPairingCoefficient_ne_zero (K : Type) [Field K] : initialPairingC
     have hdval : highestFunctional K ((d : K) • E) = (d : K) :=
       ((highestFunctional K).map_smul (d : K) E).trans
         ((congrArg (fun a : K => (d : K)*a) hval).trans (mul_one _))
-    simpa only [smul_eq_mul] using congrArg (fun a : K => (e : K) • a) hdval
+    simpa only [smul_eq_mul] using! congrArg (fun a : K => (e : K) • a) hdval
   rw [hc]
   rcases he with rfl | rfl <;> rcases hd with rfl | rfl <;> norm_num
 

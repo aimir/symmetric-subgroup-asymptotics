@@ -6,6 +6,7 @@ import Lean.Elab.Tactic.Omega
 The exceptional degrees two and three use their literal class budgets,
 not an incorrectly extended GM bound on those degrees. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.GaronziMarotiIntransitiveNumerics
 
 private theorem small_cube_le (a r : ℕ) (hr : r ≤ 3) (ha : a ≤ r) :

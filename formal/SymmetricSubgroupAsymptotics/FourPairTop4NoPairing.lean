@@ -1,6 +1,7 @@
 import SymmetricSubgroupAsymptotics.FiniteStabilizerPairingObstruction
 import SymmetricSubgroupAsymptotics.PrimitiveAffineEightTop4CatalogueBinding
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FourPairTop4NoPairing
 private def paths : Fin 8 → List (Fin 3) :=

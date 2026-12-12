@@ -9,6 +9,9 @@ actual block cover, primitive census and independently bounded whole
 wreath-family maxima supply the numerical half-degree recurrence.
 No transitive-count, exact Tracey or model-count callback is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -34,7 +37,7 @@ private theorem frame_factorial_budget (A n : ℕ) (hn : 2 ≤ n) :
       _ = _ := by rw [←pow_mul]
   have hsquare : 4 ≤ (Nat.log 2 n+2)^2 := by
     have hh := Nat.pow_le_pow_left (show 2 ≤ Nat.log 2 n+2 by omega) 2
-    simpa only [show (2 : ℕ)^2=4 by decide] using hh
+    simpa only [show (2 : ℕ)^2=4 by decide] using! hh
   have hexp : 4+A*(Nat.log 2 n+2)^2+1 ≤ (A+2)*(Nat.log 2 n+2)^2 := by
     nlinarith only [hsquare]
   calc
@@ -74,8 +77,8 @@ theorem exists_actual_recurrence (hCFSG : CFSG.CFSGClassification) :
     have hcond : 2 ≤ r.val.val ∧ 2 ≤ n/r.val.val ∧
         r.val.val*(n/r.val.val)=n := by
       refine ⟨r.property,?_,?_⟩
-      · simpa only [hdiv] using t.property
-      · simpa only [hdiv] using hprod
+      · simpa only [hdiv] using! t.property
+      · simpa only [hdiv] using! hprod
     have hterm : degreeTerm familyMaximum n r.val.val = familyMaximum r.val.val t.val.val := by
       dsimp only [degreeTerm]
       exact (if_pos hcond).trans (congrArg (familyMaximum r.val.val) hdiv)
@@ -84,7 +87,7 @@ theorem exists_actual_recurrence (hCFSG : CFSG.CFSGClassification) :
       have hh := Finset.single_le_sum (s := Finset.range (n+1))
         (f := degreeTerm familyMaximum n) (fun _ _ => Nat.zero_le _)
         (Finset.mem_range.mpr r.val.isLt)
-      simpa only [hterm] using hh
+      simpa only [hterm] using! hh
     exact (family_card_le_maximum R.val R.property Q.val Q.property).trans
       (hsingle.trans (by dsimp only [D]; omega))
   have hprimitive : Nat.card (Primitive n) ≤ P := hA n hn

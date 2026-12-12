@@ -9,6 +9,7 @@ first-vector stabilizer. Applications must prove the literal pairing
 identity for E; no isometry-group recognition or class-count premise is
 hidden in this transport. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

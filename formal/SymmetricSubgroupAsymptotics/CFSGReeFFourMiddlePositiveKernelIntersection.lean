@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveAssociatedMiddle
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedAmbientHom
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveAssociatedMiddle
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedAmbientHom
+
+@[expose] public section
 
 /-! Exact positive-kernel recognition in the SAME actual middle
 parabolic, for every field parameter. Actual fixed sign factorization
@@ -7,6 +11,7 @@ and the faithful actual middle block remove the middle factor. This is
 not an assertion that the whole kernel lies in the derived subgroup or
 that an intrinsic normal 2-core has already been recognized. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourMiddlePositiveKernelIntersection
@@ -34,20 +39,20 @@ private theorem kernel_from_factorization {G C : Type*} [Group G] [Group C]
     have hfa : f a=1 := hI ha
     have hfb : f b=1 := by
       have hz : f (a*b)=1 := (congrArg f he).symm.trans hu.2
-      simpa only [map_mul,hfa,one_mul] using hz
+      simpa only [map_mul,hfa,one_mul] using! hz
     have hb1 : b=1 := congrArg (fun z : B => (z : G))
       (hB (show f.comp B.subtype ⟨b,hb⟩=f.comp B.subtype 1 from
         hfb.trans (map_one f).symm))
-    have hua : u=a := by simpa only [hb1,mul_one] using he
+    have hua : u=a := by simpa only [hb1,mul_one] using! he
     exact hua.symm ▸ ha
   · intro u hu
     exact ⟨hu.1,hI hu⟩
 
 private theorem paired_middle_eq (m : ℕ) : fixedPairedWord m [true]=middleFixedWeyl m := by
   apply Subtype.ext
-  simpa only [if_true] using CFSGReeFFourSimpleInversionBlocks.single_paired_word_val m true
+  simpa only [if_true] using! CFSGReeFFourSimpleInversionBlocks.single_paired_word_val m true
 
-private def middleWeylInParabolic (m : ℕ) : middleParabolic m :=
+def middleWeylInParabolic (m : ℕ) : middleParabolic m :=
   ⟨middleFixedWeyl m,(show Subgroup.closure {middleFixedWeyl m}≤middleParabolic m from le_sup_right)
     (Subgroup.subset_closure (Set.mem_singleton_iff.mpr rfl))⟩
 

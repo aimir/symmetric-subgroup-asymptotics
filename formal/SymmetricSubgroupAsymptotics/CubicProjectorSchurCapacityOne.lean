@@ -73,7 +73,7 @@ theorem capacity_le_one (sigma : Representation (ZMod 2) H V) (a : H)
     let v := sigma.asModuleEquiv (y : sigma.asModule)
     have hv : F v=v := by
       have hh : v+F v=0 := by
-        simpa only [E,F,LinearMap.add_apply,Module.End.one_apply,add_assoc] using hxzero
+        simpa only [E,F,LinearMap.add_apply,Module.End.one_apply,add_assoc] using! hxzero
       exact add_left_cancel (hh.trans (add_self v).symm)
     exact ⟨v,hv⟩
   let f : (P.restrictScalars (ZMod 2)) →ₗ[ZMod 2] V :=
@@ -114,7 +114,7 @@ theorem generatedBy_one (sigma : Representation (ZMod 2) H V)
     (hactive : Module.finrank (ZMod 2) (LinearMap.range (sigma a+(sigma a)^2))≤2) :
     RepresentationGeneratedBy sigma 1 :=
   semisimple_representationGeneratedBy_of_schurCapacity_le sigma 1
-    (by simpa only [Nat.cast_one] using
+    (by simpa only [Nat.cast_one] using!
       capacity_le_one sigma a hgen hcube hfixed hactive)
 
 end SymmetricSubgroupAsymptotics.CubicProjectorSchurCapacityOne

@@ -1,7 +1,11 @@
-import Mathlib.GroupTheory.PresentedGroup
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.Data.Fin.VecNotation
+module
+
+public import Mathlib.GroupTheory.PresentedGroup
+public import Mathlib.GroupTheory.Commutator.Basic
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.Data.Fin.VecNotation
+
+@[expose] public section
 
 /-!
 # Smaller Y presentations

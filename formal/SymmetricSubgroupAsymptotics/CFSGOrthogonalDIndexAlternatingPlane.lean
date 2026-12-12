@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+@[expose] public section
 
 /-! A nonzero alternating pairing splits off an actual nondegenerate
 two-dimensional plane, in every characteristic. This is the elementary
@@ -29,7 +33,6 @@ theorem plane_coefficients_zero (B : LinearMap.BilinForm K V) (hB : B.IsAlt)
   have hvu : B v u ≠ 0 := fun h => huv (hB.isRefl v u h)
   have hu := congrArg (fun x => B u x) hz
   have hv := congrArg (fun x => B v x) hz
-  dsimp only at hu hv
   rw [LinearMap.BilinForm.add_right, LinearMap.BilinForm.smul_right, LinearMap.BilinForm.smul_right,
     hB.self_eq_zero u, mul_zero, zero_add, LinearMap.BilinForm.zero_right] at hu
   rw [LinearMap.BilinForm.add_right, LinearMap.BilinForm.smul_right, LinearMap.BilinForm.smul_right,

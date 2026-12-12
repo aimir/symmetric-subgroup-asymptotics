@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7Y1RankTailPhysical
-import SymmetricSubgroupAsymptotics.Non2PreE7RankTailSourceDichotomyClosure
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7Y1RankTailPhysical
+public import SymmetricSubgroupAsymptotics.Non2PreE7RankTailSourceDichotomyClosure
+
+@[expose] public section
 
 /-!
 # A raw summed source for the exceptional binary pair actions
@@ -15,6 +19,7 @@ displayed complete-source sum on the literal original action.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -124,7 +129,7 @@ theorem physical_normalized_bound
       (preE7NonPairAction w U) P hP S.action S.action_injective
       S.mainCoefficient (S.coldCoefficient b) S.eta S.theta delta cutoff
       (S.exceptionalRaw b) S.mainCoefficient_nonneg (S.summed b P)
-  simpa only [ordinarySubgroupRatio] using h
+  simpa only [ordinarySubgroupRatio] using! h
 
 /-- The normalized exceptional scalar attached to the raw source. -/
 def exceptionalScalar (b : ℕ) : ℝ :=
@@ -230,7 +235,7 @@ noncomputable def toResidualChoiceAdditive
         M.delta M.cutoff (S.exceptionalRaw b) (M.D_nonneg b)
         (M.summed b P)
     simpa [P, M.alpha_eq, exceptionalScalar,
-      ordinarySubgroupRatio] using h
+      ordinarySubgroupRatio] using! h
 
 /-- Install the raw summed source as a concrete pre-`E7` residual row. -/
 noncomputable def toResidualChoice
@@ -268,7 +273,7 @@ noncomputable def toResidualChoice
         M.delta M.cutoff (S.exceptionalRaw b) (M.D_nonneg b)
         (M.combined_summed b P)
     simpa [P, M.alpha_eq, exceptionalScalar,
-      fusionWidthColdKernel, ordinarySubgroupRatio] using h
+      fusionWidthColdKernel, ordinarySubgroupRatio] using! h
 
 end PreE7DegreeTwoPairSummedSource
 

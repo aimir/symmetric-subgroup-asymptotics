@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.RepeatedOddMarkerPhysicalProfile
-import SymmetricSubgroupAsymptotics.FiniteProductPGroup
-import SymmetricSubgroupAsymptotics.PGroupTransitiveDegree
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedOddMarkerPhysicalProfile
+public import SymmetricSubgroupAsymptotics.FiniteProductPGroup
+public import SymmetricSubgroupAsymptotics.PGroupTransitiveDegree
+
+@[expose] public section
 
 /-!
 # Original binary exteriors in the physical repeated-marker count
@@ -13,6 +17,7 @@ require an unproved naturality or an equality for a restricted fibre.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

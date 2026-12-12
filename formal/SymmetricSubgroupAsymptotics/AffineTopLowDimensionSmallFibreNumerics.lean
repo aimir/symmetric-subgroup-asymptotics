@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.RankOneSharpOrderCubeNumerics
 uniformly. The cutoffs are degree49 for order n^4 and degree64 for n^5;
 no prime-power or permutation group is enumerated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.AffineTopLowDimensionSmallFibreNumerics
 

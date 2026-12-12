@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.ActualLocalChiefHead
-import SymmetricSubgroupAsymptotics.ImprimitiveChiefCoordinates
-import SymmetricSubgroupAsymptotics.RelativeSecondIsomorphism
+module
+
+public import SymmetricSubgroupAsymptotics.ActualLocalChiefHead
+public import SymmetricSubgroupAsymptotics.ImprimitiveChiefCoordinates
+public import SymmetricSubgroupAsymptotics.RelativeSecondIsomorphism
+
+@[expose] public section
 
 /-! Original imprimitive actions install the actual local-chief head
 bound. The local component is the literal stabilizer image on the base

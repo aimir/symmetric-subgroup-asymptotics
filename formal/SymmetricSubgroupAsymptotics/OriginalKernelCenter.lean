@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2LiftBound
-import SymmetricSubgroupAsymptotics.BinaryNormalCharacterCriterion
+module
+
+public import SymmetricSubgroupAsymptotics.Non2LiftBound
+public import SymmetricSubgroupAsymptotics.BinaryNormalCharacterCriterion
+
+@[expose] public section
 
 /-! Faithful action on the actual abelian kernel puts the entire center
 of the original extension back in that kernel. Fixed kernel vectors then
@@ -99,9 +103,11 @@ theorem OriginalKernelModuleChart.element_sq (a : A) : E.element a^2=1 := by
       _ = 0 := by rw [show (1:ZMod 2)+(1:ZMod 2)=0 from rfl,zero_smul]
   have hm : (Multiplicative.ofAdd a)^2=1 := by
     apply Multiplicative.toAdd.injective
-    simpa only [pow_two] using ha
+    rw [pow_two]
+    exact ha
   have h := congrArg Subtype.val (congrArg E.equiv hm)
-  simpa only [map_pow,map_one] using h
+  simpa only [map_pow,map_one,Subgroup.coe_pow,Subgroup.coe_one,
+    OriginalKernelModuleChart.element] using h
 
 include E in
 /-- The center is elementary binary because it is contained in the

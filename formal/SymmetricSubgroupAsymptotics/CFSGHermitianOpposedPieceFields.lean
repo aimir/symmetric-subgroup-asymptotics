@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianCrossDuality
-import SymmetricSubgroupAsymptotics.CFSGHermitianLocalFieldCoherence
-import SymmetricSubgroupAsymptotics.CFSGHermitianPointFunctionals
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianCrossDuality
+public import SymmetricSubgroupAsymptotics.CFSGHermitianLocalFieldCoherence
+public import SymmetricSubgroupAsymptotics.CFSGHermitianPointFunctionals
+
+@[expose] public section
 
 /-! The constructed local semilinear pieces on two nondegenerately
 paired singular planes have one field component. Their cross-zero
@@ -8,6 +12,7 @@ relation comes from the SAME point permutation, and the original
 pairing constructs the required duality. No target duality or field
 coherence is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization

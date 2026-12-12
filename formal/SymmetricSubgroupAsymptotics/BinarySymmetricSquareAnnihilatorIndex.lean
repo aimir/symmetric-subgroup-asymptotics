@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.FieldFunctionalCoordinateCoefficients
 large coupled quotient-index under its actual GL2 congruence stabilizer.
 No extension-field linearity of this subspace is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators

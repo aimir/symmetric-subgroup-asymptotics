@@ -15,6 +15,7 @@ budget on the right.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -169,7 +170,7 @@ theorem envelope_eta_le_weightedAbelianBudget :
       letI : Group D' := groupD'
       letI : Finite D' := finiteD'
       simpa only [weightedAbelianBudget, envelope,
-        RelativeCompleteSourceEnvelope.semisimpleStep] using
+        RelativeCompleteSourceEnvelope.semisimpleStep] using!
         envelope_eta_le_weightedAbelianBudget next
 
 /-- If the literal local-factor product divides a squarefree integer, every
@@ -208,19 +209,19 @@ theorem envelope_eta_le_natHalf_weightedAbelianBudget_of_squarefree
           (hsq.natFactorization_le_one C.p)
       have hcap : (h : ℝ) ≤ (a : ℝ) * Fintype.card I / 2 := by
         rw [hh] at capacity_le_half
-        simpa only [a] using capacity_le_half
+        simpa only [a] using! capacity_le_half
       have hcap' : h ≤ (Fintype.card I / 2) * a := by
         have haCases : a = 0 ∨ a = 1 := by omega
         rcases haCases with ha0 | ha1
         · have hc0R : (h : ℝ) = 0 := by
             apply le_antisymm
-            · simpa only [ha0, Nat.cast_zero, zero_mul, zero_div] using hcap
+            · simpa only [ha0, Nat.cast_zero, zero_mul, zero_div] using! hcap
             · positivity
           have hc0 : h = 0 := by exact_mod_cast hc0R
           simp [ha0, hc0]
         · have hcap1 : (h : ℝ) ≤
               (Fintype.card I : ℝ) / 2 := by
-            simpa only [ha1, Nat.cast_one, one_mul] using hcap
+            simpa only [ha1, Nat.cast_one, one_mul] using! hcap
           have htwiceR : ((2 * h : ℕ) : ℝ) ≤
               (Fintype.card I : ℝ) := by
             push_cast
@@ -229,8 +230,8 @@ theorem envelope_eta_le_natHalf_weightedAbelianBudget_of_squarefree
             exact_mod_cast htwiceR
           have hfloor : h ≤ Fintype.card I / 2 :=
             (Nat.le_div_iff_mul_le (by norm_num : 0 < 2)).2 (by
-              simpa only [Nat.mul_comm] using htwice)
-          simpa only [ha1, Nat.mul_one] using hfloor
+              simpa only [Nat.mul_comm] using! htwice)
+          simpa only [ha1, Nat.mul_one] using! hfloor
       have hslope : 0 ≤ Real.logb 2 C.p / C.p :=
         div_nonneg
           (Real.logb_nonneg (by norm_num)
@@ -251,7 +252,7 @@ theorem envelope_eta_le_natHalf_weightedAbelianBudget_of_squarefree
             ring
       have hnextdiv : next.localFactorOrderProduct ∣ n := by
         apply (dvd_mul_left next.localFactorOrderProduct (C.p ^ a)).trans
-        simpa only [localFactorOrderProduct, a] using hdiv
+        simpa only [localFactorOrderProduct, a] using! hdiv
       have hnext := ih hnextIntegral hnextdiv
       calc
         (ActualWreathCompressionTower.elementary S D' phi hphi C H
@@ -275,9 +276,9 @@ theorem envelope_eta_le_natHalf_weightedAbelianBudget_of_squarefree
       let k := ∏ i : C.ι, Nat.card (C.factor i)
       have hnextdiv : next.localFactorOrderProduct ∣ n := by
         apply (dvd_mul_left next.localFactorOrderProduct k).trans
-        simpa only [localFactorOrderProduct, k] using hdiv
+        simpa only [localFactorOrderProduct, k] using! hdiv
       simpa only [weightedAbelianBudget, envelope,
-        RelativeCompleteSourceEnvelope.semisimpleStep] using
+        RelativeCompleteSourceEnvelope.semisimpleStep] using!
         ih hintegral hnextdiv
 
 /-- The prime-weighted elementary budget is bounded by the factorization of

@@ -1,11 +1,16 @@
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! The centralizer factor for a product of k disjoint three-cycles is
 strictly smaller than that for one three-cycle, except for degree6,k=2.
 These are uniform factorial inequalities, not a finite-degree table. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGAlternatingThreeCycleNumerics
 

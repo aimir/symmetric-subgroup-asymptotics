@@ -6,6 +6,7 @@ one generator for every invariant submodule. Averaging separates the two
 types, so pairing their generators costs no additional position. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -28,14 +29,14 @@ theorem fullCycle_cube : fullCycle ^ 3 = 1 := by
 def fixedPart (W : Submodule Scalar Coordinates) : Submodule Scalar Scalar where
   carrier := {a | (a, 0) ∈ W}
   zero_mem' := W.zero_mem
-  add_mem' ha hb := by simpa using W.add_mem ha hb
-  smul_mem' a b hb := by simpa using W.smul_mem a hb
+  add_mem' ha hb := by simpa using! W.add_mem ha hb
+  smul_mem' a b hb := by simpa using! W.smul_mem a hb
 
 def planePart (W : Submodule Scalar Coordinates) : Submodule Scalar Plane where
   carrier := {x | (0, x) ∈ W}
   zero_mem' := W.zero_mem
-  add_mem' hx hy := by simpa using W.add_mem hx hy
-  smul_mem' a x hx := by simpa using W.smul_mem a hx
+  add_mem' hx hy := by simpa using! W.add_mem hx hy
+  smul_mem' a x hx := by simpa using! W.smul_mem a hx
 
 theorem fixed_mem (W : Submodule Scalar Coordinates)
     (hW : ∀ x ∈ W, fullCycle x ∈ W) (x : Coordinates) (hx : x ∈ W) :
@@ -120,7 +121,7 @@ theorem exists_cyclic_vector (W : Submodule Scalar Coordinates)
   obtain ⟨x, hx, hxgen⟩ := plane_submodule_cyclic (planePart W) (planePart_cycle W hW)
   refine ⟨(a, x), ?_, ?_⟩
   · have h := W.add_mem ha hx
-    simpa using h
+    simpa using! h
   · intro L hL hv y hy
     have haL : (a, 0) ∈ L := fixed_mem L hL (a, x) hv
     have hxL : (0, x) ∈ L := plane_mem L hL (a, x) hv
@@ -131,8 +132,8 @@ theorem exists_cyclic_vector (W : Submodule Scalar Coordinates)
       (L.add_mem (L.smul_mem c hxL) (L.smul_mem d hcxL))
     have hid : b • (a, (0 : Plane)) + (c • ((0 : Scalar), x) + d • (0, cycle x)) = y := by
       apply Prod.ext
-      · simpa using hb
-      · simpa using hcd
+      · simpa using! hb
+      · simpa using! hcd
     exact hid ▸ h
 
 end QuaternaryTernaryCyclicSubmodules

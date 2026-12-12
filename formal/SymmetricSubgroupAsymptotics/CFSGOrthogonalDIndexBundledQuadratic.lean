@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPolarForm
-import Mathlib.LinearAlgebra.QuadraticForm.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPolarForm
+public import Mathlib.LinearAlgebra.QuadraticForm.Basic
+
+@[expose] public section
 
 /-! The checked literal split Q is bundled as an actual quadratic form.
 Its actual polar form is nondegenerate in every characteristic. These

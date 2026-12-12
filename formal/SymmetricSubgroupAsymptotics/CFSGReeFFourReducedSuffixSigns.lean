@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylPositivePartMonotonicity
-import SymmetricSubgroupAsymptotics.CFSGReeFFourInversionPeelingWords
-import SymmetricSubgroupAsymptotics.CFSGE6FiniteRootMenu
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylPositivePartMonotonicity
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourInversionPeelingWords
+public import SymmetricSubgroupAsymptotics.CFSGE6FiniteRootMenu
+
+@[expose] public section
 
 /-! Reduced alternating relative words retain every surviving positive
 root under terminal suffixes. Only one terminal deletion is checked per
 length, in eight separately bounded integer certificates on the existing
 complete E6 root menu. All suffixes then follow by induction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

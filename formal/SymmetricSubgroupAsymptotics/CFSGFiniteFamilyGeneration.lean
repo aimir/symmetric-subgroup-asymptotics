@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSporadicGeneration
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSporadicGeneration
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+@[expose] public section
 
 /-! A finite family of fixed concrete group types has a uniform finite
 generation bound on its finite members. No order formula, identification,

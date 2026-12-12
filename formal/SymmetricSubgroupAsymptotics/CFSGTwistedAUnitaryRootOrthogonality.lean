@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRootAxisPairing
-import SymmetricSubgroupAsymptotics.CFSGRankOneRootCommutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRootAxisPairing
+public import SymmetricSubgroupAsymptotics.CFSGRankOneRootCommutation
+
+@[expose] public section
 
 /-! Nonidentity actual central-root elements commute exactly when
 their point labels are orthogonal for the literal signed Hermitian
 form. Both natural and ORIGINAL projective commutation are retained,
 uniformly including characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix
@@ -19,7 +24,7 @@ private theorem commute_map_iff {G H : Type*} [Monoid G] [Monoid H]
   constructor
   · intro h
     apply hf
-    simpa only [map_mul] using h.eq
+    simpa only [map_mul] using! h.eq
   · intro h
     change f a * f b = f b * f a
     rw [← map_mul, ← map_mul, h.eq]
@@ -36,7 +41,7 @@ private theorem commute_scaled_rankOne_iff {K V : Type*} [Field K] [AddCommGroup
   have hfu' : (a • f) u = 0 := by simp only [LinearMap.smul_apply, hfu, smul_zero]
   have hr' : (a • f) v = 0 ↔ (b • g) u = 0 := by
     simpa only [LinearMap.smul_apply, smul_eq_mul, mul_eq_zero_iff_left ha,
-      mul_eq_zero_iff_left hb] using hr
+      mul_eq_zero_iff_left hb] using! hr
   rw [CFSGRankOneRootCommutation.commute_one_add_rankOne_iff u v (a • f) (b • g)
     (smul_ne_zero ha hf) hfu' hr']
   exact mul_eq_zero_iff_left ha
@@ -54,7 +59,7 @@ private theorem extreme_conjugate_apply {K : Type} [Field K] (r : ℕ)
     Matrix.add_mulVec, Matrix.one_mulVec, Matrix.single_mulVec, hs,
     Matrix.mulVec_add, Matrix.mulVec_smul, Matrix.mulVec_mulVec, Units.mul_inv, Matrix.one_mulVec]
 
-private def matrixUnitsEndHom {K I : Type*} [Field K] [Fintype I] [DecidableEq I] :
+def matrixUnitsEndHom {K I : Type*} [Field K] [Fintype I] [DecidableEq I] :
     (Matrix I I K)ˣ →* Module.End K (I → K) where
   toFun g := Matrix.mulVecLin (g : Matrix I I K)
   map_one' := Matrix.mulVecLin_one

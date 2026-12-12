@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreForkDiagram
-import SymmetricSubgroupAsymptotics.CFSGSerreFieldTwistGraph
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreForkDiagram
+public import SymmetricSubgroupAsymptotics.CFSGSerreFieldTwistGraph
+
+@[expose] public section
 
 /-! The four ordinary twisted constructions in the pinned CFSG models use
 actual diagram--Frobenius automorphisms on their original elementary groups.

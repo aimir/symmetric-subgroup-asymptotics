@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7SaprimOddLargeAffine
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7SaprimOddLargeAffine
+
+@[expose] public section
 
 /-!
 # Exceptional odd primitive affine SAPRIM rows
@@ -21,6 +25,7 @@ and both finite coefficient sums required by the T1 owner package.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -32,7 +37,7 @@ open AffineModel Equiv SemidirectProduct
 local instance : Fact (Nat.Prime 3) := ⟨by norm_num⟩
 local instance : Fact (Nat.Prime 5) := ⟨by norm_num⟩
 
-private abbrev NormalAxis {w : ℕ} (i : PreE7NonPairActionClass w) :=
+abbrev SaprimExceptionalNormalAxis {w : ℕ} (i : PreE7NonPairActionClass w) :=
   {N : Subgroup (preE7NonPairAction w i) // N.Normal}
 
 /-! ## The two audited finite-group inputs -/
@@ -68,12 +73,12 @@ structure PreE7DegreeTwentyFiveCentralFourBound
 
 /-! ## Shared literal affine quotient transport -/
 
-private theorem mapped_normal_ne_bot
+theorem mapped_normal_ne_bot
     {w p d : ℕ} {i : PreE7NonPairActionClass w}
     [Fact p.Prime]
     {R : Subgroup (AffineModel.GLV p d)}
     (e : preE7NonPairAction w i ≃* AffineModel.Aff R)
-    (N : NormalAxis i) (hN : N.1 ≠ ⊥) :
+    (N : SaprimExceptionalNormalAxis i) (hN : N.1 ≠ ⊥) :
     N.1.map e.toMonoidHom ≠ ⊥ := by
   intro hb
   apply hN
@@ -97,7 +102,7 @@ structure PreE7SaprimDegreeNineSource
   width_eq : w = 9
   comparator : PreE7DegreeNineCentralProductComparator R
   main_menu : ∀ b,
-    (Nat.card (NormalAxis i) : ℝ) * comparator.coefficient ≤
+    (Nat.card (SaprimExceptionalNormalAxis i) : ℝ) * comparator.coefficient ≤
       (2 : ℝ) ^
         (16 * (w : ℝ) * Real.log ((w + b + 2 : ℕ) : ℝ) ^ 2)
   tail_menu : ∀ b,
@@ -110,18 +115,18 @@ namespace PreE7SaprimDegreeNineSource
 variable {w : ℕ} {i : PreE7NonPairActionClass w}
   (S : PreE7SaprimDegreeNineSource w i)
 
-private theorem affine_epi_le {b : ℕ}
+theorem affine_epi_le {b : ℕ}
     (J : Subgroup (Equiv.Perm (Fin b))) :
     (Nat.card (GroupEpimorphism J (AffineModel.Aff S.R)) : ℝ) ≤
       (Nat.card (AffineModel.Aff S.R ≃* AffineModel.Aff S.R) : ℝ) *
         (2 : ℝ) ^ ((Real.logb 2 3 / 3) * b) := by
   letI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
-  simpa using
+  simpa using!
     ((AffineModel.target S.irreducible S.length (by norm_num : 0 < 2)).epi_card_le_prime
       (J := J))
 
 include S in
-private theorem comparator_window :
+theorem comparator_window :
     preE7CharacterRho * w ≤
       ((evenWidth w : ℝ) - ((max 2 6 : ℕ) : ℝ)) / 8 := by
   rw [S.width_eq]
@@ -129,7 +134,7 @@ private theorem comparator_window :
 
 /-- Every nonbottom affine axis is first transported to a literal quotient
 of `R`, then bounded by the one complete central-product statistic. -/
-def axis (N : NormalAxis i) :
+def axis (N : SaprimExceptionalNormalAxis i) :
     PreE7SmallAxisCertificate (preE7NonPairAction w i) N S.comparator.Q
       (Real.logb 2 3 / 3) := by
   by_cases hN : N.1 = ⊥
@@ -169,13 +174,13 @@ def axis (N : NormalAxis i) :
             completeQuotientWeight (R := S.comparator.Q) J +
           0 * (2 : ℝ) ^ ((Real.logb 2 3 / 3) * b) := by ring
 
-private theorem axis_mainCoefficient_le (N : NormalAxis i) :
+private theorem axis_mainCoefficient_le (N : SaprimExceptionalNormalAxis i) :
     (S.axis N).mainCoefficient ≤ S.comparator.coefficient := by
   by_cases hN : N.1 = ⊥ <;>
     simp [axis, hN, PreE7SmallAxisCertificate.mainCoefficient,
       S.comparator.coefficient_nonneg]
 
-private theorem axis_tailCoefficient_le (N : NormalAxis i) :
+private theorem axis_tailCoefficient_le (N : SaprimExceptionalNormalAxis i) :
     (S.axis N).tailCoefficient ≤
       if N.1 = ⊥ then
         (Nat.card (AffineModel.Aff S.R ≃* AffineModel.Aff S.R) : ℝ) else 0 := by
@@ -201,30 +206,30 @@ noncomputable def numericalData :
     intro b
     unfold fusionAxisEnvelopeTotal
     calc
-      (∑ N : NormalAxis i, ((S.toData).certificate .saprim).C b N) ≤
-          ∑ _N : NormalAxis i, S.comparator.coefficient := by
+      (∑ N : SaprimExceptionalNormalAxis i, ((S.toData).certificate .saprim).C b N) ≤
+          ∑ _N : SaprimExceptionalNormalAxis i, S.comparator.coefficient := by
         apply Finset.sum_le_sum
         intro N _
         exact S.axis_mainCoefficient_le N
-      _ = (Nat.card (NormalAxis i) : ℝ) * S.comparator.coefficient := by
+      _ = (Nat.card (SaprimExceptionalNormalAxis i) : ℝ) * S.comparator.coefficient := by
         simp [Finset.sum_const, nsmul_eq_mul]
       _ ≤ _ := S.main_menu b
   tail_total_bound := by
     intro b
     unfold fusionAxisEnvelopeTotal
-    let B : NormalAxis i := ⟨⊥, inferInstance⟩
+    let B : SaprimExceptionalNormalAxis i := ⟨⊥, inferInstance⟩
     calc
-      (∑ N : NormalAxis i,
+      (∑ N : SaprimExceptionalNormalAxis i,
           ((S.toData).certificate .saprim).tailCoefficient b N) ≤
-          ∑ N : NormalAxis i,
+          ∑ N : SaprimExceptionalNormalAxis i,
             if N = B then
               (Nat.card (AffineModel.Aff S.R ≃* AffineModel.Aff S.R) : ℝ) else 0 := by
         apply Finset.sum_le_sum
         intro N _
         have hiff : N = B ↔ N.1 = ⊥ := ⟨
-          fun hn => by simpa [B] using congrArg Subtype.val hn,
-          fun hn => Subtype.ext (by simpa [B] using hn)⟩
-        simpa only [hiff] using S.axis_tailCoefficient_le N
+          fun hn => by simpa [B] using! congrArg Subtype.val hn,
+          fun hn => Subtype.ext (by simpa [B] using! hn)⟩
+        simpa only [hiff] using! S.axis_tailCoefficient_le N
       _ = (Nat.card (AffineModel.Aff S.R ≃* AffineModel.Aff S.R) : ℝ) := by
         simp [B]
       _ ≤ _ := S.tail_menu b
@@ -245,7 +250,7 @@ structure PreE7SaprimDegreeTwentyFiveSource
   centralFour : PreE7DegreeTwentyFiveCentralFourBound R
   tail_menu : ∀ b,
     (Nat.card (AffineModel.Aff R ≃* AffineModel.Aff R) : ℝ) +
-        (Nat.card (NormalAxis i) : ℝ) * centralFour.coefficient ≤
+        (Nat.card (SaprimExceptionalNormalAxis i) : ℝ) * centralFour.coefficient ≤
       (2 : ℝ) ^
         (16 * (w : ℝ) * Real.log ((w + b + 2 : ℕ) : ℝ) ^ 2)
 
@@ -270,7 +275,7 @@ private theorem degreeTwentyFiveCentralSlope_lt_seventeen_sixths :
   linarith
 
 include S in
-private theorem tail_window :
+theorem tail_window :
     degreeTwentyFiveCentralSlope ≤ preE7CharacterWindow w := by
   have hlog := degreeTwentyFiveCentralSlope_lt_seventeen_sixths
   rw [S.width_eq]
@@ -278,7 +283,7 @@ private theorem tail_window :
   norm_num at hlog ⊢
   linarith
 
-private theorem affine_epi_le {b : ℕ}
+theorem affine_epi_le {b : ℕ}
     (J : Subgroup (Equiv.Perm (Fin b))) :
     (Nat.card (GroupEpimorphism J (AffineModel.Aff S.R)) : ℝ) ≤
       (Nat.card (AffineModel.Aff S.R ≃* AffineModel.Aff S.R) : ℝ) *
@@ -302,7 +307,7 @@ private theorem affine_epi_le {b : ℕ}
 /-- Every axis is a pure tail.  The bottom uses the sharp affine-head bound;
 all nonbottom axes are first transported to a literal quotient of `R` and
 then absorbed by the complete central-`C₄` theorem. -/
-def axis (N : NormalAxis i) :
+def axis (N : SaprimExceptionalNormalAxis i) :
     PreE7SmallAxisCertificate (preE7NonPairAction w i) N PUnit
       degreeTwentyFiveCentralSlope := by
   by_cases hN : N.1 = ⊥
@@ -334,12 +339,12 @@ def axis (N : NormalAxis i) :
       ⟨M, inferInstance⟩ (MulEquiv.refl _)).trans
         (S.centralFour.complete_bound J)
 
-private theorem axis_mainCoefficient (N : NormalAxis i) :
+private theorem axis_mainCoefficient (N : SaprimExceptionalNormalAxis i) :
     (S.axis N).mainCoefficient = 0 := by
   by_cases hN : N.1 = ⊥ <;>
     simp [axis, hN, PreE7SmallAxisCertificate.mainCoefficient]
 
-private theorem axis_tailCoefficient_le (N : NormalAxis i) :
+private theorem axis_tailCoefficient_le (N : SaprimExceptionalNormalAxis i) :
     (S.axis N).tailCoefficient ≤
       (if N.1 = ⊥ then
         (Nat.card (AffineModel.Aff S.R ≃* AffineModel.Aff S.R) : ℝ) else 0) +
@@ -367,7 +372,7 @@ noncomputable def numericalData :
     intro b
     unfold fusionAxisEnvelopeTotal
     have hz :
-        (∑ N : NormalAxis i, ((S.toData).certificate .saprim).C b N) = 0 := by
+        (∑ N : SaprimExceptionalNormalAxis i, ((S.toData).certificate .saprim).C b N) = 0 := by
       apply Finset.sum_eq_zero
       intro N _
       exact S.axis_mainCoefficient N
@@ -376,22 +381,22 @@ noncomputable def numericalData :
   tail_total_bound := by
     intro b
     unfold fusionAxisEnvelopeTotal
-    let B : NormalAxis i := ⟨⊥, inferInstance⟩
+    let B : SaprimExceptionalNormalAxis i := ⟨⊥, inferInstance⟩
     calc
-      (∑ N : NormalAxis i,
+      (∑ N : SaprimExceptionalNormalAxis i,
           ((S.toData).certificate .saprim).tailCoefficient b N) ≤
-          ∑ N : NormalAxis i,
+          ∑ N : SaprimExceptionalNormalAxis i,
             ((if N = B then
                 (Nat.card (AffineModel.Aff S.R ≃* AffineModel.Aff S.R) : ℝ) else 0) +
               S.centralFour.coefficient) := by
         apply Finset.sum_le_sum
         intro N _
         have hiff : N = B ↔ N.1 = ⊥ := ⟨
-          fun hn => by simpa [B] using congrArg Subtype.val hn,
-          fun hn => Subtype.ext (by simpa [B] using hn)⟩
-        simpa only [hiff] using S.axis_tailCoefficient_le N
+          fun hn => by simpa [B] using! congrArg Subtype.val hn,
+          fun hn => Subtype.ext (by simpa [B] using! hn)⟩
+        simpa only [hiff] using! S.axis_tailCoefficient_le N
       _ = (Nat.card (AffineModel.Aff S.R ≃* AffineModel.Aff S.R) : ℝ) +
-          (Nat.card (NormalAxis i) : ℝ) * S.centralFour.coefficient := by
+          (Nat.card (SaprimExceptionalNormalAxis i) : ℝ) * S.centralFour.coefficient := by
         rw [Finset.sum_add_distrib]
         simp [B, Finset.sum_const, nsmul_eq_mul]
       _ ≤ _ := S.tail_menu b

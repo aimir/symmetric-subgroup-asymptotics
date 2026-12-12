@@ -23,6 +23,7 @@ assumed here.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -95,12 +96,12 @@ theorem exists_binaryPrimaryLinearCharacter_detects_square (g : G)
     ∃ χ : G →* kˣ, IsPGroup 2 χ.range ∧
       (χ g) ^ 4 = 1 ∧ (χ g) ^ 2 ≠ 1 := by
   have hsquare : (g ^ 2) ^ 2 = 1 := by
-    simpa only [← pow_mul] using hg
+    simpa only [← pow_mul] using! hg
   obtain ⟨χ, hbinary, hχ⟩ :=
     exists_binaryPrimaryLinearCharacter_detects (k := k) (g ^ 2) hsquare hderived
   refine ⟨χ, hbinary, ?_, ?_⟩
   · rw [← map_pow, hg, map_one]
-  · simpa only [map_pow] using hχ
+  · simpa only [map_pow] using! hχ
 
 /-- The actual central binary socle directions lying in a subgroup. -/
 def binaryCentralOmegaSubmodule (N : Subgroup G) :

@@ -1,15 +1,20 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryPointRadical
-import SymmetricSubgroupAsymptotics.BinaryQuadraticLiftAction
-import SymmetricSubgroupAsymptotics.CFSGSymplecticUniformTail
-import SymmetricSubgroupAsymptotics.CFSGSymplecticHeisenbergVectorAction
-import SymmetricSubgroupAsymptotics.CFSGSymplecticHeisenbergShearEquivariance
-import SymmetricSubgroupAsymptotics.MatrixUnitBilinearIsometryOrderBound
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryPointRadical
+public import SymmetricSubgroupAsymptotics.BinaryQuadraticLiftAction
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticUniformTail
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticHeisenbergVectorAction
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticHeisenbergShearEquivariance
+public import SymmetricSubgroupAsymptotics.MatrixUnitBilinearIsometryOrderBound
+
+@[expose] public section
 
 /-! The actual smaller elementary symplectic matrices act on the binary
 point chart by its genuine quadratic correction. Natural form
 preservation discharges the lift's hypothesis; actual shear conjugation
 discharges covariance. No Levi recognition or assumed action occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -22,7 +27,7 @@ open CFSGSymplecticUniformTail CFSGSymplecticHeisenbergVectorAction
 open CFSGSymplecticHeisenbergShearEquivariance BinaryQuadraticRefinementTransvections
 variable (K : Type) [Field K] [CharP K 2]
 
-private def naturalLinearHom (m : ℕ) : elementaryRootGroup K m →*
+def naturalLinearHom (m : ℕ) : elementaryRootGroup K m →*
     ((Index m → K) ≃ₗ[K] (Index m → K)) :=
   MatrixUnitBilinearIsometryOrderBound.naturalLinearHom K (Index m) (elementaryRootGroup K m)
 

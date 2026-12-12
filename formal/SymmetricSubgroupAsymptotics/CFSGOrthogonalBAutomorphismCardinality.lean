@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSemilinearPolarIsometry
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSemilinearPolarIsometry
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-! The proved original polar realization injects actual abstract B
 automorphisms into special-isometry/field data. Only an upper bound is
 needed: no chosen representation is assumed unique, and no arbitrary
 quotient automorphism is lifted to the original matrix group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBAutomorphismCardinality
 open CFSGOrthogonalBSerreMatrices CFSGOrthogonalBSpecialFormGroup
@@ -57,6 +62,6 @@ theorem automorphism_card_le_special_mul_field (p : ℕ) [Fact p.Prime] [CharP K
     (fun g : specialFormUnits K (s+3)=>(g.val : Mat K (s+3)))
     (fun x y h=>Subtype.ext (Units.ext h))
   have h := Nat.card_le_card_of_injective (encoding K p h2 s) (encoding_injective K p h2 s)
-  simpa only [Nat.card_prod,mul_comm] using h
+  simpa only [Nat.card_prod,mul_comm] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBAutomorphismCardinality

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.OddSmallComplementCeilingAggregation
-import SymmetricSubgroupAsymptotics.CentralBinomialNormalizedAntitone
-import SymmetricSubgroupAsymptotics.ActualWreathChooseDivisorCapacity
+module
+
+public import SymmetricSubgroupAsymptotics.OddSmallComplementCeilingAggregation
+public import SymmetricSubgroupAsymptotics.CentralBinomialNormalizedAntitone
+public import SymmetricSubgroupAsymptotics.ActualWreathChooseDivisorCapacity
+
+@[expose] public section
 
 /-! A shared-head scalar interval with an actual top ceiling. The
 coefficients are the proved zero/nonzero odd-kernel costs, and the exact
@@ -8,6 +12,7 @@ choose rate is retained. No action, exponent, or group census is used.
 The logarithmic interval is installed from the actual point count in a
 separate original-action consumer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryAffineSharedSmallComplementInterval
 open ActualWreathChooseDivisorCapacity
@@ -17,7 +22,7 @@ theorem shared_choose_coefficient_le (a : ℕ) (ha : 6 ≤ a) :
       ((1 / 2 : ℝ) + primaryRate 2 a + 1 / (2 : ℝ) ^ a) ≤ 53 / 64 := by
   have hu : primaryRate 2 a ≤ 5 / 16 := by
     have hh : primaryRate 2 a ≤ primaryRate 2 6 := by
-      simpa only [primaryRate,show (2 : ℕ) - 1 = 1 by decide,Nat.mul_one] using
+      simpa only [primaryRate,show (2 : ℕ) - 1 = 1 by decide,Nat.mul_one] using!
         CentralBinomialNormalizedAntitone.normalized_antitone ha
     have h6 : primaryRate 2 6 = 5 / 16 := by
       norm_num [primaryRate,show Nat.choose 6 3 = 20 by decide]

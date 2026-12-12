@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGAlternatingPairOperator
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingPairOperator
+
+@[expose] public section
 
 /-! Exact products of original rank-two pair operators with a shared
 vector. The retained cross term distinguishes a singular 3-space from
 mere commutation, including in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPairProduct
 open CFSGAlternatingPairOperator

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalComplementAction
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalAxisAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalComplementAction
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalAxisAction
+
+@[expose] public section
 
 /-! Actual ambient original complement subgroups agree with the literal
 projection of the canonical complements. Ambient automorphisms preserving

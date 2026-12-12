@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedParabolics
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedOriginalCentralKernel
-import SymmetricSubgroupAsymptotics.CoprimeTernaryCentralizerLift
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedParabolics
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedOriginalCentralKernel
+public import SymmetricSubgroupAsymptotics.CoprimeTernaryCentralizerLift
+
+@[expose] public section
 
 /-! The intrinsic upper normalizer of J maps onto the literal ORIGINAL
 positive Sylow normalizer. The original kernel is contained in this

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootString
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootSubgroup
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNegativeWordCoefficients
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckGeneratedLieInvariance
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootString
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootSubgroup
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNegativeWordCoefficients
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckGeneratedLieInvariance
+
+@[expose] public section
 
 /-! The actual root string for the original rootWitness coefficient.
 Generated-Lie membership and degree are proved from the SAME actual
@@ -24,7 +28,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
 local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "s₀" => coordinateIndexEquiv A hd hs hp ho
 local notation "D" => realizationData A hs hp b₀ s₀
-private abbrev CoordMat := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) ℚ
+abbrev CoordMat := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) ℚ
 local notation "Mat" => CoordMat A hd hs hp ho
 local notation "ell" => latticeWeight A hs hp b₀
 

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.SocleNormalGeneratorNumber
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.SocleNormalGeneratorNumber
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-!
 # Normal generators of a finite socle from factor sizes
@@ -18,6 +22,7 @@ consumed by the published Zmud theorem.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -34,7 +39,7 @@ private theorem finset_sup_normal {G : Type} [Group G]
       letI : N.Normal := hA N (Finset.mem_insert_self N A)
       letI : (A.sup (fun M : Subgroup G => M)).Normal := ih (fun M hM =>
         hA M (Finset.mem_insert_of_mem hM))
-      simpa only [Finset.sup_insert, id_eq] using
+      simpa only [Finset.sup_insert, id_eq] using!
         (inferInstance : (N ⊔ A.sup (fun M : Subgroup G => M)).Normal)
 
 private theorem card_sup_eq_mul_of_minimal_not_le
@@ -101,7 +106,7 @@ private theorem exists_independent_minimal_subfamily
         · rw [Finset.sup_insert, Finset.sup_insert, ← hsup]
         · rw [Finset.card_insert_of_notMem hNB, pow_succ, Finset.sup_insert,
             hmul]
-          simpa only [Nat.mul_comm] using
+          simpa only [Nat.mul_comm] using!
             Nat.mul_le_mul hpow (hcard N (Finset.mem_insert_self N A))
 
 private theorem normalGen_finset_sup_minimal_le_card
@@ -156,6 +161,9 @@ private theorem normalGen_finset_sup_minimal_le_card
     MarkedC4.normalGen (B.sup (fun N : Subgroup G => N)) ≤ T.card :=
       MarkedC4.normalGen_le hTsub hclosure
     _ ≤ B.card := Finset.card_image_le
+
+local instance finiteSocleSubgroupFintype (X : Type*) [Group X] [Finite X] :
+    Fintype (Subgroup X) := Fintype.ofFinite _
 
 /-- The part of the ambient socle carried by a fixed subgroup.  The factors
 in this definition are minimal normal subgroups of the ambient group, not
@@ -230,7 +238,7 @@ theorem normalGen_finiteGroupSoclePart_le_of_card
     (Nat.pow_le_pow_iff_right (by omega : 1 < m)).mp hpow'
   change MarkedC4.normalGen (A.sup id) ≤ t
   have hsup_id : A.sup id = B.sup id := by
-    simpa only using hBsup.symm
+    simpa only using! hBsup.symm
   rw [hsup_id]
   exact (normalGen_finset_sup_minimal_le_card B hB).trans hcardBt
 

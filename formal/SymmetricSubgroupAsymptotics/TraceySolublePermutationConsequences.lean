@@ -10,6 +10,8 @@ single uniform tuple length required by the permutation interface. -/
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite
@@ -28,14 +30,14 @@ theorem traceyBinarySolubleGeneratorCap_bounds (s : ℕ) :
     min_le_right _ _
   have hmul := (Nat.le_div_iff_mul_le
     (by positivity : 0 < 2 ^ traceyBinaryK s)).mp hle
-  simpa only [Nat.mul_comm] using hmul
+  simpa only [Nat.mul_comm] using! hmul
 
 theorem TraceyBinarySolubleFormulaBounds.le_generatorCap {s d : ℕ}
     (h : TraceyBinarySolubleFormulaBounds s d) :
     d ≤ traceyBinarySolubleGeneratorCap s := by
   apply le_min h.1
   apply (Nat.le_div_iff_mul_le (by positivity : 0 < 2 ^ traceyBinaryK s)).2
-  simpa only [Nat.mul_comm] using h.2
+  simpa only [Nat.mul_comm] using! h.2
 
 /-- The stronger orbit theorem, specialized to the actual transitive group
 and the trivial local line, supplies the entire raw permutation interface. -/
@@ -47,7 +49,7 @@ theorem TraceySolubleOrbitInducedModuleInput.permutationFormulaRaw
   · refine ⟨0, ?_, ?_⟩
     · rw [hs0]
       simp [TraceyBinarySolubleFormulaBounds, traceyBinaryK]
-    · simpa only [hs0] using
+    · simpa only [hs0] using!
         (PermutationStabilizerInduced.uniform_card (k := ZMod 2) (G := G) (X := X))
   · obtain ⟨x⟩ := (Nat.card_pos_iff.mp (Nat.pos_of_ne_zero hs0)).1
     let N : Subgroup G := ⊤
@@ -71,13 +73,13 @@ theorem TraceySolubleOrbitInducedModuleInput.permutationFormulaRaw
       intro M
       obtain ⟨e, he, hgen⟩ := hTracey G X x (ZMod 2) rho N P hP M
       have hformula : TraceyBinarySolubleFormulaBounds (Nat.card X) (e o₀) := by
-        simpa only [horbit] using he o₀
+        simpa only [horbit] using! he o₀
       have hcoefficient : min 1 (traceyLocalDualOrbitCount x rho N P) * e o₀ ≤ e o₀ :=
         (Nat.mul_le_mul_right (e o₀) (min_le_left 1 _)).trans_eq (one_mul _)
       apply representationGeneratedBy_mono M.toRepresentation
         (hcoefficient.trans hformula.le_generatorCap)
       rw [Finset.sum_eq_single o₀] at hgen
-      · simpa only [Module.finrank_self] using hgen
+      · simpa only [Module.finrank_self] using! hgen
       · intro b _ hne
         exact (hne (Subsingleton.elim b o₀)).elim
       · simp

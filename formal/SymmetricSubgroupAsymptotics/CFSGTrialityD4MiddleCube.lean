@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4PositiveRootIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4PositiveRootIndex
+
+@[expose] public section
 
 /-! The literal middle-coordinate grading of the D4 roots. Its degree-one
 roots contain the eight vertices of a cube; among positive roots, degree
 at least two is exactly the highest long root. These are lattice facts,
 independent of the characteristic of the eventual coefficient field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityD4MiddleCube

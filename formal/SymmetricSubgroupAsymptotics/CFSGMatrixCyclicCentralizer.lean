@@ -1,4 +1,8 @@
-import Mathlib.Data.Matrix.Basis
+module
+
+public import Mathlib.Data.Matrix.Basis
+
+@[expose] public section
 
 /-! Elementary cyclic-vector tools for the actual commutant of matrices.
 No irreducibility or algebraic-closure hypothesis is required. -/
@@ -21,8 +25,9 @@ theorem eigenvector_of_commutes_projection (A : Matrix I I R) (j : I)
   by_cases hx : x = j
   · subst x
     simp [Matrix.col]
-  · have h := congrArg (fun M : Matrix I I R => M x j) hA
-    dsimp only at h
+  · have h : (A * Matrix.single j j 1 : Matrix I I R) x j =
+        (Matrix.single j j 1 * A : Matrix I I R) x j :=
+      congrArg (fun M : Matrix I I R => M x j) hA
     rw [Matrix.mul_single_apply_same, Matrix.single_mul_apply_of_ne 1 j j x j hx] at h
     simpa [Matrix.col, Pi.single_apply, hx, Ne.symm hx] using h
 

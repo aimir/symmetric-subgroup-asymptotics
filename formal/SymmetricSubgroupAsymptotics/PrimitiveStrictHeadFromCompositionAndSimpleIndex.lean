@@ -8,6 +8,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveTernaryStrictHeadPublished
 actual-order composition correspondence and the already retained XL ordinary
 simple-index bound. No253-row or116-row correspondence is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 open PrimitiveSocleRawStructure

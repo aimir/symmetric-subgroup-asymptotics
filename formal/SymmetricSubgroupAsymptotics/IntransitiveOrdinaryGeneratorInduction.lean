@@ -8,6 +8,7 @@ An actual invariant three-point set is handled by jointly faithful
 restriction and generator sharing, including a full S3 on either side.
 No product decomposition or orbit-by-orbit catalogue is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.IntransitiveOrdinaryGeneratorInduction
@@ -93,7 +94,7 @@ theorem subgroup_half_degree_generators (n : ℕ) (J : Subgroup (Equiv.Perm (Fin
       (k=3→K≠⊤)→∃S:Finset K,Subgroup.closure (S:Set K)=⊤ ∧ 2*S.card≤k) :
     ∃S:Finset J,Subgroup.closure (S:Set J)=⊤ ∧ 2*S.card≤n := by
   have hb : SmallerActionBound (Nat.card (Fin n)) := by
-    simpa only [Nat.card_fin] using smallerActionBound_of_subgroup_generators n hbelow
-  simpa only [Nat.card_fin] using exists_half_degree_generators hnot hb
+    simpa only [Nat.card_fin] using! smallerActionBound_of_subgroup_generators n hbelow
+  simpa only [Nat.card_fin] using! exists_half_degree_generators hnot hb
 
 end SymmetricSubgroupAsymptotics.IntransitiveOrdinaryGeneratorInduction

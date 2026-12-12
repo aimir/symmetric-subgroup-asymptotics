@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPositiveDerived
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedGoodSylow
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPositiveDerived
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedGoodSylow
+
+@[expose] public section
 
 /-! Unconditional good-Sylow data on the same original derived/full-centre
 Ree model for m>0. The field-order-two Tits model is separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalGoodSylow
 

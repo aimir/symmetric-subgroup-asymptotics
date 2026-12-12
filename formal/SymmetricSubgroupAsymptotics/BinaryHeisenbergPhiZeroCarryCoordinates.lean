@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.BinaryHeisenberg14PhiZeroOuterCarriesData
 with the literal square-carry annihilator denominators. Identities are
 proved on10/6 chart columns and16 defect columns, not all binary vectors. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxHeartbeats 2000000
 noncomputable section

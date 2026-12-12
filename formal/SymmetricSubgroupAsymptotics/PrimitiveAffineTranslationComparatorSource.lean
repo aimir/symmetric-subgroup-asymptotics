@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineTranslationLayerSource
 its SAME quotient. Original normal denominators and their joint Yoneda
 fibres are retained by the unchanged elementary envelope engine. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer
@@ -80,17 +81,17 @@ noncomputable def translationLayerFaithfulComparatorSource
     have hp0 : (0 : ℝ) ≤ (elementaryChart block P).p := by positivity
     simpa only [T, translationLayerFaithfulComparatorEnvelope,
       RelativeCompleteSourceEnvelope.elementaryStep,
-      RelativeCompleteSourceEnvelope.identity, add_zero] using
+      RelativeCompleteSourceEnvelope.identity, add_zero] using!
       mul_nonneg (div_nonneg hlog hp0) H.capacity_nonneg
   · simpa only [T, translationLayerFaithfulComparatorEnvelope,
       RelativeCompleteSourceEnvelope.elementaryStep,
-      RelativeCompleteSourceEnvelope.identity] using hv
+      RelativeCompleteSourceEnvelope.identity] using! hv
   · simpa only [T, translationLayerFaithfulComparatorEnvelope,
       RelativeCompleteSourceEnvelope.elementaryStep,
-      RelativeCompleteSourceEnvelope.identity, add_zero] using hm
+      RelativeCompleteSourceEnvelope.identity, add_zero] using! hm
   · intro b
     simpa only [T, translationLayerFaithfulComparatorEnvelope,
       RelativeCompleteSourceEnvelope.elementaryStep,
-      RelativeCompleteSourceEnvelope.identity, mul_one] using hD b
+      RelativeCompleteSourceEnvelope.identity, mul_one] using! hD b
 
 end SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer

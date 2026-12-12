@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelToolkit
-import Mathlib.GroupTheory.SemidirectProduct
-import Mathlib.GroupTheory.Perm.Sign
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelToolkit
+public import Mathlib.GroupTheory.SemidirectProduct
+public import Mathlib.GroupTheory.Perm.Sign
+
+@[expose] public section
 
 /-!
 # Two-block wreath products
@@ -12,6 +16,7 @@ of TF are literal subgroups of such products.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 

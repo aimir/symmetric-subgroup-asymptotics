@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.CFSGCoTwoLiteralRepresentation
 /-! Positive forms of the SAME old Co2 relators, under just x²=y⁵=1.
 This algebraic bridge contains no finite data, recognition or order claim. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGCoTwoPositiveRelatorWords
 open CFSG.Models CFSGCoTwoLiteralRepresentation
 
@@ -22,7 +23,7 @@ private theorem inverse_data {G : Type} [Group G] (a b : G)
     a⁻¹=a ∧ b⁻¹=b^4 ∧ (b⁻¹)^2=b^3 := by
   have hai : a⁻¹=a := by
     have hl : a⁻¹*a=1 := by group
-    have hr : a*a=1 := by simpa only [pow_two] using ha
+    have hr : a*a=1 := by simpa only [pow_two] using! ha
     exact mul_right_cancel (hl.trans hr.symm)
   have hbi : b⁻¹=b^4 := by
     have hl : b⁻¹*b=1 := by group

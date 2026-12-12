@@ -64,7 +64,7 @@ theorem realization_topEquiv_perm_eq
   have h := congrFun (R.module_action_eq g v) i
   change v ((g : Equiv.Perm (Fin s))⁻¹ i) =
     v (((R.topEquiv g : R.frame.top.range) : Equiv.Perm (Fin s))⁻¹ i) at h
-  exact one_ne_zero (by simpa only [v, if_pos rfl, if_neg hne] using h)
+  exact one_ne_zero (by simpa only [v, if_pos rfl, if_neg hne] using! h)
 
 /-- These are finite order and original point-action checks. There is no
 rank bound, quotient coverage, or character feasibility field. -/
@@ -93,13 +93,13 @@ theorem literal_binary_quotient_orbitInput
   let g := R.topEquiv.symm t
   have hg : g ^ 3 = 1 := by
     apply R.topEquiv.injective
-    simpa only [g, map_pow, map_one, MulEquiv.apply_symm_apply] using ht
+    simpa only [g, map_pow, map_one, MulEquiv.apply_symm_apply] using! ht
   have hgne : g ≠ 1 := by
     intro h
     apply htne
-    simpa only [g, MulEquiv.apply_symm_apply, map_one] using congrArg R.topEquiv h
+    simpa only [g, MulEquiv.apply_symm_apply, map_one] using! congrArg R.topEquiv h
   have he : (t : Equiv.Perm (Fin 12)) = (g : Equiv.Perm (Fin 12)) := by
-    simpa only [g, MulEquiv.apply_symm_apply] using realization_topEquiv_perm_eq R g
+    simpa only [g, MulEquiv.apply_symm_apply] using! realization_topEquiv_perm_eq R g
   apply C.cubic_fixedPointFree g hg hgne i
   change (g : Equiv.Perm (Fin 12)) i = i
   rw [← he]

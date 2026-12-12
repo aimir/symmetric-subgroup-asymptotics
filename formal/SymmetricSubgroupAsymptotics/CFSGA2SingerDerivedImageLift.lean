@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGA2SingerGeneratedDerived
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGA2SingerGeneratedDerived
+
+@[expose] public section
 
 /-! Map the actual selected matrix-root commutator into an original source
 image. Only the four generator images need original source witnesses. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -43,9 +48,9 @@ theorem exists_original_derived_preimage (root : Bool→Fin 2→T) (omega : T)
   have hy' : rootLift root neg 0∈commutator (selectedGroup root) := hey ▸ hy
   have hh : h (rootLift root neg 0)∈(commutator (selectedGroup root)).map h :=
     ⟨rootLift root neg 0,hy',rfl⟩
-  rw [map_commutator_eq (selectedGroup root) h] at hh
+  rw [map_commutator_eq h] at hh
   have hout := (Subgroup.commutator_mono hrange hrange) hh
-  rw [←map_commutator_eq S f] at hout
+  rw [←map_commutator_eq f] at hout
   rcases hout with ⟨x,hx,hfx⟩
   exact ⟨⟨x,hx⟩,hfx⟩
 

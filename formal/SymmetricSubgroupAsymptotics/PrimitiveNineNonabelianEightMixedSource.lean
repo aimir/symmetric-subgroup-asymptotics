@@ -8,6 +8,7 @@ socle quotient has a complete mixed source. Proper quotient axes are paid
 by the actual central quotient of order four; only the onto-map term uses
 one general character. The actual semisimple outer factor is paid once. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
@@ -58,7 +59,7 @@ theorem entryParameters (h8 : Nat.card (Q E) = 8)
   have hp := preE7Padded_entryParameters_withTail (w := 9) (v0 := Nat.card (R E))
     (eta := 0) (theta := Real.logb 2 5/3) (by norm_num) (by rw [hR]; decide)
     (by rw [hR]; norm_num [preE7CharacterRho,evenWidth,halfDegree]) tail_slope
-  simpa only [degree,delta,cutoff,zero_add] using hp
+  simpa only [degree,delta,cutoff,zero_add] using! hp
 
 variable (C : SemisimpleNormalChart E)
 
@@ -103,7 +104,8 @@ def certificate (h8 : Nat.card (Q E) = 8) (hnc : ¬IsMulCommutative (Q E))
             (Nat.card (GroupEpimorphism J (U ⧸ N.1)) : ℝ) := hsurvive
       _ ≤ completeQuotientWeight (R := Q E) J *
           C.outerFactor (Real.logb 2 (Nat.card J)) := by
-        simpa only [U,Q,completeQuotientWeight,completeQuotientCount,Nat.cast_sum] using houter
+        simp only [U,Q,completeQuotientWeight,completeQuotientCount,Nat.cast_sum] at houter ⊢
+        convert houter
       _ ≤ completeQuotientWeight (R := Q E) J * coefficient C b :=
         mul_le_mul_of_nonneg_left hfactor (completeQuotientWeight_nonneg J)
       _ ≤ ((Nat.card (Q E ≃* Q E) : ℝ)*
@@ -126,7 +128,7 @@ def numericalData (h8 : Nat.card (Q E) = 8) (hnc : ¬IsMulCommutative (Q E))
   main_total_bound b := by
     have h := multiplier_coefficient_bound C (by decide : 6 ≤ 9) hOuter
       (a := 1) (by norm_num) b
-    simpa only [certificate,one_mul] using h
+    simpa only [certificate,one_mul] using! h
   tail_total_bound b := by
     exact multiplier_coefficient_bound C (by decide : 6 ≤ 9) hOuter
       (automorphism_card_bound E h8) b

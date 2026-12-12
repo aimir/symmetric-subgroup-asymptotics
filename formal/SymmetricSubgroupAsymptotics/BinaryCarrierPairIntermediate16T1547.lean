@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.PrimeDerivedPairIntermediate
-import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalProfiles16T1547
-import SymmetricSubgroupAsymptotics.BinaryCarrierFormKernelExact16T1547
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeDerivedPairIntermediate
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalProfiles16T1547
+public import SymmetricSubgroupAsymptotics.BinaryCarrierFormKernelExact16T1547
+
+@[expose] public section
 
 /-! Exact profiles for EVERY original normal of 16T1547 strictly between
 its relative derived radical and its derived subgroup. The two cases are
 dimensions of the complete actual vanishing space, not an enumeration of
 planes and not a claim that every profile is realized. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierPairIntermediate16T1547
@@ -15,7 +20,7 @@ abbrev Original := BinaryCarrierRadicalProfiles16T1547.Original
 abbrev D := commutator Original
 abbrev R := primeRelativeRadical 2 D
 abbrev profile := BinaryCarrierRadicalProfiles16T1547.profile
-private abbrev hker := BinaryCarrierDerived16T1547.evaluationKernel_eq_commutator
+abbrev hker := BinaryCarrierDerived16T1547.evaluationKernel_eq_commutator
 
 theorem invariants (N : Subgroup Original) [N.Normal] (hRN : R < N) (hND : N < D) :
     PrimeDerivedPairIntermediateInvariants 2 hker N 3 2 2 :=

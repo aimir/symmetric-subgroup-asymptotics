@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryBoundedOrbitMenu
-import SymmetricSubgroupAsymptotics.RepeatedMarkerPositiveRecurrence
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryBoundedOrbitMenu
+public import SymmetricSubgroupAsymptotics.RepeatedMarkerPositiveRecurrence
+
+@[expose] public section
 
 /-!
 # The complete binary exterior menu after singleton and pair removal
@@ -16,6 +20,7 @@ arbitrary odd orbit actions are not included.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

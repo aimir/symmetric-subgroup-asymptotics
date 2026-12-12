@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.C1FiniteOwnerWitness
-import SymmetricSubgroupAsymptotics.DegreeTwentySevenClosure
-import SymmetricSubgroupAsymptotics.TransitiveTernaryStability
+module
+
+public import SymmetricSubgroupAsymptotics.C1FiniteOwnerWitness
+public import SymmetricSubgroupAsymptotics.DegreeTwentySevenClosure
+public import SymmetricSubgroupAsymptotics.TransitiveTernaryStability
+
+@[expose] public section
 
 /-!
 # The three-by-two degree-six owner
@@ -15,6 +19,7 @@ exactly the first intrinsic earlier-owner witness, with no finite catalogue.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -79,8 +84,10 @@ theorem degreeSix_ternaryBlock_owner
       apply MonoidHom.ext
       intro k
       funext x
-      simpa only [DegreeThreeBlockInversionHead.coordinateSigns,
-        MonoidHom.one_apply] using DFunLike.congr_fun (h x) k
+      have hx := DFunLike.congr_fun (h x) k
+      simp only [DegreeThreeBlockInversionHead.coordinateSigns,
+        MonoidHom.one_apply] at hx ⊢
+      exact hx
     obtain ⟨x₀, hx₀⟩ := hexists
     let T := originalNormalRange D.topMap N
     have hTPGroup : IsPGroup 2 T := hTopPGroup.to_subgroup T

@@ -8,6 +8,7 @@ import SymmetricSubgroupAsymptotics.FiniteNormalRegistrySocleOfQuotientBounds
 The shared point-word witness proves actual primitivity; the existing two
 published primitive inputs then retain every original normal denominator. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Row179SharedOriginalJointData
 open Non2UnipotentPrefixFiniteMenu

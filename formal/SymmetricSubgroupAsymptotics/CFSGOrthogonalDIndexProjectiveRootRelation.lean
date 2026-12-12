@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveRootElements
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveRootElements
+
+@[expose] public section
 
 /-! Arbitrary automorphisms of the SAME original projective D group
 preserve its intrinsic commuting/root-product relation on actual root
 subgroups. This supplies relation preservation separately from any
 point reconstruction, semilinear classification, or D4 triality claim. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveRootAdjacency
@@ -27,8 +32,8 @@ theorem automorphism_maps_RootProductRelation [Finite K]
   · intro he
     exact hyn (f.injective (he.trans f.map_one.symm))
   · change f x * f y = f y * f x
-    simpa only [map_mul] using congrArg f hc.eq
-  · simpa only [map_mul] using automorphism_isProjectiveRootElement K p s f (x * y) hp
+    simpa only [map_mul] using! congrArg f hc.eq
+  · simpa only [map_mul] using! automorphism_isProjectiveRootElement K p s f (x * y) hp
 
 private theorem map_symm_map (s : ℕ) (f : MulAut (elementaryProjective K (s + 4)))
     (L : Subgroup (elementaryProjective K (s + 4))) :

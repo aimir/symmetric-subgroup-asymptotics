@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankChainLift
-import SymmetricSubgroupAsymptotics.CFSGSpecialLinearLastBlockTranspose
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankChainLift
+public import SymmetricSubgroupAsymptotics.CFSGSpecialLinearLastBlockTranspose
+
+@[expose] public section
 
 /-! Exact natural positive and contragredient negative action of the
 literal fixed-field chain lift already in the genuine low ranks. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -59,7 +64,7 @@ theorem inverseTranspose_negative_castSucc (n : ℕ) (q : CFSG.PrimePower)
       ((Matrix.SpecialLinearGroup.map (fixedField q).subtype A).val *ᵥ
         (fun j : Fin (n + 1) => v (Sum.inr j.castSucc))) i := by
   have h := congrFun (inverseTranspose_negative_action n q A v) i.castSucc
-  simpa only [Function.comp_apply, lastIndex_symm_right, Sum.elim_inr] using h
+  simpa only [Function.comp_apply, lastIndex_symm_right, Sum.elim_inr] using! h
 
 theorem inverseTranspose_negative_last (n : ℕ) (q : CFSG.PrimePower)
     (A : Matrix.SpecialLinearGroup (Fin (n + 1)) (fixedField q))
@@ -67,7 +72,7 @@ theorem inverseTranspose_negative_last (n : ℕ) (q : CFSG.PrimePower)
     ((chainLift n q (A⁻¹).transpose : Mat (q.Extension 2) (n + 2)) *ᵥ v)
         (Sum.inr (Fin.last (n + 1))) = v (Sum.inr (Fin.last (n + 1))) := by
   have h := congrFun (inverseTranspose_negative_action n q A v) (Fin.last (n + 1))
-  simpa only [Function.comp_apply, lastIndex_symm_left, Sum.elim_inl] using h
+  simpa only [Function.comp_apply, lastIndex_symm_left, Sum.elim_inl] using! h
 
 theorem positive_action (n : ℕ) (q : CFSG.PrimePower)
     (A : Matrix.SpecialLinearGroup (Fin (n + 1)) (fixedField q))
@@ -89,7 +94,7 @@ theorem positive_castSucc (n : ℕ) (q : CFSG.PrimePower)
         (fun j : Fin (n + 1) => v (Sum.inl j.castSucc))) i := by
   have h := congrFun (positive_action n q A v) i.castSucc
   rw [lastBlockHom_mulVec] at h
-  simpa only [Function.comp_apply, lastIndex_symm_right, Sum.elim_inr] using h
+  simpa only [Function.comp_apply, lastIndex_symm_right, Sum.elim_inr] using! h
 
 theorem positive_last (n : ℕ) (q : CFSG.PrimePower)
     (A : Matrix.SpecialLinearGroup (Fin (n + 1)) (fixedField q))
@@ -98,7 +103,7 @@ theorem positive_last (n : ℕ) (q : CFSG.PrimePower)
         (Sum.inl (Fin.last (n + 1))) = v (Sum.inl (Fin.last (n + 1))) := by
   have h := congrFun (positive_action n q A v) (Fin.last (n + 1))
   rw [lastBlockHom_mulVec] at h
-  simpa only [Function.comp_apply, lastIndex_symm_left, Sum.elim_inl] using h
+  simpa only [Function.comp_apply, lastIndex_symm_left, Sum.elim_inl] using! h
 
 theorem negative_zero (n : ℕ) (q : CFSG.PrimePower)
     (A : Matrix.SpecialLinearGroup (Fin (n + 1)) (fixedField q))

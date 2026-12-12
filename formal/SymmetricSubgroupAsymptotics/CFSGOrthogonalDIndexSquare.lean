@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexCell
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexScalarNumerics
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexCenterCard
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexUpper
-import Mathlib.FieldTheory.Finite.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexCell
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexScalarNumerics
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexCenterCard
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexUpper
+public import Mathlib.FieldTheory.Finite.Basic
+
+@[expose] public section
 
 /-! The actual original type-D squared least-index bound in all ranks
 at least four and all finite fields. A literal alternating block cell,
 coarse scalar centre injection and an actual point stabilizer suffice;
 no full orthogonal recognition or order formula is a premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSquare
@@ -37,7 +42,7 @@ theorem serreTypeD_leastProperIndex_square_lt_card (s ell : ℕ)
   let e := serreProjectiveEquivElementaryProjective K s
   have h := elementary_leastProperIndex_square_lt_card K s ell
     (leastProperIndex_of_mulEquiv e ell hell)
-  simpa only [Nat.card_congr e.toEquiv] using h
+  simpa only [Nat.card_congr e.toEquiv] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSquare
 

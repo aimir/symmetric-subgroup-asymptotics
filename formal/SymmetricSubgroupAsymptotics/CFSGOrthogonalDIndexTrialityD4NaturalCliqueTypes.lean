@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ActualCliqueSpan
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ElementaryComponentColor
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ActualCliqueSpan
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ElementaryComponentColor
+
+@[expose] public section
 
 /-! Three natural GLOBAL clique labels from actual subspace spans:
 three-space tops, and the two genuine parity components of maximal
 singular four-space stars. No automorphism invariance is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

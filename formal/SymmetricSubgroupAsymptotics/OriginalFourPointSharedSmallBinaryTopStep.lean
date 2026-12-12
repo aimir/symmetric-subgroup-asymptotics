@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.OriginalFourPointSharedTwoDivisorCost
-import SymmetricSubgroupAsymptotics.FourPointSharedSmallBinaryTopCeiling
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalFourPointSharedTwoDivisorCost
+public import SymmetricSubgroupAsymptotics.FourPointSharedSmallBinaryTopCeiling
+
+@[expose] public section
 
 /-! The original four-point shared-head family t=3*2^a at the small
 exponents. Both divisors belong to the actual top degree; no claim that
 the binary divisor is dominant is needed or imposed. The only inductive
 generation input is the actual smaller-top coarse ceiling. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalFourPointSharedSmallBinaryTopStep
 open OriginalAffineBlockCharacteristicHead
@@ -48,18 +53,18 @@ theorem genRank_le_ceiling_of_three_mul_binary (hp : P.p = 2)
       (traceyPermutationGeneratorCeiling (Fintype.card block.Points) : ℝ) := by
     exact_mod_cast (show MarkedC4.genRank block.Top ≤
       traceyPermutationGeneratorCeiling (Fintype.card block.Points) by
-        simpa only [Fintype.card_eq_nat_card] using htop)
+        simpa only [Fintype.card_eq_nat_card] using! htop)
   have hcost := hh.trans (add_le_add le_rfl htopR)
   rw [hshape] at hcost
   have hfinal := FourPointSharedSmallBinaryTopCeiling.aggregate_small a (MarkedC4.genRank J) ha1 ha5 hcost
   have hn : n = 12*2^a := by
     calc
       n = Nat.card block.Fibre*Nat.card block.Points := by
-        simpa only [Nat.card_fin] using block.degree_product.symm
+        simpa only [Nat.card_fin] using! block.degree_product.symm
       _ = 4*Fintype.card block.Points := by
         rw [hfour]
         simp only [Fintype.card_eq_nat_card]
       _ = 12*2^a := by rw [hshape]; ring
-  simpa only [hn] using hfinal
+  simpa only [hn] using! hfinal
 
 end SymmetricSubgroupAsymptotics.OriginalFourPointSharedSmallBinaryTopStep

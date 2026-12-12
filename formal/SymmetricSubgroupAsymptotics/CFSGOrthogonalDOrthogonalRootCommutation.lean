@@ -1,14 +1,20 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerrePowers
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreEF
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryElements
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerrePowers
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreEF
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryElements
+
+@[expose] public section
 
 /-! All-sign commutation at orthogonal natural D nodes, proved from the
 literal matrix Lie relations. No faithfulness of a Serre quotient is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDOrthogonalRootCommutation
 open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDBinaryElements
+attribute [local instance 100] LieRing.ofAssociativeRing
 variable (K : Type) [Field K] (r : ℕ)
 
 theorem rootMatrix_lie_zero (hr : 4 ≤ r) (i j : Fin r) (hne : i ≠ j)

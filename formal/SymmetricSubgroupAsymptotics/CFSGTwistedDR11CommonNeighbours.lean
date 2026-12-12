@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativePlaneTransport
-import SymmetricSubgroupAsymptotics.CFSGTwistedDR11Frame
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativePlaneTransport
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDR11Frame
+
+@[expose] public section
 
 /-! The explicit residual chart gives a uniform actual R11 lower count
 in every original rank at least four. In rank four it already supplies
 q^2 common neighbours, so no split-D4 triality claim enters the count. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDR11CommonNeighbours
@@ -26,7 +31,7 @@ theorem r11_commonNeighbours_card_lower (s : ℕ) (q : CFSG.PrimePower)
     intro he
     have hz := congrArg
       (fun T : Submodule (fixedField q) (fixedSpace (s + 2) q) => Module.finrank (fixedField q) T) he
-    dsimp only at hz
+    dsimp -failIfUnchanged only at hz
     rw [finrank_bot, hr.1] at hz
     omega
   obtain ⟨g, w, hP, hQ, hws, hwu, hw⟩ := exists_normalized_frame s q P.val Q.val

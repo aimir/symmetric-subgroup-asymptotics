@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.Suz
 /-! Exactly actual Suz rows1 A-square row0. Eight shared source-column
 blocks bind all64columns. No other row, whole power or group-order claim. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 open scoped Matrix BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGSuzFirstSquareRowZeroPilot

@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.Tactic.Group
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Basic
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! A parameter-range subgroup normalizes a generated subgroup when its
 actual parameter commutators with the generators lie in that subgroup.

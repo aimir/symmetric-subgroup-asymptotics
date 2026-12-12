@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveTemplate
-import Mathlib.GroupTheory.SpecificGroups.Dihedral
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveTemplate
+public import Mathlib.GroupTheory.SpecificGroups.Dihedral
+
+@[expose] public section
 
 /-!
 # Small fixed-degree additive owners: the formal instances
@@ -37,6 +41,7 @@ are:
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical commutatorElement
 
@@ -152,7 +157,7 @@ def dihedralDerivedCyclicDual (h2 : ℓ ≠ 2) :
     apply Subtype.ext
     change r i = r 0
     have h' : Multiplicative.ofAdd i = Multiplicative.ofAdd (0 : ZMod ℓ) := by
-      simpa [dihedralDerivedCharacter, rotationIndex] using h
+      simpa [dihedralDerivedCharacter, rotationIndex] using! h
     rw [Multiplicative.ofAdd.injective h']
 
 /-- A nontrivial normal subgroup of `D_{2ℓ}` contains every rotation. -/
@@ -193,7 +198,7 @@ theorem card_quotient_le_two_of_ne_bot (h2 : ℓ ≠ 2) (N : Subgroup (DihedralG
         (⟨r i, rotation_mem_of_normal_ne_bot h2 N hN hne i⟩ : N)) := by
       intro i j h
       have := congrArg Subtype.val h
-      simpa using this
+      simpa using! this
     have := Nat.card_le_card_of_injective _ hinj
     rwa [Nat.card_zmod] at this
   have hmul := Subgroup.card_eq_card_quotient_mul_card_subgroup N

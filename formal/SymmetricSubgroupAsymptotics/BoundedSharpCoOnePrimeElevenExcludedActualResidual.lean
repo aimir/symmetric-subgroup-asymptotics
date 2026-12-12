@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.BoundedSharpLyONExcludedActualResidual
 previous guards; pay/exclude actual Co1 by its original positive-word prime11
 certificate. The remaining literal tags are J2 and Co2. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BoundedSharpCoOnePrimeElevenExcludedActualResidual
@@ -54,8 +55,8 @@ theorem refine_primitive (hCFSG : CFSG.CFSGClassification) (hhi : n ≤ 21)
   by_cases hs : s=.co1
   · subst s
     have hg := PrimitiveSocleCoOnePrimeElevenBoundedSharp.genRank_le_sharpFloor_of_coOne
-      D hCFSG (by simpa only [Nat.card_fin] using hhi) e
-    exact Or.inl (by simpa only [Nat.card_fin] using hg)
+      D hCFSG (by simpa only [Nat.card_fin] using! hhi) e
+    exact Or.inl (by simpa only [Nat.card_fin] using! hg)
   · exact Or.inr ⟨hp,D,s,⟨e⟩,hglobal,hY,hnew,hlarge,hmonster,hco3,hj1,hhn,hth,hly,hon,hs⟩
 
 theorem refine_original_nonaffine

@@ -10,6 +10,7 @@ order9 quotients. -/
 the actual socle quotient to be the noncyclic group of order9. Its actual
 faithful six-point comparator is produced without a primitive census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -29,9 +30,9 @@ private theorem head_le_one_of_cyclic_perfect_quotient
   obtain ⟨g,hg⟩ := isCyclic_iff_exists_zpowers_eq_top.mp (inferInstance : IsCyclic Q)
   rw [Subgroup.zpowers_eq_closure] at hg
   have hgen := primeCharacterRank_le_generators 3 ({g} : Finset Q)
-    (by simpa only [Finset.coe_singleton] using hg)
+    (by simpa only [Finset.coe_singleton] using! hg)
   have hhead := (Submodule.finrank_le (primeRelativeCharacters 3 Q)).trans hgen
-  simpa only [Finset.card_singleton] using hhead
+  simpa only [Finset.card_singleton] using! hhead
 
 namespace PrimitiveSocleRawStructure
 
@@ -49,7 +50,7 @@ theorem NonaffineData.high_ten_twelve_quotient_nine_noncyclic_of_sufficient
   obtain ⟨ell,_,hf,he,hlog⟩ := D.oneFactor_sharp_log_of_sufficient_degree_lt_twentySeven hk hindex (by omega)
   have hpow : 2^Nat.card (G⧸finiteGroupSocle G)≤1728 :=
     (quotientOrder_twoPow_le_cube_of_log (by omega) hlog).trans
-      (by simpa using Nat.pow_le_pow_left (by omega : ell≤12) 3)
+      (by simpa using! Nat.pow_le_pow_left (by omega : ell≤12) 3)
   have hq10 : Nat.card (G⧸finiteGroupSocle G)≤10 := by
     by_contra h
     have hb : 2048≤1728 := calc
@@ -89,7 +90,7 @@ theorem NonaffineData.high_ten_twelve_quotient_faithful_six_of_sufficient
       ∃ f : (G⧸finiteGroupSocle G)→*Equiv.Perm (Fin d),Function.Injective f := by
   obtain ⟨hq,hnc⟩ := D.high_ten_twelve_quotient_nine_noncyclic_of_sufficient hindex hdegree N hhigh
   letI : CommGroup (G⧸finiteGroupSocle G) :=
-    IsPGroup.commGroupOfCardEqPrimeSq (p := 3) (by simpa only [show (3 : ℕ)^2=9 by decide] using hq)
+    IsPGroup.commGroupOfCardEqPrimeSq (p := 3) (by simpa only [show (3 : ℕ)^2=9 by decide] using! hq)
   exact smallAbelian_noncyclic_faithful_permutation_six (Or.inr hq) hnc
 
 end PrimitiveSocleRawStructure
@@ -115,7 +116,7 @@ theorem NonaffineData.ten_twelve_relativeHead_le_two_of_sufficient
   obtain ⟨ell,_,hf,he,hlog⟩ := D.oneFactor_sharp_log_of_sufficient_degree_lt_twentySeven hk hindex (by omega)
   have hpow : 2^Nat.card (G⧸finiteGroupSocle G)≤1728 :=
     (quotientOrder_twoPow_le_cube_of_log (by omega) hlog).trans
-      (by simpa using Nat.pow_le_pow_left (by omega : ell≤12) 3)
+      (by simpa using! Nat.pow_le_pow_left (by omega : ell≤12) 3)
   have hq : Nat.card (G⧸finiteGroupSocle G)<11 := by
     by_contra h
     have hb : 2048≤1728 := calc

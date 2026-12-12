@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDDoubleTailEmbedding
-import SymmetricSubgroupAsymptotics.CFSGTwistedDSingularPlaneOrbit
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualCorrection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDDoubleTailEmbedding
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDSingularPlaneOrbit
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualCorrection
+
+@[expose] public section
 
 /-! A fixed-field twice-tail corrected against an original companion
 retains its literal tail, its quadratic form, and orthogonality to both
 positive head axes. The construction applies in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDResidualCorrection

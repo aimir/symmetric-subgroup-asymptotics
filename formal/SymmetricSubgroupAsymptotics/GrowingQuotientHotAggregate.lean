@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.GrowingQuotientColdRow
+module
+
+public import SymmetricSubgroupAsymptotics.GrowingQuotientColdRow
+
+@[expose] public section
 
 /-!
 # Hot aggregation for a growing comparator menu
@@ -11,6 +15,7 @@ therefore bounded by `2^(-ρ² n²/8)`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

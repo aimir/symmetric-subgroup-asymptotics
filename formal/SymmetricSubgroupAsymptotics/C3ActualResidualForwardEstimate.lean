@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.C3ActualResidualClosure
 /-! The exact existing residual kernel closes after excluding both owner
 sectors. Its deleted degree and original complement stay unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -42,7 +43,7 @@ theorem c3ActualFinalResidualRatio_le_forwardRow
       c3FinalResidualForwardKernel n b * ordinarySubgroupRatio b) =
         c3FinalResidualKernelFactor (n-3) *
           ordinarySubgroupRatio (n-3) := by
-    simpa only [c3FinalResidualForwardKernel, Fintype.sum_unique] using hrow
+    simpa only [c3FinalResidualForwardKernel, Fintype.sum_unique] using! hrow
   exact hlocal.trans_eq hrow'.symm
 
 /-- The c=1 residual sector is now a complete exponentially contractive

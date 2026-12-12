@@ -10,6 +10,7 @@ The actual source recurrence retains its literal socle and block top.
 No Tracey/MN premise, simple two-generation, or finite-model callback.
 This is a local helper, not the global weak transitive bound or LMM. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -22,7 +23,7 @@ private theorem cardFactors_le_self (N : ℕ) (hN : N ≠ 0) :
     ArithmeticFunction.cardFactors N ≤ N := by
   have hp : 2 ^ ArithmeticFunction.cardFactors N ≤ N := by
     simpa only [ArithmeticFunction.cardFactors_apply,MarkedC4.AbelianSectionSize.omega]
-      using MarkedC4.AbelianSectionSize.two_pow_omega_le hN
+      using! MarkedC4.AbelianSectionSize.two_pow_omega_le hN
   exact (Nat.le_of_lt (Nat.lt_two_pow_self (n := ArithmeticFunction.cardFactors N))).trans hp
 
 theorem exists_uniform_outer_prime_budget (hCFSG : CFSG.CFSGClassification) :

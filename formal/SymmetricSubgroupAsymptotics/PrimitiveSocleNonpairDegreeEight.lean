@@ -9,6 +9,7 @@ local degrees at most seven. The result uses neither model group orders
 nor a catalogue of permutation actions. The classification corollary keeps
 the SAME actual simple factor, and leaves only exact Tits/sporadic tags. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleNonpairDegreeEight
 open PrimitiveSocleRawStructure PrimitiveSocleLargeOneFactorOrdinaryCFSGReduction
@@ -38,7 +39,7 @@ theorem degree_ge_eight_of_nonpair (j : CFSG.Index) (e : D.Simple ≃* j.Model)
         by_cases htwo : r = 2
         · have hq3 : 3 ≤ q.order := by have hh := hs htwo; omega
           have hh : 9 ≤ q.order^2 := Nat.pow_le_pow_left hq3 2
-          simpa only [htwo] using (show 8 ≤ q.order^2 by omega)
+          simpa only [htwo] using! (show 8 ≤ q.order^2 by omega)
         · exact (Nat.pow_le_pow_left hq 3).trans
             (Nat.pow_le_pow_right (by omega : 0 < q.order) (by omega : 3 ≤ r))
       exact SimpleModelMinimumIndexDegreeTransport.degree_ge D e 8

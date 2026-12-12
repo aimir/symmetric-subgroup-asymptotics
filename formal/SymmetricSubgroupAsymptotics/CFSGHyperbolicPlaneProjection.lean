@@ -1,11 +1,16 @@
-import Mathlib.LinearAlgebra.BilinearForm.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.LinearAlgebra.BilinearForm.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Literal projection along a hyperbolic pair onto its common
 orthogonal complement, with genuine nondegeneracy inherited from the
 ambient bilinear form. No Witt decomposition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHyperbolicPlaneProjection
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]

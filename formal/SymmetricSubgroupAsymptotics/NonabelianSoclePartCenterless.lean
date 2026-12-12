@@ -16,6 +16,7 @@ section, without a catalogue or a new input record.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -32,7 +33,7 @@ private theorem finset_sup_normal
       letI : M.Normal := hS M (Finset.mem_insert_self M S)
       letI : (S.sup (fun K : Subgroup G => K) : Subgroup G).Normal :=
         ih (fun K hK => hS K (Finset.mem_insert_of_mem hK))
-      simpa only [Finset.sup_insert] using
+      simpa only [Finset.sup_insert] using!
         (inferInstance :
           (M ⊔ S.sup (fun K : Subgroup G => K)).Normal)
 
@@ -47,7 +48,7 @@ theorem isCenterless_pi
   apply hS i (x i)
   intro y
   have h := congrFun (hx (Pi.mulSingle i y)) i
-  simpa using h
+  simpa using! h
 
 /-- Centerlessness transports backwards through a multiplicative
  equivalence. -/
@@ -60,7 +61,7 @@ theorem isCenterless_of_mulEquiv
   apply hB (e x)
   intro z
   obtain ⟨y, rfl⟩ := e.surjective z
-  simpa only [map_mul] using congrArg e (hx y)
+  simpa only [map_mul] using! congrArg e (hx y)
 
 /-- Every nonabelian ambient minimal normal subgroup is centerless. -/
 theorem isCenterless_of_nonabelian_minimalNormal
@@ -174,6 +175,7 @@ theorem nonabelianMinimalNormalSoclePart_centerless
     IsCenterless
       ↥(minimalNormalSoclePart G
         (fun M => R M ∧ ¬ IsMulCommutative M)) := by
+  letI : Fintype (Subgroup G) := Fintype.ofFinite (Subgroup G)
   let S : Finset (Subgroup G) :=
     Finset.univ.filter (fun M =>
       IsMinimalNormalSubgroup M ∧

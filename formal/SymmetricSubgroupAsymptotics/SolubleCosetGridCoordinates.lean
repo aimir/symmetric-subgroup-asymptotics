@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.SolubleOrderedCosetTransversal
-import SymmetricSubgroupAsymptotics.PrimeCosetGridCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.SolubleOrderedCosetTransversal
+public import SymmetricSubgroupAsymptotics.PrimeCosetGridCoordinates
+
+@[expose] public section
 
 /-! Numeric row labels preserve the actual mixed-prime grid's lexicographic
 order. Reindexing changes no original representative, subgroup or twist. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 open CoinducedLeadingCoordinates
@@ -57,7 +62,7 @@ def SolubleOrderedCosetChart.finRows
   factor := by
     intro y hy
     obtain ⟨h,hh,a,ha⟩ := D.data.factor y hy
-    exact ⟨h,hh,D.shape.code a,by simpa only [Equiv.symm_apply_apply] using ha⟩
+    exact ⟨h,hh,D.shape.code a,by simpa only [Equiv.symm_apply_apply] using! ha⟩
   unique := by
     intro a b hab
     apply D.shape.code.symm.injective
@@ -65,10 +70,10 @@ def SolubleOrderedCosetChart.finRows
   triangular := by
     intro a b c hab hbc
     have hab' : D.shape.LT (D.shape.code.symm a) (D.shape.code.symm b) :=
-      (D.shape.code_lt_iff _ _).mp (by simpa only [Equiv.apply_symm_apply] using hab)
+      (D.shape.code_lt_iff _ _).mp (by simpa only [Equiv.apply_symm_apply] using! hab)
     obtain ⟨h,hh,e,hec,he⟩ := D.data.triangular _ _ _ hab' hbc
     refine ⟨h,hh,D.shape.code e,?_,?_⟩
-    · simpa only [Equiv.apply_symm_apply] using (D.shape.code_lt_iff _ _).mpr hec
-    · simpa only [Equiv.symm_apply_apply] using he
+    · simpa only [Equiv.apply_symm_apply] using! (D.shape.code_lt_iff _ _).mpr hec
+    · simpa only [Equiv.symm_apply_apply] using! he
 
 end SymmetricSubgroupAsymptotics

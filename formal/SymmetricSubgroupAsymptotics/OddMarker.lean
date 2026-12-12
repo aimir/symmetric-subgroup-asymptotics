@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CriticalProducts
-import Mathlib.GroupTheory.SpecificGroups.Alternating
+module
+
+public import SymmetricSubgroupAsymptotics.CriticalProducts
+public import Mathlib.GroupTheory.SpecificGroups.Alternating
+
+@[expose] public section
 
 /-!
 # The actual natural S3 marker and its binary contraction
@@ -11,6 +15,7 @@ binary quotient coordinate in addition to all exterior coordinates.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -36,7 +41,7 @@ theorem oddMarker_transitive (x y : Fin 3) :
     ∃ g : oddMarkerActionSubgroup, (g : Equiv.Perm (Fin 3)) x = y := by
   exact ⟨⟨Equiv.swap x y, Subgroup.mem_top _⟩, Equiv.swap_apply_left x y⟩
 
-private def oddSignUnitHom : ℤˣ →* Multiplicative (ZMod 2) where
+def OddMarker.oddSignUnitHom : ℤˣ →* Multiplicative (ZMod 2) where
   toFun z := Multiplicative.ofAdd (if z = 1 then 0 else 1)
   map_one' := by decide
   map_mul' z w := by
@@ -45,7 +50,7 @@ private def oddSignUnitHom : ℤˣ →* Multiplicative (ZMod 2) where
 
 /-- The literal sign quotient, expressed as one binary coordinate. -/
 def oddMarkerSign : OddMarkerGroup →* Multiplicative (ZMod 2) :=
-  oddSignUnitHom.comp Equiv.Perm.sign
+  OddMarker.oddSignUnitHom.comp Equiv.Perm.sign
 
 @[simp] theorem oddMarkerSign_eq_one (g : OddMarkerGroup) :
     oddMarkerSign g = 1 ↔ Equiv.Perm.sign g = 1 := by

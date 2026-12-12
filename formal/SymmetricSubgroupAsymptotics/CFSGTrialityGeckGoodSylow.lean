@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedActionImage
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootGeneratedPGroup
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDerivedProjectiveImage
-import SymmetricSubgroupAsymptotics.CFSGGoodSylowOfTwoPSubgroups
-import SymmetricSubgroupAsymptotics.CFSGGoodSylowPrimeSurjective
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedActionImage
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootGeneratedPGroup
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDerivedProjectiveImage
+public import SymmetricSubgroupAsymptotics.CFSGGoodSylowOfTwoPSubgroups
+public import SymmetricSubgroupAsymptotics.CFSGGoodSylowPrimeSurjective
+
+@[expose] public section
 
 /-! Actual defining-prime good-Sylow witnesses for the ORIGINAL simple
 triality D4 model. Genuine fixed root groups generate its derived action
 image, while the same image already has a soluble Sylow normalizer.
 The final passage is through the proved original projective equivalence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

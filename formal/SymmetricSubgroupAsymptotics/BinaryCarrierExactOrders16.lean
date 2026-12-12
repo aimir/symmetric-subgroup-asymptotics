@@ -1,15 +1,20 @@
-import SymmetricSubgroupAsymptotics.PrimeEvaluationKernelOrder
-import SymmetricSubgroupAsymptotics.BinaryCarrierFormTransport16T1082
-import SymmetricSubgroupAsymptotics.BinaryCarrierFormTransport16T1083
-import SymmetricSubgroupAsymptotics.BinaryCarrierFormTransport16T1084
-import SymmetricSubgroupAsymptotics.BinaryCarrierStarTransport16T1332
-import SymmetricSubgroupAsymptotics.BinaryCarrierFormTransport16T1547
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeEvaluationKernelOrder
+public import SymmetricSubgroupAsymptotics.BinaryCarrierFormTransport16T1082
+public import SymmetricSubgroupAsymptotics.BinaryCarrierFormTransport16T1083
+public import SymmetricSubgroupAsymptotics.BinaryCarrierFormTransport16T1084
+public import SymmetricSubgroupAsymptotics.BinaryCarrierStarTransport16T1332
+public import SymmetricSubgroupAsymptotics.BinaryCarrierFormTransport16T1547
+
+@[expose] public section
 
 /-! Exact orders of the five original carrier closures. The quotient
 coordinate maps are proved equivalences by the actual commutator forms;
 combining their dimensions with the checked derived orders proves the
 whole-group orders and p-group property without ambient enumeration. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

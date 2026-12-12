@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiCentralExtensionLayers
-import Mathlib.GroupTheory.SemidirectProduct
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiCentralExtensionLayers
+public import Mathlib.GroupTheory.SemidirectProduct
+
+@[expose] public section
 
 /-! Literal U and original torus matrices give the actual semidirect
 product action inside the SAME Suzuki group.  The central source map
 remains injective there; no abstract Borel recognition or central-quotient
 faithfulness premise is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSuzukiBorelSemidirectHom
@@ -46,7 +51,7 @@ theorem extensionHom_central_injective (m : ℕ) :
     Function.Injective (fun b : Multiplicative (Field m) =>
       extensionHom m (SemidirectProduct.inl (centralHom m b))) := by
   intro a b he
-  dsimp only at he
+  dsimp -failIfUnchanged only at he
   rw [extensionHom_central, extensionHom_central] at he
   exact CFSGSuzukiCentralPermutationDegree.centralModelHom_injective m he
 

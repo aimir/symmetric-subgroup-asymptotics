@@ -8,6 +8,7 @@ supply its displayed operator identities on twelve coordinate vectors.
 The resulting natural capacity one is the unchanged historical capacity. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveTwoTernaryMatrixNaturalPilot

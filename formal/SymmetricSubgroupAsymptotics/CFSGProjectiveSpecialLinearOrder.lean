@@ -6,6 +6,7 @@ import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
 and actual central scalar quotient. No order or recognition hypothesis is
 added. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGProjectiveSpecialLinearOrder
@@ -46,7 +47,7 @@ theorem projective_card_fin (n : ℕ) (hn : 0 < n) :
   have h := generalLinear_card_eq_projective_mul_units_gcd F (Fin n)
   rw [Matrix.card_GL_field, Fintype.card_fin, ← Nat.card_eq_fintype_card] at h
   have hpos : 0 < (Nat.card F-1) * (Nat.card F-1).gcd n := by
-    have hf : 2 ≤ Nat.card F := by simpa only [Nat.card_eq_fintype_card] using Fintype.one_lt_card (α := F)
+    have hf : 2 ≤ Nat.card F := by simpa only [Nat.card_eq_fintype_card] using! Fintype.one_lt_card (α := F)
     exact Nat.mul_pos (by omega) (Nat.gcd_pos_of_pos_left n (by omega))
   rw [h, Nat.mul_div_cancel _ hpos]
 

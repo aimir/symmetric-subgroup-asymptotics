@@ -7,6 +7,7 @@ import Mathlib.Data.Nat.Factorization.PrimePow
 head-order debt. Prime-degree affine order estimates remain on the original
 action and do not require a finite affine locator. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineProfile
@@ -61,11 +62,11 @@ theorem card_le_degree_sq_of_degree_prime (hdegree : (Nat.card X).Prime) :
     (fun v : C.V => C.equiv.symm (Multiplicative.ofAdd v)) C.equiv.symm.injective
   let x : X := Classical.choice inferInstance
   have hpower : P.p^C.d=Nat.card X^1 := by
-    simpa only [pow_one] using (P.degree_eq_prime_pow_finrank C.equiv x).symm
+    simpa only [pow_one] using! (P.degree_eq_prime_pow_finrank C.equiv x).symm
   have hd : C.d=1 :=
     (prime_pow_positive_injective P.p_prime hdegree C.d_pos (by decide) hpower).2
   have hb := P.card_le_degree_pow_finrank_succ C.equiv x
   change Nat.card G≤Nat.card X^(C.d+1) at hb
-  simpa only [hd] using hb
+  simpa only [hd] using! hb
 
 end SymmetricSubgroupAsymptotics.PrimitiveAffineProfile

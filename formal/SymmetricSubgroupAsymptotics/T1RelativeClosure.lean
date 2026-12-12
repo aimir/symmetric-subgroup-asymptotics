@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.BinaryNativeRecurrence
-import SymmetricSubgroupAsymptotics.Non2PreE7ResidualPairPartition
-import SymmetricSubgroupAsymptotics.Non2PreE7NonPairConcreteInterface
-import SymmetricSubgroupAsymptotics.Non2PreE7C3Partition
-import SymmetricSubgroupAsymptotics.Non2PreE7NoPairNoC3ConcreteInterface
-import SymmetricSubgroupAsymptotics.Non2PreE7NoPairNoC3AdditiveTailInterface
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryNativeRecurrence
+public import SymmetricSubgroupAsymptotics.Non2PreE7ResidualPairPartition
+public import SymmetricSubgroupAsymptotics.Non2PreE7NonPairConcreteInterface
+public import SymmetricSubgroupAsymptotics.Non2PreE7C3Partition
+public import SymmetricSubgroupAsymptotics.Non2PreE7NoPairNoC3ConcreteInterface
+public import SymmetricSubgroupAsymptotics.Non2PreE7NoPairNoC3AdditiveTailInterface
+
+@[expose] public section
 
 /-!
 # The final relative closure of T1
@@ -16,6 +20,7 @@ counting premise.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

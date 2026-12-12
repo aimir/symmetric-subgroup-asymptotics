@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryDegreeEightSixteenPhysicalDecoration
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryDegreeEightSixteenPhysicalDecoration
+
+@[expose] public section
 
 /-!
 # Physical encoding for the mixed degree-eight/degree-sixteen carrier table
@@ -16,6 +20,7 @@ degree-sixteen application no longer passes through the degree-eight-only
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 
@@ -92,6 +97,8 @@ theorem card_le_table_mul_sum_of_keyFibre_subsingleton
         ∑ b : RetainedBin N Cold,
           Nat.card (PhysicalFamily
             (N - binSupport b.1) b.1.1.1 b.1.1.2 (Fin (2 * N))) := by
+  letI : Finite (Target N Cold) :=
+    BinaryCarrierActualDecoratedTransport.targetFinite _ _
   calc
     Nat.card Actual ≤
         Nat.card (CanonicalMixedBlockTable N Cold × Target N Cold) :=
@@ -150,6 +157,8 @@ theorem card_le_bound_mul_sum [Finite Actual]
           Nat.card (PhysicalFamily
             (N - binSupport b.1) b.1.1.1 b.1.1.2 (Fin (2 * N))) := by
   letI : Finite (DecorationCode N Cold 10) := inferInstance
+  letI : Finite (Target N Cold) :=
+    BinaryCarrierActualDecoratedTransport.targetFinite _ _
   calc
     Nat.card Actual ≤ Nat.card (DecorationCode N Cold 10 × Target N Cold) :=
       Nat.card_le_card_of_injective
@@ -161,7 +170,8 @@ theorem card_le_bound_mul_sum [Finite Actual]
         ∑ b : RetainedBin N Cold,
           Nat.card (PhysicalFamily
             (N - binSupport b.1) b.1.1.1 b.1.1.2 (Fin (2 * N))) := by
-      rw [decorationCode_card,Nat.card_sigma]
+      rw [decorationCode_card,
+        BinaryCarrierActualDecoratedTransport.Transport.target_card_eq_sum]
 
 /-- Exact mixed bound from reconstruction proved separately in every
 dependent table/target fibre. -/

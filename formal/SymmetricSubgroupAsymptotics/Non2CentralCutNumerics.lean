@@ -1,8 +1,12 @@
-import Mathlib.Data.Nat.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Data.Nat.Basic
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-!
 # Numerical synthesis for the retained nonbinary central cut
@@ -15,6 +19,7 @@ nontrivial row.  This file proves that the same cut satisfies the complete
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 namespace SymmetricSubgroupAsymptotics
 

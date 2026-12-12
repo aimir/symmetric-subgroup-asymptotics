@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.CFSGPrimitiveTernaryOrderBounds
 /-! The full actual nonaffine degree≥34 three-head tail. Small widths use
 only the original full-socle quotient order, not a normal-generator theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure
 open CFSGPrimitiveTernaryTailNumerics
@@ -12,7 +15,7 @@ private theorem logb_lt_nat_of_lt_pow {ell b : ℕ} (he : 0 < ell)
   have h := Real.logb_lt_logb (by norm_num : (1 : ℝ) < 2)
     (by exact_mod_cast he : (0 : ℝ) < ell) (by exact_mod_cast hb : (ell : ℝ) < 2^b)
   simpa only [Real.logb_pow,
-    Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2), mul_one] using h
+    Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2), mul_one] using! h
 
 private theorem out_lt_sixty {ell out : ℕ}
     (he : 0 < ell) (hb : ell < 1024) (h : SufficientOuterOrderBudget ell out) :
@@ -59,7 +62,7 @@ theorem NonaffineData.relativeThreeHead_strict_smallTail
     omega
   have hellk : ell ≤ ell^k := by
     have hh : ell^1 ≤ ell^k := pow_le_pow_right₀ (by omega : 1 ≤ ell) hkpos
-    simpa only [pow_one] using hh
+    simpa only [pow_one] using! hh
   have hew : ell ≤ Nat.card X := hellk.trans hdegree
   have hout60 : out ≤ 59 := by
     have := out_lt_sixty (by omega : 0 < ell) (by omega) hb

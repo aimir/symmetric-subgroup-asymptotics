@@ -7,6 +7,9 @@ prime-group estimates on faithful actions. Coprime compression charges the
 prime actions to disjoint supports in the same original degree. This file
 does not supply or assume a new published class-number theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

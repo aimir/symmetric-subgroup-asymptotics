@@ -1,12 +1,17 @@
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.Data.Fintype.Card
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import Mathlib.Data.Nat.Choose.Sum
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 /-! The single-chain comparison for normalized mixed-grid widths:
 centered binomial mass is at least centered uniform mass. All statements
 are integral, so no division or approximation enters the comparison. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.CentralBinomialPeakedness
@@ -73,6 +78,6 @@ theorem centralSlice_mass (n a : ℕ) :
     (centralSlice n a) (centralSlice_dominates n a)
   have hsum : (∑ i : Fin (n+1),n.choose i.val)=2^n := by
     rw [Fin.sum_univ_eq_sum_range,Nat.sum_range_choose]
-  simpa only [Fintype.card_fin,hsum] using h
+  simpa only [Fintype.card_fin,hsum] using! h
 
 end SymmetricSubgroupAsymptotics.CentralBinomialPeakedness

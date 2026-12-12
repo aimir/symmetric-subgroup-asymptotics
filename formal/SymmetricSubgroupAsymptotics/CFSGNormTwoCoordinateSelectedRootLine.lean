@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWordString
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateGeneratedRootLine
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralWord
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPrimitiveRootEntry
-import SymmetricSubgroupAsymptotics.CFSGIntegralPrimitiveLineScalar
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWordString
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateGeneratedRootLine
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralWord
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPrimitiveRootEntry
+public import SymmetricSubgroupAsymptotics.CFSGIntegralPrimitiveLineScalar
+
+@[expose] public section
 
 /-! The original selected rootWitness line is nonzero and primitive
 integrally. Actual generated-Lie membership yields rational proportionality;
@@ -26,7 +30,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
 local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "s₀" => coordinateIndexEquiv A hd hs hp ho
 local notation "D" => realizationData A hs hp b₀ s₀
-private abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
+abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
 local notation "MatQ" => CoordMat A hd hs hp ho ℚ
 local notation "MatZ" => CoordMat A hd hs hp ho ℤ
 local notation "ell" => latticeWeight A hs hp b₀
@@ -58,7 +62,8 @@ theorem mem_selected_line (k : Roots A) (M : MatQ)
   obtain ⟨c,hc⟩ := CFSGNormTwoCoordinateGeneratedRootLine.word_degree_line A hd hs hp ho
     p.val.1 p.val.2 M hM hdeg
   refine ⟨c,?_⟩
-  simpa only [selectedCoefficient,firstCoefficient,rational_F_eq] using hc
+  simpa only [p,selectedCoefficient,firstCoefficient,rational_F_eq,
+    CFSGGeckSerreRepresentation.F] using hc
 
 theorem selected_line_scalar_is_integer (k : Roots A) (M : MatZ) (c : ℚ)
     (hc : (Int.castRingHom ℚ).mapMatrix M=c • selectedCoefficient A hd hs hp ho k) :

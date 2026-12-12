@@ -8,6 +8,7 @@ when their quadratic cross coefficient is nonzero in characteristic two
 and q is at least eight. The bound uses the literal GL2 cardinal and the
 actual functional stabilizer, without orbit classification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -80,7 +81,7 @@ theorem four_mul_cube_le_generalLinear_card [Finite K]
   have hGL : Nat.card (GeneralLinear (K := K)) = (q ^ 2 - 1) * (q ^ 2 - q) := by
     dsimp only [q]
     simpa only [Fin.prod_univ_two, Fin.val_zero, Fin.val_one, pow_zero, pow_one,
-      Nat.card_eq_fintype_card] using (Matrix.card_GL_field (𝔽 := K) 2)
+      Nat.card_eq_fintype_card] using! (Matrix.card_GL_field (𝔽 := K) 2)
   calc
     (4 * Nat.card K) * Nat.card K ^ 2 = q ^ 2 * (4 * q) := by ring
     _ ≤ q ^ 2 * (q - 1) ^ 2 := Nat.mul_le_mul_left _ hsquare

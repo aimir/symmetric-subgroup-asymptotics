@@ -6,6 +6,8 @@ the actual flip kernel contains the constant vector: its mixed products
 would kill the entire lower head. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 local instance highLayerDistinctnessPrimeTwo : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
@@ -38,7 +40,7 @@ theorem binary_head_four_pair_layer_profile
   have hprod : L.toSubmodule ≤ binaryCoordinateProductSpan K S.toSubmodule := by
     intro v hv
     have hs : v ∈ S.toSubmodule := heq.symm ▸ hv
-    simpa only [one_mul] using
+    simpa only [one_mul] using!
       binaryCoordinateProductSpan.product_mem K S.toSubmodule 1 hconstant v hs
   have hDtop : D = ⊤ := by
     apply top_unique

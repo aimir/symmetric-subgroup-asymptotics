@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.ZmudFaithfulCharacterInput
-import SymmetricSubgroupAsymptotics.Non2PreE7CompleteCharacterIntervalSource
+module
+
+public import SymmetricSubgroupAsymptotics.ZmudFaithfulCharacterInput
+public import SymmetricSubgroupAsymptotics.Non2PreE7CompleteCharacterIntervalSource
+
+@[expose] public section
 
 /-!
 # From socle generators to a complete character interval
@@ -12,12 +16,13 @@ a fixed jointly faithful tuple.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
 namespace SymmetricSubgroupAsymptotics
 
-private abbrev LiteralNormalAxis (G : Type) [Group G] :=
+abbrev SocleIntervalNormalAxis (G : Type) [Group G] :=
   {N : Subgroup G // N.Normal}
 
 /-- Pure structural data for a correlated character interval.  There is no
@@ -30,7 +35,7 @@ structure SocleGeneratorCharacterIntervalData {w : ℕ}
   quotientAction : (U ⧸ E) →* Equiv.Perm (Fin quotientDegree)
   quotientAction_injective : Function.Injective quotientAction
   slots : ℕ
-  quotientSocleGenerators : ∀ N : LiteralNormalAxis U, ¬ E ≤ N.1 →
+  quotientSocleGenerators : ∀ N : SocleIntervalNormalAxis U, ¬ E ≤ N.1 →
     SocleNormalGeneratorBound (U ⧸ N.1) slots
 
 attribute [instance] SocleGeneratorCharacterIntervalData.E_normal

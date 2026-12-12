@@ -7,6 +7,8 @@ planes of the SAME kernel coordinates. There is no original-normal list
 and no assumption that the outer extension splits. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -42,7 +44,7 @@ theorem fullconstant_normal_four_original_coordinate_cover
     obtain ⟨k',he,hmem⟩ := F.fullconstant_second_center_actual_coordinate_element E hU hzero hH hK hspace
       (k : U) (hLZ hk)
     have hkk : k'=k := Subtype.ext he
-    simpa only [hkk] using hmem
+    simpa only [hkk] using! hmem
   have hcenter := F.original_fullconstant_center_card_le_two E hU hspace
   have hZL := binary_normal_order_four_contains_center_of_card_le_two hU hcenter L hcard
   letI : Nontrivial U := Finite.one_lt_card_iff_nontrivial.mp (by

@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.BinaryFunctionalStabilizerClassBound
 actual affine-eight chart on the complementary coset of its kernel.
 Its class count is at most24, without nonzero-orbit transitivity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

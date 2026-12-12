@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.ElementaryBinaryTransitiveNormalRank
 sixteen-point top. Their bijection is certified by one point-vector orbit;
 no original group element or normal-subgroup table is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxHeartbeats 2000000
 noncomputable section
@@ -45,9 +48,9 @@ theorem word_bijective {G : Type} [Group G] [Finite G]
     intro i j he
     apply word_vector_injective
     have hh := congrArg (fun g => rho g (binaryVectorOfMask 16 257)) he
-    simpa only [word_action rho u hu] using hh
+    simpa only [word_action rho u hu] using! hh
   exact (Nat.bijective_iff_injective_and_card (word u)).mpr
-    ⟨hinj,by simpa only [Nat.card_fin] using hcard.symm⟩
+    ⟨hinj,by simpa only [Nat.card_fin] using! hcard.symm⟩
 
 end BinaryElementary32CoordinateRows
 
@@ -97,7 +100,7 @@ theorem exists_bijective_original_elementary_coordinate_words
       (G := F.top.range) (X := Fin 16) :=
     BinarySquareActionStructure.squaresActTrivially_iff_pow_two.mpr hpow
   have hc : Nat.card F.top.range=16 := by
-    simpa only [Nat.card_fin] using ElementaryBinaryTransitiveNormalRank.card_eq_degree hel (0 : Fin 16)
+    simpa only [Nat.card_fin] using! ElementaryBinaryTransitiveNormalRank.card_eq_degree hel (0 : Fin 16)
   exact ⟨u,hu,BinaryElementary32CoordinateRows.word_bijective
     E.originalCoordinateRepresentation u hu hc⟩
 

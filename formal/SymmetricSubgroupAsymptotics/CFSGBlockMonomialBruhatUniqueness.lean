@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGBlockTriangularColumn
-import SymmetricSubgroupAsymptotics.CFSGFinitePermutationOrder
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGBlockTriangularColumn
+public import SymmetricSubgroupAsymptotics.CFSGFinitePermutationOrder
+
+@[expose] public section
 
 /-! Bruhat block permutations are unique, even with a nontrivial Cartan
 block. Only actual invertibility, triangular support and block-permutation
@@ -37,7 +41,7 @@ theorem block_permutation_le (weight : I → L)
     apply Finset.sum_eq_zero
     intro k _
     by_cases hk : weight k = weight j
-    · rw [hW2 i k (by simpa only [hk] using hn), zero_mul]
+    · rw [hW2 i k (by simpa only [hk] using! hn), zero_mul]
     · rw [show v k = 0 by simp only [v, blockColumn, if_neg hk], mul_zero]
   have hcut : ((W2 : Matrix I I K) * (A : Matrix I I K)) i j =
       ((W2 : Matrix I I K) *ᵥ v) i := by

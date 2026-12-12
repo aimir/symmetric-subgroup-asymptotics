@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.HN
 /-! ONEnew-size selected pilot: original HN row0 of both matrices and
 only two actual scalar outputs. No all-row binding or period is claimed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGHNSelectedPrimeElevenRowZeroPilot

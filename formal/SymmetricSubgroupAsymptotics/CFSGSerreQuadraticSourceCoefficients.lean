@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSourceTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSourceTransport
+
+@[expose] public section
 
 /-! The coefficient matrices are unchanged when only the literal source
 Cartan index of a realization is transported along a proved equality. -/

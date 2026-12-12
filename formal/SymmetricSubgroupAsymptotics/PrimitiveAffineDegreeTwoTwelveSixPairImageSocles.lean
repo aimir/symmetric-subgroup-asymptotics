@@ -11,6 +11,7 @@ kernel theorem. The retained six-point images are cyclic for 87/134 and
 symmetric for 219/293. No affine splitting or flip-kernel expansion is used. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

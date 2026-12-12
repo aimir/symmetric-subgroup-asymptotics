@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGOpposedSubgroupPeeling
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveSignFactors
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedBruhatCover
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedAmbientHom
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOpposedSubgroupPeeling
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveSignFactors
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedBruhatCover
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedAmbientHom
+
+@[expose] public section
 
 /-! The one-step opposed peel on the SAME original exceptional-fixed
 group. Factor existence and opposed disjointness are proved here. The
@@ -9,6 +13,7 @@ remaining structural input for a later residual is the actual inversion
 block inclusion in that residual. Every inverse is the original group
 inverse; no Weyl-action identification substitutes for it. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

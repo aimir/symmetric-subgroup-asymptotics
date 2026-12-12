@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.SixteenPointMinimalBlockGeometry
 four-quartet source construction left explicit. This is a proved reduction,
 not a published classification or a completed sixteen-pair source. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.DegreeSixteenGeometricSourceAssembly
 open Non2UnipotentPrefixFiniteMenu

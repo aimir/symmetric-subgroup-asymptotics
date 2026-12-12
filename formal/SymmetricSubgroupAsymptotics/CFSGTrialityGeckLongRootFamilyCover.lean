@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedRootLineCell
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckLongRootOrbitCardinality
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBorelRootNormalization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedRootLineCell
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckLongRootOrbitCardinality
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBorelRootNormalization
+
+@[expose] public section
 
 /-! Every fixed-matrix conjugate of the highest ambient long root line
 lies in one of six orbits of the literal fixed positive matrix group. -/

@@ -7,6 +7,7 @@ on the literal anisotropic norm plane in characteristic two. The linear
 map is proved injective by its actual polar Gram matrix and surjective
 by the existing exact field cardinalities, not by form recognition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -38,9 +39,9 @@ theorem pair_polar (q : CFSG.PrimePower) (hq : q.prime = 2)
   have h1t : (normForm q).polarBilin 1 (traceOne q) = 1 := by
     apply Subtype.ext
     rw [polar_coe]
-    simpa only [map_one, one_mul, mul_one, add_comm] using traceOne_spec q
+    simpa only [map_one, one_mul, mul_one, add_comm] using! traceOne_spec q
   have ht1 : (normForm q).polarBilin (traceOne q) 1 = 1 := by
-    simpa only [QuadraticMap.polarBilin_apply_apply, QuadraticMap.polar_comm] using h1t
+    simpa only [QuadraticMap.polarBilin_apply_apply, QuadraticMap.polar_comm] using! h1t
   change (normForm q).polarBilin (x.1 • 1 + x.2 • traceOne q)
     (y.1 • 1 + y.2 • traceOne q) = _
   simp only [LinearMap.BilinForm.add_left, LinearMap.BilinForm.add_right,
@@ -65,7 +66,7 @@ theorem pairLinear_bijective (q : CFSG.PrimePower) (hq : q.prime = 2) :
         _ = y.2 := by rw [pair_polar q hq]; simp
   apply hinj.bijective_of_nat_card_le
   simpa only [Nat.card_prod, fixedField_card, CFSGTwistedANaturalMatrices.extension_two_card,
-    pow_two] using (le_refl (q.order * q.order))
+    pow_two] using! (le_refl (q.order * q.order))
 
 def pairEquiv (q : CFSG.PrimePower) (hq : q.prime = 2) :
     (fixedField q × fixedField q) ≃ₗ[fixedField q] q.Extension 2 :=

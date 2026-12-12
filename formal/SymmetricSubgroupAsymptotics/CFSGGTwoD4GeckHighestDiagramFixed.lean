@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleHighestSecondLayer
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedLayer
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckLongA2Commutator
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleHighestSecondLayer
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedLayer
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckLongA2Commutator
+
+@[expose] public section
 
 /-! The literal highest-root words and their leading matrix coefficient
 are fixed by the actual D4 diagram action with identity field component.
 The coefficient is extracted in degree two, with no division by two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -43,7 +48,7 @@ theorem matrixTwist_degreePart (K : Type) [Field K] (n : ℤ) (M : Mat K) :
     matrixTwist K (RingEquiv.refl K) (degreePart middleWeight n M) =
       degreePart middleWeight n (matrixTwist K (RingEquiv.refl K) M) := by
   have hw (i : GeckIndex) : middleWeight (trialityIndex.symm i) = middleWeight i := by
-    simpa only [Equiv.apply_symm_apply] using (middleWeight_triality (trialityIndex.symm i)).symm
+    simpa only [Equiv.apply_symm_apply] using! (middleWeight_triality (trialityIndex.symm i)).symm
   apply Matrix.ext
   intro i j
   change (if middleWeight (trialityIndex.symm i) = middleWeight (trialityIndex.symm j)+n
@@ -57,7 +62,7 @@ theorem highest_coefficient_fixed (K : Type) [Field K] :
   let u : Raw K := selectedRootElement A hd hs hp ho K (longRoot 2) 1
   let P : Raw K → Mat K := fun z => degreePart middleWeight (2 : ℤ) ((z.val : Mat K)-1)
   have hc : P u = selectedFieldCoefficient A hd hs hp ho K (longRoot 2) := by
-    simpa only [one_smul] using highest_secondLayer K (1 : K)
+    simpa only [one_smul] using! highest_secondLayer K (1 : K)
   have hp' : matrixTwist K (RingEquiv.refl K) (P u) =
       P (unitTwist K (RingEquiv.refl K) u) := by
     change matrixTwist K (RingEquiv.refl K) (degreePart middleWeight 2 ((u.val : Mat K)-1)) = _

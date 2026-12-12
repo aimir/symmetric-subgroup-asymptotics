@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSignedPermutation
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationForkTorus
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationMonomialAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSignedPermutation
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationForkTorus
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationMonomialAction
+
+@[expose] public section
 
 /-! The literal nonbinary D candidate pair, uniformly from rank four.
 The first root is e1-e0, the star root is e1+e_last, and the torus has

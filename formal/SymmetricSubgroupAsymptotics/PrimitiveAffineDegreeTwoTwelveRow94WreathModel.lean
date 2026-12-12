@@ -7,6 +7,7 @@ four-point blocks. The chart sends cell `i`, position `j` to
 generation of the wreath model identify the original image range. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoRootStepCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoRootStepCoordinates
+
+@[expose] public section
 
 /-! The complete outside-A2 weight list follows from positive definiteness
 and the actual root alpha+beta. There is no named root-system census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoA2WeightCases
 open CFSGIntegerMatrixPairing CFSGNormTwoRootPairing CFSGNormTwoPairingBounds

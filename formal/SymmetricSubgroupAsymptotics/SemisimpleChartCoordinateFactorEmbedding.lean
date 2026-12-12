@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.SemisimpleNormalChart
-import Mathlib.Algebra.Group.Pi.Lemmas
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.SemisimpleNormalChart
+public import Mathlib.Algebra.Group.Pi.Lemmas
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-! A selected internal simple factor is detected injectively by an
 ACTUAL original coordinate of any jointly faithful family. The chart may
 be heterogeneous and the original coordinates may have arbitrary
 diagonal correlations. No product independence is inferred. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SemisimpleChartCoordinateFactorEmbedding
 
@@ -47,7 +52,7 @@ theorem factor_has_injective_coordinate
     intro x y hxy
     have h := congrArg (fun z : E => C.equiv z j) hxy
     simpa only [a, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
-      MulEquiv.apply_symm_apply, MonoidHom.mulSingle_apply, Pi.mulSingle_eq_same] using h
+      MulEquiv.apply_symm_apply, MonoidHom.mulSingle_apply, Pi.mulSingle_eq_same] using! h
   apply simple_has_injective_coordinate D (fun i => (f i).comp a)
   intro x y hxy
   apply ha

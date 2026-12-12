@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGCentralQuotientAutomorphism
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalCenter
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCentralQuotientAutomorphism
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalCenter
+
+@[expose] public section
 
 /-! The intrinsic centre quotient of the SAME rank-two radical is the
 additive quadratic extension, with literal coordinate intertwining for
 every actual radical automorphism. No simplicity or torus premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -55,7 +60,7 @@ theorem rankTwoParameterHom_ker_eq_center (q : CFSG.PrimePower) :
   rw [rankTwoParameterHom_ker, fixedRadical_center_eq_kernel]
 
 def rankTwoFirstLayerAutHom (q : CFSG.PrimePower) :
-    MulAut (fixedRadical q 0) →* AddAut (q.Extension 2) :=
+    MulAut (fixedRadical q 0) →* Multiplicative (AddAut (q.Extension 2)) :=
   CFSGCentralQuotientAutomorphism.quotientAddAutHom
     (rankTwoParameterHom q) (rankTwoParameterHom_surjective q) (rankTwoParameterHom_ker_eq_center q)
 

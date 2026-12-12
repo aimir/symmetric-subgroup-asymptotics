@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6PositiveOrbitStep
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedWordClassification
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6PositiveOrbitStep
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedWordClassification
+
+@[expose] public section
 
 /-! Actual relative reflection words reduce every positive E6 root to
 a simple root. The word is constructed by strong induction on integer

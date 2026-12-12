@@ -8,6 +8,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveSemisimpleTwoThirdsCompression
 small nonaffine degrees10/12. This is a proved range reduction, not a new
 published assumption or a claim that either remaining case is closed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 open PrimitiveSocleRawStructure

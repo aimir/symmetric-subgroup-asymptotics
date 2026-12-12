@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.CFSGHermitianMatrixPullback
 for Gram--Schmidt on a nonzero scalar multiple of the original invertible
 matrix. The original matrix is retained for the nondegeneracy proof. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGQuadraticHermitianScaledBasis
@@ -64,6 +65,6 @@ theorem exists_basis (q : CFSG.PrimePower)
   rw [Basis.reindex_apply,Basis.reindex_apply,Basis.map_apply,Basis.map_apply]
   change hermitianPair sigma A
     (b ((finCongr hn).symm i)).val (b ((finCongr hn).symm j)).val=if i=j then 1 else 0
-  simpa only [Equiv.apply_eq_iff_eq] using hb ((finCongr hn).symm i) ((finCongr hn).symm j)
+  simpa only [Equiv.apply_eq_iff_eq] using! hb ((finCongr hn).symm i) ((finCongr hn).symm j)
 
 end SymmetricSubgroupAsymptotics.CFSGQuadraticHermitianScaledBasis

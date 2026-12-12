@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiFirstLayerAutomorphism
-import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentTorusAction
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldScalarNormalizer
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiFirstLayerAutomorphism
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldScalarNormalizer
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! The actual Suzuki torus induces exactly all nonzero scalar maps on
 its intrinsic first layer. Consequently an actual U automorphism
 normalizing this literal torus induces a scalar times a field automorphism.
 This is a proved layer reconstruction, not an Out-classification premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -47,7 +52,7 @@ def torusAutHom (m : ℕ) : (Field m)ˣ→*MulAut (unipotentSubgroup m) where
     group
 
 def firstLayerAutHom (m : ℕ) (hm : 1≤m) :
-    MulAut (unipotentSubgroup m)→*AddAut (Field m) where
+    MulAut (unipotentSubgroup m)→*Multiplicative (AddAut (Field m)) where
   toFun := firstLayerAddAut m hm
   map_one' := by
     apply AddEquiv.ext
@@ -77,7 +82,7 @@ theorem firstLayer_torusAut (m : ℕ) (hm : 1≤m) (c : (Field m)ˣ) :
     firstParameter m (torusAction m c (coordinateElement m x 0)) at he
   rw [torusAction_coordinateElement,firstParameter_coordinateElement] at he
   change firstLayerAddAut m hm (torusAut m c) x=((c⁻¹ : (Field m)ˣ) : Field m)*x
-  simpa only [Units.val_inv_eq_inv_val] using he
+  simpa only [Units.val_inv_eq_inv_val] using! he
 
 theorem firstLayer_map_torus (m : ℕ) (hm : 1≤m) :
     (torusAutHom m).range.map (firstLayerAutHom m hm)=scalarSubgroup (Field m) := by
@@ -92,7 +97,7 @@ theorem firstLayer_map_torus (m : ℕ) (hm : 1≤m) :
 theorem firstLayer_mem_scalar_normalizer (m : ℕ) (hm : 1≤m)
     (f : MulAut (unipotentSubgroup m))
     (hf : f∈Subgroup.normalizer ((torusAutHom m).range : Set (MulAut (unipotentSubgroup m)))) :
-    firstLayerAddAut m hm f∈Subgroup.normalizer (scalarSubgroup (Field m) : Set (AddAut (Field m))) := by
+    firstLayerAddAut m hm f∈Subgroup.normalizer (scalarSubgroup (Field m) : Set (Multiplicative (AddAut (Field m)))) := by
   have he := Subgroup.le_normalizer_map (H:=(torusAutHom m).range) (firstLayerAutHom m hm)
     (show firstLayerAutHom m hm f∈
       (Subgroup.normalizer ((torusAutHom m).range : Set (MulAut (unipotentSubgroup m)))).map

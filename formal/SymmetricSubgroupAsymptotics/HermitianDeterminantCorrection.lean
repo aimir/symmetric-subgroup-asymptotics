@@ -6,6 +6,7 @@ SL(I+1,K). It is injective, and takes identity-form Hermitian isometries
 to identity-form Hermitian isometries. No group order or named-model
 identification is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.HermitianDeterminantCorrection
@@ -76,6 +77,6 @@ theorem preserves_identity_form (sigma : K ≃+* K) (A : (Matrix I I K)ˣ)
   refine ⟨rfl,rfl,rfl,?_⟩
   funext i j
   simpa only [Matrix.mul_apply, Fintype.sum_unique, Matrix.map_apply,
-    Matrix.transpose_apply, Matrix.one_apply, if_pos (Subsingleton.elim i j)] using hinv
+    Matrix.transpose_apply, Matrix.one_apply, if_pos (Subsingleton.elim i j)] using! hinv
 
 end SymmetricSubgroupAsymptotics.HermitianDeterminantCorrection

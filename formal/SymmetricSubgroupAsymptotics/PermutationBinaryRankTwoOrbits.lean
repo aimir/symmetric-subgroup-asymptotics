@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.RepresentationBinaryRankTwoResidual
-import SymmetricSubgroupAsymptotics.PermutationBinaryTrivialSection
-import SymmetricSubgroupAsymptotics.NormalSubgroupOrbitIndex
+module
+
+public import SymmetricSubgroupAsymptotics.RepresentationBinaryRankTwoResidual
+public import SymmetricSubgroupAsymptotics.PermutationBinaryTrivialSection
+public import SymmetricSubgroupAsymptotics.NormalSubgroupOrbitIndex
+
+@[expose] public section
 
 /-! The common-character kernel has two original four-point orbits.
 The section is an actual quotient of an original permutation
@@ -10,6 +14,7 @@ supplied. In particular, a purported single orbit is excluded by the
 proved original binary permutation-head bound.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.Matrix.Symmetric
-import Mathlib.Data.Matrix.Basis
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Symmetric
+public import Mathlib.Data.Matrix.Basis
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+@[expose] public section
 
 /-! Integral symmetric-matrix decomposition, without division by two. -/
 set_option autoImplicit false
@@ -28,11 +32,9 @@ theorem upper_transpose_sum (S : Matrix I I R) :
     strictUpper S + (strictUpper S).transpose =
       ∑ i, ∑ j, (Matrix.single i j (strictUpper S i j) +
         Matrix.single j i (strictUpper S i j)) := by
-  simp only [Finset.sum_add_distrib]
-  rw [Matrix.sum_sum_single]
-  congr 1
-  have h := congrArg Matrix.transpose (Matrix.sum_sum_single (strictUpper S))
-  simpa only [Matrix.transpose_sum, Matrix.transpose_single] using h.symm
+  ext i j
+  simp [Matrix.sum_apply, Matrix.add_apply, Matrix.transpose_apply,
+    Matrix.single_apply, Finset.sum_add_distrib, ite_and]
 
 theorem mem_of_diagonal_and_pairs (P : AddSubgroup (Matrix I I R))
     (hdiag : ∀ i a, Matrix.single i i a ∈ P)

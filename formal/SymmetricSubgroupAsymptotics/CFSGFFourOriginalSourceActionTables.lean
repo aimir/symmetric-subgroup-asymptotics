@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalFullCoefficientCertificate
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalSparseFamilyInstaller
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalFullCoefficientCertificate
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalSparseFamilyInstaller
+
+@[expose] public section
 
 /-! The complete actual original F4 source actions on the displayed
 positive paths and Cartan vectors, for both signs. All finite coefficient

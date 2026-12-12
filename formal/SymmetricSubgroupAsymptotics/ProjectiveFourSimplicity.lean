@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryGeneration
-import SymmetricSubgroupAsymptotics.External.ProjectiveLineStabilizer
-import SymmetricSubgroupAsymptotics.External.ProjectiveSpecialLinearAction
-import Mathlib.GroupTheory.GroupAction.Iwasawa
-import Mathlib.GroupTheory.IsPerfect
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryGeneration
+public import SymmetricSubgroupAsymptotics.External.ProjectiveLineStabilizer
+public import SymmetricSubgroupAsymptotics.External.ProjectiveSpecialLinearAction
+public import Mathlib.GroupTheory.GroupAction.Iwasawa
+public import Mathlib.GroupTheory.IsPerfect
+
+@[expose] public section
 
 /-! Simplicity of the actual four-dimensional projective special linear group.
 The proof uses generic elementary generation, the Steinberg commutator identity,
 and the faithful primitive projective action's Iwasawa structure. No finite
 linear-group catalogue or exceptional isomorphism is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Matrix Matrix.SpecialLinearGroup
 open scoped LinearAlgebra.Projectivization Pointwise commutatorElement
@@ -55,7 +60,7 @@ theorem iSup_lineStab_eq_top :
   rw [Projectivization.submodule_mk]
   exact elementary_mem_lineStab hij a
 
-private theorem iSup_iwasawaT_eq_top :
+theorem iSup_iwasawaT_eq_top :
     iSup (PSL.iwasawaT (F := F) (ι := Fin 4)) = ⊤ := by
   change (⨆ p : ℙ F (Fin 4 → F),
     (lineStab p.submodule).map (QuotientGroup.mk' _)) = ⊤

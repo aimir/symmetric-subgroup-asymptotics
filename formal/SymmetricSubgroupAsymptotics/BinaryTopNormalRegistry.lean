@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryNormalGeneratorSteps
-import SymmetricSubgroupAsymptotics.FiniteCayleyMaps
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryNormalGeneratorSteps
+public import SymmetricSubgroupAsymptotics.FiniteCayleyMaps
+
+@[expose] public section
 
 /-!
 # Shared literal top-normal registries
@@ -11,6 +15,7 @@ nor a declared quotient order is a hypothesis.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -74,7 +79,9 @@ theorem liftTests_of_central (generators : ι → G) (x : G)
     · exact False.elim (hnot ((S.mask_eq x).mp hm))
   · apply (S.mask_eq _).mpr
     have hx : x*x ∈ S.kernel := (QuotientGroup.eq_one_iff _).mp (by
-      simpa only [map_mul, pow_two] using hsq)
+      change QuotientGroup.mk' S.kernel (x*x) = 1
+      rw [map_mul]
+      simpa only [pow_two] using hsq)
     exact hx
   · intro j
     apply (S.mask_eq _).mpr

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDOpposedPieceExtension
-import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarOpposedScalarCoherence
-import SymmetricSubgroupAsymptotics.CFSGQuadraticMaximalCrossPairing
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDOpposedPieceExtension
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarOpposedScalarCoherence
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticMaximalCrossPairing
+
+@[expose] public section
 
 /-! The two actual opposed maximal spaces in the nonsplit fixed space
 have one common mixed projective ratio. Their genuine maximality proves
 cross nondegeneracy; no split-dimension identification is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDOpposedCommonRatio

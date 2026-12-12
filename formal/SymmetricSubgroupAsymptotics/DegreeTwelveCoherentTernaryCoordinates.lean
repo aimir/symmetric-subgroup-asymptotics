@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.DegreeTwelvePrimeBaseReduction
-import SymmetricSubgroupAsymptotics.TernaryA4InvariantSubmodules
+module
+
+public import SymmetricSubgroupAsymptotics.DegreeTwelvePrimeBaseReduction
+public import SymmetricSubgroupAsymptotics.TernaryA4InvariantSubmodules
+
+@[expose] public section
 
 /-!
 # Coherent ternary coordinates over the original natural A4 top
@@ -16,6 +20,7 @@ is an injection of the original kernel, not a replacement by a full product.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -107,7 +112,7 @@ section TransportedCharts
 variable [MulAction.IsPretransitive A X]
 variable (x₀ : X) (e₀ : Fin 3 ≃ originalBlockFibre b x₀)
 
-private def transporter (x : X) : A :=
+def transporter (x : X) : A :=
   Classical.choose (MulAction.exists_smul_eq A x₀ x)
 
 private theorem transporter_spec (x : X) : transporter (A := A) x₀ x • x₀ = x :=
@@ -387,7 +392,7 @@ theorem coordinateImage_le_kernelImage (r : X ≃ Fin 4)
   exact (mem_coordinateImage b hb r e hSigns _ le_rfl v).mpr
     ⟨⟨(l : A), hL l.2⟩, hl⟩
 
-private def imageRangeEquiv (r : X ≃ Fin 4)
+def imageRangeEquiv (r : X ≃ Fin 4)
     (e : ∀ x : X, Fin 3 ≃ originalBlockFibre b x)
     (hSigns : coordinateSigns b hb = 1)
     (L : Subgroup A) (hL : L ≤ OriginalBlockClassBound.Kernel (A := A) (X := X)) :
@@ -459,7 +464,8 @@ theorem imageFunctional_ne_zero [FaithfulSMul A Ω]
   intro l
   have h := DFunLike.congr_fun hf
     (coordinateImageEquiv b hb r e hSigns L hL l.toMul).toAdd
-  simpa only [imageFunctional_apply, LinearMap.zero_apply] using h
+  simp only [imageFunctional_apply, LinearMap.zero_apply, ofMul_toMul] at h
+  exact h
 
 theorem imageFunctional_invariant [FaithfulSMul A Ω]
     (r : X ≃ Fin 4)

@@ -8,6 +8,8 @@ pair kernel is replaced by its relative head. The smaller original top's
 full abelianization order is retained throughout. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -67,7 +69,7 @@ theorem twoGroup_transitive_abelianization_card_le_quarter_add_two
           (MulAction.stabilizer U D.base) ⊤ le_top
         have hcard : Nat.card D.Points = 2 ^ s.length := by
           simpa only [Subgroup.relIndex_top_right,
-            MulAction.index_stabilizer_of_transitive U D.base] using s.relIndex
+            MulAction.index_stabilizer_of_transitive U D.base] using! s.relIndex
         have htopel : BinarySquareActionStructure.SquaresActTrivially
             (G := D.Top) (X := D.Points) := by
           intro a i

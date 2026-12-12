@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.RepresentationGeneratorRestrictionMaschke
-import Mathlib.LinearAlgebra.Isomorphisms
-import Mathlib.LinearAlgebra.Projection
+module
+
+public import SymmetricSubgroupAsymptotics.RepresentationGeneratorRestrictionMaschke
+public import Mathlib.LinearAlgebra.Isomorphisms
+public import Mathlib.LinearAlgebra.Projection
+
+@[expose] public section
 
 /-! Maschke embedding for an actual equivariant quotient. The retained
 surjection is the only quotient input; no invariant-state census or

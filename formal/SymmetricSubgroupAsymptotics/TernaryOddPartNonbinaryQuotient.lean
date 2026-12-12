@@ -13,6 +13,7 @@ normal-subgroup corollary concerns the displayed subgroup itself.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -39,7 +40,7 @@ theorem ternaryOddPart_three_dvd_card_of_surjective_not_isPGroup_two
     (pi : G →* Q) (hpi : Function.Surjective pi) (hQ : ¬ IsPGroup 2 Q) :
     3 ∣ Nat.card Q := by
   apply ternaryOddPart_three_dvd_card_of_not_isPGroup_two (a := a) _ hQ
-  simpa only [hcard] using Subgroup.card_dvd_of_surjective pi hpi
+  simpa only [hcard] using! Subgroup.card_dvd_of_surjective (f := pi) hpi
 
 /-- A nonbinary target forces the literal kernel of the displayed
 surjection to be binary. The quotient-kernel equivalence is used only to
@@ -63,7 +64,7 @@ theorem ternaryOddPart_normal_isPGroup_two_of_quotient_not_isPGroup_two
     IsPGroup 2 N := by
   apply ternaryOddPart_isPGroup_two_of_three_dvd_quotient_card hcard N
   apply ternaryOddPart_three_dvd_card_of_not_isPGroup_two (a := a) _ hQ
-  simpa only [hcard] using N.card_quotient_dvd_card
+  simpa only [hcard] using! N.card_quotient_dvd_card
 
 end SymmetricSubgroupAsymptotics
 

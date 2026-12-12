@@ -1,16 +1,21 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleModelPairOrdinaryTail
-import SymmetricSubgroupAsymptotics.CFSGTypeAModelGeneration
-import SymmetricSubgroupAsymptotics.CFSGTypeASimpleIndexReduction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationModels
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSimpleIndexBounds
-import SymmetricSubgroupAsymptotics.CFSGSymplecticGenerationReduction
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSimpleIndexReduction
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleModelPairOrdinaryTail
+public import SymmetricSubgroupAsymptotics.CFSGTypeAModelGeneration
+public import SymmetricSubgroupAsymptotics.CFSGTypeASimpleIndexReduction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationModels
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSimpleIndexBounds
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticGenerationReduction
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSimpleIndexReduction
+
+@[expose] public section
 
 /-! Whole original A/B/C families in the one-factor ordinary tail. Each
 consumer uses the SAME literal model's proved generating pair and sharp
 outer/index theorem. All original rank/small-field guards are retained.
 No global generator, model callback, or permutation induction is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleClassicalABCOneFactorOrdinaryTail
 open PrimitiveSocleRawStructure

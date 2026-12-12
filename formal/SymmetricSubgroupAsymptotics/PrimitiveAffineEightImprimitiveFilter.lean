@@ -8,6 +8,7 @@ original literal actions use their checked point conjugacies. No
 classification or permutation-group enumeration is performed here. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 

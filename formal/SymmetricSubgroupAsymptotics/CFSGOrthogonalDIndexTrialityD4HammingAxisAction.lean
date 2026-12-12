@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingCoherence
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingCoherence
+
+@[expose] public section
 
 /-! The already constructed direction permutation sends entire axes
 to entire axes, not merely individual edges. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingEdges
 variable {I : Type*} {D : I → Type*}
@@ -49,6 +54,6 @@ theorem image_coordinateAxis (f : (∀ j, D j) ≃ (∀ j, D j))
       have hji : j = i := (directionPermutation f hf base).injective heq
       refine ⟨y, ?_, hfy⟩
       intro k hk
-      exact hj.2 k (by simpa only [hji] using hk)
+      exact hj.2 k (by simpa only [hji] using! hk)
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingEdges

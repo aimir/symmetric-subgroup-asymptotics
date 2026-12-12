@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearEquivalence
-import SymmetricSubgroupAsymptotics.CFSGProjectiveFrameFieldAutomorphism
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearEquivalence
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveFrameFieldAutomorphism
+
+@[expose] public section
 
 /-! Literal coordinate relabelling transports the original projective
 frame stabilizer. The field bound therefore applies in any coordinate type
 with three distinct coordinates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical LinearAlgebra.Projectivization
@@ -20,7 +25,7 @@ def transportCollineation (L : (n→F)≃ₗ[F](m→F))
     apply (onLine_linearPointEquiv L _ _ _).trans
     apply (f.property _ _ _).trans
     have hh := (onLine_linearPointEquiv L (e.symm p) (e.symm q) (e.symm r)).symm
-    simpa only [e,Equiv.apply_symm_apply] using hh⟩
+    simpa only [e,Equiv.apply_symm_apply] using! hh⟩
 
 theorem transportCollineation_injective (L : (n→F)≃ₗ[F](m→F)) :
     Function.Injective (transportCollineation L) := by
@@ -30,7 +35,7 @@ theorem transportCollineation_injective (L : (n→F)≃ₗ[F](m→F)) :
   intro p
   have hh := congrArg (fun h : collineationGroup (F:=F) (n:=m) => h.val (linearPointEquiv L p)) he
   apply (linearPointEquiv L).injective
-  simpa only [transportCollineation,Equiv.trans_apply,Equiv.symm_apply_apply] using hh
+  simpa only [transportCollineation,Equiv.trans_apply,Equiv.symm_apply_apply] using! hh
 
 def coordinateLinearEquiv (e : n≃m) : (n→F)≃ₗ[F](m→F) :=
   LinearEquiv.piCongrLeft' F (fun _ : n => F) e

@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveFlexibleProfil
 
 /-! Original row207 alternate (3,1) package from its actual dihedral18 image. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

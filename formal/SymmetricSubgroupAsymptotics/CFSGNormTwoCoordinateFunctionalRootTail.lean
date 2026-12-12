@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightFiltration
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightLeading
-import SymmetricSubgroupAsymptotics.CFSGGradedQuadraticUnit
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightFiltration
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightLeading
+public import SymmetricSubgroupAsymptotics.CFSGGradedQuadraticUnit
+
+@[expose] public section
 
 /-! Genuine positive-root tails for any nonnegative integral functional.
 The original positive-pair commutator identities prove their normality;
 the SAME actual root coefficients prove strict matrix support when the
 functional is positive. This includes folded simple-orbit complements. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateFunctionalRootTail
@@ -26,7 +31,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀ i, A i i = 2)
     [(rootPairing A hs hp).IsReduced] [(rootPairing A hs hp).IsIrreducible]
 local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "s₀" => coordinateIndexEquiv A hd hs hp ho
-private abbrev Mat (K : Type) := Matrix ((b₀).support ⊕ Roots A) ((b₀).support ⊕ Roots A) K
+abbrev Mat (K : Type) := Matrix ((b₀).support ⊕ Roots A) ((b₀).support ⊕ Roots A) K
 
 def functionalRootGenerators (K : Type) [Field K] (f : (Fin r → ℤ) →ₗ[ℤ] ℤ)
     (h : ℤ) : Set (Mat A hd hs hp ho K)ˣ :=

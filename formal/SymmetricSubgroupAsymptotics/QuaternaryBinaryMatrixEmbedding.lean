@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.QuaternaryPauliMatrices
-import Mathlib.Data.Matrix.Composition
-import Mathlib.LinearAlgebra.Matrix.Reindex
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.QuaternaryPauliMatrices
+public import Mathlib.Data.Matrix.Composition
+public import Mathlib.LinearAlgebra.Matrix.Reindex
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! Faithful scalar restriction in the displayed F4 basis (1,omega).
 Multiplication by a+b*omega is the binary matrix [[a,b],[b,a+b]].
@@ -9,6 +13,7 @@ The SAME entry embedding extends to matrices in every finite dimension.
 The trace-Hermitian Gram is literally the standard hyperbolic binary
 pairing; no classical-group or form-recognition statement is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.QuaternaryBinaryMatrixEmbedding
 open BinaryQuadraticField
@@ -18,9 +23,9 @@ abbrev B := ZMod 2
 def scalarMatrix (z : K) : Matrix (Fin 2) (Fin 2) B :=
   !![z.re,z.im;z.im,z.re+z.im]
 
-private theorem scalar_add : ∀ x y : K, scalarMatrix (x+y)=scalarMatrix x+scalarMatrix y := by
+theorem scalar_add : ∀ x y : K, scalarMatrix (x+y)=scalarMatrix x+scalarMatrix y := by
   decide +kernel
-private theorem scalar_mul : ∀ x y : K, scalarMatrix (x*y)=scalarMatrix x*scalarMatrix y := by
+theorem scalar_mul : ∀ x y : K, scalarMatrix (x*y)=scalarMatrix x*scalarMatrix y := by
   decide +kernel
 
 def scalarHom : K →+* Matrix (Fin 2) (Fin 2) B where

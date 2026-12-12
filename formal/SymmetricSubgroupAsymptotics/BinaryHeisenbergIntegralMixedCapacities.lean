@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryHeisenbergIntegralMixedPilot
 and two finite basis inclusions finish the original Heisenberg boundary.
 The fifteen natural states were already proved complete. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1000000
 noncomputable section
@@ -25,7 +28,7 @@ theorem top_kernel_axis13_radical14_le_eight :
     (charts 13).2 (radicalCharts 14).2 _ rfl
   have hK : (charts 13).2.space = BinaryHeisenbergEightSquareCarry.K13 := kernel13_space
   have hb' := hb.trans axis13_rows
-  simpa only [hK, radical14_space] using hb'
+  simpa only [hK, radical14_space] using! hb'
 
 private theorem basis12_mem_large : ∀ i : Fin 15,
     7 ≤ (charts i).1 → ∀ j : Fin (charts 12).1,

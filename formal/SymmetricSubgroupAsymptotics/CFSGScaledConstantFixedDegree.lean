@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! A scaled Burnside bound on an ACTUAL finite permutation action.
 When orbit and fixed-point counts share a factor a, constant nonidentity
@@ -7,6 +11,7 @@ fixed-point counts force degree at least a times the group order. This
 supports Heisenberg orbit compression without constructing an artificial
 action on a smaller carrier. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -28,9 +33,9 @@ theorem scaled_card_le_of_constant_fixedBy {P X : Type*} [Group P] [Finite P]
   obtain ⟨b, hb⟩ := hfixed
   obtain ⟨c, hc⟩ := horbits
   have hn' : Fintype.card X = a * n := by
-    simpa only [Nat.card_eq_fintype_card] using hn
+    simpa only [Nat.card_eq_fintype_card] using! hn
   have hc' : Fintype.card (Quotient (orbitRel P X)) = a * c := by
-    simpa only [Nat.card_eq_fintype_card] using hc
+    simpa only [Nat.card_eq_fintype_card] using! hc
   obtain ⟨g, x, hgx⟩ := hmove
   have hg : g ≠ 1 := by
     rintro rfl
@@ -82,7 +87,7 @@ theorem scaled_card_le_of_constant_fixedBy {P X : Type*} [Group P] [Finite P]
       rw [hdecomp, hscaled]
       exact dvd_mul_left _ _
     have hh := Nat.dvd_sub hd (dvd_mul_right (Fintype.card P) b)
-    simpa only [Nat.add_sub_cancel] using hh
+    simpa only [Nat.add_sub_cancel] using! hh
   have hpn : Fintype.card P ≤ n :=
     (Nat.le_of_dvd (by omega : 0 < n - b) hdiv).trans (Nat.sub_le n b)
   calc

@@ -9,6 +9,7 @@ permutations. Actual radical membership and original kernel generation
 are proved generically, so no normal-subgroup census or stored capacity
 is part of the descriptor. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 namespace SymmetricSubgroupAsymptotics.TwelvePointRemainingStructural
@@ -116,7 +117,7 @@ private theorem selectedKernel_val :
   | none =>
     simp only [selectedKernel,rawSchreierSelected,h]
     rfl
-  | some x => simpa only [selectedKernel,rawSchreierSelected,h] using C.kernelGenerator_val x
+  | some x => simpa only [selectedKernel,rawSchreierSelected,h] using! C.kernelGenerator_val x
 
 def commutatorElement (x : (Equiv.Perm (Fin 4) × Fin n) × Fin n) : G (generators := generators) :=
   ⁅(C.kernelGenerator x.1 : G (generators := generators)),closureGenerators generators x.2⁆
@@ -157,7 +158,7 @@ private theorem reduction_mem (x : Equiv.Perm (Fin 4) × Fin n) :
     have hg := C.kernelGenerator_val x
     cases hc : C.coefficient x <;>
       simpa only [hc,Bool.false_eq_true,ite_false,ite_true,Subgroup.coe_mul,
-        Subgroup.coe_inv,OneMemClass.coe_one,hg,hs,hp] using C.reduction x
+        Subgroup.coe_inv,OneMemClass.coe_one,hg,hs,hp] using! C.reduction x
   rw [he]
   apply (primeRelativeRadical 2 D.frame.top.ker).list_prod_mem
   intro g hg
@@ -176,7 +177,7 @@ theorem kernel_relative_head_le_one :
   intro x
   have h := C.reduction_mem x
   cases hc : C.coefficient x <;> simpa only [words,hc,ite_false,ite_true,
-    List.map_nil,List.prod_nil,List.map_cons,List.prod_cons,mul_one] using h
+    List.map_nil,List.prod_nil,List.map_cons,List.prod_cons,mul_one] using! h
 
 end SymmetricPairSchreierWordData
 end SymmetricSubgroupAsymptotics.TwelvePointRemainingStructural

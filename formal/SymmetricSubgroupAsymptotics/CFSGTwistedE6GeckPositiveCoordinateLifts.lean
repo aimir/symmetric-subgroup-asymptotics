@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPositiveActionInjective
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRootCoordinateLifts
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateIntrinsicHeightLayer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPositiveActionInjective
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRootCoordinateLifts
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateIntrinsicHeightLayer
+
+@[expose] public section
 
 /-! Actual singleton and paired root-line sections lift to fixed elements
 of the literal upper group, with ORIGINAL fixed-source witnesses. Paired
 matrix fixedness follows from the proved upper-action injectivity. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

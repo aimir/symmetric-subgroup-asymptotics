@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticInitialDiagonalAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticInitialDiagonalAction
+
+@[expose] public section
 
 /-! The Weyl-conjugate torus has the same long-root weight. Its short
 weight is g² in rank two and g in higher rank. Both tori are actual

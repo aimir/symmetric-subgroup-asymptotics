@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.SuzukiQuadraticTorusClassNumerics
 scaled class envelope at every quadratic/torus index beyond its first
 parameter. One polynomial-to-exponential induction handles the tail. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.SuzukiScaledClassEnvelopeNumerics
 open SuzukiQuadraticTorusClassNumerics

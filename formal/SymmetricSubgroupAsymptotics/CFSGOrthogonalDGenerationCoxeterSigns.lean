@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationCoxeterMonomial
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationCoxeterMonomial
+
+@[expose] public section
 
 /-! The paired coordinate weights of the literal D Coxeter word.
 Both signs are retained, and their square-one identity supplies the

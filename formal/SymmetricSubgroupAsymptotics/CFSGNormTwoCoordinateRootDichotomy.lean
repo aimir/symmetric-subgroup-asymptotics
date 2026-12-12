@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylRootMembership
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordAlgebra
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylRootMembership
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordAlgebra
+
+@[expose] public section
 
 /-! For any literal Weyl word n and simple i, one of n^-1 U_i n and
 n^-1 U_i^- n is contained in the original positive group. The choice

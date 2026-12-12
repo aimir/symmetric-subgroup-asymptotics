@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointSourceIndex
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddlePairingIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointSourceIndex
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddlePairingIndex
+
+@[expose] public section
 
 /-! The characteristic-three endpoint index bound on the same original
 G2 central quotient. Every normalizer element used in the orbit proof
 belongs to the actual fixed-root generated source, and its action here
 is the literal original projection. No automorphism lift is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointIndex

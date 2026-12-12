@@ -57,9 +57,9 @@ theorem generated_range {H : Type} [Group H]
       rcases hz with rfl | rfl
       · exact hx
       · exact hy
-    | one => simpa only [map_one] using T.one_mem
-    | mul u v _ _ hu hv => simpa only [map_mul] using T.mul_mem hu hv
-    | inv u _ hu => simpa only [map_inv] using T.inv_mem hu
+    | one => simpa only [map_one] using! T.one_mem
+    | mul u v _ _ hu hv => simpa only [map_mul] using! T.mul_mem hu hv
+    | inv u _ hu => simpa only [map_inv] using! T.inv_mem hu
   have hcentral (z : C2) : blockPerm bH (1,z) ∈ T := by
     have hz : z = 1 ∨ z = Multiplicative.ofAdd 1 :=
       (show ∀ z : C2, z = 1 ∨ z = Multiplicative.ofAdd 1 by decide +kernel) z

@@ -1,5 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticPositiveSupport
-import Mathlib.Tactic.NoncommRing
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticPositiveSupport
+public import Mathlib.Tactic.NoncommRing
+
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+@[expose] public section
 
 /-! Actual matrix products controlling the remaining symplectic Serre
 relations: nonadjacent roots have zero products, and the length-three

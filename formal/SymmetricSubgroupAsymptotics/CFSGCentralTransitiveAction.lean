@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+
+@[expose] public section
 
 /-! Exact orbit counts for a central subgroup on a transitive ACTUAL
 group action. Central elements fix either the whole orbit or no point;
 all their point stabilizers agree as literal subgroups. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -26,7 +31,7 @@ theorem central_stabilizer_eq (C : Subgroup G) (hC : C ≤ Subgroup.center G) (x
   · exact congrArg (fun z : X => g • z)
   · intro he
     have hh := congrArg (fun z : X => g⁻¹ • z) he
-    simpa only [inv_smul_smul] using hh
+    simpa only [inv_smul_smul] using! hh
 
 theorem central_fixedBy_eq_univ_or_empty (C : Subgroup G)
     (hC : C ≤ Subgroup.center G) (c : C) :
@@ -51,7 +56,7 @@ theorem transitive_card_eq_index [Finite X] (x : X) :
     Nat.card X = (stabilizer G x).index := by
   calc
     Nat.card X = Nat.card (orbit G x) :=
-      (Nat.card_congr ((Equiv.setCongr (orbit_eq_univ G x)).trans (Equiv.Set.univ X))).symm
+      (Nat.card_congr ((Set.equivOfEq (orbit_eq_univ G x)).trans (Equiv.Set.univ X))).symm
     _ = Nat.card (G ⧸ stabilizer G x) :=
       Nat.card_congr (orbitEquivQuotientStabilizer G x)
     _ = _ := rfl

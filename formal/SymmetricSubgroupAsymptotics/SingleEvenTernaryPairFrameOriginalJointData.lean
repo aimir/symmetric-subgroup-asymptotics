@@ -28,12 +28,12 @@ theorem quotientSocle {U : Subgroup (Equiv.Perm (Fin 12))}
   have hu : UniformSubrepresentationGeneratorBound A.ρ 1 :=
     hpair.of_injective j (fun _ _ h => Subtype.ext h)
   have htwo : IsPGroup 2 pi.ker := E.kernel_isPGroup_two pi A
-  letI : IsSolvable F.top.range := SingleEvenTernarySixImage.isSolvable F.top.range hle
+  letI : Group.IsSolvable F.top.range := SingleEvenTernarySixImage.isSolvable F.top.range hle
   letI : Group.IsNilpotent pi.ker := htwo.isNilpotent
-  letI : IsSolvable U := solvable_of_ker_le_range pi.ker.subtype pi
+  letI : Group.IsSolvable U := solvable_of_ker_le_range pi.ker.subtype pi
     (by rw [Subgroup.range_subtype])
   have hc : Nat.card F.top.range∣3^2*2 := by
-    simpa using SingleEvenTernarySixImage.subgroup_card F.top.range hle
+    simpa using! SingleEvenTernarySixImage.subgroup_card F.top.range hle
   exact BinaryKernelSingleEvenTopOriginalQuotientSocles.quotientSocle pi
     F.top.rangeRestrict_surjective A E hu 2 hc
     (SixPointTernaryAxesNormalGenerators.normal_generating_pairs F.top.range

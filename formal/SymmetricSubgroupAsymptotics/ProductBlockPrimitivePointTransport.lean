@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.ProductBlockFrameOriginalBlocks
 /-! Actual point conjugacy transports local primitivity of the chosen
 physical block system. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ProductBlockFrame
 
@@ -48,7 +51,7 @@ theorem ofPointEquiv_component_preprimitive (i : I) :
       ⟨e h.1,by
         change (ofPointEquiv C e points he).top (e h.1) i = i
         simpa only [ofPointEquiv,MonoidHom.comp_apply,MulEquiv.coe_toMonoidHom,
-          e.symm_apply_apply] using h.2⟩
+          e.symm_apply_apply] using! h.2⟩
   let f : MulActionHom phi FX FY := {
     toFun := fun x => ⟨points x.1,by
       rw [ofPointEquiv_blockMap]

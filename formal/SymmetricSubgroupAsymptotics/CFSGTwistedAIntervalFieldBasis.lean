@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAIntervalIntegralBasis
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAIntervalIntegralBasis
+
+@[expose] public section
 
 /-! The actual interval basis after the ORIGINAL integral tensor base
 change, every rank and characteristic. The explicit two-sided coordinate

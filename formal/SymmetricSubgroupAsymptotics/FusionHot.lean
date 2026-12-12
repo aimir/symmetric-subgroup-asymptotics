@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.FusionHotBenchmark
+module
+
+public import SymmetricSubgroupAsymptotics.FusionHotBenchmark
+
+@[expose] public section
 
 /-!
 # Quadratically small numerical hot kernels

@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalRadicalSupport
 radical. The quotient formula is proved on actual matrix entries and
 does not assert linearity for arbitrary radical-normalizer elements. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -82,7 +83,7 @@ theorem diagonal_mem_unitaryRadicalNormalizer (q : CFSG.PrimePower) (t : ℕ)
   · exact diagonal_conjugate_mem_fixedRadical q t a d ha g
   · intro hg
     have hh := diagonal_conjugate_mem_fixedRadical q t a⁻¹ (fun i => (d i)⁻¹)
-      (by simpa only [Units.val_inv_eq_inv_val] using hi)
+      (by simpa only [Units.val_inv_eq_inv_val] using! hi)
       (a * g * a⁻¹) hg
     have he : a⁻¹ * (a * g * a⁻¹) * (a⁻¹)⁻¹ = g := by group
     rwa [he] at hh

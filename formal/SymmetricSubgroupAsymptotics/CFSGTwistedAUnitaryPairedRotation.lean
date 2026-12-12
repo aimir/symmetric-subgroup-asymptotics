@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryEndpointPair
-import SymmetricSubgroupAsymptotics.CFSGMatrixPairRotationAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryEndpointPair
+public import SymmetricSubgroupAsymptotics.CFSGMatrixPairRotationAction
+
+@[expose] public section
 
 /-! The actual defining-fixed paired Weyl word is the literal product of
 two disjoint coordinate rotations. This retains signs in every field,

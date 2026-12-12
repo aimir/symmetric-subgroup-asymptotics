@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.RepeatedMarkerOwnerBound
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedMarkerOwnerBound
+
+@[expose] public section
 
 /-!
 # The first non-2 outside orbit
@@ -10,6 +14,7 @@ every other outside orbit has degree at least four.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

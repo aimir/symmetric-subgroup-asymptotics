@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.RepresentationGeneratorHead
-import Mathlib.RepresentationTheory.Coinvariants
-import Mathlib.LinearAlgebra.Dual.Lemmas
+module
+
+public import SymmetricSubgroupAsymptotics.RepresentationGeneratorHead
+public import Mathlib.RepresentationTheory.Coinvariants
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+
+@[expose] public section
 
 /-! Invariant linear forms are exactly the dual of the intrinsic
 coinvariants of the same actual representation. No semisimplicity or

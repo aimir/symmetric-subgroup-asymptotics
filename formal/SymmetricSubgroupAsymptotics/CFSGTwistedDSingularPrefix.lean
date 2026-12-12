@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDForkPositiveAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexUnipotent
-import SymmetricSubgroupAsymptotics.CFSGMatrixFlagNormalizer
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDForkPositiveAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexUnipotent
+public import SymmetricSubgroupAsymptotics.CFSGMatrixFlagNormalizer
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! Actual chain tests and the full paired-fork word recover the same
 singular prefixes through rank r-1 in every field. The last fixed pair
 is excluded by Q itself, including characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -39,15 +44,15 @@ theorem prefix_succ_of_singular_fixed (s k : ℕ) (hk : k ≤ s) (v : Index (s +
       v (Sum.inr (last s)) = 0 at h
     rw [foldedFork_mulVec] at h
     have he : (v (Sum.inr (last s)) - v (Sum.inr (pen s))) - v (Sum.inr (last s)) = 0 := by
-      simpa [Pi.add_apply, Pi.sub_apply, pen_ne_last s, Ne.symm (pen_ne_last s)] using h
+      simpa [Pi.add_apply, Pi.sub_apply, pen_ne_last s, Ne.symm (pen_ne_last s)] using! h
     linear_combination -he
   have hneg (j : Fin (s + 2)) (hj : j ≠ last s) : v (Sum.inr j) = 0 := by
     by_cases hjp : j = pen s
-    · simpa only [hjp] using hnpen
+    · simpa only [hjp] using! hnpen
     have hval : j.val < s := by
       have hb := j.isLt
-      have ha : j.val ≠ s + 1 := fun h => hj (Fin.ext (by simpa [last] using h))
-      have hc : j.val ≠ s := fun h => hjp (Fin.ext (by simpa [pen] using h))
+      have ha : j.val ≠ s + 1 := fun h => hj (Fin.ext (by simpa [last] using! h))
+      have hc : j.val ≠ s := fun h => hjp (Fin.ext (by simpa [pen] using! h))
       omega
     let i : Fin s := ⟨j.val, hval⟩
     have hnode : chainNode s i = j := Fin.ext rfl
@@ -58,7 +63,7 @@ theorem prefix_succ_of_singular_fixed (s k : ℕ) (hk : k ≤ s) (v : Index (s +
       v (Sum.inr (⟨(chainNode s i).val + 1, hi⟩ : Fin (s + 2))) = 0 at h
     rw [chain_negative_action K _ hi] at h
     have hz : v (Sum.inr (chainNode s i)) = 0 := by linear_combination -h
-    simpa only [hnode] using hz
+    simpa only [hnode] using! hz
   have hsum : v (Sum.inl (last s)) + v (Sum.inr (last s)) = 0 := by
     have h := hfold (Sum.inl (pen s)) (by change k ≤ s; exact hk)
     change ((foldedFork K s : Mat K (s + 2)) *ᵥ v) (Sum.inl (pen s)) -
@@ -66,7 +71,7 @@ theorem prefix_succ_of_singular_fixed (s k : ℕ) (hk : k ≤ s) (v : Index (s +
     rw [foldedFork_mulVec] at h
     have he : ((v (Sum.inl (pen s)) + v (Sum.inl (last s))) + v (Sum.inr (last s)) -
         v (Sum.inr (pen s))) - v (Sum.inl (pen s)) = 0 := by
-      simpa [Pi.add_apply, Pi.sub_apply, pen_ne_last s, Ne.symm (pen_ne_last s)] using h
+      simpa [Pi.add_apply, Pi.sub_apply, pen_ne_last s, Ne.symm (pen_ne_last s)] using! h
     linear_combination he + hnpen
   have hlast : v (Sum.inl (last s)) * v (Sum.inr (last s)) = 0 := by
     rw [splitQuadraticForm_apply] at hvQ
@@ -82,20 +87,20 @@ theorem prefix_succ_of_singular_fixed (s k : ℕ) (hk : k ≤ s) (v : Index (s +
   have hplast : v (Sum.inl (last s)) = 0 := by
     rcases mul_eq_zero.mp hlast with h | h
     · exact h
-    · simpa only [h, add_zero] using hsum
+    · simpa only [h, add_zero] using! hsum
   have hnlast : v (Sum.inr (last s)) = 0 := by
-    simpa only [hplast, zero_add] using hsum
+    simpa only [hplast, zero_add] using! hsum
   intro x hx
   cases x with
   | inr j =>
     by_cases hj : j = last s
-    · simpa only [hj] using hnlast
+    · simpa only [hj] using! hnlast
     · exact hneg j hj
   | inl j =>
     by_cases hj : j = last s
-    · simpa only [hj] using hplast
+    · simpa only [hj] using! hplast
     have hjb := j.isLt
-    have hjl : j.val ≠ s + 1 := fun h => hj (Fin.ext (by simpa [last] using h))
+    have hjl : j.val ≠ s + 1 := fun h => hj (Fin.ext (by simpa [last] using! h))
     change k + 1 ≤ j.val at hx
     let i : Fin s := ⟨j.val - 1, by omega⟩
     have hi : (chainNode s i).val + 1 < s + 2 := by dsimp [chainNode, i]; omega
@@ -112,6 +117,6 @@ theorem prefix_succ_of_singular_fixed (s k : ℕ) (hk : k ≤ s) (v : Index (s +
     rw [chain_positive_action K _ hi] at h
     have hz : v (Sum.inl (⟨(chainNode s i).val + 1, hi⟩ : Fin (s + 2))) = 0 := by
       linear_combination h
-    simpa only [hnext] using hz
+    simpa only [hnext] using! hz
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedDSingularPrefix

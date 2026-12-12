@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGPolarSubspacePoints
-import SymmetricSubgroupAsymptotics.CFSGLinearFunctionalKernelScalar
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPolarSubspacePoints
+public import SymmetricSubgroupAsymptotics.CFSGLinearFunctionalKernelScalar
+
+@[expose] public section
 
 /-! Fixing the actual projective points of a singular subspace forces
 the corresponding restricted polar functionals to be proportional.
 The kernel equality is derived from literal orthogonality incidence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGPolarSubspacePoints
 open CFSGSingularPlaneTriangle

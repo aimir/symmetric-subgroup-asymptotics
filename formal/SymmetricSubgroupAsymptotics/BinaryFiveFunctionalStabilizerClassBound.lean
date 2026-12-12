@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.BinaryFunctionalStabilizerClassBound
 /-! Actual nonzero functional stabilizers on a binary five-space have
 affine-sixteen charts. No nonzero-orbit transitivity is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

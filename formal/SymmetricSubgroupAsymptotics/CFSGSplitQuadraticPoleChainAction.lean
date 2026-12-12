@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGSplitQuadraticPoleRootAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSplitQuadraticPoleRootAction
+
+@[expose] public section
 
 /-! A negative tail-coordinate parameter of the literal quadratic pole
 shear is the actual chain root with its exact minus parameter. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

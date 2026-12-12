@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalParameterizedTorus
-import SymmetricSubgroupAsymptotics.CFSGFFourE6GeneratedOriginalProjection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalParameterizedTorus
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6GeneratedOriginalProjection
+
+@[expose] public section
 
 /-! An unconditional characteristic-two equivalence from the same
 original F4 Model to the literal diagram-fixed generated subgroup.

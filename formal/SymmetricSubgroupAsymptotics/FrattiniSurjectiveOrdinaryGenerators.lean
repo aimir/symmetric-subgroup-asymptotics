@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
-import Mathlib.GroupTheory.Frattini
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
+public import Mathlib.GroupTheory.Frattini
+
+@[expose] public section
 
 /-! Ordinary generating sets lift through an actual Frattini kernel
 without adding generators. The source, target and surjection remain
 literal; no splitting or normal-generator estimate is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FrattiniSurjectiveOrdinaryGenerators
 
@@ -28,7 +33,7 @@ theorem exists_generating_finset (f : G →* Q) (hf : Function.Surjective f)
     exact Finset.mem_image.mpr ⟨q,hq,rfl⟩
   have hCker : C ⊔ f.ker = ⊤ := by
     have hh := congrArg (Subgroup.comap f) hmap
-    simpa only [Subgroup.comap_map_eq,Subgroup.comap_top] using hh
+    simpa only [Subgroup.comap_map_eq,Subgroup.comap_top] using! hh
   have hC : C = ⊤ := frattini_nongenerating (by
     apply top_unique
     rw [←hCker]

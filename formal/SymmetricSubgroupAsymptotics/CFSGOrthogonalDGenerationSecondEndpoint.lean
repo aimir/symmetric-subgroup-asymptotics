@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationCleanedOrbit
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationCoxeterSigns
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationCleanedOrbit
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationCoxeterSigns
+
+@[expose] public section
 
 /-! The second endpoint geometry is handled by conjugating the WHOLE
 actual subgroup by the original short root. It yields both literal star
 root lines and the transformed generator W*A. The conjugating element
 is never assumed to belong to the subgroup being classified. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSecondEndpoint
@@ -94,6 +99,6 @@ theorem second_endpoint_data (s : ℕ) (H : Subgroup (Mat K (s + 4))ˣ)
   · change (initialShortRoot K s 1).val *
       ((coxeterWeyl K (s + 3)).val * (initialShortRoot K s 1).val) *
         (initialShortRoot K s 1).val⁻¹ ∈ H
-    simpa only [mul_assoc, mul_inv_cancel, mul_one] using hY
+    simpa only [mul_assoc, mul_inv_cancel, mul_one] using! hY
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSecondEndpoint

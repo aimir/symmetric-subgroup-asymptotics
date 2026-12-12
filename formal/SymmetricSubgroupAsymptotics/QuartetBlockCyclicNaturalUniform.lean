@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.PermutationPolynomialOrbitGenerators
 four-generator bound on the original binary point-permutation module.
 The local permutations and their holonomy are unrestricted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.QuartetBlockCyclicNaturalUniform
 
@@ -25,7 +28,7 @@ variable {X : Type} [Fintype X] [DecidableEq X]
   have hy : (C.frame.symm y).1=0 := by
     have h := C.intertwine ((g^m)⁻¹) p
     rw [C.frame.apply_symm_apply,map_inv,map_pow,←hm] at h
-    simpa only [p,y,Equiv.Perm.inv_def,Equiv.symm_apply_apply] using h
+    simpa only [p,y,Equiv.Perm.inv_def,Equiv.symm_apply_apply] using! h
   have hb : C.frame (0,b)=y := by
     apply C.frame.symm.injective
     rw [C.frame.symm_apply_apply]

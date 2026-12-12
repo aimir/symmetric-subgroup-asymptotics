@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.NonaffineSmallDegreeOneHeadMargins
-import SymmetricSubgroupAsymptotics.TraceyCoarseCeilingMonotonicity
-import SymmetricSubgroupAsymptotics.ImprimitiveMinimumRateScaling
+module
+
+public import SymmetricSubgroupAsymptotics.NonaffineSmallDegreeOneHeadMargins
+public import SymmetricSubgroupAsymptotics.TraceyCoarseCeilingMonotonicity
+public import SymmetricSubgroupAsymptotics.ImprimitiveMinimumRateScaling
+
+@[expose] public section
 
 /-! The ONE strict-coset head in the actual local degree band32..127.
 Three inherited top regimes retain the literal rounded coarse ceiling.
 No pair-generation or model-specific group fact is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.NonaffineSmallDegreeOneHeadOrdinaryAggregate
 open ActualWreathChiefUnitMinimumRate
@@ -26,8 +31,8 @@ theorem one_factor_cost_le (r t ell : ℕ) (hr : 32 ≤ r) (hsmall : r < 128)
   have htR : (2 : ℝ) ≤ t := by exact_mod_cast ht
   have hL5 : 5 ≤ L := by
     have hh := IntegerLogSquareRootCeilingCertificate.log_lower r 1 5 (by omega) (by decide)
-      (by simpa only [pow_one] using hr)
-    simpa only [Nat.cast_one,div_one] using hh
+      (by simpa only [pow_one] using! hr)
+    simpa only [Nat.cast_one,div_one] using! hh
   have hL : 0 ≤ L := by linarith only [hL5]
   have he : 0 < e := Real.logb_pos (by norm_num) (by linarith only [htR])
   have hv : 0 < v := Real.sqrt_pos.mpr (by linarith only [hL5])
@@ -75,8 +80,8 @@ theorem one_factor_cost_le (r t ell : ℕ) (hr : 32 ≤ r) (hsmall : r < 128)
     · by_cases hlarge : 16 ≤ t
       · have he4 : 4 ≤ e := by
           have hh := IntegerLogSquareRootCeilingCertificate.log_lower t 1 4 (by omega) (by decide)
-            (by simpa only [pow_one] using hlarge)
-          simpa only [Nat.cast_one,div_one] using hh
+            (by simpa only [pow_one] using! hlarge)
+          simpa only [Nat.cast_one,div_one] using! hh
         let ve := Real.sqrt e
         have hve : 0 < ve := Real.sqrt_pos.mpr he
         have heUpper : e ≤ (t : ℝ)-1 :=
@@ -124,8 +129,8 @@ theorem one_factor_cost_le (r t ell : ℕ) (hr : 32 ≤ r) (hsmall : r < 128)
       · have ht3 : 3 ≤ t := by omega
         have he4 : e ≤ 4 := by
           have hh := IntegerLogSquareRootCeilingCertificate.log_upper t 1 4 (by omega) (by decide)
-            (by simpa only [pow_one] using (show t ≤ 2^4 by omega))
-          simpa only [Nat.cast_one,div_one] using hh
+            (by simpa only [pow_one] using! (show t ≤ 2^4 by omega))
+          simpa only [Nat.cast_one,div_one] using! hh
         have hwu : w ≤ u4 := Real.sqrt_le_sqrt (add_le_add (le_refl L) he4)
         have hrate : rate t ≤ (t : ℝ)/2 := min_le_left _ _
         have htop : (traceyPermutationGeneratorCeiling t : ℝ) ≤ t := by

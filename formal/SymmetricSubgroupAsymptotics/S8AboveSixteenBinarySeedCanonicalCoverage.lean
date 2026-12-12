@@ -13,6 +13,7 @@ transitive binary P≤U above order16 is retained throughout. Sources above
 order32 use the existing dispatcher; exact binary registry orders leave
 the eight already covered order32 action rows for the remaining case. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8AboveSixteenBinarySeedCanonicalCoverage

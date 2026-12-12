@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.OddMarkerBinaryErrorTransfer
-import SymmetricSubgroupAsymptotics.FusionCold
+module
+
+public import SymmetricSubgroupAsymptotics.OddMarkerBinaryErrorTransfer
+public import SymmetricSubgroupAsymptotics.FusionCold
+
+@[expose] public section
 
 /-!
 # Numerical bounds for the odd binary-error coefficients
@@ -12,6 +16,7 @@ absorbed into any exponentially decaying scalar or row estimate.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 

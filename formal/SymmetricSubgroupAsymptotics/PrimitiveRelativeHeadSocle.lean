@@ -22,6 +22,7 @@ minimality, perfection, self-centralization and the quotient order.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 open scoped commutatorElement
@@ -123,7 +124,7 @@ theorem primeRelativeHead_le_quotientFactorization_of_minimalHeadZero
       (pow_ne_zero _ (Fact.out : p.Prime).ne_zero)
       (Nat.card_pos.ne')).mpr hdvd
     have hp := hfac p
-    simpa only [Nat.factorization_pow_self (Fact.out : p.Prime)] using hp
+    simpa only [Nat.factorization_pow_self (Fact.out : p.Prime)] using! hp
 
 /-- In a finite primitive action, a minimal self-centralizing normal subgroup
 has zero relative `p`-head unless the action has degree exactly `p`.
@@ -149,7 +150,7 @@ theorem primeRelativeHead_minimalSelfCentralizing_eq_zero_of_primitive
   · have hker : primeRelativeRadicalKernel p E = ⊥ := by
       apply Subgroup.map_injective E.subtype_injective
       change primeRelativeRadical p E = ⊥ at hR
-      simpa only [Subgroup.map_bot] using hR
+      simpa only [Subgroup.map_bot] using! hR
     have heval : Function.Injective (primeRelativeEvaluation p E) :=
       (MonoidHom.ker_eq_bot_iff _).mp hker
     have hEL : E = ⊤ := by
@@ -174,7 +175,7 @@ theorem primeRelativeHead_minimalSelfCentralizing_eq_zero_of_primitive
       rw [hR, Subgroup.card_bot] at hf
       calc
         Nat.card L = Nat.card E := by rw [hEL, Subgroup.card_top]
-        _ = _ := by simpa only [mul_one] using hf
+        _ = _ := by simpa only [mul_one] using! hf
     letI hLp : IsPGroup p L := IsPGroup.iff_card.mpr
       ⟨Module.finrank (ZMod p) (primeRelativeCharacters p E), hcard⟩
     let x : X := Classical.choice (inferInstance : Nonempty X)

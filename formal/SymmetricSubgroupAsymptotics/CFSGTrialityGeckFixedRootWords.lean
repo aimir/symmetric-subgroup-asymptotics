@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootSubgroupTwist
-import SymmetricSubgroupAsymptotics.CFSGTrialityTripleFixedRoots
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalWeyl
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootSubgroupTwist
+public import SymmetricSubgroupAsymptotics.CFSGTrialityTripleFixedRoots
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalWeyl
+
+@[expose] public section
 
 /-! Explicit fixed natural root and Weyl words for actual triality.
 The three-root orbit retains all cubic-extension parameters. Fixedness
 is proved from the literal diagram--field formula and orthogonal root
 commutation, not a fixed-class lifting assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -35,7 +40,7 @@ theorem shortWeyl_fixed (K : Type) [CommRing K] (σ : K ≃+* K) :
     D4_positive_definite Base Index K 0 2 (cartan_zero 0 2 (by decide))
   have hc₃ := orthogonal_weyls (CartanMatrix.D 4) (CartanMatrix.D_transpose 4)
     D4_positive_definite Base Index K 0 3 (cartan_zero 0 3 (by decide))
-  simpa only [mul_one, mul_assoc] using (hc₂.mul_right hc₃).eq.symm
+  simpa only [mul_one, mul_assoc] using! (hc₂.mul_right hc₃).eq.symm
 
 theorem longWeyl_fixed (K : Type) [CommRing K] (σ : K ≃+* K) :
     unitTwist K σ (longWeyl K) = longWeyl K := by
@@ -58,7 +63,7 @@ theorem shortOrbit_fixed (K : Type) [CommRing K] (σ : K ≃+* K)
     D4_positive_definite Base Index K 0 2 (cartan_zero 0 2 (by decide)) neg neg t (σ t)
   have hc₃ := orthogonal_signed_roots (CartanMatrix.D 4) (CartanMatrix.D_transpose 4)
     D4_positive_definite Base Index K 0 3 (cartan_zero 0 3 (by decide)) neg neg t (σ (σ t))
-  simpa only [mul_assoc] using (hc₂.mul_right hc₃).eq.symm
+  simpa only [mul_assoc] using! (hc₂.mul_right hc₃).eq.symm
 
 theorem actual_shortOrbit_fixed (q : CFSG.PrimePower) (neg : Bool) (t : q.Extension 3) :
     unitTwist (q.Extension 3) (definingFieldAutomorphism q 3)

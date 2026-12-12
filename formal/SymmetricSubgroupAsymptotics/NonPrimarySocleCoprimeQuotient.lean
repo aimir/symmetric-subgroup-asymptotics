@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CoprimeCyclicQuotientSocles
+module
+
+public import SymmetricSubgroupAsymptotics.CoprimeCyclicQuotientSocles
+
+@[expose] public section
 
 /-! The non-p socle of a finite group with a normal p-kernel and a
 coprime quotient is disjoint from that kernel. The quotient need not be
@@ -7,6 +11,7 @@ abelian. Their orders are coprime to p because each embeds in the quotient.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -24,7 +29,7 @@ private theorem finset_sup_normal
       letI : M.Normal := hS M (Finset.mem_insert_self M S)
       letI : (S.sup (fun K : Subgroup G => K) : Subgroup G).Normal :=
         ih (fun K hK => hS K (Finset.mem_insert_of_mem hK))
-      simpa only [Finset.sup_insert] using
+      simpa only [Finset.sup_insert] using!
         (inferInstance : (M ⊔ S.sup (fun K : Subgroup G => K)).Normal)
 
 private theorem card_sup_eq_mul_of_minimal_not_le
@@ -69,7 +74,7 @@ private theorem finset_sup_card_coprime
         finset_sup_normal S (fun K hK => (hrest K hK).1.1)
       by_cases hle : M ≤ S.sup (fun K : Subgroup G => K)
       · have heq := sup_eq_right.mpr hle
-        simpa only [Finset.sup_insert, heq] using ih hrest
+        simpa only [Finset.sup_insert, heq] using! ih hrest
       · rw [Finset.sup_insert,
           card_sup_eq_mul_of_minimal_not_le M
             (S.sup (fun K : Subgroup G => K)) hM.1 hle]

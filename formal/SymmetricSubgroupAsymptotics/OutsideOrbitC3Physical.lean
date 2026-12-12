@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.OutsideOrbitTernaryChart
-import SymmetricSubgroupAsymptotics.FusionOrbitProfileChart
-import SymmetricSubgroupAsymptotics.OrdinaryRemainderNaturality
+module
+
+public import SymmetricSubgroupAsymptotics.OutsideOrbitTernaryChart
+public import SymmetricSubgroupAsymptotics.FusionOrbitProfileChart
+public import SymmetricSubgroupAsymptotics.OrdinaryRemainderNaturality
+
+@[expose] public section
 
 /-!
 # Physical installation of the residual C3 orbit
@@ -13,6 +17,7 @@ axis and surviving-character branches.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -98,7 +103,7 @@ theorem outsideOrbit_degree_three_mem_physical {n : ℕ}
     fusionDeletedModel_mem_family ternaryRegularAction K hblock hprojection
       (c3OutsideOrdinaryPredicate n hnlit) hlocal
   have hr := fusionRelabelledFamily_of_chart
-    (FusionOrbitModel ternaryRegularAction
+    (· ∈ FusionOrbitModel ternaryRegularAction
       (FusionAcceptedOrbitPredicate ternaryRegularAction
         (c3OutsideOrdinaryPredicate n hnlit)))
     e (c3OutsidePointEquiv n hnlit) K hm

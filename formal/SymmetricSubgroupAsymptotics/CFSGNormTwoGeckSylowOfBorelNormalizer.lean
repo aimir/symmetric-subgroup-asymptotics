@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelPowerElements
-import SymmetricSubgroupAsymptotics.CFSGSylowNormalizerMaximality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelPowerElements
+public import SymmetricSubgroupAsymptotics.CFSGSylowNormalizerMaximality
+
+@[expose] public section
 
 /-! The exact remaining normalizer seam, restricted to the ACTUAL
 canonical group. Once that containment is proved, the literal positive
@@ -65,7 +69,7 @@ def positiveSylowOfBorelNormalizer [Finite K]
 theorem positive_normalizer_soluble
     (height : (n→ℤ)→ₗ[ℤ]ℤ) (hheight : ∀i : b.support,height (i:Roots A).val=1)
     (hN : Subgroup.normalizer (U A hs hp b s K : Set _)⊓H A hs hp b s K≤B A hs hp b s K) :
-    IsSolvable (Subgroup.normalizer ((U A hs hp b s K).subgroupOf (H A hs hp b s K) :
+    Group.IsSolvable (Subgroup.normalizer ((U A hs hp b s K).subgroupOf (H A hs hp b s K) :
       Set (H A hs hp b s K))) := by
   let N := Subgroup.normalizer ((U A hs hp b s K).subgroupOf (H A hs hp b s K) :
     Set (H A hs hp b s K))
@@ -74,8 +78,8 @@ theorem positive_normalizer_soluble
         ⟨x.val,x.property,rfl⟩⟩
       map_one':=rfl
       map_mul':=fun _ _=>rfl }
-  letI : IsSolvable (B A hs hp b s K) := borelEnvelope_soluble A hs hp b s height hheight K
-  apply solvable_of_solvable_injective (f:=f)
+  letI : Group.IsSolvable (B A hs hp b s K) := borelEnvelope_soluble A hs hp b s height hheight K
+  apply Group.isSolvable_of_isSolvable_injective (f:=f)
   intro x y h
   dsimp only [f] at h
   apply Subtype.ext

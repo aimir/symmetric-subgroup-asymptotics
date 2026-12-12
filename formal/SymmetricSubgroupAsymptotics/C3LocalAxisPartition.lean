@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.OutsideOrbitC3Physical
+module
+
+public import SymmetricSubgroupAsymptotics.OutsideOrbitC3Physical
+
+@[expose] public section
 
 /-!
 # Exact local axis partition for the regular C3 action
@@ -10,6 +14,7 @@ branch and keeps an arbitrary survival predicate on the complete subgroup.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

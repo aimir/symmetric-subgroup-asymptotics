@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPositiveHighestShape
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPositiveCommutant
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeUnipotentSylow
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNormalizeFirstPair
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorCoordinates
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexFlagVectors
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPositiveHighestShape
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPositiveCommutant
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeUnipotentSylow
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNormalizeFirstPair
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexFlagVectors
+
+@[expose] public section
 
 /-! Central elements of the SAME relative Sylow have the highest-root
 matrix shape, with parameter in the actual fixed field. This proves a
 necessary shape; reverse membership is a separate literal-root word. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

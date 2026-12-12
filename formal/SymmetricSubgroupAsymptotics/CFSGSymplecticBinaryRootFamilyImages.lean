@@ -1,16 +1,21 @@
-import SymmetricSubgroupAsymptotics.CFSGNormalizerCenterAtomFamilies
-import SymmetricSubgroupAsymptotics.CFSGNormalizerCenterAtomsEquiv
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCenterAtomCount
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryNaturalRootAtom
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryProjectiveEquiv
-import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveNaturalRootLines
-import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentSylow
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormalizerCenterAtomFamilies
+public import SymmetricSubgroupAsymptotics.CFSGNormalizerCenterAtomsEquiv
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCenterAtomCount
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryNaturalRootAtom
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryProjectiveEquiv
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveNaturalRootLines
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentSylow
+
+@[expose] public section
 
 /-! At most three actual inner-conjugacy families can occur as
 automorphism images of the original projective natural-root family
 in characteristic two. The proof uses the same actual Sylow and the
 proved elementary/projective isomorphism, not an automorphism-lift premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent
 open CFSGSymplecticSerreMatrices CFSGSymplecticTransvectionGeometry CFSGNormalizerCenterAtoms

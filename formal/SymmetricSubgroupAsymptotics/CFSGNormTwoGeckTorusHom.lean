@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckDiagonalTorus
-import SymmetricSubgroupAsymptotics.CFSGDiagonalMatrixUnits
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckDiagonalTorus
+public import SymmetricSubgroupAsymptotics.CFSGDiagonalMatrixUnits
+
+@[expose] public section
 
 /-! The literal rank-one torus parameter is a homomorphism of units.
 The proof uses its checked diagonal columns, in every field. -/

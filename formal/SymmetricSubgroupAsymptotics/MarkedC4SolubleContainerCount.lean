@@ -13,6 +13,7 @@ The labelled local count pays at most n! conjugates. Fibre sizes sum to the
 original degree, so the whole labelled orbit-container menu has only
 2^O(n log(n+2)) entries. No marked parameter occurs in the menu. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators Pointwise
 namespace SymmetricSubgroupAsymptotics.MarkedC4.SolubleContainerCount
@@ -57,7 +58,7 @@ local instance (label : X → X) (i : X) : Fintype (LocalContainer (Fiber label 
 
 theorem fiber_sum (label : X → X) :
     ∑ i : X, Fintype.card (Fiber label i) = Fintype.card X := by
-  simpa only [Fintype.card_sigma] using Fintype.card_congr (Equiv.sigmaFiberEquiv label)
+  simpa only [Fintype.card_sigma] using! Fintype.card_congr (Equiv.sigmaFiberEquiv label)
 
 theorem fiber_card_le (label : X → X) (i : X) :
     Fintype.card (Fiber label i) ≤ Fintype.card X :=
@@ -78,7 +79,7 @@ theorem local_menu_product_bound (h86 : PublishedTheorem86Representatives)
   calc
     _ ≤ ∏ i : X, (2^(13*Fintype.card (Fiber label i)) *
         (Fintype.card X+1)^(Fintype.card (Fiber label i))) :=
-      Finset.prod_le_prod (fun _ _ => Nat.zero_le _) (fun i _ => hlocal i)
+      Finset.prod_le_prod₀ (fun _ _ => Nat.zero_le _) (fun i _ => hlocal i)
     _ = _ := by
       rw [Finset.prod_mul_distrib,Finset.prod_pow_eq_pow_sum,
         Finset.prod_pow_eq_pow_sum,← Finset.mul_sum,fiber_sum]
@@ -95,7 +96,7 @@ theorem index_card_bound (h86 : PublishedTheorem86Representatives) :
         (Fintype.card X+1)^(Fintype.card X)) := by
       apply Finset.sum_le_sum
       intro label _
-      simpa only [Nat.card_eq_fintype_card,Fintype.card_pi] using local_menu_product_bound X h86 label
+      simpa only [Nat.card_eq_fintype_card,Fintype.card_pi] using! local_menu_product_bound X h86 label
     _ = _ := by simp [Fintype.card_fun]
 
 end SymmetricSubgroupAsymptotics.MarkedC4.SolubleContainerCount

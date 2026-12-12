@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralStepColumns
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientStepEntries
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralStepColumns
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientStepEntries
+
+@[expose] public section
 
 /-! The pilot's orthogonal-product entry is the actual E0*E5 entry.
 The intermediate root is a single literal sum vector. No sum over the
 general E6 root index set is evaluated in this proof. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
@@ -36,7 +41,7 @@ private theorem root_column (i:Fin 6) (j:Roots CartanMatrix.E₆) :
     CartanMatrix.E₆_transpose E6_positive_definite E6Base (E6Index i) j
   ext k
   have hk:=congrFun h k
-  simpa only [E6Index_val,Pi.add_apply,Pi.zero_apply,ite_apply,dite_apply,Pi.single_apply] using hk
+  simpa only [E6Index_val,Pi.add_apply,Pi.zero_apply,ite_apply,dite_apply,Pi.single_apply] using! hk
 
 private theorem zero_cartan_five_zero :
     e6EZ 0*ᵥPi.single (Sum.inl (E6Index 5)) 1=0 := by
@@ -50,7 +55,7 @@ private theorem zero_root_five_zero :
   have hn:simpleVector 5≠ -simpleVector 0:=by decide +kernel
   have hnorm:integerPairing CartanMatrix.E₆ (simpleVector 0+simpleVector 5)
       (simpleVector 0+simpleVector 5)≠2:=by decide +kernel
-  simpa only [E6Index_val,if_neg hn,dif_neg hnorm,zero_add] using h
+  simpa only [E6Index_val,if_neg hn,dif_neg hnorm,zero_add] using! h
 
 private theorem product_cartan_zero (j:Fin 6) :
     (e6EZ 0*e6EZ 5)*ᵥPi.single (Sum.inl (E6Index j)) 1=0 := by
@@ -80,7 +85,7 @@ theorem e6EZ_orthogonal_product_entry (r s:GeckIndex) :
     have h:=congrFun (product_cartan_zero j) r
     rw [Matrix.mulVec_single_one] at h
     change (e6EZ 0*e6EZ 5) r (Sum.inl (E6Index j))=0 at h
-    cases r <;> simpa only [eraseGeck,orthogonalProductEntry,Pi.zero_apply] using h
+    cases r <;> simpa only [eraseGeck,orthogonalProductEntry,Pi.zero_apply] using! h
   | inr s=>
     have hcol : (e6EZ 0*e6EZ 5)*ᵥPi.single (Sum.inr s) 1=
         e6EZ 0*ᵥ(if h:integerPairing CartanMatrix.E₆ (simpleVector 5+s.val)

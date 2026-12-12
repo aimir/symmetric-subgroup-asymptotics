@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2TorusAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2TorusAction
+
+@[expose] public section
 
 /-! Explicit inverse parameters for the torus commutator map on the
 actual norm-constrained two-step unipotent law. No Lang theorem or

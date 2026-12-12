@@ -8,6 +8,7 @@ The same actual fixed counts enter Burnside and the modulo-five bound;
 no line-orbit catalogue, source group order or minimum-index theorem is
 used. The diagonal square torus has at most two multiplicative cosets. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -46,12 +47,12 @@ private theorem degree_ge_fifteen_of_fixedBy_cosets {P A X : Type*}
       (Finset.univ_nonempty : (Finset.univ : Finset (A ⧸ H)).Nonempty)
       (fun q _ => hfix q.out)
     simpa only [S,Finset.sum_const,Finset.card_univ,smul_eq_mul,
-      ←Nat.card_eq_fintype_card] using hh
+      ←Nat.card_eq_fintype_card] using! hh
   have hquotcard : Fintype.card (A ⧸ H)=H.index := by
     rw [←Nat.card_eq_fintype_card,←H.index_eq_card]
   have hSlo : H.index*(Fintype.card X%5)≤S := by
     have hh := Finset.sum_le_sum (fun (q : A ⧸ H) (_ : q∈Finset.univ) => hlow q.out)
-    simpa only [S,Finset.sum_const,Finset.card_univ,smul_eq_mul,hquotcard] using hh
+    simpa only [S,Finset.sum_const,Finset.card_univ,smul_eq_mul,hquotcard] using! hh
   have hav : H.index*(∑ a ∈ (Finset.univ : Finset P).erase 1,
       Fintype.card (fixedBy X a))=24*S := by
     rw [hsum]
@@ -82,7 +83,7 @@ private theorem degree_ge_fifteen_of_fixedBy_cosets {P A X : Type*}
     exact dvd_mul_right _ _
   have hdiv : 25∣H.index*Fintype.card X-S := by
     have hh := Nat.dvd_sub hd (dvd_mul_right 25 S)
-    simpa only [Nat.add_sub_cancel] using hh
+    simpa only [Nat.add_sub_cancel] using! hh
   have h25 : 25≤H.index*Fintype.card X-S := Nat.le_of_dvd (by omega) hdiv
   have hdiff : Fintype.card X-Fintype.card X%5≤10 := by omega
   have hbound : H.index*Fintype.card X-S≤H.index*(Fintype.card X-Fintype.card X%5) := by
@@ -112,7 +113,7 @@ private theorem fixed_remainder_le (hF : Nat.card F=25) (g : Multiplicative F) :
       exact smul_eq_self_of_mem_zpowers a.property hx
   rw [hset] at hmod
   have hm : Fintype.card X%5=Fintype.card (fixedBy X g)%5 := by
-    simpa only [Nat.card_eq_fintype_card] using hmod
+    simpa only [Nat.card_eq_fintype_card] using! hmod
   rw [hm]
   exact Nat.mod_le _ _
 
@@ -132,7 +133,7 @@ theorem fifteen_le_card_of_square_fixedBy (hF : Nat.card F=25)
     have hc' : c^2=(h:Fˣ) := hc
     rw [←hc']
     simpa only [f,Units.val_mul,Units.val_pow_eq_pow_val,Nat.card_eq_fintype_card]
-      using hsquare a c
+      using! hsquare a c
   have hk : H.index≤2 := by
     change (powMonoidHom 2 : Fˣ→*Fˣ).range.index≤2
     rw [IsCyclic.index_powMonoidHom_range]
@@ -163,13 +164,13 @@ theorem fifteen_le_card_of_square_fixedBy (hF : Nat.card F=25)
     · intro a _
       rfl
   have hFcard : Fintype.card F=25 := by
-    simpa only [Nat.card_eq_fintype_card] using hF
+    simpa only [Nat.card_eq_fintype_card] using! hF
   have hPcard : Fintype.card (Multiplicative F)=25 := by
-    simpa only [Fintype.card_multiplicative] using hFcard
+    simpa only [Fintype.card_multiplicative] using! hFcard
   have hAcard : Fintype.card Fˣ=24 := by rw [Fintype.card_units,hFcard]
   have hh : 15≤Fintype.card X := degree_ge_fifteen_of_fixedBy_cosets H f hinv hfix
     (fun a => fixed_remainder_le (X:=X) hF (Multiplicative.ofAdd (a:F)))
     hk hPcard hAcard hsum
-  simpa only [Nat.card_eq_fintype_card] using hh
+  simpa only [Nat.card_eq_fintype_card] using! hh
 
 end SymmetricSubgroupAsymptotics.SquareScalarOrderTwentyFivePermutationDegree

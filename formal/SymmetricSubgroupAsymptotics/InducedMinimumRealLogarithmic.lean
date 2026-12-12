@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.TraceyRefinedInducedModuleProof
+module
+
+public import SymmetricSubgroupAsymptotics.TraceyRefinedInducedModuleProof
+
+@[expose] public section
 
 /-! The real constant-two estimate already used internally in the proved
 refined induced logarithmic bound, exposed before its weakening to a
@@ -56,7 +60,7 @@ theorem logarithmic_real (hs : 2 ≤ H.index) :
         _ = (2*A^2/3)/u := by ring
   have hother : (capacity H rho : ℝ)*(v : ℝ)≤A := by
     rcases hvchoice with hv1 | ⟨q,hq,hqp,hvq⟩
-    · simpa only [hv1,Nat.cast_one,mul_one] using coarse H rho
+    · simpa only [hv1,Nat.cast_one,mul_one] using! coarse H rho
     · have hqprime := Nat.prime_of_mem_primeFactors hq
       have hdiv : q^s.factorization q∣H.index :=
         (hqprime.pow_dvd_iff_le_factorization hs0).mpr le_rfl
@@ -64,11 +68,11 @@ theorem logarithmic_real (hs : 2 ≤ H.index) :
       have hqR : (0 : ℝ)<q := by exact_mod_cast hqprime.pos
       have hqpR : (0 : ℝ)<(q : ℝ)^s.factorization q := pow_pos hqR _
       have hmul := (le_div_iff₀ hqpR).mp h
-      simpa only [hvq,Nat.cast_pow] using hmul
+      simpa only [hvq,Nat.cast_pow] using! hmul
   have hLp : 0<L := Real.logb_pos (by norm_num) (by exact_mod_cast (by omega : 1<s))
   have h := TraceyElementaryLogBudget.cap_le_logarithmic
     (capacity H rho) A u v L (by positivity) (by dsimp [A]; positivity)
     (by positivity) hLp hbudget hprimary hother
-  simpa only [A, a, s, L, mul_assoc] using h
+  simpa only [A, a, s, L, mul_assoc] using! h
 
 end SymmetricSubgroupAsymptotics.InducedMinimumUniformCapacity

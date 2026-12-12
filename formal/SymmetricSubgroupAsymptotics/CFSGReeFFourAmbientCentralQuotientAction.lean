@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CentralQuotientAutomorphismDescent
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPositiveSylow
+module
+
+public import SymmetricSubgroupAsymptotics.CentralQuotientAutomorphismDescent
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPositiveSylow
+
+@[expose] public section
 
 /-! The FULL original fixed group acts on the literal ReeF4/Tits model
 through its actual derived subgroup and the FULL derived centre quotient.
 No target automorphism is lifted and the ambient group is not replaced
 by the derived subgroup. Derived ambient elements act by actual inners. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourAmbientCentralQuotientAction

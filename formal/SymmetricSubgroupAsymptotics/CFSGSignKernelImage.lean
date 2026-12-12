@@ -4,6 +4,9 @@ import Mathlib.GroupTheory.SpecificGroups.Alternating
 part of H has the SAME action image. The parity correction is retained
 as an actual element of H, rather than an order or index estimate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGSignKernelImage

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticPointRootLabels
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticPointRootLabels
+
+@[expose] public section
 
 /-! Every actual automorphism preserving the labelled natural-root
 family induces an orthogonality-preserving permutation of original
 projective points, hence an actual projective collineation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped LinearAlgebra.Projectivization
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticPointRootLabels

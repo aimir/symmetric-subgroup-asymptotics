@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGProjectiveCoordinateHyperplanes
-import SymmetricSubgroupAsymptotics.CFSGProjectiveSpanRepresentatives
-import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveCoordinateHyperplanes
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveSpanRepresentatives
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+
+@[expose] public section
 
 /-! The original images of the coordinate points of a collineation have
 representatives forming an actual linear basis. This follows from the
 proved projective span transport and equality of dimension and cardinality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical LinearAlgebra.Projectivization
 namespace SymmetricSubgroupAsymptotics.CFSGProjectiveFrameAlignment
@@ -21,7 +26,7 @@ theorem basisPoint_span_top :
     rw [he]
     exact (Pi.basisFun F n).span_eq
   have h := basisPoint_span (F := F) (Set.univ : Set n)
-  simpa only [Set.image_univ, hlinear, OrderIso.map_top] using h
+  simpa only [Set.image_univ, hlinear, OrderIso.map_top] using! h
 
 theorem image_basisPoint_span_top (f : collineationGroup (F := F) (n := n)) :
     Projectivization.Subspace.span (Set.range (fun i : n => f.val (basisPoint i))) = ⊤ := by

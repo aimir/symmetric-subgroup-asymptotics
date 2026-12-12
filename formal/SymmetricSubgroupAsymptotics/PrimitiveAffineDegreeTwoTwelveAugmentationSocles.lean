@@ -48,9 +48,9 @@ theorem range_eq : (action R hR).range = Subgroup.closure (Set.range target) := 
         exact Subgroup.subset_closure (Set.mem_range_self 1)
       · rw [hsecond]
         exact Subgroup.subset_closure (Set.mem_range_self 2)
-    | one => simpa only [map_one] using H.one_mem
-    | mul σ τ _ _ hσ hτ => simpa only [map_mul] using H.mul_mem hσ hτ
-    | inv σ _ hσ => simpa only [map_inv] using H.inv_mem hσ
+    | one => simpa only [map_one] using! H.one_mem
+    | mul σ τ _ _ hσ hτ => simpa only [map_mul] using! H.mul_mem hσ hτ
+    | inv σ _ hσ => simpa only [map_inv] using! H.inv_mem hσ
   have hlinear (r : R) : blockPerm (blockMap R hR r) ∈ H := by
     obtain ⟨σ,hσ,hσr⟩ := hgenerated r.2
     have he : blockMap R hR r = σ :=

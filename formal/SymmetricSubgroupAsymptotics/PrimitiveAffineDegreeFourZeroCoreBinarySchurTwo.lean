@@ -36,6 +36,30 @@ local instance degreeFourBinarySchurTwo_profilePrimeFact :
 private noncomputable def degreeFourZeroCoreBinaryScalarCap (s : ℕ) : ℕ :=
   3 * s / 4
 
+/-- Restriction of intertwining maps along `φ`, for a source module with only additive-monoid
+structure (a sub-representation's carrier). Local copy of `representationRestrictionHom`,
+whose `AddCommGroup` binders no longer unify with submodule carriers in Lean 4.35. -/
+private def restrictionHomMonoid {k G P V A : Type} [Field k]
+    [Group G] [Group P] [AddCommMonoid V] [Module k V]
+    [AddCommGroup A] [Module k A]
+    (ρ : Representation k G V) (σ : Representation k G A) (φ : P →* G) :
+    (ρ.IntertwiningMap σ) →ₗ[k] (Representation.IntertwiningMap (ρ.comp φ) (σ.comp φ)) where
+  toFun f := {
+    toLinearMap := f.toLinearMap
+    isIntertwining' p := f.isIntertwining' (φ p) }
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+private theorem restrictionHomMonoid_injective {k G P V A : Type} [Field k]
+    [Group G] [Group P] [AddCommMonoid V] [Module k V]
+    [AddCommGroup A] [Module k A]
+    (ρ : Representation k G V) (σ : Representation k G A) (φ : P →* G) :
+    Function.Injective (restrictionHomMonoid ρ σ φ) := by
+  intro f g h
+  have hh := congrArg (fun z : Representation.IntertwiningMap (ρ.comp φ) (σ.comp φ) =>
+    z.toLinearMap) h
+  exact Representation.IntertwiningMap.ext hh
+
 set_option maxHeartbeats 800000 in
 /-- The scalar two-dimensional row obeys the sharp translation
 multiplicity inequality on both surviving finite frames. -/
@@ -83,7 +107,7 @@ theorem degreeFourBinaryTranslation_schurTwo_le_blocks
     rw [Nat.card_zmod, hp]
   letI : FiniteDimensional (ZMod P.p) C.quotientRepresentation := by
     simpa only [C, DegreeFourBinarySocleChart,
-      selectedPrimeSoclePartElementaryChart] using C.finiteDimensional
+      selectedPrimeSoclePartElementaryChart] using! C.finiteDimensional
   let K : Subgroup G := (schurSimpleActionKernel sigma S).comap phi
   have hphi : Function.Surjective phi :=
     (QuotientGroup.mk'_surjective A).comp
@@ -92,7 +116,7 @@ theorem degreeFourBinaryTranslation_schurTwo_le_blocks
   have hclasses : Nat.card
       (MulAction.orbitRel.Quotient K block.Points) = 1 := by
     simpa only [C, DegreeFourBinarySocleChart,
-      selectedPrimeSoclePartElementaryChart] using
+      selectedPrimeSoclePartElementaryChart] using!
       (schurSimpleActionKernel_comap_orbit_classes_eq_one_of_card_eight_or_sixteen_generic
         hcard i sigma S phi hphi hnonfixed hS hSE hs)
   letI : MulAction.IsPretransitive K block.Points :=
@@ -106,11 +130,8 @@ theorem degreeFourBinaryTranslation_schurTwo_le_blocks
     intro g
     rfl
   have hpre : MulAction.IsPretransitive P₂
-      ((initialState hTraceyPerm block).A ⧸
-        (initialState hTraceyPerm block).topPointStabilizer i) := by
-    change MulAction.IsPretransitive P₂
       ((preE7NonPairAction w U) ⧸
-        (initialState hTraceyPerm block).topPointStabilizer i)
+        (initialState hTraceyPerm block).topPointStabilizer i) := by
     exact hH0.symm ▸
       stabilizerCosets_isPretransitive_of_isPretransitive P₂ i
   let localRep := degreeFourZeroCoreLocalRepresentation block P hTraceyPerm i
@@ -122,7 +143,7 @@ theorem degreeFourBinaryTranslation_schurTwo_le_blocks
   have hindex :
       ((initialState hTraceyPerm block).topPointStabilizer i).index =
         Nat.card block.Points := by
-    simpa only [Fintype.card_eq_nat_card] using
+    simpa only [Fintype.card_eq_nat_card] using!
       (initialState hTraceyPerm block).topPointStabilizer_index i
   have hdegree :
       ((initialState hTraceyPerm block).topPointStabilizer i).index = 8 ∨
@@ -138,6 +159,9 @@ theorem degreeFourBinaryTranslation_schurTwo_le_blocks
       Vambient
     exact FiniteDimensional.of_injective
       (Submodule.subtype Vambient) Vambient.subtype_injective
+  letI : FiniteDimensional (ZMod (localTranslationChart block P).p) Vambient :=
+    FiniteDimensional.of_injective
+      (Submodule.subtype Vambient) Vambient.subtype_injective
   let ambient := degreeFourZeroCoreAmbientRepresentation
     block P hTraceyPerm
   let induced := degreeFourZeroCoreInducedRepresentation
@@ -146,7 +170,7 @@ theorem degreeFourBinaryTranslation_schurTwo_le_blocks
     block P hTraceyPerm i
   let fP₂ := representationRestrictionHom ambient induced P₂.subtype f₀
   have hfP₂ : Function.Injective fP₂ := by
-    simpa only [fP₂, f₀, representationRestrictionHom] using
+    simpa only [fP₂, f₀, representationRestrictionHom] using!
       (degreeFourZeroCoreInducedIntertwiner_injective
         block P hTraceyPerm i)
   have hinduced : UniformSubrepresentationHeadBound
@@ -184,12 +208,15 @@ theorem degreeFourBinaryTranslation_schurTwo_le_blocks
       apply_mem_toSubmodule := by
         intro g v hv
         exact M.apply_mem_toSubmodule (inclusion g) hv }
+    letI : AddCommGroup M.toSubmodule := Submodule.addCommGroup _
+    haveI : Module.Finite (ZMod (localTranslationChart block P).p) M.toSubmodule :=
+      Module.Finite.of_injective M.toSubmodule.subtype Subtype.val_injective
     have hrestrict :=
-      (representationRestrictionHom M.toRepresentation
+      (restrictionHomMonoid M.toRepresentation
         (Representation.trivial
           (ZMod (localTranslationChart block P).p) K
           (ZMod (localTranslationChart block P).p)) inclusion).finrank_le_finrank_of_injective
-        (representationRestrictionHom_injective _ _ _)
+        (restrictionHomMonoid_injective _ _ _)
     have hrestrict' : Module.finrank
         (ZMod (localTranslationChart block P).p)
         (M.toRepresentation.IntertwiningMap
@@ -202,7 +229,7 @@ theorem degreeFourBinaryTranslation_schurTwo_le_blocks
               (ZMod (localTranslationChart block P).p) P₂
               (ZMod (localTranslationChart block P).p))) := by
       simpa only [MP₂, inclusion, MonoidHom.coe_comp,
-        Function.comp_apply] using hrestrict
+        Function.comp_apply] using! hrestrict
     exact hrestrict'.trans (hP₂ambient MP₂)
   let M0 := DegreeFourBinarySourceSection block P N
   let M : Subrepresentation ambient :=
@@ -217,7 +244,7 @@ theorem degreeFourBinaryTranslation_schurTwo_le_blocks
       ActualWreathAffineCapacity.ambientRepresentation,
       ActualWreathAffineCapacity.E,
       PermutationalWreathProduct.Compression.kernelElementaryChart,
-      DegreeFourBinarySourceSectionInflated] using
+      DegreeFourBinarySourceSectionInflated] using!
         (degreeFourBinaryTranslationSectionIntertwiner block P N)
   have hqsurj : Function.Surjective q := by
     simpa only [q, M, M0, theta, T, ambient,
@@ -226,7 +253,7 @@ theorem degreeFourBinaryTranslation_schurTwo_le_blocks
       ActualWreathAffineCapacity.ambientRepresentation,
       ActualWreathAffineCapacity.E,
       PermutationalWreathProduct.Compression.kernelElementaryChart,
-      DegreeFourBinarySourceSectionInflated] using
+      DegreeFourBinarySourceSectionInflated] using!
         (degreeFourBinaryTranslationSectionLinearMap_surjective block P N)
   have hrow := schurTargetIsotypic_finrank_le_of_kernel_section_head
     (k := ZMod P.p) sigma S theta phi K rfl ambient M q hqsurj
@@ -234,7 +261,7 @@ theorem degreeFourBinaryTranslation_schurTwo_le_blocks
   rw [hS] at hrow
   let eT : T.asSubmodule ≃ₗ[(ZMod P.p)[Q ⧸ A]]
       T.toRepresentation.asModule := by
-    simpa only using
+    simpa only using!
       (submoduleRepresentationModuleEquiv sigma T.asSubmodule)
   letI : FiniteDimensional (ZMod P.p) S :=
     FiniteDimensional.of_injective

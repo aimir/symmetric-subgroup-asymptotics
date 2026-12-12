@@ -1,4 +1,9 @@
-import SymmetricSubgroupAsymptotics.SaddleKernel
+module
+
+public import SymmetricSubgroupAsymptotics.SaddleKernel
+public import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
+
+@[expose] public section
 
 /-! The complex coefficient integrand and its real saddle kernel. -/
 

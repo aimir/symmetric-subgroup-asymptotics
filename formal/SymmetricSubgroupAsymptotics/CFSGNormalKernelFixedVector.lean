@@ -1,11 +1,16 @@
-import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
-import Mathlib.Algebra.Group.Subgroup.Ker
-import Mathlib.Tactic.Group
+module
+
+public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
+public import Mathlib.Algebra.Group.Subgroup.Ker
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! A kernel fixing one vector fixes its entire actual orbit. If that
 orbit consists of all nonzero vectors, a faithful linear representation
 forces the original kernel to be trivial. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormalKernelFixedVector
 variable {G H K V : Type*} [Group G] [Group H] [Field K]

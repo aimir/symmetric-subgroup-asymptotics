@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianSimilitudeCardinality
-import SymmetricSubgroupAsymptotics.CFSGHermitianIsometryDeterminant
-import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearPointAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianSimilitudeCardinality
+public import SymmetricSubgroupAsymptotics.CFSGHermitianIsometryDeterminant
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearPointAction
+
+@[expose] public section
 
 /-! The determinant fibre of the actual Hermitian isometry group.
 Together with the multiplier fibre this bounds literal linear
 similitudes by the special isometries and two scalar unit groups. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianSimilitudeGroup

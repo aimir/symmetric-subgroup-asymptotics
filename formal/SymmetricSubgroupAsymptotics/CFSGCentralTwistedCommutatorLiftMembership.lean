@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGCentralTwistedCommutatorLift
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCentralTwistedCommutatorLift
+
+@[expose] public section
 
 /-! Fixed lifts retain membership in the commutator of the full preimage
 of the fixed target. This is stronger than mere existence of a fixed
 lift and does not assert surjectivity on arbitrary fixed points. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGCentralTwistedCommutatorLift

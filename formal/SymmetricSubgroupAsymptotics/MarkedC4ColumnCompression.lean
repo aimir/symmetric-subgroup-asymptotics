@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.MarkedC4PsiAnalysis
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4PsiAnalysis
+
+@[expose] public section
 
 /-!
 # Compressing physical abelian columns around the two marked columns
@@ -10,6 +14,7 @@ retained.  This is the exact column exchange used in the Case-I splice.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

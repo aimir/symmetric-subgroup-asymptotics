@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6RootFrameTripleZero
-import SymmetricSubgroupAsymptotics.CFSGFFourE6RootFrameTripleOne
-import SymmetricSubgroupAsymptotics.FiniteOrthogonalFrameCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6RootFrameTripleZero
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6RootFrameTripleOne
+public import SymmetricSubgroupAsymptotics.FiniteOrthogonalFrameCardinality
+
+@[expose] public section
 
 /-! The complete last fibre follows from two six-positive-root certificates
 and negation. The four successive orthogonal-root choices are bounded by
 24, 6, 4, 2. No Weyl group is enumerated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -33,13 +38,13 @@ theorem triple_orthogonal_card (x:Fin 6→ℤ) (hx:x∈menu)
       simp only [map_neg,LinearMap.neg_apply,hxy,neg_zero]
     have hnxz : integerPairing CartanMatrix.E₆ (-x) z=0 := by
       simp only [map_neg,LinearMap.neg_apply,hxz,neg_zero]
-    simpa only [map_neg,LinearMap.neg_apply,neg_eq_zero] using
+    simpa only [map_neg,LinearMap.neg_apply,neg_eq_zero] using!
       CFSGFFourE6RootFrameTripleZero.triple_orthogonal_card (-x) h y hy z hz hnxy hnxz hyz
   · have hnxy : integerPairing CartanMatrix.E₆ (-x) y=0 := by
       simp only [map_neg,LinearMap.neg_apply,hxy,neg_zero]
     have hnxz : integerPairing CartanMatrix.E₆ (-x) z=0 := by
       simp only [map_neg,LinearMap.neg_apply,hxz,neg_zero]
-    simpa only [map_neg,LinearMap.neg_apply,neg_eq_zero] using
+    simpa only [map_neg,LinearMap.neg_apply,neg_eq_zero] using!
       CFSGFFourE6RootFrameTripleOne.triple_orthogonal_card (-x) h y hy z hz hnxy hnxz hyz
 
 def Orth (x y:menu) : Prop := integerPairing CartanMatrix.E₆ x.val y.val=0
@@ -48,7 +53,7 @@ abbrev RootFrames := Frames Orth
 
 theorem rootFrames_card_le : Nat.card RootFrames≤1152 := by
   apply (card_frames_le Orth 24 6 4 2 ?_ ?_ ?_ ?_).trans (by norm_num)
-  · simpa only [Nat.card_eq_fintype_card,Fintype.card_coe,menu_card] using (le_refl 24)
+  · simpa only [Nat.card_eq_fintype_card,Fintype.card_coe,menu_card] using! (le_refl 24)
   · intro x
     change Nat.card {y:menu // integerPairing CartanMatrix.E₆ x.val y.val=0}≤6
     rw [card_subtype_filter menu (fun y=>integerPairing CartanMatrix.E₆ x.val y=0)]

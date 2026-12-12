@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGPolarPointFunctionals
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPolarPointFunctionals
+
+@[expose] public section
 
 /-! Opposite points are fixed once one singular space is pointwise
 fixed and the other is stabilized, using only their actual nondegenerate
 cross-pairing. No maximal-dimension bound or polar recognition is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGPolarSubspacePoints
 open CFSGSingularPlaneTriangle

@@ -1,4 +1,8 @@
-import Mathlib.Tactic
+module
+
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-! Broad numerical branches of the three-twentieths induction.
 Here v is the primitive component's ternary composition multiplicity,
@@ -7,6 +11,7 @@ whole relative head. The structural inequality d≤v*e+t is a separate
 project theorem; this file proves its numerical consequences and never
 assumes the high-action classification itself. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics
 
 /-- All ordinary-top branches with block size at least five. -/

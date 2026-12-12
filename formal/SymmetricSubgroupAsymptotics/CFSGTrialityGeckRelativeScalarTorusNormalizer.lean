@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeScalarTorus
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPairNormalizer
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckNormalizerEnvelopeTwist
-import SymmetricSubgroupAsymptotics.CFSGFixedSubgroupConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeScalarTorus
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPairNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckNormalizerEnvelopeTwist
+public import SymmetricSubgroupAsymptotics.CFSGFixedSubgroupConjugation
+
+@[expose] public section
 
 /-! The literal scalar-realizing words lie in the genuine fixed opposed
 pair normalizer. Ambient torus containment and actual fixedness suffice;
@@ -68,8 +72,8 @@ theorem exists_scalar_word_in_pairNormalizer (q : CFSG.PrimePower)
   obtain ⟨⟨c,a⟩,hca⟩ := scalarMap_surjective q (x,y)
   refine ⟨relativeTorusWord q c a,relativeTorusWord_mem_pairNormalizer q c a,?_,?_⟩
   · intro t
-    simpa only [hca] using relativeTorusWord_short q c a t
+    simpa only [hca] using! relativeTorusWord_short q c a t
   · intro t
-    simpa only [hca] using relativeTorusWord_middle q c a t
+    simpa only [hca] using! relativeTorusWord_middle q c a t
 
 end SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeScalarTorusNormalizer

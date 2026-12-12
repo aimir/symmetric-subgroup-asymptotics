@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiSylowOfNormalizer
-import SymmetricSubgroupAsymptotics.CFSGSuzukiTorusElements
-import SymmetricSubgroupAsymptotics.CFSGGoodSylowPrime
-import SymmetricSubgroupAsymptotics.External.CFSG.Index
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiSylowOfNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiTorusElements
+public import SymmetricSubgroupAsymptotics.CFSGGoodSylowPrime
+public import SymmetricSubgroupAsymptotics.External.CFSG.Index
+
+@[expose] public section
 
 /-! Exact Suzuki good-Sylow assembly. The actual ambient normalizer
 intersection and the actual opposite-U generation equality are temporary
@@ -9,6 +13,7 @@ explicit parameters here. This file does not assert either parameter;
 the final family installer must replace both by their proved matrix
 theorems. The pinned classifier's positive-m guard is retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

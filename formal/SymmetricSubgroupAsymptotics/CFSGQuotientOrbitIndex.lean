@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGQuotientActionIndexUpper
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuotientActionIndexUpper
+
+@[expose] public section
 
 /-! The exact same-carrier orbit index behind the quotient-action upper
 bound. This allows a proved geometric orbit count instead of charging
 the entire action set. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGQuotientActionIndexUpper

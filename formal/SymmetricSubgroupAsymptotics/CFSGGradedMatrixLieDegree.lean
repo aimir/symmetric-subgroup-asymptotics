@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSupport
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Tactic.Abel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSupport
+public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! The bracket of two literal homogeneous matrices has the sum degree. -/
 set_option autoImplicit false

@@ -7,6 +7,8 @@ import SymmetricSubgroupAsymptotics.ActualBlockWreathEmbedding
 point coordinate in its quotient. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite
@@ -22,7 +24,7 @@ structure HeadCompression (G X : Type) [Group G] [Fintype X]
   Y : Type
   [groupQ : Group Q]
   [finiteQ : Finite Q]
-  [solvableQ : IsSolvable Q]
+  [solvableQ : Group.IsSolvable Q]
   [fintypeY : Fintype Y]
   [nonemptyY : Nonempty Y]
   hom : Q →* (ActionShape.cons Y S).Coordinates
@@ -40,7 +42,7 @@ structure HeadCompression (G X : Type) [Group G] [Fintype X]
 attribute [instance] HeadCompression.groupQ HeadCompression.finiteQ
   HeadCompression.solvableQ HeadCompression.fintypeY HeadCompression.nonemptyY
 
-variable {G X : Type} [Group G] [Finite G] [IsSolvable G]
+variable {G X : Type} [Group G] [Finite G] [Group.IsSolvable G]
   [Fintype X] [Nonempty X] {S : ActionShape}
 
 /-- Compress the primitive local component of an actual imprimitive head
@@ -60,7 +62,7 @@ theorem headCompression_nonempty
   let h := ActionShape.head f
   let L := h.range
   let qL : G →* L := h.rangeRestrict
-  letI : IsSolvable L := solvable_of_surjective
+  letI : Group.IsSolvable L := solvable_of_surjective
     (f := qL) h.rangeRestrict_surjective
   letI : MulAction.IsPretransitive L X := by
     constructor
@@ -101,9 +103,9 @@ theorem headCompression_nonempty
   let Q := SelectedTop.Top w rest
   let st := SelectedTop.state w rest htop hjoint
   let q : G →* Q := (SelectedTop.projection w rest).rangeRestrict
-  letI : IsSolvable Q := solvable_of_surjective
+  letI : Group.IsSolvable Q := solvable_of_surjective
     (f := q) (SelectedTop.projection w rest).rangeRestrict_surjective
-  letI : IsSolvable D.Component := solvable_of_surjective
+  letI : Group.IsSolvable D.Component := solvable_of_surjective
     (f := (originalBlockFibreAction D.map D.map_equivariant D.base).rangeRestrict)
     (originalBlockFibreAction D.map D.map_equivariant D.base).rangeRestrict_surjective
   let selected : Q →* Equiv.Perm I :=
@@ -130,15 +132,15 @@ theorem headCompression_nonempty
       change ActionShape.TransitiveProfile rest
       exact hprofile.2
   have hs : 2 ≤ Fintype.card I := by
-    simpa only [Nat.card_eq_fintype_card] using D.degrees_ge_two.2
-  letI : IsSolvable st.D := by
-    change IsSolvable D.Component
+    simpa only [Nat.card_eq_fintype_card] using! D.degrees_ge_two.2
+  letI : Group.IsSolvable st.D := by
+    change Group.IsSolvable D.Component
     infer_instance
   obtain ⟨c, hc⟩ := exists_chief_ordinary_generator_bound hTracey hs st
   obtain ⟨t, ht⟩ := actualChiefAbelianLength_le_some_compositionLength c
   letI : Nontrivial D.Fibre := Fintype.one_lt_card_iff_nontrivial.mp (by
     have := D.degrees_ge_two.1
-    simpa only [Nat.card_eq_fintype_card] using this)
+    simpa only [Nat.card_eq_fintype_card] using! this)
   letI : MulAction.IsPreprimitive D.Component D.Fibre := D.component_preprimitive
   have hlen := CFSGSolublePrimitiveCoarse.composition_length (G := D.Component)
     (X := D.Fibre) t
@@ -167,12 +169,12 @@ theorem headCompression_nonempty
     injective := hk
     transitive := hkprofile
     localDegree := Fintype.card D.Fibre
-    local_ge_two := by simpa only [Nat.card_eq_fintype_card] using D.degrees_ge_two.1
+    local_ge_two := by simpa only [Nat.card_eq_fintype_card] using! D.degrees_ge_two.1
     top_ge_two := hs
     degree_product := ?_
-    top_lt := by simpa only [Nat.card_eq_fintype_card] using D.degrees_lt.2
+    top_lt := by simpa only [Nat.card_eq_fintype_card] using! D.degrees_lt.2
     generators := hcost }⟩
   exact (show Fintype.card D.Fibre * Fintype.card I = Fintype.card X by
-    simpa only [Nat.card_eq_fintype_card] using D.degree_product).symm
+    simpa only [Nat.card_eq_fintype_card] using! D.degree_product).symm
 
 end SymmetricSubgroupAsymptotics.CFSGSolubleOrbitConsequences

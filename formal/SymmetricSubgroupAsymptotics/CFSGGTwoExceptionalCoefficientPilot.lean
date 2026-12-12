@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoExceptionalCoefficients
-import Mathlib.Data.ZMod.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoExceptionalCoefficients
+public import Mathlib.Data.ZMod.Basic
+
+@[expose] public section
 
 /-! A selected prime-coefficient certificate for the actual source-long
 vector under the source short root. Only the constant field F3 is used

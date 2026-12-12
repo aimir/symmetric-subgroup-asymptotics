@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2OriginalFusion
-import SymmetricSubgroupAsymptotics.BinaryOrderCharacterDirectFusion
+module
+
+public import SymmetricSubgroupAsymptotics.Non2OriginalFusion
+public import SymmetricSubgroupAsymptotics.BinaryOrderCharacterDirectFusion
+
+@[expose] public section
 
 /-!
 # Direct continuation for a finite menu of nonbinary fusion certificates
@@ -13,6 +17,7 @@ covers remain axis-dependent.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical

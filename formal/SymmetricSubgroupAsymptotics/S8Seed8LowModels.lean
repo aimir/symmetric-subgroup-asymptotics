@@ -5,6 +5,7 @@ import Mathlib.Tactic.FinCases
 /-! The original seed, low97 and its actual normalizer conjugate. No
 normalizer fixation or overgroup coverage is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed8LowModels

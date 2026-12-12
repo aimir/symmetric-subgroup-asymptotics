@@ -6,6 +6,7 @@ import Mathlib.Tactic.FinCases
 
 /-! Eight explicit original-point words for literal8T5. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryEightSeed5Transitivity
 

@@ -5,6 +5,7 @@ import Mathlib.GroupTheory.Subgroup.Center
 /-! Nondegeneracy identifies the entire centre of an actual scalar
 central extension. This uses the given commutator, not recognition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CentralExtensionScalarPairingCentre

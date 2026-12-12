@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.FiniteTwoNormalSocleGenerators
-import SymmetricSubgroupAsymptotics.SocleNormalGeneratorNumber
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteTwoNormalSocleGenerators
+public import SymmetricSubgroupAsymptotics.SocleNormalGeneratorNumber
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+@[expose] public section
 
 /-!
 # One socle generator along a three-point normal chain
@@ -12,6 +16,7 @@ rows.  No identification with a named finite group is used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -60,7 +65,7 @@ theorem normalClosure_generator_eq_middle :
   · exact hmiddle
   · exfalso
     apply D.middle_ne_top
-    exact top_unique (by simpa only [htop] using hle)
+    exact top_unique (by simpa only [htop] using! hle)
 
 /-- The middle state is the unique minimal normal subgroup. -/
 theorem middle_isMinimalNormalSubgroup :
@@ -72,7 +77,7 @@ theorem middle_isMinimalNormalSubgroup :
   · exact hmiddle
   · exfalso
     apply D.middle_ne_top
-    exact top_unique (by simpa only [htop] using hNle)
+    exact top_unique (by simpa only [htop] using! hNle)
 
 /-- Every ambient minimal normal subgroup is the checked middle state. -/
 theorem minimalNormal_eq_middle
@@ -121,13 +126,13 @@ noncomputable def mapEquiv (e : G ≃* H) :
     intro h
     apply D.middle_ne_bot
     apply Subgroup.map_injective (f := e.toMonoidHom) e.injective
-    simpa only [Subgroup.map_bot] using h
+    simpa only [Subgroup.map_bot] using! h
   middle_ne_top := by
     intro h
     apply D.middle_ne_top
     apply Subgroup.map_injective (f := e.toMonoidHom) e.injective
     simpa only [Subgroup.map_top_of_surjective e.toMonoidHom e.surjective]
-      using h
+      using! h
   normal_eq_bot_or_middle_or_top := by
     intro N hN
     have hcomap : (N.comap e.toMonoidHom).Normal :=
@@ -152,7 +157,7 @@ noncomputable def mapEquiv (e : G ≃* H) :
     intro h
     apply D.generator_ne_one
     apply e.injective
-    simpa only [map_one] using h
+    simpa only [map_one] using! h
 
 /-- The middle quotient has no proper nontrivial normal subgroup.  This is
 derived from the checked registry by the quotient correspondence theorem. -/
@@ -173,7 +178,7 @@ derived from the checked registry by the quotient correspondence theorem. -/
         hbot | heq | htop
     · exfalso
       apply D.middle_ne_bot
-      exact bot_unique (by simpa only [hbot] using hmiddle)
+      exact bot_unique (by simpa only [hbot] using! hmiddle)
     · left
       rw [← Subgroup.map_comap_eq_self_of_surjective
           (QuotientGroup.mk'_surjective D.middle) N,

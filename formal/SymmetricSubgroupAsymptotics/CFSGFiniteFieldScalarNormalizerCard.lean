@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldScalarNormalizer
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsBounds
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldScalarNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsBounds
+
+@[expose] public section
 
 /-! A quantitative consequence of actual scalar-normalizer reconstruction.
 The normalizer embeds into units times literal field automorphisms. No
 identification of these groups with simple-group outer automorphisms occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -12,7 +17,7 @@ namespace SymmetricSubgroupAsymptotics.CFSGFiniteFieldScalarNormalizer
 variable (K : Type*) [Field K]
 
 def normalizerParameters
-    (A : Subgroup.normalizer (scalarSubgroup K : Set (AddAut K))) : Kˣ×(K ≃+* K) :=
+    (A : Subgroup.normalizer (scalarSubgroup K : Set (Multiplicative (AddAut K)))) : Kˣ×(K ≃+* K) :=
   (Units.mk0 (A.val 1) (additive_one_ne_zero A.val),normalizedRingAut A.val A.property)
 
 theorem normalizerParameters_injective : Function.Injective (normalizerParameters K) := by
@@ -33,11 +38,11 @@ theorem normalizerParameters_injective : Function.Injective (normalizerParameter
 variable [Finite K]
 
 theorem card_scalarNormalizer_le :
-    Nat.card (Subgroup.normalizer (scalarSubgroup K : Set (AddAut K)))≤
+    Nat.card (Subgroup.normalizer (scalarSubgroup K : Set (Multiplicative (AddAut K))))≤
       Nat.card Kˣ*Nat.card (K ≃+* K) := by
   letI scalarNormalizerCard_finiteRingAut : Finite (K ≃+* K) :=
     Finite.of_injective (fun σ : K ≃+* K => (σ : K→K)) DFunLike.coe_injective
   have he := Nat.card_le_card_of_injective (normalizerParameters K) (normalizerParameters_injective K)
-  simpa only [Nat.card_prod] using he
+  simpa only [Nat.card_prod] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGFiniteFieldScalarNormalizer

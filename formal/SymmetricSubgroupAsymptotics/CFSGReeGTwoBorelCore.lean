@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedCardinalitySylow
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCentre
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoOppositionTorus
-import Mathlib.GroupTheory.GroupAction.Quotient
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedCardinalitySylow
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCentre
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoOppositionTorus
+public import Mathlib.GroupTheory.GroupAction.Quotient
+
+@[expose] public section
 
 /-! The actual fixed Borel has trivial normal core. A normal subgroup
 inside B is first forced into the actual torus by opposition, then its
 commutators with U vanish by U-intersection-T, and faithful torus action
 on the positive centre kills it. No simplicity or perfectness is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoBorelCore
@@ -62,7 +67,7 @@ theorem normal_le_borel_eq_bot (m : ℕ) (C : Subgroup (originalModelFixed m))
     let d := g*u*g⁻¹*u⁻¹
     have hdC : d∈C := by
       have hh := C.mul_mem hg (hC.conj_mem g⁻¹ (C.inv_mem hg) u)
-      simpa only [d,mul_assoc] using hh
+      simpa only [d,mul_assoc] using! hh
     have hdU : d∈fixedPositiveGroup m :=
       (fixedPositiveGroup m).mul_mem
         ((Subgroup.mem_normalizer_iff.mp (borelGroup_le_normalizer m (hCB hg)) u).mp hu)

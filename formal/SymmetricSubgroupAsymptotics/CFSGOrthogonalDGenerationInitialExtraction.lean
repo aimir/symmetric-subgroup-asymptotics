@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationCoxeterMonomial
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationInitialDiagonalAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationRootArrays
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationScalarFilter
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationCoxeterMonomial
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationInitialDiagonalAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationRootArrays
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationScalarFilter
+
+@[expose] public section
 
 /-! Actual first-root extraction for the nonbinary D pair. Every torus,
 Weyl word and root line is the literal element of the original elementary
 group. The proof establishes a full star line and the cleaned mixed word;
 the later orbit and parity arguments are separate generation obligations. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationInitialExtraction
@@ -64,7 +69,7 @@ theorem conjugatedDiagonal_values (s : ℕ) (g : Kˣ) :
   have hp := initialTorusDiagonal_pen K s g
   simpa only [conjugatedDiagonal, Function.comp_apply, pen, last,
     h0p, h0n, h1p, h1n, hLp, hLn]
-    using And.intro hp.2 (And.intro hv.1 (And.intro hp.1
+    using! And.intro hp.2 (And.intro hv.1 (And.intro hp.1
       (And.intro hv.2.2.1 (And.intro hv.2.2.2.2.2 hv.2.2.2.2.1))))
 
 theorem conjugatedTorus_short_conjugation (s : ℕ) (g : Kˣ) (a : K) :

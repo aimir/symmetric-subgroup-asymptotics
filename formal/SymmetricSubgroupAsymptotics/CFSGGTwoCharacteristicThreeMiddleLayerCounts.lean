@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleCentralJoin
-import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleCapacity
-import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleEndpointAction
-import SymmetricSubgroupAsymptotics.ActualNormalLayerOrbitIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleCentralJoin
+public import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleCapacity
+public import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleEndpointAction
+public import SymmetricSubgroupAsymptotics.ActualNormalLayerOrbitIndex
+
+@[expose] public section
 
 /-! Exact capacities of the full centre and endpoint image of ONE
 literal source subgroup. The normal radical, central preimage and join
 are all retained, without assuming a split extension. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleLayerCounts

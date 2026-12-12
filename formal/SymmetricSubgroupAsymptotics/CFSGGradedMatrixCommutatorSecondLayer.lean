@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSecondLayerProducts
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixOrderedFirstLayer
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSecondLayerProducts
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixOrderedFirstLayer
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! The leading height-two coefficient of an ACTUAL positive-unit
 commutator is exactly the Lie bracket of the two genuine height-one
 coefficients. No logarithm, division or good-characteristic hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGradedMatrixCommutatorSecondLayer
@@ -74,6 +79,6 @@ theorem commutator_secondLayer (weight : I→ℤ) (u v : (Matrix I I K)ˣ)
   rw [
     secondPart_positive_product weight M N hM hN,
     secondPart_positive_product weight N M hN hM] at hh
-  simpa only [C,M,N,c,firstLayer,Ring.lie_def,map_sub] using hh
+  simpa only [C,M,N,c,firstLayer,Ring.lie_def,map_sub] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGGradedMatrixCommutatorSecondLayer

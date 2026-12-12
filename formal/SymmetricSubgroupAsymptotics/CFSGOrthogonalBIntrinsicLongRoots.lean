@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotentCenter
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotentSylow
-import SymmetricSubgroupAsymptotics.CFSGSylowCenterConjugacy
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotentCenter
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotentSylow
+public import SymmetricSubgroupAsymptotics.CFSGSylowCenterConjugacy
+
+@[expose] public section
 
 /-! The actual odd-B long-root elements, defined by literal conjugates
 of the original highest root, are intrinsically the union of centres
 of defining-characteristic Sylow subgroups. This does not identify
 polar points or assert an automorphism classification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBIntrinsicLongRoots

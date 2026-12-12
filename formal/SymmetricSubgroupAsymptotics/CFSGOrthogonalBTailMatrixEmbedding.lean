@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailCoordinates
-import SymmetricSubgroupAsymptotics.CFSGMatrixIdentityExtension
-import Mathlib.LinearAlgebra.Matrix.Reindex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGMatrixIdentityExtension
+public import Mathlib.LinearAlgebra.Matrix.Reindex
+
+@[expose] public section
 
 /-! Literal matrix-unit extension of the B tail by the first hyperbolic
 pair. This is an actual injective unit-group homomorphism, with the
 same middle coordinate carried inside the tail. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailCoordinates
@@ -36,8 +41,8 @@ theorem tailMatrixHom_injective (n : ℕ) : Function.Injective (tailMatrixHom K 
   intro A B h
   ext i j
   have he := congrArg (fun M : Mat K (n + 1) => M (tailIndex n i) (tailIndex n j)) h
-  dsimp only at he
-  simpa only [tailMatrixHom_tail_tail] using he
+  dsimp -failIfUnchanged only at he
+  simpa only [tailMatrixHom_tail_tail] using! he
 
 theorem tailUnitHom_injective (n : ℕ) : Function.Injective (tailUnitHom K n) := by
   intro A B h

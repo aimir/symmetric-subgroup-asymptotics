@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2HeisenbergModelIndex
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMinimumIndexLower
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2HeisenbergModelIndex
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMinimumIndexLower
+
+@[expose] public section
 
 /-! The Heisenberg lower bound for EVERY classifier-admissible twisted-A
 rank. The exceptional rank-two q=2 tag is excluded exactly by the
 original classifier guard; higher ranks retain q=2. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -40,6 +45,6 @@ theorem twistedA_admissible_rank_mul_log_order_le_log_leastProperIndex
   have hreal : (q.order : ℝ) ^ r ≤ (ell : ℝ) := by exact_mod_cast hnat
   have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
     (by positivity : (0 : ℝ) < (q.order : ℝ) ^ r) hreal
-  simpa only [Real.logb_pow] using hh
+  simpa only [Real.logb_pow] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleModelSharpPairAllDegreeOrdinary
-import SymmetricSubgroupAsymptotics.PrimitiveSocleClassicalABCOneFactorOrdinaryTail
-import SymmetricSubgroupAsymptotics.PrimitiveSocleSuzukiOneFactorOrdinaryTail
-import SymmetricSubgroupAsymptotics.CFSGAlternatingGeneration
-import SymmetricSubgroupAsymptotics.CFSGAlternatingOuterBound
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleModelSharpPairAllDegreeOrdinary
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleClassicalABCOneFactorOrdinaryTail
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleSuzukiOneFactorOrdinaryTail
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingGeneration
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingOuterBound
+
+@[expose] public section
 
 /-! Complete original A/B/C, Suzuki and alternating one-factor ordinary
 consumers at every degree. Each family supplies its literal pair and
 proved sharp outer bound; the shared small-degree theorem is arithmetic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleSharpPairFamiliesAllDegreeOrdinary
 open PrimitiveSocleRawStructure

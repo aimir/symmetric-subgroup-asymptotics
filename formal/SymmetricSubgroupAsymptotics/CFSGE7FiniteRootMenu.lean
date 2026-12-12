@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
 Negative-simple membership, reflection closure, and both menu sizes are
 kernel-checked. Coverage is deduced from the root-word orbit theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGE7FiniteRootMenu
 open CFSGIntegerMatrixPairing CFSGNormTwoRootPairing

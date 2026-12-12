@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierMixedActions
-import SymmetricSubgroupAsymptotics.PrimeSectionalCharacterRank
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierMixedActions
+public import SymmetricSubgroupAsymptotics.PrimeSectionalCharacterRank
+
+@[expose] public section
 
 /-!
 # Strict binary character-rank gaps for the actual carrier masters
@@ -12,6 +16,7 @@ retaining the degree of the original eight- or sixteen-point action.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

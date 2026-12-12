@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimeToSmallComplementEntropy
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeToSmallComplementEntropy
+
+@[expose] public section
 
 /-! Actual complementary powers at most three leave only a pure binary
 degree or three times its exact binary primary part. The small interval
 uses integer powers and logarithm monotonicity, with no real evaluation or
 enumeration of exponents. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinarySmallThreeComplementDegree
 
@@ -37,7 +42,7 @@ theorem interval_of_three_mul_binary (t a : ℕ) (ha6 : 6 ≤ a) (ha7 : a ≤ 7)
   have hthree_lower : (1 : ℝ) ≤ Real.logb 2 3 := by
     have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
       (by norm_num : (0 : ℝ) < 2) (by norm_num : (2 : ℝ) ≤ 3)
-    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using hh
+    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using! hh
   have hthree_upper : Real.logb 2 (3 : ℝ) ≤ 8 / 5 := by
     have hp : (3 : ℝ) ^ (5 : ℕ) ≤ (2 : ℝ) ^ (8 : ℕ) := by norm_num
     have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)

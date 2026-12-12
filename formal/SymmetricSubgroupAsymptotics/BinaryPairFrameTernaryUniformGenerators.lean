@@ -86,7 +86,7 @@ theorem ternarySignedRepresentation_uniformSubrepresentationGeneratorBound
         apply hi
         apply (coordinateSignTopPerm F u).injective
         simpa only [coordinateSignTopPerm_apply,
-          coordinateSignTopMap_apply_coordinate] using heq.trans hu.symm
+          coordinateSignTopMap_apply_coordinate] using! heq.trans hu.symm
       change (ternarySignedRepresentation F u⁻¹
         (coordinateSignProjection F psi x.1)) i = 0
       rw [ternarySignedRepresentation_apply]

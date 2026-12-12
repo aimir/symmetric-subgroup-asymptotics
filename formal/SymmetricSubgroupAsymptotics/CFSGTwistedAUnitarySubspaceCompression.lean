@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianHyperbolicCompression
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRootAxisPairing
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalMiddle
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianHyperbolicCompression
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRootAxisPairing
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalMiddle
+
+@[expose] public section
 
 /-! The hyperbolic compression on the SAME natural signed-reversal
 coordinates. The compressed space uses the original smaller signed
 form, with its displayed minus sign. These identities apply in every
 characteristic, including binary fields. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -45,7 +50,7 @@ theorem unitaryMiddleProjection_middleVector (q : CFSG.PrimePower) (s : ℕ)
 theorem unitaryMiddleVector_injective (q : CFSG.PrimePower) (s : ℕ) :
     Function.Injective (unitaryMiddleVector q s) := by
   intro v w h
-  simpa only [unitaryMiddleProjection_middleVector] using
+  simpa only [unitaryMiddleProjection_middleVector] using!
     congrArg (unitaryMiddleProjection q s) h
 
 theorem unitarySplit_head (q : CFSG.PrimePower) (s : ℕ) :
@@ -128,7 +133,7 @@ theorem unitary_middleProjection_mem (q : CFSG.PrimePower) (s : ℕ)
     unitaryMiddleProjection q s x ∈ unitaryCompressedSpace q s S := by
   change unitaryMiddleVector q s (unitaryMiddleProjection q s x) ∈ S
   have hz : x (Fin.last (s + 2)) = 0 := by
-    simpa only [unitaryNaturalPair_first] using hS _ he x hx
+    simpa only [unitaryNaturalPair_first] using! hS _ he x hx
   have hmem := S.sub_mem hx (S.smul_mem (x 0) he)
   have heq : x - x 0 • Pi.single (0 : Fin (s + 3)) 1 =
       unitaryMiddleVector q s (unitaryMiddleProjection q s x) :=

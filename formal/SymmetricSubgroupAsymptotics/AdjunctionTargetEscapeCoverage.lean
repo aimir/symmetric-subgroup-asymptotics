@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.FiniteLeftCosetAdjunctionCoverage
 or contains an upward-closed escape witness, the same holds for every
 actual overgroup. No finite subgroup classification or normality is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.AdjunctionTargetEscapeCoverage
 variable {G : Type*} [Group G]

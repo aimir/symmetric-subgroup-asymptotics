@@ -10,6 +10,7 @@ the SAME quotient in the order360 case. Every other Lie model has actual
 index at least24. Only actual Tits/sporadic factor data remain. There is
 no induction, global Tracey/MN input, or finite action catalogue. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleSixToTenSharpCFSGReduction
 open PrimitiveSocleRawStructure TraceySharpHalfDegreeNumerics
@@ -77,7 +78,7 @@ theorem genRank_le_small_of_pair_family (j : CFSG.Index) (hj : PairFamily j)
   have hellM := CFSGReduction.leastProperIndex_of_mulEquiv e ell hell
   have hm := hpacket ell hellM
   have horder : ell^2 < Nat.card D.Simple := by
-    simpa only [Nat.card_congr e.toEquiv] using hm.1
+    simpa only [Nat.card_congr e.toEquiv] using! hm.1
   have houter : SufficientOuterOrderBudget ell (Nat.card (Outer D.Simple)) := by
     rw [CFSGReduction.outer_card_congr e]
     exact hm.2
@@ -90,12 +91,12 @@ theorem genRank_le_small_of_pair_family (j : CFSG.Index) (hj : PairFamily j)
       by_cases hs : Nat.card X ≤ 7
       · have hg := PrimitiveSocleSmallOuterOrdinaryBudgets.genRank_le_three_of_alternating
           D hk (by omega) hhead m hms e
-        simpa only [if_pos hs] using hg
+        simpa only [if_pos hs] using! hg
       · have ho : Nat.card (Outer D.Simple) ≤ 4 := by
           rw [CFSGReduction.outer_card_congr e]
           exact CFSGAlternatingOuterBound.outer_card_le_four m hms
         have hg := PrimitiveSocleSmallOuterOrdinaryBudgets.genRank_le_four_of_outer_le_four D hk hhead ho
-        simpa only [if_neg hs] using hg
+        simpa only [if_neg hs] using! hg
   | A r q hr hs =>
       letI : IsSimpleGroup (CFSG.Models.A r q) := e.symm.isSimpleGroup
       by_cases h1 : r = 1
@@ -104,26 +105,26 @@ theorem genRank_le_small_of_pair_family (j : CFSG.Index) (hj : PairFamily j)
         · rcases CFSGTypeASmallDegreeOuterBudget.rank_one_outer_le_two_or_order_three_sixty
             q ell hellM (by omega) with ho | ⟨hT,ho⟩
           · have hactual : Nat.card (Outer D.Simple) ≤ 2 := by
-              simpa only [CFSGReduction.outer_card_congr e] using ho
+              simpa only [CFSGReduction.outer_card_congr e] using! ho
             have hg := PrimitiveSocleSmallOuterOrdinaryBudgets.genRank_le_three_of_outer_le_two
               D hk hhead hactual
-            simpa only [if_pos hn7] using hg
+            simpa only [if_pos hn7] using! hg
           · have hactual : Nat.card (Outer D.Simple) ≤ 4 := by
-              simpa only [CFSGReduction.outer_card_congr e] using ho
+              simpa only [CFSGReduction.outer_card_congr e] using! ho
             have hTactual : Nat.card D.Simple = 360 := (Nat.card_congr e.toEquiv).trans hT
             have hg := PrimitiveSocleOrderThreeSixtySmallQuotient.genRank_le_three
               D hk (by omega) hTactual hactual hhead
-            simpa only [if_pos hn7] using hg
+            simpa only [if_pos hn7] using! hg
         · have ho := CFSGTypeASmallDegreeOuterBudget.rank_one_outer_card_le_four
             q ell hellM (by omega)
           have hactual : Nat.card (Outer D.Simple) ≤ 4 := by
-            simpa only [CFSGReduction.outer_card_congr e] using ho
+            simpa only [CFSGReduction.outer_card_congr e] using! ho
           have hg := PrimitiveSocleSmallOuterOrdinaryBudgets.genRank_le_four_of_outer_le_four D hk hhead hactual
-          simpa only [if_neg hn7] using hg
+          simpa only [if_neg hn7] using! hg
       · have ho := CFSGTypeASmallDegreeOuterBudget.higher_outer_card_le_two r (by omega)
           q ell hellM (by omega)
         have hactual : Nat.card (Outer D.Simple) ≤ 2 := by
-          simpa only [CFSGReduction.outer_card_congr e] using ho
+          simpa only [CFSGReduction.outer_card_congr e] using! ho
         exact (PrimitiveSocleSmallOuterOrdinaryBudgets.genRank_le_three_of_outer_le_two
           D hk hhead hactual).trans hthree
   | B r q hr =>

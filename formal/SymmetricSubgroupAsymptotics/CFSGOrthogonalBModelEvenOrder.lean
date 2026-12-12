@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBProjectiveRealization
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBChainWord
-import SymmetricSubgroupAsymptotics.CFSGSerreCharacteristicTwoParity
-import Mathlib.Algebra.CharP.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBProjectiveRealization
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBChainWord
+public import SymmetricSubgroupAsymptotics.CFSGSerreCharacteristicTwoParity
+public import Mathlib.Algebra.CharP.Basic
+
+@[expose] public section
 
 /-! Even cardinality of every original simple B-transpose model.
 Odd characteristic uses the actual quadratic-root projective realization;
 characteristic two uses original surviving root involutions directly. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreMatrices

@@ -7,6 +7,7 @@ constructors below consume proved bounds on the actual top and its natural
 module; no finite catalogue completeness or source bound is a literature
 assumption. Every original normal axis is retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.TwelvePairOriginalSource
@@ -53,7 +54,7 @@ def data : WidthTwentyFourBinaryRankTailResidual.Data 24 (preE7SmallPairNonPairA
       intro J _
       unfold fusionCompleteSourceSum completeQuotientWeight completeQuotientCount
       rw [Nat.cast_sum]
-      exact Finset.sum_le_sum (fun N _ =>
+      convert Finset.sum_le_sum (s := Finset.univ) (fun N _ =>
         fusionSurvivingEpiCount_le_groupEpimorphism_card G P N J)
     have he :
         (∑ J : Subgroup (Equiv.Perm (Fin b)),completeQuotientWeight (R := G) J)=

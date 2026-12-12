@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGSLTwoUpperRoots
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Algebra.Group.TypeTags.Finite
-import Mathlib.GroupTheory.Sylow
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSLTwoUpperRoots
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.Algebra.Group.TypeTags.Finite
+public import Mathlib.GroupTheory.Sylow
+
+@[expose] public section
 
 /-! The actual upper-root subgroup is Sylow in defining characteristic.
 The proof uses a nonzero fixed vector of a finite p-group, rather than
@@ -66,8 +70,8 @@ theorem upperRoot_maximal (Q : Subgroup (SL2 (F:=F)))
 
 def upperSylow : Sylow p (SL2 (F:=F)) where
   toSubgroup := upperRoot
-  isPGroup' := upperRoot_isPGroup
-  is_maximal' := fun {Q} hQ hUQ => upperRoot_maximal Q hQ hUQ
+  maximal_isPGroup.left := upperRoot_isPGroup
+  maximal_isPGroup.right := fun ⦃Q⦄ hQ hUQ => le_of_eq (upperRoot_maximal Q hQ hUQ)
 
 @[simp] theorem upperSylow_coe :
     (upperSylow (F:=F) (p:=p) : Subgroup (SL2 (F:=F)))=upperRoot := rfl

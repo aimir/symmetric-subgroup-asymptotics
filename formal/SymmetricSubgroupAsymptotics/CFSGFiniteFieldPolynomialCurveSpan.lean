@@ -1,13 +1,18 @@
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.Polynomial.BigOperators
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.Pi
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Algebra.Polynomial.BigOperators
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.Pi
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Actual monomial evaluation vectors of length n span K^n when the
 field has at least n elements. Polynomial root counting gives the result
 without a selected inverse matrix or division by a small integer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Polynomial
@@ -27,13 +32,13 @@ theorem coefficients_zero (K : Type*) [Field K] [Finite K] (n : ℕ)
     intro i _
     exact (Polynomial.natDegree_monomial_le (c i)).trans (by have := i.isLt; omega)
   have hev (t : K) : P.eval t = 0 := by
-    simpa only [P,Polynomial.eval_finsetSum,Polynomial.eval_monomial,monomialCurve] using h t
+    simpa only [P,Polynomial.eval_finsetSum,Polynomial.eval_monomial,monomialCurve] using! h t
   have hz : P = 0 := Polynomial.eq_zero_of_natDegree_lt_card_of_eval_eq_zero P Function.injective_id hev (by
     have hlt : n-1 < Nat.card K := by omega
-    simpa only [Nat.card_eq_fintype_card] using hdeg.trans_lt hlt)
+    simpa only [Nat.card_eq_fintype_card] using! hdeg.trans_lt hlt)
   intro i
   have hc := congrArg (fun R : K[X] => R.coeff i.val) hz
-  simpa [P,Polynomial.coeff_monomial,Fin.val_inj] using hc
+  simpa [P,Polynomial.coeff_monomial,Fin.val_inj] using! hc
 
 theorem monomialCurve_span_eq_top (K : Type*) [Field K] [Finite K] (n : ℕ)
     (hn : 0 < n) (hcard : n ≤ Nat.card K) :
@@ -45,16 +50,16 @@ theorem monomialCurve_span_eq_top (K : Type*) [Field K] [Finite K] (n : ℕ)
   have hv (t : K) : f (monomialCurve K n t) = 0 := by
     have hm : f (monomialCurve K n t) ∈ (Submodule.span K (Set.range (monomialCurve K n))).map f :=
       Submodule.mem_map.mpr ⟨monomialCurve K n t,Submodule.subset_span ⟨t,rfl⟩,rfl⟩
-    simpa only [hzero,Submodule.mem_bot] using hm
+    simpa only [hzero,Submodule.mem_bot] using! hm
   have hc : ∀ i : Fin n, f (fun j => if i=j then 1 else 0) = 0 := by
     apply coefficients_zero K n hn hcard
     intro t
     have ht := LinearMap.pi_apply_eq_sum_univ f (monomialCurve K n t)
-    simpa only [hv,smul_eq_mul,mul_comm] using ht.symm
+    simpa only [hv,smul_eq_mul,mul_comm] using! ht.symm
   apply hf
   apply LinearMap.ext
   intro x
-  simpa only [hc,smul_zero,Finset.sum_const_zero,LinearMap.zero_apply] using
+  simpa only [hc,smul_zero,Finset.sum_const_zero,LinearMap.zero_apply] using!
     LinearMap.pi_apply_eq_sum_univ f x
 
 end SymmetricSubgroupAsymptotics.CFSGFiniteFieldPolynomialCurveSpan

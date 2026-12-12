@@ -8,6 +8,9 @@ import Mathlib.Algebra.Group.Subgroup.Lattice
 freely on nonzero vectors. In particular its order divides the number of
 nonzero vectors. No splitting field or division-ring classification is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

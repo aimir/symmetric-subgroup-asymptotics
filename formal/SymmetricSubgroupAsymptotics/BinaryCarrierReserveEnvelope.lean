@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierReservePrefactor
-import SymmetricSubgroupAsymptotics.BinaryCarrierWordProductEnergy
-import SymmetricSubgroupAsymptotics.BinaryMixtureNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierReservePrefactor
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWordProductEnergy
+public import SymmetricSubgroupAsymptotics.BinaryMixtureNumerics
+
+@[expose] public section
 
 /-! A finite logarithmic envelope for the actual terminal carrier reserve.
 The enormous structured order constant is kept symbolic. Every polynomial,
 normal-history multiplicity, Euler factor and relation term is included.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierReserveEnvelope

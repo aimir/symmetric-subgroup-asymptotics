@@ -5,6 +5,7 @@ import Mathlib.Data.Nat.Log
 The generator counts and diagonal orders below are constructed from the
 same original subgroup. No column capacity or encoding is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualSubdirectColumnBudgets
@@ -17,7 +18,7 @@ private theorem product_budget {ι : Type} (s : Finset ι) (d o : ι → ℕ)
   calc
     2^c ≤ ∏ i ∈ s,min ((2^q)^(d i)) (o i) := h
     _ ≤ ∏ i ∈ s,2^(min (q*d i) (Nat.clog 2 (o i))) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro i hi
         exact Nat.zero_le _
       · intro i hi
@@ -39,8 +40,8 @@ theorem first_column_le :
       min (sets F H hsurj m).card (Nat.clog 2 (layerOrder F H m)) := by
   have h := product_budget (Finset.range t)
     (fun m => (sets F H hsurj m).card) (layerOrder F H) 1
-    (col (Abelian F H) 0) (by simpa using first_column_product F H hsurj)
-  simpa only [one_mul] using h
+    (col (Abelian F H) 0) (by simpa using! first_column_product F H hsurj)
+  simpa only [one_mul] using! h
 
 /-- The sum of the two actual columns uses exactly the SAME layers and
 sets as the first-column bound; neither column is independently maximized. -/
@@ -50,6 +51,6 @@ theorem two_columns_le :
   exact product_budget (Finset.range t)
     (fun m => (sets F H hsurj m).card) (layerOrder F H) 2
     (col (Abelian F H) 0+col (Abelian F H) 1)
-    (by simpa using two_columns_product F H hsurj)
+    (by simpa using! two_columns_product F H hsurj)
 
 end SymmetricSubgroupAsymptotics.MarkedC4.ActualSubdirectColumnBudgets

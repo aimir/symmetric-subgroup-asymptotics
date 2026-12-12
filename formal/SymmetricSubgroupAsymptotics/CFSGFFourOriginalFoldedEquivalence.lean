@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalBaseChangeFaithful
-import SymmetricSubgroupAsymptotics.CFSGFFourE6FoldedCenterTrivial
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalBaseChangeFaithful
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6FoldedCenterTrivial
+
+@[expose] public section
 
 /-! A root-parameter-preserving correspondence between the literal
 original F4 Model and the literal folded E6 matrix group in characteristic

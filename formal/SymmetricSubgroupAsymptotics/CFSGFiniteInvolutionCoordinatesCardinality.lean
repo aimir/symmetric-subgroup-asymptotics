@@ -1,11 +1,16 @@
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Data.Finset.Card
-import Mathlib.Order.MinMax
+module
+
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Order.MinMax
+
+@[expose] public section
 
 /-! Upper cardinal bounds for dependent coordinates fixed by an
 involution with injective coordinate transports. Only one value per
 orbit is free; singleton transports need not be the identity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFiniteInvolutionCoordinatesCardinality
 variable {I:Type*} [Fintype I] [LinearOrder I]
@@ -34,9 +39,9 @@ theorem twice_representatives_card (p:Equiv.Perm I) (hp:Function.Involutive p) :
     left_inv i:=Subtype.ext (hp i.val)
     right_inv i:=Subtype.ext (hp i.val) }
   have hLN : L.card=N.card := by
-    simpa only [L,N,Nat.card_eq_fintype_card,Fintype.card_subtype] using (Nat.card_congr e).symm
+    simpa only [L,N,Nat.card_eq_fintype_card,Fintype.card_subtype] using! (Nat.card_congr e).symm
   have hsplit : (representatives p).card+N.card=Nat.card I := by
-    simpa only [representatives,N,Nat.card_eq_fintype_card] using
+    simpa only [representatives,N,Nat.card_eq_fintype_card] using!
       Finset.card_filter_add_card_filter_not (s:=Finset.univ) (fun i:I=>i≤p i)
   have hfixed : F.card=Nat.card {i:I // p i=i} := by
     simp only [F,Nat.card_eq_fintype_card,Fintype.card_subtype]

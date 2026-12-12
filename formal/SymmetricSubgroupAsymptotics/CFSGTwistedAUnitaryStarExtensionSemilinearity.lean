@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarFixedField
-import SymmetricSubgroupAsymptotics.CFSGTwistedAFixedFieldAutomorphismLift
-import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoAxes
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarFixedField
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAFixedFieldAutomorphismLift
+public import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoAxes
+
+@[expose] public section
 
 /-! Actual extension-scalar installer and actual cone preservation.
 The base-field automorphism is the one reconstructed from the ORIGINAL
@@ -8,6 +12,7 @@ star centroid, and the extension is a proved lift in the SAME quadratic
 field. Cone preservation follows from original point-root covariance,
 not from an orthogonal-geometry or linearity assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -26,7 +31,7 @@ theorem unitaryStarCoefficientAut_preserves_cone (q : CFSG.PrimePower) (s : ℕ)
   · have hz' : A = 0 := Subtype.ext hz
     rw [hz', map_zero]
     change (0 : Matrix (Fin 2) (Fin 2) (q.Extension 2)).det = 0
-    exact Matrix.det_zero (R := q.Extension 2) (n := Fin 2) inferInstance
+    exact Matrix.det_zero (R := q.Extension 2) (n := Fin 2)
   obtain ⟨a, v, ha, haf, hv, he⟩ :=
     (CFSGHermitianTwoByTwoRankOne.parameter_det_zero_iff_rankOne (definingFieldAutomorphism q 2) A hz).mp hA
   have hpoint : (unitarySingularPointActionHom q s f (starPoint q s v hv)).val ≤ starPlane q s :=
@@ -69,6 +74,6 @@ theorem exists_unitaryStar_extension_semilinear (q : CFSG.PrimePower) (s : ℕ)
         (unitaryStarFixedFieldAut q s t ht htc f hinc ⟨a, ha⟩).val
         (unitaryStarFixedFieldAut q s t ht htc f hinc ⟨a, ha⟩).property
         (unitaryStarCoefficientAut q s t ht htc f hinc A) at he
-  simpa only [← hta] using he
+  simpa only [← hta] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

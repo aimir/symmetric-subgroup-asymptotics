@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
+
+@[expose] public section
 
 /-! The actual simple coroots in the symplectic matrix realization are
 diagonal. Their literal HH Serre relations follow over any commutative ring. -/

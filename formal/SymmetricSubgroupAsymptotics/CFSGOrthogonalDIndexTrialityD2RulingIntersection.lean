@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2RulingPlanes
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.Tactic.FieldSimp
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2RulingPlanes
+public import Mathlib.LinearAlgebra.Span.Basic
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-! Two opposite residual ruling planes meet in exactly the actual
 outer-product line. In particular the two plane families are disjoint;
 this is a proved distinction, not a two-valued label assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2Coordinates

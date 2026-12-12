@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBElementaryCenter
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDMatrixWeylParity
-import SymmetricSubgroupAsymptotics.CFSGMatrixIdentityExtension
-import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearEvenOrder
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBElementaryCenter
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDMatrixWeylParity
+public import SymmetricSubgroupAsymptotics.CFSGMatrixIdentityExtension
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearEvenOrder
+
+@[expose] public section
 
 /-! The actual long-chain Weyl word in the natural B group. Its
 identity extension of the D word has fourth power one and is nonscalar.
 In odd characteristic this proves parity of the actual central quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreMatrices
 open CFSGMatrixIdentityExtension

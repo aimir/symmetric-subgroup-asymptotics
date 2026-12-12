@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairOriginalCoordinateRepresentation
 the SAME original zero model. Only their proved top/kernel membership
 is used; no enumeration or bijection of the entire source is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryHeisenbergPhiZeroOrbitOriginalRows
 open BinarySplitHeisenberg14PhiZeroStabilizer

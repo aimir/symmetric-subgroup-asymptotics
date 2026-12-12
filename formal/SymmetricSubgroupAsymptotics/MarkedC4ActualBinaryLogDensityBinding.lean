@@ -5,6 +5,7 @@ import Mathlib.Data.Nat.Log
 agree on actual finite binary groups, so one selected density packet supplies
 BOTH the entropy identity and the simultaneous source-column order identity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualBinaryLogDensityBinding
@@ -58,6 +59,6 @@ theorem selectedDensity_le_one {l : List I}
   unfold selectedDensity ActualLogPeelingAndSelfCost.density
   apply (div_le_iff₀ (show (0 : ℝ)<weight (reverseOrder h i) by
     exact_mod_cast hw _)).mpr
-  simpa only [one_mul] using hlog
+  simpa only [one_mul] using! hlog
 
 end SymmetricSubgroupAsymptotics.MarkedC4.ActualBinaryLogDensityBinding

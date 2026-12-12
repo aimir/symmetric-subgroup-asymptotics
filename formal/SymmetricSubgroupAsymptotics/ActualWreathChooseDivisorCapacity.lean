@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.InducedMinimumPrimaryChooseDivisor
-import SymmetricSubgroupAsymptotics.ActualWreathChiefDivisorWeights
-import SymmetricSubgroupAsymptotics.PrimeGridMiddleElementary
+module
+
+public import SymmetricSubgroupAsymptotics.InducedMinimumPrimaryChooseDivisor
+public import SymmetricSubgroupAsymptotics.ActualWreathChiefDivisorWeights
+public import SymmetricSubgroupAsymptotics.PrimeGridMiddleElementary
+
+@[expose] public section
 
 /-! Exact choose-on-divisor capacities on literal local elementary
 charts. These strengthen the actual layer, not the older abstract charge
 structure whose primePower field requires equality of the whole index.
 The floor one is justified by actual prime-grid positivity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ActualWreathChooseDivisorCapacity
 open ActualWreathCharacteristicChiefProfile
@@ -30,11 +35,11 @@ theorem one_le_divisorRate (t q e p : ℕ) (ht : 0 < t) (hq : q.Prime)
     have hrate : 0 ≤ primaryRate q e := by unfold primaryRate; positivity
     calc
       (1 : ℝ) ≤ (q : ℝ)^e*primaryRate q e := by
-        simpa only [primaryRate,mul_div_assoc] using hmass
+        simpa only [primaryRate,mul_div_assoc] using! hmass
       _ ≤ (t : ℝ)*primaryRate q e := mul_le_mul_of_nonneg_right hpow hrate
   · have hqR : (0 : ℝ) < q := by exact_mod_cast hq.pos
     exact (le_div_iff₀ (pow_pos hqR e)).mpr
-      (by simpa only [one_mul] using hpow)
+      (by simpa only [one_mul] using! hpow)
 
 theorem one_le_divisorWeight (t q e p : ℕ) : 1 ≤ divisorWeight t q e p :=
   le_max_left _ _
@@ -55,9 +60,9 @@ theorem layerCapacity_primary_choose (i : I) (e : ℕ)
     (ActualWreathElementaryOrdinaryStep.layerCapacity S phi C i : ℝ) ≤
       (Module.finrank (ZMod C.p) C.V : ℝ)*Fintype.card I*primaryRate C.p e := by
   have hd' : C.p^e ∣ (S.topPointStabilizer i).index := by
-    simpa only [S.topPointStabilizer_index i] using hd
+    simpa only [S.topPointStabilizer_index i] using! hd
   simpa only [ActualWreathElementaryOrdinaryStep.layerCapacity,
-    S.topPointStabilizer_index i,primaryRate,mul_div_assoc] using
+    S.topPointStabilizer_index i,primaryRate,mul_div_assoc] using!
     InducedMinimumUniformCapacity.primary_choose_divisor (S.topPointStabilizer i)
       (ActualWreathAffineCapacity.localRepresentation S phi C i) e hd'
 
@@ -69,7 +74,7 @@ theorem layerCapacity_le_divisorWeight (i : I) (hI : 2 ≤ Fintype.card I)
   have ha : (0 : ℝ) ≤ Module.finrank (ZMod C.p) C.V := by positivity
   have hhalf : (ActualWreathElementaryOrdinaryStep.layerCapacity S phi C i : ℝ) ≤
       (Module.finrank (ZMod C.p) C.V : ℝ)*((Fintype.card I : ℝ)/2) := by
-    simpa only [c,actualCharge,mul_div_assoc] using c.half
+    simpa only [c,actualCharge,mul_div_assoc] using! c.half
   have hlog : (ActualWreathElementaryOrdinaryStep.layerCapacity S phi C i : ℝ) ≤
       (Module.finrank (ZMod C.p) C.V : ℝ)*
         (2*(Fintype.card I : ℝ)/Real.sqrt (Real.logb 2 (Fintype.card I : ℝ))) := by
@@ -82,13 +87,13 @@ theorem layerCapacity_le_divisorWeight (i : I) (hI : 2 ≤ Fintype.card I)
   have hbase : (ActualWreathElementaryOrdinaryStep.layerCapacity S phi C i : ℝ) ≤
       (Module.finrank (ZMod C.p) C.V : ℝ)*divisorRate (Fintype.card I) q e C.p := by
     by_cases hp : C.p = q
-    · have hd' : C.p^e ∣ Fintype.card I := by simpa only [hp] using hd
+    · have hd' : C.p^e ∣ Fintype.card I := by simpa only [hp] using! hd
       have hh := layerCapacity_primary_choose S phi C i e hd'
-      simpa only [divisorRate,if_pos hp,hp,mul_assoc] using hh
+      simpa only [divisorRate,if_pos hp,hp,mul_assoc] using! hh
     · have hh := c.primeTo q e hq (Ne.symm hp) hd
       change (ActualWreathElementaryOrdinaryStep.layerCapacity S phi C i : ℝ) ≤
         (Module.finrank (ZMod C.p) C.V : ℝ)*(Fintype.card I : ℝ)/(q : ℝ)^e at hh
-      simpa only [divisorRate,if_neg hp,mul_div_assoc] using hh
+      simpa only [divisorRate,if_neg hp,mul_div_assoc] using! hh
   have hmin : (ActualWreathElementaryOrdinaryStep.layerCapacity S phi C i : ℝ) ≤
       (Module.finrank (ZMod C.p) C.V : ℝ)*
         min ((Fintype.card I : ℝ)/2)

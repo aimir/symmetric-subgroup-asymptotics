@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FusionPhysicalSummedSource
-import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailInstance
+module
+
+public import SymmetricSubgroupAsymptotics.FusionPhysicalSummedSource
+public import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailInstance
+
+@[expose] public section
 
 /-!
 # Physical B6 row with the binary rank tail retained
@@ -11,6 +15,7 @@ that sum has been bounded.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

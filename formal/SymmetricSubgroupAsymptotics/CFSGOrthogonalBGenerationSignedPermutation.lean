@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationSLChain
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSignedPermutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationSLChain
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSignedPermutation
+
+@[expose] public section
 
 /-! Genuine simultaneous signed point permutations in B, obtained from
 its proved SL-chain embedding. Both paired coordinates carry the same
 sign, and the original middle coordinate remains fixed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationSignedPermutation

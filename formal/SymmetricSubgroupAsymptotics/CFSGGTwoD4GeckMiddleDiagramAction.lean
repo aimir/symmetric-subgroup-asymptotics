@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleTensorCovariance
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleLayerCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleTensorCovariance
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleLayerCoordinates
+
+@[expose] public section
 
 /-! The actual order-three diagram action on the original D4 cube
 coefficient space. Only the field component is the identity; the actual
 three-cycle on the source root coefficients is retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -17,7 +22,7 @@ open CFSGTrialityGeckMiddleTwistOperators
 local instance : DecidableEq (CFSGNormTwoRootPairing.Roots (CartanMatrix.D 4)) := Classical.decEq _
 local instance : DecidableEq GeckIndex := inferInstance
 
-private theorem twist_mem (K : Type) [Field K] (M : cubeSpan K) :
+theorem twist_mem (K : Type) [Field K] (M : cubeSpan K) :
     matrixTwist K (RingEquiv.refl K) M.val ∈ cubeSpan K := by
   have hm : M.val ∈ (tensorCoordinates K).range := (tensorCoordinates_range K).ge M.property
   apply (tensorCoordinates_range K).le
@@ -57,7 +62,7 @@ theorem cubeDiagram_pow_three (K : Type) [Field K] : (cubeDiagram K)^3 = 1 := by
     intro j
     fin_cases j <;> rfl
   apply congrArg c
-  simpa only [Equiv.apply_symm_apply] using
+  simpa only [Equiv.apply_symm_apply] using!
     (ht (tensorCycle.symm (tensorCycle.symm (tensorCycle.symm i)))).symm
 
 end SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleDiagramAction

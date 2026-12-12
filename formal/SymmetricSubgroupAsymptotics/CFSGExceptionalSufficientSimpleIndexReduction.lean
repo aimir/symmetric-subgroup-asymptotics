@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGClassicalSufficientSimpleIndexReduction
-import SymmetricSubgroupAsymptotics.CFSGExceptionalIndexSquare
-import SymmetricSubgroupAsymptotics.CFSGExceptionalOuterBudget
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGClassicalSufficientSimpleIndexReduction
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalIndexSquare
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalOuterBudget
+
+@[expose] public section
 
 /-! All untwisted exceptional E models leave the sufficient simple-index
 residual. Their original index squares and actual outer budgets are proved. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

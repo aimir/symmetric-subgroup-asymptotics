@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.ChiefNormalStep
+module
+
+public import SymmetricSubgroupAsymptotics.ChiefNormalStep
+
+@[expose] public section
 
 /-! Literal ambient-normal chief intersections from an original local
 coordinate. Their monotonicity and normality are proved, and the top

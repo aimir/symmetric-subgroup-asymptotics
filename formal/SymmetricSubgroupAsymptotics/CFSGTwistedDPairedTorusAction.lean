@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPairedTorusImages
-import SymmetricSubgroupAsymptotics.CFSGDiagonalUnitRootAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPairedTorusImages
+public import SymmetricSubgroupAsymptotics.CFSGDiagonalUnitRootAction
+
+@[expose] public section
 
 /-! Exact natural conjugation of the paired positive root by the image
 of the original fixed torus word. The two conjugate parameters remain
 linked by the genuine field automorphism. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDPairedTorusAction
@@ -112,7 +117,7 @@ theorem paired_conjugation (s : â„•) (q : CFSG.PrimePower) (c : (q.Extension 2)Ë
     rw [frobeniusUnit_val]
     have h := (definingFieldAutomorphism q 2).map_mul ((c : q.Extension 2)^2) a
     rw [map_pow] at h
-    simpa only [definingFieldAutomorphism_apply] using h
+    simpa only [definingFieldAutomorphism_apply] using! h
   change pairedNaturalTorus s q c *
       (naturalRoot s q false (pen (s + 2)) a *
         naturalRoot s q false (last (s + 2)) (a^q.order)) *

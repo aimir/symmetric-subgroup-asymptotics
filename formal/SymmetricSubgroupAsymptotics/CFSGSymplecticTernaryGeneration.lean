@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticTernaryExtraction
-import SymmetricSubgroupAsymptotics.CFSGSymplecticInitialRootCoverage
-import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticTernaryExtraction
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticInitialRootCoverage
+public import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
+
+@[expose] public section
 
 /-! The literal ternary generating pair in every symplectic rank at
 least two: the second upper long root and the cleaned mixed Coxeter word. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -43,7 +48,7 @@ theorem elementary_genRank_le_two {K : Type} [Field K] [Finite K]
       (({ternaryFirst K s, ternarySecond K s} :
         Finset (elementaryRootGroup K (s + 2))) :
         Set (elementaryRootGroup K (s + 2))) = ⊤ := by
-    simpa only [Finset.coe_insert, Finset.coe_singleton] using ternary_pair_generate hcard s
+    simpa only [Finset.coe_insert, Finset.coe_singleton] using! ternary_pair_generate hcard s
   exact (MarkedC4.genRank_le hc).trans Finset.card_le_two
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticTernaryGeneration

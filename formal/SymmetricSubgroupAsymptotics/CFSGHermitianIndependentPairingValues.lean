@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianPointFunctionals
-import SymmetricSubgroupAsymptotics.CFSGTwoFunctionalPrescription
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianPointFunctionals
+public import SymmetricSubgroupAsymptotics.CFSGTwoFunctionalPrescription
+
+@[expose] public section
 
 /-! Independent vectors prescribe any two cross-pairing values on a
 nondegenerate opposite space. There is no rank-two, finite-field, or
 surjective ambient-duality hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan

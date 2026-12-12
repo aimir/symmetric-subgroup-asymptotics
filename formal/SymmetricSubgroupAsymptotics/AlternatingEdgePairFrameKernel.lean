@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.AlternatingEdgeOriginalProjectorHeads
 literal original kernel chart and an injective edge-coordinate map.
 No primitive action or split extension is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.AlternatingEdgePairFrameKernel
 open AlternatingEdgeOriginalProjectorHeads (Top beta)

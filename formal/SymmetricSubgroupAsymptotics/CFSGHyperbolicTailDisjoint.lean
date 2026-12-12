@@ -1,13 +1,18 @@
-import Mathlib.Algebra.Module.Submodule.Map
-import Mathlib.Algebra.Module.Submodule.Lattice
-import Mathlib.Algebra.Module.Prod
-import Mathlib.Algebra.Field.Defs
+module
+
+public import Mathlib.Algebra.Module.Submodule.Map
+public import Mathlib.Algebra.Module.Submodule.Lattice
+public import Mathlib.Algebra.Module.Prod
+public import Mathlib.Algebra.Field.Defs
+
+@[expose] public section
 
 /-! Disjoint spaces containing the two hyperbolic axes have disjoint
 tails when their opposite heads vanish. Subtracting the actual head
 axis gives the SAME tail representative in both spaces. This is linear
 algebra on the literal pole coordinates, without an orthogonal premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHyperbolicTailDisjoint
@@ -34,7 +39,7 @@ theorem disjoint_tails (P R : Submodule K (K × (W × K)))
       rw [mul_one, sub_self]
     · apply Prod.ext
       · change p.2.1 - p.1 • (0 : W) = z
-        simpa only [smul_zero, sub_zero] using hpt
+        simpa only [smul_zero, sub_zero] using! hpt
       · change p.2.2 - p.1 * 0 = 0
         rw [mul_zero, sub_zero, hP p hp]
   have hrz : r - r.2.2 • (0, ((0 : W), (1 : K))) = (0, (z, 0)) := by
@@ -43,7 +48,7 @@ theorem disjoint_tails (P R : Submodule K (K × (W × K)))
       rw [mul_zero, sub_zero, hR r hr]
     · apply Prod.ext
       · change r.2.1 - r.2.2 • (0 : W) = z
-        simpa only [smul_zero, sub_zero] using hrt
+        simpa only [smul_zero, sub_zero] using! hrt
       · change r.2.2 - r.2.2 * 1 = 0
         rw [mul_one, sub_self]
   have hzp : (0, (z, (0 : K))) ∈ P := hpz ▸ P.sub_mem hp (P.smul_mem p.1 he)

@@ -20,6 +20,7 @@ itself to be trivial.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical commutatorElement
 
@@ -61,7 +62,7 @@ theorem degreeFourLinearBlockKernel_pow_two_eq_one_of_core_eq_bot
         PermutationalWreathProduct.mapBase_right, hkright, inv_one,
         one_smul, PermutationalWreathProduct.one_left, Pi.one_apply]
       rw [Pi.mul_apply]
-      simpa only [pow_two] using binary_mul_pow_two_local _
+      simpa only [pow_two] using! binary_mul_pow_two_local _
     · have hkright :
           (degreeFourSignedWreathMap block P k.1).right = 1 := by
         exact MonoidHom.mem_ker.mp k.2

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.ActualWreathAffineCapacity
-import SymmetricSubgroupAsymptotics.ElementaryInducedOrdinaryGeneratorStep
-import SymmetricSubgroupAsymptotics.TraceyRefinedInducedModuleProof
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathAffineCapacity
+public import SymmetricSubgroupAsymptotics.ElementaryInducedOrdinaryGeneratorStep
+public import SymmetricSubgroupAsymptotics.TraceyRefinedInducedModuleProof
+
+@[expose] public section
 
 /-! Ordinary generation across an actual elementary local-chief step.
 The original correlated kernel inclusion is CONSTRUCTED by the existing
 orbit-evaluation map. The capacity is the proved least induced capacity;
 no module-capacity or ordinary-generator INPUT is assumed here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ActualWreathElementaryOrdinaryStep
 
@@ -53,8 +58,8 @@ theorem layerCapacity_le_half (i : I) (hI : 2 ≤ Fintype.card I) :
     (layerCapacity S phi C i : ℝ) ≤
       (Module.finrank (ZMod C.p) C.V : ℝ) * Fintype.card I / 2 := by
   have hi : 2 ≤ (S.topPointStabilizer i).index := by
-    simpa only [S.topPointStabilizer_index i] using hI
-  simpa only [layerCapacity, S.topPointStabilizer_index i] using
+    simpa only [S.topPointStabilizer_index i] using! hI
+  simpa only [layerCapacity, S.topPointStabilizer_index i] using!
     InducedMinimumUniformCapacity.half (S.topPointStabilizer i)
       (ActualWreathAffineCapacity.localRepresentation S phi C i) hi
 
@@ -63,8 +68,8 @@ theorem layerCapacity_le_log (i : I) (hI : 2 ≤ Fintype.card I) :
     (layerCapacity S phi C i : ℝ) ≤
       traceyInducedGeneratorCeiling (Module.finrank (ZMod C.p) C.V) (Fintype.card I) := by
   have hi : 2 ≤ (S.topPointStabilizer i).index := by
-    simpa only [S.topPointStabilizer_index i] using hI
-  simpa only [layerCapacity, S.topPointStabilizer_index i] using
+    simpa only [S.topPointStabilizer_index i] using! hI
+  simpa only [layerCapacity, S.topPointStabilizer_index i] using!
     InducedMinimumUniformCapacity.logarithmic (S.topPointStabilizer i)
       (ActualWreathAffineCapacity.localRepresentation S phi C i) hi
 

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierWord
-import SymmetricSubgroupAsymptotics.BinaryMarkedTailFamily
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWord
+public import SymmetricSubgroupAsymptotics.BinaryMarkedTailFamily
+
+@[expose] public section
 
 /-! A proved marked recurrence on full original carrier words. Each
 successive axis belongs to the literal suffix image of the same subgroup.
 Arbitrary original survival is retained on the left; only nonnegative
 enlargements occur on the right. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

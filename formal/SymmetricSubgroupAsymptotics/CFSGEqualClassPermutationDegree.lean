@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+
+@[expose] public section
 
 /-! A weighted Burnside degree bound for equally sized nonidentity
 classes. The sum retains the actual fixed-point counts before cancelling
 the group-order factor; k=2 is suited to square-scalar orbits. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
@@ -44,9 +49,9 @@ theorem card_le_mul_of_fixedBy_average {P X : Type*} [Group P]
     exact dvd_mul_right _ _
   have hdiv : Fintype.card P ∣ k*Fintype.card X-F := by
     have h := Nat.dvd_sub hd (dvd_mul_right (Fintype.card P) F)
-    simpa only [Nat.add_sub_cancel] using h
+    simpa only [Nat.add_sub_cancel] using! h
   have hle := Nat.le_of_dvd (by omega : 0<k*Fintype.card X-F) hdiv
-  simpa only [Nat.card_eq_fintype_card] using
+  simpa only [Nat.card_eq_fintype_card] using!
     hle.trans (Nat.sub_le (k*Fintype.card X) F)
 
 end SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree

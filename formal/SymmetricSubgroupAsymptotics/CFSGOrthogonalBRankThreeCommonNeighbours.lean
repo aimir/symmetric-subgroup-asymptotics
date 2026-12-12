@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGPolarRankThreeAxisBound
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUniqueCommonNeighbour
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGramNondegenerate
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPolarRankThreeAxisBound
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUniqueCommonNeighbour
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGramNondegenerate
+
+@[expose] public section
 
 /-! ALL disjoint original rank-three B singular planes have at most one
 common Gamma01 neighbour. The proof excludes a singular four-space by
 literal Gram nondegeneracy in dimension seven, with no classification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneFamilyAction
@@ -56,6 +61,6 @@ theorem rank_three_disjoint_common_neighbours_card_le_one (h2 : (2 : K) ≠ 0)
   let f : {R : SingularPlanes (K := K) 0 //
     PlaneAdjacent 0 P.val R.val ∧ PlaneAdjacent 0 Q.val R.val} → Fin 1 := fun _ => 0
   have hf : Function.Injective f := fun _ _ _ => Subsingleton.elim _ _
-  simpa only [Nat.card_fin] using Nat.card_le_card_of_injective f hf
+  simpa only [Nat.card_fin] using! Nat.card_le_card_of_injective f hf
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneFamilyAction

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveFunctionalIntersection
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleInversionSupport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveFunctionalIntersection
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleInversionSupport
+
+@[expose] public section
 
 /-! The actual longest middle A3 word sends all six zero-outside positive
 roots negative. Its positive remainder therefore lies in the strict
 outside-height kernel. No fixed-factor lifting is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

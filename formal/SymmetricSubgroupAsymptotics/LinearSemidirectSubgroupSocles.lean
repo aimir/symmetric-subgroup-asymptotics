@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.LinearSemidirectSubgroupKernelChart
-import SymmetricSubgroupAsymptotics.NormalGeneratorQuotientSocles
+module
+
+public import SymmetricSubgroupAsymptotics.LinearSemidirectSubgroupKernelChart
+public import SymmetricSubgroupAsymptotics.NormalGeneratorQuotientSocles
+
+@[expose] public section
 
 /-! Uniform module bounds and coprime module bounds on arbitrary affine
 subgroups. All bounds pass through the actual projection image and the
@@ -7,6 +11,7 @@ actual retained translation submodule, then through any supplied original
 surjective quotient map. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

@@ -1,12 +1,17 @@
-import Mathlib.Algebra.Group.Commute.Defs
-import Mathlib.Algebra.Ring.Basic
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.NoncommRing
+module
+
+public import Mathlib.Algebra.Group.Commute.Defs
+public import Mathlib.Algebra.Ring.Basic
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.NoncommRing
+
+@[expose] public section
 
 /-! A commuting product of square-zero root displacements has square
 exactly twice the mixed product. This is a literal ring identity, the
 first algebraic step in recognizing polar-line adjacency intrinsically. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGSquareZeroRootProducts
 variable {R : Type*} [Ring R]
 
@@ -45,7 +50,7 @@ theorem commuting_units_displacement_square (u v : Rˣ)
     change (u : R) * (v : R) - 1 = _
     noncomm_ring
   rw [he]
-  exact commuting_squareZero_sum_square _ _ (by simpa only [pow_two] using hu)
-    (by simpa only [pow_two] using hv) hAB
+  exact commuting_squareZero_sum_square _ _ (by simpa only [pow_two] using! hu)
+    (by simpa only [pow_two] using! hv) hAB
 
 end SymmetricSubgroupAsymptotics.CFSGSquareZeroRootProducts

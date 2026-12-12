@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.OddAffineTameOrderTailNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.OddAffineTameOrderTailNumerics
+
+@[expose] public section
 
 /-! Three broad dimension bands for the shared sharper ordinary margin.
 Each is proved uniformly in the logarithmic window by polynomial
 induction. No top degree, characteristic list or action is enumerated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.OddAffineSharpDyadicMarginNumerics
 
 theorem dimension_one (k : ℕ) (hk : 4 ≤ k) :

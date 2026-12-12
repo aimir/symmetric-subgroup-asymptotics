@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierS16TaggedRoutePointCharts
-import SymmetricSubgroupAsymptotics.BinaryS16JointCertifiedWord
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierS16TaggedRoutePointCharts
+public import SymmetricSubgroupAsymptotics.BinaryS16JointCertifiedWord
+
+@[expose] public section
 
 /-!
 # The fusion-natural point chart of the joint S16 word
@@ -12,6 +16,7 @@ completed carrier mixture onto the original ambient labels.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 noncomputable section
 open scoped Classical
@@ -39,10 +44,10 @@ abbrev Occurrence :=
 abbrev routeSlot (q : Occurrence H hH) :=
   ((BinaryS16JointAxisRouting.axisRouting H hH q).axisSlot).slot
 
-private abbrev RoutedDisplayedPoints (S : Slot.{0,0,0}) :=
+abbrev RoutedDisplayedPoints (S : Slot.{0,0,0}) :=
   Σ c : S.Cells, mixturePoints (S.color c)
 
-private def finOneSigma (A : Type) : (Σ _ : Fin 1, A) ≃ A where
+def finOneSigma (A : Type) : (Σ _ : Fin 1, A) ≃ A where
   toFun z := z.2
   invFun x := ⟨0,x⟩
   left_inv := by
@@ -75,7 +80,7 @@ private theorem uniqueSigma_const_apply {A B : Type} [Unique A]
 
 /-- The point chart attached to an explicitly supplied certificate.  Both
 the route and the local point type reduce by the same certificate case. -/
-private def certificateSlotChart
+def certificateSlotChart
     (q : Occurrence H hH) (C : OrbitCertificate H q.1)
     (hp : profile H hH q.1 = C) :
     RoutedDisplayedPoints
@@ -454,7 +459,7 @@ theorem slotChart_trans_localChart_eq_carrier8
         (R.displayedPointEquiv.trans
           (BinaryS16JointOrbitData.certificateLocalModel H
             (OrbitCertificate.carrier8 W hpoint R)).chart.pointEquiv) := by
-  simpa only [certificateSlotChart] using
+  simpa only [certificateSlotChart] using!
     slotChart_trans_localChart_eq_of_profile H hH q
       (OrbitCertificate.carrier8 W hpoint R) hp
 
@@ -474,7 +479,7 @@ theorem slotChart_trans_localChart_eq_carrier16
         (R.displayedPointEquiv.trans
           (BinaryS16JointOrbitData.certificateLocalModel H
             (OrbitCertificate.carrier16 W hpoint R)).chart.pointEquiv) := by
-  simpa only [certificateSlotChart] using
+  simpa only [certificateSlotChart] using!
     slotChart_trans_localChart_eq_of_profile H hH q
       (OrbitCertificate.carrier16 W hpoint R) hp
 

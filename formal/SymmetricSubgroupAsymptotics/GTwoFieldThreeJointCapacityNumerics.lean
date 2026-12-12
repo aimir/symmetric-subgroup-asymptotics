@@ -1,12 +1,17 @@
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Linarith
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Pure arithmetic for the same central intersection, endpoint image and
 join in the field-three middle source. Divisibility is retained in the
 small-index classifier, rather than replaced by a separate maximum. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.GTwoFieldThreeJointCapacityNumerics
 
 private theorem central_cases (c : ℕ) (hc : c≤9) (hdiv : c∣27) :

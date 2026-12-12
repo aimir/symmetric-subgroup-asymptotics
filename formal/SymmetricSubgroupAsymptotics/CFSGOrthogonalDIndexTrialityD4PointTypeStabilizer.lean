@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4GlobalTypeHom
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4PointTypeIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4GlobalTypeHom
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4PointTypeIndex
+
+@[expose] public section
 
 /-! The ACTUAL projective D4 automorphism subgroup preserving the
 natural POINT type has index at most THREE. It need not fix the two
 maximal-space types separately. Point reconstruction remains separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

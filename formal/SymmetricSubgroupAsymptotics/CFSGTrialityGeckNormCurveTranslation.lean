@@ -6,6 +6,7 @@ curve. These are matrix equalities for the already constructed root
 words, valid over every defining field; no abstract module recognition
 or normalizer surjectivity is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckNormCurveTranslation

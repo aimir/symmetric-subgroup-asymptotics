@@ -1,13 +1,18 @@
-import Mathlib.Data.Matrix.Basis
-import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.Algebra.Field.Defs
-import Mathlib.Tactic.Abel
+module
+
+public import Mathlib.Data.Matrix.Basis
+public import Mathlib.Algebra.Group.Subgroup.Basic
+public import Mathlib.Algebra.Field.Defs
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! Literal square-zero two-plane shears on two disjoint coordinate
 pairs. This is sparse matrix algebra only; the subsequent unitary
 installer supplies the actual signed-form equation and original fixed
 group membership. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -39,7 +44,7 @@ theorem array_injective (p q : Fin 2 → I) (hp : Function.Injective p)
   intro A B h
   ext i j
   have he := congrArg (fun M : Matrix I I K => M (p i) (q j)) h
-  simpa only [array_entry p q hp hq] using he
+  simpa only [array_entry p q hp hq] using! he
 
 theorem array_mul_array (p q : Fin 2 → I) (hdisj : ∀ i j, q i ≠ p j)
     (A B : Matrix (Fin 2) (Fin 2) K) : array p q A * array p q B = 0 := by

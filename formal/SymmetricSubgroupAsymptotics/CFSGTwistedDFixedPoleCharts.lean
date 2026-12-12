@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorParametrization
-import SymmetricSubgroupAsymptotics.CFSGSplitQuadraticPoleCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTwistedDTailTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorParametrization
+public import SymmetricSubgroupAsymptotics.CFSGSplitQuadraticPoleCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDTailTwist
+
+@[expose] public section
 
 /-! Two explicit affine charts in the actual fixed singular cone.
 Both retain the full smaller defining-fixed vector as a recoverable
 tail, so no projective fibre or orthogonal order formula is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPoleCharts
@@ -103,7 +108,7 @@ theorem positiveChart_injective (n : ℕ) (q : CFSG.PrimePower) :
   apply Subtype.ext
   have he := congrArg (fun v : Index (n + 3) → q.Extension 2 =>
     (coordinates (q.Extension 2) (n + 2) v).2.1) h
-  simpa only [positiveChart, coordinates_from] using he
+  simpa only [positiveChart, coordinates_from] using! he
 
 theorem negativeChart_injective (n : ℕ) (q : CFSG.PrimePower) :
     Function.Injective (negativeChart n q) := by
@@ -111,6 +116,6 @@ theorem negativeChart_injective (n : ℕ) (q : CFSG.PrimePower) :
   apply Subtype.ext
   have he := congrArg (fun v : Index (n + 3) → q.Extension 2 =>
     (coordinates (q.Extension 2) (n + 2) v).2.1) h
-  simpa only [negativeChart, coordinates_from] using he
+  simpa only [negativeChart, coordinates_from] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPoleCharts

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedDiagonalTorus
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOppositionFixedPositiveNegative
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeSimpleWeyl
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedDiagonalTorus
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOppositionFixedPositiveNegative
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeSimpleWeyl
+
+@[expose] public section
 
 /-! The actual opposite-unipotent generated subgroup and its outer
 rank-one Weyl and torus words. All words belong to the original fixed
 group; no ordinary F4 simplicity or middle Suzuki generation is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

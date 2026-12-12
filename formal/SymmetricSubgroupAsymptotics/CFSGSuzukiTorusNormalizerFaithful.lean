@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiTorusFirstLayer
-import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentAutomorphismRigidity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiTorusFirstLayer
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentAutomorphismRigidity
+
+@[expose] public section
 
 /-! The first-layer action is faithful on the actual normalizer of the
 Suzuki torus action in Aut(U). A first-trivial normalizer element must
 centralize the torus, since the latter acts faithfully on the first layer;
 the proved intrinsic rigidity then eliminates it. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -58,7 +63,7 @@ theorem normalizer_first_kernel (m : ℕ) (hm : 1≤m)
 
 def normalizerFirstHom (m : ℕ) (hm : 1≤m) :
     (Subgroup.normalizer ((torusAutHom m).range : Set (MulAut (unipotentSubgroup m))))→*
-      AddAut (Field m) :=
+      Multiplicative (AddAut (Field m)) :=
   (firstLayerAutHom m hm).comp
     (Subgroup.normalizer ((torusAutHom m).range : Set (MulAut (unipotentSubgroup m)))).subtype
 

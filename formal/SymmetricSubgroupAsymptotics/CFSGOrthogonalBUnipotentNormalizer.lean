@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGMatrixFlagSeparation
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotentSeparation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMatrixFlagSeparation
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotentSeparation
+
+@[expose] public section
 
 /-! The full actual unipotent normalizer lies in the SAME natural Borel.
 The flag-recognition separation premise is discharged by the preceding
 literal B root words, including the quadratic paired-axis tests. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotent

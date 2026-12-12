@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.BinaryFourAmbientBottom
 local planes use the retained local action, including odd reflection. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryFourBlockAugmentation

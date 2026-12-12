@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryPositiveLeviNormalizer
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordRootElementSign
-import SymmetricSubgroupAsymptotics.CFSGFFourE6RelativeWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryPositiveLeviNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordRootElementSign
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6RelativeWords
+
+@[expose] public section
 
 /-! Actual head-zero Weyl parameters normalize the SAME binary radical.
 Their root transport is the original signed integral word law; signs
 become one in characteristic two. The selected radical-root closure is
 proved, rather than supplied as a model-recognition premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -27,11 +32,11 @@ local notation "hd" => CartanMatrix.E₆_diag
 local notation "hs" => CartanMatrix.E₆_transpose
 local notation "hp" => E6_positive_definite
 local notation "ho" => CartanMatrix.E₆_off_diag_nonpos
-private abbrev U (K : Type) [CommRing K] := (Matrix Index Index K)ˣ
-private abbrev Label := Fin 10 ⊕ (Fin 10 ⊕ Unit)
-private abbrev parameter (K : Type) [CommRing K] (b : Label) (t : K) : U K :=
+abbrev U (K : Type) [CommRing K] := (Matrix Index Index K)ˣ
+abbrev Label := Fin 10 ⊕ (Fin 10 ⊕ Unit)
+abbrev parameter (K : Type) [CommRing K] (b : Label) (t : K) : U K :=
   selectedRootElement A hd hs hp ho K (radicalRoot b) t
-private abbrev parameterHom (K : Type) [CommRing K] (b : Label) : Multiplicative K →* U K :=
+abbrev parameterHom (K : Type) [CommRing K] (b : Label) : Multiplicative K →* U K :=
   selectedRootHom A hd hs hp ho K (radicalRoot b)
 
 theorem weyl_conjugate_parameter_mem (K : Type) [Field K] [CharP K 2]
@@ -53,7 +58,7 @@ theorem weyl_conjugate_parameter_mem (K : Type) [Field K] [CharP K 2]
       (canonicalWeyl e6Data K (leviSimple i))⁻¹ = parameter K c t := by
     have ht := htransport K t
     rw [hroot,hsign,one_mul] at ht
-    simpa only [canonicalWord,mul_one] using ht
+    simpa only [canonicalWord,mul_one] using! ht
   rw [hconj]
   exact selected_parameter_mem K c t
 

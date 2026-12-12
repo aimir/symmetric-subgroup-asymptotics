@@ -4,6 +4,7 @@ import Mathlib.GroupTheory.SpecificGroups.Cyclic
 /-! # Cyclic quotients displayed by one ambient element -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

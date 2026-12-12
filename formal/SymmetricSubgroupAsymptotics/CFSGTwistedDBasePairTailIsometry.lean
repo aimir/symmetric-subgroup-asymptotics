@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticHyperbolicPairStabilizer
-import SymmetricSubgroupAsymptotics.CFSGTwistedDBasePoleCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticHyperbolicPairStabilizer
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDBasePoleCoordinates
+
+@[expose] public section
 
 /-! At natural rank two, stabilizing the literal first pair leaves an
 actual linear isometry of the anisotropic norm plane, with both possible
 components retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDBasePairTailIsometry

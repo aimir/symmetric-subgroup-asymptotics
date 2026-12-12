@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2TraceFibers
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2TraceFibers
+
+@[expose] public section
 
 /-! Quadratic-extension trace infrastructure WITHOUT the rank-two q>=3
 restriction. A nonfixed element exists by the actual field cardinalities;

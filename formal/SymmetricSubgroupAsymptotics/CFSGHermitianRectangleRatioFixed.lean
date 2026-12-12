@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianIsotropicRectangle
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianIsotropicRectangle
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! A common mixed-ray ratio preserving an isotropic rectangle is fixed
 by the actual field involution. This supplies the missing similitude
 condition in the normalization, in every characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan

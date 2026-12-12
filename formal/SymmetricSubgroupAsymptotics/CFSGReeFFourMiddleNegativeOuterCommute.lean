@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareOriginalWords
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootPairCommute
-import SymmetricSubgroupAsymptotics.CFSGReeFFourWholeOuterMiddleRelation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareOriginalWords
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootPairCommute
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourWholeOuterMiddleRelation
+
+@[expose] public section
 
 /-! The actual middle four-cycle commutes with the negative outer
 root. The proof uses twelve selected E6 root pairings, all zero or one,
 and the existing integral root-word transport. It applies at every Ree
 parameter and introduces no simplicity or matrix-faithfulness premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix
@@ -108,7 +113,7 @@ theorem middle_commutes_negativeOuter (m : ℕ) :
     exact ((hc 0).mul_left (hc 1)).mul_left (hc 2) |>.mul_left (hc 3)
   apply (show Function.Injective (fixedRawHom m) from fun _ _ h =>
     Subtype.ext (rawHom_injective (Field m) h))
-  simpa only [map_mul] using hraw.eq
+  simpa only [map_mul] using! hraw.eq
 
 theorem middle_conjugate_outerWeyl (m : ℕ) :
     fourCycle m*outerFixedWeyl m*(fourCycle m)⁻¹=

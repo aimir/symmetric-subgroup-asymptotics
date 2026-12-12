@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.TernaryHighOwnerCapacity
-import SymmetricSubgroupAsymptotics.Non2OwnerCapacityFrontier
+module
+
+public import SymmetricSubgroupAsymptotics.TernaryHighOwnerCapacity
+public import SymmetricSubgroupAsymptotics.Non2OwnerCapacityFrontier
+
+@[expose] public section
 
 /-!
 # The high C3 structural owner as a complete physical predicate
@@ -13,6 +17,7 @@ point set, so it can be used directly in the general non-2 owner menu.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

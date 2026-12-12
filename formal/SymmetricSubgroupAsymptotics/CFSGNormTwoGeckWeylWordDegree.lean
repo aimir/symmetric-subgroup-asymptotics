@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylDegreeTransport
-import SymmetricSubgroupAsymptotics.CFSGGradedQuadraticUnit
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylDegreeTransport
+public import SymmetricSubgroupAsymptotics.CFSGGradedQuadraticUnit
+
+@[expose] public section
 
 /-! Every actual Weyl-word conjugate of an original positive root unit
 has its two homogeneous coefficients in degrees beta and 2 beta, where

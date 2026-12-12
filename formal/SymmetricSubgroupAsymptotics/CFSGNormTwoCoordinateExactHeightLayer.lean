@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeightLayerProduct
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeightLayerProduct
+
+@[expose] public section
 
 /-! Only roots of EXACT height h are needed in the image of the actual
 h-tail modulo the (h+1)-tail. Higher roots vanish in that quotient. -/
 set_option autoImplicit false
 set_option Elab.async false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateExactHeightLayer
 open CFSGIntegerMatrixPairing CFSGNormTwoRootPairing CFSGIntegerHeightSign

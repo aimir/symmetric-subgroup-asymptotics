@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticIntegralOperators
-import SymmetricSubgroupAsymptotics.CFSGSquareZeroConjugation
-import SymmetricSubgroupAsymptotics.CFSGAlgebraConjugationAction
-import Mathlib.Algebra.Group.Subgroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticIntegralOperators
+public import SymmetricSubgroupAsymptotics.CFSGSquareZeroConjugation
+public import SymmetricSubgroupAsymptotics.CFSGAlgebraConjugationAction
+public import Mathlib.Algebra.Group.Subgroup.Basic
+
+@[expose] public section
 
 /-! A literal group of natural symplectic root transvections in matrix
 units, distinct from the original Serre model. No equivalence between

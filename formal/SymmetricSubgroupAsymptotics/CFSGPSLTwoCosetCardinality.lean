@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGPSLTwoGeometry
-import SymmetricSubgroupAsymptotics.CFSGRankOneTwoCellCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPSLTwoGeometry
+public import SymmetricSubgroupAsymptotics.CFSGRankOneTwoCellCardinality
+
+@[expose] public section
 
 /-! The original PSL2 Borel has index q+1, derived from its actual
 two-cell cover and actual root size. No pre-existing PSL order formula

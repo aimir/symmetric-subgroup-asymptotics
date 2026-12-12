@@ -9,6 +9,7 @@ the intransitive case uses the original invariant-set kernel and image.
 There is no enumeration of subgroups, and no subgroup class monotonicity.
 The arbitrary-carrier consumer covers EVERY original faithful action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FourPointPermutationClassBound
 open FourPointClassRepresentativeCovers GaronziMarotiIntransitiveReduction
@@ -32,7 +33,7 @@ theorem subgroup_class_card_le_five (H : Subgroup (Equiv.Perm (Fin 4))) :
       (by simp only [Nat.card_fin]; decide)
       (fun m hm h4 _L => False.elim (by rw [Nat.card_fin] at hm; omega))
     have hcube : Nat.card (ConjClasses H)^3 ≤ 5^3 := by
-      simpa only [Nat.card_fin, show 4-1=3 by decide] using hc
+      simpa only [Nat.card_fin, show 4-1=3 by decide] using! hc
     exact (Nat.pow_le_pow_iff_left (by decide : 3 ≠ 0)).mp hcube
 
 theorem faithful_action_class_card_le_five
@@ -52,6 +53,6 @@ theorem faithful_action_class_cube_le_garonziMaroti
     [MulAction G X] [FaithfulSMul G X] (hdegree : Nat.card X = 4) :
     Nat.card (ConjClasses G)^3 ≤ 5^(Nat.card X-1) := by
   have hc := Nat.pow_le_pow_left (faithful_action_class_card_le_five G X hdegree) 3
-  simpa only [hdegree, show 4-1=3 by decide] using hc
+  simpa only [hdegree, show 4-1=3 by decide] using! hc
 
 end SymmetricSubgroupAsymptotics.FourPointPermutationClassBound

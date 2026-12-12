@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6HeisenbergStableRootFamilies
-import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveSections
-import SymmetricSubgroupAsymptotics.CFSGFFourE6DiagramFixed
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6HeisenbergStableRootFamilies
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveSections
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6DiagramFixed
+
+@[expose] public section
 
 /-! Four actual diagram-fixed complementary root pairs inside the
 checked E6 configuration. Their standard Heisenberg cocycle survives in
@@ -8,6 +12,7 @@ all characteristics; unlike a paired diagram orbit it introduces no
 factor2. Every selected fixed-root parameter is an ACTUAL folded F4
 matrix, by the checked positive singleton section theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -18,7 +23,7 @@ open CFSGTwistedE6GeckDiagramCovariance CFSGTwistedE6GeckMatrixTwist
 open CFSGNormTwoCoordinateSelectedRootElement CFSGFFourE6PositiveSections CFSGFFourE6DiagramFixed
 local instance fFourHeisRootsDecidableEq : DecidableEq
     (CFSGNormTwoRootPairing.Roots CartanMatrix.E₆) := Classical.decEq _
-private abbrev largerConfiguration := CFSGTwistedE6HeisenbergStableRootFamilies.configuration
+abbrev largerConfiguration := CFSGTwistedE6HeisenbergStableRootFamilies.configuration
 
 def pick : Fin 4 → Fin 10 := ![0,1,5,7]
 

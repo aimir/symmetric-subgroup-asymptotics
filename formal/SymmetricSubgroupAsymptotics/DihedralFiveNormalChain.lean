@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.NormalChainSocleGenerators
-import Mathlib.GroupTheory.SpecificGroups.Dihedral
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Algebra.Field.ZMod
+module
+
+public import SymmetricSubgroupAsymptotics.NormalChainSocleGenerators
+public import Mathlib.GroupTheory.SpecificGroups.Dihedral
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Algebra.Field.ZMod
+
+@[expose] public section
 
 /-!
 # The normal chain of the dihedral group of order ten
@@ -13,6 +17,7 @@ the normal subgroups without a subgroup enumeration.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -91,7 +96,7 @@ theorem normal_total (A B : Subgroup G) (hA : A.Normal) (hB : B.Normal) :
       rw [hB]
       exact bot_le
     · left
-      simpa only [hA, hB] using (le_rfl : rotations ≤ rotations)
+      simpa only [hA, hB] using! (le_rfl : rotations ≤ rotations)
     · left
       rw [hB]
       exact le_top

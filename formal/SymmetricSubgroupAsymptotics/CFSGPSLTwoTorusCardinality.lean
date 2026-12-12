@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGPSLTwoGeometry
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPSLTwoGeometry
+
+@[expose] public section
 
 /-! The actual projective diagonal torus loses at most the two scalar
 square roots of one. This includes characteristic two and the fields of

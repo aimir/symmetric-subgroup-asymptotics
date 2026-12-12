@@ -1,5 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSelectedRootLine
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRaisedRoot
+module
+
+public import Mathlib.Algebra.Lie.OfAssociative
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSelectedRootLine
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRaisedRoot
+
+@[expose] public section
 
 /-! Actual simple-versus-positive-root brackets have integral UNIT
 coefficients on the original selected root lines. Genuine root-string
@@ -8,6 +13,7 @@ prove both coefficients integral before reduction to any field. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootBracketUnit
 open CFSGIntegerMatrixPairing CFSGNormTwoRootPairing CFSGSerreQuadraticMatrix
 open CFSGNormTwoGeckIntegralRealization CFSGNormTwoGeckLatticeDegree
@@ -24,7 +30,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
 local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "s₀" => coordinateIndexEquiv A hd hs hp ho
 local notation "D" => realizationData A hs hp b₀ s₀
-private abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
+abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
 local notation "MatQ" => CoordMat A hd hs hp ho ℚ
 local notation "MatZ" => CoordMat A hd hs hp ho ℤ
 local notation "ell" => latticeWeight A hs hp b₀
@@ -52,7 +58,7 @@ theorem simple_root_bracket_sign (k : Roots A) (hk : ∀t,0≤k.val t) (i : Fin 
   have hEdeg := field_E_lattice_support A hs hp b₀ s₀ ℚ i
   have hFdeg : Supported ell (fun v=>v+ -(s₀ i:Roots A).val) (fieldRoot D ℚ true i) := by
     rw [rational_F_eq]
-    simpa only [sub_eq_add_neg] using rational_F_lattice_support A hs hp b₀ (s₀ i)
+    simpa only [sub_eq_add_neg, CFSGGeckSerreRepresentation.F] using rational_F_lattice_support A hs hp b₀ (s₀ i)
   have hraiseDeg : Supported ell (fun v=>v+g.val) ⁅fieldRoot D ℚ false i,X⁆ := by
     apply supported_congr (supported_lie ell (s₀ i:Roots A).val k.val _ _ hEdeg hXdeg)
     intro v

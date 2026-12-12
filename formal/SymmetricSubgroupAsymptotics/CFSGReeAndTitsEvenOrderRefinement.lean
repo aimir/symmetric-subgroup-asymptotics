@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGEvenOrderAfterMonster
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoSelectedDerivedInvolution
-import SymmetricSubgroupAsymptotics.CFSGReeFFourAndTitsEvenOrder
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGEvenOrderAfterMonster
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoSelectedDerivedInvolution
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourAndTitsEvenOrder
+
+@[expose] public section
 
 /-! Remove exactly the two original Ree tags and Tits from the parity
 callback, preserving all closures through Monster. Both actual full-centre
 quotients are used. The remaining model callback is still explicit. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction
@@ -40,7 +45,7 @@ theorem odd_order_solvable_of_cfsg_and_remaining_after_ree_and_tits
     (remaining : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
       ¬IsMulCommutative i.Model → RemainingEvenOrderModelAfterReeAndTits i →
         Even (Nat.card i.Model))
-    (G : Type) [Group G] [Finite G] (hG : Odd (Nat.card G)) : IsSolvable G := by
+    (G : Type) [Group G] [Finite G] (hG : Odd (Nat.card G)) : Group.IsSolvable G := by
   apply odd_order_solvable_of_cfsg_even_models hCFSG ?_ G hG
   intro i _ _ hn
   rcases evenOrder_model_or_remaining_after_ree_and_tits i hn with h | h

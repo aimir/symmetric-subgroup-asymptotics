@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreSignedRootWeights
-import SymmetricSubgroupAsymptotics.CFSGSerreSimpleRootLocalNilpotence
-import Mathlib.Algebra.Lie.Sl2
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreSignedRootWeights
+public import SymmetricSubgroupAsymptotics.CFSGSerreSimpleRootLocalNilpotence
+public import Mathlib.Algebra.Lie.Sl2
+
+@[expose] public section
 
 /-! A vector of positive simple weight killed by the opposite simple
 adjoint is zero in the actual original rational Serre quotient. The

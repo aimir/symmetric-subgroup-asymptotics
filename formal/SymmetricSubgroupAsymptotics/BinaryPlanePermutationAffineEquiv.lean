@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryPlaneFunctions
-import SymmetricSubgroupAsymptotics.LinearSemidirectCoprimeSocleBounds
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPlaneFunctions
+public import SymmetricSubgroupAsymptotics.LinearSemidirectCoprimeSocleBounds
+
+@[expose] public section
 
 /-! Every permutation of the four binary-plane points has its literal
 translation and linear part. This gives a concrete affine equivalence
 without a primitive-group classification or a choice of abstract kernel. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

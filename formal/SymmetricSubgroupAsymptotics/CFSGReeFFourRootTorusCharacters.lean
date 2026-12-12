@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRootTorusExponents
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldParameters
-import Mathlib.FieldTheory.Finite.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRootTorusExponents
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldParameters
+public import Mathlib.FieldTheory.Finite.Basic
+
+@[expose] public section
 
 /-! Actual characters of the two-unit parameter group for the fixed
 ReeF4 torus. Every ambient E6 root character is nontrivial when m>0.
 This arithmetic statement still awaits its separate all-height action
 binding; m=0 is deliberately excluded from nontriviality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourRootTorusCharacters
@@ -34,14 +39,14 @@ theorem rootCharacter_nontrivial (m : ℕ) (hm : 0<m) (k : Roots CartanMatrix.E�
   · refine ⟨(g,1),?_⟩
     intro he
     have hp : g^firstExponent m k.val=1 := by
-      simpa only [rootCharacter,MonoidHom.coe_mk,OneHom.coe_mk,one_zpow,mul_one] using he
+      simpa only [rootCharacter,MonoidHom.coe_mk,OneHom.coe_mk,one_zpow,mul_one] using! he
     have hd := orderOf_dvd_iff_zpow_eq_one.mpr hp
     rw [horder] at hd
     exact ha hd
   · refine ⟨(1,g),?_⟩
     intro he
     have hp : g^secondExponent m k.val=1 := by
-      simpa only [rootCharacter,MonoidHom.coe_mk,OneHom.coe_mk,one_zpow,one_mul] using he
+      simpa only [rootCharacter,MonoidHom.coe_mk,OneHom.coe_mk,one_zpow,one_mul] using! he
     have hd := orderOf_dvd_iff_zpow_eq_one.mpr hp
     rw [horder] at hd
     exact hb hd

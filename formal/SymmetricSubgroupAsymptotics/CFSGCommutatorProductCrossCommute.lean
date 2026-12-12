@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Group.Commute.Basic
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.Tactic.Group
+module
+
+public import Mathlib.Algebra.Group.Commute.Basic
+public import Mathlib.GroupTheory.Commutator.Basic
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! A commutator of two paired products splits into the two literal
 commutators when the two blocks commute across one another. -/

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateGeneratedRootLine
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralWord
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPrimitiveRootEntry
-import SymmetricSubgroupAsymptotics.CFSGIntegralPrimitiveConjugatePair
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateGeneratedRootLine
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralWord
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPrimitiveRootEntry
+public import SymmetricSubgroupAsymptotics.CFSGIntegralPrimitiveConjugatePair
+
+@[expose] public section
 
 /-! Two original Weyl-word negative-root coefficients of the same literal
 integral degree differ only by an integral sign. Generated-Lie line
@@ -26,7 +30,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
 local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "s₀" => coordinateIndexEquiv A hd hs hp ho
 local notation "D" => realizationData A hs hp b₀ s₀
-private abbrev CoordMat := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) ℚ
+abbrev CoordMat := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) ℚ
 local notation "Mat" => CoordMat A hd hs hp ho
 local notation "ell" => latticeWeight A hs hp b₀
 
@@ -61,6 +65,7 @@ theorem same_degree_sign (w v : List (Fin r)) (i j : Fin r)
   rw [hdegree] at hdeg
   obtain ⟨c,hc⟩ := CFSGNormTwoCoordinateGeneratedRootLine.word_degree_line A hd hs hp ho
     v j (coefficient A hd hs hp ho w i) (coefficient_mem A hd hs hp ho w i) hdeg
+  change coefficient A hd hs hp ho w i = c • coefficient A hd hs hp ho v j at hc
   have hcast : (Int.castRingHom ℚ).mapMatrix
       ((canonicalWord D ℤ w : Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) ℤ)*
         CFSGGeckIntegralMatrices.F b₀ (s₀ i)*

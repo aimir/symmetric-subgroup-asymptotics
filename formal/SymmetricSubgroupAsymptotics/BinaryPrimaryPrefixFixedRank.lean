@@ -40,7 +40,7 @@ def binaryKernelOmegaFixedCentral (pi : Q →* B)
           (fun w : binaryCentralOmega pi.ker ↦
             ((binaryCentralOmegaEmbedding w : pi.ker) : Q)) hfixed
     have h := congrArg (fun y : Q ↦ y * q) hconjugate
-    simpa only [mul_assoc, inv_mul_cancel, mul_one] using h
+    simpa only [mul_assoc, inv_mul_cancel, mul_one] using! h
   have hsquare : x ^ 2 = 1 :=
     congrArg (fun y : pi.ker ↦ (y : Q))
       (binaryCentralOmegaEquiv pi.ker z.val.toMul).property.2

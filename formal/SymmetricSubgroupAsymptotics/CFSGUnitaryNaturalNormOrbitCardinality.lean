@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.CFSGUnitaryMatrixCardinalityBounds
 SU orbit. Only literal fixed matrices are used; vector dimension is at
 least three and no dimension-two transitivity is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -74,7 +75,7 @@ theorem natural_unitary_norm_sigma (q : CFSG.PrimePower) (s : ℕ)
     (signedReversal_hermitian q (s + 2)) v
   change definingFieldAutomorphism q 2 (unitaryNaturalPair q (s + 2) v v) =
     (-1 : q.Extension 2) ^ (s + 2) * unitaryNaturalPair q (s + 2) v v at h
-  simpa only [hs] using h
+  simpa only [hs] using! h
 
 def unitaryVectorOrbit (q : CFSG.PrimePower) (s : ℕ) (v : Fin (s + 3) → q.Extension 2) :
     Set (Fin (s + 3) → q.Extension 2) :=

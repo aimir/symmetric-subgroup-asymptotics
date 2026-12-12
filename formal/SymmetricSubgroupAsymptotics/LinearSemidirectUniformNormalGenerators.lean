@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.LinearSemidirectCoprimeQuotientSocles
+module
+
+public import SymmetricSubgroupAsymptotics.LinearSemidirectCoprimeQuotientSocles
+
+@[expose] public section
 
 /-! Uniform generators for the actual elementary kernel module give a
 normal-generator bound across an arbitrary semidirect product, including

@@ -5,6 +5,7 @@ operators. No quotient splitting or choice of a maximal submodule is
 needed: three substitutions into the actual generating identity suffice. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -23,7 +24,7 @@ theorem eq_top_of_commuting_square_zero_generators
     intro x
     obtain ⟨e, he, u, v, hx⟩ := hgenerate x
     rw [hx]
-    simpa only [map_add, hcomm, hD2, hF2, map_zero, add_zero] using
+    simpa only [map_add, hcomm, hD2, hF2, map_zero, add_zero] using!
       hFE (D e) (hDE e he)
   have hD : ∀ x, D x ∈ E := by
     intro x

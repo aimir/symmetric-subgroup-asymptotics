@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSimpleRootAction
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSignedPermutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSimpleRootAction
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSignedPermutation
+
+@[expose] public section
 
 /-! The SAME original automorphism has matching positive and negative
 simple-root permutations. Given canonical opposition supplies the
 negative permutation; actual signed commutation forces agreement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalNegativeSimpleAction
@@ -105,6 +110,6 @@ theorem negative_simple_fixed_of_positive_simple_fixed
   have he : (1 : Equiv.Perm (Fin r)) = τ :=
     simple_signed_permutations_agree A hd hs hp ho K p i hdisj f 1 τ hR hτ
   intro j
-  simpa only [← he, Equiv.Perm.one_apply] using hτ j
+  simpa only [← he, Equiv.Perm.one_apply] using! hτ j
 
 end SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalNegativeSimpleAction

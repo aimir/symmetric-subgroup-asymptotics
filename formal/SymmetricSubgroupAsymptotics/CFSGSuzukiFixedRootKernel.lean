@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiAlignedAutomorphisms
-import SymmetricSubgroupAsymptotics.CFSGSuzukiWeylWordRigidity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiAlignedAutomorphisms
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiWeylWordRigidity
+
+@[expose] public section
 
 /-! An actual model automorphism fixing U pointwise and whose Weyl image
 differs from W by the actual pair-normalizer torus is the identity. The
 Weyl parameter is killed by the original constant word, and U/W generate
 the original model. No simplicity or abstract model identification occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

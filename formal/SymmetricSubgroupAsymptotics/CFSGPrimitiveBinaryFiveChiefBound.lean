@@ -10,6 +10,9 @@ linear group in dimension5 has abelian charge at most4. The simple normal
 subgroup and its quotient are derived from the original action, rather than
 identified by a finite list of matrix subgroups. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -22,7 +25,7 @@ theorem chief_abelianLength_le_four
     (hindex : PrimitiveSocleRawStructure.SufficientSimpleIndexBounds)
     (rho : Representation (ZMod 2) G V)
     (hrho : Representation.IsIrreducible rho) (hf : Function.Injective rho)
-    (hd : Module.finrank (ZMod 2) V = 5) (hns : ¬ IsSolvable G)
+    (hd : Module.finrank (ZMod 2) V = 5) (hns : ¬ Group.IsSolvable G)
     (c : ActualChiefSeries G) : actualChiefSeriesAbelianLength c ≤ 4 := by
   have hnt : ¬ Subsingleton G := by
     intro hs

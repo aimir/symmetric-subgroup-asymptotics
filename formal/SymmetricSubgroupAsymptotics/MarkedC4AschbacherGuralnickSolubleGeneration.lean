@@ -12,6 +12,7 @@ existence statement. The ambient recovery condition used by the marked
 encoding is proved here; it is not part of the literature input.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.MarkedC4
 
@@ -19,7 +20,7 @@ namespace SymmetricSubgroupAsymptotics.MarkedC4
 Aschbacher–Guralnick. No marked counts or encoding witnesses occur here. -/
 def PublishedAschbacherGuralnickSolubleGeneration : Prop :=
   ∀ (G : Type) [Group G] [Finite G],
-    ∃ (K : Subgroup G) (x : G), IsSolvable K ∧
+    ∃ (K : Subgroup G) (x : G), Group.IsSolvable K ∧
       Subgroup.closure (({x} : Set G) ∪ K) = ⊤
 
 /-- Generation inside a subgroup recovers that same literal ambient subgroup. -/

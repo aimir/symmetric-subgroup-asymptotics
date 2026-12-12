@@ -7,6 +7,7 @@ without one loses two by the checked two-smallest shrink. These two
 actual injections give the Fibonacci recurrence bound, with the empty
 partition retained at degree zero. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PartitionFibonacciBound
@@ -51,7 +52,7 @@ theorem partition_card_le_fib (n : ℕ) :
       simp only [Nat.card_unique, Nat.zero_add, Nat.fib_one, le_refl]
     by_cases hn1 : n=1
     · subst n
-      simpa only [Nat.card_unique, Nat.fib_two] using (le_refl (1:ℕ))
+      simpa only [Nat.card_unique, Nat.fib_two] using! (le_refl (1:ℕ))
     have hn : 2 ≤ n := by omega
     have hprev := ih (n-1) (by omega)
     have hprev2 := ih (n-2) (by omega)

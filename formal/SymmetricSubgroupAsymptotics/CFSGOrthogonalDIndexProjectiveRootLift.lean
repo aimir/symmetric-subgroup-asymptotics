@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexJointKernel
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveFixedVector
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootPlaneImage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexJointKernel
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveFixedVector
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootPlaneImage
+
+@[expose] public section
 
 /-! An actual projective D highest-root element has a unique actual
 natural representative among conjugate highest roots. Four actual
@@ -8,6 +12,7 @@ linear forms have a common nonzero kernel vector in dimension >=8;
 that vector removes the possible scalar between representatives.
 No lifting of arbitrary projective automorphisms is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -50,10 +55,10 @@ theorem conjugate_highestRoot_eq_of_projective_eq (s : ℕ)
     omega)
   apply eq_of_projective_eq_of_joint_fixed K s _ _ he x hx
   · apply conjugate_highestRoot_fixed_of_two_forms_zero K s g a x
-    · simpa only [f, if_pos rfl] using hz (0 : Fin 4)
-    · simpa [f] using hz (1 : Fin 4)
+    · simpa only [f, if_pos rfl] using! hz (0 : Fin 4)
+    · simpa [f] using! hz (1 : Fin 4)
   · apply conjugate_highestRoot_fixed_of_two_forms_zero K s h b x
-    · simpa [f] using hz (2 : Fin 4)
-    · simpa [f] using hz (3 : Fin 4)
+    · simpa [f] using! hz (2 : Fin 4)
+    · simpa [f] using! hz (3 : Fin 4)
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveRootLift

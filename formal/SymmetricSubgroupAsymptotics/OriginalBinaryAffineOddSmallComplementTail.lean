@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineExactChooseDivisorCost
-import SymmetricSubgroupAsymptotics.ExactChoosePrimaryRateBounds
-import SymmetricSubgroupAsymptotics.OddSmallComplementCeilingAggregation
-import SymmetricSubgroupAsymptotics.BinaryGeneralLinearSmallOddMatching
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineExactChooseDivisorCost
+public import SymmetricSubgroupAsymptotics.ExactChoosePrimaryRateBounds
+public import SymmetricSubgroupAsymptotics.OddSmallComplementCeilingAggregation
+public import SymmetricSubgroupAsymptotics.BinaryGeneralLinearSmallOddMatching
+
+@[expose] public section
 
 /-! Uniform original-action closure for an odd primary power at least
 64 with all other actual prime powers below sixteen. No dominance,
@@ -9,6 +13,7 @@ exponent cutoff, prime list or fitted scalar estimate is assumed. The
 translation head and actual complement chief costs use genuine divisor
 weights; only the original smaller-top coarse ceiling is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineOddSmallComplementTail
 open OriginalAffineBlockCharacteristicHead OriginalBinaryAffineExactChooseDivisorCost
@@ -41,7 +46,7 @@ theorem genRank_le_ceiling_of_odd_primary (hp : P.p = 2)
   let C : ℝ := totalMultiplicity d
   let m : ℝ := matchingMultiplicity d q
   have ht : 2 ≤ t := by
-    simpa only [t,Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [t,Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have hprime := Nat.prime_of_mem_primeFactors hq
   have hq3 : 3 ≤ q := by have hh := hprime.two_le; omega
   have ha1 : 1 ≤ a := by
@@ -70,7 +75,7 @@ theorem genRank_le_ceiling_of_odd_primary (hp : P.p = 2)
     have hh : m ≤ ((d-1 : ℕ) : ℝ) := by
       dsimp only [m]
       exact_mod_cast BinaryGeneralLinearSmallOddMatching.matchingMultiplicity_odd_le_pred d q hd6 hq2
-    simpa only [Nat.cast_sub hd1,Nat.cast_one] using hh
+    simpa only [Nat.cast_sub hd1,Nat.cast_one] using! hh
   have hchoose : (MarkedC4.genRank J : ℝ) ≤
       (t : ℝ)*(m*ActualWreathChooseDivisorCapacity.primaryRate q a+
         (C-m)/(q : ℝ)^a) + MarkedC4.genRank block.Top := by
@@ -94,7 +99,7 @@ theorem genRank_le_ceiling_of_odd_primary (hp : P.p = 2)
   have htopR : (MarkedC4.genRank block.Top : ℝ) ≤
       (traceyPermutationGeneratorCeiling t : ℝ) := by
     exact_mod_cast (show MarkedC4.genRank block.Top ≤ traceyPermutationGeneratorCeiling t by
-      simpa only [t,Fintype.card_eq_nat_card] using htop)
+      simpa only [t,Fintype.card_eq_nat_card] using! htop)
   change (MarkedC4.genRank block.Top : ℝ) ≤
     (⌈(t : ℝ)/Real.sqrt (Real.logb 2 (t : ℝ))⌉₊ : ℝ) at htopR
   have hcost' := hcost.trans (add_le_add le_rfl htopR)
@@ -106,7 +111,7 @@ theorem genRank_le_ceiling_of_odd_primary (hp : P.p = 2)
   have hn : n = 2^d*t := by
     calc
       n = Nat.card block.Fibre * Nat.card block.Points := by
-        simpa only [Nat.card_fin] using block.degree_product.symm
+        simpa only [Nat.card_fin] using! block.degree_product.symm
       _ = 2^d*t := by
         rw [fibre_card_eq_prime_pow_dimension J block P,hp]
         simp only [d,t,Fintype.card_eq_nat_card]

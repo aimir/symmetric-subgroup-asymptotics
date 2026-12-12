@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.SchurCapacity
-import SymmetricSubgroupAsymptotics.SchurMultiplicity
+module
+
+public import SymmetricSubgroupAsymptotics.SchurCapacity
+public import SymmetricSubgroupAsymptotics.SchurMultiplicity
+
+@[expose] public section
 
 /-!
 # Schur capacity under a surjective acting-algebra map

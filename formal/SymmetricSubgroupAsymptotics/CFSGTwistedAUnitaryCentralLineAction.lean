@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPairedTorus
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralRadical
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPairedTorus
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralRadical
+
+@[expose] public section
 
 /-! Actual first-line stabilizers scale the extreme central root by the
 field norm of their first-column scalar. The signed form equation, not a

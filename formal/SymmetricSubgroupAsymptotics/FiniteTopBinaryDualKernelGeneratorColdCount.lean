@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.EpimorphismKernelLabels
 /-! Every actual top map retains its own source kernel. Top-generator values and actual dual
 module generation bound the binary-character cost of its lift fibre. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.FiniteTopBinaryDualKernelGeneratorColdCount

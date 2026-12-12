@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSourceAction
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticDiagramFieldTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSourceAction
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticDiagramFieldTwist
+
+@[expose] public section
 
 /-! The actual E6 diagram--field twist preserves the full literal
 matrix group. Its original simple-root and parameter formula is supplied

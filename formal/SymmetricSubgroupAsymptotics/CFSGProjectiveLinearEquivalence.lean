@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGProjectiveFrameCoordinates
-import Mathlib.LinearAlgebra.Pi
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveFrameCoordinates
+public import Mathlib.LinearAlgebra.Pi
+
+@[expose] public section
 
 /-! Actual linear coordinate equivalences transport projective points
 and their original ternary incidence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical LinearAlgebra.Projectivization

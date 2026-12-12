@@ -7,6 +7,8 @@ zero-odd/no-pair quartet branch. Odd and binary primary parts share the
 same two positions by their actual coprime normal-generator maximum. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneZeroOddOriginalNonbinarySocles
 open BinaryPlanePermutationAffineEquiv

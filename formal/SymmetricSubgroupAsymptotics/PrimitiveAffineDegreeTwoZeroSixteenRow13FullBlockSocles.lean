@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.BinaryFourFullBlockNormalGenerators
 full-block generator map and retaining every original normal kernel. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

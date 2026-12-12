@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOrderLower
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalRootFamilyCardinality
-import SymmetricSubgroupAsymptotics.CFSGSimpleConjugateFamilyIndex
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOrderLower
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalRootFamilyCardinality
+public import SymmetricSubgroupAsymptotics.CFSGSimpleConjugateFamilyIndex
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootCardinality
+
+@[expose] public section
 
 /-! The index-square inequality from genuine original-group root
 families. The finite root count and uniform commuting-root count are
 explicit numerical premises here; exact exceptional installers discharge
 them separately. No minimum-index formula or outer-order input is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalRootIndexSquare

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianProjectiveRestriction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianProjectiveRestriction
+
+@[expose] public section
 
 /-! Constructed semilinear representatives on actual isotropic
 subspaces of dimension at least three. Their literal point-ray equation
 is retained for subsequent overlap coherence; no global extension is
 asserted here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization

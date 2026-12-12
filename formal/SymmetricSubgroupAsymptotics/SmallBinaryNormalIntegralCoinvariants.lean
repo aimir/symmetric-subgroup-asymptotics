@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinarySmallTopCenterBounds
 binary group of order at most32 and abelianization order at most8.
 No reduction of cyclic factors modulo2 is made. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -63,7 +66,7 @@ theorem small_binary_proper_normal_integral_order_le_four
       by_cases hzero : C = ⊥
       · have hcentral : T ≤ Subgroup.center H := by
           have hh := Subgroup.commutator_eq_bot_iff_le_centralizer.mp hzero
-          simpa only [Subgroup.coe_top, Subgroup.centralizer_univ] using hh
+          simpa only [Subgroup.coe_top, Subgroup.centralizer_univ] using! hh
         change C.relIndex T ≤ 4
         rw [hzero, Subgroup.relIndex_bot_left]
         exact (Subgroup.card_le_of_le hcentral).trans hcenter

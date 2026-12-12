@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorusRootAction
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordTorusScaling
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorusRootAction
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordTorusScaling
+
+@[expose] public section
 
 /-! The same genuine E6 product torus scales an actual displayed
 Weyl-word root chart. The proved single-torus word identity is assembled
 by the common product-action theorem; its integral sign has already
 cancelled in that identity. No root or Weyl census is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators

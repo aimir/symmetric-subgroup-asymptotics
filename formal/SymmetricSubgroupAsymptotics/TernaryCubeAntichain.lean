@@ -1,7 +1,11 @@
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Order.Antichain
+module
+
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Order.Antichain
+
+@[expose] public section
 
 /-! An explicit seven-chain partition of the ternary three-cube, and
 the resulting bound for componentwise antichains in larger ternary grids.

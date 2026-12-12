@@ -8,6 +8,8 @@ the original carrier. The module/representation equivalences are kept
 explicit, including their scalar-restriction instances. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra
 

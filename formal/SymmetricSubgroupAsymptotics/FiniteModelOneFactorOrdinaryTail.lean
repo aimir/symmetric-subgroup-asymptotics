@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorOrdinaryRecurrence
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
-import SymmetricSubgroupAsymptotics.LinearLogOrdinaryGeneratorTail
-import Mathlib.Data.Finset.Lattice.Fold
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorOrdinaryRecurrence
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+public import SymmetricSubgroupAsymptotics.LinearLogOrdinaryGeneratorTail
+public import Mathlib.Data.Finset.Lattice.Fold
+
+@[expose] public section
 
 /-! An actual fixed finite simple model pays the exact primitive coarse
 ceiling eventually, without a displayed pair or known order. The model
 need not have a global Finite instance: an actual equivalence supplies it.
 This is only a one-factor tail, not the all-degree transitive input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.FiniteModelOneFactorOrdinaryTail
@@ -20,7 +25,7 @@ theorem constant_le_ceiling (K n : ℕ) (hn : 128 ≤ n) (hpow : 2^K ≤ n) :
       (by positivity : (0 : ℝ) < (2 : ℝ)^K)
       (by exact_mod_cast hpow : (2 : ℝ)^K ≤ (n : ℝ))
     simpa only [Real.logb_pow,
-      Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),mul_one] using hh
+      Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),mul_one] using! hh
   have hlinear : (K : ℝ) ≤ 5*Real.logb 2 (n : ℝ)+3 := by
     have hk : (0 : ℝ) ≤ K := by positivity
     linarith only [hlog,hk]
@@ -39,7 +44,7 @@ theorem genRank_le_modelCost
     MarkedC4.genRank G ≤ modelCost M := by
   have hh := PrimitiveSocleOneFactorOrdinaryRecurrence.genRank_le_simple_add_outer_multiplicity D hk
   simpa only [modelCost,CoprimeNilpotentProductGenerators.genRank_mulEquiv e,
-    outer_card_congr e] using hh
+    outer_card_congr e] using! hh
 
 /-- The exact same-D/e tail property; no actual model-generation hypothesis. -/
 def PaysOneFactorModel (M : Type) [Group M] (N : ℕ) : Prop :=

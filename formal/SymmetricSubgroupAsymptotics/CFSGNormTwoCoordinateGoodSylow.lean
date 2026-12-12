@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalizerDiagonalFactor
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSylowOfBorelNormalizer
-import SymmetricSubgroupAsymptotics.CFSGGoodSylowFromPositiveNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalizerDiagonalFactor
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSylowOfBorelNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGGoodSylowFromPositiveNormalizer
+
+@[expose] public section
 
 /-! Actual good defining-prime Sylow data for the original coordinate
 matrix group, from proved literal normalizing-word lattice identities.
@@ -70,7 +74,7 @@ theorem canonical_goodSylowPrime (K : Type) [Field K] [Finite K]
   let N : Subgroup ((Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K)ˣ) :=
     Subgroup.normalizer (U : Set _) ⊓ H
   obtain ⟨e,he⟩ := CFSGFiniteWeightFlag.exists_flag (weight A hs hp b₀ coordinateHeight)
-  letI : IsSolvable N := CFSGDiagonalUnipotentExtension.subgroup_soluble e N U
+  letI : Group.IsSolvable N := CFSGDiagonalUnipotentExtension.subgroup_soluble e N U
     (positive_le_unipotent A hs hp b₀ s₀ coordinateHeight (simple_height A hd hs hp ho) K e he)
     (fun g hg=>normalizer_diagonal_factor A hd hs hp ho K ε hε hA hidentity g hg.2 hg.1)
   let NH := Subgroup.normalizer (UH : Set H)
@@ -84,7 +88,7 @@ theorem canonical_goodSylowPrime (K : Type) [Field K] [Finite K]
     apply Subtype.ext
     apply Subtype.ext
     exact congrArg (fun z : N=>z.val) h
-  have hsol : IsSolvable NH := solvable_of_solvable_injective (f:=f) hf
+  have hsol : Group.IsSolvable NH := Group.isSolvable_of_isSolvable_injective (f:=f) hf
   exact CFSGReduction.goodSylowPrime_of_positive_normalizer UH VH hUp hVp hgen hmax hsol
 
 end SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateGoodSylow

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.BinaryFourPairHallIncidence
-import SymmetricSubgroupAsymptotics.OrbitProfileSelectedOrbit
-import SymmetricSubgroupAsymptotics.CriticalOrbitCriterion
-import SymmetricSubgroupAsymptotics.FiniteProductPGroup
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryFourPairHallIncidence
+public import SymmetricSubgroupAsymptotics.OrbitProfileSelectedOrbit
+public import SymmetricSubgroupAsymptotics.CriticalOrbitCriterion
+public import SymmetricSubgroupAsymptotics.FiniteProductPGroup
+
+@[expose] public section
 
 /-!
 # Intrinsic ownership of the selected four-pair profiles
@@ -13,6 +17,7 @@ actions.  The occurrence itself supplies the actual noncritical orbit.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

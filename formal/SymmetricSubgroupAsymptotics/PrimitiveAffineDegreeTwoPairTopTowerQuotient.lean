@@ -18,6 +18,7 @@ No splitting of either pair extension is chosen.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -82,7 +83,7 @@ private theorem outerTop_mem_normal_iff
       Subgroup.mem_sup_right hn
     have hk' : n⁻¹ * u ∈ R.frame.top.ker ⊔ N.1 :=
       Subgroup.mem_sup_left hk
-    simpa using (R.frame.top.ker ⊔ N.1).mul_mem hn' hk'
+    simpa using! (R.frame.top.ker ⊔ N.1).mul_mem hn' hk'
   · intro hu
     letI : N.1.Normal := N.2
     obtain ⟨k, hk, n, hn, hkn⟩ :=
@@ -268,7 +269,7 @@ theorem rawKernelOmegaOriginalPreimage_commutator_mem
           q (k : preE7PairAction s p) * (q u)⁻¹ =
         (q (k : preE7PairAction s p))⁻¹ *
           q (k : preE7PairAction s p) * q u * (q u)⁻¹ := by
-            simpa only [mul_assoc] using congrArg
+            simpa only [mul_assoc] using! congrArg
               (fun v => (q (k : preE7PairAction s p))⁻¹ * v * (q u)⁻¹)
               hcomm.eq
     _ = 1 := by group
@@ -302,7 +303,7 @@ theorem rawKernelOmegaTopImage_le_innerKernel
     R.rawKernelOmegaTopImage N ≤ (R.innerQuotientMap N).ker := by
   rintro y ⟨x, hx, rfl⟩
   apply MonoidHom.mem_ker.mpr
-  simpa only [rawQuotientMap, MonoidHom.comp_apply] using
+  simpa only [rawQuotientMap, MonoidHom.comp_apply] using!
     MonoidHom.mem_ker.mp hx.1
 
 /-- Preimage of the intermediate omega image before quotienting by the
@@ -865,7 +866,7 @@ theorem rawKernelOmegaOuterCoordinateMap_range_eq
       (fun y : (R.rawKernelProjection N).ker ↦
         (((y : (R.rawQuotientMap N).ker) :
           preE7PairAction s p ⧸ N.1))) hchart
-    dsimp only at hval
+    try dsimp only at hval
     have hlOmega : (l : preE7PairAction s p) ∈
         R.rawKernelOmegaOriginalPreimage N := by
       change QuotientGroup.mk' N.1 (l : preE7PairAction s p) ∈

@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.S8Seed28OvergroupCoverage
 original8T27 and original8T28 seeds. The contained source subgroup and
 its ambient point chart are retained explicitly in each theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 

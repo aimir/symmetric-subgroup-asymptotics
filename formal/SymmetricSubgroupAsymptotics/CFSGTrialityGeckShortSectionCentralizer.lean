@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckLongShortOrthogonality
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionHeightMembership
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootPairCommute
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckLongShortOrthogonality
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionHeightMembership
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootPairCommute
+
+@[expose] public section
 
 /-! Literal positive short sections centralize the indicated signed long
 root line. The assertion uses the integer-root commutation theorem and

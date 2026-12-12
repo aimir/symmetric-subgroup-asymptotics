@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedAmbientHom
-import SymmetricSubgroupAsymptotics.CFSGRegularElementSylowPreimage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedAmbientHom
+public import SymmetricSubgroupAsymptotics.CFSGRegularElementSylowPreimage
+
+@[expose] public section
 
 /-! The literal fixed-positive preimage is a Sylow 2 subgroup of the
 original exceptional-fixed group, with soluble normalizer. The exact
@@ -7,6 +11,7 @@ pinned fixedSubgroup receives the same conclusions by its established
 equivalence. These are fixed-group assertions, before the derived/full
 centre quotient defining ReeF4 or Tits. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveSylow
@@ -27,8 +32,8 @@ theorem fixedPositiveSylow_coe (m : ℕ) :
   exact (fixedPositive_eq_preimage m).symm
 
 theorem fixed_positive_normalizer_soluble (m : ℕ) :
-    IsSolvable (Subgroup.normalizer (fixedPositive m : Set (originalModelFixed m))) := by
-  letI : IsSolvable (Subgroup.normalizer
+    Group.IsSolvable (Subgroup.normalizer (fixedPositive m : Set (originalModelFixed m))) := by
+  letI : Group.IsSolvable (Subgroup.normalizer
       ((ambientSylow (Field m) 2 : Subgroup (AmbientGroup (Field m))) :
         Set (AmbientGroup (Field m)))) := by
     rw [ambientSylow_coe]
@@ -53,17 +58,17 @@ theorem originalFixedPositiveSylow_coe (m : ℕ) :
   rfl
 
 theorem original_fixed_positive_normalizer_soluble (m : ℕ) :
-    IsSolvable (Subgroup.normalizer (originalFixedPositive m : Set
+    Group.IsSolvable (Subgroup.normalizer (originalFixedPositive m : Set
       (fixedSubgroup CartanMatrix.F₄ (Field m) CFSG.Models.reverseNode (originalExponent m)))) := by
   let M := Subgroup.normalizer (fixedPositive m : Set (originalModelFixed m))
-  letI : IsSolvable M := fixed_positive_normalizer_soluble m
+  letI : Group.IsSolvable M := fixed_positive_normalizer_soluble m
   let phi := (originalFixedEquiv m).toMonoidHom.subgroupComap M
   have hphi : Function.Injective phi := by
     intro x y he
     apply Subtype.ext
     apply (originalFixedEquiv m).injective
     exact congrArg (fun z : M=>z.val) he
-  have hsol : IsSolvable (M.comap (originalFixedEquiv m).toMonoidHom) :=
+  have hsol : Group.IsSolvable (M.comap (originalFixedEquiv m).toMonoidHom) :=
     solvable_of_solvable_injective (f:=phi) hphi
   have he := Subgroup.comap_normalizer_eq_of_surjective (fixedPositive m)
     (f:=(originalFixedEquiv m).toMonoidHom) (originalFixedEquiv m).surjective

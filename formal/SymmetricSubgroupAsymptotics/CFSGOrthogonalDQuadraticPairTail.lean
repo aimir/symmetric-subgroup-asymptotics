@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDPairTailMatrices
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailLinearExtension
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDPairTailMatrices
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailLinearExtension
+
+@[expose] public section
 
 /-! An actual quadratic isometry fixing the first hyperbolic pair is
 exactly a tail extension of an actual smaller quadratic isometry. The
 proof retains Q itself in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

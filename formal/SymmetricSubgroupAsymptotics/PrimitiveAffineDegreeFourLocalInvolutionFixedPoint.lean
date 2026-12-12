@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeFourNonzeroCore
 /-! Every actual degree-four component involution outside the literal
 translation kernel has an actual fixed fibre point. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer
@@ -17,7 +18,7 @@ theorem degreeFourLocalInvolutionFixedPoint
     ∃ x : block.Fibre, g • x = x := by
   classical
   by_contra h
-  have hgf : ∀ x : block.Fibre, g • x ≠ x := by simpa using h
+  have hgf : ∀ x : block.Fibre, g • x ≠ x := by simpa using! h
   letI : IsMulCommutative P.V := P.isMulCommutative (primitive block)
   have hV2 : ∀ v : P.V, v^2=1 := by
     intro v

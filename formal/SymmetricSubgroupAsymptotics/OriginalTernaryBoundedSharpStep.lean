@@ -12,6 +12,7 @@ tops4 and6 use actual mixed-characteristic exact-divisor capacities.
 There is no global MN/Tracey or supplied local capacity assumption. The
 sporadic witness is global and is not asserted to be a subquotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalTernaryBoundedSharpStep
 open OriginalBlockOrdinaryCompressionState TraceySharpHalfDegreeNumerics
@@ -51,7 +52,7 @@ private theorem top_rank_or_sporadic_counterexample (hCFSG : CFSG.CFSGClassifica
   · have hcard : Nat.card block.Top ≤ 6 := by
       have hh := Nat.card_le_card_of_injective
         (MulAction.toPermHom block.Top block.Points) MulAction.toPerm_injective
-      simpa only [Nat.card_perm,hthree,Nat.factorial_succ,Nat.factorial_zero] using hh
+      simpa only [Nat.card_perm,hthree,Nat.factorial_succ,Nat.factorial_zero] using! hh
     have htop : MarkedC4.genRank block.Top ≤ 2 := by
       by_contra hh
       have hg : 3 ≤ MarkedC4.genRank block.Top := by omega
@@ -68,11 +69,11 @@ theorem genRank_le_sharpFloor_or_sporadic_counterexample
     (hCFSG : CFSG.CFSGClassification) (hr : Nat.card block.Fibre = 3) (hsmall : n < 22) :
     MarkedC4.genRank J ≤ sharpFloor n ∨ Nonempty (PrimitiveSporadicCounterexample 8) := by
   have hproduct : 3*Nat.card block.Points = n := by
-    simpa only [hr,Nat.card_fin] using block.degree_product
+    simpa only [hr,Nat.card_fin] using! block.degree_product
   have ht2 := block.degrees_ge_two.2
   have ht7 : Nat.card block.Points ≤ 7 := by omega
   have hI : 2 ≤ Fintype.card block.Points := by
-    simpa only [Fintype.card_eq_nat_card] using ht2
+    simpa only [Fintype.card_eq_nat_card] using! ht2
   have horder := OriginalTernaryCoarseOrdinaryStep.component_card_dvd_six J block hr
   have hOmega : ArithmeticFunction.cardFactors (Nat.card block.Component) ≤ 2 :=
     (cardFactors_mono_of_dvd (Nat.card_pos (α := block.Component)).ne'
@@ -95,10 +96,10 @@ theorem genRank_le_sharpFloor_or_sporadic_counterexample
     have htopR : (MarkedC4.genRank block.Top : ℝ) ≤ 2 := by exact_mod_cast htopN
     have hg : MarkedC4.genRank J ≤ 5 := by exact_mod_cast (show (MarkedC4.genRank J : ℝ) ≤ 5 by linarith)
     have hn : n = 12 := by omega
-    exact hg.trans (by simpa only [hn] using TinyPrimeTopSharpFloorNumerics.five_le_sharpFloor_twelve)
+    exact hg.trans (by simpa only [hn] using! TinyPrimeTopSharpFloorNumerics.five_le_sharpFloor_twelve)
   by_cases ht6 : Nat.card block.Points = 6
   · have htF : Fintype.card block.Points = 6 := by
-      simpa only [Fintype.card_eq_nat_card] using ht6
+      simpa only [Fintype.card_eq_nat_card] using! ht6
     have hh := ActualWreathSixTopChiefOrdinaryBudget.genRank_le_four_add_top_of_card_dvd_six
       (initialState J block) block.base htF horder
     change MarkedC4.genRank J ≤ 4+MarkedC4.genRank block.Top at hh
@@ -108,7 +109,7 @@ theorem genRank_le_sharpFloor_or_sporadic_counterexample
       exact h
     have hg : MarkedC4.genRank J ≤ 7 := by omega
     have hn : n = 18 := by omega
-    exact hg.trans (by simpa only [hn] using seven_le_sharpFloor_eighteen)
+    exact hg.trans (by simpa only [hn] using! seven_le_sharpFloor_eighteen)
   have hcases : Nat.card block.Points = 2 ∨ Nat.card block.Points = 3 ∨
       Nat.card block.Points = 5 ∨ Nat.card block.Points = 7 := by omega
   have hprime : (Fintype.card block.Points).Prime := by
@@ -125,21 +126,21 @@ theorem genRank_le_sharpFloor_or_sporadic_counterexample
       exact hh
     have hg : MarkedC4.genRank J ≤ 3 := by omega
     have hn : n = 6 := by omega
-    exact hg.trans (by simpa only [hn] using three_le_sharpFloor_six)
+    exact hg.trans (by simpa only [hn] using! three_le_sharpFloor_six)
   · have htopN : MarkedC4.genRank block.Top ≤ 2 := by
       have hh := htop
       norm_num only [ht] at hh
       exact hh
     have hg : MarkedC4.genRank J ≤ 4 := by omega
     have hn : n = 9 := by omega
-    exact hg.trans (by simpa only [hn] using PrimitiveAffineNineOrdinaryGenerators.four_le_sharpFloor_nine)
+    exact hg.trans (by simpa only [hn] using! PrimitiveAffineNineOrdinaryGenerators.four_le_sharpFloor_nine)
   · have htopN : MarkedC4.genRank block.Top ≤ 2 := by
       have hh := htop
       norm_num only [ht] at hh
       exact hh
     have hg : MarkedC4.genRank J ≤ 4 := by omega
     have hn : n = 15 := by omega
-    exact hg.trans ((by decide : 4 ≤ 6).trans (by simpa only [hn] using
+    exact hg.trans ((by decide : 4 ≤ 6).trans (by simpa only [hn] using!
       TinyPrimeTopSharpFloorNumerics.six_le_sharpFloor_fifteen))
   · have htopN : MarkedC4.genRank block.Top ≤ 3 := by
       have hh := htop
@@ -147,7 +148,7 @@ theorem genRank_le_sharpFloor_or_sporadic_counterexample
       exact hh
     have hg : MarkedC4.genRank J ≤ 5 := by omega
     have hn : n = 21 := by omega
-    exact hg.trans ((by decide : 5 ≤ 8).trans (by simpa only [hn] using
+    exact hg.trans ((by decide : 5 ≤ 8).trans (by simpa only [hn] using!
       TinyPrimeTopSharpFloorNumerics.eight_le_sharpFloor_twenty_one))
 
 theorem exists_generating_finset_or_sporadic_counterexample

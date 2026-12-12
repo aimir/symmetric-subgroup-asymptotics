@@ -5,6 +5,7 @@ check give the actual coordinate of the original matrix-vector product.
 This is independent of all other rows and does not assert a vector period,
 whole matrix equation, array invertibility or named model identification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix BigOperators
 namespace SymmetricSubgroupAsymptotics.MatrixModelSelectedRowVectorReflection

@@ -12,6 +12,7 @@ or subgroup-order comparison is used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -133,11 +134,11 @@ theorem eq_top_of_fiber_top
   have hfirst (v : V) : (inl (v, 1) : Model φ) ∈ G := by
     have h := G.mul_mem (hdiag v) (hsecond v⁻¹)
     rw [← map_mul] at h
-    simpa only [Prod.mk_mul_mk, mul_one, mul_inv_cancel] using h
+    simpa only [Prod.mk_mul_mk, mul_one, mul_inv_cancel] using! h
   have htranslations (v : V × V) : (inl v : Model φ) ∈ G := by
     have h := G.mul_mem (hfirst v.1) (hsecond v.2)
     rw [← map_mul] at h
-    simpa only [Prod.mk_mul_mk, mul_one, one_mul, Prod.eta] using h
+    simpa only [Prod.mk_mul_mk, mul_one, one_mul, Prod.eta] using! h
   have hlinear (r : R) : (inr (r, 1) : Model φ) ∈ G := by
     obtain ⟨g, hg⟩ := hsurj (inr r)
     have hl : (underlying φ G g).left.1 = 1 :=
@@ -162,7 +163,7 @@ theorem eq_top_of_fiber_top
     · exact hlinear r
     · have h := G.mul_mem (hlinear r) hswap
       rw [← map_mul] at h
-      simpa only [Prod.mk_mul_mk, mul_one, one_mul] using h
+      simpa only [Prod.mk_mul_mk, mul_one, one_mul] using! h
   apply le_antisymm le_top
   intro g _
   rw [← inl_left_mul_inr_right g]

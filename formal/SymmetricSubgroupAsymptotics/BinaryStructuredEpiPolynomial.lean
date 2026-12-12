@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryStructuredEpimorphisms
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryStructuredEpimorphisms
+
+@[expose] public section
 
 /-! The explicit structured count in the polynomial-times-exponential form
 used by the carrier recurrence. Its positive constant depends only on the
 actual target. Both exponential coefficients are exact binary order logs.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

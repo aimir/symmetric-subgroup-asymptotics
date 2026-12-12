@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.ComplementCount
+module
+
+public import SymmetricSubgroupAsymptotics.ComplementCount
+
+@[expose] public section
 
 /-!
 # Rank decomposition of actual weighted binary subspaces

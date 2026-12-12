@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterUnipotentGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterUnipotentGeneration
+
+@[expose] public section
 
 /-! The actual fixed Bruhat cover reduces opposite-unipotent generation
 to the middle Weyl word and the middle torus words. The outer words are
 already proved members. The two middle membership hypotheses below are
 explicit remaining group-theory obligations, not classification inputs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

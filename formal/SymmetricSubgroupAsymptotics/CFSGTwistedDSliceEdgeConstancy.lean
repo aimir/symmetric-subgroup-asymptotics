@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNormalizedSliceImages
-import SymmetricSubgroupAsymptotics.CFSGQuadraticNonsingularPairCoupling
-import SymmetricSubgroupAsymptotics.CFSGQuadraticLocalDifferenceScalars
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNormalizedSliceImages
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticNonsingularPairCoupling
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticLocalDifferenceScalars
+
+@[expose] public section
 
 /-! One actual singular-difference edge in a nonzero norm slice forces
 the same normalized image tail. The actual local linear representative
 on the spanned singular plane and its fixed hyperbolic difference ray
 supply the scalar equation; independence couples the two coefficients. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDSliceEdgeConstancy

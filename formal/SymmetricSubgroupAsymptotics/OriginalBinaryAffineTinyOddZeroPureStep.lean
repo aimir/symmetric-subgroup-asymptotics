@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineTinyOddZeroNonpureStep
-import SymmetricSubgroupAsymptotics.TinyComplementLowerPureCeiling
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineTinyOddZeroNonpureStep
+public import SymmetricSubgroupAsymptotics.TinyComplementLowerPureCeiling
+
+@[expose] public section
 
 /-! The pure-top partners of the uniform lower-dimensional zero-matching
 intervals. Same-order GL coefficients and the literal primary top are
 used directly, with no stronger smaller-action or permutation input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineTinyOddZeroPureStep
 open OriginalAffineBlockCharacteristicHead OriginalBinaryAffineExactChooseDivisorCost
@@ -54,7 +59,7 @@ theorem genRank_le_ceiling_of_pure_odd (hp : P.p = 2)
     have hz : matchingMultiplicity (translationDimension J block P) q = 0 := hmZero
     have hhr : (MarkedC4.genRank J : ℝ) ≤
         (totalMultiplicity d : ℝ)*(t : ℝ)/(q : ℝ)^a+MarkedC4.genRank block.Top := by
-      simpa only [twoDivisorCost,hz,Nat.cast_zero,Nat.cast_one,pow_one,one_div_one,zero_mul,zero_add,sub_zero] using hh
+      simpa only [twoDivisorCost,hz,Nat.cast_zero,Nat.cast_one,pow_one,one_div_one,zero_mul,zero_add,sub_zero] using! hh
     have hqpow : (q : ℝ)^a = (t : ℝ) := by
       exact_mod_cast (show q^a = t from hpure'.symm)
     rw [hqpow] at hhr
@@ -64,11 +69,11 @@ theorem genRank_le_ceiling_of_pure_odd (hp : P.p = 2)
     rw [hreduce] at hhr
     exact_mod_cast hhr
   have htopNat : MarkedC4.genRank block.Top ≤ traceyPermutationGeneratorCeiling t := by
-    simpa only [t,Fintype.card_eq_nat_card] using htop
+    simpa only [t,Fintype.card_eq_nat_card] using! htop
   have hn : n = 2^d*t := by
     calc
       n = Nat.card block.Fibre*Nat.card block.Points := by
-        simpa only [Nat.card_fin] using block.degree_product.symm
+        simpa only [Nat.card_fin] using! block.degree_product.symm
       _ = 2^d*t := by
         rw [fibre_card_eq_prime_pow_dimension J block P,hp]
         simp only [d,t,Fintype.card_eq_nat_card]
@@ -78,13 +83,13 @@ theorem genRank_le_ceiling_of_pure_odd (hp : P.p = 2)
   · have hscalar := TinyComplementLowerPureCeiling.one_add_ceiling_le_double t
       (by omega) (show t ≤ 9 from hpure'.trans_le hM9)
     have hsmall : MarkedC4.genRank J ≤ 1+traceyPermutationGeneratorCeiling t := by
-      simpa only [hdEq,BinaryGeneralLinearSmallExactMultiplicities.smallTotal] using hsource
-    have hn' : n = 2*t := by simpa only [hdEq,pow_one] using hn
+      simpa only [hdEq,BinaryGeneralLinearSmallExactMultiplicities.smallTotal] using! hsource
+    have hn' : n = 2*t := by simpa only [hdEq,pow_one] using! hn
     exact (hsmall.trans hscalar).trans_eq (congrArg traceyPermutationGeneratorCeiling hn').symm
   · have hM : M = 5 := hregime'.resolve_left (by omega)
     have ht5 : t = 5 := hpure'.trans hM
     have hsmall : MarkedC4.genRank J ≤ 4+traceyPermutationGeneratorCeiling 5 := by
-      simpa only [hdEq,ht5,BinaryGeneralLinearSmallExactMultiplicities.smallTotal] using hsource
+      simpa only [hdEq,ht5,BinaryGeneralLinearSmallExactMultiplicities.smallTotal] using! hsource
     have hn20 : n = 20 := by rw [hdEq,ht5] at hn; norm_num at hn; exact hn
     exact (hsmall.trans TinyComplementLowerPureCeiling.four_add_ceiling_five_le).trans_eq
       (congrArg traceyPermutationGeneratorCeiling hn20).symm
@@ -95,7 +100,7 @@ theorem genRank_le_ceiling_of_pure_odd (hp : P.p = 2)
         (by decide) (by decide) (by decide) (by decide) (by decide)
     have hsmall : MarkedC4.genRank J ≤ 12 := by
       have hh : MarkedC4.genRank J ≤ 8+traceyPermutationGeneratorCeiling 5 := by
-        simpa only [hdEq,ht5,BinaryGeneralLinearSmallExactMultiplicities.smallTotal] using hsource
+        simpa only [hdEq,ht5,BinaryGeneralLinearSmallExactMultiplicities.smallTotal] using! hsource
       omega
     have htarget : 12 ≤ traceyPermutationGeneratorCeiling 40 :=
       IntegerLogSquareRootCeilingCertificate.le_ceil_of_square 40 1 6 12

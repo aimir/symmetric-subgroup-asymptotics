@@ -26,7 +26,7 @@ theorem characteristic_small_multiple (hdiv : p ∣ H.index) (hsmall : H.index <
   obtain ⟨j,hj,hval,hs⟩ := inducedMackeySylow_indices H p P
   have hval1 : 1 ≤ H.index.factorization p :=
     ((Fact.out : p.Prime).pow_dvd_iff_le_factorization H.index_ne_zero_of_finite).mp
-      (by simpa only [pow_one] using hdiv)
+      (by simpa only [pow_one] using! hdiv)
   have hje (z) : j z = 1 := by
     have hlo : 1 ≤ j z := hval1.trans (hval z)
     have hpow : p^j z ≤ H.index := by
@@ -42,7 +42,7 @@ theorem characteristic_small_multiple (hdiv : p ∣ H.index) (hsmall : H.index <
     rw [hje,InducedMinimumPrimeIndexCapacity.primeGrid_one_width p (Fact.out : p.Prime).pos,
       pow_one,Nat.cast_one]
     exact le_of_eq (by field_simp [hp0]))
-  simpa only [mul_one_div] using hh
+  simpa only [mul_one_div] using! hh
 
 theorem small_multiple_prime (q : ℕ) (hq : q.Prime)
     (hdiv : q ∣ H.index) (hsmall : H.index < q^2) :
@@ -52,8 +52,8 @@ theorem small_multiple_prime (q : ℕ) (hq : q.Prime)
   · subst q
     exact characteristic_small_multiple H rho hdiv hsmall
   · have hh := InducedMinimumUniformCapacity.primeTo H rho q 1 hq hqp
-      (by simpa only [pow_one] using hdiv)
-    simpa only [pow_one] using hh
+      (by simpa only [pow_one] using! hdiv)
+    simpa only [pow_one] using! hh
 
 theorem six_index (hindex : H.index = 6) :
     InducedMinimumUniformCapacity.capacity H rho ≤ 2*Module.finrank (ZMod p) V := by

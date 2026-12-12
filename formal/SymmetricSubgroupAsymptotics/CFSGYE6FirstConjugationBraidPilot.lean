@@ -1,7 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGYE6SelectedWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGYE6SelectedWords
+
+@[expose] public section
 
 /-! ONE selected literal E6 braid trace. No root-image inference. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGYE6FirstConjugationBraidPilot

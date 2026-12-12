@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6A2CanonicalAction
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckAdjacentWeylConjugacy
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalColumns
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalTransport
-import SymmetricSubgroupAsymptotics.CFSGQuadraticWeylDerivedRoot
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6A2CanonicalAction
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckAdjacentWeylConjugacy
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalColumns
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalTransport
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticWeylDerivedRoot
+
+@[expose] public section
 
 /-! Explicit actual commutators in the DERIVED pinned fixed subgroup.
 When 2 is nonzero their original E6 image is the fixed long root at 1.
 Characteristic two is intentionally not covered by this calculation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -44,7 +49,7 @@ private theorem adjacent_rational_sign (neg : Bool) :
       (E6Base.support⊕Roots CartanMatrix.E₆) ℚ)^2*fieldRoot E6Data ℚ neg 3=
     -(fieldRoot E6Data ℚ neg 3*(canonicalWeyl E6Data ℚ 1 : Matrix
       (E6Base.support⊕Roots CartanMatrix.E₆) (E6Base.support⊕Roots CartanMatrix.E₆) ℚ)^2) := by
-  simpa only [E6Data,canonicalWeyl_transportSource,fieldRoot_transportSource] using
+  simpa only [E6Data,canonicalWeyl_transportSource,fieldRoot_transportSource] using!
     CFSGNormTwoGeckAdjacentWeylConjugacy.rational_adjacent_sign CartanMatrix.E₆
       CartanMatrix.E₆_transpose E6_positive_definite E6Base E6Index 1 3 adjacent_pairing neg
 
@@ -59,7 +64,7 @@ theorem natural_derived_root_word (q : CFSG.PrimePower) (h2 : (2:q.Extension 2)�
   have hp : -(2*halfParameter q)=1 := by
     dsimp only [halfParameter]
     field_simp [h2]
-  simpa only [hp] using hh
+  simpa only [hp] using! hh
 
 theorem derivedRoot_image (q : CFSG.PrimePower) (h2 : (2:q.Extension 2)≠0) (neg : Bool) :
     derivedImageAction q (derivedRootLift q neg)=imageAction q (root q neg 1 1 (one_fixed q)) := by

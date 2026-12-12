@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.ActualWreathChiefWeightedPrimeBudget
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathChiefWeightedPrimeBudget
+
+@[expose] public section
 
 /-! Separate the actual exponent of one characteristic from all other
 prime multiplicities in the SAME local order. No independent order
 charges or simple-generation assumption is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.PrimeMultiplicityTwoRateBound
@@ -54,7 +59,7 @@ theorem weightedOrder_le_two_rates (weight : ℕ → ℝ) (M q : ℕ)
   intro p _
   apply mul_le_mul_of_nonneg_left _ (show (0 : ℝ) ≤ M.factorization p by positivity)
   by_cases hp : p = q
-  · simpa only [hp,if_pos rfl] using hprimary
-  · simpa only [if_neg hp] using hother p hp
+  · simpa only [hp,if_pos rfl] using! hprimary
+  · simpa only [if_neg hp] using! hother p hp
 
 end SymmetricSubgroupAsymptotics.PrimeMultiplicityTwoRateBound

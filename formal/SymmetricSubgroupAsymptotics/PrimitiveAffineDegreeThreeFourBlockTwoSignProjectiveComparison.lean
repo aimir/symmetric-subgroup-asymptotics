@@ -20,6 +20,7 @@ the recursive theorem in the subsequent top-recognition layer.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -116,7 +117,7 @@ private theorem degreeThreeFourBlockTwoSign_projectiveD8AfterCentralAxis_ker
   constructor
   · intro hz
     apply topEquiv.injective
-    simpa only [map_one] using hz
+    simpa only [map_one] using! hz
   · intro hz
     rw [hz, map_one]
 
@@ -193,7 +194,7 @@ noncomputable def degreeThreeFourBlockTwoSign_firstCentralD8ProductComparison
     block P hr hs hcomponent hbinary htwo topEquiv
   apply D.prodC2 1
   intro b J
-  simpa only [Nat.cast_one, one_mul] using
+  simpa only [Nat.cast_one, one_mul] using!
     completeQuotientWeight_le_of_surjective
       DegreeThreeFourBlockTwoSignComparator.qStarToD8C2C2
       DegreeThreeFourBlockTwoSignComparator.qStarToD8C2C2_surjective J
@@ -232,7 +233,7 @@ noncomputable def degreeThreeFourBlockTwoSign_signedQuotientD8Comparison
       product_complete_bound := Dprod.completeQuotientWeight_le }
   · intro z hz x
     have hzC : z ∈ S.C := by
-      simpa only [QuotientGroup.ker_mk'] using hz
+      simpa only [QuotientGroup.ker_mk'] using! hz
     exact (Subgroup.mem_center_iff.mp (S.C_le_center hzC) x).symm
   · rw [QuotientGroup.ker_mk', S.C_card]
 

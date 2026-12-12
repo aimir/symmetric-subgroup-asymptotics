@@ -1,4 +1,8 @@
-import Mathlib.FieldTheory.Finite.GaloisField
+module
+
+public import Mathlib.FieldTheory.Finite.GaloisField
+
+@[expose] public section
 
 namespace CFSG
 

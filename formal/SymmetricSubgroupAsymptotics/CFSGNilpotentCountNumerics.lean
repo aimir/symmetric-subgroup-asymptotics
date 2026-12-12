@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.CFSGOddNilpotentCountNumerics
 quadratic coefficient as its two coordinates. All error terms here are
 explicit fixed-cutoff multiples of `b log₂(b+2)`. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical BigOperators
 
@@ -75,7 +78,7 @@ theorem nilpotent_card_le_of_one_lt (C b : ℕ) (hC : 1 < C) (hb : 1 ≤ b) :
   have hbR : (1 : ℝ) ≤ b := by exact_mod_cast hb
   have hp := power_le_budget (b + 1) 2 b (by omega)
   have hp₀ : (b + 1 : ℝ) ^ 2 ≤ (2 : ℝ) ^ (2 * degreeLog b) := by
-    simpa only [Nat.cast_add, Nat.cast_one, Nat.cast_ofNat] using hp
+    simpa only [Nat.cast_add, Nat.cast_one, Nat.cast_ofNat] using! hp
   have hp' : (b + 1 : ℝ) ^ 2 ≤ (2 : ℝ) ^ (2 * (b : ℝ) * degreeLog b) := by
     apply hp₀.trans
     apply Real.rpow_le_rpow_of_exponent_le (by norm_num)
@@ -83,7 +86,7 @@ theorem nilpotent_card_le_of_one_lt (C b : ℕ) (hC : 1 < C) (hb : 1 ≤ b) :
   have hl := power_le_budget (b + 1) (3 * b) b (by omega)
   have hlabels : (b + 1 : ℝ) ^ (3 * b) ≤
       (2 : ℝ) ^ (3 * (b : ℝ) * degreeLog b) := by
-    simpa only [Nat.cast_mul, Nat.cast_ofNat, Nat.cast_add, Nat.cast_one] using hl
+    simpa only [Nat.cast_mul, Nat.cast_ofNat, Nat.cast_add, Nat.cast_one] using! hl
   have hc : (Nat.card (OrbitCutoffFamilies.NilpotentFamily C b) : ℝ) ≤
       (b + 1 : ℝ) ^ (3 * b) *
         (∑ z : PhysicalOddConvolution.degrees b,
@@ -113,7 +116,7 @@ theorem bounded_nilpotent_card : ∀ C : ℕ, ∃ A : ℝ, 0 ≤ A ∧ ∀ b : �
   intro b
   by_cases hb : b = 0
   · subst b
-    simpa using zero_family_card_le_one (fun G => Group.IsNilpotent G ∧
+    simpa using! zero_family_card_le_one (fun G => Group.IsNilpotent G ∧
       OrbitCutoffFamilies.OrbitCutoff C G)
   · have hi : Function.Injective (cutoffEnlargement C b) := by
       intro G H h

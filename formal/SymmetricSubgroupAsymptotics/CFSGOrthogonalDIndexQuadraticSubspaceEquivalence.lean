@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspaceTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspaceTransport
+
+@[expose] public section
 
 /-! Reversible order transport of actual Q-zero submodules from the
 literal singular point/plane incidence maps. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspacePoints
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
@@ -12,7 +17,7 @@ variable (Q : QuadraticForm K V) (f : Points Q ≃ Points Q) (l : Planes Q ≃ P
 include hinc in
 theorem inverse_incidence : ∀ P L, (f.symm P).val ≤ (l.symm L).val ↔ P.val ≤ L.val := by
   intro P L
-  simpa only [f.apply_symm_apply, l.apply_symm_apply] using (hinc (f.symm P) (l.symm L)).symm
+  simpa only [f.apply_symm_apply, l.apply_symm_apply] using! (hinc (f.symm P) (l.symm L)).symm
 
 theorem imageSubspace_left_inverse : Function.LeftInverse
     (imageSubspace Q f.symm l.symm (inverse_incidence Q f l hinc))

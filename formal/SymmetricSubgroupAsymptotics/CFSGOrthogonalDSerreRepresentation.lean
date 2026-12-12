@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreCartanAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreEF
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerrePowers
-import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRepresentation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreCartanAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreEF
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerrePowers
+public import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRepresentation
+
+@[expose] public section
 
 /-! A genuine representation of the original rational D Serre quotient
 on the literal 2r natural matrices. No faithfulness is presumed. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreMatrices
 
 theorem HE (R : Type*) [CommRing R] (r : ℕ) (hr : 4≤r) (i j : Fin r) :

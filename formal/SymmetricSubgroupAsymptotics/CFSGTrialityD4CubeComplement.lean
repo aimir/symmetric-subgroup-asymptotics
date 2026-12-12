@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4MiddleCube
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4MiddleCube
+
+@[expose] public section
 
 /-! Complementary vertices of the actual middle D4 cube. Only opposite
 vertices add to the highest root; this is the eight-coordinate geometry
 behind the radical's alternating commutator pairing. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityD4CubeComplement

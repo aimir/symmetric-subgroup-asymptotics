@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormDiagonalResidual
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormKernelPositiveScalars
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormDiagonalResidual
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormKernelPositiveScalars
+
+@[expose] public section
 
 /-! Faithfulness of the actual norm26 action of the literal folded F4
 matrix group in characteristic two. The kernel is first proved diagonal;
 fixed norm coordinates and six actual commuting simple units kill the
 remaining diagonal entries by the checked 26-edge forest. No ordinary
 F4 simplicity or original-source correspondence is used. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

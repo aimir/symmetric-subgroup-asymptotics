@@ -10,6 +10,7 @@ cells never need an ambient small-action classification.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -114,7 +115,7 @@ private theorem cyclic_budget_eighteen :
   have hgamma0 : 0 ≤ Real.logb 2 3 / 3 :=
     div_nonneg (Real.logb_nonneg (by norm_num) (by norm_num)) (by norm_num)
   unfold fixedTargetCompositionGamma
-  simpa [mul_comm] using mul_le_mul_of_nonneg_left hfloorR hgamma0
+  simpa [mul_comm] using! mul_le_mul_of_nonneg_left hfloorR hgamma0
 
 noncomputable def of_degreeThree_threeBlocks_cyclic
     (hr : Nat.card block.Fibre = 3)
@@ -127,7 +128,7 @@ noncomputable def of_degreeThree_threeBlocks_cyclic
     hTraceyPerm block P 3 1 3 (by norm_num) (by norm_num) hs (by norm_num)
       hcomponent
   rw [cyclic_budget_three]
-  have hw : w = 9 := by simpa only [hr, hs] using width_eq block
+  have hw : w = 9 := by simpa only [hr, hs] using! width_eq block
   have hgamma := fixedTargetCompositionGamma_lt_seventeen_thirtyTwo.le
   rw [hs]
   norm_num [hw, preE7CharacterRho, evenWidth, halfDegree] at hgamma ⊢
@@ -144,7 +145,7 @@ noncomputable def of_degreeThree_fourBlocks_cyclic
     hTraceyPerm block P 2 2 3 (by norm_num) (by norm_num) hs (by norm_num)
       hcomponent
   rw [cyclic_budget_four]
-  have hw : w = 12 := by simpa only [hr, hs] using width_eq block
+  have hw : w = 12 := by simpa only [hr, hs] using! width_eq block
   have hgamma := fixedTargetCompositionGamma_lt_seventeen_thirtyTwo.le
   rw [hs]
   norm_num [hw, preE7CharacterRho, evenWidth, halfDegree] at hgamma ⊢
@@ -161,7 +162,7 @@ noncomputable def of_degreeThree_twelveBlocks_cyclic
     hTraceyPerm block P 2 2 3 (by norm_num) (by norm_num)
       (by rw [hs]; norm_num) (by rw [hs]; norm_num) (by norm_num) hcomponent
   rw [hs, cyclic_budget_twelve]
-  have hw : w = 36 := by simpa only [hr, hs] using width_eq block
+  have hw : w = 36 := by simpa only [hr, hs] using! width_eq block
   have hgamma := fixedTargetCompositionGamma_lt_seventeen_thirtyTwo.le
   norm_num [hw, preE7CharacterRho, evenWidth, halfDegree] at hgamma ⊢
   linarith
@@ -176,7 +177,7 @@ noncomputable def of_degreeThree_eighteenBlocks_cyclic
   apply of_integralTraceyPrimary hTraceyHalf hTraceyLog hTraceyRefined
     hTraceyPerm block P 3 2 3 (by norm_num) (by norm_num)
       (by rw [hs]; norm_num) (by rw [hs]; norm_num) (by norm_num) hcomponent
-  have hw : w = 54 := by simpa only [hr, hs] using width_eq block
+  have hw : w = 54 := by simpa only [hr, hs] using! width_eq block
   have hgamma := fixedTargetCompositionGamma_lt_seventeen_thirtyTwo.le
   have hbudget := cyclic_budget_eighteen
   rw [hs]

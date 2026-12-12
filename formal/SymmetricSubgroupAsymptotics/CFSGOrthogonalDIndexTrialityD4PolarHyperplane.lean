@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularComponents
-import Mathlib.LinearAlgebra.Dual.Lemmas
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularComponents
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+
+@[expose] public section
 
 /-! A vector outside a self-orthogonal space cuts out a genuine
 codimension-one polar hyperplane, in every characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4PolarHyperplane

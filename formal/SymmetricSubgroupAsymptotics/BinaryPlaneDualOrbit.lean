@@ -14,6 +14,7 @@ ternary core.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -166,7 +167,7 @@ theorem binaryPlane_dual_nonzero_transitive_of_three_source
   obtain ⟨c, hc⟩ :=
     binaryPlane_dual_nonzero_transitive (rho.comp f) hC hdim hfaith x y
   refine ⟨f c, ?_⟩
-  simpa only [Representation.dual_apply, MonoidHom.comp_apply, map_inv] using hc
+  simpa only [Representation.dual_apply, MonoidHom.comp_apply, map_inv] using! hc
 
 /-- The literal Tracey coefficient is one once its acting subgroup contains
 a faithful order-three source on the binary plane. -/
@@ -187,7 +188,7 @@ theorem traceyLocalDualOrbitCount_eq_one_of_three_source
   let L := traceyPrimeToCoreSubgroup i N P
   let sigma : Representation (ZMod 2) L V := rho.comp L.subtype
   have htrans := binaryPlane_dual_nonzero_transitive_of_three_source
-    sigma f hC hdim (by simpa only [sigma, L, MonoidHom.comp_assoc] using hfaith)
+    sigma f hC hdim (by simpa only [sigma, L, MonoidHom.comp_assoc] using! hfaith)
   have hX : Nonempty {v : Module.Dual (ZMod 2) V // v ≠ 0} := by
     letI : Finite V := Module.finite_of_finite (ZMod 2)
     letI : Finite (Module.Dual (ZMod 2) V) :=
@@ -236,7 +237,7 @@ theorem binaryPlane_dual_nonzero_transitive_of_surjective_three_quotient
   obtain ⟨g, rfl⟩ := hf c
   refine ⟨g, ?_⟩
   simpa only [hfactor, Representation.dual_apply,
-    MonoidHom.comp_apply, map_inv] using hc
+    MonoidHom.comp_apply, map_inv] using! hc
 
 /-- Quotient form of the local Tracey coefficient.  The acting subgroup
 may be much larger than order three; all that is used is its actual
@@ -263,7 +264,7 @@ theorem traceyLocalDualOrbitCount_eq_one_of_surjective_three_quotient
   have htrans :=
     binaryPlane_dual_nonzero_transitive_of_surjective_three_quotient
       sigma rhoL f hf hC hdim hsigma (by
-        simpa only [rhoL, L] using hfactor)
+        simpa only [rhoL, L] using! hfactor)
   have hX : Nonempty {v : Module.Dual (ZMod 2) V // v ≠ 0} := by
     letI : Finite V := Module.finite_of_finite (ZMod 2)
     letI : Finite (Module.Dual (ZMod 2) V) :=

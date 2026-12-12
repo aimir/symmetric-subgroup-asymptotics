@@ -1,6 +1,10 @@
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Int.Cast.Lemmas
-import Mathlib.Algebra.Group.TypeTags.Hom
+module
+
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.Int.Cast.Lemmas
+public import Mathlib.Algebra.Group.TypeTags.Hom
+
+@[expose] public section
 
 /-! The actual cyclic homomorphism supplied by a cube-one group element.
 The construction factors integer powers through ZMod, rather than
@@ -10,7 +14,7 @@ set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.TernaryCubePowerHom
 variable {G : Type*} [Group G]
 
-private def integerPowers (x : G) : ℤ →+ Additive G where
+def integerPowers (x : G) : ℤ →+ Additive G where
   toFun n := Additive.ofMul (x^n)
   map_zero' := by change x^(0:ℤ)=1; exact zpow_zero x
   map_add' m n := by change x^(m+n)=x^m*x^n; exact zpow_add x m n

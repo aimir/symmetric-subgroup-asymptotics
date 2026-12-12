@@ -6,6 +6,8 @@ Its actual coprime factor degrees multiply to the original degree, so the
 prime bound sqrt(3)^degree survives without a supplied product model. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -49,7 +51,7 @@ theorem log_order_le
     have hOcop : Nat.Coprime (Nat.card O) p := CFSGNilpotentPrimeFactors.rest_card_coprime p G
     have hP1 : Nat.card P≠1 := by
       intro h1
-      have hd : p ∣ Nat.card O := by simpa only [hecard,h1,one_mul] using hpdvd
+      have hd : p ∣ Nat.card O := by simpa only [hecard,h1,one_mul] using! hpdvd
       exact (hp.coprime_iff_not_dvd.mp hOcop.symm) hd
     by_cases hO1 : Nat.card O=1
     · obtain ⟨k,hk⟩ := hPp.exists_card_eq
@@ -84,7 +86,7 @@ theorem log_order_le
         obtain ⟨g,hg⟩ := MulAction.exists_smul_eq G x y
         refine ⟨e g,?_⟩
         change e.symm (e g) • x=y
-        simpa only [e.symm_apply_apply] using hg
+        simpa only [e.symm_apply_apply] using! hg
       let x : X := Classical.arbitrary X
       let A := CFSGCoprimeTransitiveFactorActions.LeftFiber (P := P) (O := O) x
       let B := CFSGCoprimeTransitiveFactorActions.RightFiber (P := P) (O := O) x

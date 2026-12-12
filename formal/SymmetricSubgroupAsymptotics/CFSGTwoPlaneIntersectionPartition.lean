@@ -1,10 +1,15 @@
-import Mathlib.LinearAlgebra.Dimension.RankNullity
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.LinearAlgebra.Dimension.RankNullity
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Distinct two-dimensional submodules either are disjoint or meet
 in one dimension. This elementary partition uses the same submodules. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwoPlaneIntersectionPartition
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]

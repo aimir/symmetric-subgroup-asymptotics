@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailSource
-import SymmetricSubgroupAsymptotics.BinaryRankWeightedTail
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailSource
+public import SymmetricSubgroupAsymptotics.BinaryRankWeightedTail
+
+@[expose] public section
 
 /-!
 # B6: the summed-source rank-tail certificate
@@ -28,6 +32,7 @@ bundle, or tail hypothesis is used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

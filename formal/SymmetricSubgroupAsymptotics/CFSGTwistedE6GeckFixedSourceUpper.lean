@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPositiveCoordinateLifts
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPositiveCoordinateLifts
+
+@[expose] public section
 
 /-! The actual upper elements represented by ORIGINAL fixed-source
 actions form a subgroup. Every such element is genuinely twist fixed;

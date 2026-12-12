@@ -11,6 +11,7 @@ fixed-point evaluation detect every element modulo that same subgroup.
 A quotient killing the subgroup therefore costs cyclic-Aut rank1 plus
 the rank of the actual fixed-point action image. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -27,7 +28,7 @@ private theorem preserves_fixed (P : Subgroup G) (u : Normalizer P) (x : Fixed (
   intro p
   have hp : u.val⁻¹*p.val*u.val ∈ P := by
     have hh := ((u⁻¹).property p.val).mp p.property
-    simpa only [InvMemClass.coe_inv,inv_inv] using hh
+    simpa only [InvMemClass.coe_inv,inv_inv] using! hh
   let t : P := ⟨u.val⁻¹*p.val*u.val,hp⟩
   have he : p.val*u.val=u.val*t.val := by dsimp only [t]; group
   change p.val • (u.val • x.val)=u.val • x.val

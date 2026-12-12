@@ -9,6 +9,7 @@ actual coset action. The full fixed-positive Sylow supplies the modulo8
 orbit condition and the actual normalizer quotient49 supplies its fixed
 point divisor. No centre-triviality or simplicity assumption is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightSylowIndexObstruction
@@ -43,9 +44,9 @@ theorem index_ne_oneOhNine (K : Subgroup (CFSG.Models.ReeF4 1)) : K.index≠109 
           (P : Subgroup (originalModelFixed 1)) := by
     intro g hg
     have hproper : positiveIntersection 1 g≠fixedPositive 1 := by
-      simpa only [positiveIntersection,hP,hconj] using hg
+      simpa only [positiveIntersection,hP,hconj] using! hg
     have hh := field_dvd_proper_intersection_index 1 g hproper
-    simpa only [positiveIntersection,hP,hconj,Nat.reduceMul,Nat.reduceAdd,Nat.reducePow] using hh
+    simpa only [positiveIntersection,hP,hconj,Nat.reduceMul,Nat.reduceAdd,Nat.reducePow] using! hh
   have hnormalizer : (P : Subgroup (originalModelFixed 1)).relIndex
       (Subgroup.normalizer (P : Set (originalModelFixed 1)))=49 := by
     change (P : Subgroup (originalModelFixed 1)).relIndex

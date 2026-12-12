@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.MarkedC4RDTExcessStructure
 whole degree32 source, even if its displayed excessive normal is proper.
 The full original abelianization is then elementary by its order budget. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankFixedPairFrame
-import SymmetricSubgroupAsymptotics.CFSGHyperbolicTailDisjoint
-import SymmetricSubgroupAsymptotics.CFSGTwistedDMaximalSpaceOrbit
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankFixedPairFrame
+public import SymmetricSubgroupAsymptotics.CFSGHyperbolicTailDisjoint
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDMaximalSpaceOrbit
+
+@[expose] public section
 
 /-! The exact same-form tail of an opposed pair remains opposed.
 Positive and negative first axes are explicit; subtracting their head
 components proves disjointness, and rank-nullity proves the second
 space also loses exactly one dimension. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDOpposedTail
@@ -139,6 +144,6 @@ theorem disjoint_tails (n : ℕ) (q : CFSG.PrimePower)
       rintro x ⟨v, hv, rfl⟩
       exact positiveHead_zero n q R hR hf v hv)
   have hcomp : CFSGHyperbolicTailDisjoint.tailMap.comp e.toLinearMap = tailLinear n q := rfl
-  simpa only [← Submodule.map_comp, hcomp] using ht
+  simpa only [← Submodule.map_comp, hcomp] using! ht
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedDOpposedTail

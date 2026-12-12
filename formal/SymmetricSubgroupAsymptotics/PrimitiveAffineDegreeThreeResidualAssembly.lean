@@ -20,6 +20,7 @@ construction boundaries to be instantiated by the adjacent checked files.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -86,7 +87,7 @@ noncomputable def degreeThreeResidualSource_of_endpoints
   | degreeThree hr' hs =>
       rcases hs with hs2 | hs3 | hs4 | hs6 | hs8 | hs12 | hs18
       · have hw6 : w = 6 := by
-          simpa only [hr, hs2] using width_eq block
+          simpa only [hr, hs2] using! width_eq block
         subst w
         exact ⟨degreeSixSource_of_publishedClassification hKP classification
           U basePoint block P hr hs2⟩

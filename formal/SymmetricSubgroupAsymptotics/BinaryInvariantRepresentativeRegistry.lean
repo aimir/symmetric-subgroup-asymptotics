@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryInvariantRegistry
 cyclic orbit-space. Point-to-representative equalities are proved once;
 local joins then need only the retained cyclic representatives. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

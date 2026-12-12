@@ -3,6 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Base
 
 /-! A common cold exponent for the three independent top-cost branches. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.PairedEightTopCostNumerics
 
 theorem ordinary_le : Real.logb 2 5/3 ≤ (7/9 : ℝ) := by

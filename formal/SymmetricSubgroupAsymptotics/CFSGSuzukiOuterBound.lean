@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiModelTorusCard
-import SymmetricSubgroupAsymptotics.CFSGOuterCardinalityAlignment
-import SymmetricSubgroupAsymptotics.CFSGSuzukiIndexNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiModelTorusCard
+public import SymmetricSubgroupAsymptotics.CFSGOuterCardinalityAlignment
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiIndexNumerics
+
+@[expose] public section
 
 /-! Outer automorphisms of the literal Suzuki model. Inner alignment
 preserves the actual opposite pair, its faithful U restriction lies in
 the proved intrinsic torus normalizer, and the actual inner torus q-1
 factor cancels. No abstract Suzuki automorphism classification is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSuzukiOuterBound

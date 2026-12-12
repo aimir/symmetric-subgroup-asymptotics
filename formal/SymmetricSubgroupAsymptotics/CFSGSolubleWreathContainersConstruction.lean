@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.CFSGSolubleWreathContainersStepCover
 uniform counting bound. The induction records whole-point relabellings;
 every covered source is contained as its original labelled subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGSolubleWreathContainers
@@ -38,7 +41,7 @@ theorem boundedTransitiveCover_exists (n : ℕ) :
           covers := fun _ _ _ => ⟨(), le_top⟩ }
       refine ⟨E, ?_⟩
       change Nat.card Unit ≤ 2 ^ containerBudget n
-      simpa only [Nat.card_eq_fintype_card, Fintype.card_unique] using
+      simpa only [Nat.card_eq_fintype_card, Fintype.card_unique] using!
         (Nat.one_le_two_pow : 1 ≤ 2 ^ containerBudget n)
 
 def transitiveCover (n : ℕ) : TransitiveSolubleContainerCover n :=

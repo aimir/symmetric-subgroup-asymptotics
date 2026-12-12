@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootSubgroupCommute
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootSubgroupCommute
+
+@[expose] public section
 
 /-! A Weyl-conjugated positive simple parameter commutes with another
 positive simple parameter when their actual lattice pairing is zero or
 one. Every matrix expression uses one and the same realization datum. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordRootCommute

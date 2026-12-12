@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOriginalGeneration
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNormalizerMatrices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOriginalGeneration
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNormalizerMatrices
+
+@[expose] public section
 
 /-! The actual determinant-one defining-fixed matrices cover the
 original fixed source's derived group. Central elements of that derived

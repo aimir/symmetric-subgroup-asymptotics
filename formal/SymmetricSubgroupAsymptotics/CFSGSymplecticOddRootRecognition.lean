@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentSylow
-import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentHighestRoot
-import SymmetricSubgroupAsymptotics.CFSGSylowCenterConjugacy
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentSylow
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentHighestRoot
+public import SymmetricSubgroupAsymptotics.CFSGSylowCenterConjugacy
+
+@[expose] public section
 
 /-! In characteristic different from two, the natural long-root
 elements of the SAME elementary C group are intrinsically the union
 of its defining-characteristic Sylow centres. This proves actual
 automorphism invariance, without assuming a root-recognition theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticOddRootRecognition

@@ -7,6 +7,9 @@ actual inner powers of the product23-cycle. The normalized point fibre
 remains explicit; no finite capacity or automorphism-extension premise
 is assumed. The original representation is the checked faithful action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -36,7 +39,7 @@ theorem product_zpow_transitive (p q : Fin 23) :
     exact Finset.mem_univ r
   obtain ⟨k,hk⟩ := hcycle.exists_zpow_eq (hmove p) (hmove q)
   refine ⟨k,?_⟩
-  simpa only [map_zpow] using hk
+  simpa only [map_zpow] using! hk
 
 theorem image_fixed_card_ge_three [Finite Model] [IsSimpleGroup Model]
     (hnon : ¬IsMulCommutative Model) (f : fixedAutomorphisms product) :
@@ -60,7 +63,7 @@ theorem image_fixed_card_ge_three [Finite Model] [IsSimpleGroup Model]
 theorem fixed_card_incidence_bound [Finite Model] [IsSimpleGroup Model]
     (hnon : ¬IsMulCommutative Model) :
     3 * Nat.card (fixedAutomorphisms product) ≤ 23 * Nat.card (pointFibre 0) := by
-  simpa only [Nat.card_fin,pointFibre] using
+  simpa only [Nat.card_fin,pointFibre] using!
     FixedProductAutomorphismIncidence.fixed_point_incidence_lower
       permutationRepresentation pinnedX product (0 : Fin 23) 3
       product_zpow_transitive (image_fixed_card_ge_three hnon)
@@ -70,7 +73,7 @@ theorem three_mul_outer_card_le_twice_pointFibre [Finite Model] [IsSimpleGroup M
     3 * Nat.card (Outer Model) ≤ 2 * Nat.card (pointFibre 0) := by
   have houter : Nat.card (Fin 23) * Nat.card (Outer Model) ≤
       2 * Nat.card (fixedAutomorphisms product) := by
-    simpa only [Nat.card_fin,product] using
+    simpa only [Nat.card_fin,product] using!
       CFSGMathieuTwentyThreeParityOuterReduction.prime_mul_outer_le_twice_fixed hnon
   exact FixedProductAutomorphismIncidence.outer_fixed_point_fibre_bound
     permutationRepresentation pinnedX product (0 : Fin 23) 3

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryPlaneSingleKernelScalarMonomial
-import SymmetricSubgroupAsymptotics.BinaryPlaneSingleKernelCentralizerOrbits
-import SymmetricSubgroupAsymptotics.MonomialTwoOrbitUniform
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPlaneSingleKernelScalarMonomial
+public import SymmetricSubgroupAsymptotics.BinaryPlaneSingleKernelCentralizerOrbits
+public import SymmetricSubgroupAsymptotics.MonomialTwoOrbitUniform
+
+@[expose] public section
 
 /-! A single actual nonzero cubic kernel class has half-degree capacity
 on every transitive block carrier except the explicitly retained
 two-block state. The two centralizer orbit images remain correlated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneSingleKernelOrbitUniform

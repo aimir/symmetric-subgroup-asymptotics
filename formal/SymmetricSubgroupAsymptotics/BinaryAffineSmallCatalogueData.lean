@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffinePublishedSmallStructuralInput
 The existing full package restricts to it, while the final constructor needs
 only the already-retained primitive16 correspondence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
 
@@ -11,7 +12,7 @@ structure BinaryAffineRepresentativeCertificate
     (R : SmallAffineCatalogueRow → SmallAffineCatalogueRepresentative)
     (r : SmallAffineCatalogueRow) where
   card_eq : Nat.card (R r).Carrier=r.complementOrder
-  solvable_iff : IsSolvable (R r).Carrier ↔ r.nonsoluble=false
+  solvable_iff : Group.IsSolvable (R r).Carrier ↔ r.nonsoluble=false
   nonsolubleCore : r.nonsoluble=true → SmallAffineChiefOrderSavingCertificate
     (R r).Carrier r.nonsolubleAbelianCap
 

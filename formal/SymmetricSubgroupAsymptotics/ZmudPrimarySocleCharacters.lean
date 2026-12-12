@@ -8,6 +8,8 @@ prime and are trivial on every minimal normal subgroup of a different
 type. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -35,7 +37,7 @@ private theorem factor_nonzero
   have he : e = 1 := by
     apply C.equiv.injective
     apply Multiplicative.toAdd.injective
-    simpa only [map_one] using hz
+    simpa only [map_one] using! hz
   exact hn (Subtype.ext (congrArg (fun z : E => (z : G)) he))
 
 /-- A primary detector tuple, extended to the literal whole socle. -/

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeSpanActions
-import SymmetricSubgroupAsymptotics.CFSGOrderedCubeNormOrbitSpan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeSpanActions
+public import SymmetricSubgroupAsymptotics.CFSGOrderedCubeNormOrbitSpan
+
+@[expose] public section
 
 /-! Binary reindexing of the actual signed middle-root tensor basis and
 its ordered outer-word action. The norm-curve span here is over the

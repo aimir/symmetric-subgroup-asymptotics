@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineImprimitivePrimeMargin
 /-! Every prime local degree at least25 closes by its literal r(r−1)
 order divisor. No primitive composition theorem or degree cutoff enters. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -11,7 +14,7 @@ theorem cardFactors_le_log2 {n : ℕ} (hn : n ≠ 0) :
     ArithmeticFunction.cardFactors n ≤ Nat.log2 n := by
   rw [Nat.log2_eq_log_two]
   apply (Nat.le_log_iff_pow_le (by decide : 1<2) hn).2
-  simpa only [ArithmeticFunction.cardFactors_apply, MarkedC4.AbelianSectionSize.omega] using
+  simpa only [ArithmeticFunction.cardFactors_apply, MarkedC4.AbelianSectionSize.omega] using!
     MarkedC4.AbelianSectionSize.two_pow_omega_le hn
 
 private theorem dyadic_prime_charge (k : ℕ) :
@@ -40,7 +43,7 @@ theorem prime_component_integer_budget {r : ℕ} (hr : r.Prime) (hr25 : 25 ≤ r
   obtain ⟨k,hk⟩ := Nat.exists_eq_add_of_le hfour
   have hd : 54272*(Nat.log2 r+1)+38400 ≤ 25575*2^Nat.log2 r := by
     rw [hk]
-    simpa only [show 4+k+1=k+5 by omega, show 4+k=k+4 by omega] using dyadic_prime_charge k
+    simpa only [show 4+k+1=k+5 by omega, show 4+k=k+4 by omega] using! dyadic_prime_charge k
   have hp : 2^Nat.log2 r ≤ r := by
     rw [Nat.log2_eq_log_two]
     exact Nat.pow_log_le_self 2 hr.ne_zero

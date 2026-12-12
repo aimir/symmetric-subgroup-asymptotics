@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.ProductBlockFrameGenerators
 /-! Transport a physical product chart by an actual point equivalence and
 its intertwining group equivalence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ProductBlockFrame
 
@@ -21,7 +24,7 @@ def ofPointEquiv (C : ProductBlockFrame U I F)
     have hx : points.symm ((u : Equiv.Perm Y) (points (C.frame p))) =
         (e.symm u : Equiv.Perm X) (C.frame p) := by
       apply points.injective
-      simpa only [points.apply_symm_apply,e.apply_symm_apply] using
+      simpa only [points.apply_symm_apply,e.apply_symm_apply] using!
         (he (e.symm u) (C.frame p)).symm
     change (C.frame.symm (points.symm
       ((u : Equiv.Perm Y) (points (C.frame p))))).1 = C.top (e.symm u) p.1

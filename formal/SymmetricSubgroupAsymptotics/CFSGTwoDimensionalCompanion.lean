@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwoDimensionalSubmoduleBasis
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.Tactic.Push
-import Mathlib.Tactic.FinCases
-import Lean.Elab.Tactic.Omega
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwoDimensionalSubmoduleBasis
+public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.FinCases
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! An actual nonzero vector in a two-dimensional original submodule
 extends to an actual independent pair spanning the SAME submodule. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwoDimensionalSubmoduleBasis
 variable {K I : Type*} [Field K] [Fintype I]

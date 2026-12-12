@@ -12,6 +12,7 @@ The output still requires a bounded Lean check. Quotient-socle bounds are separa
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

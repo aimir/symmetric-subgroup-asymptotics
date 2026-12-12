@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreMatrices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreMatrices
+
+@[expose] public section
 
 /-! Actual diagonal coroots of the B-transpose natural matrices. -/
 set_option autoImplicit false
 set_option Elab.async false
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreMatrices
 variable (R : Type*) [CommRing R] (r : ℕ)
 

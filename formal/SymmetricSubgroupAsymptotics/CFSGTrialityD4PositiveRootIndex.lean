@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4PositiveRootCover
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.Fintype.Prod
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4PositiveRootCover
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.Fintype.Prod
+
+@[expose] public section
 
 /-! An explicit index for the actual positive D4 lattice roots. The
 equivalence uses the proved energy bound and root cover, rather than an
 assumed census. Heights distinguish the successive fixed-upper layers. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityD4PositiveRootIndex
@@ -32,7 +37,7 @@ theorem positiveRoot_coordinates (a : OrbitIndex) :
 theorem positiveRoot_injective : Function.Injective positiveRoot := by
   intro a b hab
   apply coordinates_injective
-  simpa only [positiveRoot_coordinates] using
+  simpa only [positiveRoot_coordinates] using!
     congrArg (fun k : Positive => k.val.val) hab
 
 theorem positiveRoot_surjective : Function.Surjective positiveRoot := by

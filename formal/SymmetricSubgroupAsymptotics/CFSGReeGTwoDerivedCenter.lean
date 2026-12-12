@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoBorelCore
-import Mathlib.GroupTheory.GroupAction.ConjAct
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoBorelCore
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+
+@[expose] public section
 
 /-! The actual full centre of the derived original Ree fixed group is
 trivial. Its characteristic image is a normal subgroup of the fixed
 group; centralizing U places that image in the actual Borel, whose normal
 core was proved trivial. No full-fixed-group perfectness is presumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoDerivedCenter

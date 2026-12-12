@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.SocleNormalGeneratorNumber
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.SocleNormalGeneratorNumber
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+@[expose] public section
 
 /-!
 # Quotient socles from a uniform normal-generator bound
@@ -11,6 +15,7 @@ the numerical version uses the finite-group normal-generator invariant.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

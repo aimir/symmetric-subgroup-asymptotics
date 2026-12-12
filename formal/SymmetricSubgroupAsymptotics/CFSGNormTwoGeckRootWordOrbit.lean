@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylLatticeLinear
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylLatticeLinear
+
+@[expose] public section
 
 /-! Every original norm-two root is a literal word of simple reflections
 of a negative simple root. This uses the original base's reflection

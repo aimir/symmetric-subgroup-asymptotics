@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierStarCrossing16T1332
-import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalDerivedHead
-import SymmetricSubgroupAsymptotics.PrimeDerivedIntersectionImage
-import SymmetricSubgroupAsymptotics.BinaryCarrierWordHistory
-import SymmetricSubgroupAsymptotics.BinaryCarrierStarEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierStarCrossing16T1332
+public import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalDerivedHead
+public import SymmetricSubgroupAsymptotics.PrimeDerivedIntersectionImage
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWordHistory
+public import SymmetricSubgroupAsymptotics.BinaryCarrierStarEnvelope
+
+@[expose] public section
 
 /-! Actual crossing rows of the original 16T1332 action. Both dimensions
 come from the same literal normal subgroup. The head and second heads
 are upper bounds; the order and quotient slopes are exact. No normal
 enumeration, row realization, weight, or owner coverage is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierStarCrossingRows16T1332

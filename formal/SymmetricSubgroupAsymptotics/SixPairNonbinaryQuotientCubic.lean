@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.SixPairOriginalBinaryQuotientCard
-import SymmetricSubgroupAsymptotics.CubicKernelCoordinateEnvelope
-import SymmetricSubgroupAsymptotics.CubicOriginalNormalQuotientChart
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoSixPairCharacterOnlySource
+module
+
+public import SymmetricSubgroupAsymptotics.SixPairOriginalBinaryQuotientCard
+public import SymmetricSubgroupAsymptotics.CubicKernelCoordinateEnvelope
+public import SymmetricSubgroupAsymptotics.CubicOriginalNormalQuotientChart
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoSixPairCharacterOnlySource
+
+@[expose] public section
 
 /-! All original quotients above an actual cubic elementary kernel.
 Nonbinary quotients retain a quotient of the SAME kernel module. Those
 meeting the cubic top are binary and use the unconditional six-pair32
 bound. No nonzero-scalar or self-centralizer premise is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace SixPairNonbinaryQuotientCubic

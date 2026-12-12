@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.FaithfulTransitiveCentralCard
 once its actual center and abelianization are small. The center hypothesis
 is proved automatically for nonregular faithful transitive degree eight. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -58,9 +61,9 @@ theorem transitive_binary_degree_eight_center_card_le_four
     (hH : IsPGroup 2 H) (hlarge : 8 < Nat.card H) :
     Nat.card (Subgroup.center H) ≤ 4 := by
   have hc : Nat.card (Subgroup.center H) < 8 := by
-    simpa only [Nat.card_fin] using central_card_lt_points_of_points_lt_group
+    simpa only [Nat.card_fin] using! central_card_lt_points_of_points_lt_group
       (Subgroup.center H).subtype Subtype.val_injective (fun z => z.property)
-      (0 : Fin 8) (by simpa only [Nat.card_fin] using hlarge)
+      (0 : Fin 8) (by simpa only [Nat.card_fin] using! hlarge)
   obtain ⟨z, hz⟩ := (hH.to_subgroup (Subgroup.center H)).exists_card_eq
   have hz2 : z ≤ 2 := by
     by_contra hn

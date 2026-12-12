@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryNormalTransport16
-import SymmetricSubgroupAsymptotics.BinaryExceptional16Proper
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryNormalTransport16
+public import SymmetricSubgroupAsymptotics.BinaryExceptional16Proper
+
+@[expose] public section
 
 /-!
 # The reversible 16T1086 carrier enters the cyclic-four owner
@@ -12,6 +16,7 @@ support; it is not a zero-motion quotient comparison.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryExceptional16CyclicOwner

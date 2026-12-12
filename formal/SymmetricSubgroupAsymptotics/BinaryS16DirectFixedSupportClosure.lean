@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryS16DirectResidualPartition
-import SymmetricSubgroupAsymptotics.BinaryDegreeEightSixteenPhysicalEncoding
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryS16DirectResidualPartition
+public import SymmetricSubgroupAsymptotics.BinaryDegreeEightSixteenPhysicalEncoding
+
+@[expose] public section
 
 /-!
 # Fixed direct-support aggregation for the S16 residual sector
@@ -10,6 +14,7 @@ profile-choice multiplicity.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 attribute [local instance] Fintype.ofFinite

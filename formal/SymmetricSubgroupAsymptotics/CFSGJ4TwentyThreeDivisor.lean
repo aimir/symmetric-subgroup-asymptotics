@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGJ4Generation
-import SymmetricSubgroupAsymptotics.CFSGClassificationTransport
-import SymmetricSubgroupAsymptotics.PrimitiveSocleElevenPointTitsExclusion
-import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGJ4Generation
+public import SymmetricSubgroupAsymptotics.CFSGClassificationTransport
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleElevenPointTitsExclusion
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+
+@[expose] public section
 
 /-! A literal order23 witness in the pinned three-generator J4 presentation.
 The first two generators have orders dividing2 and3. Their product cannot
@@ -11,6 +15,7 @@ actual product has order23, excluding faithful actions and actual simple
 socle factors on fewer than23 points. No known model order or action list
 is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGJ4TwentyThreeDivisor
@@ -22,7 +27,7 @@ theorem j4y_cube : j4y ^ 3 = 1 := by
     (x := (FreeGroup.of (1 : Fin 3)) ^ 3)
     (by change _ ∈ CFSG.Models.Presentations.J4.relators
         exact List.mem_cons_of_mem _ List.mem_cons_self)
-  simpa only [map_pow, PresentedGroup.of] using h
+  simpa only [map_pow, PresentedGroup.of] using! h
 
 theorem product_ne_one
     (hn : ¬ IsMulCommutative CFSG.Models.Presentations.J4.Model) :
@@ -36,7 +41,7 @@ theorem product_ne_one
     calc j4y = j4y ^ 2 * j4y := by rw [hy2,one_mul]
          _ = j4y ^ 3 := (pow_succ j4y 2).symm
          _ = 1 := j4y_cube
-  have hx : j4x = 1 := by simpa only [hy,mul_one] using hxy
+  have hx : j4x = 1 := by simpa only [hy,mul_one] using! hxy
   have htop : Subgroup.zpowers j4t = ⊤ := by
     apply top_unique
     intro g _
@@ -70,7 +75,7 @@ theorem degree_twenty_three_le_of_injective
     23 ≤ Nat.card X := by
   letI : Finite CFSG.Models.Presentations.J4.Model := Finite.of_injective f hf
   have hd : Nat.card CFSG.Models.Presentations.J4.Model ∣ (Nat.card X).factorial := by
-    simpa only [Nat.card_perm] using Subgroup.card_dvd_of_injective f hf
+    simpa only [Nat.card_perm] using! Subgroup.card_dvd_of_injective f hf
   by_contra hsmall
   have h23 : 23 ∣ Nat.factorial 22 :=
     (twenty_three_dvd_order hn).trans (hd.trans (Nat.factorial_dvd_factorial (by omega)))

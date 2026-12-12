@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveRootLift
-import Mathlib.Data.Fin.VecNotation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveRootLift
+public import Mathlib.Data.Fin.VecNotation
+
+@[expose] public section
 
 /-! Original D root-product and commutation relations lift faithfully
 through the actual scalar centre: at most six original polar forms have
 a common nonzero fixed vector in dimension at least eight. This lifts
 specific actual root relations, not arbitrary projective automorphisms. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -32,8 +37,8 @@ theorem exists_joint_fixed_roots {I : Type*} [Fintype I] (s : ℕ)
   refine ⟨v, hv, ?_⟩
   intro i
   apply conjugate_highestRoot_fixed_of_two_forms_zero K s (g i) (a i) v
-  · simpa only [f, if_pos rfl] using hz (i, (0 : Fin 2))
-  · simpa [f] using hz (i, (1 : Fin 2))
+  · simpa only [f, if_pos rfl] using! hz (i, (0 : Fin 2))
+  · simpa [f] using! hz (i, (1 : Fin 2))
 
 theorem commute_of_projective_commute (s : ℕ)
     (g h : elementaryRootGroup K (s + 4)) (a b : K)
@@ -45,8 +50,8 @@ theorem commute_of_projective_commute (s : ℕ)
   obtain ⟨v, hv, hf⟩ := exists_joint_fixed_roots K s ![g, h] ![a, b] (by
     rw [Fintype.card_fin]
     omega)
-  have hx : (x.val : Mat K (s + 4)) *ᵥ v = v := by simpa [x] using hf 0
-  have hy : (y.val : Mat K (s + 4)) *ᵥ v = v := by simpa [y] using hf 1
+  have hx : (x.val : Mat K (s + 4)) *ᵥ v = v := by simpa [x] using! hf 0
+  have hy : (y.val : Mat K (s + 4)) *ᵥ v = v := by simpa [y] using! hf 1
   have he : projection K s (x * y) = projection K s (y * x) := by
     rw [map_mul, map_mul]
     exact hc.eq
@@ -69,9 +74,9 @@ theorem product_eq_of_projective_eq (s : ℕ)
   obtain ⟨v, hv, hf⟩ := exists_joint_fixed_roots K s ![g, h, k] ![a, b, c] (by
     rw [Fintype.card_fin]
     omega)
-  have hx : (x.val : Mat K (s + 4)) *ᵥ v = v := by simpa [x] using hf 0
-  have hy : (y.val : Mat K (s + 4)) *ᵥ v = v := by simpa [y] using hf 1
-  have hz : (z.val : Mat K (s + 4)) *ᵥ v = v := by simpa [z] using hf 2
+  have hx : (x.val : Mat K (s + 4)) *ᵥ v = v := by simpa [x] using! hf 0
+  have hy : (y.val : Mat K (s + 4)) *ᵥ v = v := by simpa [y] using! hf 1
+  have hz : (z.val : Mat K (s + 4)) *ᵥ v = v := by simpa [z] using! hf 2
   apply eq_of_projective_eq_of_joint_fixed K s _ _ he v hv
   · change ((x.val : Mat K (s + 4)) * (y.val : Mat K (s + 4))) *ᵥ v = v
     rw [← Matrix.mulVec_mulVec, hy, hx]

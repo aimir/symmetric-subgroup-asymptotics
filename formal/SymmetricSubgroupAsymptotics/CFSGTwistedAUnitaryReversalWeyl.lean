@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryReversalDeterminant
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryFixedRadicalGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryReversalDeterminant
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryFixedRadicalGroup
+
+@[expose] public section
 
 /-! The actual signed reversal is an element of the SAME natural and
 original defining-fixed groups. It is determinant one and its fixed

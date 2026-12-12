@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CriticalActionModels
-import SymmetricSubgroupAsymptotics.IndependentCharacterCoordinates
-import SymmetricSubgroupAsymptotics.CarrierEpimorphismPullback
-import Mathlib.Algebra.Group.Equiv.TypeTags
+module
+
+public import SymmetricSubgroupAsymptotics.CriticalActionModels
+public import SymmetricSubgroupAsymptotics.IndependentCharacterCoordinates
+public import SymmetricSubgroupAsymptotics.CarrierEpimorphismPullback
+public import Mathlib.Algebra.Group.Equiv.TypeTags
+
+@[expose] public section
 
 /-!
 # Four independent original pair coordinates and the actual E8 action
@@ -16,6 +20,7 @@ It does not yet assert the global labelled four-orbit incidence.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryFourPairE8Model

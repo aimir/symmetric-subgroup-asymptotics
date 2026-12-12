@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.CFSGNormTwoSimpleWeightSeparation
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateImageCentralKernel
+import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateAdjacency
 
 /-! A root has a unit simple pairing in a connected simply-laced diagram
 of rank at least two. This uses the literal positive-definite lattice,
@@ -74,7 +74,7 @@ theorem exists_simple_unit_pairing
   apply exists_simple_unit_pairing_of_neighbors A hd hs hp (a := a)
   intro i
   obtain ⟨j, _, hj⟩ :=
-    CFSGNormTwoCoordinateImageCentralKernel.exists_adjacent_to A hd hs hp ho i
+    CFSGNormTwoCoordinateAdjacency.exists_adjacent_to A hd hs hp ho i
   exact ⟨j, hj⟩
 
 end SymmetricSubgroupAsymptotics.CFSGNormTwoSimpleUnitPairing

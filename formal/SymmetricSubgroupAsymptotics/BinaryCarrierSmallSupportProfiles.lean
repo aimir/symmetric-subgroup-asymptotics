@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierSmallSupportNormalized
-import SymmetricSubgroupAsymptotics.BinaryCarrierOriginalProfileWeights
-import SymmetricSubgroupAsymptotics.BinaryMixtureSmallSupportDecay
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierSmallSupportNormalized
+public import SymmetricSubgroupAsymptotics.BinaryCarrierOriginalProfileWeights
+public import SymmetricSubgroupAsymptotics.BinaryMixtureSmallSupportDecay
+
+@[expose] public section
 
 /-! The complete finite weighted profile sum at fixed original noncritical
 half-support. Every summand is the actual model cardinality, with its own
@@ -8,6 +12,7 @@ original thirteen-color normalizer and multiplicity factorial denominator.
 Only positive support and the stated support of the selected finite
 profiles are hypotheses; no count or character-mark estimate is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

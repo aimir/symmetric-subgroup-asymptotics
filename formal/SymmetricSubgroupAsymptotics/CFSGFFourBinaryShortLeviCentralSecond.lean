@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryShortLeviSecondRootActions
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryCentralCoordinateWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryShortLeviSecondRootActions
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryCentralCoordinateWords
+
+@[expose] public section
 
 /-! Collection of the actual two-node Y-pair calculation into the same
 central chart. All factors remain in their displayed selected root lines. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -20,10 +25,10 @@ local notation "hd" => CartanMatrix.E₆_diag
 local notation "hs" => CartanMatrix.E₆_transpose
 local notation "hp" => E6_positive_definite
 local notation "ho" => CartanMatrix.E₆_off_diag_nonpos
-private abbrev U (K : Type) [CommRing K] := (Matrix Index Index K)ˣ
-private abbrev py (K : Type) [CommRing K] (i : Fin 10) (t : K) : U K :=
+abbrev U (K : Type) [CommRing K] := (Matrix Index Index K)ˣ
+abbrev py (K : Type) [CommRing K] (i : Fin 10) (t : K) : U K :=
   yNegative A hd hs hp ho configuration K i (Multiplicative.ofAdd t)
-private def node : Fin 2 → Fin 4 := ![0,1]
+def node : Fin 2 → Fin 4 := ![0,1]
 
 private theorem pair_indices (n : Fin 2) :
     sourceIndex n 0=pairPick n.castSucc ∧
@@ -80,6 +85,6 @@ theorem short_positive_central_second (K : Type) [Field K] [CharP K 2]
     · apply Prod.ext <;> simp
   rw [he,map_mul,central_second_word,central_second_word K n.castSucc (a*t)]
   obtain ⟨hs0,hs1,ht0,ht1⟩ := pair_indices n
-  simpa only [hs0,hs1,ht0,ht1] using short_positive_conjugate_second_pair K n a t
+  simpa only [hs0,hs1,ht0,ht1] using! short_positive_conjugate_second_pair K n a t
 
 end SymmetricSubgroupAsymptotics.CFSGFFourBinaryShortLeviCentralSecond

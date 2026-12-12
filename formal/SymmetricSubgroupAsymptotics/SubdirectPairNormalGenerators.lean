@@ -7,6 +7,7 @@ subgroup may be diagonal, a fibre product, or otherwise correlated. No
 normal-generator bound is inherited merely from an ambient overgroup. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -48,18 +49,18 @@ theorem normal_generating_tuples_subdirect_pair
   letI : C.Normal := by dsimp [C]; infer_instance
   have huC (i : Fin a) : u i ∈ C := by
     have h := Subgroup.subset_normalClosure (Set.mem_range_self (f := z) (i.castAdd b))
-    simpa only [z, Fin.addCases_left] using h
+    simpa only [z, Fin.addCases_left] using! h
   have hvC (i : Fin b) : v i ∈ C := by
     have h := Subgroup.subset_normalClosure (Set.mem_range_self (f := z) (i.natAdd a))
-    simpa only [z, Fin.addCases_right] using h
+    simpa only [z, Fin.addCases_right] using! h
   have hCN : C ≤ N := by
     apply Subgroup.normalClosure_le_normal
     rintro _ ⟨i, rfl⟩
     refine Fin.addCases ?_ ?_ i
     · intro j
-      simpa only [z, Fin.addCases_left] using huN j
+      simpa only [z, Fin.addCases_left] using! huN j
     · intro j
-      simpa only [z, Fin.addCases_right] using (hvK j).1
+      simpa only [z, Fin.addCases_right] using! (hvK j).1
   have hkernelImage : K.map g ≤ (C ⊓ f.ker).map g := by
     letI : ((C ⊓ f.ker).map g).Normal := Subgroup.Normal.map inferInstance g hg
     rw [← hy]
@@ -85,7 +86,7 @@ theorem normal_generating_tuples_subdirect_pair
     change f (n * c⁻¹) = 1
     rw [map_mul, map_inv, he, mul_inv_cancel]
   have hprod := C.mul_mem (hKC hd) hc
-  simpa only [inv_mul_cancel_right] using hprod
+  simpa only [inv_mul_cancel_right] using! hprod
 
 /-- The bound controls every quotient of the original subdirect group. -/
 theorem quotientSocle_of_subdirect_pair_normal_generators

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBase
-import Mathlib.LinearAlgebra.RootSystem.Irreducible
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBase
+public import Mathlib.LinearAlgebra.RootSystem.Irreducible
+
+@[expose] public section
 
 /-! Connected actual coordinate pairings force irreducibility. The proof
 extracts a coordinate root from an invariant subspace and propagates it

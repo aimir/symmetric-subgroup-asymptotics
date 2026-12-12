@@ -17,6 +17,7 @@ certificates.  It removes the need to enumerate invariant submodules of the
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 noncomputable section
 open scoped Classical
@@ -36,7 +37,7 @@ def representationHeadRestrictSubgroup
   toFun f := {
     toLinearMap := f.toLinearMap
     isIntertwining' h := by
-      simpa using f.isIntertwining' h.1 }
+      simpa using! f.isIntertwining' h.1 }
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
@@ -45,7 +46,7 @@ theorem representationHeadRestrictSubgroup_injective
     Function.Injective (representationHeadRestrictSubgroup ρ H) := by
   intro f g h
   apply Representation.IntertwiningMap.ext
-  simpa only [representationHeadRestrictSubgroup] using
+  simpa only [representationHeadRestrictSubgroup] using!
     congrArg Representation.IntertwiningMap.toLinearMap h
 
 /-- The simultaneous fixed space displayed by an odd-normalizer witness. -/

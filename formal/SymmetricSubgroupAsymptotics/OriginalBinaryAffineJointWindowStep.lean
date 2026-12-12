@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineJointCharacteristicCost
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineTraceyWedgeStep
-import SymmetricSubgroupAsymptotics.BinaryAffineJointBoundedWindows
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineJointCharacteristicCost
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineTraceyWedgeStep
+public import SymmetricSubgroupAsymptotics.BinaryAffineJointBoundedWindows
+
+@[expose] public section
 
 /-! An actual original-action binary affine induction step with exact
 scalar exceptions. The genuine smaller top is the only generator bound
@@ -8,6 +12,7 @@ assumed. The paid Boolean is a concrete seven-pair numerical guard, not
 a desired generator inequality or a group classification certificate.
 No assertion is made for non-power-of-two top degrees or unpaid pairs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineJointWindowStep
 open OriginalAffineBlockCharacteristicHead BinaryAffineJointSelectedWindowNumerics
@@ -31,12 +36,12 @@ theorem genRank_le_jointCost (hp : P.p = 2) (e : ℕ) (he : 1 ≤ e)
     MarkedC4.genRank J ≤ jointCost (translationDimension J block P) e := by
   let d := translationDimension J block P
   have htcard : Nat.card block.Points = 2^e := by
-    simpa only [Fintype.card_eq_nat_card] using ht
+    simpa only [Fintype.card_eq_nat_card] using! ht
   have hlog : Real.logb 2 ((2 : ℝ)^e) = (e : ℝ) := by
     rw [Real.logb_pow, Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2), mul_one]
   have htop' : MarkedC4.genRank block.Top ≤ ⌈(2 : ℝ)^e/Real.sqrt e⌉₊ := by
     simpa only [traceyPermutationGeneratorCeiling, htcard, Nat.cast_pow,
-      Nat.cast_ofNat, hlog] using htop
+      Nat.cast_ofNat, hlog] using! htop
   have htopR : (MarkedC4.genRank block.Top : ℝ) ≤
       (⌈(2 : ℝ)^e/Real.sqrt e⌉₊ : ℕ) := by exact_mod_cast htop'
   have hcost := OriginalBinaryAffineJointCharacteristicCost.genRank_le_joint_primary_cost
@@ -80,11 +85,11 @@ theorem genRank_le_ceiling_outside_unpaid (hp : P.p = 2) (e : ℕ) (he : 1 ≤ e
     have hn : n = 2^(d+e) := by
       calc
         n = Nat.card block.Fibre * Nat.card block.Points := by
-          simpa only [Nat.card_fin] using block.degree_product.symm
+          simpa only [Nat.card_fin] using! block.degree_product.symm
         _ = 2^d * 2^e := by
           rw [fibre_card_eq_prime_pow_dimension J block P, hp,
             show Nat.card block.Points = 2^e by
-              simpa only [Fintype.card_eq_nat_card] using ht]
+              simpa only [Fintype.card_eq_nat_card] using! ht]
         _ = _ := (pow_add _ _ _).symm
     have hlog : Real.logb 2 ((2 : ℝ)^(d+e)) = (d+e : ℕ) := by
       rw [Real.logb_pow, Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2), mul_one]

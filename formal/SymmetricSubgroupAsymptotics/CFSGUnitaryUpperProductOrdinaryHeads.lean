@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRadicalFrattiniOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.CFSGUnitaryBinaryRankThreeFrattiniHead
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRadicalFrattiniOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryBinaryRankThreeFrattiniHead
+
+@[expose] public section
 
 /-! Ordinary generators of the SAME actual upper product are a union
 of actual radical and middle generators. Combining the checked Frattini
 radical bound with the binary rank-three head supplies the rank-five
 small-degree edge without classifying actions or assuming a pair. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGUnitaryUpperProductOrdinaryHeads
 open CFSGTwistedANaturalMatrices CFSGTwistedAUpperUnipotent
@@ -51,7 +56,7 @@ theorem binary_rank_five_upper_le_eleven (q : CFSG.PrimePower) (hq : q.order = 2
     MarkedC4.genRank (naturalUnipotent 5 q) ≤ 11 := by
   have he := ClassicalClassEquationCapacity.exponent_eq_one_of_prime_order q (by rw [hq]; decide)
   have hrad := CFSGUnitaryRadicalFrattiniOrdinaryGenerators.radical_genRank_le q 3
-  have hrad8 : MarkedC4.genRank (fixedRadical q 3) ≤ 8 := by simpa only [he] using hrad
+  have hrad8 : MarkedC4.genRank (fixedRadical q 3) ≤ 8 := by simpa only [he] using! hrad
   have hmid := CFSGUnitaryBinaryRankThreeFrattiniHead.upper_genRank_le_three q hq
   exact (upper_product_genRank_le q 3).trans (by omega)
 

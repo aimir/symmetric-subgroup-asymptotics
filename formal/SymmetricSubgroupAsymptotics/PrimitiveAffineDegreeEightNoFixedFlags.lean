@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeEightCoordinateIrreducibility
-import SymmetricSubgroupAsymptotics.BinaryThreeInvariantSubspaces
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeEightCoordinateIrreducibility
+public import SymmetricSubgroupAsymptotics.BinaryThreeInvariantSubspaces
+
+@[expose] public section
 
 /-! The actual primitive affine complement fixes no nonzero vector and no
 nonzero dual vector in its specified binary three-dimensional coordinates. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 

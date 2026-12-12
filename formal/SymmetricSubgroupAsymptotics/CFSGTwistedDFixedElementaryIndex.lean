@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDResidualComponent
-import SymmetricSubgroupAsymptotics.CFSGIndexFromPartialParameterCover
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDResidualComponent
+public import SymmetricSubgroupAsymptotics.CFSGIndexFromPartialParameterCover
+
+@[expose] public section
 
 /-! The actual defining-fixed elementary subgroup has relative-root
 index at most two. Frame reduction is applied to the inverse element,
 so the one-sided coset cover requires no unproved torus normality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDFixedElementaryIndex

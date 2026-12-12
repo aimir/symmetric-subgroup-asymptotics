@@ -9,6 +9,9 @@ import Mathlib.Tactic
 linear simple group. The sufficient outer budget then bounds its actual
 outer automorphism group when the original module has at most32 elements. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -36,7 +39,7 @@ theorem leastProperIndex_le_module_card
     apply hf
     apply LinearMap.ext
     intro x
-    simpa only [map_one, Module.End.one_apply] using hfix x
+    simpa only [map_one, Module.End.one_apply] using! hfix x
   obtain ⟨x, hx⟩ := not_forall.mp hnot
   obtain ⟨H, hH, hcard⟩ := CFSGQuotientActionIndexUpper.exists_proper_subgroup_of_moved_point
     (MonoidHom.id S) Function.surjective_id x

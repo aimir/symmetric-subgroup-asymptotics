@@ -5,6 +5,9 @@ import Mathlib.GroupTheory.SpecificGroups.KleinFour
 most two. This controls quotient centres when a rank-preserving binary
 quotient has only a small derived subgroup; no group catalogue is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical commutatorElement
 namespace SymmetricSubgroupAsymptotics.CentralIndexFourDerivedBound
@@ -16,7 +19,7 @@ private theorem commute_of_center_coset_eq (a b : G)
       (QuotientGroup.mk' (Subgroup.center G)) b) : a*b=b*a := by
   have hz : a/b∈Subgroup.center G := QuotientGroup.eq_iff_div_mem.mp h
   have hh := congrArg (fun t : G => t*b) ((Subgroup.mem_center_iff.mp hz) b)
-  simpa only [div_eq_mul_inv, mul_assoc, inv_mul_cancel, mul_one] using hh.symm
+  simpa only [div_eq_mul_inv, mul_assoc, inv_mul_cancel, mul_one] using! hh.symm
 
 theorem commutator_card_le_two_of_center_index_four
     (hi : (Subgroup.center G).index=4)
@@ -35,7 +38,7 @@ theorem commutator_card_le_two_of_center_index_four
   letI : IsKleinFour T := {
     card_four := hT
     exponent_two := (not_isCyclic_iff_exponent_eq_prime Nat.prime_two
-      (by simpa using hT)).mp hcyc }
+      (by simpa using! hT)).mp hcyc }
   push Not at hnonab
   obtain ⟨a,b,hab⟩ := hnonab
   have ha : q a≠1 := by
@@ -49,21 +52,21 @@ theorem commutator_card_le_two_of_center_index_four
   have hcover (g : G) : q g=q (a*b) ∨ q g=q a ∨ q g=q b ∨ q g=1 := by
     have hu := IsKleinFour.eq_finset_univ ha hb habq
     have hm : q g∈({q a*q b,q a,q b,1} : Finset T) := by rw [hu]; exact Finset.mem_univ _
-    simpa only [Finset.mem_insert,Finset.mem_singleton,←map_mul] using hm
+    simpa only [Finset.mem_insert,Finset.mem_singleton,←map_mul] using! hm
   have hcomm : commutator G≤Z := by
     letI : IsMulCommutative T := ⟨⟨fun x y =>
       (Commute.of_orderOf_dvd_two (fun t => orderOf_dvd_iff_pow_eq_one.mpr
-        (by simpa only [←pow_two] using IsKleinFour.mul_self t)) x y).eq⟩⟩
+        (by simpa only [←pow_two] using! IsKleinFour.mul_self t)) x y).eq⟩⟩
     exact Subgroup.Normal.quotient_commutative_iff_commutator_le.mp inferInstance
   let c := ⁅a,b⁆
   have hcZ : c∈Z := hcomm (Subgroup.commutator_mem_commutator (Subgroup.mem_top a) (Subgroup.mem_top b))
   have ha2 : a^2∈Z := (QuotientGroup.eq_one_iff _).mp (by
     change q (a^2)=1
     rw [map_pow]
-    simpa only [pow_two] using IsKleinFour.mul_self (q a))
+    simpa only [pow_two] using! IsKleinFour.mul_self (q a))
   have hc2 : c^2=1 := by
     have hz : ⁅a*a,b⁆=1 := (commutatorElement_eq_one_iff_mul_comm).mpr
-      ((Subgroup.mem_center_iff.mp (by simpa only [pow_two] using ha2)) b).symm
+      ((Subgroup.mem_center_iff.mp (by simpa only [pow_two] using! ha2)) b).symm
     rw [commutatorElement_mul_left_eq_conj_mul] at hz
     have hca := (Subgroup.mem_center_iff.mp hcZ) a
     change (a*c*a⁻¹)*c=1 at hz
@@ -74,7 +77,7 @@ theorem commutator_card_le_two_of_center_index_four
   have hCZ : C≤Z := Subgroup.zpowers_le.mpr hcZ
   letI : C.Normal := ⟨fun x hx g => by
     simpa only [(Subgroup.mem_center_iff.mp (hCZ hx)) g,
-      mul_assoc, mul_inv_cancel, mul_one] using hx⟩
+      mul_assoc, mul_inv_cancel, mul_one] using! hx⟩
   let r := QuotientGroup.mk' C
   let S : Set G := (Z : Set G)∪{a,b}
   have hS : Subgroup.closure S=⊤ := by
@@ -84,22 +87,22 @@ theorem commutator_card_le_two_of_center_index_four
         g∈Subgroup.closure S := by
       have hz : g/t∈Z := QuotientGroup.eq_iff_div_mem.mp he
       have hm : g/t∈Subgroup.closure S := Subgroup.subset_closure (Or.inl hz)
-      simpa only [div_mul_cancel] using (Subgroup.closure S).mul_mem hm ht
+      simpa only [div_mul_cancel] using! (Subgroup.closure S).mul_mem hm ht
     have ham : a∈Subgroup.closure S := Subgroup.subset_closure (Or.inr (by simp))
     have hbm : b∈Subgroup.closure S := Subgroup.subset_closure (Or.inr (by simp))
     rcases hcover g with h | h | h | h
     · exact hrep (a*b) ((Subgroup.closure S).mul_mem ham hbm) h
     · exact hrep a ham h
     · exact hrep b hbm h
-    · exact hrep 1 (Subgroup.one_mem _) (by simpa only [map_one] using h)
+    · exact hrep 1 (Subgroup.one_mem _) (by simpa only [map_one] using! h)
   have hrcenter (z : G) (hz : z∈Z) (g : G) : r z*r g=r g*r z := by
-    simpa only [←map_mul] using congrArg r ((Subgroup.mem_center_iff.mp hz) g).symm
+    simpa only [←map_mul] using! congrArg r ((Subgroup.mem_center_iff.mp hz) g).symm
   have hrab : r a*r b=r b*r a := commutatorElement_eq_one_iff_mul_comm.mp (by
     rw [←map_commutatorElement]
     exact (QuotientGroup.eq_one_iff _).mpr (Subgroup.mem_zpowers c))
   have hscomm : IsMulCommutative (Subgroup.closure (r '' S)) :=
     Subgroup.isMulCommutative_closure (by
-      rintro x ⟨u,hu,rfl⟩ y ⟨v,hv,rfl⟩
+      rintro x ⟨u,hu,rfl⟩ y ⟨v,hv,rfl⟩ _
       rcases hu with hu | hu
       · exact hrcenter u hu v
       · rcases hv with hv | hv

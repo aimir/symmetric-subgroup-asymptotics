@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeABlockEmbedding
-import SymmetricSubgroupAsymptotics.CFSGTypeAPointRootConjugation
-import Mathlib.LinearAlgebra.StdBasis
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeABlockEmbedding
+public import SymmetricSubgroupAsymptotics.CFSGTypeAPointRootConjugation
+public import Mathlib.LinearAlgebra.StdBasis
+
+@[expose] public section
 
 /-! The exact complementary coordinates of a point-root form. The block
 SL action is contragredient on these original coefficients. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -18,7 +23,7 @@ def coefficients (f : pointForms (firstVector (F:=F) (n:=n))) : n→F :=
 theorem form_apply (f : pointForms (firstVector (F:=F) (n:=n))) (x : Unit ⊕ n→F) :
     f.val x=coefficients f ⬝ᵥ (x∘Sum.inr) := by
   have hx : (∑ i : Unit ⊕ n,x i • Pi.single i (1 : F))=x := by
-    simpa only [Pi.basisFun_repr,Pi.basisFun_apply] using
+    simpa only [Pi.basisFun_repr,Pi.basisFun_apply] using!
       (Pi.basisFun F (Unit ⊕ n)).sum_repr x
   have hh := congrArg f.val hx
   rw [map_sum] at hh
@@ -43,7 +48,7 @@ theorem coefficients_ne_zero {f : pointForms (firstVector (F:=F) (n:=n))}
   intro he
   apply hf
   apply coefficients_injective
-  simpa only [coefficients,ZeroMemClass.coe_zero,LinearMap.zero_apply] using he
+  simpa only [coefficients,ZeroMemClass.coe_zero,LinearMap.zero_apply] using! he
 
 theorem form_comp_block_inverse (A : Matrix.SpecialLinearGroup n F)
     (f : pointForms (firstVector (F:=F) (n:=n))) (x : Unit ⊕ n→F) :

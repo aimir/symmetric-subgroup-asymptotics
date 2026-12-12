@@ -11,6 +11,7 @@ fit the same `2^200` coefficient reserved by the structural assembly.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -73,7 +74,7 @@ theorem degreeThreeFourBlockTwoSignBottom_completeQuotientWeight_le
       completeQuotientWeight (R := G w U) J ≤
           1 * completeQuotientWeight
             (R := DegreeThreeFourBlockTwoSignComparator.QStar) J := by
-        simpa only [one_mul] using hone
+        simpa only [one_mul] using! hone
       _ ≤ (2 ^ 200 : ℝ) * completeQuotientWeight
           (R := DegreeThreeFourBlockTwoSignComparator.QStar) J := by
         apply mul_le_mul_of_nonneg_right

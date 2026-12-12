@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPairRestriction
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalBorelNormalizers
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedDiagonalTorus
-import SymmetricSubgroupAsymptotics.CFSGKernelControlledIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPairRestriction
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalBorelNormalizers
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedDiagonalTorus
+public import SymmetricSubgroupAsymptotics.CFSGKernelControlledIntersection
+
+@[expose] public section
 
 /-! The genuine diagonal image in the original Ree quotient is intrinsic
 to its opposed Sylow pair. A pair-preserving automorphism preserves this
 image; its elements are actual projected fixed-torus words. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPairDiagonal

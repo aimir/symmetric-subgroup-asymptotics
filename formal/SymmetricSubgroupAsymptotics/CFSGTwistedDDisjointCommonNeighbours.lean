@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNormalizedCommonNeighbours
-import SymmetricSubgroupAsymptotics.CFSGTwistedDSingularDimensionBound
-import SymmetricSubgroupAsymptotics.CFSGQuadraticWittThreeAxisBound
-import SymmetricSubgroupAsymptotics.CFSGPolarCommonNeighbourUnique
-import SymmetricSubgroupAsymptotics.CFSGTwoPlaneIntersectionCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNormalizedCommonNeighbours
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDSingularDimensionBound
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticWittThreeAxisBound
+public import SymmetricSubgroupAsymptotics.CFSGPolarCommonNeighbourUnique
+public import SymmetricSubgroupAsymptotics.CFSGTwoPlaneIntersectionCoordinates
+
+@[expose] public section
 
 /-! Actual disjoint fixed-field planes have at most (q+1)^2 common
 adjacency neighbours. In original rank four the genuine nonsplit
 Witt-three ceiling sharpens this to one, in every characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDDisjointCommonNeighbours
@@ -73,7 +78,7 @@ theorem rank_four_disjoint_commonNeighbours_card_le_one (q : CFSG.PrimePower)
     Nat.card (CommonNeighbours 0 q P Q) ≤ 1 := by
   letI := rank_four_commonNeighbours_subsingleton q P Q hd
   let f : CommonNeighbours 0 q P Q → Fin 1 := fun _ => 0
-  simpa only [Nat.card_fin] using Nat.card_le_card_of_injective f
+  simpa only [Nat.card_fin] using! Nat.card_le_card_of_injective f
     (fun _ _ _ => Subsingleton.elim _ _)
 
 def commonNeighbourCrossing (s : ℕ) (q : CFSG.PrimePower)
@@ -91,7 +96,7 @@ theorem disjoint_commonNeighbours_card_le (s : ℕ) (q : CFSG.PrimePower)
     exact congrArg (fun T : Crossing P.val Q.val => T.val) he
   have hb := (Nat.card_le_card_of_injective (commonNeighbourCrossing s q P Q) hi).trans
     (crossing_card_le P.val Q.val P.property.1 Q.property.1 hd)
-  simpa only [fixedField_card] using hb
+  simpa only [fixedField_card] using! hb
 
 def recognitionBound (s : ℕ) (q : CFSG.PrimePower) : ℕ :=
   if s = 0 then 1 else (q.order + 1) ^ 2
@@ -102,6 +107,6 @@ theorem disjoint_commonNeighbours_card_le_recognitionBound (s : ℕ) (q : CFSG.P
   by_cases hs : s = 0
   · subst s
     exact rank_four_disjoint_commonNeighbours_card_le_one q P Q hd
-  · simpa only [recognitionBound, if_neg hs] using disjoint_commonNeighbours_card_le s q P Q hd
+  · simpa only [recognitionBound, if_neg hs] using! disjoint_commonNeighbours_card_le s q P Q hd
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedDDisjointCommonNeighbours

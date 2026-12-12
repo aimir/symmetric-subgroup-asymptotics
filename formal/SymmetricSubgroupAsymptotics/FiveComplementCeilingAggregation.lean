@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryAffineFiveComplementEnvelope
-import SymmetricSubgroupAsymptotics.OddSmallComplementCeilingAggregation
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryAffineFiveComplementEnvelope
+public import SymmetricSubgroupAsymptotics.OddSmallComplementCeilingAggregation
+
+@[expose] public section
 
 /-! The exact top ceiling is charged through the actual divisor
 5*2^a. The same correlated chief coefficients enter the uniform
 five-complement envelope; no local dimension cutoff is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiveComplementCeilingAggregation
 open ActualWreathChooseDivisorCapacity
@@ -30,7 +35,7 @@ theorem aggregate_le (a d t : ℕ) (ha : 6 ≤ a) (hd : 1 ≤ d) (ht : 2 ≤ t)
   have hr0 : 0 ≤ r := le_min hu0 (by norm_num)
   have hr2 : r^2 ≤ u^2 := (sq_le_sq₀ hr0 hu0).mpr (min_le_left _ _)
   have huwall : (3*(a : ℝ)+2)*u^2 ≤ 2 := by
-    simpa only [u,primaryRate,show (2 : ℕ)-1 = 1 by decide,Nat.mul_one] using
+    simpa only [u,primaryRate,show (2 : ℕ)-1 = 1 by decide,Nat.mul_one] using!
       CentralBinomialSquareRootBound.normalized_square a
   have hwall : r^2*(3*(a : ℝ)+2) ≤ 2 := by
     have hh := mul_le_mul_of_nonneg_right hr2
@@ -47,7 +52,7 @@ theorem aggregate_le (a d t : ℕ) (ha : 6 ≤ a) (hd : 1 ≤ d) (ht : 2 ≤ t)
     (Nat.ceil_lt_add_one (div_nonneg ht0.le (Real.sqrt_nonneg _))).le
   have hMtR : M*5 ≤ t := by dsimp only [M]; exact_mod_cast hMt
   have hunit : (1 : ℝ) ≤ (t : ℝ)/(M*5) :=
-    (le_div_iff₀ (by positivity : 0 < M*5)).mpr (by simpa only [one_mul] using hMtR)
+    (le_div_iff₀ (by positivity : 0 < M*5)).mpr (by simpa only [one_mul] using! hMtR)
   have hg : g ≤ (t : ℝ)*b+(t : ℝ)/Real.sqrt L+(t : ℝ)/(M*5) := by
     change g ≤ (t : ℝ)*b+(⌈(t : ℝ)/Real.sqrt L⌉₊ : ℝ) at hcost
     linarith only [hcost,hceil,hunit]

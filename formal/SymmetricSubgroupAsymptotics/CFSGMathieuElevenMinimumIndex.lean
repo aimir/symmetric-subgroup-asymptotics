@@ -6,6 +6,7 @@ pinned simplicity makes every proper coset action faithful, so its
 degree is at least eleven. The existing actual eleven-point stabilizer
 then identifies the least proper index. No outer-order bound is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuElevenMinimumIndex

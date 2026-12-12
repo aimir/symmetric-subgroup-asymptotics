@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightKrylovFirstStep
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightKrylovFirstStep
+
+@[expose] public section
 
 /-! One already selected Krylov transition; recovery-split at the
 checked one-transition size. No full word matrix or new search. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightKrylovTransition02
 open CFSGFFourNormCertificateSparseAction CFSGReeFFourFieldEightKrylovData

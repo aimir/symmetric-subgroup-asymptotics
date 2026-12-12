@@ -9,6 +9,7 @@ middle-radical intersection J, and the same join M sup N. A proper join
 pays a factor two; a full join makes the quotient layer invariant under
 the displayed regular translations and Weyl, forcing J to be trivial. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityBinaryMiddleStabilizerIndex
@@ -48,7 +49,7 @@ theorem carrier_index_lower (q : CFSG.PrimePower) (hq : q.order=2)
   letI : Fintype (F q) := Fintype.ofFinite _
   letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   letI : CharP (F q) 2 := charP_of_card_eq_prime
-    (by simpa only [Nat.card_eq_fintype_card] using hF)
+    (by simpa only [Nat.card_eq_fintype_card] using! hF)
   have hdim : Module.finrank (F q) (fullEnvelope q)=2*4 := fullEnvelope_finrank q
   have hcentral : ¬D.central.range ≤ J :=
     BinaryCentralExtensionZeroLayer.central_range_not_le D J hM

@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.SingleCubicBinaryResidual
 image has exactly one cubic factor in its order. Cauchy's theorem gives
 an ACTUAL order-three subgroup for the retained binary separator. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneFaithfulOriginalOrder
 open BinaryPlaneAlternatingKernelPartition (Frame)

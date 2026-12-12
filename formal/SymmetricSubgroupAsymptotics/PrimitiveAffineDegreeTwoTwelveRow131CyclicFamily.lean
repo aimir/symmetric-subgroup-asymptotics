@@ -15,6 +15,7 @@ or quotient-socle assertion is part of this natural-module certificate.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

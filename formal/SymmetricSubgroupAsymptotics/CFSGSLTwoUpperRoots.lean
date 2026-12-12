@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeASLTwoWeyl
-import Mathlib.GroupTheory.Solvable
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeASLTwoWeyl
+public import Mathlib.GroupTheory.Solvable
+
+@[expose] public section
 
 /-! Literal upper roots and their soluble normalizer in SL₂. Every
 matrix condition is imposed on the original determinant-one matrix; the
@@ -107,7 +111,8 @@ theorem normalizer_le_borel :
   obtain ⟨a,ha⟩ := hc
   have hm : g*upper (1 : F)=upper a.toAdd*g := by
     have he := congrArg (fun z : SL2 (F:=F) => z*g) ha
-    simpa only [upperHom,mul_assoc,inv_mul_cancel,mul_one] using he.symm
+    change upper a.toAdd*g=(g*upper (1 : F)*g⁻¹)*g at he
+    simpa only [mul_assoc,inv_mul_cancel,mul_one] using he.symm
   have he := congrArg (fun z : SL2 (F:=F) => z.val 1 1) hm
   change (g.val*(upper (1 : F)).val) 1 1=((upper a.toAdd).val*g.val) 1 1 at he
   simp only [Matrix.mul_apply,Fin.sum_univ_two,upper_entry01,
@@ -116,8 +121,9 @@ theorem normalizer_le_borel :
 
 theorem upperRoot_normalizer_isSolvable :
     IsSolvable (Subgroup.normalizer (upperRoot (F:=F) : Set (SL2 (F:=F)))) := by
-  letI : IsSolvable (borel (F:=F)) := borel_isSolvable
-  exact solvable_of_solvable_injective (f := Subgroup.inclusion normalizer_le_borel)
+  letI : Group.IsSolvable (borel (F:=F)) := borel_isSolvable (F:=F)
+  exact Group.isSolvable_of_isSolvable_injective
+    (f := Subgroup.inclusion (normalizer_le_borel (F:=F)))
     (Subgroup.inclusion_injective _)
 
 end SymmetricSubgroupAsymptotics.CFSGSLTwoUpperRoots

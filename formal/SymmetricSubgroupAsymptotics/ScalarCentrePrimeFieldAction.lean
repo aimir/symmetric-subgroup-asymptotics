@@ -5,6 +5,7 @@ import Mathlib.Algebra.Module.ZMod
 Scalar-centre coordinates then give only a prime-field linear action;
 no full-field linearity or scalar character is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ScalarCentrePrimeFieldAction

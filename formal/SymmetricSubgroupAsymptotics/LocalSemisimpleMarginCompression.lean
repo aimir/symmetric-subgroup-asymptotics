@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.ActualBlockSemisimpleMargin
 actual local quotient image/kernel proof and original-block wreath lift are
 unchanged; the final source uses the exact existing padding-margin API. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

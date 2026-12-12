@@ -7,6 +7,9 @@ excess-one normal quotient. The actual source rank identifies its two
 possible correlated kernels internally. No source row, split condition,
 or finite normal list is supplied by the caller. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 variable {X : Type} [Finite X] {U : Subgroup (Equiv.Perm X)}
@@ -53,10 +56,10 @@ theorem top_thirty_one_all_normal_unit
   rcases hspace with hsmall | hlarge
   · have hK : F.kernelSpace = BinaryRegularEightNaturalRegistry.chart44.space := by
       rw [← haxis]
-      simpa only [K,F.literalTopAxis_space] using hsmall
+      simpa only [K,F.literalTopAxis_space] using! hsmall
     exact F.top31_kernel44_all_normal_unit hU hrank hH hK N hNderived hAbQ hnonab
   · have hK : F.kernelSpace = BinaryRegularEightNaturalRegistry.chart45.space := by
       rw [← haxis]
-      simpa only [K,F.literalTopAxis_space] using hlarge
+      simpa only [K,F.literalTopAxis_space] using! hlarge
     exact F.top31_kernel45_all_normal_unit hU hrank hH hK N hNderived hAbQ hnonab
 end SymmetricSubgroupAsymptotics.BinaryPairFrame

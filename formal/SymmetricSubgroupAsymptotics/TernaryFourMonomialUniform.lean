@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.SylowPrimePowerTransitive
 uniform generator bound one. The actual Sylow2 restriction is transitive,
 and its order is invertible in F3. All signs remain coordinate dependent. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.TernaryFourMonomialUniform

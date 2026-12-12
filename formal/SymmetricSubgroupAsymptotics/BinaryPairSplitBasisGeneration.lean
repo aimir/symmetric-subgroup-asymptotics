@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryCoordinateSpaces
 and zero lifts of top generators. Sparse words for those basis flips suffice;
 no multiplication table or full list of original source elements is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 
@@ -52,7 +55,7 @@ def physicalFlipSubmodule (C : Subgroup (Equiv.Perm X)) :
       rw [zero_smul,F.physicalFlip_zero_eq_one]
       exact C.one_mem
     · change F.physicalFlip (1 • a) ∈ C
-      simpa only [one_smul] using ha
+      simpa only [one_smul] using! ha
 
 /-- Kernel basis words and top generator words cover the whole literal
 zero model, including all correlated original kernel coordinates. -/
@@ -74,7 +77,7 @@ theorem splitAffineAction_le_of_kernel_basis_and_top {J : Type} {d : ℕ}
   apply (Subgroup.closure_le _).mpr
   rintro _ ⟨s,a,ha,rfl⟩
   have he : F.physicalFlip a * F.affinePermutation s.val 0 = F.affinePermutation s.val a := by
-    simpa only [add_zero] using F.physicalFlip_mul_affinePermutation a 0 s.val
+    simpa only [add_zero] using! F.physicalFlip_mul_affinePermutation a 0 s.val
   rw [← he]
   exact C.mul_mem (hk ha) (htop' s.property)
 

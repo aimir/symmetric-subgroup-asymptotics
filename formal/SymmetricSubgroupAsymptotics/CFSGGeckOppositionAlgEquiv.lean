@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Basic
-import Mathlib.Tactic.NoncommRing
+module
+
+public import Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Basic
+public import Mathlib.Tactic.NoncommRing
+
+@[expose] public section
 
 /-! The actual Geck opposition is multiplicative as well as a Lie map.
 This transfers polynomial identities between positive and negative roots. -/
@@ -7,6 +11,7 @@ set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGeckOppositionAlgEquiv
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {ι M N : Type*} [Fintype ι] [DecidableEq ι]
     [AddCommGroup M] [Module ℚ M] [AddCommGroup N] [Module ℚ N]
     {P : RootPairing ι ℚ M N} [P.IsCrystallographic] (b : P.Base)

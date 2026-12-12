@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineCoarsePrimeMultiplicity
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineCoarsePrimeMultiplicity
+
+@[expose] public section
 
 /-! One exact arithmetic table covers all composite primitive-affine
 degrees below1024 except binary dimensions2 through5. Rows are prime and
 dimension pairs, not action representatives or a group census. The two
 selected pilots were checked before this bounded expansion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 set_option maxRecDepth 4096
 set_option maxHeartbeats 1000000

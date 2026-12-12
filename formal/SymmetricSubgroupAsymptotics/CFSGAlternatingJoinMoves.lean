@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.CFSGAlternatingSylowNoFixedPoint
 /-! Move a point after an actual action homomorphism and subgroup inclusion.
 The subgroup and action carrier remain abstract throughout the coercion proof. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineSolubleDerivedTarget
-import SymmetricSubgroupAsymptotics.GrowingQuotientTransferNumerics
-import SymmetricSubgroupAsymptotics.FusionEpimorphismTransport
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineSolubleDerivedTarget
+public import SymmetricSubgroupAsymptotics.GrowingQuotientTransferNumerics
+public import SymmetricSubgroupAsymptotics.FusionEpimorphismTransport
+
+@[expose] public section
 
 /-!
 # Complete normal-axis reduction for primitive affine actions
@@ -13,6 +17,7 @@ choosing a finite catalogue representative.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -62,6 +67,7 @@ theorem completeQuotientWeight_le_normalAxis_mul
       (Nat.card {N : Subgroup L // N.Normal} : ℝ) *
         ((Nat.card (GroupEpimorphism J L) : ℝ) +
           completeQuotientWeight (R := P.complement x) J) := by
+  letI : Fintype (Subgroup L) := Fintype.ofFinite _
   have hnat : completeQuotientCount (R := L) J ≤
       Nat.card {N : Subgroup L // N.Normal} *
         (Nat.card (GroupEpimorphism J L) +
@@ -97,7 +103,7 @@ theorem completeQuotientWeight_le_normalAxis_mul
     calc
       _ ≤ (@Fintype.card {N : Subgroup L // N.Normal}
             (Subtype.fintype Subgroup.Normal)) * c := by
-        simpa [nsmul_eq_mul] using hsum
+        simpa [nsmul_eq_mul] using! hsum
       _ = Nat.card {N : Subgroup L // N.Normal} *
           (Nat.card (GroupEpimorphism J L) +
             completeQuotientCount (R := P.complement x) J) := by

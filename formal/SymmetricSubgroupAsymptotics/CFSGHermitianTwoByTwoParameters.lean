@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoRankOne
-import Mathlib.Algebra.Group.Subgroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoRankOne
+public import Mathlib.Algebra.Group.Subgroup.Basic
+
+@[expose] public section
 
 /-! The additive carrier of literal two-by-two Hermitian matrices.
 This is the exact coefficient group for the root-star cone argument,
 with the field involution retained as an explicit ring automorphism. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -12,14 +17,23 @@ namespace SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoRankOne
 variable {K : Type*} [Field K]
 
 def parameters (sigma : K ≃+* K) : AddSubgroup (Matrix (Fin 2) (Fin 2) K) where
-  carrier := Hermitian sigma
-  zero_mem' := by intro i j; change sigma 0 = 0; exact map_zero sigma
+  carrier := {A | Hermitian sigma A}
+  zero_mem' := by
+    change Hermitian sigma 0
+    intro i j; change sigma 0 = 0; exact map_zero sigma
   add_mem' := by
-    intro A B hA hB i j
+    intro A B hA hB
+    change Hermitian sigma A at hA
+    change Hermitian sigma B at hB
+    change Hermitian sigma (A + B)
+    intro i j
     change sigma (A j i + B j i) = A i j + B i j
     rw [map_add, hA i j, hB i j]
   neg_mem' := by
-    intro A hA i j
+    intro A hA
+    change Hermitian sigma A at hA
+    change Hermitian sigma (-A)
+    intro i j
     change sigma (-A j i) = -A i j
     rw [map_neg, hA i j]
 

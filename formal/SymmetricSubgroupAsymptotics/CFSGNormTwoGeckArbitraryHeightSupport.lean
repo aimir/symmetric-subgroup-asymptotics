@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckHeightSupport
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSupport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckHeightSupport
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSupport
+
+@[expose] public section
 
 /-! The original Geck operators are homogeneous for EVERY integral
 lattice functional. In particular, a simple root of height zero preserves
@@ -93,9 +97,9 @@ theorem canonicalRoot_preserves (height : (n→ℤ)→ₗ[ℤ]ℤ)
   have hE := field_E_support A hs hp b s height K i j k
   have hD := field_second_support A hs hp b s height K i j k
   have hEj : fieldRoot (realizationData A hs hp b s) K false i j k=0 :=
-    hE (by simpa only [hi,add_zero] using hjk)
+    hE (by simpa only [hi,add_zero,id_eq] using hjk)
   have hDj : fieldSecond (realizationData A hs hp b s) K false i j k=0 :=
-    hD (by simpa only [hi,mul_zero,add_zero] using hjk)
+    hD (by simpa only [hi,mul_zero,add_zero,id_eq] using hjk)
   have hne : j≠k := by intro h;subst k;exact hjk rfl
   simp only [canonicalRoot_val,Matrix.add_apply,Matrix.smul_apply,hEj,hDj,
     smul_zero,add_zero,Matrix.one_apply,if_neg hne]

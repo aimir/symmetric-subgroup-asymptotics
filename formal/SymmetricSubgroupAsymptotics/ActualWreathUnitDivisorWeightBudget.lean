@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.ActualWreathChiefChooseDivisorWeights
-import SymmetricSubgroupAsymptotics.ElementaryChargeUnitLogarithmic
-import SymmetricSubgroupAsymptotics.LargeOrbitGeneratorNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathChiefChooseDivisorWeights
+public import SymmetricSubgroupAsymptotics.ElementaryChargeUnitLogarithmic
+public import SymmetricSubgroupAsymptotics.LargeOrbitGeneratorNumerics
+
+@[expose] public section
 
 /-! The SAME chief trace simultaneously retains its exact divisor rate
 and the proved logarithmic constant1. Taking the minimum is valid on
 actual elementary charts; both rates are at leastone, so genuine internal
 simple-factor ordinary costs remain paid. No +1 premise is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ActualWreathUnitDivisorWeightBudget
 open ActualWreathChooseDivisorCapacity ActualWreathChiefWeightedPrimeBudget
@@ -22,7 +27,7 @@ theorem one_le_weight (t : ℕ) (ht : 2 ≤ t) (q e p : ℕ) : 1 ≤ weight t q 
   have hroot := Real.sqrt_pos.mpr hL
   have hsle : Real.sqrt (Real.logb 2 (t : ℝ)) ≤ (t : ℝ) :=
     (Real.sqrt_le_iff).mpr ⟨by positivity,LargeOrbitGeneratorNumerics.logb_le_square htR⟩
-  exact le_min ((le_div_iff₀ hroot).mpr (by simpa only [one_mul] using hsle))
+  exact le_min ((le_div_iff₀ hroot).mpr (by simpa only [one_mul] using! hsle))
     (one_le_divisorWeight t q e p)
 
 variable {Q I : Type} [Group Q] [Fintype I] [Nonempty I]
@@ -39,7 +44,7 @@ theorem layerCapacity_le_weight (S : ActualWreathCompressionState Q I)
   have hlog' : (ActualWreathElementaryOrdinaryStep.layerCapacity S phi C i : ℝ) ≤
       (Module.finrank (ZMod C.p) C.V : ℝ)*
         ((Fintype.card I : ℝ)/Real.sqrt (Real.logb 2 (Fintype.card I : ℝ))) := by
-    simpa only [c,actualCharge,mul_div_assoc] using hlog
+    simpa only [c,actualCharge,mul_div_assoc] using! hlog
   have hdiv := layerCapacity_le_divisorWeight S phi C i hI q e hq hd
   rw [weight,mul_min_of_nonneg _ _ (show (0 : ℝ) ≤ Module.finrank (ZMod C.p) C.V by positivity)]
   exact le_min hlog' hdiv

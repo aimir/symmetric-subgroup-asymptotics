@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckEnvelopeBlocks
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckNormalizerEnvelopeTwist
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeBruhatCover
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckEnvelopeBlocks
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckNormalizerEnvelopeTwist
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeBruhatCover
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Bruhat-cell invariance also holds for an element fixed modulo the
 actual elementary-group centre. The centre is kept inside the proved
 diagonal normalizer, with no scalar or literal-torus identification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

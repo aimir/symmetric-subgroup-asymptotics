@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CocycleCardinality
-import Mathlib.Algebra.Group.Subgroup.Lattice
+module
+
+public import SymmetricSubgroupAsymptotics.CocycleCardinality
+public import Mathlib.Algebra.Group.Subgroup.Lattice
+
+@[expose] public section
 
 /-!
 # Actual cocycles are determined by original generators

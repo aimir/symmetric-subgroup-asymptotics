@@ -1,6 +1,7 @@
 import SymmetricSubgroupAsymptotics.BinaryPlaneThreeTranslations
 import SymmetricSubgroupAsymptotics.Row27OriginalQuartetFrame
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Row27BinaryPlaneKernelModel
 open BinaryPlaneThreeTranslations (Plane Model Point)

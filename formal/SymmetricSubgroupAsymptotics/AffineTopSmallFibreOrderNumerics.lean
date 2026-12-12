@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.RankOneSharpOrderCubeNumerics
 dyadic interval; a single dyadic induction handles all later intervals.
 No primitive action or bounded-degree class table is enumerated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.AffineTopSmallFibreOrderNumerics
 
@@ -41,13 +42,13 @@ theorem binary_product_cube_le (n a : ℕ) (hn : 128≤n)
   by_cases h256 : 256≤n
   · let m := Nat.log 2 n
     have hm : 8≤m := Nat.le_log_of_pow_le (by decide : 1<2)
-      (show 2^8≤n by simpa only [show (2:ℕ)^8=256 by decide] using h256)
+      (show 2^8≤n by simpa only [show (2:ℕ)^8=256 by decide] using! h256)
     have hn0 : n≠0 := by omega
     have hlow : 2^m≤n := Nat.pow_log_le_self 2 hn0
     have hupp : n≤2^(m+1) := (Nat.lt_pow_succ_log_self (by decide : 1<2) n).le
     have ha : a≤2^((m+1)*(m+1)) := by
       apply horder.trans
-      simpa only [m,pow_mul] using Nat.pow_le_pow_left hupp (m+1)
+      simpa only [m,pow_mul] using! Nat.pow_le_pow_left hupp (m+1)
     have hb : 3*(m+1)*(m+1)+2≤n := (dyadic_budget m hm).trans hlow
     rw [Nat.mul_assoc] at hb
     have he : (n+(m+1)*(m+1))*3≤2*(2*n-1) := by omega
@@ -58,13 +59,13 @@ theorem binary_product_cube_le (n a : ℕ) (hn : 128≤n)
       _=4^(2*n-1) := by rw [show (4:ℕ)=2^2 by decide,pow_mul]
       _≤5^(2*n-1) := Nat.pow_le_pow_left (by decide) _
   · have hm : Nat.log 2 n<8 := Nat.log_lt_of_lt_pow (by omega : n≠0)
-      (by simpa only [show (2:ℕ)^8=256 by decide] using (show n<256 by omega))
+      (by simpa only [show (2:ℕ)^8=256 by decide] using! (show n<256 by omega))
     have ha : a≤n^8 := horder.trans (Nat.pow_le_pow_right (by omega) (by omega))
     have htwo : ((2:ℕ)^n)^3=8^n := by
       rw [←pow_mul,Nat.mul_comm n 3,pow_mul]
       norm_num
     have hpoly : (n^8)^3=n^24 := by
-      simpa only [show (8:ℕ)*3=24 by decide] using (pow_mul n 8 3).symm
+      simpa only [show (8:ℕ)*3=24 by decide] using! (pow_mul n 8 3).symm
     calc
       _≤(2^n*n^8)^3 := Nat.pow_le_pow_left (Nat.mul_le_mul_left _ ha) 3
       _=8^n*n^24 := by rw [mul_pow,htwo,hpoly]

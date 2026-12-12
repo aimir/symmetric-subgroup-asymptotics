@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierVaryingAxisRecovery
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierVaryingAxisRecovery
+
+@[expose] public section
 
 /-!
 # Naturality of quotient-identity carrier cells
@@ -17,6 +21,7 @@ of the same cardinality.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

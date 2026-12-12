@@ -103,7 +103,9 @@ private theorem sourceAux_weight (neg : Bool) (n : ℕ) (k : Positive A) (a : Fi
       cases neg <;> exact hw
     · simp only [sourceAux,dif_neg h]
       change ⁅coroot A neg a,dividedPower A neg (parent A hd hs hp k h).node 1
-        (sourceAux A hd hs hp neg n (parent A hd hs hp k h).root).val⁆=_
+        (sourceAux A hd hs hp neg n (parent A hd hs hp k h).root).val⁆=
+        weight A a k • (dividedPower A neg (parent A hd hs hp k h).node 1
+          (sourceAux A hd hs hp neg n (parent A hd hs hp k h).root).val)
       have hw := coroot_dividedPower A neg a (parent A hd hs hp k h).node _ _
         (ih (parent A hd hs hp k h).root) 1
       simpa only [Nat.cast_one,one_mul,weight_parent A hd hs hp a k h] using hw

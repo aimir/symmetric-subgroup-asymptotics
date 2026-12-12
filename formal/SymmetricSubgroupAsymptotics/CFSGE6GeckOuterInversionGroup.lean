@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckOuterTripleChart
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterInversionRoots
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylIntersectionCardinality
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCanonicalSimpleRootLine
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckOuterTripleChart
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterInversionRoots
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylIntersectionCardinality
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCanonicalSimpleRootLine
+
+@[expose] public section
 
 /-! The actual inversion subgroup of the outer paired E6 word is the
 range of the three-parameter orthogonal chart. The support recognition
 and the genuine root-line equality retain arbitrary selected-root signs.
 No diagram or Ree fixed-point lift is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -82,7 +87,7 @@ theorem outerInversion_eq_triple_range (K : Type) [Field K] [Finite K] :
       have hk : ¬∀j,0≤(CFSGNormTwoGeckWeylWordDegree.wordRoot A hs hp
           (coordinateBase A hd hs hp ho) (coordinateIndexEquiv A hd hs hp ho)
           blockWord k.val.val).val j := by
-        simpa only [signRoots,if_true,Finset.mem_filter,Finset.mem_univ,true_and] using k.property
+        simpa only [signRoots,if_true,Finset.mem_filter,Finset.mem_univ,true_and] using! k.property
       obtain ⟨i,hi,he⟩ := (outer_negative_iff k.val).mp hk
       change selectedRootElement A hd hs hp ho K k.val.val a.toAdd∈(rawTripleHom K).range
       have hr := selectedRootElement_mem A hd hs hp ho K k.val.val a.toAdd

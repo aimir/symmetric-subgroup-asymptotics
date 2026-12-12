@@ -4,6 +4,9 @@ import Mathlib.GroupTheory.SpecificGroups.Alternating
 /-! Every nonidentity involution has an actual odd element in the kernel
 of its centralizer's cycle action: any one of its literal two-cycles. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

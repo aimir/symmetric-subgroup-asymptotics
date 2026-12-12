@@ -6,6 +6,7 @@ import Lean.Elab.Tactic.Omega
 /-! Integer rounding for three actual odd-affine block layers. The top
 may use its rounded smaller-degree bound, including the S3 exception. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.OddAffineBlockGeneratorNumerics
 
 theorem two_mul_add_one_le_pow (p d : ℕ) (hp : 3 ≤ p) (hd : 1 ≤ d) :
@@ -15,7 +16,7 @@ theorem two_mul_add_one_le_pow (p d : ℕ) (hp : 3 ≤ p) (hd : 1 ≤ d) :
   | succ d ih =>
       by_cases hz : d = 0
       · subst d
-        simpa only [Nat.zero_add,pow_one] using hp
+        simpa only [Nat.zero_add,pow_one] using! hp
       · have hrec := ih (by omega)
         rw [pow_succ]
         have hm := Nat.mul_le_mul hrec hp
@@ -28,8 +29,8 @@ theorem two_mul_add_two_le_pow (p d : ℕ) (hp : 3 ≤ p) (hd : 1 ≤ d)
   | succ d =>
       by_cases hz : d = 0
       · subst d
-        have hp5 : 5 ≤ p := by simpa only [Nat.zero_add,pow_one] using hfive
-        simpa only [Nat.zero_add,pow_one] using (show 4 ≤ p from by omega)
+        have hp5 : 5 ≤ p := by simpa only [Nat.zero_add,pow_one] using! hfive
+        simpa only [Nat.zero_add,pow_one] using! (show 4 ≤ p from by omega)
       · have hdpos : 1 ≤ d := by omega
         have hrec := two_mul_add_one_le_pow p d hp hdpos
         rw [pow_succ]

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalExchange
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalExchange
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! An explicit K-linear correction into two Hermitian perpendicular
 spaces. On the hyperbolic residue it preserves the ACTUAL sesquilinear
 pairing, with no bilinear substitution or Witt-extension assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -37,11 +42,11 @@ private theorem pair_sub_right (sigma : K ≃+* K) (H : Matrix I I K)
 
 private theorem pair_smul_left (sigma : K ≃+* K) (H : Matrix I I K)
     (a : K) (x y : I → K) : hermitianPair sigma H (a • x) y = sigma a * hermitianPair sigma H x y := by
-  simpa only [one_smul, mul_one] using hermitianPair_smul sigma H a 1 x y
+  simpa only [one_smul, mul_one] using! hermitianPair_smul sigma H a 1 x y
 
 private theorem pair_smul_right (sigma : K ≃+* K) (H : Matrix I I K)
     (a : K) (x y : I → K) : hermitianPair sigma H x (a • y) = a * hermitianPair sigma H x y := by
-  simpa only [one_smul, map_one, one_mul] using hermitianPair_smul sigma H 1 a x y
+  simpa only [one_smul, map_one, one_mul] using! hermitianPair_smul sigma H 1 a x y
 
 theorem correction_orthogonal (sigma : K ≃+* K) (H : Matrix I I K)
     (e w : I → K) (j : V →ₗ[K] (I → K)) (hc : hermitianPair sigma H w e ≠ 0) (z : V) :
@@ -74,7 +79,7 @@ theorem correction_injective (sigma : K ≃+* K) (H : Matrix I I K)
     Function.Injective (correction sigma H e w j) := by
   intro z z' hz
   have hh := congrArg pi hz
-  simpa only [correction_leftInverse sigma H e w j pi hj he] using hh
+  simpa only [correction_leftInverse sigma H e w j pi hj he] using! hh
 
 theorem correction_orthogonal_to (sigma : K ≃+* K) (H : Matrix I I K)
     (e w u : I → K) (j : V →ₗ[K] (I → K))

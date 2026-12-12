@@ -112,7 +112,7 @@ theorem central_and_derived_finrank_le
       Module.finrank (ZMod 2) (binaryCentralOmegaSubmodule (commutator Q)) ≤
         Nat.card X / 2 := by
   have hCsection : PrimeSectionalRankBound 2 C 1 :=
-    primeSectionalRankBound_of_card_le 2 C 1 (by simpa using hC)
+    primeSectionalRankBound_of_card_le 2 C 1 (by simpa using! hC)
   have hXsection : PrimeSectionalRankBound 2 (Equiv.Perm X) (Nat.card X / 2) := by
     intro L
     exact permutation_primeCharacterRank_le 2 L X

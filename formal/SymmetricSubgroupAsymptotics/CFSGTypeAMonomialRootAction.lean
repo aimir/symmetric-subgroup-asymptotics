@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialMatrices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialMatrices
+
+@[expose] public section
 
 /-! Exact elementary-root transport by actual monomial matrices. Every
 nonzero row weight and original point permutation is retained. -/
@@ -31,7 +35,7 @@ theorem monomial_mul_transvection (σ : Equiv.Perm n) (d : n→F)
     have hσr : σ r≠i := by
       intro he
       apply hr
-      simpa only [σ.symm_apply_apply] using congrArg σ.symm he
+      simpa only [σ.symm_apply_apply] using! congrArg σ.symm he
     simp [monomial_apply,hσr]
   · rw [Matrix.mul_single_apply_of_ne _ _ _ _ _ hs,
       Matrix.single_mul_apply_of_ne _ _ _ _ _ hr]
@@ -50,7 +54,7 @@ theorem monomial_conjugation (W : SL (n:=n) (F:=F)) (σ : Equiv.Perm n) (d : n�
     rw [hW]
     exact monomial_mul_transvection σ d i j a hd
   have hc := congrArg (fun X : SL (n:=n) (F:=F) => X*W⁻¹) hm
-  simpa only [mul_assoc,mul_inv_cancel,mul_one] using hc
+  simpa only [mul_assoc,mul_inv_cancel,mul_one] using! hc
 
 /-- A full root group is carried to a full root group, with no assumption
 that its original coefficient is preserved by the monomial weights. -/
@@ -66,6 +70,6 @@ theorem full_root_transfer (H : Subgroup (SL (n:=n) (F:=F)))
   have he : d (σ.symm i)*a/d (σ.symm j)=b := by
     dsimp [a]
     field_simp [hd (σ.symm i),hd (σ.symm j)]
-  simpa only [he] using hm
+  simpa only [he] using! hm
 
 end SymmetricSubgroupAsymptotics.CFSGTypeAMonomialRootAction

@@ -9,6 +9,7 @@ The two original generator lists lie in the faithful product action; their
 already proved24/48source cardinalities give equality of the actual ranges.
 No abstract-order recognition or new normal census is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FourPairCentralProductCanonicalRows
 open Non2UnipotentPrefixFiniteMenu
@@ -57,7 +58,7 @@ theorem action_injective {A : Type} [Group A] (rho : A →* Equiv.Perm (Fin 4))
     exact congrArg Prod.fst (congrFun (congrArg Equiv.toFun hp) (i,1))
   · have hb := congrArg Prod.snd (congrFun (congrArg Equiv.toFun hp) (0,1))
     change g.2*1=h.2*1 at hb
-    simpa only [mul_one] using hb
+    simpa only [mul_one] using! hb
 
 private def toRange {A : Type} [Group A] (rho : A →* Equiv.Perm (Fin 4))
     (hrho : Function.Injective rho) : A × C2 ≃* (action rho).range :=

@@ -7,6 +7,7 @@ contains the displayed Klein involution; its commutators with eight
 coordinate translations force six augmentation directions. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -23,7 +24,7 @@ instance : ambientTranslationKernel.Normal :=
 
 def ambientNormalSpace (N : Subgroup Ambient) : Submodule Scalar FullCoordinates where
   carrier := {x | (inl (Multiplicative.ofAdd x) : Ambient) ∈ N}
-  zero_mem' := by simpa only [ofAdd_zero, map_one] using N.one_mem
+  zero_mem' := by simpa only [ofAdd_zero, map_one] using! N.one_mem
   add_mem' := by
     intro x y hx hy
     change (inl (Multiplicative.ofAdd x * Multiplicative.ofAdd y) : Ambient) ∈ N
@@ -36,8 +37,8 @@ def ambientNormalSpace (N : Subgroup Ambient) : Submodule Scalar FullCoordinates
       · exact Or.inl rfl
       · exact Or.inr rfl
     rcases ha with rfl | rfl
-    · simpa only [zero_smul, ofAdd_zero, map_one] using N.one_mem
-    · simpa only [one_smul] using hx
+    · simpa only [zero_smul, ofAdd_zero, map_one] using! N.one_mem
+    · simpa only [one_smul] using! hx
 
 theorem ambientNormalSpace_conjugate (N : Subgroup Ambient) (hN : N.Normal)
     (g : Ambient) (x : FullCoordinates) (hx : x ∈ ambientNormalSpace N) :
@@ -73,11 +74,11 @@ theorem ambientNormalSpace_difference (N : Subgroup Ambient) (hN : N.Normal)
   let t : Ambient := inl (Multiplicative.ofAdd x)
   have h : g * t * g⁻¹ * t⁻¹ ∈ N := by
     have hc := hN.conj_mem g⁻¹ (N.inv_mem hg) t
-    simpa only [mul_assoc] using N.mul_mem hg hc
+    simpa only [mul_assoc] using! N.mul_mem hg hc
   dsimp only [t] at h
   rw [ambient_conjugate_inl, ← map_inv, ← map_mul] at h
   change (inl (Multiplicative.ofAdd (fullComplementLinear g.right x - x)) : Ambient) ∈ N
-  simpa only [ofAdd_sub, div_eq_mul_inv] using h
+  simpa only [ofAdd_sub, div_eq_mul_inv] using! h
 
 theorem outside_translation_lift_u (N : Subgroup Ambient) (hN : N.Normal)
     (hNE : ¬ N ≤ ambientTranslationKernel) : ∃ g ∈ N, g.right = uElement := by

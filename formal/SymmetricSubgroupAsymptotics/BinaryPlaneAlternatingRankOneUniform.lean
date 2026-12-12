@@ -10,6 +10,9 @@ translation generator. The scalar polynomial operator is assembled from
 actual normal V4 and normalized top-three lifts; the original binary
 subspaces and their retained sections are preserved throughout. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneAlternatingRankOneUniform

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylRootStrings
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralRealization
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalWeyl
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylRootStrings
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralRealization
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalWeyl
+
+@[expose] public section
 
 /-! The actual quadratic unit Weyl word has fourth power one over every
 coefficient ring. The proof uses its SAME rational norm-two root columns

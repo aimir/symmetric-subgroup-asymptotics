@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.Sylow
-import Mathlib.Tactic.Group
+module
+
+public import Mathlib.GroupTheory.Sylow
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! A homomorphism with central kernel which is injective on one Sylow
 separates ALL p-elements. This is stronger than separate injectivity on
@@ -20,7 +24,7 @@ theorem central_p_element_mem (P : Sylow p G) (z : G)
   have hsup : IsPGroup p (Subgroup.zpowers z ⊔ (P : Subgroup G) : Subgroup G) :=
     hZ.to_sup_of_normal_right' P.isPGroup'
       (hZc.trans (Subgroup.center_le_normalizer _))
-  have he := P.is_maximal' hsup le_sup_right
+  have he := P.maximal_isPGroup.eq_of_ge hsup le_sup_right
   have hZP : Subgroup.zpowers z ≤ (P : Subgroup G) := by
     rw [← he]
     exact le_sup_left
@@ -48,7 +52,7 @@ theorem eq_of_p_elements (f : G →* H) (P : Sylow p G)
     have hc := Subgroup.mem_center_iff.mp (hker hz) y
     have hh := congrArg (fun a : G => a * y) hc
     change (y * (x * y⁻¹)) * y = ((x * y⁻¹) * y) * y at hh
-    simpa only [mul_assoc, inv_mul_cancel, mul_one] using hh.symm
+    simpa only [mul_assoc, inv_mul_cancel, mul_one] using! hh.symm
   obtain ⟨a, ha⟩ := hx
   obtain ⟨b, hb⟩ := hy
   have hxa : x ^ p ^ (a + b) = 1 := by rw [pow_add, pow_mul, ha, one_pow]

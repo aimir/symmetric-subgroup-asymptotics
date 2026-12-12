@@ -1,8 +1,13 @@
-import Mathlib.LinearAlgebra.BilinearForm.Basic
+module
+
+public import Mathlib.LinearAlgebra.BilinearForm.Basic
+
+@[expose] public section
 
 /-! Two nonzero linear functionals with the same kernel differ by a
 nonzero scalar. The proof retains an actual normalized vector. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGLinearFunctionalKernelScalar
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]

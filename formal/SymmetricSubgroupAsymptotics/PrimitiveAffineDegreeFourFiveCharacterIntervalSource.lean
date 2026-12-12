@@ -14,6 +14,7 @@ than by a false pointwise normalization on each literal action.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -60,7 +61,7 @@ private theorem logb_two_five_lt_seven_thirds :
   simp only [Real.logb_pow,
     Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2), mul_one] at hlog
   exact (lt_div_iff₀ (by norm_num : (0 : ℝ) < 3)).2 (by
-    simpa only [mul_comm] using hlog)
+    simpa only [mul_comm] using! hlog)
 
 /-- Three nonzero vectors per binary affine block. -/
 theorem degreeFour_quotientDegree_eq_three_mul
@@ -233,7 +234,7 @@ noncomputable def boundedCompleteCharacterCertificate
   T_nonneg := fun _ => D.tailConstant_nonneg
   broad_source_envelope := by
     intro b J
-    simpa using D.completeSource_envelope lit
+    simpa using! D.completeSource_envelope lit
       (preE7NoPairNoC3BroadActionPredicate w U b) J
 
 theorem boundedCompleteCharacterParameters
@@ -252,12 +253,12 @@ theorem boundedCompleteCharacterParameters
       (boundedCompleteCharacterCertificate D lit family).alpha
       (boundedCompleteCharacterCertificate D lit family).theta := by
   simpa [boundedCompleteCharacterCertificate, boundedCharacterDegree,
-    boundedCharacterDelta, boundedCharacterCutoff] using
+    boundedCharacterDelta, boundedCharacterCutoff] using!
     (preE7Padded_entryParameters_withTail
       (w := w) (v0 := boundedCharacterSourceDegree D)
       (eta := (0 : ℝ)) (theta := D.theta)
       (by norm_num) (le_max_left 2 D.quotientDegree)
-      (by simpa using hmargin) htheta)
+      (by simpa using! hmargin) htheta)
 
 /-- Bounded-width numerical package for a complete character interval.
 The main coefficient is one.  The literal finite tail constant is retained
@@ -278,7 +279,7 @@ noncomputable def boundedCompleteCharacterNumericalPackage
       parameters := ?_
       main_total_growth := .inl ?_
       tail_total_growth := .inr ?_ }
-  · simpa only [C] using
+  · simpa only [C] using!
       boundedCompleteCharacterParameters D lit family hmargin htheta
   · intro b
     change (1 : ℝ) ≤
@@ -338,7 +339,7 @@ noncomputable def degreeFourCharacterIntervalSource
           preE7CharacterRho * (4 * s : ℕ) := by rw [hwNat]
       _ ≤ ((evenWidth (4 * s) : ℝ) - (max 2 (3 * s) : ℕ)) / 8 :=
         by
-          simpa only [Nat.cast_mul, Nat.cast_ofNat] using
+          simpa only [Nat.cast_mul, Nat.cast_ofNat] using!
             degreeFour_comparator_margin_of_width s hs
       _ = ((evenWidth w : ℝ) - (max 2 (quotientDegree block) : ℕ)) / 8 := by
         rw [heven, hq]
@@ -431,14 +432,14 @@ noncomputable def degreeFiveCharacterIntervalSource
         linarith
     simpa only [D, degreeFiveCompleteCharacterInterval,
       SocleGeneratorCharacterIntervalData.toCompleteCharacterIntervalData_theta,
-      degreeFiveSocleGeneratorInterval, Nat.cast_one, one_mul] using htheta
+      degreeFiveSocleGeneratorInterval, Nat.cast_one, one_mul] using! htheta
   · have hw := width_eq block
     rcases hs with hs | hs
     · calc
-        w = 5 * 2 := by simpa only [hr, hs] using hw
+        w = 5 * 2 := by simpa only [hr, hs] using! hw
         _ ≤ 12288 := by norm_num
     · calc
-        w = 5 * 3 := by simpa only [hr, hs] using hw
+        w = 5 * 3 := by simpa only [hr, hs] using! hw
         _ ≤ 12288 := by norm_num
 
 end PrimitiveAffineImprimitiveBlockTransfer

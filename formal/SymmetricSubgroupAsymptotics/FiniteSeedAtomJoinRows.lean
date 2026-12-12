@@ -7,6 +7,7 @@ this family. No assertion that a displayed finite family is exhaustive
 is assumed here. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 

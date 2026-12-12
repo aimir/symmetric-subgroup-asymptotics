@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.SchreierKernelGenerators
 The closure theorem is internal to that kernel and can feed a selected
 finite quotient-word graph without replacing the original group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 variable {G Q ι : Type*} [Group G] [Group Q]

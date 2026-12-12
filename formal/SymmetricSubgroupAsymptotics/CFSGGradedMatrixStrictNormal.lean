@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixTriangularUnits
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixTriangularUnits
+
+@[expose] public section
 
 /-! The strict associated-graded kernel is normalized by the same weak
 triangular group, with repeated integer weights allowed. This is a literal
 matrix support result; it assumes no parabolic or root-group recognition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGradedMatrixStrictNormal

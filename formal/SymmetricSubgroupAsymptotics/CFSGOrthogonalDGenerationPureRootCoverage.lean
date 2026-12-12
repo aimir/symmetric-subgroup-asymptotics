@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationPureStarCoverage
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationRootLineSymmetries
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationPureStarCoverage
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationRootLineSymmetries
+
+@[expose] public section
 
 /-! Every original D simple-root parameter follows from the full
 short line, initial star line and pure original Coxeter word. This is
@@ -101,7 +105,7 @@ theorem all_roots_mem (s : ℕ) (H : Subgroup (Mat K (s + 4))ˣ)
           obtain ⟨g, hg, he⟩ := hn t
           exact ⟨g, hg, he.trans (minusArray_eq_rootArray K (pen (s + 2)) (last (s + 2)) t).symm⟩)
         (rootElement K (s + 4) true (last (s + 2)) a).val a
-      simpa only [minusArray, plusArray, Matrix.transpose_add, Matrix.transpose_sub,
+      simpa only [ite_true, minusArray, plusArray, Matrix.transpose_add, Matrix.transpose_sub,
         Matrix.transpose_one, Matrix.transpose_single] using forkRoot_coe K s true a
 
 theorem elementary_le_of_root_lines (s : ℕ) (H : Subgroup (Mat K (s + 4))ˣ)

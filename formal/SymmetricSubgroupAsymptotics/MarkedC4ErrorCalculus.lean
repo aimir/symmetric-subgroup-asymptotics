@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.MarkedC4PermutationEncoding
-import SymmetricSubgroupAsymptotics.MarkedC4GlobalReduction
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4PermutationEncoding
+public import SymmetricSubgroupAsymptotics.MarkedC4GlobalReduction
+
+@[expose] public section
 
 /-!
 # Uniform error calculus for the marked moment reductions
@@ -11,6 +15,7 @@ the structural interfaces never need to state a marked asymptotic theorem.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -125,7 +130,7 @@ theorem markedMomentBound_of_error
   intro r hr
   exact (hbound b r).trans
     (Real.rpow_le_rpow_of_exponent_le (by norm_num)
-      (by simpa [add_comm] using add_le_add_left (hb r hr) (markedF b r)))
+      (by simpa [add_comm] using! add_le_add_left (hb r hr) (markedF b r)))
 
 /-- A pointwise multiplicative reduction, written in exponent form. -/
 structure MarkedMomentReduction

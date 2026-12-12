@@ -11,6 +11,7 @@ The remaining one-factor branch uses the literal compressed source,
 outer-chief quotient and strictly-smaller TRANSITIVE top induction.
 No model callback or fitted aggregate is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.OriginalNonaffineBoundedHeadSmallLocalOrdinaryStep
@@ -71,9 +72,9 @@ theorem genRank_le_ceiling (i : block.Points) (hsmall : Nat.card block.Fibre < 3
     have htop : (MarkedC4.genRank block.Top : ℝ) ≤ traceyPermutationGeneratorCeiling t := by
       letI : MulAction.IsPretransitive block.Top block.Points := block.top_pretransitive
       exact_mod_cast rank_of_faithful_transitive_action n hbelow block.Top block.Points
-        block.degrees_ge_two.2 (by simpa only [Nat.card_fin] using block.degrees_lt.2)
+        block.degrees_ge_two.2 (by simpa only [Nat.card_fin] using! block.degrees_lt.2)
     have hI : 2 ≤ Fintype.card block.Points := by
-      simpa only [Fintype.card_eq_nat_card] using ht
+      simpa only [Fintype.card_eq_nat_card] using! ht
     have hsource := genRank_le_simple_add_outer_rate_of_one_factor (initialState J block) D i hI hk
     simp only [outerMultiplicity,hk,Nat.one_mul,Nat.factorial_one,
       ArithmeticFunction.cardFactors_one,Nat.add_zero,Fintype.card_eq_nat_card] at hsource
@@ -91,16 +92,16 @@ theorem genRank_le_ceiling (i : block.Points) (hsmall : Nat.card block.Fibre < 3
           · have hb3 := (PrimitiveSocleDegreeBelowTwentyFiveOuterMultiplicity.factor_and_outer_multiplicity
               D (by omega) ell hell horder houter).2
             have hb3R : (B : ℝ) ≤ 3 := by exact_mod_cast hb3
-            simpa only [if_pos hl] using hb3R
+            simpa only [if_pos hl] using! hb3R
           · have hb4R : (B : ℝ) ≤ 4 := by exact_mod_cast hb4
-            simpa only [if_neg hl] using hb4R
+            simpa only [if_neg hl] using! hb4R
         exact NonaffineBoundedHeadSmallLocalOrdinaryAggregate.ten_generator_cost_le
           r t hr hsmall ht _ _ (by positivity) (by exact_mod_cast hH) (by positivity) hb
       · exact NonaffineBoundedHeadSmallLocalOrdinaryAggregate.seven_generator_cost_le
           r t hr hsmall ht _ _ (by positivity) (by exact_mod_cast hH) (by positivity)
           (by exact_mod_cast hb4)
     have hreal := hcost.trans hnum
-    have hproduct : r*t = n := by simpa only [Nat.card_fin] using block.degree_product
+    have hproduct : r*t = n := by simpa only [Nat.card_fin] using! block.degree_product
     have hproductR : (r : ℝ)*(t : ℝ) = (n : ℝ) := by exact_mod_cast hproduct
     rw [hproductR] at hreal
     have hh := hreal.trans (Nat.le_ceil ((n : ℝ)/Real.sqrt (Real.logb 2 (n : ℝ))))
@@ -114,12 +115,12 @@ theorem genRank_le_ceiling (i : block.Points) (hsmall : Nat.card block.Fibre < 3
         ((Nat.pow_le_pow_left h6 D.factorCount).trans hdegree)
       change 36 ≤ Nat.card block.Fibre at hp
       omega
-    have hellFive : LeastProperIndex D.Simple 5 := by simpa only [he5] using hell
-    have horderFive : 5^2 < Nat.card D.Simple := by simpa only [he5] using horder
+    have hellFive : LeastProperIndex D.Simple 5 := by simpa only [he5] using! hell
+    have horderFive : 5^2 < Nat.card D.Simple := by simpa only [he5] using! horder
     obtain ⟨eA⟩ := SimpleLeastIndexFiveRecognition.exists_mulEquiv_alternating_five
       D.Simple D.noncommutative hellFive horderFive
     have eModel : D.Simple ≃* (CFSG.Index.alternating 5 (by decide)).Model := by
-      simpa only [CFSG.Index.instGroupModel,CFSG.Index.Model] using eA
+      simpa only [CFSG.Index.instGroupModel,CFSG.Index.Model] using! eA
     exact OriginalNonaffinePairFamiliesAllDegreeOrdinaryStep.genRank_le_ceiling
       J block D (.alternating 5 (by decide)) (by trivial) eModel i hbelow
 

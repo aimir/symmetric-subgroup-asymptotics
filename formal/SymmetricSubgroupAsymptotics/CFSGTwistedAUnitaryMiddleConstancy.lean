@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleEdge
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleEdge
+
+@[expose] public section
 
 /-! The actual outside-point graph is connected, so its uniquely
 normalized image middle coefficient is constant. Connectivity is the
 checked original geometric theorem, not an additional input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

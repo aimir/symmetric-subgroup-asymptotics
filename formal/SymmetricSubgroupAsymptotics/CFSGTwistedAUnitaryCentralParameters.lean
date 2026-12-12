@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralDerived
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalFixedSpace
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedField
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralDerived
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalFixedSpace
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedField
+
+@[expose] public section
 
 /-! The actual signed central parameter line has q elements. Dividing
 by a genuine nonzero central parameter gives the ACTUAL Frobenius-fixed

@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveSocleTitsBoundedSharp
 branch paid by the literal Tits model packet. Only affine16 and actual
 sporadic factor witnesses remain. No new model callback is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveBoundedSharpTitsCompleteCFSGReduction
@@ -18,7 +19,7 @@ theorem genRank_le_sharpFloor_or_actual_residual
       ∃ D : NonaffineData J (Fin n), ∃ s : CFSG.Sporadic,
         Nonempty (D.Simple ≃* (CFSG.Index.sporadic s).Model) := by
   letI : Nontrivial (Fin n) := Finite.one_lt_card_iff_nontrivial.mp
-    (by simpa only [Nat.card_fin] using (show 1 < n by omega))
+    (by simpa only [Nat.card_fin] using! (show 1 < n by omega))
   letI : MulAction.IsPreprimitive J (Fin n) := hprimitive
   rcases PrimitiveBoundedSharpCFSGReduction.genRank_le_sharpFloor_or_actual_residual
       hCFSG n hlo hhi J hprimitive with hpaid | haffine | ⟨D,j,hj,⟨e⟩⟩
@@ -27,8 +28,8 @@ theorem genRank_le_sharpFloor_or_actual_residual
   · cases j <;> try exact hj.elim
     case tits =>
       have hpaid := PrimitiveSocleTitsBoundedSharp.genRank_le_sharpFloor D e
-        (by simpa only [Nat.card_fin] using hhi)
-      exact Or.inl (by simpa only [Nat.card_fin] using hpaid)
+        (by simpa only [Nat.card_fin] using! hhi)
+      exact Or.inl (by simpa only [Nat.card_fin] using! hpaid)
     case sporadic s => exact Or.inr (Or.inr ⟨D,s,⟨e⟩⟩)
 
 theorem exists_generating_finset_or_actual_residual

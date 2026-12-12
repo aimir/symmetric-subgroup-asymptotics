@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.LargeOrbitGeneratorConsequences
+module
+
+public import SymmetricSubgroupAsymptotics.LargeOrbitGeneratorConsequences
+
+@[expose] public section
 
 /-! An abelian kernel's ambient normal generators lift ordinary
 generators of the actual quotient. Normal closure alone would not suffice
@@ -6,6 +10,7 @@ for arbitrary kernels. The proof uses the abelian supplement property and
 keeps both finite generating sets in the original source. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -32,7 +37,7 @@ theorem genRank_le_quotient_add_normalGen
       simp only [T, Finset.coe_image, Set.mem_image]
       constructor
       · rintro ⟨_, ⟨y, hy, rfl⟩, rfl⟩
-        simpa only [hlift] using hy
+        simpa only [hlift] using! hy
       · intro hq
         exact ⟨lift q, ⟨q, hq, rfl⟩, hlift q⟩
     rw [himage, hgenS]

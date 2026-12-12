@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreCrossNodeCommutation
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalRealization
-import Mathlib.Data.Fintype.EquivFin
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreCrossNodeCommutation
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalRealization
+public import Mathlib.Data.Fintype.EquivFin
+
+@[expose] public section
 
 /-! Genuine paired fixed-root words in the ORIGINAL twisted-A source.
 The commutation is proved on the original integral lattice, not pulled

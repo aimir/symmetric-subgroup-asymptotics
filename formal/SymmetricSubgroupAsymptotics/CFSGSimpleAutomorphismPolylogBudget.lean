@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGFiniteFamilyGeneration
 families use proved source generators and proper-index geometry; the
 finite residual menu uses its genuine finite generation constant. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGSimpleAutomorphismPolylogBudget

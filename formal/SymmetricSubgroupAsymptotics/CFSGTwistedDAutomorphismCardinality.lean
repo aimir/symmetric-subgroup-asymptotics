@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAutomorphismGeometry
-import SymmetricSubgroupAsymptotics.CFSGQuadraticSimilitudeGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAutomorphismGeometry
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticSimilitudeGroup
+
+@[expose] public section
 
 /-! The faithful original automorphism action is encoded by a genuine
 fixed-field automorphism and the point image of an actual similitude.
 Scalar-kernel cancellation bounds that point image by the full original
 fixed-Q isometry group. No isometry index or outer-order bound is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDAutomorphismCardinality

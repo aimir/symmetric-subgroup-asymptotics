@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDSingularPlaneOrbit
-import SymmetricSubgroupAsymptotics.CFSGTwistedDProjectiveRootFamily
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDSingularPlaneOrbit
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDProjectiveRootFamily
+
+@[expose] public section
 
 /-! An actual fixed-field two-plane determines its whole relative
 highest-root subgroup, through the SAME quadratic pair operator.
 There is no ambient extension-field plane substitution. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDPlaneRootLine

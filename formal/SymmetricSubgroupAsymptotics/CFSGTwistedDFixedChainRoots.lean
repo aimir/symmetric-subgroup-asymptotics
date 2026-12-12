@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPairedRootImages
-import SymmetricSubgroupAsymptotics.CFSGTwistedDA2MatrixWitness
-import SymmetricSubgroupAsymptotics.CFSGTwistedDSingularPrefix
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPairedRootImages
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDA2MatrixWitness
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDSingularPrefix
+
+@[expose] public section
 
 /-! Every untouched chain node gives an actual ORIGINAL Fixed root.
 Its natural image is the literal SL-chain element at the same coordinates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDFixedChainRoots
@@ -12,7 +17,7 @@ open CFSG.Models.Chevalley CFSGSerreOrdinaryTwists CFSGSerreFixedRootElements
 open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDGenerationSLDouble
 open CFSGTwistedDFixedA2 CFSGTwistedDSingularPrefix CFSGTwistedDA2MatrixWitness
 
-private theorem rank_ge_four (s : ℕ) : 4 ≤ s + 4 := by omega
+theorem rank_ge_four (s : ℕ) : 4 ≤ s + 4 := by omega
 
 def nextCoordinate (s : ℕ) (i : Fin (s + 2)) : Fin (s + 4) :=
   ⟨i.val + 1, by have := i.isLt; omega⟩

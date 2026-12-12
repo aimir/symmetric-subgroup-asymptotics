@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperCenter
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralRoot
-import SymmetricSubgroupAsymptotics.CFSGMatrixConjugateDisplacement
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperCenter
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralRoot
+public import SymmetricSubgroupAsymptotics.CFSGMatrixConjugateDisplacement
+
+@[expose] public section
 
 /-! The displacement of each nonidentity ACTUAL central root has the
 same natural centre line. Literal conjugation transports that line to

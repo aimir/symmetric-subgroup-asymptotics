@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.TraceySharpHalfDegreeNumerics
 These are lower bounds on that floor, not replacements by the weaker
 ordinary half-degree target. No permutation-group theorem is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TinyPrimeTopSharpFloorNumerics
 open TraceySharpHalfDegreeNumerics
@@ -32,7 +33,7 @@ theorem le_sharpFloor_of_square (n k b : ℕ) (hn : 2 ≤ n)
       show 0 ≤ Real.sqrt 3*(n : ℝ) by positivity]
   apply Nat.le_floor
   apply (le_div_iff₀ (show 0 < 2*Real.sqrt L by positivity)).mpr
-  simpa only [mul_assoc,mul_left_comm,mul_comm] using hnum
+  simpa only [mul_assoc,mul_left_comm,mul_comm] using! hnum
 
 theorem log_le_of_pow (n b : ℕ) (hn : 0 < n) (hpow : n ≤ 2^b) :
     Real.logb 2 (n : ℝ) ≤ b := by
@@ -40,7 +41,7 @@ theorem log_le_of_pow (n b : ℕ) (hn : 0 < n) (hpow : n ≤ 2^b) :
     (by exact_mod_cast hn : (0 : ℝ) < n)
     (show (n : ℝ) ≤ (2 : ℝ)^b by exact_mod_cast hpow)
   simpa only [Real.logb_pow,Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),mul_one]
-    using hh
+    using! hh
 
 theorem five_le_sharpFloor_twelve : 5 ≤ sharpFloor 12 :=
   le_sharpFloor_of_square 12 5 4 (by decide)

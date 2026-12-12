@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialitySelectedWeylEvenOrderRefinement
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialitySelectedWeylEvenOrderRefinement
+
+@[expose] public section
 
 /-! The cumulative actual-model parity guard is empty.  The resulting
 odd-order solvability theorem has only the pinned CFSG classification as
 an input; no model-parity or solvability callback remains. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -44,7 +49,7 @@ theorem nonabelian_simple_model_even_card (i : CFSG.Index)
 
 /-- Odd-order solvability follows from the pinned classification alone. -/
 theorem odd_order_solvable_of_cfsg (hCFSG : CFSG.CFSGClassification)
-    (G : Type) [Group G] [Finite G] (hG : Odd (Nat.card G)) : IsSolvable G := by
+    (G : Type) [Group G] [Finite G] (hG : Odd (Nat.card G)) : Group.IsSolvable G := by
   apply odd_order_solvable_of_cfsg_even_models hCFSG ?_ G hG
   intro i _ _ hn
   exact nonabelian_simple_model_even_card i hn

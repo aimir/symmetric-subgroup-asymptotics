@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.FusionCarrierSubdirectCapacity
-import SymmetricSubgroupAsymptotics.FusionEpimorphismLifts
-import SymmetricSubgroupAsymptotics.Non2LiftBound
-import SymmetricSubgroupAsymptotics.Non2PreE7NoPairNoC3ConcreteInterface
+module
+
+public import SymmetricSubgroupAsymptotics.FusionCarrierSubdirectCapacity
+public import SymmetricSubgroupAsymptotics.FusionEpimorphismLifts
+public import SymmetricSubgroupAsymptotics.Non2LiftBound
+public import SymmetricSubgroupAsymptotics.Non2PreE7NoPairNoC3ConcreteInterface
+
+@[expose] public section
 
 /-!
 # Annihilator-aware Yoneda incidence for reversible carrier cells
@@ -25,6 +29,7 @@ unowned axis must supply such a tower.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

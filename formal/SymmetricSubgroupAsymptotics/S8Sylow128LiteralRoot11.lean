@@ -5,6 +5,7 @@ import Mathlib.Tactic.FinCases
 /-! One exact literal seed-adjunction equality. Both actual generator
 inclusions are certified by ordinary words, with identity conjugator. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.S8Sylow128LiteralRoot11
 open S8Sylow128LeftCosets
@@ -29,7 +30,7 @@ def certificate : FiniteGeneratorEquivWordCertificate (MulAut.conj (1 : Ambient)
 theorem exact_eq : H ⊔ Subgroup.closure
     {representatives (S8Sylow128DoubleCosets.roots 11)} =
       S8Sylow128LiteralModels.rows 3 := by
-  simpa only [map_one, one_smul] using
+  simpa only [map_one, one_smul] using!
     FiniteSubgroupAdjunctionCoverage.adjoin_eq_of_words _ _ _ 1 certificate
 
 end SymmetricSubgroupAsymptotics.S8Sylow128LiteralRoot11

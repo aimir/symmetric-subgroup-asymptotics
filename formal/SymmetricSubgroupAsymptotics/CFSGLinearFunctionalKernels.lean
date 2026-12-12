@@ -1,11 +1,16 @@
-import Mathlib.LinearAlgebra.Dual.Defs
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.LinearAlgebra.Dual.Defs
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Two nonzero linear forms with the same literal zero set differ
 by a nonzero scalar. This elementary statement is independent of any
 finite-dimensional or projective-geometry recognition theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGLinearFunctionalKernels
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]

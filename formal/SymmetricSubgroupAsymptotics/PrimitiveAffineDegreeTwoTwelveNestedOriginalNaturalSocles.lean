@@ -13,6 +13,7 @@ existing original natural capacity one. Each original normal quotient is
 retained. No six-cycle or abstract group classification is required. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

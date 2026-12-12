@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Algebra.Ring.Equiv
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.Field.Basic
+public import Mathlib.Algebra.Ring.Equiv
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Three additive parameter bijections preserving the coefficient-one
 A2 product incidence determine a single field automorphism after their
@@ -13,7 +17,7 @@ noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGRootParameterFieldRecognition
 variable {K : Type*} [Field K]
 
-private theorem one_image_ne_zero (f : K ≃+ K) : f 1 ≠ 0 := by
+theorem one_image_ne_zero (f : K ≃+ K) : f 1 ≠ 0 := by
   intro h
   exact one_ne_zero (f.injective (h.trans f.map_zero.symm))
 

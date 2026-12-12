@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineSolubleDerivedTarget
-import SymmetricSubgroupAsymptotics.PrimitiveAffineLargeOrderNumerics
-import SymmetricSubgroupAsymptotics.Non2PreE7RankTailSourceDichotomyClosure
-import SymmetricSubgroupAsymptotics.Non2PreE7SaprimOddCyclicAffine
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineSolubleDerivedTarget
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineLargeOrderNumerics
+public import SymmetricSubgroupAsymptotics.Non2PreE7RankTailSourceDichotomyClosure
+public import SymmetricSubgroupAsymptotics.Non2PreE7SaprimOddCyclicAffine
+
+@[expose] public section
 
 /-!
 # A catalogue-free SAPRIM source for soluble primitive affine groups
@@ -18,6 +22,7 @@ affine catalogue and introduces no new mathematical assumption.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -89,7 +94,7 @@ theorem nonidentityAction_injective [FaithfulSMul L Ω] (x : Ω) :
   · simp [hv]
   · let z : P.NonidentityTranslation := ⟨v, hv⟩
     have hz := DFunLike.congr_fun hh z
-    simpa [z] using congrArg Subtype.val hz
+    simpa [z] using! congrArg Subtype.val hz
 
 end PrimitiveAffineProfile
 
@@ -133,7 +138,7 @@ theorem primitiveAffine_small_menu_bound
         (16 * (w : ℝ) * Real.log ((w + b + 2 : ℕ) : ℝ) ^ 2) := by
   let m := (Nat.log 2 w + 1) ^ 2
   have hnormal : Nat.card {N : Subgroup L // N.Normal} ≤ 2 ^ (m * m) := by
-    exact normalSubgroup_card_le_two_pow_sq m (by simpa [m] using horder)
+    exact normalSubgroup_card_le_two_pow_sq m (by simpa [m] using! horder)
   have haut : Nat.card (L ≃* L) ≤ 2 ^ (m * m) := by
     calc
       Nat.card (L ≃* L) ≤ Nat.card L ^ Nat.log 2 (Nat.card L) :=
@@ -160,7 +165,7 @@ theorem primitiveAffine_small_menu_bound
     (Nat.add_le_add_left hmpos (m * m)).trans
       (primitiveAffine_small_logSquare_menu_exponent hw5 hw1024)
   by_cases hw8 : w < 8
-  · have hexp' : m * m + 1 ≤ 36 * w := by simpa [hw8] using hexp
+  · have hexp' : m * m + 1 ≤ 36 * w := by simpa [hw8] using! hexp
     calc
       _ ≤ ((2 ^ (m * m + 1) : ℕ) : ℝ) := by exact_mod_cast hsum
       _ = (2 : ℝ) ^ ((m * m + 1 : ℕ) : ℝ) := by
@@ -171,7 +176,7 @@ theorem primitiveAffine_small_menu_bound
         exact_mod_cast hexp'
       _ ≤ _ := Non2UnipotentPrefixFiniteMenu.two_rpow_thirtySix_width_le_menuMass
         (w := w) (by omega) b
-  · have hexp' : m * m + 1 ≤ 64 * w := by simpa [hw8] using hexp
+  · have hexp' : m * m + 1 ≤ 64 * w := by simpa [hw8] using! hexp
     calc
       _ ≤ ((2 ^ (m * m + 1) : ℕ) : ℝ) := by exact_mod_cast hsum
       _ = (2 : ℝ) ^ ((m * m + 1 : ℕ) : ℝ) := by
@@ -188,7 +193,7 @@ namespace PrimitiveAffineSolubleSource
 
 variable {w : ℕ} {U : PreE7NonPairActionClass w}
 
-private def translationEquiv
+def translationEquiv
     (P : PrimitiveAffineProfile (preE7NonPairAction w U) (Fin w))
     (x : Fin w) : P.NonidentityTranslation ≃ Fin (w - 1) := by
   apply Equiv.trans (Finite.equivFin P.NonidentityTranslation)
@@ -196,20 +201,20 @@ private def translationEquiv
   rw [P.nonidentity_card, P.card_eq x]
   simp
 
-private def comparatorAction
+def comparatorAction
     (P : PrimitiveAffineProfile (preE7NonPairAction w U) (Fin w))
     (x : Fin w) :
     P.complement x →* Equiv.Perm (Fin (w - 1)) :=
   (translationEquiv P x).permCongrHom.toMonoidHom.comp (P.nonidentityAction x)
 
-private theorem comparatorAction_injective
+theorem comparatorAction_injective
     (P : PrimitiveAffineProfile (preE7NonPairAction w U) (Fin w))
     (x : Fin w) :
     Function.Injective (comparatorAction P x) :=
   (translationEquiv P x).permCongrHom.injective.comp
     (P.nonidentityAction_injective x)
 
-private theorem comparator_window (hw6 : 6 ≤ w) (hw1024 : w < 1024)
+theorem comparator_window (hw6 : 6 ≤ w) (hw1024 : w < 1024)
     (hweven : Even w) :
     preE7CharacterRho * w ≤
       ((evenWidth w : ℝ) - ((max 2 (w - 1) : ℕ) : ℝ)) / 8 := by
@@ -231,7 +236,7 @@ private theorem comparator_window (hw6 : 6 ≤ w) (hw1024 : w < 1024)
   norm_num
   linarith
 
-private theorem common_tail_window (hw6 : 6 ≤ w) :
+theorem common_tail_window (hw6 : 6 ≤ w) :
     Real.logb 2 3 / 3 ≤ preE7CharacterWindow w :=
   logThreeThird_le_window hw6
 
@@ -246,7 +251,7 @@ theorem primitiveAffine_primeSlope_le_common
       omega
     exact primeLogSlope_le_three hp3
 
-private theorem bottom_epi_le
+theorem bottom_epi_le
     (P : PrimitiveAffineProfile (preE7NonPairAction w U) (Fin w))
     (hw6 : 6 ≤ w)
     (hprimitive : MulAction.IsPreprimitive
@@ -298,7 +303,7 @@ def model
       comparator_window := comparator_window h6 h1024 heven
       tail_window := common_tail_window h6 }
 
-private theorem menu
+theorem menu
     (P : PrimitiveAffineProfile (preE7NonPairAction w U) (Fin w))
     (hw6 : 6 ≤ w) (hw1024 : w < 1024) (b : ℕ) :
     (Nat.card {N : Subgroup (preE7NonPairAction w U) // N.Normal} : ℝ) +

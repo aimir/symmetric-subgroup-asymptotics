@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
-import Mathlib.Algebra.Group.Subgroup.Pointwise
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+
+@[expose] public section
 
 /-!
 # Supplement-preserving generators for the large-orbit argument
@@ -13,6 +17,7 @@ asserts no new published generator estimate.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 
@@ -76,7 +81,7 @@ theorem closure_eq_top_of_supplementTuple
     {n : ℕ} (h : SupplementTuple (⊤ : Subgroup G) n) :
     ∃ x : Fin n → G, Subgroup.closure (Set.range x) = ⊤ := by
   obtain ⟨x, hxN, hx⟩ := h
-  exact ⟨x, by simpa using hx ⊥ (by simp)⟩
+  exact ⟨x, by simpa using! hx ⊥ (by simp)⟩
 
 /-- The supplement property can be checked after a surjective map whose
 kernel is already contained in the subgroup being supplemented. -/
@@ -91,6 +96,6 @@ theorem sup_eq_top_of_map_eq_top
   have hdiff : a⁻¹ * g ∈ f.ker := by
     rw [MonoidHom.mem_ker, map_mul, map_inv, hag, inv_mul_cancel]
   have hd : a⁻¹ * g ∈ H ⊔ N := Subgroup.mem_sup_right (hker hdiff)
-  simpa only [mul_inv_cancel_left] using (H ⊔ N).mul_mem ha hd
+  simpa only [mul_inv_cancel_left] using! (H ⊔ N).mul_mem ha hd
 
 end SymmetricSubgroupAsymptotics.LargeOrbitGeneratorConsequences

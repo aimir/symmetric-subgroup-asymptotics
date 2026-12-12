@@ -9,6 +9,9 @@ primitive local permutation subgroup, one actual transitive top subgroup,
 one complete full-component wreath subgroup and one point bijection.
 This is an actual labelled cover, not a hypothesis or isomorphism census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.LabelledMinimalBlockWreathCover
 open PermutationalWreathProduct
@@ -28,7 +31,7 @@ theorem exists_chart {n : ℕ} (hn : 2 ≤ n) (J : Subgroup (Equiv.Perm (Fin n))
       ∃ L : ActualFullWreathFamily.Family R Q (Fin t),
       ∃ e : Fin n ≃ Fin r × Fin t,L.val.map (decodeHom R Q e)=J := by
   letI : Nontrivial (Fin n) := Finite.one_lt_card_iff_nontrivial.mp
-    (by simpa only [Nat.card_fin] using (show 1 < n by omega))
+    (by simpa only [Nat.card_fin] using! (show 1 < n by omega))
   let x0 : Fin n := ⟨0,by omega⟩
   obtain ⟨block⟩ := originalMinimalBlock_nonempty (A := J) x0 himp
   letI : Fintype block.Points := Fintype.ofFinite _
@@ -86,7 +89,7 @@ theorem exists_chart {n : ℕ} (hn : 2 ≤ n) (J : Subgroup (Equiv.Perm (Fin n))
   refine ⟨r,t,block.degrees_ge_two.1,block.degrees_ge_two.2,?_,R,
     FinitePermutationActionRelabel.preprimitive ef block.Component,Q,
     FinitePermutationActionRelabel.pretransitive ei block.Top,L,e,?_⟩
-  · simpa only [Nat.card_fin] using block.degree_product
+  · simpa only [Nat.card_fin] using! block.degree_product
   · change (rho.range.map re.toMonoidHom).map (decodeHom R Q e)=J
     rw [Subgroup.map_map,MonoidHom.map_range,hcomp,Subgroup.range_subtype]
 

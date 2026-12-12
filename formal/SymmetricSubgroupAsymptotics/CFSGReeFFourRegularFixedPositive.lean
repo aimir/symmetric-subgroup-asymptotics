@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveFamilies
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPositiveMatrixWordValues
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveFamilies
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPositiveMatrixWordValues
+
+@[expose] public section
 
 /-! A genuine exceptional-fixed positive element with all six ambient
 E6 simple leading coordinates equal to one. The higher middle factors
 have zero leading coordinates. This includes m=0 and does not identify
 the whole fixed positive group or pass to a derived central quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -24,10 +29,10 @@ local notation "hs" => CartanMatrix.E₆_transpose
 local notation "hp" => E6_positive_definite
 local notation "ho" => CartanMatrix.E₆_off_diag_nonpos
 
-private abbrev simplePositive (m : ℕ) (i : Fin 6) (a : Field m) : Positive (Field m) :=
+abbrev simplePositive (m : ℕ) (i : Fin 6) (a : Field m) : Positive (Field m) :=
   positiveRoot A hd hs hp ho (Field m) i a
 
-private def outerMatrixWord (m : ℕ) (a : Field m) : Positive (Field m) :=
+def outerMatrixWord (m : ℕ) (a : Field m) : Positive (Field m) :=
   simplePositive m 0 a*simplePositive m 5 a*simplePositive m 1 (alpha m a)
 
 private theorem rawHom_outerWord_matrix (m : ℕ) (a : Field m) :

@@ -1,4 +1,8 @@
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+module
+
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+
+@[expose] public section
 
 /-! A finite image-coordinate table proves injectivity on exactly the
 span of the displayed source family. It makes no assertion that this

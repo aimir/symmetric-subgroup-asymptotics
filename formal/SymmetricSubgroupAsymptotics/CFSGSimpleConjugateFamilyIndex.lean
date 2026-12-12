@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
-import Mathlib.Algebra.Group.Subgroup.Pointwise
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.Tactic.Linarith
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+public import Mathlib.GroupTheory.GroupAction.Quotient
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! A proper nontrivial subgroup of an actual simple group supplies a
 proper conjugacy stabilizer. A strict weighted conjugacy-family count
 and a genuine order lower bound then imply the index-square inequality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.CFSGSimpleConjugateFamilyIndex

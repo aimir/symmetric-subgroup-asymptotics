@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalizerEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalizerEnvelope
+
+@[expose] public section
 
 /-! Equal actual integral Weyl actions leave a residual in the simultaneous
 positive/opposite normalizer. The proof uses the literal inverse word and
 identity-word root-line normalization; it does not identify that residual
 with a torus or discard its original matrix value. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CoprimeKernelQuotientSocles
-import SymmetricSubgroupAsymptotics.LinearSemidirectCoprimeSocleBounds
+module
+
+public import SymmetricSubgroupAsymptotics.CoprimeKernelQuotientSocles
+public import SymmetricSubgroupAsymptotics.LinearSemidirectCoprimeSocleBounds
+
+@[expose] public section
 
 /-! A coprime complement's uniform normal-generator bound combines by
 maximum with the actual elementary module's generator bound. This applies
 to arbitrary coprime complements, including nonabelian ones. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

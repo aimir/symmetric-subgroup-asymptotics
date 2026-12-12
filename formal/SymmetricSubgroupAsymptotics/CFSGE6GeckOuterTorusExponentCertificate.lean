@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorusWeylAction
-import SymmetricSubgroupAsymptotics.CFSGFFourE6ScalarTuple
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorusWeylAction
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6ScalarTuple
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 /-! A bounded integral cocharacter certificate for the outer relative
 reflection. It acts on the literal folded six-tuple, over any commutative
 group; no group normalizer or Weyl recognition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

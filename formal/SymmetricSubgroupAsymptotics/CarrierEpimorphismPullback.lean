@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryTransport
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryTransport
+
+@[expose] public section
 
 /-! Coordinatewise epimorphisms lift full original families into full
 cover families. The whole critical or exterior product is left untouched;
@@ -6,6 +10,7 @@ its projection may be proper. Literal image reconstruction preserves every
 original predicate and any scalar original profile weight.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CarrierEpimorphismPullback

@@ -9,6 +9,7 @@ an actual invariant line. There are thirteen projective lines, so the
 p-group fixed-point congruence proves this directly over F3. No splitting
 field or irreducible-degree theorem is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical LinearAlgebra.Projectivization
 namespace SymmetricSubgroupAsymptotics.TwoGroupTernaryInvariantLine
@@ -48,7 +49,7 @@ theorem invariant_line (hP : IsPGroup 2 P)
   refine ⟨p.submodule,p.finrank_submodule,?_⟩
   intro g v hv
   have hv' : v∈Submodule.span (ZMod 3) {p.rep} := by
-    simpa only [Projectivization.submodule_eq] using hv
+    simpa only [Projectivization.submodule_eq] using! hv
   obtain ⟨a,ha⟩ := Submodule.mem_span_singleton.mp hv'
   rw [←ha,smul_comm g a p.rep]
   exact p.submodule.smul_mem a (hrep g)

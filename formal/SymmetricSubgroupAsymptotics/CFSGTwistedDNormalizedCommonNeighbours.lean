@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDResidualNeighbourData
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPlaneAdjacencyActions
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDResidualNeighbourData
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPlaneAdjacencyActions
+
+@[expose] public section
 
 /-! An explicit injection of the residual singular-point chart into
 common neighbours of the actual normalized R11 pair. No exact singular
 point count or projective scalar-fibre estimate is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDNormalizedCommonNeighbours
@@ -44,7 +49,7 @@ theorem residualPlane_finrank (s : ℕ) (q : CFSG.PrimePower)
   intro a he
   apply chart_nonzero s q p
   have hh := congrArg (doubleRestriction s q) he
-  simpa only [residualMap_leftInverse, map_smul, doubleRestriction_first, smul_zero] using hh
+  simpa only [residualMap_leftInverse, map_smul, doubleRestriction_first, smul_zero] using! hh
 
 theorem residualPlane_singular (s : ℕ) (q : CFSG.PrimePower)
     (w : fixedSpace (s + 2) q) (p : Parameters s q) :

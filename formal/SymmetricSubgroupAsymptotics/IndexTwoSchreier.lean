@@ -5,6 +5,7 @@ import Mathlib.Tactic.NormNum
 Schreier words per original generator. True bits mean membership in the
 actual subgroup. No source or child cardinality is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 variable {G ι : Type*} [Group G]
@@ -71,7 +72,7 @@ theorem indexTwo_schreier_generated (g : ι → G)
     · rintro ⟨⟨b,j⟩,rfl⟩
       exact ⟨(Multiplicative.ofAdd (if b then 0 else 1),j),hword b j⟩
   have h := schreier_kernel_generated g hg χ r hr hr1
-  simpa only [χ,indexTwoCharacter_ker,he] using h
+  simpa only [χ,indexTwoCharacter_ker,he] using! h
 
 
 /-- The same original generators, regarded in their literal generated group. -/

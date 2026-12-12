@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.ExactChoosePrimaryRateBounds
+module
+
+public import SymmetricSubgroupAsymptotics.ExactChoosePrimaryRateBounds
+
+@[expose] public section
 
 /-! Two uniform dimension ranges for complementary power three.
 The small dimension-two exponents are handled by the separate actual
 shared-head theorem. These scalar budgets are polynomial inductions,
 and the root-ratio comparison is valid for every larger exponent. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryAffineThreeComplementMargins
 

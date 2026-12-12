@@ -8,6 +8,7 @@ import SymmetricSubgroupAsymptotics.FiniteFourFactorCoverCardinality
 actual fixed Bruhat cover over the quadratic extension. Six ambient scalar
 coordinates suffice; their additional fixed-field relations are unnecessary. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedE6OriginalOrderUpper

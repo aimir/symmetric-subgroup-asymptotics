@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGHeisenbergFiniteFieldIsotropy
-import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHeisenbergFiniteFieldIsotropy
+public import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! Actual kernel/range counting for a centre-proper subgroup of the
 finite-field Heisenberg group. No full-field linearity of its vector

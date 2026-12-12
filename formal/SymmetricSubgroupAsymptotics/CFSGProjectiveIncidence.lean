@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeARootLabels
-import SymmetricSubgroupAsymptotics.CFSGIncidenceOrientation
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeARootLabels
+public import SymmetricSubgroupAsymptotics.CFSGIncidenceOrientation
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+@[expose] public section
 
 /-! Original projective incidence recovers joins of point lines by dual
 separation. In dimension at least three its bipartite graph is connected. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization

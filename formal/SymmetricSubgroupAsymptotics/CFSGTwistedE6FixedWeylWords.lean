@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6PairedFixedRoots
-import SymmetricSubgroupAsymptotics.CFSGSerreOrthogonalNodeCommutation
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedWordClassification
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6PairedFixedRoots
+public import SymmetricSubgroupAsymptotics.CFSGSerreOrthogonalNodeCommutation
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedWordClassification
+
+@[expose] public section
 
 /-! The four relative simple Weyl words are genuine elements of the
 ORIGINAL pinned fixed E6 subgroup. Paired words are regrouped using
@@ -62,9 +66,13 @@ theorem relativeWeyl_toModel (q : CFSG.PrimePower) (a : Fin 4) :
     toModel q (relativeWeyl q a)=modelWord q (CFSGTwistedE6RelativeWeylOrbits.orbitWord a) := by
   fin_cases a
   · change toModel q (pairedWeyl q 0)=rankOneWord q 0*(rankOneWord q 5*1)
-    simpa only [mul_one] using pairedWeyl_toModel q 0
+    have h:=pairedWeyl_toModel q 0
+    change toModel q (pairedWeyl q 0)=rankOneWord q 0*rankOneWord q 5 at h
+    simpa only [mul_one] using h
   · change toModel q (pairedWeyl q 1)=rankOneWord q 2*(rankOneWord q 4*1)
-    simpa only [mul_one] using pairedWeyl_toModel q 1
+    have h:=pairedWeyl_toModel q 1
+    change toModel q (pairedWeyl q 1)=rankOneWord q 2*rankOneWord q 4 at h
+    simpa only [mul_one] using h
   · change toModel q (weyl q 1)=rankOneWord q 3*1
     simpa only [mul_one] using (show toModel q (weyl q 1)=rankOneWord q 3 from rfl)
   · change toModel q (weyl q 0)=rankOneWord q 1*1

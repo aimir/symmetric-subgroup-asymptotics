@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylCharTwoRoots
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootOrbitTransitive
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingHom
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylBlocks
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylCharTwoRoots
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootOrbitTransitive
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingHom
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylBlocks
+
+@[expose] public section
 
 /-! A diagonal actual Geck matrix fixing Cartan columns and commuting
 with the signed simple units is one in characteristic two. The proof
@@ -9,6 +13,7 @@ uses one coefficient-one simple column and actual Weyl transitivity;
 no root census, torus recognition or ordinary-group simplicity is used.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -47,7 +52,7 @@ theorem simple_parameter_entry (K:Type) [Field K] (i:Fin r) (t:K) :
     (leadingHom_positiveRoot A hd hs hp ho K i t)
   change (canonicalRoot D₀ K false i t:Matrix J₀ J₀ K)
     (.inl (s₀ i)) (.inr (negativeIndex A hs hp (s₀ i)))=(Pi.single i t:Fin r→K) i at h
-  simpa only [Pi.single_eq_same] using h
+  simpa only [Pi.single_eq_same] using! h
 
 theorem diagonal_eq_one (K:Type) [Field K] [CharP K 2] (i₀:Fin r)
     (d:(Matrix J₀ J₀ K)ˣ) (hdiag:(d:Matrix J₀ J₀ K).IsDiag)
@@ -55,7 +60,7 @@ theorem diagonal_eq_one (K:Type) [Field K] [CharP K 2] (i₀:Fin r)
     (hcomm:∀neg i t,Commute d (canonicalRoot D₀ K neg i t)) : d=1 := by
   have hrow:(d:Matrix J₀ J₀ K) (.inl (s₀ i₀)) (.inl (s₀ i₀))=1 := by
     have h:=congrFun (hcartan (s₀ i₀)) (.inl (s₀ i₀))
-    simpa only [Matrix.mulVec_single_one,Matrix.col_apply,Pi.single_eq_same] using h
+    simpa only [Matrix.mulVec_single_one,Matrix.col_apply,Pi.single_eq_same] using! h
   let k₀:=negativeIndex A hs hp (s₀ i₀)
   have hcol:(d:Matrix J₀ J₀ K) (.inr k₀) (.inr k₀)=1 := by
     have h:=congrArg (fun u:(Matrix J₀ J₀ K)ˣ=>(u:Matrix J₀ J₀ K)
@@ -102,6 +107,6 @@ theorem diagonal_eq_one (K:Type) [Field K] [CharP K 2] (i₀:Fin r)
     | inr k=>exact hroot k
   have he:=congrFun hj i
   change (d:Matrix J₀ J₀ K) i j=(1:Matrix J₀ J₀ K) i j
-  simpa only [Matrix.mulVec_single_one,Matrix.col_apply,Pi.single_apply,Matrix.one_apply] using he
+  simpa only [Matrix.mulVec_single_one,Matrix.col_apply,Pi.single_apply,Matrix.one_apply] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCharTwoColumnRigidity

@@ -39,10 +39,10 @@ theorem quotientSocle {U : Subgroup (Equiv.Perm (Fin 12))}
     intro L _ hL
     exact BinaryPairUniformOriginalKernelHead.normal_kernel_head_le_one F hpair L (hsame ▸ hL)
   have htwo : IsPGroup 2 pi.ker := E.kernel_isPGroup_two pi A
-  letI : IsSolvable F.top.range := QuarterTurnSixActualUpper.isSolvable F.top.range hle
+  letI : Group.IsSolvable F.top.range := QuarterTurnSixActualUpper.isSolvable F.top.range hle
     ⟨literalAction lift,hlift⟩ lift rfl hgen
   letI : Group.IsNilpotent pi.ker := htwo.isNilpotent
-  letI : IsSolvable U := solvable_of_ker_le_range pi.ker.subtype pi
+  letI : Group.IsSolvable U := solvable_of_ker_le_range pi.ker.subtype pi
     (by rw [Subgroup.range_subtype])
   have hhead := BinaryKernelOddCyclicTopRelativeHeads.relative_head_le_two pi
     F.top.rangeRestrict_surjective beta hb hodd hkernel

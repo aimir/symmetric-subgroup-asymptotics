@@ -12,6 +12,9 @@ quotient, including cyclic factors of higher `p`-power order.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.PermutationAbelianQuotientOrderBound
@@ -42,7 +45,7 @@ theorem kovacsPraegerBinaryAbelianQuotientBound :
   intro b J A _ _ hA f hf
   letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   have hnat : Nat.card A ≤ 2 ^ (b / 2) := by
-    simpa only [Nat.card_fin] using abelian_pQuotient_card_le 2 J (Fin b) A hA f hf
+    simpa only [Nat.card_fin] using! abelian_pQuotient_card_le 2 J (Fin b) A hA f hf
   have hfloor : ((b / 2 : ℕ) : ℝ) ≤ (b : ℝ) / 2 := Nat.cast_div_le
   calc
     (Nat.card A : ℝ) ≤ (2 : ℝ) ^ (b / 2) := by exact_mod_cast hnat

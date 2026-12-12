@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierParameterProfiles
-import SymmetricSubgroupAsymptotics.BinaryMixturePolynomialDecay
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierParameterProfiles
+public import SymmetricSubgroupAsymptotics.BinaryMixturePolynomialDecay
+
+@[expose] public section
 
 /-! A finite union over the actual C4 multiplicity and carrier scale.
 Every bin uses the same original thirteen-colour physical family. The
@@ -8,6 +12,7 @@ are supplied by the existing exact original-denominator assembly; the
 union forgets witnesses through a surjection, allowing overlaps.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootGenerators
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6DiagramRootOrthogonality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootGenerators
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6DiagramRootOrthogonality
+
+@[expose] public section
 
 /-! A selected fifteen-root pilot, not an exhaustive E6 root census.
 These are precisely the positive intervals in the literal A5 chain
@@ -9,6 +13,7 @@ three singleton and six paired diagram orbits. The root and diagram
 statements are over the integral lattice, before any field or F4 image
 specialization, so the same geometry is available for twisted E6. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourE6CentralizerRootPilot
@@ -16,7 +21,7 @@ open CFSGIntegerMatrixPairing CFSGNormTwoRootPairing
 open CFSGNormTwoCoordinatePositiveRootGenerators CFSGTwistedE6WeylChamber
 open CFSGTwistedE6DiagramRootOrthogonality CFSGSerreDiagram
 
-private def rows : Fin 15 → Fin 6 → ℤ :=
+def rows : Fin 15 → Fin 6 → ℤ :=
   ![![1,0,0,0,0,0], ![0,0,1,0,0,0], ![0,0,0,1,0,0],
     ![0,0,0,0,1,0], ![0,0,0,0,0,1],
     ![1,0,1,0,0,0], ![0,0,1,1,0,0],
@@ -24,12 +29,12 @@ private def rows : Fin 15 → Fin 6 → ℤ :=
     ![1,0,1,1,0,0], ![0,0,1,1,1,0], ![0,0,0,1,1,1],
     ![1,0,1,1,1,0], ![0,0,1,1,1,1], ![1,0,1,1,1,1]]
 
-private def highestRow : Fin 6 → ℤ := ![1,2,2,3,2,1]
+def highestRow : Fin 6 → ℤ := ![1,2,2,3,2,1]
 
-private theorem rows_norm : ∀i,integerPairing CartanMatrix.E₆ (rows i) (rows i)=2 := by decide
-private theorem rows_positive : ∀i j,0≤rows i j := by decide
+theorem rows_norm : ∀i,integerPairing CartanMatrix.E₆ (rows i) (rows i)=2 := by decide
+theorem rows_positive : ∀i j,0≤rows i j := by decide
 private theorem rows_injective : Function.Injective rows := by decide
-private theorem highest_norm : integerPairing CartanMatrix.E₆ highestRow highestRow=2 := by decide
+theorem highest_norm : integerPairing CartanMatrix.E₆ highestRow highestRow=2 := by decide
 
 def highestRoot : Roots CartanMatrix.E₆ := ⟨highestRow,highest_norm⟩
 

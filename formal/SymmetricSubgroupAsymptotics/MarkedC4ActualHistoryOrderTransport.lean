@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualExcessHistoryPartition
 The marker is unchanged, and every isolated normal remains in the SAME
 original group F(e j); no quotient is assigned a transitive action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualHistoryOrderTransport
@@ -53,7 +54,7 @@ theorem factor_transport (J : Subgroup ((∀ i,F i) × M)) (m : ℕ) (j : Fin t)
       obtain ⟨k',rfl⟩ := e.surjective k
       have hm : m ≤ k'.val := by
         have ht := (mem_remaining_iff e m (e k')).mp hkm
-        simpa only [e.symm_apply_apply] using ht
+        simpa only [e.symm_apply_apply] using! ht
       have hne : k'≠j := by intro heq; exact hkne (congrArg e heq)
       have hmem : k'∈remaining (1 : Equiv.Perm (Fin t)) m := by
         apply (mem_remaining_iff 1 m k').mpr
@@ -69,7 +70,7 @@ theorem factor_transport (J : Subgroup ((∀ i,F i) × M)) (m : ℕ) (j : Fin t)
     have hm : m ≤ k.val.val := (mem_remaining_iff 1 m k.val).mp k.property.1
     have hmem : e k.val∈remaining e m := by
       apply (mem_remaining_iff e m (e k.val)).mpr
-      simpa only [e.symm_apply_apply] using hm
+      simpa only [e.symm_apply_apply] using! hm
     have hne : e k.val≠e j := fun heq => k.property.2 (e.injective heq)
     exact (Subgroup.mem_iInf.mp hh.2) ⟨e k.val,hmem,hne⟩
 

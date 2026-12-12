@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualGlobalMarkGeneratorRank
 /-! Ordinary RDT5.5(ii) on original transitive factors, with a literal
 maximal fully projecting tail. Quotients are used only through onto maps. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.RDTOriginalWordStructure

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.RepeatedCharacterFixedAllocation
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.GroupTheory.Perm.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedCharacterFixedAllocation
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.GroupTheory.Perm.Basic
+
+@[expose] public section
 
 /-!
 # All selected duplicate pairs in the original full-coordinate model
@@ -14,6 +18,7 @@ This model incidence does not yet assert physical orbit-profile assembly.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 attribute [local instance] Fintype.ofFinite

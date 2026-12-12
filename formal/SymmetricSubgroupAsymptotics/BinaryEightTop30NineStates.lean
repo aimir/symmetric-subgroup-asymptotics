@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryCoordinateRegistry
 /-! Nine literal invariant spaces under the original8T30 action. This
 file proves their invariance and chain relations, not completeness. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1000000

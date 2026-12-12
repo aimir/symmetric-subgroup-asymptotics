@@ -13,6 +13,7 @@ eight-pair top.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -88,7 +89,7 @@ private theorem literalTop_mem_normal_iff
     have hk' : n⁻¹ * u ∈ F.top.ker ⊔ N :=
       Subgroup.mem_sup_left hk
     have hmul := (F.top.ker ⊔ N).mul_mem hn' hk'
-    simpa using hmul
+    simpa using! hmul
   · intro hu
     obtain ⟨k, hk, n, hn, hkn⟩ :=
       Subgroup.mem_sup_of_normal_right.mp hu

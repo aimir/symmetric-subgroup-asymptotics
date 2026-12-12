@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGMathieuTwelveCycleSeedClassBounds
 Every chart value is an actual original M12 word, obtained by completing
 five points. No ambient-preservation membership converse occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwelveFixedPointFreeInvolutionChart
 open CFSG.Certificates.Mathieu12 CFSGMathieuTwelvePresentationWords
@@ -22,27 +23,27 @@ def cyclePoint (seed : Fin 3 → Fin 12) (q : Fin 3 × Fin 2) : Fin 12 :=
 theorem cyclePoint_injective (seed : Fin 3 → Fin 12)
     (hs : CycleSeparated originalC.val 2 seed) : Function.Injective (cyclePoint seed) := by
   have h0 (i j : Fin 3) (hne : i ≠ j) : seed i ≠ seed j := by
-    simpa only [pow_zero,Equiv.Perm.one_apply] using hs.2.2 i j hne (0 : Fin 2)
+    simpa only [pow_zero,Equiv.Perm.one_apply] using! hs.2.2 i j hne (0 : Fin 2)
   have h1 (i j : Fin 3) (hne : i ≠ j) : originalC.val (seed i) ≠ seed j := by
-    simpa only [pow_one] using hs.2.2 i j hne (1 : Fin 2)
+    simpa only [pow_one] using! hs.2.2 i j hne (1 : Fin 2)
   have hm (i : Fin 3) : originalC.val (seed i) ≠ seed i := by
-    simpa only [pow_one] using hs.2.1 i (1 : Fin 2) (by decide)
+    simpa only [pow_one] using! hs.2.1 i (1 : Fin 2) (by decide)
   rintro ⟨i,e⟩ ⟨j,f⟩ he
   have hij : i = j := by
     by_contra hne
     fin_cases e <;> fin_cases f
-    · exact h0 i j hne (by simpa only [cyclePoint,pow_zero,Equiv.Perm.one_apply] using he)
-    · exact h1 j i (Ne.symm hne) (by simpa only [cyclePoint,pow_zero,pow_one,Equiv.Perm.one_apply] using he.symm)
-    · exact h1 i j hne (by simpa only [cyclePoint,pow_zero,pow_one,Equiv.Perm.one_apply] using he)
+    · exact h0 i j hne (by simpa only [cyclePoint,pow_zero,Equiv.Perm.one_apply] using! he)
+    · exact h1 j i (Ne.symm hne) (by simpa only [cyclePoint,pow_zero,pow_one,Equiv.Perm.one_apply] using! he.symm)
+    · exact h1 i j hne (by simpa only [cyclePoint,pow_zero,pow_one,Equiv.Perm.one_apply] using! he)
     · apply h0 i j hne
       apply originalC.val.injective
-      simpa only [cyclePoint,pow_one] using he
+      simpa only [cyclePoint,pow_one] using! he
   subst j
   have hef : e = f := by
     fin_cases e <;> fin_cases f
     · rfl
-    · exact (hm i (by simpa only [cyclePoint,pow_zero,pow_one,Equiv.Perm.one_apply] using he.symm)).elim
-    · exact (hm i (by simpa only [cyclePoint,pow_zero,pow_one,Equiv.Perm.one_apply] using he)).elim
+    · exact (hm i (by simpa only [cyclePoint,pow_zero,pow_one,Equiv.Perm.one_apply] using! he.symm)).elim
+    · exact (hm i (by simpa only [cyclePoint,pow_zero,pow_one,Equiv.Perm.one_apply] using! he)).elim
     · rfl
   exact congrArg (fun z : Fin 2 => (i,z)) hef
 
@@ -82,7 +83,7 @@ theorem chart_points (seed : Fin 3 → Fin 12) (hs : CycleSeparated originalC.va
 private theorem centralizer_commute (g : Subgroup.centralizer ({originalC} : Set M12)) :
     Commute g.val.val originalC.val := by
   change g.val.val * originalC.val = originalC.val * g.val.val
-  simpa only [Subgroup.coe_mul] using
+  simpa only [Subgroup.coe_mul] using!
     congrArg (fun z : M12 => z.val) (Subgroup.mem_centralizer_singleton_iff.mp g.property)
 
 def imageSeeds (g : Subgroup.centralizer ({originalC} : Set M12)) : Fin 3 → Fin 12 :=

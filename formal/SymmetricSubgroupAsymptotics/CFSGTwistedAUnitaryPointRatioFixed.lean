@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinateRectangle
-import SymmetricSubgroupAsymptotics.CFSGHermitianRectangleRatioFixed
-import SymmetricSubgroupAsymptotics.CFSGHermitianPointFunctionals
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinateRectangle
+public import SymmetricSubgroupAsymptotics.CFSGHermitianRectangleRatioFixed
+public import SymmetricSubgroupAsymptotics.CFSGHermitianPointFunctionals
+
+@[expose] public section
 
 /-! Any common strong-mixed-ray ratio of the SAME actual unitary
 point permutation is fixed by the defining involution. The literal
 four-axis rectangle works in every rank at least three, including q=2. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

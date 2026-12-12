@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientRootMatching
-import SymmetricSubgroupAsymptotics.CFSGNormTwoRootNegation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientRootMatching
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoRootNegation
+
+@[expose] public section
 
 /-! Actual root negation is compatible with the norm/quotient label matching.
 The finite certificates use only the 24 selected root representatives.
 No group faithfulness or original F4 correspondence is asserted. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientOppositionLabels

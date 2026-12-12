@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalAxisAction
-import SymmetricSubgroupAsymptotics.CFSGSimpleCoordinateAxisPermutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalAxisAction
+public import SymmetricSubgroupAsymptotics.CFSGSimpleCoordinateAxisPermutation
+
+@[expose] public section
 
 /-! The actual ambient automorphism acts by a genuine permutation on
 the intrinsically recognized simple axes of the original positive
 abelianization. No lift of those axes to literal roots is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalAxisPermutation

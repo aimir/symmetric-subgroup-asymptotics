@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.ZmudFaithfulCharacterInput
-import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
+module
+
+public import SymmetricSubgroupAsymptotics.ZmudFaithfulCharacterInput
+public import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
+
+@[expose] public section
 
 /-!
 # Socle normal-generator number
@@ -11,6 +15,7 @@ finite group, including the padding by identity elements.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

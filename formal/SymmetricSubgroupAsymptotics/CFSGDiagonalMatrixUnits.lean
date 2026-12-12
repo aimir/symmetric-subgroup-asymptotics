@@ -1,5 +1,9 @@
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Algebra.Group.Units.Hom
+module
+
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Algebra.Group.Units.Hom
+
+@[expose] public section
 
 /-! The literal diagonal units, with their original coordinate units as
 parameters. This exposes every diagonal entry without a determinant or

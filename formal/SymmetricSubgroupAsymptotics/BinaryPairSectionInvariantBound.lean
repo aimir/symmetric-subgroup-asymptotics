@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.BinaryPairSection
-import SymmetricSubgroupAsymptotics.BinaryPairKernelHead
-import SymmetricSubgroupAsymptotics.PermutationBinaryTrivialSection
-import SymmetricSubgroupAsymptotics.BinarySubspaceTupleCount
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairSection
+public import SymmetricSubgroupAsymptotics.BinaryPairKernelHead
+public import SymmetricSubgroupAsymptotics.PermutationBinaryTrivialSection
+public import SymmetricSubgroupAsymptotics.BinarySubspaceTupleCount
+
+@[expose] public section
 
 /-! The full invariant space of an original pair section is a trivial
 quotient of its original preimage in the binary permutation module.
 It is not assumed to embed in that module. Its dimension bound counts
 all literal central cuts, without selecting an admissible cut menu. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 

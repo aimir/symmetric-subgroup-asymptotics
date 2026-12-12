@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexNonorthogonalCompanions
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularPairOrbit
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualNeighborData
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexNonorthogonalCompanions
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularPairOrbit
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualNeighborData
+
+@[expose] public section
 
 /-! Every original intersecting nonadjacent singular-plane pair is
 sent by an actual original D word to the normalized e0,e1/w chart.
 The nonzero transverse coefficient is derived from the ORIGINAL
 nonsingularity condition, not supplied as a new hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

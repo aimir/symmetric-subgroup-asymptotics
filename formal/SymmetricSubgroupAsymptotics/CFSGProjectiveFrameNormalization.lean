@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGProjectiveFrameCoordinates
-import Mathlib.LinearAlgebra.Basis.SMul
-import Mathlib.LinearAlgebra.Projectivization.Action
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveFrameCoordinates
+public import Mathlib.LinearAlgebra.Basis.SMul
+public import Mathlib.LinearAlgebra.Projectivization.Action
+
+@[expose] public section
 
 /-! Explicit linear normalization of a projective frame. A final point
 with every basis coordinate nonzero determines the column scalings;
 the resulting invertible linear map sends the coordinate frame to the
 given literal basis lines and final point. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical LinearAlgebra.Projectivization
 namespace SymmetricSubgroupAsymptotics.CFSGProjectiveFrameNormalization
@@ -25,6 +30,6 @@ theorem exists_normalized_linearEquiv (B : Module.Basis n F V) (w : V)
   · rw [Module.Basis.equivFun_symm_apply]
     simp only [one_smul]
     simpa only [B', Module.Basis.unitsSMul_apply, Units.smul_def, Units.val_mk0]
-      using B.sum_repr w
+      using! B.sum_repr w
 
 end SymmetricSubgroupAsymptotics.CFSGProjectiveFrameNormalization

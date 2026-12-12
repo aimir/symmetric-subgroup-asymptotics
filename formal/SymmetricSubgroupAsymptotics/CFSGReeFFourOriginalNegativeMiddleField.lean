@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeMiddleSemilinear
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeMiddleTorusAction
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalCommonDiagonalAction
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleScalarSurjectivity
-import SymmetricSubgroupAsymptotics.CFSGScalarSemilinearConjugationCharacters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeMiddleSemilinear
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeMiddleTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalCommonDiagonalAction
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleScalarSurjectivity
+public import SymmetricSubgroupAsymptotics.CFSGScalarSemilinearConjugationCharacters
+
+@[expose] public section
 
 /-! The genuine negative middle restriction has the SAME field map as
 the normalized positive blocks. Its nonzero scalar is retained until a
 separate actual middle-Weyl constraint proves it is one. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeMiddleField
@@ -25,7 +30,7 @@ private theorem conjugator_eq {G : Type*} [Group G] {a b : G} (he : a=b) (x : G)
 private theorem middleScalar_field_map (m : ℕ) (tau : Field m ≃+* Field m) (b : (Field m)ˣ) :
     middleScalar m 1 (Units.map tau.toMonoidHom b)=Units.map tau.toMonoidHom (middleScalar m 1 b) := by
   have he := congrArg Prod.snd (scalarPair_field_map m tau 1 b)
-  simpa only [map_one] using he
+  simpa only [map_one] using! he
 
 theorem negative_middle_field_eq (m : ℕ) (hm : 0<m) (f : pairStabilizer m hm)
     (tau : Field m ≃+* Field m) (hfields : positiveLayerDescription m hm f tau tau)
@@ -38,7 +43,7 @@ theorem negative_middle_field_eq (m : ℕ) (hm : 0<m) (f : pairStabilizer m hm)
   obtain ⟨b,hb⟩ := middleScalar_surjective m u⁻¹
   have hF : f.val (fixedToOriginal m hm (fixedTorus m 1 b))=
       fixedToOriginal m hm (fixedTorus m 1 (Units.map tau.toMonoidHom b)) := by
-    simpa only [map_one] using original_torus_field_action m hm f tau hfields 1 b
+    simpa only [map_one] using! original_torus_field_action m hm f tau hfields 1 b
   have hR' (x : CFSGSuzukiUnipotent.unipotentSubgroup m) :
       originalNegativeMiddleEmbedding m hm
         (CFSGSuzukiUnipotent.torusAutHom m (middleScalar m 1 (Units.map tau.toMonoidHom b)) x)=
@@ -64,7 +69,7 @@ theorem negative_middle_field_eq (m : ℕ) (hm : 0<m) (f : pairStabilizer m hm)
     exact (map_inv₀ tau _).symm
   have hsame := he.symm.trans htarget
   apply Units.ext
-  simpa only [hb,Units.val_inv_eq_inv_val,inv_inv] using hsame
+  simpa only [hb,Units.val_inv_eq_inv_val,inv_inv] using! hsame
 
 theorem exists_negative_middle_scaled_common_field (m : ℕ) (hm : 0<m) (f : pairStabilizer m hm)
     (tau : Field m ≃+* Field m) (hfields : positiveLayerDescription m hm f tau tau) :
@@ -78,7 +83,7 @@ theorem exists_negative_middle_scaled_common_field (m : ℕ) (hm : 0<m) (f : pai
   subst sigma
   refine ⟨c,CFSGSuzukiUnipotentScaledFieldActions.eq_scaled_fieldAut_of_first m hm
     (negativeMiddleAction m hm f) (negativeMiddleAction_mem_torus_normalizer m hm f) c tau hfirst,?_⟩
-  simpa only [map_one,map_zero,mul_one,mul_zero] using
+  simpa only [map_one,map_zero,mul_one,mul_zero] using!
     CFSGSuzukiUnipotentScaledFieldActions.coordinate_action_of_scaled_first m hm
       (negativeMiddleAction m hm f) (negativeMiddleAction_mem_torus_normalizer m hm f) c tau hfirst 1 0
 

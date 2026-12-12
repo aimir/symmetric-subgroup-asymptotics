@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoImageRealization
-import SymmetricSubgroupAsymptotics.CFSGWeightedRootPGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoImageRealization
+public import SymmetricSubgroupAsymptotics.CFSGWeightedRootPGroup
+
+@[expose] public section
 
 /-! The actual folded D4 simple-root units generate defining-characteristic
 p-subgroups. A literal D4 coordinate grading proves strict support, including
 the quadratic short-root coefficient. No Sylow or normalizer claim is made. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

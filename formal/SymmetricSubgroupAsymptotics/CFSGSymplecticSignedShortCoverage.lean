@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCoxeterChainCrossing
-import SymmetricSubgroupAsymptotics.CFSGActualMatrixRootLines
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCoxeterChainCrossing
+public import SymmetricSubgroupAsymptotics.CFSGActualMatrixRootLines
+
+@[expose] public section
 
 /-! Complete same-side short-root coverage over every field. Full
 parameter lines absorb the genuine signed terminal crossing; no

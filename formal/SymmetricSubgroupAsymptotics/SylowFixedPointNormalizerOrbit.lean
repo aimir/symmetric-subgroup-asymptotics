@@ -6,6 +6,7 @@ subgroup is transitive on its actual fixed-point set. The cardinality of
 that set therefore divides the actual normalizer/Sylow relative index.
 No alternative action or subgroup catalogue is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SylowFixedPointNormalizerOrbit
@@ -25,7 +26,7 @@ theorem normalizer_orbit_eq_fixedPoints
       (Subgroup.mem_normalizer_iff''.mp n.property a.val).mp a.property
     have hfix := (mem_fixedPoints.mp hx) ⟨n.val⁻¹*a.val*n.val,hconj⟩
     have hh := congrArg (fun z : X => n.val • z) hfix
-    simpa only [subgroup_smul_def,mul_smul,smul_inv_smul] using hh
+    simpa only [subgroup_smul_def,mul_smul,smul_inv_smul] using! hh
   · intro hy
     obtain ⟨g,hg⟩ := exists_smul_eq G y x
     let K := stabilizer G x

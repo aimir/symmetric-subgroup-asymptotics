@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.NormalGeneratorTypeSharing
 /-! Normal-generator addition for the actual intersection and image of
 one fixed original normal subgroup. No uniform image bound is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -36,19 +37,19 @@ theorem normal_generating_tuple_of_actual_intersection_and_image
   have hxL (i : Fin a) : x i ∈ L := by
     have hh := Subgroup.subset_normalClosure
       (Set.mem_range_self (f := u) (i.castAdd b))
-    simpa only [u, Fin.addCases_left] using hh
+    simpa only [u, Fin.addCases_left] using! hh
   have hzL (i : Fin b) : z i ∈ L := by
     have hh := Subgroup.subset_normalClosure
       (Set.mem_range_self (f := u) (i.natAdd a))
-    simpa only [u, Fin.addCases_right] using hh
+    simpa only [u, Fin.addCases_right] using! hh
   have hLN : L ≤ N := by
     apply Subgroup.normalClosure_le_normal
     rintro _ ⟨i, rfl⟩
     refine Fin.addCases ?_ ?_ i
     · intro j
-      simpa only [u,Fin.addCases_left] using (hxK j).1
+      simpa only [u,Fin.addCases_left] using! (hxK j).1
     · intro j
-      simpa only [u, Fin.addCases_right] using hzN j
+      simpa only [u, Fin.addCases_right] using! hzN j
   have hKL : K ≤ L := by
     rw [← hx]
     apply Subgroup.normalClosure_le_normal
@@ -67,7 +68,7 @@ theorem normal_generating_tuple_of_actual_intersection_and_image
     rw [MonoidHom.mem_ker, map_mul, map_inv, heq, mul_inv_cancel]
   have hk : n*l⁻¹∈K := ⟨N.mul_mem hn (N.inv_mem (hLN hl)),hker⟩
   have hd : n * l⁻¹ ∈ L := hKL hk
-  simpa only [inv_mul_cancel_right] using L.mul_mem hd hl
+  simpa only [inv_mul_cancel_right] using! L.mul_mem hd hl
 
 theorem normalGen_le_actual_intersection_add_image
     {G Q : Type} [Group G] [Group Q] [Finite G] [Finite Q]

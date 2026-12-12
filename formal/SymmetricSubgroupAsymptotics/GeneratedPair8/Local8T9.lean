@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryPairFiniteRows
-import SymmetricSubgroupAsymptotics.GeneratedNormal8.Registry8T9
-import SymmetricSubgroupAsymptotics.GeneratedPair8.Frames8T9
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairFiniteRows
+public import SymmetricSubgroupAsymptotics.GeneratedNormal8.Registry8T9
+public import SymmetricSubgroupAsymptotics.GeneratedPair8.Frames8T9
+
+@[expose] public section
 
 /-! All pair-type normal states of 8T9: original cuts, complete fixed
 preimages, quotient covers and exact local gaps. All finite equations use
 the Lean kernel. Character and transport records are separate branches. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 set_option linter.unusedVariables false
@@ -184,52 +189,52 @@ theorem join_eq : top.ker⊔BinaryNormal8T9.N0.kernel=BinaryNormal8T9.N1.kernel 
     · apply (show BinaryNormal8T9.N0.kernel≤top.ker⊔BinaryNormal8T9.N0.kernel from le_sup_right)
       exact (member_iff 0 _).mp ((show ∀ j, member 0 (normalPart j) from by decide +kernel) j)
 
-private def cover0 : Equiv.Perm (Fin 4) where
+def cover0 : Equiv.Perm (Fin 4) where
   toFun x := (#[3,2,1,0] : Array (Fin 4))[x.val]!
   invFun x := (#[3,2,1,0] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover1 : Equiv.Perm (Fin 4) where
+def cover1 : Equiv.Perm (Fin 4) where
   toFun x := (#[2,3,1,0] : Array (Fin 4))[x.val]!
   invFun x := (#[3,2,0,1] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover2 : Equiv.Perm (Fin 4) where
+def cover2 : Equiv.Perm (Fin 4) where
   toFun x := (#[3,2,0,1] : Array (Fin 4))[x.val]!
   invFun x := (#[2,3,1,0] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover3 : Equiv.Perm (Fin 4) where
+def cover3 : Equiv.Perm (Fin 4) where
   toFun x := (#[2,3,0,1] : Array (Fin 4))[x.val]!
   invFun x := (#[2,3,0,1] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover4 : Equiv.Perm (Fin 4) where
+def cover4 : Equiv.Perm (Fin 4) where
   toFun x := (#[1,0,3,2] : Array (Fin 4))[x.val]!
   invFun x := (#[1,0,3,2] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover5 : Equiv.Perm (Fin 4) where
+def cover5 : Equiv.Perm (Fin 4) where
   toFun x := (#[0,1,3,2] : Array (Fin 4))[x.val]!
   invFun x := (#[0,1,3,2] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover6 : Equiv.Perm (Fin 4) where
+def cover6 : Equiv.Perm (Fin 4) where
   toFun x := (#[1,0,2,3] : Array (Fin 4))[x.val]!
   invFun x := (#[1,0,2,3] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover7 : Equiv.Perm (Fin 4) where
+def cover7 : Equiv.Perm (Fin 4) where
   toFun x := (#[0,1,2,3] : Array (Fin 4))[x.val]!
   invFun x := (#[0,1,2,3] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-private def coverValues (i : Fin 16) : Equiv.Perm (Fin 4) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover4 else cover3) else (if i.val < 3 then cover3 else cover4)) else (if i.val < 6 then (if i.val < 5 then cover7 else cover0) else (if i.val < 7 then cover1 else cover5))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover6 else cover2) else (if i.val < 11 then cover6 else cover2)) else (if i.val < 14 then (if i.val < 13 then cover1 else cover5) else (if i.val < 15 then cover0 else cover7))))
-private def coverImages (j : Fin 4) : Equiv.Perm (Fin 4) := (if j.val < 2 then (if j.val < 1 then cover4 else cover4) else (if j.val < 3 then cover5 else cover0))
+def coverValues (i : Fin 16) : Equiv.Perm (Fin 4) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover4 else cover3) else (if i.val < 3 then cover3 else cover4)) else (if i.val < 6 then (if i.val < 5 then cover7 else cover0) else (if i.val < 7 then cover1 else cover5))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover6 else cover2) else (if i.val < 11 then cover6 else cover2)) else (if i.val < 14 then (if i.val < 13 then cover1 else cover5) else (if i.val < 15 then cover0 else cover7))))
+def coverImages (j : Fin 4) : Equiv.Perm (Fin 4) := (if j.val < 2 then (if j.val < 1 then cover4 else cover4) else (if j.val < 3 then cover5 else cover0))
 private theorem cover_step : ∀ i j,
     coverValues (BinaryMenuCayley8T9.certificate.next i j)=coverValues i*coverImages j := (by decide +kernel)
-private theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
+theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
 
 def cover : Source →* Equiv.Perm (Fin 4) where
   toFun x := coverValues x.index
@@ -346,52 +351,52 @@ theorem join_eq : top.ker⊔BinaryNormal8T9.N1.kernel=BinaryNormal8T9.N1.kernel 
     · apply (show BinaryNormal8T9.N1.kernel≤top.ker⊔BinaryNormal8T9.N1.kernel from le_sup_right)
       exact (member_iff 1 _).mp ((show ∀ j, member 1 (normalPart j) from by decide +kernel) j)
 
-private def cover0 : Equiv.Perm (Fin 4) where
+def cover0 : Equiv.Perm (Fin 4) where
   toFun x := (#[3,2,1,0] : Array (Fin 4))[x.val]!
   invFun x := (#[3,2,1,0] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover1 : Equiv.Perm (Fin 4) where
+def cover1 : Equiv.Perm (Fin 4) where
   toFun x := (#[2,3,1,0] : Array (Fin 4))[x.val]!
   invFun x := (#[3,2,0,1] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover2 : Equiv.Perm (Fin 4) where
+def cover2 : Equiv.Perm (Fin 4) where
   toFun x := (#[3,2,0,1] : Array (Fin 4))[x.val]!
   invFun x := (#[2,3,1,0] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover3 : Equiv.Perm (Fin 4) where
+def cover3 : Equiv.Perm (Fin 4) where
   toFun x := (#[2,3,0,1] : Array (Fin 4))[x.val]!
   invFun x := (#[2,3,0,1] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover4 : Equiv.Perm (Fin 4) where
+def cover4 : Equiv.Perm (Fin 4) where
   toFun x := (#[1,0,3,2] : Array (Fin 4))[x.val]!
   invFun x := (#[1,0,3,2] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover5 : Equiv.Perm (Fin 4) where
+def cover5 : Equiv.Perm (Fin 4) where
   toFun x := (#[0,1,3,2] : Array (Fin 4))[x.val]!
   invFun x := (#[0,1,3,2] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover6 : Equiv.Perm (Fin 4) where
+def cover6 : Equiv.Perm (Fin 4) where
   toFun x := (#[1,0,2,3] : Array (Fin 4))[x.val]!
   invFun x := (#[1,0,2,3] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover7 : Equiv.Perm (Fin 4) where
+def cover7 : Equiv.Perm (Fin 4) where
   toFun x := (#[0,1,2,3] : Array (Fin 4))[x.val]!
   invFun x := (#[0,1,2,3] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-private def coverValues (i : Fin 16) : Equiv.Perm (Fin 4) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover4 else cover5) else (if i.val < 3 then cover5 else cover4)) else (if i.val < 6 then (if i.val < 5 then cover7 else cover6) else (if i.val < 7 then cover2 else cover3))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover0 else cover1) else (if i.val < 11 then cover0 else cover1)) else (if i.val < 14 then (if i.val < 13 then cover2 else cover3) else (if i.val < 15 then cover6 else cover7))))
-private def coverImages (j : Fin 4) : Equiv.Perm (Fin 4) := (if j.val < 2 then (if j.val < 1 then cover4 else cover4) else (if j.val < 3 then cover3 else cover6))
+def coverValues (i : Fin 16) : Equiv.Perm (Fin 4) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover4 else cover5) else (if i.val < 3 then cover5 else cover4)) else (if i.val < 6 then (if i.val < 5 then cover7 else cover6) else (if i.val < 7 then cover2 else cover3))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover0 else cover1) else (if i.val < 11 then cover0 else cover1)) else (if i.val < 14 then (if i.val < 13 then cover2 else cover3) else (if i.val < 15 then cover6 else cover7))))
+def coverImages (j : Fin 4) : Equiv.Perm (Fin 4) := (if j.val < 2 then (if j.val < 1 then cover4 else cover4) else (if j.val < 3 then cover3 else cover6))
 private theorem cover_step : ∀ i j,
     coverValues (BinaryMenuCayley8T9.certificate.next i j)=coverValues i*coverImages j := (by decide +kernel)
-private theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
+theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
 
 def cover : Source →* Equiv.Perm (Fin 4) where
   toFun x := coverValues x.index
@@ -508,32 +513,32 @@ theorem join_eq : top.ker⊔BinaryNormal8T9.N2.kernel=BinaryNormal8T9.N14.kernel
     · apply (show BinaryNormal8T9.N2.kernel≤top.ker⊔BinaryNormal8T9.N2.kernel from le_sup_right)
       exact (member_iff 2 _).mp ((show ∀ j, member 2 (normalPart j) from by decide +kernel) j)
 
-private def cover0 : Equiv.Perm (Fin 4) where
+def cover0 : Equiv.Perm (Fin 4) where
   toFun x := (#[1,0,3,2] : Array (Fin 4))[x.val]!
   invFun x := (#[1,0,3,2] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover1 : Equiv.Perm (Fin 4) where
+def cover1 : Equiv.Perm (Fin 4) where
   toFun x := (#[0,1,3,2] : Array (Fin 4))[x.val]!
   invFun x := (#[0,1,3,2] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover2 : Equiv.Perm (Fin 4) where
+def cover2 : Equiv.Perm (Fin 4) where
   toFun x := (#[1,0,2,3] : Array (Fin 4))[x.val]!
   invFun x := (#[1,0,2,3] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover3 : Equiv.Perm (Fin 4) where
+def cover3 : Equiv.Perm (Fin 4) where
   toFun x := (#[0,1,2,3] : Array (Fin 4))[x.val]!
   invFun x := (#[0,1,2,3] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-private def coverValues (i : Fin 16) : Equiv.Perm (Fin 4) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover3 else cover2) else (if i.val < 3 then cover2 else cover3)) else (if i.val < 6 then (if i.val < 5 then cover3 else cover2) else (if i.val < 7 then cover0 else cover1))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover1 else cover0) else (if i.val < 11 then cover1 else cover0)) else (if i.val < 14 then (if i.val < 13 then cover0 else cover1) else (if i.val < 15 then cover2 else cover3))))
-private def coverImages (j : Fin 4) : Equiv.Perm (Fin 4) := (if j.val < 2 then (if j.val < 1 then cover3 else cover3) else (if j.val < 3 then cover1 else cover2))
+def coverValues (i : Fin 16) : Equiv.Perm (Fin 4) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover3 else cover2) else (if i.val < 3 then cover2 else cover3)) else (if i.val < 6 then (if i.val < 5 then cover3 else cover2) else (if i.val < 7 then cover0 else cover1))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover1 else cover0) else (if i.val < 11 then cover1 else cover0)) else (if i.val < 14 then (if i.val < 13 then cover0 else cover1) else (if i.val < 15 then cover2 else cover3))))
+def coverImages (j : Fin 4) : Equiv.Perm (Fin 4) := (if j.val < 2 then (if j.val < 1 then cover3 else cover3) else (if j.val < 3 then cover1 else cover2))
 private theorem cover_step : ∀ i j,
     coverValues (BinaryMenuCayley8T9.certificate.next i j)=coverValues i*coverImages j := (by decide +kernel)
-private theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
+theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
 
 def cover : Source →* Equiv.Perm (Fin 4) where
   toFun x := coverValues x.index
@@ -650,32 +655,32 @@ theorem join_eq : top.ker⊔BinaryNormal8T9.N3.kernel=BinaryNormal8T9.N14.kernel
     · apply (show BinaryNormal8T9.N3.kernel≤top.ker⊔BinaryNormal8T9.N3.kernel from le_sup_right)
       exact (member_iff 3 _).mp ((show ∀ j, member 3 (normalPart j) from by decide +kernel) j)
 
-private def cover0 : Equiv.Perm (Fin 4) where
+def cover0 : Equiv.Perm (Fin 4) where
   toFun x := (#[1,0,3,2] : Array (Fin 4))[x.val]!
   invFun x := (#[1,0,3,2] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover1 : Equiv.Perm (Fin 4) where
+def cover1 : Equiv.Perm (Fin 4) where
   toFun x := (#[0,1,3,2] : Array (Fin 4))[x.val]!
   invFun x := (#[0,1,3,2] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover2 : Equiv.Perm (Fin 4) where
+def cover2 : Equiv.Perm (Fin 4) where
   toFun x := (#[1,0,2,3] : Array (Fin 4))[x.val]!
   invFun x := (#[1,0,2,3] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover3 : Equiv.Perm (Fin 4) where
+def cover3 : Equiv.Perm (Fin 4) where
   toFun x := (#[0,1,2,3] : Array (Fin 4))[x.val]!
   invFun x := (#[0,1,2,3] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-private def coverValues (i : Fin 16) : Equiv.Perm (Fin 4) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover3 else cover2) else (if i.val < 3 then cover2 else cover3)) else (if i.val < 6 then (if i.val < 5 then cover3 else cover2) else (if i.val < 7 then cover0 else cover1))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover1 else cover0) else (if i.val < 11 then cover1 else cover0)) else (if i.val < 14 then (if i.val < 13 then cover0 else cover1) else (if i.val < 15 then cover2 else cover3))))
-private def coverImages (j : Fin 4) : Equiv.Perm (Fin 4) := (if j.val < 2 then (if j.val < 1 then cover3 else cover3) else (if j.val < 3 then cover1 else cover2))
+def coverValues (i : Fin 16) : Equiv.Perm (Fin 4) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover3 else cover2) else (if i.val < 3 then cover2 else cover3)) else (if i.val < 6 then (if i.val < 5 then cover3 else cover2) else (if i.val < 7 then cover0 else cover1))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover1 else cover0) else (if i.val < 11 then cover1 else cover0)) else (if i.val < 14 then (if i.val < 13 then cover0 else cover1) else (if i.val < 15 then cover2 else cover3))))
+def coverImages (j : Fin 4) : Equiv.Perm (Fin 4) := (if j.val < 2 then (if j.val < 1 then cover3 else cover3) else (if j.val < 3 then cover1 else cover2))
 private theorem cover_step : ∀ i j,
     coverValues (BinaryMenuCayley8T9.certificate.next i j)=coverValues i*coverImages j := (by decide +kernel)
-private theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
+theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
 
 def cover : Source →* Equiv.Perm (Fin 4) where
   toFun x := coverValues x.index
@@ -792,22 +797,22 @@ theorem join_eq : top.ker⊔BinaryNormal8T9.N4.kernel=BinaryNormal8T9.N15.kernel
     · apply (show BinaryNormal8T9.N4.kernel≤top.ker⊔BinaryNormal8T9.N4.kernel from le_sup_right)
       exact (member_iff 4 _).mp ((show ∀ j, member 4 (normalPart j) from by decide +kernel) j)
 
-private def cover0 : Equiv.Perm (Fin 2) where
+def cover0 : Equiv.Perm (Fin 2) where
   toFun x := (#[1,0] : Array (Fin 2))[x.val]!
   invFun x := (#[1,0] : Array (Fin 2))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover1 : Equiv.Perm (Fin 2) where
+def cover1 : Equiv.Perm (Fin 2) where
   toFun x := (#[0,1] : Array (Fin 2))[x.val]!
   invFun x := (#[0,1] : Array (Fin 2))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-private def coverValues (i : Fin 16) : Equiv.Perm (Fin 2) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover1 else cover0) else (if i.val < 3 then cover0 else cover1)) else (if i.val < 6 then (if i.val < 5 then cover1 else cover0) else (if i.val < 7 then cover1 else cover0))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover0 else cover1) else (if i.val < 11 then cover0 else cover1)) else (if i.val < 14 then (if i.val < 13 then cover1 else cover0) else (if i.val < 15 then cover0 else cover1))))
-private def coverImages (j : Fin 4) : Equiv.Perm (Fin 2) := (if j.val < 2 then (if j.val < 1 then cover1 else cover1) else (if j.val < 3 then cover0 else cover0))
+def coverValues (i : Fin 16) : Equiv.Perm (Fin 2) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover1 else cover0) else (if i.val < 3 then cover0 else cover1)) else (if i.val < 6 then (if i.val < 5 then cover1 else cover0) else (if i.val < 7 then cover1 else cover0))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover0 else cover1) else (if i.val < 11 then cover0 else cover1)) else (if i.val < 14 then (if i.val < 13 then cover1 else cover0) else (if i.val < 15 then cover0 else cover1))))
+def coverImages (j : Fin 4) : Equiv.Perm (Fin 2) := (if j.val < 2 then (if j.val < 1 then cover1 else cover1) else (if j.val < 3 then cover0 else cover0))
 private theorem cover_step : ∀ i j,
     coverValues (BinaryMenuCayley8T9.certificate.next i j)=coverValues i*coverImages j := (by decide +kernel)
-private theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
+theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
 
 def cover : Source →* Equiv.Perm (Fin 2) where
   toFun x := coverValues x.index
@@ -924,22 +929,22 @@ theorem join_eq : top.ker⊔BinaryNormal8T9.N5.kernel=BinaryNormal8T9.N15.kernel
     · apply (show BinaryNormal8T9.N5.kernel≤top.ker⊔BinaryNormal8T9.N5.kernel from le_sup_right)
       exact (member_iff 5 _).mp ((show ∀ j, member 5 (normalPart j) from by decide +kernel) j)
 
-private def cover0 : Equiv.Perm (Fin 2) where
+def cover0 : Equiv.Perm (Fin 2) where
   toFun x := (#[1,0] : Array (Fin 2))[x.val]!
   invFun x := (#[1,0] : Array (Fin 2))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover1 : Equiv.Perm (Fin 2) where
+def cover1 : Equiv.Perm (Fin 2) where
   toFun x := (#[0,1] : Array (Fin 2))[x.val]!
   invFun x := (#[0,1] : Array (Fin 2))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-private def coverValues (i : Fin 16) : Equiv.Perm (Fin 2) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover1 else cover0) else (if i.val < 3 then cover0 else cover1)) else (if i.val < 6 then (if i.val < 5 then cover1 else cover0) else (if i.val < 7 then cover1 else cover0))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover0 else cover1) else (if i.val < 11 then cover0 else cover1)) else (if i.val < 14 then (if i.val < 13 then cover1 else cover0) else (if i.val < 15 then cover0 else cover1))))
-private def coverImages (j : Fin 4) : Equiv.Perm (Fin 2) := (if j.val < 2 then (if j.val < 1 then cover1 else cover1) else (if j.val < 3 then cover0 else cover0))
+def coverValues (i : Fin 16) : Equiv.Perm (Fin 2) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover1 else cover0) else (if i.val < 3 then cover0 else cover1)) else (if i.val < 6 then (if i.val < 5 then cover1 else cover0) else (if i.val < 7 then cover1 else cover0))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover0 else cover1) else (if i.val < 11 then cover0 else cover1)) else (if i.val < 14 then (if i.val < 13 then cover1 else cover0) else (if i.val < 15 then cover0 else cover1))))
+def coverImages (j : Fin 4) : Equiv.Perm (Fin 2) := (if j.val < 2 then (if j.val < 1 then cover1 else cover1) else (if j.val < 3 then cover0 else cover0))
 private theorem cover_step : ∀ i j,
     coverValues (BinaryMenuCayley8T9.certificate.next i j)=coverValues i*coverImages j := (by decide +kernel)
-private theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
+theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
 
 def cover : Source →* Equiv.Perm (Fin 2) where
   toFun x := coverValues x.index
@@ -1056,22 +1061,22 @@ theorem join_eq : top.ker⊔BinaryNormal8T9.N6.kernel=BinaryNormal8T9.N16.kernel
     · apply (show BinaryNormal8T9.N6.kernel≤top.ker⊔BinaryNormal8T9.N6.kernel from le_sup_right)
       exact (member_iff 6 _).mp ((show ∀ j, member 6 (normalPart j) from by decide +kernel) j)
 
-private def cover0 : Equiv.Perm (Fin 2) where
+def cover0 : Equiv.Perm (Fin 2) where
   toFun x := (#[1,0] : Array (Fin 2))[x.val]!
   invFun x := (#[1,0] : Array (Fin 2))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover1 : Equiv.Perm (Fin 2) where
+def cover1 : Equiv.Perm (Fin 2) where
   toFun x := (#[0,1] : Array (Fin 2))[x.val]!
   invFun x := (#[0,1] : Array (Fin 2))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-private def coverValues (i : Fin 16) : Equiv.Perm (Fin 2) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover1 else cover1) else (if i.val < 3 then cover1 else cover1)) else (if i.val < 6 then (if i.val < 5 then cover1 else cover1) else (if i.val < 7 then cover0 else cover0))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover0 else cover0) else (if i.val < 11 then cover0 else cover0)) else (if i.val < 14 then (if i.val < 13 then cover0 else cover0) else (if i.val < 15 then cover1 else cover1))))
-private def coverImages (j : Fin 4) : Equiv.Perm (Fin 2) := (if j.val < 2 then (if j.val < 1 then cover1 else cover1) else (if j.val < 3 then cover0 else cover1))
+def coverValues (i : Fin 16) : Equiv.Perm (Fin 2) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover1 else cover1) else (if i.val < 3 then cover1 else cover1)) else (if i.val < 6 then (if i.val < 5 then cover1 else cover1) else (if i.val < 7 then cover0 else cover0))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover0 else cover0) else (if i.val < 11 then cover0 else cover0)) else (if i.val < 14 then (if i.val < 13 then cover0 else cover0) else (if i.val < 15 then cover1 else cover1))))
+def coverImages (j : Fin 4) : Equiv.Perm (Fin 2) := (if j.val < 2 then (if j.val < 1 then cover1 else cover1) else (if j.val < 3 then cover0 else cover1))
 private theorem cover_step : ∀ i j,
     coverValues (BinaryMenuCayley8T9.certificate.next i j)=coverValues i*coverImages j := (by decide +kernel)
-private theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
+theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
 
 def cover : Source →* Equiv.Perm (Fin 2) where
   toFun x := coverValues x.index
@@ -1188,22 +1193,22 @@ theorem join_eq : top.ker⊔BinaryNormal8T9.N7.kernel=BinaryNormal8T9.N16.kernel
     · apply (show BinaryNormal8T9.N7.kernel≤top.ker⊔BinaryNormal8T9.N7.kernel from le_sup_right)
       exact (member_iff 7 _).mp ((show ∀ j, member 7 (normalPart j) from by decide +kernel) j)
 
-private def cover0 : Equiv.Perm (Fin 2) where
+def cover0 : Equiv.Perm (Fin 2) where
   toFun x := (#[1,0] : Array (Fin 2))[x.val]!
   invFun x := (#[1,0] : Array (Fin 2))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover1 : Equiv.Perm (Fin 2) where
+def cover1 : Equiv.Perm (Fin 2) where
   toFun x := (#[0,1] : Array (Fin 2))[x.val]!
   invFun x := (#[0,1] : Array (Fin 2))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-private def coverValues (i : Fin 16) : Equiv.Perm (Fin 2) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover1 else cover1) else (if i.val < 3 then cover1 else cover1)) else (if i.val < 6 then (if i.val < 5 then cover1 else cover1) else (if i.val < 7 then cover0 else cover0))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover0 else cover0) else (if i.val < 11 then cover0 else cover0)) else (if i.val < 14 then (if i.val < 13 then cover0 else cover0) else (if i.val < 15 then cover1 else cover1))))
-private def coverImages (j : Fin 4) : Equiv.Perm (Fin 2) := (if j.val < 2 then (if j.val < 1 then cover1 else cover1) else (if j.val < 3 then cover0 else cover1))
+def coverValues (i : Fin 16) : Equiv.Perm (Fin 2) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover1 else cover1) else (if i.val < 3 then cover1 else cover1)) else (if i.val < 6 then (if i.val < 5 then cover1 else cover1) else (if i.val < 7 then cover0 else cover0))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover0 else cover0) else (if i.val < 11 then cover0 else cover0)) else (if i.val < 14 then (if i.val < 13 then cover0 else cover0) else (if i.val < 15 then cover1 else cover1))))
+def coverImages (j : Fin 4) : Equiv.Perm (Fin 2) := (if j.val < 2 then (if j.val < 1 then cover1 else cover1) else (if j.val < 3 then cover0 else cover1))
 private theorem cover_step : ∀ i j,
     coverValues (BinaryMenuCayley8T9.certificate.next i j)=coverValues i*coverImages j := (by decide +kernel)
-private theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
+theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
 
 def cover : Source →* Equiv.Perm (Fin 2) where
   toFun x := coverValues x.index
@@ -1320,22 +1325,22 @@ theorem join_eq : top.ker⊔BinaryNormal8T9.N8.kernel=BinaryNormal8T9.N17.kernel
     · apply (show BinaryNormal8T9.N8.kernel≤top.ker⊔BinaryNormal8T9.N8.kernel from le_sup_right)
       exact (member_iff 8 _).mp ((show ∀ j, member 8 (normalPart j) from by decide +kernel) j)
 
-private def cover0 : Equiv.Perm (Fin 2) where
+def cover0 : Equiv.Perm (Fin 2) where
   toFun x := (#[1,0] : Array (Fin 2))[x.val]!
   invFun x := (#[1,0] : Array (Fin 2))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover1 : Equiv.Perm (Fin 2) where
+def cover1 : Equiv.Perm (Fin 2) where
   toFun x := (#[0,1] : Array (Fin 2))[x.val]!
   invFun x := (#[0,1] : Array (Fin 2))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-private def coverValues (i : Fin 16) : Equiv.Perm (Fin 2) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover1 else cover0) else (if i.val < 3 then cover0 else cover1)) else (if i.val < 6 then (if i.val < 5 then cover1 else cover0) else (if i.val < 7 then cover0 else cover1))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover1 else cover0) else (if i.val < 11 then cover1 else cover0)) else (if i.val < 14 then (if i.val < 13 then cover0 else cover1) else (if i.val < 15 then cover0 else cover1))))
-private def coverImages (j : Fin 4) : Equiv.Perm (Fin 2) := (if j.val < 2 then (if j.val < 1 then cover1 else cover1) else (if j.val < 3 then cover1 else cover0))
+def coverValues (i : Fin 16) : Equiv.Perm (Fin 2) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover1 else cover0) else (if i.val < 3 then cover0 else cover1)) else (if i.val < 6 then (if i.val < 5 then cover1 else cover0) else (if i.val < 7 then cover0 else cover1))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover1 else cover0) else (if i.val < 11 then cover1 else cover0)) else (if i.val < 14 then (if i.val < 13 then cover0 else cover1) else (if i.val < 15 then cover0 else cover1))))
+def coverImages (j : Fin 4) : Equiv.Perm (Fin 2) := (if j.val < 2 then (if j.val < 1 then cover1 else cover1) else (if j.val < 3 then cover1 else cover0))
 private theorem cover_step : ∀ i j,
     coverValues (BinaryMenuCayley8T9.certificate.next i j)=coverValues i*coverImages j := (by decide +kernel)
-private theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
+theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
 
 def cover : Source →* Equiv.Perm (Fin 2) where
   toFun x := coverValues x.index
@@ -1452,22 +1457,22 @@ theorem join_eq : top.ker⊔BinaryNormal8T9.N9.kernel=BinaryNormal8T9.N17.kernel
     · apply (show BinaryNormal8T9.N9.kernel≤top.ker⊔BinaryNormal8T9.N9.kernel from le_sup_right)
       exact (member_iff 9 _).mp ((show ∀ j, member 9 (normalPart j) from by decide +kernel) j)
 
-private def cover0 : Equiv.Perm (Fin 2) where
+def cover0 : Equiv.Perm (Fin 2) where
   toFun x := (#[1,0] : Array (Fin 2))[x.val]!
   invFun x := (#[1,0] : Array (Fin 2))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover1 : Equiv.Perm (Fin 2) where
+def cover1 : Equiv.Perm (Fin 2) where
   toFun x := (#[0,1] : Array (Fin 2))[x.val]!
   invFun x := (#[0,1] : Array (Fin 2))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-private def coverValues (i : Fin 16) : Equiv.Perm (Fin 2) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover1 else cover0) else (if i.val < 3 then cover0 else cover1)) else (if i.val < 6 then (if i.val < 5 then cover1 else cover0) else (if i.val < 7 then cover0 else cover1))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover1 else cover0) else (if i.val < 11 then cover1 else cover0)) else (if i.val < 14 then (if i.val < 13 then cover0 else cover1) else (if i.val < 15 then cover0 else cover1))))
-private def coverImages (j : Fin 4) : Equiv.Perm (Fin 2) := (if j.val < 2 then (if j.val < 1 then cover1 else cover1) else (if j.val < 3 then cover1 else cover0))
+def coverValues (i : Fin 16) : Equiv.Perm (Fin 2) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover1 else cover0) else (if i.val < 3 then cover0 else cover1)) else (if i.val < 6 then (if i.val < 5 then cover1 else cover0) else (if i.val < 7 then cover0 else cover1))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover1 else cover0) else (if i.val < 11 then cover1 else cover0)) else (if i.val < 14 then (if i.val < 13 then cover0 else cover1) else (if i.val < 15 then cover0 else cover1))))
+def coverImages (j : Fin 4) : Equiv.Perm (Fin 2) := (if j.val < 2 then (if j.val < 1 then cover1 else cover1) else (if j.val < 3 then cover1 else cover0))
 private theorem cover_step : ∀ i j,
     coverValues (BinaryMenuCayley8T9.certificate.next i j)=coverValues i*coverImages j := (by decide +kernel)
-private theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
+theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
 
 def cover : Source →* Equiv.Perm (Fin 2) where
   toFun x := coverValues x.index
@@ -1584,17 +1589,17 @@ theorem join_eq : top.ker⊔BinaryNormal8T9.N10.kernel=BinaryNormal8T9.N18.kerne
     · apply (show BinaryNormal8T9.N10.kernel≤top.ker⊔BinaryNormal8T9.N10.kernel from le_sup_right)
       exact (member_iff 10 _).mp ((show ∀ j, member 10 (normalPart j) from by decide +kernel) j)
 
-private def cover0 : Equiv.Perm (Fin 0) where
+def cover0 : Equiv.Perm (Fin 0) where
   toFun := Fin.elim0
   invFun := Fin.elim0
   left_inv := fun x => Fin.elim0 x
   right_inv := fun x => Fin.elim0 x
 
-private def coverValues (i : Fin 16) : Equiv.Perm (Fin 0) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover0 else cover0) else (if i.val < 3 then cover0 else cover0)) else (if i.val < 6 then (if i.val < 5 then cover0 else cover0) else (if i.val < 7 then cover0 else cover0))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover0 else cover0) else (if i.val < 11 then cover0 else cover0)) else (if i.val < 14 then (if i.val < 13 then cover0 else cover0) else (if i.val < 15 then cover0 else cover0))))
-private def coverImages (j : Fin 4) : Equiv.Perm (Fin 0) := (if j.val < 2 then (if j.val < 1 then cover0 else cover0) else (if j.val < 3 then cover0 else cover0))
+def coverValues (i : Fin 16) : Equiv.Perm (Fin 0) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover0 else cover0) else (if i.val < 3 then cover0 else cover0)) else (if i.val < 6 then (if i.val < 5 then cover0 else cover0) else (if i.val < 7 then cover0 else cover0))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover0 else cover0) else (if i.val < 11 then cover0 else cover0)) else (if i.val < 14 then (if i.val < 13 then cover0 else cover0) else (if i.val < 15 then cover0 else cover0))))
+def coverImages (j : Fin 4) : Equiv.Perm (Fin 0) := (if j.val < 2 then (if j.val < 1 then cover0 else cover0) else (if j.val < 3 then cover0 else cover0))
 private theorem cover_step : ∀ i j,
     coverValues (BinaryMenuCayley8T9.certificate.next i j)=coverValues i*coverImages j := (by decide +kernel)
-private theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
+theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
 
 def cover : Source →* Equiv.Perm (Fin 0) where
   toFun x := coverValues x.index
@@ -1711,17 +1716,17 @@ theorem join_eq : top.ker⊔BinaryNormal8T9.N11.kernel=BinaryNormal8T9.N18.kerne
     · apply (show BinaryNormal8T9.N11.kernel≤top.ker⊔BinaryNormal8T9.N11.kernel from le_sup_right)
       exact (member_iff 11 _).mp ((show ∀ j, member 11 (normalPart j) from by decide +kernel) j)
 
-private def cover0 : Equiv.Perm (Fin 0) where
+def cover0 : Equiv.Perm (Fin 0) where
   toFun := Fin.elim0
   invFun := Fin.elim0
   left_inv := fun x => Fin.elim0 x
   right_inv := fun x => Fin.elim0 x
 
-private def coverValues (i : Fin 16) : Equiv.Perm (Fin 0) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover0 else cover0) else (if i.val < 3 then cover0 else cover0)) else (if i.val < 6 then (if i.val < 5 then cover0 else cover0) else (if i.val < 7 then cover0 else cover0))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover0 else cover0) else (if i.val < 11 then cover0 else cover0)) else (if i.val < 14 then (if i.val < 13 then cover0 else cover0) else (if i.val < 15 then cover0 else cover0))))
-private def coverImages (j : Fin 4) : Equiv.Perm (Fin 0) := (if j.val < 2 then (if j.val < 1 then cover0 else cover0) else (if j.val < 3 then cover0 else cover0))
+def coverValues (i : Fin 16) : Equiv.Perm (Fin 0) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover0 else cover0) else (if i.val < 3 then cover0 else cover0)) else (if i.val < 6 then (if i.val < 5 then cover0 else cover0) else (if i.val < 7 then cover0 else cover0))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover0 else cover0) else (if i.val < 11 then cover0 else cover0)) else (if i.val < 14 then (if i.val < 13 then cover0 else cover0) else (if i.val < 15 then cover0 else cover0))))
+def coverImages (j : Fin 4) : Equiv.Perm (Fin 0) := (if j.val < 2 then (if j.val < 1 then cover0 else cover0) else (if j.val < 3 then cover0 else cover0))
 private theorem cover_step : ∀ i j,
     coverValues (BinaryMenuCayley8T9.certificate.next i j)=coverValues i*coverImages j := (by decide +kernel)
-private theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
+theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
 
 def cover : Source →* Equiv.Perm (Fin 0) where
   toFun x := coverValues x.index
@@ -1838,17 +1843,17 @@ theorem join_eq : top.ker⊔BinaryNormal8T9.N12.kernel=BinaryNormal8T9.N18.kerne
     · apply (show BinaryNormal8T9.N12.kernel≤top.ker⊔BinaryNormal8T9.N12.kernel from le_sup_right)
       exact (member_iff 12 _).mp ((show ∀ j, member 12 (normalPart j) from by decide +kernel) j)
 
-private def cover0 : Equiv.Perm (Fin 0) where
+def cover0 : Equiv.Perm (Fin 0) where
   toFun := Fin.elim0
   invFun := Fin.elim0
   left_inv := fun x => Fin.elim0 x
   right_inv := fun x => Fin.elim0 x
 
-private def coverValues (i : Fin 16) : Equiv.Perm (Fin 0) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover0 else cover0) else (if i.val < 3 then cover0 else cover0)) else (if i.val < 6 then (if i.val < 5 then cover0 else cover0) else (if i.val < 7 then cover0 else cover0))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover0 else cover0) else (if i.val < 11 then cover0 else cover0)) else (if i.val < 14 then (if i.val < 13 then cover0 else cover0) else (if i.val < 15 then cover0 else cover0))))
-private def coverImages (j : Fin 4) : Equiv.Perm (Fin 0) := (if j.val < 2 then (if j.val < 1 then cover0 else cover0) else (if j.val < 3 then cover0 else cover0))
+def coverValues (i : Fin 16) : Equiv.Perm (Fin 0) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover0 else cover0) else (if i.val < 3 then cover0 else cover0)) else (if i.val < 6 then (if i.val < 5 then cover0 else cover0) else (if i.val < 7 then cover0 else cover0))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover0 else cover0) else (if i.val < 11 then cover0 else cover0)) else (if i.val < 14 then (if i.val < 13 then cover0 else cover0) else (if i.val < 15 then cover0 else cover0))))
+def coverImages (j : Fin 4) : Equiv.Perm (Fin 0) := (if j.val < 2 then (if j.val < 1 then cover0 else cover0) else (if j.val < 3 then cover0 else cover0))
 private theorem cover_step : ∀ i j,
     coverValues (BinaryMenuCayley8T9.certificate.next i j)=coverValues i*coverImages j := (by decide +kernel)
-private theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
+theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
 
 def cover : Source →* Equiv.Perm (Fin 0) where
   toFun x := coverValues x.index
@@ -1965,17 +1970,17 @@ theorem join_eq : top.ker⊔BinaryNormal8T9.N13.kernel=BinaryNormal8T9.N18.kerne
     · apply (show BinaryNormal8T9.N13.kernel≤top.ker⊔BinaryNormal8T9.N13.kernel from le_sup_right)
       exact (member_iff 13 _).mp ((show ∀ j, member 13 (normalPart j) from by decide +kernel) j)
 
-private def cover0 : Equiv.Perm (Fin 0) where
+def cover0 : Equiv.Perm (Fin 0) where
   toFun := Fin.elim0
   invFun := Fin.elim0
   left_inv := fun x => Fin.elim0 x
   right_inv := fun x => Fin.elim0 x
 
-private def coverValues (i : Fin 16) : Equiv.Perm (Fin 0) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover0 else cover0) else (if i.val < 3 then cover0 else cover0)) else (if i.val < 6 then (if i.val < 5 then cover0 else cover0) else (if i.val < 7 then cover0 else cover0))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover0 else cover0) else (if i.val < 11 then cover0 else cover0)) else (if i.val < 14 then (if i.val < 13 then cover0 else cover0) else (if i.val < 15 then cover0 else cover0))))
-private def coverImages (j : Fin 4) : Equiv.Perm (Fin 0) := (if j.val < 2 then (if j.val < 1 then cover0 else cover0) else (if j.val < 3 then cover0 else cover0))
+def coverValues (i : Fin 16) : Equiv.Perm (Fin 0) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover0 else cover0) else (if i.val < 3 then cover0 else cover0)) else (if i.val < 6 then (if i.val < 5 then cover0 else cover0) else (if i.val < 7 then cover0 else cover0))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover0 else cover0) else (if i.val < 11 then cover0 else cover0)) else (if i.val < 14 then (if i.val < 13 then cover0 else cover0) else (if i.val < 15 then cover0 else cover0))))
+def coverImages (j : Fin 4) : Equiv.Perm (Fin 0) := (if j.val < 2 then (if j.val < 1 then cover0 else cover0) else (if j.val < 3 then cover0 else cover0))
 private theorem cover_step : ∀ i j,
     coverValues (BinaryMenuCayley8T9.certificate.next i j)=coverValues i*coverImages j := (by decide +kernel)
-private theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
+theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
 
 def cover : Source →* Equiv.Perm (Fin 0) where
   toFun x := coverValues x.index
@@ -2092,32 +2097,32 @@ theorem join_eq : top.ker⊔BinaryNormal8T9.N14.kernel=BinaryNormal8T9.N14.kerne
     · apply (show BinaryNormal8T9.N14.kernel≤top.ker⊔BinaryNormal8T9.N14.kernel from le_sup_right)
       exact (member_iff 14 _).mp ((show ∀ j, member 14 (normalPart j) from by decide +kernel) j)
 
-private def cover0 : Equiv.Perm (Fin 4) where
+def cover0 : Equiv.Perm (Fin 4) where
   toFun x := (#[1,0,3,2] : Array (Fin 4))[x.val]!
   invFun x := (#[1,0,3,2] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover1 : Equiv.Perm (Fin 4) where
+def cover1 : Equiv.Perm (Fin 4) where
   toFun x := (#[0,1,3,2] : Array (Fin 4))[x.val]!
   invFun x := (#[0,1,3,2] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover2 : Equiv.Perm (Fin 4) where
+def cover2 : Equiv.Perm (Fin 4) where
   toFun x := (#[1,0,2,3] : Array (Fin 4))[x.val]!
   invFun x := (#[1,0,2,3] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover3 : Equiv.Perm (Fin 4) where
+def cover3 : Equiv.Perm (Fin 4) where
   toFun x := (#[0,1,2,3] : Array (Fin 4))[x.val]!
   invFun x := (#[0,1,2,3] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-private def coverValues (i : Fin 16) : Equiv.Perm (Fin 4) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover3 else cover2) else (if i.val < 3 then cover2 else cover3)) else (if i.val < 6 then (if i.val < 5 then cover3 else cover2) else (if i.val < 7 then cover0 else cover1))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover1 else cover0) else (if i.val < 11 then cover1 else cover0)) else (if i.val < 14 then (if i.val < 13 then cover0 else cover1) else (if i.val < 15 then cover2 else cover3))))
-private def coverImages (j : Fin 4) : Equiv.Perm (Fin 4) := (if j.val < 2 then (if j.val < 1 then cover3 else cover3) else (if j.val < 3 then cover1 else cover2))
+def coverValues (i : Fin 16) : Equiv.Perm (Fin 4) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover3 else cover2) else (if i.val < 3 then cover2 else cover3)) else (if i.val < 6 then (if i.val < 5 then cover3 else cover2) else (if i.val < 7 then cover0 else cover1))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover1 else cover0) else (if i.val < 11 then cover1 else cover0)) else (if i.val < 14 then (if i.val < 13 then cover0 else cover1) else (if i.val < 15 then cover2 else cover3))))
+def coverImages (j : Fin 4) : Equiv.Perm (Fin 4) := (if j.val < 2 then (if j.val < 1 then cover3 else cover3) else (if j.val < 3 then cover1 else cover2))
 private theorem cover_step : ∀ i j,
     coverValues (BinaryMenuCayley8T9.certificate.next i j)=coverValues i*coverImages j := (by decide +kernel)
-private theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
+theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
 
 def cover : Source →* Equiv.Perm (Fin 4) where
   toFun x := coverValues x.index
@@ -2234,22 +2239,22 @@ theorem join_eq : top.ker⊔BinaryNormal8T9.N15.kernel=BinaryNormal8T9.N15.kerne
     · apply (show BinaryNormal8T9.N15.kernel≤top.ker⊔BinaryNormal8T9.N15.kernel from le_sup_right)
       exact (member_iff 15 _).mp ((show ∀ j, member 15 (normalPart j) from by decide +kernel) j)
 
-private def cover0 : Equiv.Perm (Fin 2) where
+def cover0 : Equiv.Perm (Fin 2) where
   toFun x := (#[1,0] : Array (Fin 2))[x.val]!
   invFun x := (#[1,0] : Array (Fin 2))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover1 : Equiv.Perm (Fin 2) where
+def cover1 : Equiv.Perm (Fin 2) where
   toFun x := (#[0,1] : Array (Fin 2))[x.val]!
   invFun x := (#[0,1] : Array (Fin 2))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-private def coverValues (i : Fin 16) : Equiv.Perm (Fin 2) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover1 else cover0) else (if i.val < 3 then cover0 else cover1)) else (if i.val < 6 then (if i.val < 5 then cover1 else cover0) else (if i.val < 7 then cover1 else cover0))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover0 else cover1) else (if i.val < 11 then cover0 else cover1)) else (if i.val < 14 then (if i.val < 13 then cover1 else cover0) else (if i.val < 15 then cover0 else cover1))))
-private def coverImages (j : Fin 4) : Equiv.Perm (Fin 2) := (if j.val < 2 then (if j.val < 1 then cover1 else cover1) else (if j.val < 3 then cover0 else cover0))
+def coverValues (i : Fin 16) : Equiv.Perm (Fin 2) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover1 else cover0) else (if i.val < 3 then cover0 else cover1)) else (if i.val < 6 then (if i.val < 5 then cover1 else cover0) else (if i.val < 7 then cover1 else cover0))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover0 else cover1) else (if i.val < 11 then cover0 else cover1)) else (if i.val < 14 then (if i.val < 13 then cover1 else cover0) else (if i.val < 15 then cover0 else cover1))))
+def coverImages (j : Fin 4) : Equiv.Perm (Fin 2) := (if j.val < 2 then (if j.val < 1 then cover1 else cover1) else (if j.val < 3 then cover0 else cover0))
 private theorem cover_step : ∀ i j,
     coverValues (BinaryMenuCayley8T9.certificate.next i j)=coverValues i*coverImages j := (by decide +kernel)
-private theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
+theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
 
 def cover : Source →* Equiv.Perm (Fin 2) where
   toFun x := coverValues x.index
@@ -2366,22 +2371,22 @@ theorem join_eq : top.ker⊔BinaryNormal8T9.N16.kernel=BinaryNormal8T9.N16.kerne
     · apply (show BinaryNormal8T9.N16.kernel≤top.ker⊔BinaryNormal8T9.N16.kernel from le_sup_right)
       exact (member_iff 16 _).mp ((show ∀ j, member 16 (normalPart j) from by decide +kernel) j)
 
-private def cover0 : Equiv.Perm (Fin 2) where
+def cover0 : Equiv.Perm (Fin 2) where
   toFun x := (#[1,0] : Array (Fin 2))[x.val]!
   invFun x := (#[1,0] : Array (Fin 2))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover1 : Equiv.Perm (Fin 2) where
+def cover1 : Equiv.Perm (Fin 2) where
   toFun x := (#[0,1] : Array (Fin 2))[x.val]!
   invFun x := (#[0,1] : Array (Fin 2))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-private def coverValues (i : Fin 16) : Equiv.Perm (Fin 2) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover1 else cover1) else (if i.val < 3 then cover1 else cover1)) else (if i.val < 6 then (if i.val < 5 then cover1 else cover1) else (if i.val < 7 then cover0 else cover0))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover0 else cover0) else (if i.val < 11 then cover0 else cover0)) else (if i.val < 14 then (if i.val < 13 then cover0 else cover0) else (if i.val < 15 then cover1 else cover1))))
-private def coverImages (j : Fin 4) : Equiv.Perm (Fin 2) := (if j.val < 2 then (if j.val < 1 then cover1 else cover1) else (if j.val < 3 then cover0 else cover1))
+def coverValues (i : Fin 16) : Equiv.Perm (Fin 2) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover1 else cover1) else (if i.val < 3 then cover1 else cover1)) else (if i.val < 6 then (if i.val < 5 then cover1 else cover1) else (if i.val < 7 then cover0 else cover0))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover0 else cover0) else (if i.val < 11 then cover0 else cover0)) else (if i.val < 14 then (if i.val < 13 then cover0 else cover0) else (if i.val < 15 then cover1 else cover1))))
+def coverImages (j : Fin 4) : Equiv.Perm (Fin 2) := (if j.val < 2 then (if j.val < 1 then cover1 else cover1) else (if j.val < 3 then cover0 else cover1))
 private theorem cover_step : ∀ i j,
     coverValues (BinaryMenuCayley8T9.certificate.next i j)=coverValues i*coverImages j := (by decide +kernel)
-private theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
+theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
 
 def cover : Source →* Equiv.Perm (Fin 2) where
   toFun x := coverValues x.index
@@ -2498,22 +2503,22 @@ theorem join_eq : top.ker⊔BinaryNormal8T9.N17.kernel=BinaryNormal8T9.N17.kerne
     · apply (show BinaryNormal8T9.N17.kernel≤top.ker⊔BinaryNormal8T9.N17.kernel from le_sup_right)
       exact (member_iff 17 _).mp ((show ∀ j, member 17 (normalPart j) from by decide +kernel) j)
 
-private def cover0 : Equiv.Perm (Fin 2) where
+def cover0 : Equiv.Perm (Fin 2) where
   toFun x := (#[1,0] : Array (Fin 2))[x.val]!
   invFun x := (#[1,0] : Array (Fin 2))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
-private def cover1 : Equiv.Perm (Fin 2) where
+def cover1 : Equiv.Perm (Fin 2) where
   toFun x := (#[0,1] : Array (Fin 2))[x.val]!
   invFun x := (#[0,1] : Array (Fin 2))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-private def coverValues (i : Fin 16) : Equiv.Perm (Fin 2) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover1 else cover0) else (if i.val < 3 then cover0 else cover1)) else (if i.val < 6 then (if i.val < 5 then cover1 else cover0) else (if i.val < 7 then cover0 else cover1))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover1 else cover0) else (if i.val < 11 then cover1 else cover0)) else (if i.val < 14 then (if i.val < 13 then cover0 else cover1) else (if i.val < 15 then cover0 else cover1))))
-private def coverImages (j : Fin 4) : Equiv.Perm (Fin 2) := (if j.val < 2 then (if j.val < 1 then cover1 else cover1) else (if j.val < 3 then cover1 else cover0))
+def coverValues (i : Fin 16) : Equiv.Perm (Fin 2) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover1 else cover0) else (if i.val < 3 then cover0 else cover1)) else (if i.val < 6 then (if i.val < 5 then cover1 else cover0) else (if i.val < 7 then cover0 else cover1))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover1 else cover0) else (if i.val < 11 then cover1 else cover0)) else (if i.val < 14 then (if i.val < 13 then cover0 else cover1) else (if i.val < 15 then cover0 else cover1))))
+def coverImages (j : Fin 4) : Equiv.Perm (Fin 2) := (if j.val < 2 then (if j.val < 1 then cover1 else cover1) else (if j.val < 3 then cover1 else cover0))
 private theorem cover_step : ∀ i j,
     coverValues (BinaryMenuCayley8T9.certificate.next i j)=coverValues i*coverImages j := (by decide +kernel)
-private theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
+theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
 
 def cover : Source →* Equiv.Perm (Fin 2) where
   toFun x := coverValues x.index
@@ -2630,17 +2635,17 @@ theorem join_eq : top.ker⊔BinaryNormal8T9.N18.kernel=BinaryNormal8T9.N18.kerne
     · apply (show BinaryNormal8T9.N18.kernel≤top.ker⊔BinaryNormal8T9.N18.kernel from le_sup_right)
       exact (member_iff 18 _).mp ((show ∀ j, member 18 (normalPart j) from by decide +kernel) j)
 
-private def cover0 : Equiv.Perm (Fin 0) where
+def cover0 : Equiv.Perm (Fin 0) where
   toFun := Fin.elim0
   invFun := Fin.elim0
   left_inv := fun x => Fin.elim0 x
   right_inv := fun x => Fin.elim0 x
 
-private def coverValues (i : Fin 16) : Equiv.Perm (Fin 0) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover0 else cover0) else (if i.val < 3 then cover0 else cover0)) else (if i.val < 6 then (if i.val < 5 then cover0 else cover0) else (if i.val < 7 then cover0 else cover0))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover0 else cover0) else (if i.val < 11 then cover0 else cover0)) else (if i.val < 14 then (if i.val < 13 then cover0 else cover0) else (if i.val < 15 then cover0 else cover0))))
-private def coverImages (j : Fin 4) : Equiv.Perm (Fin 0) := (if j.val < 2 then (if j.val < 1 then cover0 else cover0) else (if j.val < 3 then cover0 else cover0))
+def coverValues (i : Fin 16) : Equiv.Perm (Fin 0) := (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then cover0 else cover0) else (if i.val < 3 then cover0 else cover0)) else (if i.val < 6 then (if i.val < 5 then cover0 else cover0) else (if i.val < 7 then cover0 else cover0))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then cover0 else cover0) else (if i.val < 11 then cover0 else cover0)) else (if i.val < 14 then (if i.val < 13 then cover0 else cover0) else (if i.val < 15 then cover0 else cover0))))
+def coverImages (j : Fin 4) : Equiv.Perm (Fin 0) := (if j.val < 2 then (if j.val < 1 then cover0 else cover0) else (if j.val < 3 then cover0 else cover0))
 private theorem cover_step : ∀ i j,
     coverValues (BinaryMenuCayley8T9.certificate.next i j)=coverValues i*coverImages j := (by decide +kernel)
-private theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
+theorem cover_identity : coverValues BinaryMenuCayley8T9.certificate.identity=1 := by decide +kernel
 
 def cover : Source →* Equiv.Perm (Fin 0) where
   toFun x := coverValues x.index

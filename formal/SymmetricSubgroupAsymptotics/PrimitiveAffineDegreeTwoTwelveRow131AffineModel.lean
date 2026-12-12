@@ -59,10 +59,10 @@ theorem linearAction_injective : Function.Injective linearAction := by
   rw [permutationFunctionRepresentation_single,
     permutationFunctionRepresentation_single] at hdelta
   have hdelta' : (Pi.single c (1 : ZMod 3) : Vector) = Pi.single d 1 := by
-    simpa only [smul_eq_mul, mul_one] using hdelta
+    simpa only [smul_eq_mul, mul_one] using! hdelta
   by_contra hne
   have h := congrFun hdelta' c
-  simpa [Pi.single_apply, hne, Ne.symm hne] using h
+  simpa [Pi.single_apply, hne, Ne.symm hne] using! h
 
 def linearGroup : Subgroup (AffineModel.GLV 3 4) := linearAction.range
 
@@ -153,7 +153,7 @@ theorem modelAction_injective : Function.Injective modelAction := by
     funext i
     have h := congrArg Prod.snd (Equiv.congr_fun hg (i, 0))
     change g.left.toAdd (g.right * i) + 0 = 0 at h
-    simpa only [hright, one_mul, add_zero] using h
+    simpa only [hright, one_mul, add_zero] using! h
   · exact hright
 
 /-- The origins are transported around the actual four-cycle, so its
@@ -207,7 +207,7 @@ private theorem inl_single_mem_generated (c : Block) :
   exact Generated.mul_mem
     (Generated.mul_mem (inr_mem_generated c)
       (Subgroup.subset_closure (Set.mem_range_self (0 : Fin 2))))
-    (by simpa only [map_inv] using Generated.inv_mem (inr_mem_generated c))
+    (by simpa only [map_inv] using! Generated.inv_mem (inr_mem_generated c))
 
 private theorem translation_decomposition (v : Vector) :
     ∏ c : Block, Multiplicative.ofAdd (Pi.single c (1 : ZMod 3)) ^ (v c).val =

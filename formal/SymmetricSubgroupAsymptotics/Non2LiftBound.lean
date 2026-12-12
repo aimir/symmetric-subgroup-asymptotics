@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.InflationRestriction
+module
+
+public import SymmetricSubgroupAsymptotics.InflationRestriction
+
+@[expose] public section
 
 /-!
 # Numerical lift bounds with the original extension retained

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7PhysicalFrontier
-import SymmetricSubgroupAsymptotics.FusionCarrierIncidence
-import SymmetricSubgroupAsymptotics.GrowingMenuMassCertificate
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7PhysicalFrontier
+public import SymmetricSubgroupAsymptotics.FusionCarrierIncidence
+public import SymmetricSubgroupAsymptotics.GrowingMenuMassCertificate
+
+@[expose] public section
 
 /-!
 # Numerical closure of the pre-E7 nonbinary frontier
@@ -21,6 +25,7 @@ transfer.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

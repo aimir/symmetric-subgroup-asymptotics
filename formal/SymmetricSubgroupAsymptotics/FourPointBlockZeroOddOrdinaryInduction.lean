@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.FourPointBlockMultipleKernelOrdinaryInduction
-import SymmetricSubgroupAsymptotics.BinarySignWreathPointAction
-import SymmetricSubgroupAsymptotics.BlockMonomialPolynomialOrbitGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.FourPointBlockMultipleKernelOrdinaryInduction
+public import SymmetricSubgroupAsymptotics.BinarySignWreathPointAction
+public import SymmetricSubgroupAsymptotics.BlockMonomialPolynomialOrbitGenerators
+
+@[expose] public section
 
 /-! The zero actual odd-layer branch of four-point block induction. Its
 linear image embeds in the actual binary sign wreath, with a faithful
 strictly smaller 2t-point action. The correlated translation kernel uses
 the unrestricted two-dimensional vector-holonomy bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite
@@ -65,7 +70,7 @@ theorem normalGen_kernel_le_dimension_half [Nontrivial X] :
           _ = w.right • i := congrArg (fun z => w.right • z) h
       rw [Pi.single_eq_of_ne hn,Pi.single_eq_of_ne hj,map_zero]
   have hu : UniformSubrepresentationGeneratorBound rho (2 * (Nat.card X / 2)) := by
-    simpa [Plane] using BlockMonomialPolynomialOrbitGenerators.uniform_of_transitive rho hdelta
+    simpa [Plane] using! BlockMonomialPolynomialOrbitGenerators.uniform_of_transitive rho hdelta
   have hA := hu.of_injective (kernelInclusion b hb x₀ hfour)
     (kernelInclusion_injective b hb x₀ hfour)
   letI : Finite (kernelModule b hb x₀ hfour) := Finite.of_injective
@@ -126,8 +131,8 @@ theorem subgroup_half_degree_generators (n : ℕ) (J : Subgroup (Equiv.Perm (Fin
   letI : Nontrivial D.Points :=
     Finite.one_lt_card_iff_nontrivial.mp (by have h := D.degrees_ge_two; omega)
   have hbase : SmallerActionBound (Nat.card (Fin n)) := by
-    simpa only [Nat.card_fin] using smallerActionBound_of_subgroup_generators n hbelow
+    simpa only [Nat.card_fin] using! smallerActionBound_of_subgroup_generators n hbelow
   have hh := exists_half_degree_generators D.map D.map_equivariant D.base hfour hzero hbase
-  simpa only [Nat.card_fin] using hh
+  simpa only [Nat.card_fin] using! hh
 
 end SymmetricSubgroupAsymptotics.FourPointBlockZeroOddOrdinaryInduction

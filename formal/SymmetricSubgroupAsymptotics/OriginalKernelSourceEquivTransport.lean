@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.Non2LiftBound
 /-! Transport an actual elementary-kernel chart along a source group
 isomorphism. The target module and its action are unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalKernelModuleChart
 variable {G H B : Type} [Group G] [Group H] [Group B]

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegralQuadraticRootOperators
-import Mathlib.Algebra.Group.Units.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegralQuadraticRootOperators
+public import Mathlib.Algebra.Group.Units.Basic
+
+@[expose] public section
 
 /-! The actual integral quadratic polynomial and its inverse define a
 unit over every coefficient ring, without dividing by two. -/

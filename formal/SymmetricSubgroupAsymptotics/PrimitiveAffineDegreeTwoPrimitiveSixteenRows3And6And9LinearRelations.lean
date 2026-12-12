@@ -5,6 +5,7 @@ subgroups are witnessed by two conjugation identities in the original
 four-bit coordinates. No group or normal-subgroup census is used. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

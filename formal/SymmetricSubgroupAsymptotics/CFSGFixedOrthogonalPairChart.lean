@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Group.Hom.Basic
-import Mathlib.Algebra.Group.Commute.Basic
+module
+
+public import Mathlib.Algebra.Group.Hom.Basic
+public import Mathlib.Algebra.Group.Commute.Basic
+
+@[expose] public section
 
 /-! Fixed points in a literal product of two commuting root charts.
 The product chart must actually be injective. An involution swapping

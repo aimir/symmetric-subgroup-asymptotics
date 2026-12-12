@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.ActualWreathIsotypicNonabelianOrdinaryStep
-import SymmetricSubgroupAsymptotics.PrimitiveSocleIsotypicOrdinaryCompression
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawOneFactor
-import SymmetricSubgroupAsymptotics.WreathCompressionQuotientComposition
-import SymmetricSubgroupAsymptotics.WreathCompressionKernelCongruence
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathIsotypicNonabelianOrdinaryStep
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleIsotypicOrdinaryCompression
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawOneFactor
+public import SymmetricSubgroupAsymptotics.WreathCompressionQuotientComposition
+public import SymmetricSubgroupAsymptotics.WreathCompressionKernelCongruence
+
+@[expose] public section
 
 /-! Compress the FULL SOCLE of an actual primitive nonaffine LOCAL component.
 The original correlated wreath source pays one genuine simple ordinary rank
@@ -10,6 +14,7 @@ per actual minimal normal in the proved one/two-normal cover. Its remaining
 chief trace belongs to the SAME source quotient by the literal local socle.
 No simple two-generation or numerical aggregate is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.ActualWreathPrimitiveSocleOrdinaryCompression

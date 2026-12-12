@@ -5,6 +5,9 @@ import Mathlib.RepresentationTheory.Subrepresentation
 full group-algebra stability required by the leading-generator dimension
 bound. The original representation and all lower terms are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped MonoidAlgebra
 namespace SymmetricSubgroupAsymptotics
@@ -69,6 +72,6 @@ theorem representation_finrank_le_of_leading_prefix
     · rw [hall v j (by omega),hall w j (by omega)]
   have h := LinearMap.finrank_le_finrank_of_injective hf
   simpa only [Module.finrank_pi,Module.finrank_self,Finset.sum_const,
-    Finset.card_univ,Fintype.card_fin,smul_eq_mul,mul_one] using h
+    Finset.card_univ,Fintype.card_fin,smul_eq_mul,mul_one] using! h
 
 end SymmetricSubgroupAsymptotics

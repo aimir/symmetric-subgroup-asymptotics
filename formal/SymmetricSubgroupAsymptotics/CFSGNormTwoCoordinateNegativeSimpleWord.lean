@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOppositeWord
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOppositeWord
+
+@[expose] public section
 
 /-! A Weyl word sending every original simple root to the negative
 cone sends the whole actual positive subgroup to the negative subgroup.

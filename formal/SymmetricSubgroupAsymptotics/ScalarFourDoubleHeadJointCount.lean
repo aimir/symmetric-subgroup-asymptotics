@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.ScalarFourInvariantTwistedCount
+module
+
+public import SymmetricSubgroupAsymptotics.ScalarFourInvariantTwistedCount
+
+@[expose] public section
 
 /-! Actual index-three targets with two invariant binary coordinates and
 two scalar-F4 coordinates. Missing central coordinates may be zero. The
 joint coordinate map must be injective on the actual top kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -111,7 +116,7 @@ theorem fibre_card_le (theta : J →* CyclicThree)
       have ht1 := DFunLike.congr_fun
         (congrArg ScalarFourInvariantTwistedPair.twisted h1) f
       exact Prod.ext (Prod.ext hi0 hi1)
-        (Prod.ext (by simpa [component] using ht0) (by simpa [component] using ht1))
+        (Prod.ext (by simpa [component] using! ht0) (by simpa [component] using! ht1))
   letI : Finite (F →* Multiplicative (ZMod 2)) :=
     Finite.of_injective
       (fun f : F →* Multiplicative (ZMod 2) => (f : F → Multiplicative (ZMod 2)))

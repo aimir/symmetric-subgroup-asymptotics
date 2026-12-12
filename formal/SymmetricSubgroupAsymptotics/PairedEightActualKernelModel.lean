@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.OriginalKernelTargetEquivTransport
 /-! A physical eight-pair frame and an ACTUAL permutation-coordinate
 conjugacy to one checked top construct the original kernel source package. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PairedEightActualKernelModel
 open Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer

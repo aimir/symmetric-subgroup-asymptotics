@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.PrimeToSmallComplementEntropy
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeToSmallComplementEntropy
+
+@[expose] public section
 
 /-! Actual prime-to-binary entropy when all other primary powers are
 at most five. The lower logarithmic bound uses the actual factor five;
 no real evaluation or list of dominant exponents is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinarySmallFiveComplementDegree
 

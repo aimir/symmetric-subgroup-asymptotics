@@ -6,6 +6,7 @@ at every physical block. This lifts the correlated quotient core through
 the original binary translation kernel, with its exact original action. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

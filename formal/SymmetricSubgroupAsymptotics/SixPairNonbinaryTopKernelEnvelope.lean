@@ -7,6 +7,7 @@ residual top has order at most 6!. Using the logarithm of the top order
 keeps the complete coefficient inside the existing width-twelve menu.
 All top maps and all exceptional finite-index kernels are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.SixPairNonbinaryTopKernelEnvelope
@@ -54,7 +55,7 @@ theorem cold_card_le
   have hc : (Nat.card (GroupEpimorphism J T) : ℝ) ≤
       (Nat.card (T ≃* T) : ℝ)*(2 : ℝ)^((Real.logb 2 5/3)*b) := by
     simpa only [ZmudFaithfulCharacterTupleInput.generalCertificate_slope,
-      Nat.cast_one,one_mul] using (hZmud.generalCertificate hsocle).envelope lit b J
+      Nat.cast_one,one_mul] using! (hZmud.generalCertificate hsocle).envelope lit b J
   have he : (Real.logb 2 5/3)*b+((51/200 : ℝ)*2)*b ≤ (43/30 : ℝ)*b := by
     have h0 := PairedEightTopCostNumerics.ordinary_le
     have hb : (0 : ℝ) ≤ b := Nat.cast_nonneg _

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRankTwoSingularOrbit
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDForkPairFixedAxis
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRankTwoSingularOrbit
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDForkPairFixedAxis
+
+@[expose] public section
 
 /-! A literal paired positive root fixes the first positive pole and
 normalizes every rank-two singular companion with dual coordinate one. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -24,7 +29,7 @@ theorem exists_normalize_companion (q : CFSG.PrimePower)
   let σ := definingFieldAutomorphism q 2
   have hσ : Function.Involutive σ := by
     intro a
-    simpa only [σ, definingFieldAutomorphism_apply] using
+    simpa only [σ, definingFieldAutomorphism_apply] using!
       CFSGTwistedANaturalMatrices.extension_two_pow_twice q a
   have hyσ : σ (v (Sum.inr 0)) = v (Sum.inr 0) :=
     negative_fixed (q.Extension 2) 0 σ v hv 0 (pen_ne_last 0)
@@ -38,8 +43,8 @@ theorem exists_normalize_companion (q : CFSG.PrimePower)
     rw [he]
     exact CFSGOrthogonalDForkPairFixedAxis.fix_positive_pen _ _ _ _
   let w := (u.val : Mat (q.Extension 2) 2) *ᵥ v
-  have hwp : w (Sum.inl 1) = 0 := by simpa only [he] using hp
-  have hwn : w (Sum.inr 1) = 0 := by simpa only [he] using hn
+  have hwp : w (Sum.inl 1) = 0 := by simpa only [he] using! hp
+  have hwn : w (Sum.inr 1) = 0 := by simpa only [he] using! hn
   have hwy : w (Sum.inr 0) = 1 := by
     change ((u.val : Mat (q.Extension 2) 2) *ᵥ v) (Sum.inr 0) = _
     rw [he]

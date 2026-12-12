@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryEightTop29HighHeadKernel
 This is a consequence of existing47-space coverage and the proved
 larger-top stability filter, not a normal-subgroup census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryEightTop29SmallAxes
 open BinaryEightTop29CoordinateAction

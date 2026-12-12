@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOppositionWeyl
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLatticeDegree
-import SymmetricSubgroupAsymptotics.CFSGGradedQuadraticUnit
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSignedRootColumns
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOppositionWeyl
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLatticeDegree
+public import SymmetricSubgroupAsymptotics.CFSGGradedQuadraticUnit
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSignedRootColumns
+
+@[expose] public section
 
 /-! The original opposition reverses the entire lattice degree of a
 quadratic word and exchanges actual positive/negative membership. -/
@@ -55,7 +59,8 @@ theorem opposition_quadraticGrade (K : Type) [Field K] (d : n→ℤ)
       (oppositionUnit A hs hp b K*g*(oppositionUnit A hs hp b K)⁻¹) := by
   apply conjugate (latticeWeight A hs hp b) d (negationEquiv (n:=n)) _ _
     (opposition_lattice_support A hs hp b K) _ hg
-  simpa only [opposition_inverse] using opposition_lattice_support A hs hp b K
+  have hneg : (negationEquiv (n := n)).symm = negationEquiv := rfl
+  simpa only [opposition_inverse, hneg] using opposition_lattice_support A hs hp b K
 
 theorem opposition_twice (K : Type) [Field K]
     (g : (Matrix (b.support⊕Roots A) (b.support⊕Roots A) K)ˣ) :

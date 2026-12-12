@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.CFSGPrimitiveAffineTernaryTailNumerics
 selected full-valuation pilot. At most32 by10 numerical parameter choices;
 there is no action, complement census or composition-length input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 namespace SymmetricSubgroupAsymptotics.CFSGPrimitiveAffineChiefWeightTailNumerics
 
 private theorem bounded_receipt : ∀ p : Fin 32, ∀ d : Fin 10,

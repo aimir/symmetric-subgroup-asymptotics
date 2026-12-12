@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.ActualWreathPrimitiveSocleOuterOrdinaryCost
-import SymmetricSubgroupAsymptotics.OriginalBlockOrdinaryCompressionState
-import SymmetricSubgroupAsymptotics.PrimitiveSocleLeastIndexDegreeComparison
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathPrimitiveSocleOuterOrdinaryCost
+public import SymmetricSubgroupAsymptotics.OriginalBlockOrdinaryCompressionState
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleLeastIndexDegreeComparison
+
+@[expose] public section
 
 /-! Original nonaffine block-component binding. Only strictly-smaller
 TRANSITIVE induction is applied: to the genuine simple-factor coset action
@@ -8,6 +12,7 @@ and to the genuine original block top. The local homogeneous chart, outer
 multiplicity and correlated source remain literal. No scalar-fit hypothesis
 or global permutation-generator theorem is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalNonaffineBlockSocleOrdinaryCost
 open PrimitiveSocleRawStructure TraceyStrictlySmallerTransitiveActions
@@ -42,7 +47,7 @@ private theorem simple_rank_of_smaller (ell : ℕ) (hell : LeastProperIndex D.Si
     (hbelow : SmallerTransitiveRankBound n) :
     MarkedC4.genRank D.Simple ≤ traceyPermutationGeneratorCeiling ell := by
   have hle := PrimitiveSocleLeastIndexDegreeComparison.least_index_le_degree D ell hell
-  have hlt : ell < n := hle.trans_lt (by simpa only [Nat.card_fin] using block.degrees_lt.1)
+  have hlt : ell < n := hle.trans_lt (by simpa only [Nat.card_fin] using! block.degrees_lt.1)
   exact SimpleLeastIndexStrictOrdinaryGenerators.genRank_le_of_strictly_smaller
     D.Simple n ell hbelow hell hlt
 
@@ -51,7 +56,7 @@ private theorem top_rank_of_smaller (hbelow : SmallerTransitiveRankBound n) :
     MarkedC4.genRank block.Top ≤ traceyPermutationGeneratorCeiling (Nat.card block.Points) := by
   letI : MulAction.IsPretransitive block.Top block.Points := block.top_pretransitive
   exact rank_of_faithful_transitive_action n hbelow block.Top block.Points
-    block.degrees_ge_two.2 (by simpa only [Nat.card_fin] using block.degrees_lt.2)
+    block.degrees_ge_two.2 (by simpa only [Nat.card_fin] using! block.degrees_lt.2)
 
 /-- The actual original source bound before any scalar fitting. -/
 theorem source_genRank_le_socle_cost (i : block.Points) :
@@ -59,13 +64,13 @@ theorem source_genRank_le_socle_cost (i : block.Points) :
       (outerMultiplicity (initialState J block) D : ℝ)*rate (Nat.card block.Points)+
         MarkedC4.genRank block.Top := by
   have hI : 2 ≤ Fintype.card block.Points := by
-    simpa only [Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have hh := @genRank_le_twice_simple_add_outer_rate
     block.Top block.Points _ _ _ _ _ (initialState J block) block.Fibre _
     (inferInstanceAs (MulAction block.Component block.Fibre)) D
     (inferInstanceAs (FaithfulSMul block.Component block.Fibre))
     (fibreNontrivial J block) block.component_preprimitive i hI
-  simpa only [Fintype.card_eq_nat_card] using hh
+  simpa only [Fintype.card_eq_nat_card] using! hh
 
 /-- Both induction uses are on genuine inherited transitive actions of
 strictly smaller degree. The original point count n is retained. -/
@@ -90,7 +95,7 @@ theorem genRank_le_one_factor_strict_coset_cost (i : block.Points) (ell : ℕ)
       (outerMultiplicity (initialState J block) D : ℝ)*rate (Nat.card block.Points)+
         traceyPermutationGeneratorCeiling (Nat.card block.Points) := by
   have hI : 2 ≤ Fintype.card block.Points := by
-    simpa only [Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have hh := genRank_le_simple_add_outer_rate_of_one_factor
     (initialState J block) D i hI hk
   simp only [Fintype.card_eq_nat_card] at hh

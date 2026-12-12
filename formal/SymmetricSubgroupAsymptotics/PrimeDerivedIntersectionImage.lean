@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimeDerivedJointHead
-import SymmetricSubgroupAsymptotics.FiniteQuotientDerivedIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeDerivedJointHead
+public import SymmetricSubgroupAsymptotics.FiniteQuotientDerivedIntersection
+
+@[expose] public section
 
 /-! Exact cardinal correlations between an original normal subgroup,
 its derived intersection and its actual evaluation image. The same N is
 retained in every field; no stored normal profile or order is substituted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

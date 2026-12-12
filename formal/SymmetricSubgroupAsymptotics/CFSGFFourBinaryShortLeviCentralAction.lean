@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryShortLeviCentralFirst
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryShortLeviCentralSecond
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryShortLeviCentralCancellation
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryShortLeviCentralFixedAxes
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryShortLeviCentralFirst
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryShortLeviCentralSecond
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryShortLeviCentralCancellation
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryShortLeviCentralFixedAxes
+
+@[expose] public section
 
 /-! Full actual short positive Levi action on the SAME seven central
 coordinates. Active, cancelling and unaffected axes are all discharged
 by literal checked parameter identities before homomorphism extensionality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -15,9 +20,9 @@ open CFSGFFourBinaryRadicalCentralLayers CFSGFFourBinaryCentralCoordinateWords
 open CFSGFFourBinaryShortLeviCentralFirst CFSGFFourBinaryShortLeviCentralSecond
 open CFSGFFourBinaryShortLeviCentralCancellation CFSGFFourBinaryShortLeviCentralFixedAxes
 open CFSGFFourSerreMatrices CFSGSerreQuadraticMatrix
-private abbrev Raw (K : Type) := K × ((Fin 3 → K) × (Fin 3 → K))
-private def node : Fin 2 → Fin 4 := ![0,1]
-private def shortShearAdd (K : Type) [Field K] (n : Fin 2) (a : K) : Raw K →+ Raw K where
+abbrev Raw (K : Type) := K × ((Fin 3 → K) × (Fin 3 → K))
+def node : Fin 2 → Fin 4 := ![0,1]
+def shortShearAdd (K : Type) [Field K] (n : Fin 2) (a : K) : Raw K →+ Raw K where
   toFun x := (x.1,(x.2.1+Pi.single n.succ (a*x.2.1 n.castSucc),
     x.2.2+Pi.single n.castSucc (a*x.2.2 n.succ)))
   map_zero' := by
@@ -90,8 +95,8 @@ private theorem seven_axis_ext {K G : Type} [AddCommGroup K] [Group G]
     apply Prod.ext
     · simp
     · apply Prod.ext
-      · simpa using hu0
-      · simpa using hv0
+      · simpa using! hu0
+      · simpa using! hv0
   calc
     f x = f (Multiplicative.ofAdd (c,(0,0))) *
         f (Multiplicative.ofAdd (0,(Pi.single (0 : Fin 3) (u 0),0))) *

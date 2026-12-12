@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7DerivedHeadCount
-import SymmetricSubgroupAsymptotics.PermutationThreeGroupRank
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7DerivedHeadCount
+public import SymmetricSubgroupAsymptotics.PermutationThreeGroupRank
+
+@[expose] public section
 
 /-!
 # Common derived sources inside actual permutation sources
@@ -14,6 +18,7 @@ two onto counts become exponential in `b`:
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

@@ -11,6 +11,7 @@ consequences of the published primitive composition-length inequality.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -114,7 +115,7 @@ private theorem length_le_six_at_32
       (preE7NonPairAction 32 U) (Fin 32))
     (x : Fin 32) (C : P.ElementaryChart hprimitive)
     (T : FixedTargetCompositionTrace (P.complement x))
-    (hnonsolvable : ¬ IsSolvable (P.complement x)) :
+    (hnonsolvable : ¬ Group.IsSolvable (P.complement x)) :
     T.envelope.abelianLength ≤ 6 := by
   have hd : C.d = 5 := C.dimension_eq_of_degree_eq_prime_pow P x
     (by norm_num : Nat.Prime 2) (by norm_num) (by norm_num)
@@ -135,7 +136,7 @@ private theorem length_le_ten_at_49
       (preE7NonPairAction 49 U) (Fin 49))
     (x : Fin 49) (C : P.ElementaryChart hprimitive)
     (T : FixedTargetCompositionTrace (P.complement x))
-    (hnonsolvable : ¬ IsSolvable (P.complement x)) :
+    (hnonsolvable : ¬ Group.IsSolvable (P.complement x)) :
     T.envelope.abelianLength ≤ 10 := by
   have hd : C.d = 2 := C.dimension_eq_of_degree_eq_prime_pow P x
     (by norm_num : Nat.Prime 7) (by norm_num) (by norm_num)
@@ -157,7 +158,7 @@ private theorem length_le_seven_at_64
       (preE7NonPairAction 64 U) (Fin 64))
     (x : Fin 64) (C : P.ElementaryChart hprimitive)
     (T : FixedTargetCompositionTrace (P.complement x))
-    (hnonsolvable : ¬ IsSolvable (P.complement x)) :
+    (hnonsolvable : ¬ Group.IsSolvable (P.complement x)) :
     T.envelope.abelianLength ≤ 7 := by
   have hd : C.d = 6 := C.dimension_eq_of_degree_eq_prime_pow P x
     (by norm_num : Nat.Prime 2) (by norm_num) (by norm_num)
@@ -182,7 +183,7 @@ private theorem length_le_twelve_at_81
       (preE7NonPairAction 81 U) (Fin 81))
     (x : Fin 81) (C : P.ElementaryChart hprimitive)
     (T : FixedTargetCompositionTrace (P.complement x))
-    (hnonsolvable : ¬ IsSolvable (P.complement x)) :
+    (hnonsolvable : ¬ Group.IsSolvable (P.complement x)) :
     T.envelope.abelianLength ≤ 12 := by
   have hd : C.d = 4 := C.dimension_eq_of_degree_eq_prime_pow P x
     (by norm_num : Nat.Prime 3) (by norm_num) (by norm_num)
@@ -204,7 +205,7 @@ theorem exponent_margin_32
       (preE7NonPairAction 32 U) (Fin 32))
     (x : Fin 32) (C : P.ElementaryChart hprimitive)
     (T : FixedTargetCompositionTrace (P.complement x))
-    (hnonsolvable : ¬ IsSolvable (P.complement x)) :
+    (hnonsolvable : ¬ Group.IsSolvable (P.complement x)) :
     preE7CharacterRho * 32 ≤ ((evenWidth 32 : ℝ) - 2) / 8 -
       (fixedTargetCompositionGamma * T.envelope.abelianLength +
         P.bottomHalfSlope) := by
@@ -221,7 +222,7 @@ theorem exponent_margin_49
       (preE7NonPairAction 49 U) (Fin 49))
     (x : Fin 49) (C : P.ElementaryChart hprimitive)
     (T : FixedTargetCompositionTrace (P.complement x))
-    (hnonsolvable : ¬ IsSolvable (P.complement x)) :
+    (hnonsolvable : ¬ Group.IsSolvable (P.complement x)) :
     preE7CharacterRho * 49 ≤ ((evenWidth 49 : ℝ) - 2) / 8 -
       (fixedTargetCompositionGamma * T.envelope.abelianLength +
         P.bottomHalfSlope) := by
@@ -238,7 +239,7 @@ theorem exponent_margin_64
       (preE7NonPairAction 64 U) (Fin 64))
     (x : Fin 64) (C : P.ElementaryChart hprimitive)
     (T : FixedTargetCompositionTrace (P.complement x))
-    (hnonsolvable : ¬ IsSolvable (P.complement x)) :
+    (hnonsolvable : ¬ Group.IsSolvable (P.complement x)) :
     preE7CharacterRho * 64 ≤ ((evenWidth 64 : ℝ) - 2) / 8 -
       (fixedTargetCompositionGamma * T.envelope.abelianLength +
         P.bottomHalfSlope) := by
@@ -255,7 +256,7 @@ theorem exponent_margin_81
       (preE7NonPairAction 81 U) (Fin 81))
     (x : Fin 81) (C : P.ElementaryChart hprimitive)
     (T : FixedTargetCompositionTrace (P.complement x))
-    (hnonsolvable : ¬ IsSolvable (P.complement x)) :
+    (hnonsolvable : ¬ Group.IsSolvable (P.complement x)) :
     preE7CharacterRho * 81 ≤ ((evenWidth 81 : ℝ) - 2) / 8 -
       (fixedTargetCompositionGamma * T.envelope.abelianLength +
         P.bottomHalfSlope) := by

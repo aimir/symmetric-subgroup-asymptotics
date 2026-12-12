@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryCoordinateFixedTopCardBounds
 kernel coordinates bounds the original full-top fixed-preimage cardinal.
 Only an injection is used, so no generator-completeness premise is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryCoordinateFixedTopCardBounds
 

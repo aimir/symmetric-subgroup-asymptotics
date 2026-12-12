@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.SocleTwoTopEpimorphismEnvelopes
 /-! Independent top cost on every literal normal quotient of every one of
 the 24 nonbinary eight-point tops. The module cold cost remains separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.DegreeTwoPairedEightSharedTops
@@ -26,18 +27,18 @@ theorem quotient_top_epi_le
   have hs := (DegreeTwoPairedEightCompleteCatalogue.completeRow j).topSocle
     ⟨N,inferInstance⟩
   by_cases hQ : IsPGroup 2 ((interface j).top ⧸ N)
-  · simpa only [quotientTopCost,if_pos hQ] using
+  · simpa only [quotientTopCost,if_pos hQ] using!
       socleTwo_binary_epi_le hZmud lit hQ hs b J
   · by_cases hc : naturalCapacity j=2
     · have hj := (naturalCapacity_two_iff j).mp hc
       obtain ⟨a,ha⟩ := moduleTwoRow_card j hj
       have hd : Nat.card ((interface j).top ⧸ N) ∣ 2^a*3 := by
         rw [←ha]
-        exact Subgroup.card_dvd_of_surjective (QuotientGroup.mk' N)
+        exact Subgroup.card_dvd_of_surjective (f := (QuotientGroup.mk' N))
           (QuotientGroup.mk'_surjective N)
-      simpa only [quotientTopCost,if_neg hQ,if_pos hc] using
+      simpa only [quotientTopCost,if_neg hQ,if_pos hc] using!
         ternaryOddPart_top_anchor_epi_le hZmud lit hd hQ hs b J
-    · simpa only [quotientTopCost,if_neg hQ,if_neg hc] using
+    · simpa only [quotientTopCost,if_neg hQ,if_neg hc] using!
         socleTwo_general_epi_le hZmud lit hs b J
 
 /-- The proved module bound and the top count jointly fit one fixed slope. -/

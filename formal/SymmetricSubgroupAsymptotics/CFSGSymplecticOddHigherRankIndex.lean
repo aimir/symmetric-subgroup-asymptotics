@@ -8,6 +8,7 @@ injection and inherited original simplicity produce a moved proper
 coset. The actual Heisenberg semidirect action then gives the bound.
 No subgroup classification, K-linearity, or parabolic callback occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -29,7 +30,7 @@ theorem projective_prime_mul_field_power_le_proper_index [Finite K]
     rw [projectiveExtensionHom_inl] at he
     have he' : projectiveHom K m (by omega) (central (m := m) (Multiplicative.ofAdd (1 : K))) =
         projectiveHom K m (by omega) (central (m := m) (1 : Multiplicative K)) := by
-      simpa only [map_one] using he
+      simpa only [map_one] using! he
     have hz : (Multiplicative.ofAdd (1 : K) : Multiplicative K) = 1 :=
       projective_central_injective K m (by omega) hTwo he'
     exact one_ne_zero (congrArg Multiplicative.toAdd hz)
@@ -40,7 +41,7 @@ theorem projective_prime_mul_field_power_le_proper_index [Finite K]
     MulAction.compHom _ (projectiveExtensionHom K m (by omega) hTwo)
   have hb := CFSGSymplecticHeisenbergUniformActionIndex.degree_le_of_central_motion
     K m hm hTwo p x (Multiplicative.ofAdd (1 : K)) hx
-  simpa only [Subgroup.index_eq_card] using hb
+  simpa only [Subgroup.index_eq_card] using! hb
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticOddHigherRankIndex
 
@@ -68,7 +69,7 @@ theorem typeC_odd_prime_mul_field_power_le_proper_index (r : ℕ) (hr : 3 ≤ r)
   have hb := CFSGSymplecticOddHigherRankIndex.projective_prime_mul_field_power_le_proper_index
     q.Field m (by omega) hTwo q.prime (H.map e.toMonoidHom) hmap
   have hi : (H.map e.toMonoidHom).index = H.index := H.index_map_equiv e
-  simpa only [q.card_field, hi] using hb
+  simpa only [q.card_field, hi] using! hb
 
 theorem typeC_odd_prime_mul_field_power_le_leastProperIndex (r : ℕ) (hr : 3 ≤ r)
     (q : CFSG.PrimePower) (hTwo : (2 : q.Field) ≠ 0)

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryExteriorOrbitMenu
-import SymmetricSubgroupAsymptotics.SmallOriginalOrbitCharts
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryExteriorOrbitMenu
+public import SymmetricSubgroupAsymptotics.SmallOriginalOrbitCharts
+
+@[expose] public section
 
 /-!
 # Original mixed binary and full-S3 orbits in the complete marker profile
@@ -11,6 +15,7 @@ profiled, and singleton/marker multiplicities equal its literal orbit counts.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

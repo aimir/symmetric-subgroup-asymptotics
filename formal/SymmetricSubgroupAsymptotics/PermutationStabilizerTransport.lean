@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.OrbitProfileAssembly
 The stabilizer chart commutes with the ambient chart on every element. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 
@@ -30,7 +31,7 @@ def stabilizerEquiv (y : Y) :
   toFun s := ⟨groupEquiv S T points g matched s.1, by
     have hs : s.1.1 ((pointEquiv points g).symm y) = (pointEquiv points g).symm y := s.2
     have ha := groupEquiv_action S T points g matched s.1 ((pointEquiv points g).symm y)
-    simpa only [Equiv.apply_symm_apply, hs] using ha⟩
+    simpa only [Equiv.apply_symm_apply, hs] using! ha⟩
   invFun t := ⟨(groupEquiv S T points g matched).symm t.1, by
     apply (pointEquiv points g).injective
     have ha := groupEquiv_action S T points g matched

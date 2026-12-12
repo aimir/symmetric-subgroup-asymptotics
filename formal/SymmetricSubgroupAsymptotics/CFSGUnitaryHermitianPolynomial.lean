@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGProjectivePolynomialCount
-import SymmetricSubgroupAsymptotics.CFSGTwistedAQuadraticTrace
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalSignedForm
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGProjectivePolynomialCount
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAQuadraticTrace
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalSignedForm
+
+@[expose] public section
 
 /-! The literal signed unitary norm as a homogeneous polynomial of
 degree q+1 over the actual quadratic field. Nonvanishing in dimension
 four uses a genuine non-Frobenius-fixed scalar, including q=2. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -46,7 +51,7 @@ theorem normPolynomial_degree_le (q : CFSG.PrimePower) (r : ℕ) :
         MvPolynomial (Fin (r + 1)) (q.Extension 2)).totalDegree ≤ q.order + 1 := by
     apply (totalDegree_mul _ _).trans
     have hc := totalDegree_mul (C (signWeight (q.Extension 2) r i)) (X i ^ q.order)
-    simpa only [totalDegree_C, totalDegree_X_pow, totalDegree_X, zero_add] using
+    simpa only [totalDegree_C, totalDegree_X_pow, totalDegree_X, zero_add] using!
       Nat.add_le_add_right hc 1
   have hall (S : Finset (Fin (r + 1))) :
       (∑ i ∈ S, C (signWeight (q.Extension 2) r i) * X i ^ q.order * X i.rev :

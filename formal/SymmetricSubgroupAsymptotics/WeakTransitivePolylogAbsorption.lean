@@ -6,6 +6,7 @@ The finite head is a literal finite supremum/sum, not an assumed list of
 primitive bounds. This is a scalar helper for weak ordinary degree
 induction, not the exact Tracey ceiling or an LMM count theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open Filter
@@ -22,10 +23,10 @@ private theorem scaled_charge_le_log_cube (A n : ℕ) (hn : 2 ≤ n) :
   have hL : 1 ≤ L := by
     have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
       (by norm_num : (0 : ℝ) < 2) (by exact_mod_cast hn : (2 : ℝ) ≤ n)
-    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using hh
+    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using! hh
   have hL0 : 0 ≤ L := by linarith only [hL]
   have hl : (Nat.log 2 n : ℝ) ≤ Real.logb 2 (n : ℝ) := by
-    simpa only [Nat.cast_ofNat] using Real.natLog_le_logb n 2
+    simpa only [Nat.cast_ofNat] using! Real.natLog_le_logb n 2
   have hu : ((Nat.log 2 n + 2 : ℕ) : ℝ) ≤ 3 * L := by
     push_cast
     dsimp only [L] at hL ⊢
@@ -49,7 +50,7 @@ theorem exists_uniform_scaled_local_budget (A : ℕ) :
       localCharge A n * Real.sqrt (Real.logb 2 (n : ℝ) + 1) ≤ K * n := by
   have ht : Tendsto (fun n : ℕ =>
       (18 * (A : ℝ)) * ((Real.logb 2 (n : ℝ)) ^ 3 / (n : ℝ))) atTop (𝓝 0) := by
-    simpa only [one_mul,add_zero,mul_zero] using
+    simpa only [one_mul,add_zero,mul_zero] using!
       ((Real.tendsto_pow_logb_div_mul_add_atTop (b := 2) 1 0 3 one_ne_zero).comp
         tendsto_natCast_atTop_atTop).const_mul (18 * (A : ℝ))
   have hevent : ∀ᶠ n : ℕ in atTop,
@@ -59,9 +60,9 @@ theorem exists_uniform_scaled_local_budget (A : ℕ) :
     have hp : (0 : ℝ) < n := by exact_mod_cast (show 0 < n by omega)
     have hsmall : (18 * (A : ℝ)) * (Real.logb 2 (n : ℝ)) ^ 3 ≤ n := by
       have hs' : ((18 * (A : ℝ)) * (Real.logb 2 (n : ℝ)) ^ 3) / (n : ℝ) < 1 := by
-        simpa only [mul_div_assoc] using hs
+        simpa only [mul_div_assoc] using! hs
       have hh := (div_lt_iff₀ hp).mp hs'
-      simpa only [one_mul] using hh.le
+      simpa only [one_mul] using! hh.le
     exact (scaled_charge_le_log_cube A n hn).trans hsmall
   obtain ⟨N,hN⟩ := eventually_atTop.mp hevent
   let K : ℝ := 1 + ∑ m ∈ Finset.range N,

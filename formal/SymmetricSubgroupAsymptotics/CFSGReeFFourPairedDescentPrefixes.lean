@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSignedCartanReflections
-import SymmetricSubgroupAsymptotics.CFSGSerreConcreteDiagrams
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSignedCartanReflections
+public import SymmetricSubgroupAsymptotics.CFSGSerreConcreteDiagrams
+
+@[expose] public section
 
 /-! The prefix roots of the two literal folded descent words lie in the
 nonnegative cones on their indicated simple nodes. These are bounded
 integer matrix certificates: three and six prefixes in dimension six.
 No root-system or Weyl-group elements are enumerated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourPairedDescentPrefixes
 open scoped Matrix

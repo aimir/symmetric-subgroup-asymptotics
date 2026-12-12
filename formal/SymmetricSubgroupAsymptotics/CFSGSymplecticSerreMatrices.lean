@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Lie.Matrix
-import Mathlib.Data.Matrix.Basis
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Algebra.Lie.Matrix
+public import Mathlib.Data.Matrix.Basis
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! Literal symplectic simple-root matrices over any commutative ring.
 The intended Cartan convention is the pinned C_r transpose (equivalently

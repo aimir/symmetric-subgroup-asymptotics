@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.ChiefSeriesTransport
-import SymmetricSubgroupAsymptotics.RelativeAmbientTransport
-import Mathlib.GroupTheory.GroupAction.Primitive
-import Mathlib.Data.Finite.Card
+module
+
+public import SymmetricSubgroupAsymptotics.ChiefSeriesTransport
+public import SymmetricSubgroupAsymptotics.RelativeAmbientTransport
+public import Mathlib.GroupTheory.GroupAction.Primitive
+public import Mathlib.SetTheory.Cardinal.NatCard
+
+@[expose] public section
 
 /-! An explicit labelling transports an original action to its literal
 permutation image on Fin n. Faithfulness supplies an actual ambient group
 equivalence, preserving original normal characters and chosen chief
 series. No image recognition or classification is assumed here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

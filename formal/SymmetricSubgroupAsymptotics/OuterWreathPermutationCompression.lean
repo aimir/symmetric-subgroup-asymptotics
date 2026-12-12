@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.PermutationalWreathFinite
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.Tactic.NormNum
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationalWreathFinite
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! Generic faithful permutation compression of an actual outer wreath
 embedding. No primitive profile or published input is assumed. The
 one-factor case uses the regular action of the ACTUAL embedded group,
 rather than padding its degree to the outer group's order. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite

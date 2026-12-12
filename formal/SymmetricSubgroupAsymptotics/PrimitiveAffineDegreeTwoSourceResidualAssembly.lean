@@ -6,6 +6,7 @@ from a legacy owner record to the exact representative source consumed by
 the proof. The complete residual menu and all other endpoints are identical.
 No existing interface or installed assembly is modified. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -53,14 +54,14 @@ def source_of_endpoints
   | degreeTwo hr' hs =>
       rcases ComponentSource.degreeTwoException_small block hw hr hs with
         hs3 | hs4 | hs6 | hs8 | hs12 | hs16
-      · have hw6 : w = 6 := by simpa only [hr,hs3] using width_eq block
+      · have hw6 : w = 6 := by simpa only [hr,hs3] using! width_eq block
         subst w
         exact ⟨degreeTwoThreePairSource_of_representative publishedThree
           U basePoint block hr hs3⟩
-      · have hw8 : w = 8 := by simpa only [hr,hs4] using width_eq block
+      · have hw8 : w = 8 := by simpa only [hr,hs4] using! width_eq block
         subst w
         exact ⟨degreeTwoFourPairSource hZmud lit publishedFour U basePoint block hr hs4⟩
-      · have hw12 : w = 12 := by simpa only [hr,hs6] using width_eq block
+      · have hw12 : w = 12 := by simpa only [hr,hs6] using! width_eq block
         subst w
         exact ⟨sixPairSource sixPair U basePoint block hr hs6⟩
       · exact ⟨eightPair U hw basePoint block P hres hr hs8⟩

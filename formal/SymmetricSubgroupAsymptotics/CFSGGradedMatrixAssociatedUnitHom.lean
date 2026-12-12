@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixAssociatedDiagonal
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixAssociatedDiagonal
+
+@[expose] public section
 
 /-! The actual associated-graded units homomorphism on weak triangular
 units, with its exact strict kernel. The image is a literal matrix subgroup;
 no abstract Levi or radical recognition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGradedMatrixAssociatedUnitHom

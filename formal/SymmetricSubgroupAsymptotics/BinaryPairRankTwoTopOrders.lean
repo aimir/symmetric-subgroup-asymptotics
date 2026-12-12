@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.TransitiveTwoRegularOrbitChart
-import SymmetricSubgroupAsymptotics.BinaryPairEightResidualReduction
-import SymmetricSubgroupAsymptotics.PermutationBinaryRankTwoImages
+module
+
+public import SymmetricSubgroupAsymptotics.TransitiveTwoRegularOrbitChart
+public import SymmetricSubgroupAsymptotics.BinaryPairEightResidualReduction
+public import SymmetricSubgroupAsymptotics.PermutationBinaryRankTwoImages
+
+@[expose] public section
 
 /-! Actual top and source orders in the remaining eight-pair residual.
 
@@ -13,6 +17,7 @@ The full original normal image is retained; no N = N intersect K or
 split outside complement is assumed.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -31,7 +36,7 @@ theorem subdirect_four_card_cases (f : H →* V × V) (hf : Function.Injective f
   rw [Nat.card_prod,hV] at hd
   have hlo := Nat.card_le_card_of_surjective (fun h => (f h).1) honto
   rw [hV] at hlo
-  have hd' : Nat.card H∣2^4 := by simpa using hd
+  have hd' : Nat.card H∣2^4 := by simpa using! hd
   obtain ⟨a,ha,hcard⟩ := (Nat.dvd_prime_pow (by decide : Nat.Prime 2)).mp hd'
   interval_cases a <;> norm_num at hcard <;> omega
 
@@ -48,7 +53,7 @@ theorem subdirect_pow_two (f : H →* V × V) (hf : Function.Injective f)
 
 theorem commutative_of_pow_two (hH : ∀ h : H,h^2=1) : ∀ h k : H,h*k=k*h := by
   have hinv : ∀ h : H,h⁻¹=h := fun h =>
-    inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using hH h)
+    inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using! hH h)
   intro h k
   calc
     h*k = (h*k)⁻¹ := (hinv _).symm
@@ -131,7 +136,7 @@ theorem eight_rank_two_original_orders [Finite X] [Finite I]
       Nat.card F.top.ker = Nat.card F.kernelSpace :=
         (Nat.card_congr F.kernelChart.toEquiv).trans (Nat.card_congr Multiplicative.toAdd)
       _ = 2^Module.finrank (ZMod 2) F.kernelSpace := by
-        simpa only [Nat.card_zmod] using
+        simpa only [Nat.card_zmod] using!
           (Module.natCard_eq_pow_finrank (K := ZMod 2) (V := F.kernelSpace))
       _ = 64 := by change Module.finrank (ZMod 2) F.kernelSpace=6 at hM; rw [hM]; norm_num
   have hsource := F.top.ker.card_mul_index
@@ -148,7 +153,7 @@ theorem eight_rank_two_original_orders [Finite X] [Finite I]
           (Nat.card_congr (F.sectionKernelEquiv N).symm.toEquiv).trans
             (Nat.card_congr Multiplicative.toAdd)
         _ = 2^Module.finrank (ZMod 2) (F.kernelSpace ⧸ F.normalSpace N) := by
-          simpa only [Nat.card_zmod] using
+          simpa only [Nat.card_zmod] using!
             (Module.natCard_eq_pow_finrank (K := ZMod 2)
               (V := F.kernelSpace ⧸ F.normalSpace N))
         _ = 16 := by rw [hd]; norm_num

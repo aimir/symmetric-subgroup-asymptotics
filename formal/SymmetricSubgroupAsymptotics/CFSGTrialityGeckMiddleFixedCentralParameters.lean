@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedQuotientCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedHighestParameters
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootElementRange
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedQuotientCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedHighestParameters
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootElementRange
+
+@[expose] public section
 
 /-! The actual highest-root parameter line in the literal fixed radical.
 Its parameter field is proved from actual fixedness, and its image is
 exactly the kernel of the constructed first-coordinate projection. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -26,11 +31,11 @@ local notation "hp" => D4_positive_definite
 local notation "ho" => CartanMatrix.D_off_diag_nonpos 4
 local instance : DecidableEq (CFSGNormTwoRootPairing.Roots A) := Classical.decEq _
 
-private def rawCentral (q : CFSG.PrimePower) : Multiplicative (F q) →* Raw (K q) :=
+def rawCentral (q : CFSG.PrimePower) : Multiplicative (F q) →* Raw (K q) :=
   (selectedRootHom A hd hs hp ho (K q) (longRoot 2)).comp
     (CFSGTrialityFixedField.fixedField q).subtype.toAddMonoidHom.toMultiplicative
 
-private theorem rawCentral_mem (q : CFSG.PrimePower) (t : Multiplicative (F q)) :
+theorem rawCentral_mem (q : CFSG.PrimePower) (t : Multiplicative (F q)) :
     rawCentral q t ∈ fixedMiddle q := by
   have hhigh : rawCentral q t ∈ highestLine (K q) :=
     (mem_rootSubgroup_iff_selected A hd hs hp ho (K q) (longRoot 2) _).mpr ⟨t.toAdd.val,rfl⟩

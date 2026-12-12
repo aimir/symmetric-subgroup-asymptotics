@@ -1,13 +1,17 @@
-import SymmetricSubgroupAsymptotics.PGroupPrimeIndexChain
-import SymmetricSubgroupAsymptotics.TransitiveBlockQuotient
-import SymmetricSubgroupAsymptotics.ImprimitiveChiefHead
-import SymmetricSubgroupAsymptotics.PermutationChiefWeight
-import SymmetricSubgroupAsymptotics.PermutationCharacterRankSplit
-import SymmetricSubgroupAsymptotics.PermutationTwoGroupRank
-import SymmetricSubgroupAsymptotics.PGroupTransitiveDegree
-import SymmetricSubgroupAsymptotics.OriginalNormalChiefHead
-import SymmetricSubgroupAsymptotics.SylowEpimorphismRestriction
-import Mathlib.GroupTheory.Sylow
+module
+
+public import SymmetricSubgroupAsymptotics.PGroupPrimeIndexChain
+public import SymmetricSubgroupAsymptotics.TransitiveBlockQuotient
+public import SymmetricSubgroupAsymptotics.ImprimitiveChiefHead
+public import SymmetricSubgroupAsymptotics.PermutationChiefWeight
+public import SymmetricSubgroupAsymptotics.PermutationCharacterRankSplit
+public import SymmetricSubgroupAsymptotics.PermutationTwoGroupRank
+public import SymmetricSubgroupAsymptotics.PGroupTransitiveDegree
+public import SymmetricSubgroupAsymptotics.OriginalNormalChiefHead
+public import SymmetricSubgroupAsymptotics.SylowEpimorphismRestriction
+public import Mathlib.GroupTheory.Sylow
+
+@[expose] public section
 
 /-!
 # Ternary character rank of a finite permutation group
@@ -30,6 +34,7 @@ classification input occurs in the statements below.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

@@ -5,6 +5,7 @@ The generator arrays are theorem data; registry completeness is
 semantic and does not trust a JSON census flag. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

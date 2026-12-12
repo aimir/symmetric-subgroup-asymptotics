@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotentCenterTests
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBShortCentralizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotentCenterTests
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBShortCentralizer
+
+@[expose] public section
 
 /-! Every actual central element of the SAME odd-B Sylow unipotent
 subgroup is an upper shear. The original quadratic short-root words
 supply both coefficient commutation tests. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotent

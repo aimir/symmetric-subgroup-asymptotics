@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoIntegralRealization
-import SymmetricSubgroupAsymptotics.CFSGGTwoRationalForm
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoIntegralRealization
+public import SymmetricSubgroupAsymptotics.CFSGGTwoRationalForm
+
+@[expose] public section
 
 /-! The proved original rational image constraint descends to the SAME
 integer image and then to its actual tensor base change in every field.

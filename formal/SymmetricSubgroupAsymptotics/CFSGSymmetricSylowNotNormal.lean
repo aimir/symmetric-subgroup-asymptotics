@@ -5,6 +5,9 @@ import Mathlib.GroupTheory.Perm.Cycle.Type
 normal: self-normalization would make it the whole symmetric group,
 which contains an actual element of order three. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -14,7 +17,7 @@ open Equiv Perm
 theorem not_isPGroup {X : Type*} [Fintype X] [DecidableEq X]
     (hsize : 3 ≤ Nat.card X) : ¬ IsPGroup 2 (Perm X) := by
   intro h
-  have hthree : 2 < (Set.univ : Set X).ncard := by simpa using hsize
+  have hthree : 2 < (Set.univ : Set X).ncard := by simpa using! hsize
   rw [Set.two_lt_ncard_iff] at hthree
   obtain ⟨a, b, c, _, _, _, hab, hac, hbc⟩ := hthree
   let u : Perm X := Equiv.swap a b * Equiv.swap a c

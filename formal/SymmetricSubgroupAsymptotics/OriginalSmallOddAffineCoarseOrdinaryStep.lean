@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.ActualWreathSmallAffineCoarseOrdinaryStep
-import SymmetricSubgroupAsymptotics.PrimitiveAffineSmallLocalOrderDivisibility
-import SymmetricSubgroupAsymptotics.OriginalBlockOrdinaryCompressionState
-import SymmetricSubgroupAsymptotics.TraceyStrictlySmallerTransitiveActions
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathSmallAffineCoarseOrdinaryStep
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineSmallLocalOrderDivisibility
+public import SymmetricSubgroupAsymptotics.OriginalBlockOrdinaryCompressionState
+public import SymmetricSubgroupAsymptotics.TraceyStrictlySmallerTransitiveActions
+
+@[expose] public section
 
 /-! The literal primitive affine components of degrees5,7,9 supply
 orders dividing20,42,432 through their actual translation charts. The
 same correlated original block state then satisfies the coarse bound
 from its strictly-smaller TRANSITIVE top IH, with no global input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalSmallOddAffineCoarseOrdinaryStep
 open TraceyStrictlySmallerTransitiveActions
@@ -31,13 +36,13 @@ theorem component_card_dvd_orderBound
   let x : block.Fibre := ⟨x₀,block.map_base⟩
   rcases hr with hr | hr | hr
   · rw [hr]
-    simpa [ActualWreathSmallAffineCoarseOrdinaryStep.orderBound] using
+    simpa [ActualWreathSmallAffineCoarseOrdinaryStep.orderBound] using!
       PrimitiveAffineSmallLocalOrderDivisibility.card_dvd_twenty P x hr
   · rw [hr]
-    simpa [ActualWreathSmallAffineCoarseOrdinaryStep.orderBound] using
+    simpa [ActualWreathSmallAffineCoarseOrdinaryStep.orderBound] using!
       PrimitiveAffineSmallLocalOrderDivisibility.card_dvd_forty_two P x hr
   · rw [hr]
-    simpa [ActualWreathSmallAffineCoarseOrdinaryStep.orderBound] using
+    simpa [ActualWreathSmallAffineCoarseOrdinaryStep.orderBound] using!
       PrimitiveAffineSmallLocalOrderDivisibility.card_dvd_four_hundred_thirty_two
         P block.component_preprimitive x hr
 
@@ -48,21 +53,21 @@ theorem genRank_le_ceiling
     (htop : MarkedC4.genRank block.Top ≤ traceyPermutationGeneratorCeiling (Nat.card block.Points)) :
     MarkedC4.genRank J ≤ traceyPermutationGeneratorCeiling n := by
   have hI : 2 ≤ Fintype.card block.Points := by
-    simpa only [Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have horder : Nat.card (OriginalBlockOrdinaryCompressionState.initialState J block).D ∣
       ActualWreathSmallAffineCoarseOrdinaryStep.orderBound (Nat.card block.Fibre) :=
     component_card_dvd_orderBound J block P hr
   have htop' : MarkedC4.genRank block.Top ≤
       traceyPermutationGeneratorCeiling (Fintype.card block.Points) := by
-    simpa only [Fintype.card_eq_nat_card] using htop
+    simpa only [Fintype.card_eq_nat_card] using! htop
   have hh := ActualWreathSmallAffineCoarseOrdinaryStep.genRank_le_ceiling
     (OriginalBlockOrdinaryCompressionState.initialState J block) i hI
       (Nat.card block.Fibre) hr horder htop'
   change MarkedC4.genRank J ≤
     traceyPermutationGeneratorCeiling (Nat.card block.Fibre*Fintype.card block.Points) at hh
   have hn : n = Nat.card block.Fibre*Fintype.card block.Points := by
-    simpa only [Nat.card_fin,Fintype.card_eq_nat_card] using block.degree_product.symm
-  simpa only [← hn] using hh
+    simpa only [Nat.card_fin,Fintype.card_eq_nat_card] using! block.degree_product.symm
+  simpa only [← hn] using! hh
 
 include P in
 theorem exists_generating_finset_of_smaller_subgroups
@@ -77,7 +82,7 @@ theorem exists_generating_finset_of_smaller_subgroups
   letI : MulAction.IsPretransitive block.Top block.Points := block.top_pretransitive
   have htop := rank_of_faithful_transitive_action n (of_subgroup_generators n hbelow)
     block.Top block.Points block.degrees_ge_two.2
-    (by simpa only [Nat.card_fin] using block.degrees_lt.2)
+    (by simpa only [Nat.card_fin] using! block.degrees_lt.2)
   have hh := genRank_le_ceiling J block P hr i htop
   obtain ⟨F,hF,hgen⟩ := MarkedC4.genRank_spec (G := J)
   exact ⟨F,hgen,hF.le.trans hh⟩

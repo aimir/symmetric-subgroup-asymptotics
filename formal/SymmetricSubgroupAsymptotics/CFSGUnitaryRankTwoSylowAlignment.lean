@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoBruhat
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoFlagNormalizer
-import SymmetricSubgroupAsymptotics.CFSGRankOneSylowAlignment
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoBruhat
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoFlagNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGRankOneSylowAlignment
+
+@[expose] public section
 
 /-! Inner alignment of an actual ordered pair of rank-two unitary
 Sylows in the original projective model, using the proved matrix
 two-cell cover and full normalizer equality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Pointwise
@@ -45,12 +50,12 @@ theorem rankTwoProjective_two_cells (q : CFSG.PrimePower) (hq : 3 ≤ q.order)
   obtain ⟨g, rfl⟩ := rankTwoProjectiveCover_surjective q hq x
   rcases rankTwo_upper_or_reversal_cell q g⁻¹ with h | ⟨u, b, he⟩
   · left
-    exact ⟨g, by simpa only [inv_inv] using (rankTwoUpperFlag q).inv_mem h, rfl⟩
+    exact ⟨g, by simpa only [inv_inv] using! (rankTwoUpperFlag q).inv_mem h, rfl⟩
   · right
     refine ⟨⟨f b.val⁻¹, ⟨b.val⁻¹, (rankTwoUpperFlag q).inv_mem b.property, rfl⟩⟩,
       ⟨f u.val⁻¹, ⟨u.val⁻¹, (rankTwoUpperSubgroup q).inv_mem u.property, rfl⟩⟩, ?_⟩
     have hh := congrArg (fun a : naturalFixed 2 q => f a⁻¹) he
-    simpa only [inv_inv, mul_inv_rev, map_mul, map_inv] using hh
+    simpa only [inv_inv, mul_inv_rev, map_mul, map_inv] using! hh
 
 theorem rankTwoProjective_exists_inner_fix_pair (q : CFSG.PrimePower) (hq : 3 ≤ q.order)
     (f : MulAut (CFSG.Models.TwistedA 2 q)) :

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryGroup
-import SymmetricSubgroupAsymptotics.CFSGSymplecticImageCentralizer
-import Mathlib.GroupTheory.Subgroup.Center
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryGroup
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticImageCentralizer
+public import Mathlib.GroupTheory.Subgroup.Center
+
+@[expose] public section
 
 /-! The literal elementary root-group centre is exactly its scalar
 matrices. Its conjugation kernel on the SAME actual Serre image is that

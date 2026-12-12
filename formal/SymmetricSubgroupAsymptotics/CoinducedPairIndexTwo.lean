@@ -6,6 +6,7 @@ identities used by the binary coinduced filtration. No order-two lift or
 splitting of the extension is required. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CoinducedPairFiltration
@@ -30,7 +31,7 @@ def TwoCosetData.ofRelativeIndexTwo (hindex : H.relIndex L = 2) :
   · intro h
     have hc := Subgroup.Normal.conj_mem (H := K) inferInstance
       (Subgroup.inclusion hHL h) h.property a
-    simpa only [Subgroup.coe_mul, Subgroup.coe_inv, inv_inv] using hc
+    simpa only [Subgroup.coe_mul, Subgroup.coe_inv, inv_inv] using! hc
   · exact K.mul_self_mem_of_index_two hK a⁻¹
   · intro l
     rcases hcover l with hl | hl

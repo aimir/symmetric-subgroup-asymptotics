@@ -7,6 +7,8 @@ injection before a surjective acting-group descent. The quotient
 nonprimary socle row is pulled back through the SAME acting epimorphism. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CubicKernelSocleFromDihedralActionKernel
@@ -65,7 +67,7 @@ theorem socle_two {G B L : Type} [Group G] [Group B] [Group L]
     apply (normalGen_le_image_of_disjoint_kernel pi hpi H hinf).trans
     letI : (P.map f).Normal := Subgroup.Normal.map inferInstance f hf
     have hm := normalGen_map_le_of_normal_image f P hP
-    simpa only [hmap] using hm
+    simpa only [hmap] using! hm
   apply (socleNormalGeneratorBound_iff_normalGen_le G 2).mpr
   exact (normalGen_finiteGroupSocle_le_max_primePrimaryParts 3 G).trans
     (max_le (hp.trans (by decide : 1≤2)) hother)

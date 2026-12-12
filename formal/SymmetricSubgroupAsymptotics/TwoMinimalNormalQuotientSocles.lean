@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.SeparatedNormalAxesQuotientSocles
+module
+
+public import SymmetricSubgroupAsymptotics.SeparatedNormalAxesQuotientSocles
+
+@[expose] public section
 
 /-! A pair of separated minimal normal subgroups suffices when every
 nontrivial normal contains at least one of them. Each proper quotient then
@@ -6,6 +10,7 @@ factors through one of two actual maps, while the original socle has one
 normal generator. This applies without a normal-chain assumption. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.TwoMinimalNormalQuotientSocles

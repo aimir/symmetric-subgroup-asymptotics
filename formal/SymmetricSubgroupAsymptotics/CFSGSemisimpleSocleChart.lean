@@ -1,12 +1,16 @@
 import SymmetricSubgroupAsymptotics.CFSGRadicalFreeSocle
 import SymmetricSubgroupAsymptotics.MinimalNormalCompositionCharts
 import SymmetricSubgroupAsymptotics.PrimitiveSocleDirectProduct
+import SymmetricSubgroupAsymptotics.FiniteSubgroupFintype435
 
 /-! A literal semisimple chart of the full socle of every finite group
 with trivial soluble radical. The finite join retains the actual ambient
 minimal normal subgroups, discards redundant factors, and splits only
 disjoint commuting factors. No CFSG hypothesis is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -86,7 +90,7 @@ private theorem sup_normal_of_finite_normals {G : Type} [Group G]
     letI : M.Normal := hS M (Finset.mem_insert_self _ _)
     letI : (S.sup id : Subgroup G).Normal :=
       ih (fun K hK => hS K (Finset.mem_insert_of_mem hK))
-    simpa only [Finset.sup_insert] using
+    simpa only [Finset.sup_insert] using!
       (inferInstance : (M ⊔ S.sup id : Subgroup G).Normal)
 
 theorem finite_minimal_join_semisimple {G : Type} [Group G] [Finite G]
@@ -95,7 +99,7 @@ theorem finite_minimal_join_semisimple {G : Type} [Group G] [Finite G]
     Nonempty (SemisimpleGroupChart ↥(S.sup id)) := by
   induction S using Finset.induction_on with
   | empty =>
-    simpa only [Finset.sup_empty] using Nonempty.intro (botSemisimpleChart G)
+    simpa only [Finset.sup_empty] using! Nonempty.intro (botSemisimpleChart G)
   | @insert M S hMS ih =>
     have hM := hS M (Finset.mem_insert_self _ _)
     have hrest := fun K hK => hS K (Finset.mem_insert_of_mem hK)

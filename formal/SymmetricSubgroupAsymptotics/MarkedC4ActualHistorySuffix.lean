@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualRawProjectionHistory
 normal-chain entries. This is the closure needed to recurse inside one
 fixed history menu instead of summing a new menu at each depth. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualHistorySuffix

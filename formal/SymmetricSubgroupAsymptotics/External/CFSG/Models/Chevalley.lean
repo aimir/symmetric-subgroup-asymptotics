@@ -1,8 +1,12 @@
-import Mathlib.Algebra.Lie.SerreConstruction
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
+
+public import Mathlib.Algebra.Lie.SerreConstruction
+public import Mathlib.LinearAlgebra.TensorProduct.Tower
+public import Mathlib.Algebra.Group.Subgroup.Basic
+public import Mathlib.GroupTheory.Commutator.Basic
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+@[expose] public section
 
 /-!
 # An integral adjoint construction from an explicit Cartan matrix

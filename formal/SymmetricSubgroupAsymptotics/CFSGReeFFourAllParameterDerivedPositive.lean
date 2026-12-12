@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.FiniteSylowNormalIntersection
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveSylow
-import SymmetricSubgroupAsymptotics.CFSGReeFFourDerivedOppositeSylow
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPositiveSylow
-import SymmetricSubgroupAsymptotics.CFSGDisjointSylowProjectiveCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteSylowNormalIntersection
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveSylow
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourDerivedOppositeSylow
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPositiveSylow
+public import SymmetricSubgroupAsymptotics.CFSGDisjointSylowProjectiveCardinality
+
+@[expose] public section
 
 /-! The literal positive intersection with the derived fixed group is Sylow
 for every parameter, including zero. Opposition separates two such Sylows,
 so this intersection survives the full central quotient defining the original
 model. No whole-positive containment or cardinality assertion is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourAllParameterDerivedPositive
@@ -18,7 +23,7 @@ open CFSGReeFFourDerivedAmbientHom CFSGReeFFourDerivedOppositeSylow
 open CFSGReeFFourOppositionFixedPositiveNegative CFSGReeFFourOriginalPositiveSylow
 local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
 
-private instance fixed_finite (m : ℕ) : Finite (originalModelFixed m) :=
+instance fixed_finite (m : ℕ) : Finite (originalModelFixed m) :=
   Finite.of_injective (fixedAmbientHom m) (fixedAmbientHom_injective m)
 
 def positiveSylow (m : ℕ) : Sylow 2 (commutator (originalModelFixed m)) :=
@@ -52,7 +57,7 @@ theorem negativeSylow_le_negative (m : ℕ) :
     rw [← fixed_positive_image_eq_fixed_negative]
     exact ⟨u.val, hup, rfl⟩
   change (derivedOppositionAut m u).val ∈ fixedNegative m
-  simpa only [derivedOppositionAut, MulAut.conjNormal_apply] using hn
+  simpa only [derivedOppositionAut, MulAut.conjNormal_apply] using! hn
 
 theorem opposite_inf (m : ℕ) :
     (positiveSylow m : Subgroup (commutator (originalModelFixed m))) ⊓
@@ -86,7 +91,7 @@ theorem positiveHom_injective (m : ℕ) : Function.Injective (positiveHom m) := 
       (z : commutator (originalModelFixed m))) he)
   exact (originalReeEquiv m).symm.injective.comp hi'
 
-def titsPositiveHom : derivedPositive 0 →* CFSG.Models.Tits := positiveHom 0
+def titsPositiveHom := positiveHom 0
 
 theorem titsPositiveHom_injective : Function.Injective titsPositiveHom :=
   positiveHom_injective 0

@@ -4,6 +4,9 @@ import Mathlib.Algebra.Group.Subgroup.Finite
 /-! A nilpotent-core generating set in an actual quotient lifts to an
 ordinary supplement of the original kernel with the same generator budget. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -39,6 +42,6 @@ theorem lift_nilpotent_generating_set_mod_kernel
     change f (c⁻¹*g)=1
     rw [map_mul,map_inv,hcg,inv_mul_cancel]
   have h := (C⊔f.ker).mul_mem (Subgroup.mem_sup_left hc) (Subgroup.mem_sup_right hk)
-  simpa only [mul_inv_cancel_left] using h
+  simpa only [mul_inv_cancel_left] using! h
 
 end SymmetricSubgroupAsymptotics

@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGSimpleCoordinateAxisPermutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSimpleCoordinateAxisPermutation
+
+@[expose] public section
 
 /-! An actual automorphism carrying one full coordinate axis onto
 another carries every nonzero axis parameter to a nonzero parameter. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSimpleCoordinateAxisParameters
 open CFSGSimpleCoordinateAxes
@@ -20,8 +25,8 @@ theorem image_single_nonzero (F : MulAut (Multiplicative (J→K))) (i j : J)
   refine ⟨b,?_,hb.symm⟩
   intro hz
   have hh : F (Multiplicative.ofAdd (Pi.single i a : J→K))=F 1 := by
-    simpa [hz] using hb.symm
+    simpa [hz] using! hb.symm
   have he := congrArg (fun c : Multiplicative (J→K)=>c.toAdd i) (F.injective hh)
-  exact ha (by simpa [Pi.single_apply] using he)
+  exact ha (by simpa [Pi.single_apply] using! he)
 
 end SymmetricSubgroupAsymptotics.CFSGSimpleCoordinateAxisParameters

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierMixedMenuReserve
-import SymmetricSubgroupAsymptotics.BinaryCarrierMixedProfile
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierMixedMenuReserve
+public import SymmetricSubgroupAsymptotics.BinaryCarrierMixedProfile
+
+@[expose] public section
 
 /-! The literal eight- and sixteen-point actions behind the mixed word.
 The actual occurrence word receives its proved history certificate and
 order bound. Physical degree is exactly2R+8T, while original normalizer
 orders and occurrence factorials remain untouched. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

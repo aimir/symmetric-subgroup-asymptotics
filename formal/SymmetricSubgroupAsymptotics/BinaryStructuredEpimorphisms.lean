@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryStructuredTupleEpi
-import SymmetricSubgroupAsymptotics.PrimeFrattiniGenerators
-import Mathlib.Data.Finite.Card
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryStructuredTupleEpi
+public import SymmetricSubgroupAsymptotics.PrimeFrattiniGenerators
+public import Mathlib.SetTheory.Cardinal.NatCard
+
+@[expose] public section
 
 /-! An unconditional structured epimorphism count for actual finite binary
 groups. A basis of the original source Frattini quotient supplies actual
@@ -9,6 +13,7 @@ using those same generators, and each code has the proved center/derived
 estimate. The source is not assumed to be a bounded-alphabet product.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

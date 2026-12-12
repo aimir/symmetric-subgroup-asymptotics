@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
+public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+
+@[expose] public section
 
 /-! An anisotropic projection and a nonzero singular direction are
 independent. Adding that direction bypasses every proportional projection,
 with the coefficient of the original direction kept explicitly nonzero. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
@@ -21,7 +26,7 @@ theorem hermitian_anisotropic_singular_independent (sigma : K ≃+* K) (H : Matr
   intro c he
   have hc : c ≠ 0 := by
     intro h
-    exact hu (by simpa only [h, zero_smul] using he.symm)
+    exact hu (by simpa only [h, zero_smul] using! he.symm)
   have hn := hermitianPair_smul sigma H c c x x
   rw [he, hnu] at hn
   have hsc : sigma c ≠ 0 := fun h => hc (sigma.injective (h.trans (map_zero _).symm))
@@ -38,7 +43,7 @@ theorem independent_add_proportional {K V : Type*} [Field K] [AddCommGroup V] [M
       _ = 0 := hab
   obtain ⟨hax, ha⟩ := LinearIndependent.pair_iff.mp hxu (a + b * c) a he
   refine ⟨ha, ?_⟩
-  have hbc : b * c = 0 := by simpa only [ha, zero_add] using hax
+  have hbc : b * c = 0 := by simpa only [ha, zero_add] using! hax
   exact (mul_eq_zero.mp hbc).resolve_right hc
 
 end SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan

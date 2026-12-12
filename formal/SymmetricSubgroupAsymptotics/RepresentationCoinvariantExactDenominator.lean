@@ -6,6 +6,9 @@ import Lean.Elab.Tactic.Omega
 already killed in the middle source head. This is the generic linear
 filtration needed by the next actual pair-module width bounds. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.RepresentationCoinvariantExactDenominator
@@ -61,7 +64,7 @@ theorem coinvariant_range_eq_ker
     change Representation.Coinvariants.mk rho (i a) = Representation.Coinvariants.mk rho v
     apply (Representation.Coinvariants.mk_eq_iff rho).mpr
     rw [ha]
-    simpa only [sub_sub_cancel_left] using (Representation.Coinvariants.ker rho).neg_mem hr
+    simpa only [sub_sub_cancel_left] using! (Representation.Coinvariants.ker rho).neg_mem hr
 
 /-- An explicit denominator killed in the original head is paid before
 the left layer's dimension. No splitting or invariant lifting is assumed. -/

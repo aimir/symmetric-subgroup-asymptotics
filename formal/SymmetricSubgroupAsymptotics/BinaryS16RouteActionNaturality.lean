@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierSlotCastNaturality
-import SymmetricSubgroupAsymptotics.BinaryS16FusionNaturalPointChart
-import SymmetricSubgroupAsymptotics.BinaryS16RouteSlotSkeleton
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierSlotCastNaturality
+public import SymmetricSubgroupAsymptotics.BinaryS16FusionNaturalPointChart
+public import SymmetricSubgroupAsymptotics.BinaryS16RouteSlotSkeleton
+
+@[expose] public section
 
 /-!
 # Action naturality of the S16 routed point charts
@@ -13,6 +17,7 @@ identity presentation has been exposed.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 noncomputable section
 open scoped Classical Pointwise
@@ -105,7 +110,7 @@ theorem canonicalTransportData_action
     (FusionOrbitRepresentativeAxis.ActualAction G x hw)
     (FusionOrbitRepresentativeAxis.orbitEquiv_chartAction_image G x hw) u y
   simpa [FusionOrbitQuotientAxisTransport.transportData,
-    FusionOrbitRepresentativeAxis.chartConjugator] using h
+    FusionOrbitRepresentativeAxis.chartConjugator] using! h
 
 theorem exactOrbitChart_transport_trans
     {n : ℕ} {G : Subgroup (Equiv.Perm (Fin n))}
@@ -302,7 +307,7 @@ theorem positiveRouteC4_sourceEquiv_direct
       (.cyclicFour W hpoint R)).chart
   have hD : D = BinaryS16JointOrbitData.ExactOrbitChart.transport H
       (hpoint.trans ho) C := by
-    simpa [D,C,BinaryS16JointOrbitData.certificateLocalModel] using
+    simpa [D,C,BinaryS16JointOrbitData.certificateLocalModel] using!
       exactOrbitChart_transport_trans hpoint ho C
   have hT : (FusionOrbitQuotientAxisTransport.transportData
       H W.point W.orbit_card (hpoint.trans ho)
@@ -363,7 +368,7 @@ theorem positiveRouteC8_sourceEquiv_direct
       (.carrier8 W hpoint R)).chart
   have hD : D = BinaryS16JointOrbitData.ExactOrbitChart.transport H
       (hpoint.trans ho) C := by
-    simpa [D,C,BinaryS16JointOrbitData.certificateLocalModel] using
+    simpa [D,C,BinaryS16JointOrbitData.certificateLocalModel] using!
       exactOrbitChart_transport_trans hpoint ho C
   have hT : (FusionOrbitQuotientAxisTransport.transportData
       H W.point W.orbit_card (hpoint.trans ho)
@@ -424,7 +429,7 @@ theorem positiveRouteC16_sourceEquiv_direct
       (.carrier16 W hpoint R)).chart
   have hD : D = BinaryS16JointOrbitData.ExactOrbitChart.transport H
       (hpoint.trans ho) C := by
-    simpa [D,C,BinaryS16JointOrbitData.certificateLocalModel] using
+    simpa [D,C,BinaryS16JointOrbitData.certificateLocalModel] using!
       exactOrbitChart_transport_trans hpoint ho C
   have hT : (FusionOrbitQuotientAxisTransport.transportData
       H W.point W.orbit_card (hpoint.trans ho)
@@ -645,7 +650,7 @@ theorem routeCertificate_identity_action
               W.action W.axis :=
             .base b hb t kind g hg
           have he' : degreeEightProperKind R.tag = none := by
-            simpa [R, certificateProperKind] using he
+            simpa [R, certificateProperKind] using! he
           simp only [BinaryS16JointAxisRouting.routeCertificate]
           rw [positiveRouteC8_sourceEquiv_direct H hH q W hpoint R hp]
           change R.displayedPointEquiv
@@ -680,7 +685,7 @@ theorem routeCertificate_identity_action
               W.action W.axis :=
             .t1332 g hg row physical
           have he' : degreeSixteenProperKind R.tag = none := by
-            simpa [R, certificateProperKind] using he
+            simpa [R, certificateProperKind] using! he
           simp only [BinaryS16JointAxisRouting.routeCertificate]
           rw [positiveRouteC16_sourceEquiv_direct H hH q W hpoint R hp]
           change R.displayedPointEquiv
@@ -707,12 +712,12 @@ theorem axisRouting_identity_action
           (identitySlotAction P (R.axisSlot.sourceEquiv u)
             ((slotChart H hH q).symm z)) = (u : Equiv.Perm _) z := by
   have he' : certificateProperKind (profile H hH q.1) = none := by
-    simpa only [properKindAt_eq_certificateProperKind] using he
+    simpa only [properKindAt_eq_certificateProperKind] using! he
   simpa only [BinaryS16JointAxisRouting.axisRouting,
     axisRouting_identityPresentation_of_properKindAt_eq_none,
     certificateSlotChartExact_selected,
     BinaryS16JointOrbitData.localModel,
-    BinaryS16JointOrbitData.action] using
+    BinaryS16JointOrbitData.action] using!
       routeCertificate_identity_action H hH q (profile H hH q.1) rfl he'
 
 end SymmetricSubgroupAsymptotics.BinaryS16RouteActionNaturality

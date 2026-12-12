@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.TransitiveKernelClassMultiplicity
 two, or four classes. This is a finite partition argument, with no group
 or permutation-action catalogue. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite

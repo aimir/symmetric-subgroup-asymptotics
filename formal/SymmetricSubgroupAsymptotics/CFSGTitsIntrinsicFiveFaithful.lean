@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicFiveAction
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleGradedOriginalImage
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddlePositiveCommutatorIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicFiveAction
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleGradedOriginalImage
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddlePositiveCommutatorIntersection
+
+@[expose] public section
 
 /-! The selected ACTUAL positive commutator belongs to the intrinsic
 normal 2-layer and is moved by the order-five word. Faithful descent of
@@ -8,6 +12,7 @@ the OLD graded kernel is used only to transport this SAME witness.
 The resulting cyclic order-five action is injective; no Frattini/head
 dimension, irreducibility, or outer-order assertion is made. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicFiveFaithful
@@ -21,7 +26,7 @@ open CFSGReeFFourOriginalPositiveSylow CFSGReeFFourDerivedAmbientHom
 open CFSGReeFFourFixedModelEquivalence CFSGReeFFourRelativePositiveSubgroups
 open CFSGReeFFourMiddleSquareCommutator CFSGReeFFourBinaryDerivedGeneration
 local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
-private abbrev D := commutator (originalModelFixed 0)
+abbrev D := commutator (originalModelFixed 0)
 private instance derivedFinite : Finite D :=
   Finite.of_injective (derivedAmbientHom 0) (derivedAmbientHom_injective 0)
 private instance titsFinite : Finite CFSG.Models.Tits :=
@@ -42,7 +47,7 @@ theorem fiveElement_original_value : fiveElement=originalFiveWord 0 := by
     middleWeylRoot middleSquareRoot hw hs ht
 
 
-private def cSource : D := (derivedPositiveCommutator 0).val
+def cSource : D := (derivedPositiveCommutator 0).val
 
 private theorem cSource_mem_intersection : cSource∈sourceIntersection :=
   CFSGReeFFourMiddlePositiveCommutatorIntersection.positiveCommutator_mem_intersection 0
@@ -71,7 +76,7 @@ private theorem aut_apply_eq_self {G : Type*} [Group G] (F : MulAut G)
 
 private theorem conjugate_fixed_transport {G : Type*} [Group G] (a b c d : G)
     (ha : a=b) (hc : c=d) (h : a*c*a⁻¹=c) : b*d*b⁻¹=d := by
-  simpa only [ha,hc] using h
+  simpa only [ha,hc] using! h
 
 theorem fiveAction_ne_one : CFSGTitsIntrinsicFiveAction.fiveAction≠1 := by
   intro he
@@ -94,7 +99,7 @@ theorem fiveAction_ne_one : CFSGTitsIntrinsicFiveAction.fiveAction≠1 := by
 theorem fiveAction_order : orderOf CFSGTitsIntrinsicFiveAction.fiveAction=5 :=
   orderOf_eq_prime CFSGTitsIntrinsicFiveAction.fiveAction_pow_five fiveAction_ne_one
 
-private theorem cyclic_le_carrier : Subgroup.zpowers fiveElement≤middleCarrier :=
+theorem cyclic_le_carrier : Subgroup.zpowers fiveElement≤middleCarrier :=
   Subgroup.zpowers_le.mpr fiveElement_mem_carrier
 
 def cyclicAction : Subgroup.zpowers fiveElement →* MulAut middleRadical :=
@@ -111,12 +116,12 @@ private theorem cyclic_injective {G H : Type*} [Group G] [Finite G] [Group H]
   change F x=1 at hx
   obtain ⟨k,hk,he⟩ := Finset.mem_image.mp
     (mem_zpowers_iff_mem_range_orderOf.mp x.property)
-  have hk5 : k<5 := by simpa only [hg] using Finset.mem_range.mp hk
+  have hk5 : k<5 := by simpa only [hg] using! Finset.mem_range.mp hk
   let u : Subgroup.zpowers g := ⟨g,Subgroup.mem_zpowers g⟩
   have hpow : x=u^k := Subtype.ext he.symm
   have hu : F u=a := hF
   rw [hpow,map_pow,hu] at hx
-  have hd : 5∣k := by simpa only [ha] using orderOf_dvd_of_pow_eq_one hx
+  have hd : 5∣k := by simpa only [ha] using! orderOf_dvd_of_pow_eq_one hx
   have hk0 : k=0 := Nat.eq_zero_of_dvd_of_lt hd hk5
   exact Subgroup.mem_bot.mpr (hpow.trans (by rw [hk0,pow_zero]))
 

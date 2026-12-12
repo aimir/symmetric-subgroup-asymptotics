@@ -12,6 +12,7 @@ inequality2^10≤11^3 supplies the sharp coefficient-three outer budget.
 The capacity argument must be discharged by complete finite certificates;
 this conditional leaf adds no T1 facade premise or parity assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -63,7 +64,7 @@ theorem original_outer_mul_twentyTwo_le_ten_fixed
       P firstElement hmember firstElement_order hnot
   have heq : (P : Subgroup M12) = Subgroup.zpowers firstElement := by
     apply (Subgroup.eq_of_le_of_card_ge hP ?_).symm
-    simpa only [Nat.card_zpowers,firstElement_order,hcard] using (Nat.le_refl 11)
+    simpa only [Nat.card_zpowers,firstElement_order,hcard] using! (Nat.le_refl 11)
   have hw := PrimeCyclicSylowFixedFibreOuterBound.twice_prime_mul_outer_le_pred_mul_fixed
     original_noncommutative P hcard firstElement heq
   change 22 * Nat.card (Outer M12) ≤
@@ -105,7 +106,7 @@ theorem ten_le_three_logb (ell : ℕ) (hell : 11 ≤ ell) :
   have hl := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
     (by norm_num : (0 : ℝ) < 2^10) hpow
   simpa only [Real.logb_pow,Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),
-    mul_one,Nat.cast_ofNat] using hl
+    mul_one,Nat.cast_ofNat] using! hl
 
 theorem sufficient_outer_budget [Finite CFSG.Models.Presentations.M12.Model]
     [IsSimpleGroup CFSG.Models.Presentations.M12.Model]

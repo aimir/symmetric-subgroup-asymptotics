@@ -8,6 +8,7 @@ coset action and the factorial bound. Burnside's group-uniform two-prime
 theorem then proves they are soluble. No subgroup census or published
 S5-subgroup classification is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.S5SubgroupProjectiveClassification
@@ -55,16 +56,16 @@ private theorem divisor_menu : ∀ n : Fin 25,n.val ∣ 120 → ∃ i : Fin 12,n
   decide +kernel
 
 theorem isSolvable_of_not_contains (B : PublishedBurnsideTwoPrimeSolvabilityInput)
-    (P : Subgroup FiveSymmetric) (hA : ¬ FiveAlternating ≤ P) : IsSolvable P := by
+    (P : Subgroup FiveSymmetric) (hA : ¬ FiveAlternating ≤ P) : Group.IsSolvable P := by
   have hcard := card_le_twentyFour_of_not_contains P hA
   have hdiv : Nat.card P ∣ 120 := by
-    simpa only [card_symmetric] using Subgroup.card_subgroup_dvd_card P
+    simpa only [card_symmetric] using! Subgroup.card_subgroup_dvd_card P
   obtain ⟨i,hi⟩ := divisor_menu ⟨Nat.card P,by omega⟩ hdiv
   exact B.solvable P (p i) (q i) (a i) (b i)
     (order_specification i).1 (order_specification i).2.1
     (hi.trans (order_specification i).2.2)
 
-theorem not_isSolvable_alternating : ¬ IsSolvable FiveAlternating := by
+theorem not_isSolvable_alternating : ¬ Group.IsSolvable FiveAlternating := by
   letI := alternatingGroup.isSimpleGroup (α := Fin 5) (by simp)
   intro h
   have hc : IsMulCommutative FiveAlternating :=
@@ -73,22 +74,22 @@ theorem not_isSolvable_alternating : ¬ IsSolvable FiveAlternating := by
   norm_num at hc
 
 theorem card_le_twentyFour_of_isSolvable (P : Subgroup FiveSymmetric)
-    (hP : IsSolvable P) : Nat.card P ≤ 24 := by
+    (hP : Group.IsSolvable P) : Nat.card P ≤ 24 := by
   apply card_le_twentyFour_of_not_contains P
   intro hA
-  letI : IsSolvable P := hP
+  letI : Group.IsSolvable P := hP
   exact not_isSolvable_alternating
     (solvable_of_solvable_injective (Subgroup.inclusion_injective hA))
 
 theorem alternating_le_of_not_isSolvable
     (B : PublishedBurnsideTwoPrimeSolvabilityInput) (P : Subgroup FiveSymmetric)
-    (hP : ¬ IsSolvable P) : FiveAlternating ≤ P := by
+    (hP : ¬ Group.IsSolvable P) : FiveAlternating ≤ P := by
   by_contra hA
   exact hP (isSolvable_of_not_contains B P hA)
 
 theorem eq_alternating_or_top_of_not_isSolvable
     (B : PublishedBurnsideTwoPrimeSolvabilityInput) (P : Subgroup FiveSymmetric)
-    (hP : ¬ IsSolvable P) : P=FiveAlternating ∨ P=⊤ :=
+    (hP : ¬ Group.IsSolvable P) : P=FiveAlternating ∨ P=⊤ :=
   indexTwo_maximal FiveAlternating alternatingGroup.index_eq_two P
     (alternating_le_of_not_isSolvable B P hP)
 

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedQuadraticAction
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeHighestRoot
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPairOperator
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedQuadraticAction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeHighestRoot
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPairOperator
+
+@[expose] public section
 
 /-! The actual relative highest-root displacement on the fixed-field
 quadratic space is its alternating pair operator. All parameters and
 both natural vectors lie in the SAME fixed carrier, including at q=2. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -22,13 +27,13 @@ def positiveBasis (n : ℕ) (q : CFSG.PrimePower) (i : Fin (n + 2)) (hi : i ≠ 
       (CFSGSerreOrdinaryTwists.definingFieldAutomorphism q 2) (Sum.inl i)
       (by rw [CFSGTwistedDNaturalFork.flip_pos, if_neg hi])⟩
 
-private theorem zero_ne_last (s : ℕ) : (0 : Fin (s + 4)) ≠ last (s + 2) := by
+theorem zero_ne_last (s : ℕ) : (0 : Fin (s + 4)) ≠ last (s + 2) := by
   intro h
   have hv := congrArg Fin.val h
   change 0 = s + 3 at hv
   omega
 
-private theorem second_ne_last (s : ℕ) : secondIndex s ≠ last (s + 2) := by
+theorem second_ne_last (s : ℕ) : secondIndex s ≠ last (s + 2) := by
   intro h
   have hv := congrArg Fin.val h
   change 1 = s + 3 at hv
@@ -75,7 +80,7 @@ theorem highest_action (s : ℕ) (q : CFSG.PrimePower) (a : fixedField q)
       ((CFSGOrthogonalDIndexPairOperator.highestRoot (q.Extension 2) s
         (a : q.Extension 2)).val : Mat (q.Extension 2) (s + 4)) := rfl
   rw [hm]
-  simpa only [add_comm] using (sub_eq_iff_eq_add.mp hv)
+  simpa only [add_comm] using! (sub_eq_iff_eq_add.mp hv)
 
 theorem highest_displacement (s : ℕ) (q : CFSG.PrimePower) (a : fixedField q)
     (v : fixedSpace (s + 2) q) :

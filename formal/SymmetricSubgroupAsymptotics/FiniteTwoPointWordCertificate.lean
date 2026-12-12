@@ -5,6 +5,7 @@ import Mathlib.GroupTheory.GroupAction.MultipleTransitivity
 pair prove actual2-transitivity and primitivity. A selected degree12emitter
 needs at most144ordered-point states; no group or normal closure is enumerated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergPositive
-import SymmetricSubgroupAsymptotics.CFSGHeisenbergCoefficientMap
-import SymmetricSubgroupAsymptotics.CFSGHeisenbergEmbeddingIndex
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalProjection
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalRootFamily
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergPositive
+public import SymmetricSubgroupAsymptotics.CFSGHeisenbergCoefficientMap
+public import SymmetricSubgroupAsymptotics.CFSGHeisenbergEmbeddingIndex
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalProjection
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalRootFamily
+
+@[expose] public section
 
 /-! The prime-field Heisenberg coordinates inject into the SAME original
 projective Serre group. Both maps are explicit: entrywise prime-field
 coefficients followed by literal positive-root products and the checked
 original projection, injective on the actual positive group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergOriginal

@@ -11,6 +11,7 @@ The kernel is kept as its actual correlated family of fibre actions.
 The result uses the sharp theorem only at strictly smaller degrees.
 Even fibres, three-point fibres and a full S3 top are not resolved here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 namespace SymmetricSubgroupAsymptotics.OddBlockOrdinaryGeneratorInduction
@@ -40,7 +41,7 @@ private theorem degree_product [MulAction.IsPretransitive G X]
   have he := Nat.card_congr (Equiv.sigmaFiberEquiv b)
   rw [Nat.card_sigma] at he
   simpa only [fibre_card_eq b hb x₀,Finset.sum_const,Finset.card_univ,
-    nsmul_eq_mul,←Nat.card_eq_fintype_card] using he
+    nsmul_eq_mul,←Nat.card_eq_fintype_card] using! he
 
 /-- The actual block kernel has the sum of ordinary subgroup budgets
 of its literal fibres. No independent product or normal rank is used. -/
@@ -53,7 +54,7 @@ theorem kernel_genRank_le (b : Ω→X) (hb : ∀(g : G) (ω : Ω),b (g•ω)=g�
     (fun x=>Equiv.Perm (originalBlockFibre b x)) (fun _=>c) hc
     (Kernel (A:=G) (X:=X)) (coordinate b hb) (coordinates_injective b hb)
   simpa only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,
-    ←Nat.card_eq_fintype_card] using hh
+    ←Nat.card_eq_fintype_card] using! hh
 
 /-- Odd fibre rounding pays for the top action. The full degree-three
 top is explicitly excluded; no degree-n induction premise is present. -/
@@ -120,10 +121,10 @@ theorem subgroup_half_degree_generators (n : ℕ) (J : Subgroup (Equiv.Perm (Fin
     originalTransitiveBlockFibre_card ω₀ H hH.le
   have htwo := originalTransitiveBlock_factors_ge_two ω₀ H hH hHt
   have hbase : SmallerActionBound (Nat.card (Fin n)) := by
-    simpa only [Nat.card_fin] using smallerActionBound_of_subgroup_generators n hbelow
+    simpa only [Nat.card_fin] using! smallerActionBound_of_subgroup_generators n hbelow
   have hh := exists_half_degree_generators b hb ((1:J):J⧸H)
     (by rw [hcard]; exact hodd) (by rw [hcard]; exact hr)
     htwo.2 hthree hbase
-  simpa only [Nat.card_fin] using hh
+  simpa only [Nat.card_fin] using! hh
 
 end SymmetricSubgroupAsymptotics.OddBlockOrdinaryGeneratorInduction

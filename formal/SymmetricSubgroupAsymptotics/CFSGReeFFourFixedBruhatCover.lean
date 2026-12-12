@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourUniqueInversionCells
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalEnvelopeFactors
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourUniqueInversionCells
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalEnvelopeFactors
+
+@[expose] public section
 
 /-! A genuine fixed four-factor cover in the SAME original F4 Model and
 its exact fixed subgroup. Every positive, diagonal and paired-word factor
@@ -7,6 +11,7 @@ is actually Ree-fixed. The simultaneous-normalizer part is retained as
 D; neither torus recognition nor generation nor a derived/centre quotient
 identification is built into this cover, including at m=0. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

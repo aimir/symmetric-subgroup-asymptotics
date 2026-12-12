@@ -1,8 +1,13 @@
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! The literal twisted-D point-radical lower bound below32 forces the
 binary rank-four parameters, without a list of groups or actions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.TwistedDPointRadicalSmallDegreeParameters
 
 theorem parameters (s q r : ℕ) (hq : 2 ≤ q)

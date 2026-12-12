@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.FiniteCayleyGroup
-import SymmetricSubgroupAsymptotics.FinitePermutationEncoding
-import Mathlib.Order.Fin.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteCayleyGroup
+public import SymmetricSubgroupAsymptotics.FinitePermutationEncoding
+public import Mathlib.Order.Fin.Basic
+
+@[expose] public section
 
 /-!
 # Compact literal action certificate 2T1
@@ -12,13 +16,14 @@ this original action, not finite-menu or normal-registry completeness.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryMenuCayley2T1
 
-private def generator0 : Equiv.Perm (Fin 2) where
+def generator0 : Equiv.Perm (Fin 2) where
   toFun x := (#[1,0] : Array (Fin 2))[x.val]!
   invFun x := (#[1,0] : Array (Fin 2))[x.val]!
   left_inv := by decide +kernel
@@ -27,22 +32,22 @@ private def generator0 : Equiv.Perm (Fin 2) where
 def generators (j : Fin 1) : Equiv.Perm (Fin 2) :=
   generator0
 
-private def codes (i : Fin 2) : Fin (2^2) :=
+def codes (i : Fin 2) : Fin (2^2) :=
   (if i.val < 1 then 1 else 2)
-private def ranks (i : Fin 2) : ℕ :=
+def ranks (i : Fin 2) : ℕ :=
   (if i.val < 1 then 1 else 0)
-private def parents (i : Fin 2) : Fin 2 :=
+def parents (i : Fin 2) : Fin 2 :=
   (if i.val < 1 then 1 else 1)
-private def letters (i : Fin 2) : Fin 1 :=
+def letters (i : Fin 2) : Fin 1 :=
   (if i.val < 1 then 0 else 0)
-private def nextRow (i : Fin 2) (j : Fin 1) : Fin 2 :=
+def nextRow (i : Fin 2) (j : Fin 1) : Fin 2 :=
   ((if i.val < 1 then #[1] else #[0]) : Array (Fin 2))[j.val]!
-private def prevRow (i : Fin 2) (j : Fin 1) : Fin 2 :=
+def prevRow (i : Fin 2) (j : Fin 1) : Fin 2 :=
   ((if i.val < 1 then #[1] else #[0]) : Array (Fin 2))[j.val]!
 
-private theorem parent_lt_checked : ∀ i : Fin 2,
+theorem parent_lt_checked : ∀ i : Fin 2,
     i ≠ 1 → ranks (parents i) < ranks i := (by decide +kernel)
-private theorem parent_next_checked : ∀ i : Fin 2,
+theorem parent_next_checked : ∀ i : Fin 2,
     i ≠ 1 → nextRow (parents i) (letters i) = i := (by decide +kernel)
 
 def certificate : EncodedCayleyCertificate
@@ -66,7 +71,7 @@ theorem rows_injective : Function.Injective certificate.rows := codes_strict.inj
 theorem exact_card : Nat.card (Subgroup.closure (Set.range generators)) = 2 :=
   certificate.card_closure rows_injective
 
-private theorem prev_checked : ∀ i j, certificate.next (prevRow i j) j = i :=
+theorem prev_checked : ∀ i j, certificate.next (prevRow i j) j = i :=
   (by decide +kernel)
 
 /-- Executable multiplication and inverse, with laws proved by faithfulness. -/

@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.BinaryPairSchreierBinding
-import SymmetricSubgroupAsymptotics.BinaryPairFrameGenerators
-import SymmetricSubgroupAsymptotics.BinaryGeneratorWords
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.Pilot097
-import SymmetricSubgroupAsymptotics.GeneratedAction16.Data
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairSchreierBinding
+public import SymmetricSubgroupAsymptotics.BinaryPairFrameGenerators
+public import SymmetricSubgroupAsymptotics.BinaryGeneratorWords
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.Pilot097
+public import SymmetricSubgroupAsymptotics.GeneratedAction16.Data
+
+@[expose] public section
 
 
 /-! Exact original action, original generator top and correlated flip
 kernel for 16T1086. All point and basis witnesses are checked by Lean. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 set_option linter.unusedVariables false

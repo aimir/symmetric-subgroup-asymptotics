@@ -7,6 +7,7 @@ Witt fixed-five theorem proves one rigid base. The proved group cardinal95040
 equals the number of injective ordered five-tuples, so that base's evaluation
 is bijective. No multiple-transitivity or model-identification premise occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwelveSharpFiveRigidity
@@ -26,7 +27,7 @@ theorem standard_base_rigid :
     change h.val.symm (g.val (standardBase i)) = standardBase i
     rw [hpoint,Equiv.symm_apply_apply]
   have hp : PreservesWittBlocks (h.val⁻¹*g.val) := by
-    simpa only [Subgroup.coe_mul,Subgroup.coe_inv] using M12_preserves_wittBlocks (h⁻¹*g)
+    simpa only [Subgroup.coe_mul,Subgroup.coe_inv] using! M12_preserves_wittBlocks (h⁻¹*g)
   have hd : h.val⁻¹*g.val = 1 :=
     fixed_five_preserves_wittBlocks_eq_one _ hp (hfix 0) (hfix 1) (hfix 2) (hfix 3) (hfix 4)
   exact Subtype.ext (inv_mul_eq_one.mp hd).symm

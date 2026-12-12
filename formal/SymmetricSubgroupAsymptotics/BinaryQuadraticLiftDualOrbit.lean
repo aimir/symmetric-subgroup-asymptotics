@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.BinaryQuadraticLiftAction
-import SymmetricSubgroupAsymptotics.InvariantAnnihilatorOrbitIndex
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.LinearAlgebra.Prod
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryQuadraticLiftAction
+public import SymmetricSubgroupAsymptotics.InvariantAnnihilatorOrbitIndex
+public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.LinearAlgebra.Prod
+
+@[expose] public section
 
 /-! Normalized central characters of the constructed binary point lift
 are genuine quadratic refinements. Literal transvections at singular
 vectors inject into their actual dual orbit; a lower orbit bound is
 proved from words containing those transvections, not assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -31,12 +36,12 @@ theorem exists_refinement_coefficients
   have hfirst (x : I → K) : L1 x = dotProduct a x := by
     calc
       _ = ∑ i, x i*a i := by
-        simpa only [smul_eq_mul] using LinearMap.pi_apply_eq_sum_univ L1 x
+        simpa only [smul_eq_mul] using! LinearMap.pi_apply_eq_sum_univ L1 x
       _ = _ := Finset.sum_congr rfl (fun _ _ => mul_comm _ _)
   have hsecond (x : I → K) : L2 x = dotProduct b x := by
     calc
       _ = ∑ i, x i*b i := by
-        simpa only [smul_eq_mul] using LinearMap.pi_apply_eq_sum_univ L2 x
+        simpa only [smul_eq_mul] using! LinearMap.pi_apply_eq_sum_univ L2 x
       _ = _ := Finset.sum_congr rfl (fun _ _ => mul_comm _ _)
   have hsplit (v : Vector (K := K) (I := I)) : L v = L1 v.1+L2 v.2 := by
     have hs : v = (v.1,0)+(0,v.2) := by apply Prod.ext <;> simp

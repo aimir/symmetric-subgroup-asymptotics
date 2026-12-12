@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSelectedImageConstraint
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSelectedImageConstraint
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRoots
+
+@[expose] public section
 
 /-! A selected original root acts by literal quadratic conjugation on its
 SAME tensor image once that root's fourth coefficient has been proved zero.

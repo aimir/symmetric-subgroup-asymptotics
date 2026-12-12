@@ -10,6 +10,7 @@ nonidentity image prove injectivity. Neither model recognition, image
 order, surjectivity nor a named finite matrix group is assumed.
 The final matrix specialisation is GL(7,F11), not a replacement model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGJankoOneLiteralRepresentation
 open CFSGJankoOnePresentationGenerators
@@ -35,13 +36,13 @@ theorem all_relators {G : Type} [Group G] {x y : G} (h : RelatorPacket x y) :
   intro r hr
   simp only [CFSG.Models.Presentations.J1.relators,List.mem_cons,List.not_mem_nil,or_false] at hr
   rcases hr with rfl|rfl|rfl|rfl|rfl
-  · simpa only [map_pow,FreeGroup.lift_apply_of,generators_zero] using h.first
-  · simpa only [map_pow,FreeGroup.lift_apply_of,generators_one] using h.second
-  · simpa only [map_pow,map_mul,FreeGroup.lift_apply_of,generators_zero,generators_one] using h.third
+  · simpa only [map_pow,FreeGroup.lift_apply_of,generators_zero] using! h.first
+  · simpa only [map_pow,FreeGroup.lift_apply_of,generators_one] using! h.second
+  · simpa only [map_pow,map_mul,FreeGroup.lift_apply_of,generators_zero,generators_one] using! h.third
   · simpa only [fourthWord,map_pow,map_mul,map_inv,FreeGroup.lift_apply_of,
-      generators_zero,generators_one] using h.fourth
+      generators_zero,generators_one] using! h.fourth
   · simpa only [lastInvolutionWord,map_pow,map_mul,map_inv,FreeGroup.lift_apply_of,
-      generators_zero,generators_one] using h.fifth
+      generators_zero,generators_one] using! h.fifth
 
 def representation {G : Type} [Group G] {x y : G} (h : RelatorPacket x y) :
     CFSG.Models.Presentations.J1.Model →* G := PresentedGroup.toGroup (all_relators h)
@@ -53,11 +54,11 @@ theorem representation_generator {G : Type} [Group G] {x y : G}
 
 theorem representation_pinnedX {G : Type} [Group G] {x y : G} (h : RelatorPacket x y) :
     representation h pinnedX=x := by
-  simpa only [pinnedX,generators_zero] using representation_generator h (0 : Fin 2)
+  simpa only [pinnedX,generators_zero] using! representation_generator h (0 : Fin 2)
 
 theorem representation_pinnedY {G : Type} [Group G] {x y : G} (h : RelatorPacket x y) :
     representation h pinnedY=y := by
-  simpa only [pinnedY,generators_one] using representation_generator h (1 : Fin 2)
+  simpa only [pinnedY,generators_one] using! representation_generator h (1 : Fin 2)
 
 theorem representation_injective {G : Type} [Group G] {x y : G}
     (h : RelatorPacket x y) (hx : x≠1)
@@ -72,7 +73,7 @@ theorem representation_word {G : Type} [Group G] {x y : G}
     (h : RelatorPacket x y) (w : FiniteGeneratorWord (Fin 2)) :
     representation h (w.eval (fun i => (PresentedGroup.of i : CFSG.Models.Presentations.J1.Model)))=
       w.eval (generators x y) := by
-  simpa only [representation_generator] using
+  simpa only [representation_generator] using!
     FiniteGeneratorWord.map_eval (representation h)
       (fun i => (PresentedGroup.of i : CFSG.Models.Presentations.J1.Model)) w
 
@@ -84,7 +85,7 @@ theorem word_equality_of_image {G : Type} [Group G] {x y : G}
     u.eval (fun i => (PresentedGroup.of i : CFSG.Models.Presentations.J1.Model))=
       v.eval (fun i => (PresentedGroup.of i : CFSG.Models.Presentations.J1.Model)) := by
   apply representation_injective h hx
-  simpa only [representation_word] using he
+  simpa only [representation_word] using! he
 
 theorem word_power_of_image {G : Type} [Group G] {x y : G}
     (h : RelatorPacket x y) (hx : x≠1)
@@ -93,7 +94,7 @@ theorem word_power_of_image {G : Type} [Group G] {x y : G}
     (he : (w.eval (generators x y))^k=1) :
     (w.eval (fun i => (PresentedGroup.of i : CFSG.Models.Presentations.J1.Model)))^k=1 := by
   apply representation_injective h hx
-  simpa only [map_pow,map_one,representation_word] using he
+  simpa only [map_pow,map_one,representation_word] using! he
 
 abbrev MatrixImage := Matrix.GeneralLinearGroup (Fin 7) (ZMod 11)
 

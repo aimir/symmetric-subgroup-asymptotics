@@ -1,4 +1,8 @@
-import Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Basic
+module
+
+public import Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Basic
+
+@[expose] public section
 
 /-! Literal integer coefficient lifts of Geck's rational matrices. This is
 only coefficient compatibility, not divided-power integrality or a group

@@ -6,6 +6,7 @@ degree32 has one socle factor and degree at least23. The uniform
 three-generator recurrence pays every original top in that band. The
 numerical callback already retained by the CFSG facade is unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalNonaffineJFourSmallBlockOrdinaryStep
 open PrimitiveSocleRawStructure CFSGReduction TraceyStrictlySmallerTransitiveActions

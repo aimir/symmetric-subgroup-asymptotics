@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneFamilyAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBProjectiveRootLines
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneFamilyAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBProjectiveRootLines
+
+@[expose] public section
 
 /-! The actual centre-quotient automorphism group acts on the SAME
 natural B two-plane orbit. Injectivity uses the proved odd-B centre
 quotient equivalence; no general automorphism lifting premise occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneFamilyAction

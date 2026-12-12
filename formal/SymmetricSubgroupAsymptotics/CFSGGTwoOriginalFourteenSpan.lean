@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveBracketTable
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalSimpleLowering
-import SymmetricSubgroupAsymptotics.CFSGSerreGeneratedInvariantSpan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveBracketTable
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalSimpleLowering
+public import SymmetricSubgroupAsymptotics.CFSGSerreGeneratedInvariantSpan
+
+@[expose] public section
 
 /-! The actual six positive roots, six negative roots and two Cartan
 generators span the ORIGINAL rational G2 Serre quotient. This is proved
@@ -111,10 +115,10 @@ private theorem root_on_cartan (neg : Bool) (i : Fin 2) :
     · change ⁅generator A (.E i),generator A (.H j)⁆∈fourteenSpace
       rw [←lie_skew (generator A (.E i)) (generator A (.H j)),generator_HE]
       exact fourteenSpace.neg_mem (by
-        simpa only [Int.cast_smul_eq_zsmul] using fourteenSpace.smul_mem (A j i : ℚ) (root_mem false i))
+        simpa [rootVector, Int.cast_smul_eq_zsmul] using fourteenSpace.smul_mem (A j i : ℚ) (root_mem false i))
     · change ⁅generator A (.F i),generator A (.H j)⁆∈fourteenSpace
       rw [←lie_skew (generator A (.F i)) (generator A (.H j)),generator_HF,neg_neg]
-      simpa only [Int.cast_smul_eq_zsmul] using fourteenSpace.smul_mem (A j i : ℚ) (root_mem true i)
+      simpa [rootVector, Int.cast_smul_eq_zsmul] using fourteenSpace.smul_mem (A j i : ℚ) (root_mem true i)
   · simpa only [lie_zero] using fourteenSpace.zero_mem
   · intro x y _ _ hx hy
     rw [lie_add]

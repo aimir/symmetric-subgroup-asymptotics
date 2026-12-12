@@ -4,6 +4,7 @@ import Mathlib.GroupTheory.OrderOfElement
 group isomorphism. Concrete consumers pass the already checked witness
 without rewriting order expressions inside a large matrix-model type. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.EquivSelectedElementOrder
 
 theorem exists_dvd_orderOf {A B : Type*} [Group A] [Group B]

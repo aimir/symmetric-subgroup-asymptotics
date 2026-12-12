@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryPairAffineChart
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairAffineChart
+
+@[expose] public section
 
 /-! A vanishing affine cohomology class gives an actual point conjugation.
 
@@ -9,6 +13,7 @@ abstract module or extension isomorphism, and it makes no assertion that
 an arbitrary original normal subgroup equals its kernel intersection.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame

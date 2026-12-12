@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeRootGenerated
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeRootGenerated
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePGroup
+
+@[expose] public section
 
 /-! The two literal fixed root parts generate J and are defining-prime
 p-groups. This uses the checked original grading for both signs; no
 order formula or Sylow property is assumed here. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

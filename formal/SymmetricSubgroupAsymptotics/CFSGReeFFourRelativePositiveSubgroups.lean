@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveFamilies
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativePositiveFamilies
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveFamilies
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativePositiveFamilies
+
+@[expose] public section
 
 /-! Actual conjugate subgroups inside the original exceptional-fixed
 positive subgroup. The relative elements themselves are fixed, so this
 uses conjugation in the fixed group, including at m=0 before any derived
 or central quotient is taken. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourRelativePositiveSubgroups

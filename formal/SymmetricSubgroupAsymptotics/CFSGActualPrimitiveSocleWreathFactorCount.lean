@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.CFSGWeakTransitiveGeneratorBound
 binary local-quotient exponent and genuine transitive top rank. Numerical
 absorption into a two-scale recurrence is a separate analytic step. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGActualPrimitiveSocleWreathFactorCount
 open PrimitiveSocleRawStructure
@@ -37,6 +40,6 @@ theorem exists_uniform_envelope (hCFSG : CFSG.CFSGClassification) :
         2^(Nat.log 2 (Nat.card (R ⧸ finiteGroupSocle R))+1) :=
       (Nat.lt_pow_succ_log_self (by decide : 1<2) _).le
     have hh := ActualPrimitiveSocleWreathWholeCount.card_family_le (Q := Q) (I := Fin t) D _ ha f hf
-    simpa only [Nat.card_fin] using hh
+    simpa only [Nat.card_fin] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGActualPrimitiveSocleWreathFactorCount

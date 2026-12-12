@@ -8,6 +8,7 @@ GL2-congruence orbit lies in the punctured annihilator. The arbitrary
 prime-field subspace J and SAME projected L remain literal. A small
 integer-power companion pays the four-element-field source index24. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinarySymmetricSquarePuncturedAnnihilatorIndex

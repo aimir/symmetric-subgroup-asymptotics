@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CharacterCollisionCount
-import SymmetricSubgroupAsymptotics.CharacterIndependentSelections
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CharacterCollisionCount
+public import SymmetricSubgroupAsymptotics.CharacterIndependentSelections
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # The fourth moment of original character occurrences
@@ -15,6 +19,7 @@ not assume that independently chosen coordinates already define a fusion.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 attribute [local instance] Fintype.ofFinite

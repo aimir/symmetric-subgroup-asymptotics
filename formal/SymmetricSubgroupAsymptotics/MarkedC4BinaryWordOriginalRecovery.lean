@@ -5,6 +5,7 @@ The target action is defined from the retained physical letters; its image
 is proved equal to the conjugate of the original subgroup by the stored
 original-label permutation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.BinaryWordOriginalRecovery

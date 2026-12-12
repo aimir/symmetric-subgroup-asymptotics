@@ -5,6 +5,7 @@ provides its own axis seed. Equal kernel cardinalities follow from the
 actual ambient conjugator; joint coordinate faithfulness then gives one
 normal generator of the SAME original normal subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimeTwoKernelOrbitNormalGeneration

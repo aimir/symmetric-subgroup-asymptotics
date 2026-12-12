@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
 triality coset. The same original action restricted to the literal
 generated normalizer therefore has degree at least64. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityBinaryRegularModuleIndex
@@ -30,6 +31,10 @@ theorem degree_of_central_motion (q : CFSG.PrimePower) (hq : q.order=2)
       _ ≤ _ := Nat.card_le_card_of_injective Subtype.val Subtype.val_injective
   exact (carrier_index_lower q hq M hM).trans hi
 
+-- Lean 4.35: the search for `One` on the original model times out; take it from its group structure.
+local instance originalOne (q : CFSG.PrimePower) : One (CFSG.Models.TrialityD4 q) :=
+  (inferInstance : Group (CFSG.Models.TrialityD4 q)).toDivInvMonoid.toMonoid.toMulOneClass.toOne
+
 theorem typeTriality_binary_regular_le_proper_index (q : CFSG.PrimePower) (hq : q.order=2)
     [IsSimpleGroup (CFSG.Models.TrialityD4 q)]
     (H : Subgroup (CFSG.Models.TrialityD4 q)) (hH : H≠⊤) : 64 ≤ H.index := by
@@ -49,6 +54,6 @@ theorem typeTriality_binary_regular_le_proper_index (q : CFSG.PrimePower) (hq : 
   letI : MulAction (carrier q) (CFSG.Models.TrialityD4 q ⧸ H) :=
     MulAction.compHom _ (originalHom q)
   have hd := degree_of_central_motion q hq x hx
-  simpa only [Subgroup.index_eq_card] using hd
+  simpa only [Subgroup.index_eq_card] using! hd
 
 end SymmetricSubgroupAsymptotics.CFSGTrialityBinaryRegularModuleIndex

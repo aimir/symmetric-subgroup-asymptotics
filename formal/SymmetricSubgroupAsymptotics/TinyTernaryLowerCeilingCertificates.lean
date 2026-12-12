@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
-import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
-import Mathlib.Tactic.IntervalCases
+module
+
+public import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+public import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
+public import Mathlib.Tactic.IntervalCases
+
+@[expose] public section
 
 /-! The actual dominant-ternary three/six-point shapes in dimensions
 one through three. The dimension-two six-point case is excluded here:
 it is paid by the checked actual shared-head theorem, not this coarse
 single-divisor cost. Five small scalar squares remain. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TinyTernaryLowerCeilingCertificates
 

@@ -6,6 +6,7 @@ field/rank envelope pays its scaled class equation, apart from the
 literal rank-three three-field seed, which uses the punctured index81.
 There are no group/class-count assumptions in these integer lemmas. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.OrthogonalBOddScaledClassEnvelope
 

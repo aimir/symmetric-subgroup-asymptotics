@@ -9,6 +9,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveSmallExceptionalSocleFactors
 composition correspondence and original simple-index bound. The single
 residual arithmetic pair is excluded by its actual twelve-point action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure
@@ -16,7 +17,7 @@ namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure
 private theorem two_pow_le_cube_of_log {q ell : ℕ} (hell : 0<ell)
     (hq : (q : ℝ)≤3*Real.logb 2 ell) : 2^q≤ell^3 := by
   have hq' : (q : ℝ)≤Real.logb 2 ((ell : ℝ)^3) := by
-    simpa only [Real.logb_pow] using hq
+    simpa only [Real.logb_pow] using! hq
   have hp := (Real.le_logb_iff_rpow_le (by norm_num : (1 : ℝ)<2)
     (pow_pos (by exact_mod_cast hell) 3)).mp hq'
   rw [Real.rpow_natCast] at hp
@@ -53,11 +54,11 @@ theorem NonaffineData.oneFactor_sixTwelve_quotient_orderBound
   have hp := two_pow_le_cube_of_log (by omega) hlog
   have hr := primitiveComposition_twoAction_sixTwelve_receipt M.row T.row
     (Nat.card (G⧸finiteGroupSocle G)) Nat.card_pos hq hkind
-    (by simpa only [M.degree_eq] using hn)
+    (by simpa only [M.degree_eq] using! hn)
     (by rwa [ht]) (by rwa [ht,M.degree_eq])
     (by rw [←T.card_eq_row,←M.card_eq_row]; exact hfactor)
     (by rw [M.degree_eq,←T.card_eq_row]; exact hdiv)
-    (by simpa only [ht] using hp)
+    (by simpa only [ht] using! hp)
   rcases hr with hb|⟨h12,h1320⟩
   · exact hb
   · letI : FaithfulSMul D.Simple (D.Simple⧸H) :=

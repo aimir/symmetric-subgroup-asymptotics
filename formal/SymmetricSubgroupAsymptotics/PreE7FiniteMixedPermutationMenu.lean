@@ -13,6 +13,9 @@ separate structural obligation.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical BigOperators
 
@@ -68,7 +71,7 @@ theorem subgroup_tuple (J : Subgroup (Equiv.Perm (Fin 16))) (H : Subgroup J) :
   refine ⟨fun j => (x j : J), ?_⟩
   have h := GeneratedLiteralImage.range_eq H.subtype x (fun j => (x j : J))
     (Equiv.refl _) hx (fun _ => rfl)
-  simpa using h.symm
+  simpa using! h.symm
 
 theorem literal_card_le (J : Subgroup (Equiv.Perm (Fin 16))) :
     Nat.card J ≤ 2 ^ 64 := by

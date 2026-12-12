@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalWeyl
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRootAdditive
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalWeyl
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRootAdditive
+
+@[expose] public section
 
 /-! Exact integer-cast transport of a rational Weyl/root commutator
 coefficient. This retains the canonical unit inverse and works in every

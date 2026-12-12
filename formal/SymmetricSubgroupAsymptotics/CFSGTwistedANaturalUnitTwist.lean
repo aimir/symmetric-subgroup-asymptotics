@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalDiagramScalars
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalDiagramScalars
+
+@[expose] public section
 
 /-! Inverse-transpose and the literal signed diagram/field twist on
 natural matrix units. The covariance identity relates actual matrix

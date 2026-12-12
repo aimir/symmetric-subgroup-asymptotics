@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalMatrices
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalMatrices
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! Literal three-dimensional unitary-unipotent array algebra. These are
 symbolic field identities, not a group census or a unitary recognition

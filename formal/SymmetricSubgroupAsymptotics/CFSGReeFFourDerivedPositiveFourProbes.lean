@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOuterSaving
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedRootWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOuterSaving
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedRootWords
+
+@[expose] public section
 
 /-! Four literal derived-positive probes used by the fixed selected entry
 constraints: x, yxy^-1, y², wm*x*wm^-1. This proves ONLY membership and
 root-list binding, not a generation or common-centralizer assertion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourDerivedPositiveFourProbes
@@ -27,7 +32,7 @@ private theorem middle_positive (m : ℕ) : fourCycle m∈fixedPositive m :=
 private theorem normal_conjugate {G : Type*} [Group G] (N : Subgroup G) [N.Normal]
     (a g : G) (hg : g∈N) : a*g*a⁻¹∈N := by
   have h := (inferInstance : N.Normal).conj_mem' g hg a⁻¹
-  simpa only [inv_inv] using h
+  simpa only [inv_inv] using! h
 
 def probes (m : ℕ) : Fin 4 → originalModelFixed m :=
   ![outerInvolution m,

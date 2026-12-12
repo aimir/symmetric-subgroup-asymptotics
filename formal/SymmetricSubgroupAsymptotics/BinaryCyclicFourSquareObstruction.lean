@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryMixtureCyclicFour
-import SymmetricSubgroupAsymptotics.AllLifts
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryMixtureCyclicFour
+public import SymmetricSubgroupAsymptotics.AllLifts
+
+@[expose] public section
 
 /-! The original square obstruction for C4^a × C2^r.
 For each actual mod-two image U, squares identify U with its image in
@@ -7,6 +11,7 @@ the doubled C4 kernel coordinates. The remaining binary coordinates do
 not contribute squares. The resulting fixed-image count is exact.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

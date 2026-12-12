@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialRootAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialRootAction
+
+@[expose] public section
 
 /-! Exact root and diagonal transport for matrix units. This version
 uses no special-linear recognition and hence applies directly to the
@@ -35,7 +39,7 @@ theorem monomial_conjugation (W : (Matrix I I K)ˣ) (σ : Equiv.Perm I)
     rw [hW]
     exact monomial_mul_transvection σ d i j a hd
   have hc := congrArg (fun X : (Matrix I I K)ˣ => X * W⁻¹) hm
-  simpa only [mul_assoc, mul_inv_cancel, mul_one] using hc
+  simpa only [mul_assoc, mul_inv_cancel, mul_one] using! hc
 
 theorem monomial_conjugation_diagonal (W : (Matrix I I K)ˣ) (σ : Equiv.Perm I)
     (d D : I → K) (hW : (W : Matrix I I K) = monomial σ d) :
@@ -67,6 +71,6 @@ theorem full_root_transfer (H : Subgroup ((Matrix I I K)ˣ))
   have he : d (σ.symm i) * a / d (σ.symm j) = b := by
     dsimp [a]
     field_simp [hd (σ.symm i), hd (σ.symm j)]
-  simpa only [he] using hm
+  simpa only [he] using! hm
 
 end SymmetricSubgroupAsymptotics.CFSGMonomialUnitRootAction

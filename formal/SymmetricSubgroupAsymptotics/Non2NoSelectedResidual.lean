@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.RepeatedMarkerZeroDefect
-import SymmetricSubgroupAsymptotics.TerminalContraction
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedMarkerZeroDefect
+public import SymmetricSubgroupAsymptotics.TerminalContraction
+
+@[expose] public section
 
 /-!
 # The no-selected marker-free residual is binary
@@ -15,6 +19,7 @@ the final O02 atoms into this state remains a separate ownership theorem.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

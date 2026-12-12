@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.BinaryPackedMatrix
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPackedMatrix
+
+@[expose] public section
 
 /-! Width control for the compact row representation.  Matrix decoding is
 injective on bounded rows, and every xor multiplication retains the right
 factor's width.  No concrete matrix or finite group is used here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.BinaryPackedMatrixBoundedRows
 open BinaryPackedMatrix

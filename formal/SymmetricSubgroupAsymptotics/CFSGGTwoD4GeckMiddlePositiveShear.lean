@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGCubicCurveTranslationLinear
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleCurveTranslation
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointProjection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCubicCurveTranslationLinear
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleCurveTranslation
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointProjection
+
+@[expose] public section
 
 /-! Actual positive short-root conjugation on the same fixed middle
 radical. Its full four-coordinate action is obtained from the proved
 cubic word translations and scalar spanning. The endpoint action in
 characteristic three is a literal shear, without group recognition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddlePositiveShear
@@ -60,10 +65,10 @@ private theorem matrix_curve (K : Type) [Field K] (a t : K) :
   have hg := shortOrbit_preserving K a
   have h := congrArg (fun z : Raw K => firstLayer middleWeight z)
     (shortOrbit_conjugates_curve K a 1 t)
-  dsimp only at h
+  dsimp -failIfUnchanged only at h
   rw [firstLayer_conjugate K middleWeight _ _ hg ((preservingUnits middleWeight).inv_mem hg),
     curveWord_firstLayer,curveWord_firstLayer] at h
-  simpa only [one_smul] using h
+  simpa only [one_smul] using! h
 
 theorem shortOrbit_matrix_action (K : Type) [Field K] [Finite K]
     (hcard : 4 ≤ Nat.card K) (a : K) (c : Fin 4 → K) :

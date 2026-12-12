@@ -1,10 +1,14 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierDerivedMasters16
-import SymmetricSubgroupAsymptotics.BinaryCarrierAxisCapacity
-import SymmetricSubgroupAsymptotics.BinaryCarrierRank16T1082
-import SymmetricSubgroupAsymptotics.BinaryCarrierRank16T1083
-import SymmetricSubgroupAsymptotics.BinaryCarrierRank16T1084
-import SymmetricSubgroupAsymptotics.BinaryCarrierRank16T1332
-import SymmetricSubgroupAsymptotics.BinaryCarrierRank16T1547
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDerivedMasters16
+public import SymmetricSubgroupAsymptotics.BinaryCarrierAxisCapacity
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRank16T1082
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRank16T1083
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRank16T1084
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRank16T1332
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRank16T1547
+
+@[expose] public section
 
 /-! Uniform bounds on both actual heads for every original normal axis
 of the five literal degree-sixteen master closures. The centralizer
@@ -12,6 +16,7 @@ certificates bound the complete derived-normal maximum, and the checked
 evaluation-kernel identities control each original relative radical.
 No normal-profile list, axis selection or coverage premise is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

@@ -7,6 +7,7 @@ Grouping the weights at each label retains the entire weighted multiset,
 including repeated blocks. This is the elementary counting interface for
 actual prime-power decomposition labels. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -56,6 +57,6 @@ theorem partsAt_injective {B C : Multiset (α × ℕ)}
   apply Multiset.ext.mpr
   rintro ⟨a, n⟩
   have hc := congrArg (fun s : Multiset ℕ => s.count n) (h a)
-  simpa only [count_partsAt] using hc
+  simpa only [count_partsAt] using! hc
 
 end SymmetricSubgroupAsymptotics.WeightedMultisetPartitionExpansion

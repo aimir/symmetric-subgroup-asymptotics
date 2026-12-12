@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.CentralExtensionScalarPairingIndex
 a subgroup with zero quotient layer and missing the central one is
 trivial. The central preimage is the same subgroup throughout. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryCentralExtensionZeroLayer

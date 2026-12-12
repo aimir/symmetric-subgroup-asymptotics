@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinarySelectedCatalogueModels16
-import SymmetricSubgroupAsymptotics.BinaryPairKernelCard
-import SymmetricSubgroupAsymptotics.BinaryCarrierExactOrders16
+module
+
+public import SymmetricSubgroupAsymptotics.BinarySelectedCatalogueModels16
+public import SymmetricSubgroupAsymptotics.BinaryPairKernelCard
+public import SymmetricSubgroupAsymptotics.BinaryCarrierExactOrders16
+
+@[expose] public section
 
 /-!
 # The selected 16T1332 split model
@@ -11,6 +15,7 @@ proved exact original order then identifies the whole correlated kernel.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 noncomputable section
 
@@ -42,22 +47,22 @@ def frame : Fin 8 × ZMod 2 ≃ Fin 16 where
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-private def top0 : Equiv.Perm (Fin 8) := 1
-private def top1 : Equiv.Perm (Fin 8) := 1
+def top0 : Equiv.Perm (Fin 8) := 1
+def top1 : Equiv.Perm (Fin 8) := 1
 
-private def top2 : Equiv.Perm (Fin 8) where
+def top2 : Equiv.Perm (Fin 8) where
   toFun x := (#[3,2,1,0,7,6,5,4] : Array (Fin 8))[x.val]!
   invFun x := (#[3,2,1,0,7,6,5,4] : Array (Fin 8))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-private def top3 : Equiv.Perm (Fin 8) where
+def top3 : Equiv.Perm (Fin 8) where
   toFun x := (#[3,2,1,0,4,5,6,7] : Array (Fin 8))[x.val]!
   invFun x := (#[3,2,1,0,4,5,6,7] : Array (Fin 8))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-private def top4 : Equiv.Perm (Fin 8) where
+def top4 : Equiv.Perm (Fin 8) where
   toFun x := (#[6,5,4,7,1,2,3,0] : Array (Fin 8))[x.val]!
   invFun x := (#[7,4,5,6,2,1,0,3] : Array (Fin 8))[x.val]!
   left_inv := by decide +kernel
@@ -67,7 +72,7 @@ def tops (j : Fin 5) : Equiv.Perm (Fin 8) :=
   if j.val<2 then (if j.val<1 then top0 else top1)
   else if j.val<3 then top2 else if j.val<4 then top3 else top4
 
-private theorem preserves : ∀ j,
+theorem preserves : ∀ j,
     BinaryPairFrame.Preserves frame (BinaryActionData16.node1332Generators j)
       (tops j) := by
   unfold BinaryPairFrame.Preserves

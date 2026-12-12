@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOppositeProjection
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStandardCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOppositeProjection
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStandardCoordinates
+
+@[expose] public section
 
 /-! Literal opposite coordinate space and the two maximal coordinate halves.
 The opposite is obtained by an actual linear reversal, and its dimension,
 isotropy and disjointness are checked from the coordinate support. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
@@ -33,7 +38,7 @@ theorem unitaryOppositeSingularSpace_mem_iff (q : CFSG.PrimePower) (r : ℕ)
   · intro hx
     refine ⟨unitaryCoordinateReversal q r x, ?_, ?_⟩
     · intro i hi
-      exact hx i.rev (by simpa only [Fin.rev_rev] using hi)
+      exact hx i.rev (by simpa only [Fin.rev_rev] using! hi)
     · exact (unitaryCoordinateReversal q r).apply_symm_apply x
 
 theorem unitaryOppositeProjection_mem (q : CFSG.PrimePower) (r : ℕ)

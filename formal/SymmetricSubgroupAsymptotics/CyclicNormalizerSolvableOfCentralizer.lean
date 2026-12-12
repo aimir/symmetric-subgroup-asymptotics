@@ -1,24 +1,29 @@
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.GroupTheory.Solvable
+module
+
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.GroupTheory.Solvable
+
+@[expose] public section
 
 /-! The actual normalizer of a cyclic subgroup is solvable whenever its
 actual centralizer is solvable. The quotient embeds in the commutative
 automorphism group of the SAME cyclic subgroup. No odd-order theorem is
 assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CyclicNormalizerSolvableOfCentralizer
 
 theorem isSolvable {G : Type*} [Group G] (P : Subgroup G) [IsCyclic P]
-    (hC : IsSolvable (Subgroup.centralizer (P : Set G))) :
-    IsSolvable (Subgroup.normalizer (P : Set G)) := by
+    (hC : Group.IsSolvable (Subgroup.centralizer (P : Set G))) :
+    Group.IsSolvable (Subgroup.normalizer (P : Set G)) := by
   let C := Subgroup.centralizer (P : Set G)
   let k := P.normalizerMonoidHom
   let a := IsCyclic.mulAutMulEquiv P
-  letI : IsSolvable (MulAut P) :=
+  letI : Group.IsSolvable (MulAut P) :=
     solvable_of_solvable_injective (f:=a.toMonoidHom) a.injective
-  letI : IsSolvable C := hC
+  letI : Group.IsSolvable C := hC
   let f : k.ker →* C := {
     toFun := fun x => ⟨x.val.val,by
       have hx := x.property
@@ -34,7 +39,7 @@ theorem isSolvable {G : Type*} [Group G] (P : Subgroup G) [IsCyclic P]
     intro x y h
     have he : x.val.val=y.val.val := congrArg (fun z : C => z.val) h
     exact Subtype.ext (Subtype.ext he)
-  letI : IsSolvable k.ker := solvable_of_solvable_injective (f:=f) hf
+  letI : Group.IsSolvable k.ker := solvable_of_solvable_injective (f:=f) hf
   exact solvable_of_ker_le_range k.ker.subtype k (by
     rw [Subgroup.range_subtype])
 

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGIncidenceStarReconstruction
-import Mathlib.GroupTheory.Perm.Basic
-import Mathlib.Algebra.Group.Subgroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIncidenceStarReconstruction
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.Algebra.Group.Subgroup.Basic
+
+@[expose] public section
 
 /-! The reconstructed point permutation is unique and therefore respects
 composition. This constructs the actual action homomorphism, rather than
 independently choosing incoherent point maps for each automorphism. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGIncidenceStarReconstruction
 variable {P L : Type*} (rel : L → L → Prop)
@@ -19,7 +24,7 @@ def relationAut : Subgroup (Equiv.Perm L) where
   inv_mem' := by
     intro f hf x y
     have h := hf (f.symm x) (f.symm y)
-    simpa only [f.apply_symm_apply] using h.symm
+    simpa only [f.apply_symm_apply] using! h.symm
 
 variable {rel} (G : Geometry (P:=P) rel)
 

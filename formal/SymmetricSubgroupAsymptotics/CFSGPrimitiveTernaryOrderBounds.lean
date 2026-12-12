@@ -10,6 +10,9 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineHeadOrderBudget
 Nonaffine heads are charged only to the actual full-socle quotient. Affine
 bounds use the literal translation dimension and faithful linear divisor. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics

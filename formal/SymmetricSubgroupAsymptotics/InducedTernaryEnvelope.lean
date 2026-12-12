@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.InducedCoprimeHead
+module
+
+public import SymmetricSubgroupAsymptotics.InducedCoprimeHead
+
+@[expose] public section
 
 /-! The full general ternary envelope for an actual induced submodule.
 The Gaussian branch uses the explicit published prime-power input;

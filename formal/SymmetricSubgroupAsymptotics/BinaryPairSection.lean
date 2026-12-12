@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryPairFrames
-import SymmetricSubgroupAsymptotics.BinaryPairRepresentation
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairFrames
+public import SymmetricSubgroupAsymptotics.BinaryPairRepresentation
+
+@[expose] public section
 
 /-! The exact section attached to an original physical pair frame and
 an original normal subgroup. Its chart, kernel, acting quotient and

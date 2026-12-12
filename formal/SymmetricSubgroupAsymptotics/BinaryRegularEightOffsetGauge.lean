@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.BinaryRegularEightSquareCarry
 K46 kernel. Every24-bit assignment satisfying the same square and derived
 carry constraints has an actual physical orientation gauge modulo K46. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 2000000
 noncomputable section

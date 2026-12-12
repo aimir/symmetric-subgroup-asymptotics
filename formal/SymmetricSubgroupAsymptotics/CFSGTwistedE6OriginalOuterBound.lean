@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckTorusStabilizer
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalPairAlignment
-import SymmetricSubgroupAsymptotics.CFSGOuterAlignedIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckTorusStabilizer
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalPairAlignment
+public import SymmetricSubgroupAsymptotics.CFSGOuterAlignedIndex
+
+@[expose] public section
 
 /-! Actual original twisted E6 outer automorphisms are bounded by the
 compatible Cartan scalar index and one extension-field automorphism.
 All original automorphisms are aligned only by inner automorphisms. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedE6OriginalOuterBound

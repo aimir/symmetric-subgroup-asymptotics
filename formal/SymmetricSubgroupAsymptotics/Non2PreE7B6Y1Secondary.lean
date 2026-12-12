@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7B6Y1Menu
-import SymmetricSubgroupAsymptotics.GrowingQuotientSecondaryForwardEstimate
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7B6Y1Menu
+public import SymmetricSubgroupAsymptotics.GrowingQuotientSecondaryForwardEstimate
+
+@[expose] public section
 
 /-!
 # Complete fixed-width B6 and Y1 secondary estimates
@@ -10,6 +14,7 @@ bound on the action-dependent certificate constants is assumed.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -47,7 +52,7 @@ noncomputable def preE7B6Secondary_exponentialForwardEstimate
     (preE7B6MenuMass lit)
     (Filter.Eventually.of_forall (fun _ => le_rfl))
   let Ehot := (preE7B6MenuExceptionalBound lit hcoarse).toForwardEstimate
-  simpa only [growingQuotientSecondaryError, coldError] using
+  simpa only [growingQuotientSecondaryError, coldError] using!
     OrdinaryFrontierClosure.ExponentialForwardEstimate.add Ecold Ehot
 
 /-- The complete Y1 cold-plus-hot contribution is exponentially
@@ -80,7 +85,7 @@ noncomputable def preE7Y1Secondary_exponentialForwardEstimate
     (preE7Y1MenuMass lit)
     (Filter.Eventually.of_forall (fun _ => le_rfl))
   let Ehot := (preE7Y1MenuExceptionalBound lit hcoarse).toForwardEstimate
-  simpa only [growingQuotientSecondaryError, coldError] using
+  simpa only [growingQuotientSecondaryError, coldError] using!
     OrdinaryFrontierClosure.ExponentialForwardEstimate.add Ecold Ehot
 
 end Non2UnipotentPrefixFiniteMenu

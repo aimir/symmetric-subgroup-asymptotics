@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.CFSGPrimitiveAffineTernaryTailPilot
 Only composite degrees34..1023 are tested: at most32 by10 parameter
 choices, independent of any group or subgroup census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 namespace SymmetricSubgroupAsymptotics.CFSGPrimitiveAffineTernaryTailNumerics
 
 private theorem bounded_receipt : ∀ p : Fin 32, ∀ d : Fin 10,

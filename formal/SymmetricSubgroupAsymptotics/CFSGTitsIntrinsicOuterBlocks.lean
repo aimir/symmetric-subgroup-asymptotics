@@ -1,16 +1,21 @@
-import SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicFirstLayer
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleTailBracketRootData
-import SymmetricSubgroupAsymptotics.CFSGReeFFourInnerBracketOriginalBlocks
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOuterSaving
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateFunctionalRootLeading
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootGenerators
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootStarInjection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicFirstLayer
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleTailBracketRootData
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourInnerBracketOriginalBlocks
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOuterSaving
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateFunctionalRootLeading
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootGenerators
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootStarInjection
+
+@[expose] public section
 
 /-! The WHOLE C/D/E fixed blocks lie in the SAME intrinsic radical R.
 Ambient E6 factors are used only for positive/strict matrix support;
 their individual fixedness or derived membership is not asserted.
 Derived membership comes from conjugating the actual outer involution. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix
@@ -56,7 +61,6 @@ private theorem block_roots (K : Type) [Field K] [CharP K 2] (b : Fin 3) :
     outerBlock K b=rootUnit K (outerRoot b 0)*rootUnit K (outerRoot b 1)*
       rootUnit K (outerRoot b 2) := by
   rw [outerBlock_eq]
-  rfl
 
 private theorem block_positive (K : Type) [Field K] [CharP K 2] (b : Fin 3) :
     outerBlock K b∈Positive K := by

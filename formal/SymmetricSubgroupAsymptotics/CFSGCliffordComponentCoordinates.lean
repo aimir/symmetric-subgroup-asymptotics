@@ -7,6 +7,8 @@ of the ambient permutation preserves the zero kernel of every coordinate,
 as required by the literal block-order-divisor theorem. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra
 

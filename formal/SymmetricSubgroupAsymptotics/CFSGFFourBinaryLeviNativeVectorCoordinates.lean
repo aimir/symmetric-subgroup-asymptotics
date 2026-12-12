@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryPointTailAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryPointTailAction
+
+@[expose] public section
 
 /-! The native C3 vector coordinates used by the actual F4 centre chart.
 The checked coordinate equivalence is (u,v) ↦ (v,-u), so the positive
 native simple parameters, rather than the negative ones, give the
 required short shears and the Y-axis long transvection in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

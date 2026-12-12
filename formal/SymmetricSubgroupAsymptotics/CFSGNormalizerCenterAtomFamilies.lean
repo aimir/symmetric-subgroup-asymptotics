@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGNormalizerCenterAtomCount
-import Mathlib.GroupTheory.Sylow
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormalizerCenterAtomCount
+public import Mathlib.GroupTheory.Sylow
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! An automorphism image of a fixed intrinsic Sylow-centre atom
 can be aligned to an atom of the same fixed Sylow by one actual inner
 conjugator. Thus its inner-conjugacy family has at most as many
 automorphism images as there are actual local atoms. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormalizerCenterAtoms
 variable {G : Type*} [Group G]

@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateFunctionalFlagIntersection
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNegativeRootContainment
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWeylAction
-import SymmetricSubgroupAsymptotics.CFSGNonpositiveCoordinateCone
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLatticeWord
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateFunctionalFlagIntersection
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNegativeRootContainment
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWeylAction
+public import SymmetricSubgroupAsymptotics.CFSGNonpositiveCoordinateCone
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLatticeWord
+
+@[expose] public section
 
 /-! A zero-functional positive root has nonpositive word image whenever
 its supported simple columns do. Thus the opposite weak flag recognizes
 a subgroup of the literal word-inversion group, without a root census
 or a selected-root sign convention. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

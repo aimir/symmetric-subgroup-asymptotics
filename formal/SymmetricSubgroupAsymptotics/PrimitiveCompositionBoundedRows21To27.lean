@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.PrimitiveCompositionBoundedRow
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveCompositionBoundedRow
+
+@[expose] public section
 
 /-! Generated bounded primitive receipt, degrees 21--27.
 
@@ -8,6 +12,7 @@ Lean checks every exact 3-adic valuation and every applicable integer bound.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 namespace SymmetricSubgroupAsymptotics
 

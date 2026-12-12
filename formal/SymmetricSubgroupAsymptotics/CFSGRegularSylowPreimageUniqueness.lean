@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGRegularElementSylowPreimage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGRegularElementSylowPreimage
+
+@[expose] public section
 
 /-! A regular ambient Sylow witness controls every p-subgroup containing
 it. In particular an automorphism fixing that witness preserves the whole
 injective Sylow preimage, without any selected-generator description. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Pointwise
@@ -21,7 +26,7 @@ theorem p_subgroup_le_preimage_of_regular_mem (P : Sylow p H) (f : G→*H)
   obtain ⟨g,hg⟩ := MulAction.exists_smul_eq H P S
   have he : (P : Subgroup H).map (MulAut.conj g).toMonoidHom=(S : Subgroup H) := by
     have hh := congrArg (fun T : Sylow p H=>(T : Subgroup H)) hg
-    simpa only [Sylow.smul_def,Sylow.pointwise_smul_def,Subgroup.pointwise_smul_def] using hh
+    simpa only [Sylow.smul_def,Sylow.pointwise_smul_def,Subgroup.pointwise_smul_def] using! hh
   have hrS : f r∈(S : Subgroup H) := hQS ⟨r,hrQ,rfl⟩
   rw [←he] at hrS
   obtain ⟨x,hx,hxr⟩ := hrS
@@ -50,7 +55,7 @@ theorem sylow_eq_preimage_of_regular_mem (P : Sylow p H) (f : G→*H)
   let R := preimageSylow P f hf r hrP hreg
   have hQR : (Q : Subgroup G)≤(R : Subgroup G) :=
     p_subgroup_le_preimage_of_regular_mem P f r hreg Q Q.isPGroup' hrQ
-  exact (Q.is_maximal' R.isPGroup' hQR).symm
+  exact (Q.maximal_isPGroup.eq_of_ge R.isPGroup' hQR).symm
 
 theorem automorphism_preserves_regular_preimage (P : Sylow p H) (f : G→*H)
     (hf : Function.Injective f) (r : G) (hrP : f r∈(P : Subgroup H))

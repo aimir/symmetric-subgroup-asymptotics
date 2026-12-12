@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.BinaryPlaneAlternatingNormalKlein
 /-! The normal characteristic complement as a literal R→C homomorphism,
 with its exact block map and actual odd-kernel centralization. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneAlternatingNormalRegularHom

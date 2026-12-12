@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDForkNodeTori
-import SymmetricSubgroupAsymptotics.CFSGCommutingPairedWord
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDForkNodeTori
+public import SymmetricSubgroupAsymptotics.CFSGCommutingPairedWord
+
+@[expose] public section
 
 /-! Paired node tori from paired root lines. This is generic field and
 subgroup algebra: no original Serre source or extension-field carrier
 is unfolded in the four-word rearrangement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDCommutingNodeTori
@@ -38,6 +43,6 @@ theorem nodeTorus_pair_mem (K : Type) [Field K] (n : ℕ)
       rootElement K (n + 2) true j (σ (-(c : K))) = _
     simp only [map_sub, map_one, map_inv₀, map_neg]
     rfl
-  simpa only [ha, hb] using hw
+  simpa only [ha, hb] using! hw
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDCommutingNodeTori

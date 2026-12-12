@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSuzukiCoordinates
-import SymmetricSubgroupAsymptotics.CFSGReeFFourSimpleBlockPeelingGeneration
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalRootIntersections
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterTorusAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSuzukiCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourSimpleBlockPeelingGeneration
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalRootIntersections
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterTorusAction
+
+@[expose] public section
 
 /-! Literal coordinate equivalences for the intrinsic positive blocks
 in the SAME original Ree quotient. The projection is proved injective
@@ -9,6 +13,7 @@ only on the positive subgroup; that suffices for both root coordinates.
 The middle target is the actual Suzuki unipotent group, not its whole
 rank-one ambient group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalRootCoordinates

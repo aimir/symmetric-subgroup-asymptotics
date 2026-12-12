@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCoxeterAction
-import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialMatrices
-import Mathlib.Logic.Equiv.Fin.Rotate
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCoxeterAction
+public import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialMatrices
+public import Mathlib.Logic.Equiv.Fin.Rotate
+
+@[expose] public section
 
 /-! The actual Coxeter word as a signed monomial matrix. The point
 permutation is a literal cycle through the positive then negative coordinates.

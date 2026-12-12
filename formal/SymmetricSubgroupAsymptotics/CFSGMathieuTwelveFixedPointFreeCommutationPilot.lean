@@ -6,6 +6,7 @@ All actual chart values are original M12 completion words. The variable
 whitelist is a diagnostic input, not an assumed bound or membership converse.
 No original centralizer capacity follows until all960 witnesses are checked. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwelveFixedPointFreeCommutationPilot

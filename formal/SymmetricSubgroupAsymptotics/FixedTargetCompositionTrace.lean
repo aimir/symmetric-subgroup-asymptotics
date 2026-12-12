@@ -26,7 +26,7 @@ structure FixedTargetCompositionTrace
     actualChiefSeriesAbelianLength chief
   nonabelianCount_eq : nonabelianCount =
     actualChiefSeriesNonabelianCount chief
-  solvable_of_nonabelianCount_eq_zero : nonabelianCount = 0 → IsSolvable G
+  solvable_of_nonabelianCount_eq_zero : nonabelianCount = 0 → Group.IsSolvable G
 
 namespace FixedTargetCompositionTrace
 
@@ -89,8 +89,8 @@ private theorem firstChief_minimal
   refine ⟨hne, ?_⟩
   intro K hK hKE
   have h := s.chief i0 K hK (by rw [hlow]; exact bot_le)
-    (by simpa [hE] using hKE)
-  simpa [hlow, hE] using h
+    (by simpa [hE] using! hKE)
+  simpa [hlow, hE] using! h
 
 /-- Every finite target has an envelope whose exponent is traced exactly to
 one actual chief series. -/
@@ -148,12 +148,12 @@ theorem nonempty (G : Type) [Group G] [Finite G] :
           · rw [hcn, chiefNonabelianIndicator]
             simp only [if_pos hcomm, zero_add, Q.nonabelianCount_eq]
           · intro hzero
-            letI : IsSolvable E := isSolvable_of_comm
+            letI : Group.IsSolvable E := Group.isSolvable_of_comm
               (fun a b => hcomm.is_comm.comm a b)
-            letI : IsSolvable (G₀ ⧸ E) :=
+            letI : Group.IsSolvable (G₀ ⧸ E) :=
               Q.solvable_of_nonabelianCount_eq_zero hzero
             apply solvable_of_ker_le_range E.subtype (QuotientGroup.mk' E)
-            simpa only [QuotientGroup.ker_mk', Subgroup.range_subtype] using
+            simpa only [QuotientGroup.ker_mk', Subgroup.range_subtype] using!
               (le_refl E)
         · let C := semisimpleNormalChart_of_nonabelian_minimal
             E hfirst.2 hcomm
@@ -195,11 +195,11 @@ theorem totalCharge_le_some_compositionLength
     ∃ t : SubnormalCompositionSeries G,
       T.envelope.abelianLength + T.nonabelianCount ≤ t.chain.length := by
   obtain ⟨t, ht⟩ := actualChiefTotalCharge_le_some_compositionLength T.chief
-  exact ⟨t, by simpa [T.abelianLength_eq, T.nonabelianCount_eq] using ht⟩
+  exact ⟨t, by simpa [T.abelianLength_eq, T.nonabelianCount_eq] using! ht⟩
 
 theorem one_le_nonabelianCount_of_not_solvable
     {G : Type} [Group G] [Finite G]
-    (T : FixedTargetCompositionTrace G) (h : ¬ IsSolvable G) :
+    (T : FixedTargetCompositionTrace G) (h : ¬ Group.IsSolvable G) :
     1 ≤ T.nonabelianCount := by
   by_contra hz
   apply h

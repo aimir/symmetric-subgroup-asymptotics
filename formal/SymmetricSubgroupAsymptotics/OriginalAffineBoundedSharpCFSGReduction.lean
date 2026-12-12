@@ -12,6 +12,7 @@ primitive sporadic failed action of degree at most10. The latter witness
 is not asserted to be a subquotient. No sharp/half/global Tracey/MN input,
 action catalogue, or local capacity certificate is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalAffineBoundedSharpCFSGReduction
 open OriginalAffineBlockCharacteristicHead TraceySharpHalfDegreeNumerics
@@ -34,7 +35,7 @@ theorem affine_fibre_cases (hsmall : n < 22) :
       Nat.card block.Fibre = 5 ∨ Nat.card block.Fibre = 7 ∨ Nat.card block.Fibre = 8 ∨
         Nat.card block.Fibre = 9 := by
   have hproduct : Nat.card block.Fibre*Nat.card block.Points = n := by
-    simpa only [Nat.card_fin] using block.degree_product
+    simpa only [Nat.card_fin] using! block.degree_product
   have hr2 := block.degrees_ge_two.1
   have ht2 := block.degrees_ge_two.2
   have hr10 : Nat.card block.Fibre ≤ 10 := by nlinarith only [hproduct,hr2,ht2,hsmall]
@@ -72,7 +73,7 @@ theorem genRank_le_sharpFloor_or_sixteen_or_sporadic_counterexample
   · exact Or.inl (OriginalAffineFiveSevenBoundedSharpStep.genRank_le_sharpFloor J block P (Or.inl h5) hsmall)
   · exact Or.inl (OriginalAffineFiveSevenBoundedSharpStep.genRank_le_sharpFloor J block P (Or.inr h7) hsmall)
   · have hproduct : 8*Nat.card block.Points = n := by
-      simpa only [h8,Nat.card_fin] using block.degree_product
+      simpa only [h8,Nat.card_fin] using! block.degree_product
     have ht := block.degrees_ge_two.2
     exact Or.inr (Or.inl (by omega))
   · rcases OriginalAffineNineBoundedSharpStep.genRank_le_sharpFloor_or_sporadic_counterexample

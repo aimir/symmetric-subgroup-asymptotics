@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOppositeNormalizerIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOppositeNormalizerIntersection
+
+@[expose] public section
 
 /-! The full opposite normalizer in the literal elementary group
 preserves every weak flag from a nonnegative simple-root functional.
@@ -6,6 +10,7 @@ The diagonal residual is retained: no equality with a generated torus
 or BN-pair is assumed. This extends the one-simple-root excluded-height
 argument to arbitrary supports, including folded orthogonal pairs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOppositeFunctionalFlag
@@ -44,7 +49,7 @@ theorem negative_le_functional_triangular (K : Type) [Field K]
       funext j
       cases j <;> rfl
     rw [he] at hmem
-    simpa only [neg_neg] using
+    simpa only [neg_neg] using!
       strict_le_reverse_triangular (fun j => -weight A hs hp b₀ f j) hmem
 
 theorem opposition_diagonal_functional_preserving (K : Type) [Field K]
@@ -62,7 +67,7 @@ theorem opposition_diagonal_functional_preserving (K : Type) [Field K]
     change CFSGNormTwoGeckLatticeDegree.latticeWeight A hs hp b₀ j =
       -CFSGNormTwoGeckLatticeDegree.latticeWeight A hs hp b₀ k at he
     have hh := congrArg f he
-    simpa only [height_latticeWeight, map_neg] using hh
+    simpa only [height_latticeWeight, map_neg] using! hh
   have hOi : Supported (weight A hs hp b₀ f) (fun z => -z)
       (↑((oppositionUnit A hs hp b₀ K)⁻¹) : Matrix _ _ K) := by
     rwa [opposition_inverse]

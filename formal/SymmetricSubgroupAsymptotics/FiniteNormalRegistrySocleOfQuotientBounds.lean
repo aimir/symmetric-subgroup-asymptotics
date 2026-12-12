@@ -14,6 +14,7 @@ certificate hypothesis. It preserves the registry's original state type.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -97,7 +98,7 @@ theorem relativeNormalSocleCarrier_eq_comap_socle
   have hN : N ≤ relativeNormalSocleCarrier N := le_sup_left
   have h := congrArg (Subgroup.comap (QuotientGroup.mk' N))
     (relativeNormalSocleCarrier_map_eq_socle N)
-  simpa only [QuotientGroup.comap_map_mk', sup_eq_right.mpr hN] using h
+  simpa only [QuotientGroup.comap_map_mk', sup_eq_right.mpr hN] using! h
 
 namespace FiniteRelativeSocleGeneratorData
 
@@ -141,7 +142,7 @@ noncomputable def ofQuotientSocleGeneratorBound
       Subgroup.normalClosure (Set.range x) ⊔ N =
           N ⊔ Subgroup.normalClosure (Set.range x) := sup_comm _ _
       _ = (finiteGroupSocle (G ⧸ N)).comap (QuotientGroup.mk' N) := by
-        simpa only [QuotientGroup.comap_map_mk'] using hcomap
+        simpa only [QuotientGroup.comap_map_mk'] using! hcomap
       _ = relativeNormalSocleCarrier N :=
         (relativeNormalSocleCarrier_eq_comap_socle N).symm
   exact

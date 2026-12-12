@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.Ly
 /-! ONE111/F5 row0 pilot. Ly word column order starts B,B,A: the B
 coordinate uses stages0→1; the A coordinate uses stages2→3. No period. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGLySelectedPrimeSixtySevenRowZeroPilot

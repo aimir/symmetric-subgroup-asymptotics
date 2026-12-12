@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialMatrices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialMatrices
+
+@[expose] public section
 
 /-! Inverse-transpose on actual matrix units, with a signed-monomial
 fixedness criterion. No isometry or group-recognition premise is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMatrixUnitInverseTranspose

@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.QuadraticExponentialPolynomialTail
 charges the whole component order, rather than using a conjugacy-class
 estimate. No group or action is part of this scalar statement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.UnitaryCoupledScaledOrderEnvelope
 

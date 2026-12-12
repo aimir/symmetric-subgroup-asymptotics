@@ -5,6 +5,7 @@ import Mathlib.Order.Antichain
 coefficient orbit contributes one antichain to a minimum-weight generating
 tuple. All cancellation is in the original module. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.LeadingTermMinimalGenerators

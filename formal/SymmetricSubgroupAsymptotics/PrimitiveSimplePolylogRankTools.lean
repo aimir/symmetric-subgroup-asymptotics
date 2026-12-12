@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.FiniteModelPrimitiveOrdinaryBudget
 the whole primitive socle then pays all factors without smaller-action
 induction. These are internal data consumers, not new endpoint callbacks. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSimplePolylogRankTools
 open PrimitiveSocleRawStructure
@@ -14,7 +15,7 @@ open PrimitiveSocleRawStructure
 private theorem log_ge_one (ell : ℕ) (hell : 2≤ell) : 1≤Real.logb 2 (ell : ℝ) := by
   have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ)<2)
     (by norm_num : (0 : ℝ)<2) (by exact_mod_cast hell : (2 : ℝ)≤ell)
-  simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ)<2)] using hh
+  simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ)<2)] using! hh
 
 theorem field_dimension_le_log (q : CFSG.PrimePower) (r ell : ℕ)
     (hfield : q.order^r≤ell) :
@@ -27,7 +28,7 @@ theorem field_dimension_le_log (q : CFSG.PrimePower) (r ell : ℕ)
   have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ)<2)
     (by positivity : (0 : ℝ)<(2 : ℝ)^(q.exponent*r))
     (by exact_mod_cast hp : (2 : ℝ)^(q.exponent*r)≤ell)
-  simpa only [Real.logb_pow,Real.logb_self_eq_one (by norm_num : (1 : ℝ)<2),mul_one] using hh
+  simpa only [Real.logb_pow,Real.logb_self_eq_one (by norm_num : (1 : ℝ)<2),mul_one] using! hh
 
 theorem rank_le_of_pair {T : Type} [Group T] [Finite T]
     (hp : CFSGGeneration.TwoGenerated T) (ell : ℕ) (hell : 2≤ell) :

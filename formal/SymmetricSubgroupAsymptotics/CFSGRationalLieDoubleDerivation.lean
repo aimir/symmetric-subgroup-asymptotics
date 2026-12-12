@@ -1,6 +1,11 @@
-import Mathlib.Algebra.Lie.Basic
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Algebra.Lie.Basic
+public import Mathlib.Algebra.Module.Torsion.Field
+public import Mathlib.Tactic.Module
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! Sparse double-derivation identities for rational source Lie
 algebras. In particular, two length-one strings through a common

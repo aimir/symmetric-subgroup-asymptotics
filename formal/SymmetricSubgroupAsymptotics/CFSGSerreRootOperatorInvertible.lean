@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreDividedPowerLocalFiniteness
-import SymmetricSubgroupAsymptotics.CFSGSerreLocallyUnipotent
-import SymmetricSubgroupAsymptotics.CFSGSerreRootDirection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreDividedPowerLocalFiniteness
+public import SymmetricSubgroupAsymptotics.CFSGSerreLocallyUnipotent
+public import SymmetricSubgroupAsymptotics.CFSGSerreRootDirection
+
+@[expose] public section
 
 /-! Every original four-term rootOperator is genuinely invertible. Its
 positive-degree part is pointwise locally nilpotent by the actual divided-

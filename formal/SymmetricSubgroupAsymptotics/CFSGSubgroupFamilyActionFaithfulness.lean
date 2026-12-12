@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyAction
-import SymmetricSubgroupAsymptotics.CFSGInnerActionFaithfulness
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyAction
+public import SymmetricSubgroupAsymptotics.CFSGInnerActionFaithfulness
+
+@[expose] public section
 
 /-! A subgroup of actual automorphisms containing all inner automorphisms
 acts faithfully on a stable injectively labelled proper subgroup family
 of a simple group. Full automorphism invariance is not required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyActionFaithfulness
 open CFSGSubgroupFamilyAction

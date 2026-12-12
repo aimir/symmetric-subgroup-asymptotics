@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryOriginalWeightedDirectEntry
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryOriginalWeightedDirectEntry
+
+@[expose] public section
 
 /-!
 # Normalizer-natural partial direct selections
@@ -16,6 +20,7 @@ fibre rather than imposed as a numerical assumption.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -76,28 +81,28 @@ theorem prefix_eq_two_mul (N : {N : Subgroup U // N.Normal}) :
 theorem prefix_lt (hh : 0 < h) (N : {N : Subgroup U // N.Normal}) :
     C.prefixDegree N < 2*h := by
   by_cases hN : C.Active N.1
-  · simpa only [prefixDegree, dif_pos hN] using (C.entry N hN).prefix_lt
+  · simpa only [prefixDegree, dif_pos hN] using! (C.entry N hN).prefix_lt
   · simp only [prefixDegree, dif_neg hN]
     omega
 
 theorem liftConstant_nonneg (N : {N : Subgroup U // N.Normal}) :
     0 ≤ C.liftConstant N := by
   by_cases hN : C.Active N.1
-  · simpa only [liftConstant, dif_pos hN] using (C.entry N hN).liftConstant_nonneg
+  · simpa only [liftConstant, dif_pos hN] using! (C.entry N hN).liftConstant_nonneg
   · simp only [liftConstant, dif_neg hN]
     exact le_rfl
 
 theorem gapParameter_pos (N : {N : Subgroup U // N.Normal}) :
     0 < C.gapParameter N := by
   by_cases hN : C.Active N.1
-  · simpa only [gapParameter, dif_pos hN] using (C.entry N hN).gapParameter_pos
+  · simpa only [gapParameter, dif_pos hN] using! (C.entry N hN).gapParameter_pos
   · simp only [gapParameter, dif_neg hN, zero_lt_one]
 
 theorem moment_le (N : {N : Subgroup U // N.Normal}) (b q : ℕ) :
     (∑ J : Subgroup (Equiv.Perm (Fin b)), C.momentWeight N J^q) ≤
       (subgroupCount (b+q*C.prefixDegree N) : ℝ) := by
   by_cases hN : C.Active N.1
-  · simpa only [momentWeight, prefixDegree, dif_pos hN] using
+  · simpa only [momentWeight, prefixDegree, dif_pos hN] using!
       (C.entry N hN).moment_le b q
   · cases q with
     | zero =>
@@ -119,7 +124,7 @@ theorem survivingEpiCount_eq_zero_of_inactive {b : ℕ}
   letI : IsEmpty F := ⟨fun β => hN (by
     have hactive := β.2
     simpa only [predicate, fusionFullGoursatEncode, fusionQuotientGraph_axis,
-      QuotientGroup.ker_mk'] using hactive)⟩
+      QuotientGroup.ker_mk'] using! hactive)⟩
   unfold fusionSurvivingEpiCount
   change (Nat.card F : ℝ) = 0
   rw [Nat.card_eq_zero.mpr (Or.inl inferInstance)]
@@ -132,7 +137,7 @@ theorem original_envelope {b : ℕ}
       fusionLocalFactor b h (C.prefixDegree N) (C.liftConstant N)
         (C.gapParameter N) * C.momentWeight N J := by
   by_cases hN : C.Active N.1
-  · simpa only [prefixDegree, liftConstant, gapParameter, momentWeight, dif_pos hN] using
+  · simpa only [prefixDegree, liftConstant, gapParameter, momentWeight, dif_pos hN] using!
       (C.entry N hN).original_envelope C.predicate J
   · rw [C.survivingEpiCount_eq_zero_of_inactive N hN J]
     simp only [liftConstant, momentWeight, dif_neg hN, mul_zero]
@@ -174,7 +179,7 @@ theorem direct_recurrence (hh : 0 < h) (n : ℕ) (hn : 2*h ≤ n)
   · intro _ N J
     exact C.original_envelope N J
   · intro _ N
-    simpa only [pow_one, one_mul] using C.moment_le N (n-2*h) 1
+    simpa only [pow_one, one_mul] using! C.moment_le N (n-2*h) 1
 
 theorem directRow_decay (hh : 0 < h) :
     ∃ A κ : ℝ, 0 < A ∧ 0 < κ ∧ ∀ᶠ n : ℕ in atTop,

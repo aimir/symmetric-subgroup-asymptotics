@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDiagonalSimpleScalars
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedOrbitRootGroups
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDiagonalSimpleScalars
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedOrbitRootGroups
+
+@[expose] public section
 
 /-! Frobenius fixedness couples the three ambient outer scalar actions
 into one cubic-field scalar. The middle scalar is literally in the
@@ -27,7 +31,7 @@ theorem twist_simple_scalar (K : Type) [Field K] (sigma : K≃+*K)
   intro t
   have hh := congrArg (unitTwist K sigma) (hscalar (sigma.symm t))
   simpa only [map_mul,map_inv,hdFix,unitTwist_raw_root,map_mul,
-    RingEquiv.apply_symm_apply] using hh
+    RingEquiv.apply_symm_apply] using! hh
 
 theorem pairNormalizer_positive_scalars (q : CFSG.PrimePower)
     (d : (Matrix GeckIndex GeckIndex (q.Extension 3))ˣ)
@@ -46,17 +50,17 @@ theorem pairNormalizer_positive_scalars (q : CFSG.PrimePower)
   have h11 : trialityPermutation (1:Fin 4)=1 := by decide
   have h2 : ∀t,d*canonicalRoot rawData (q.Extension 3) false 2 t*d⁻¹=
       canonicalRoot rawData (q.Extension 3) false 2 (sigma (c:q.Extension 3)*t) := by
-    simpa only [h02] using twist_simple_scalar _ sigma d hfix 0 (c:q.Extension 3) h0
+    simpa only [h02] using! twist_simple_scalar _ sigma d hfix 0 (c:q.Extension 3) h0
   have h3 : ∀t,d*canonicalRoot rawData (q.Extension 3) false 3 t*d⁻¹=
       canonicalRoot rawData (q.Extension 3) false 3 (sigma (sigma (c:q.Extension 3))*t) := by
-    simpa only [h23] using twist_simple_scalar _ sigma d hfix 2 (sigma (c:q.Extension 3)) h2
+    simpa only [h23] using! twist_simple_scalar _ sigma d hfix 2 (sigma (c:q.Extension 3)) h2
   obtain ⟨b,h1⟩ := pairNormalizer_simple_scalar _ sigma d hD 1
   have h1tw : ∀t,d*canonicalRoot rawData (q.Extension 3) false 1 t*d⁻¹=
       canonicalRoot rawData (q.Extension 3) false 1 (sigma (b:q.Extension 3)*t) := by
-    simpa only [h11] using twist_simple_scalar _ sigma d hfix 1 (b:q.Extension 3) h1
+    simpa only [h11] using! twist_simple_scalar _ sigma d hfix 1 (b:q.Extension 3) h1
   have hb : sigma (b:q.Extension 3)=(b:q.Extension 3) := by
     apply canonical_middle_injective (q.Extension 3)
-    simpa only [mul_one] using (h1tw 1).symm.trans (h1 1)
+    simpa only [mul_one] using! (h1tw 1).symm.trans (h1 1)
   let a : (fixedField q)ˣ := Units.mk0 ⟨(b:q.Extension 3),hb⟩ (by
     intro hz
     exact b.ne_zero (congrArg Subtype.val hz))

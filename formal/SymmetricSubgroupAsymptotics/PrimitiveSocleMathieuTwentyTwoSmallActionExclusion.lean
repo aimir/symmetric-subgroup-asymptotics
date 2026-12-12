@@ -7,6 +7,7 @@ points. The original action and model equivalence are retained. Only
 11-divisibility and the actual factorial embedding are used; no order
 formula, action catalogue, or elementary-Sylow hypothesis is present. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleMathieuTwentyTwoSmallActionExclusion
 open PrimitiveSocleRawStructure

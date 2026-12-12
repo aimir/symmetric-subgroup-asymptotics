@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAIntegralDiagram
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAIntegralDiagram
+
+@[expose] public section
 
 /-! Literal Frobenius/diagram transport on the SAME original tensor image.
 The final formula specializes the actual defining field automorphism of

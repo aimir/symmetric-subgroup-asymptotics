@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationRootLineTransport
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationRootArrays
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationRootLineTransport
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationRootArrays
+
+@[expose] public section
 
 /-! Full-parameter commutator closure in the original matrix-unit
 subgroup. The four sparse factors are retained as actual subgroup

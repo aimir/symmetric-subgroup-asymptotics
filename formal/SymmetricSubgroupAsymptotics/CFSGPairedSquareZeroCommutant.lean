@@ -1,13 +1,18 @@
-import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Abel
+module
+
+public import Mathlib.Algebra.Algebra.Basic
+public import Mathlib.Tactic.Module
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! A genuinely nontrivial field involution separates the commutant of
 paired square-zero words. Products of their actual displacements first
 recover the quadratic term; two field coefficients then separate both
 linear directions. No interpolation by the base-field cardinal is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGPairedSquareZeroCommutant
 variable {K B : Type*} [Field K] [Ring B] [Algebra K B]
@@ -67,20 +72,20 @@ theorem commute_of_paired_words (E F A : B)
   rw [displacement_product E F hE hF hEF] at hprod
   have hquad : E * F ∈ S := by
     have h := S.smul_mem (a * σ b + σ a * b)⁻¹ hprod
-    simpa only [smul_smul, inv_mul_cancel₀ hab, one_smul] using h
+    simpa only [smul_smul, inv_mul_cancel₀ hab, one_smul] using! h
   have hlinear (c : K) : c • E + σ c • F ∈ S := by
     have h := S.sub_mem (hN c) (S.smul_mem (c * σ c) hquad)
-    simpa only [displacement, add_sub_cancel_right] using h
-  have hone : E + F ∈ S := by simpa only [map_one, one_smul] using hlinear 1
+    simpa only [displacement, add_sub_cancel_right] using! h
+  have hone : E + F ∈ S := by simpa only [map_one, one_smul] using! hlinear 1
   have hd : (σ θ - θ) • F ∈ S := by
     have h := S.sub_mem (hlinear θ) (S.smul_mem θ hone)
     convert h using 1 <;> module
   have hF' : F ∈ S := by
     have h := S.smul_mem (σ θ - θ)⁻¹ hd
-    simpa only [smul_smul, inv_mul_cancel₀ (sub_ne_zero.mpr hθ), one_smul] using h
+    simpa only [smul_smul, inv_mul_cancel₀ (sub_ne_zero.mpr hθ), one_smul] using! h
   have hE' : E ∈ S := by
     have h := S.sub_mem hone hF'
-    simpa only [add_sub_cancel_right] using h
+    simpa only [add_sub_cancel_right] using! h
   exact ⟨hE', hF'⟩
 
 theorem trace_pair_exists (σ : K ≃+* K) (θ : K) (hθ : σ θ ≠ θ) :
@@ -90,9 +95,9 @@ theorem trace_pair_exists (σ : K ≃+* K) (θ : K) (hθ : σ θ ≠ θ) :
     simp only [map_one, one_mul]
     intro h
     have he : -θ = θ := by
-      have hsum : θ + θ = 0 := by simpa only [two_mul, zero_mul] using congrArg (fun c : K => c * θ) h2
+      have hsum : θ + θ = 0 := by simpa only [two_mul, zero_mul] using! congrArg (fun c : K => c * θ) h2
       exact (eq_neg_of_add_eq_zero_left hsum).symm
     exact hθ ((eq_neg_of_add_eq_zero_left h).trans he)
-  · exact ⟨1, 1, by simpa only [map_one, one_mul, mul_one, one_add_one_eq_two] using h2⟩
+  · exact ⟨1, 1, by simpa only [map_one, one_mul, mul_one, one_add_one_eq_two] using! h2⟩
 
 end SymmetricSubgroupAsymptotics.CFSGPairedSquareZeroCommutant

@@ -7,6 +7,9 @@ saturation therefore puts its derived group below order two, and the
 same normal-F packet handles all its nonabelian normal quotients. No
 choice of split lifts or separate normal-subgroup certificate is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 variable {X : Type} [Finite X] {U : Subgroup (Equiv.Perm X)}

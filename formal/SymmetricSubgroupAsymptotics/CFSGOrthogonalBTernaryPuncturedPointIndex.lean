@@ -7,6 +7,7 @@ prime-field subspace J and projected subgroup L. Removing the zero
 annihilator improves the ternary rank-three motion degree72 to81.
 No larger-field invariance, transitivity, or parabolic recognition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBTernaryPuncturedPointIndex
@@ -59,13 +60,13 @@ theorem ternary_rank_three_le_index [Finite K] [CharP K 3]
   have hlow := punctured_natural_slice K h2 3 0 M z hz
   have hc : Nat.card ((Index 2 → K) ⧸ J)=
       3^(Module.finrank (ZMod 3) ((Index 2 → K) ⧸ J)) := by
-    simpa only [Nat.card_zmod] using Module.natCard_eq_pow_finrank
+    simpa only [Nat.card_zmod] using! Module.natCard_eq_pow_finrank
       (K := ZMod 3) (V := (Index 2 → K) ⧸ J)
   have hkernel : (M.comap SemidirectProduct.inl).index=
       3^(Module.finrank (ZMod 3) ((Index 2 → K) ⧸ J)) :=
     (quotient_card_eq_kernel_index K 3 0 M).symm.trans hc
   have h72 : 72 ≤ (3^(Module.finrank (ZMod 3) ((Index 2 → K) ⧸ J))-1)*L.index := by
-    simpa only [hK,hkernel,Nat.reduceAdd,Nat.reducePow,Nat.reduceSub,Nat.reduceMul] using hlow
+    simpa only [hK,hkernel,Nat.reduceAdd,Nat.reducePow,Nat.reduceSub,Nat.reduceMul] using! hlow
   have h81 := OrthogonalBOddScaledClassEnvelope.eightyOne_le_ternary_multiple
     (Module.finrank (ZMod 3) ((Index 2 → K) ⧸ J)) L.index (Nat.pos_of_ne_zero L.index_ne_zero_of_finite) h72
   rw [←hkernel] at h81
@@ -97,7 +98,7 @@ theorem projective_ternary_rank_three_le_proper_index [Finite K] [CharP K 3]
   have hz : z≠0 := by
     intro he
     have hh := congrFun he (pos 2 0)
-    exact one_ne_zero (by simpa only [z,Pi.single_eq_same,Pi.zero_apply] using hh)
+    exact one_ne_zero (by simpa only [z,Pi.single_eq_same,Pi.zero_apply] using! hh)
   let u : Multiplicative (Index 2 → K) := Multiplicative.ofAdd z
   have hu : u≠1 := fun he => hz (congrArg Multiplicative.toAdd he)
   have hn : projectiveExtensionHom K 0 h2 (SemidirectProduct.inl u)≠1 := by
@@ -110,7 +111,7 @@ theorem projective_ternary_rank_three_le_proper_index [Finite K] [CharP K 3]
   letI : MulAction (PointParabolic K 0) (elementaryProjective K 3 ⧸ H) :=
     MulAction.compHom _ (projectiveExtensionHom K 0 h2)
   have hb := ternary_rank_three_degree_bound K hK h2 x z hx
-  simpa only [Subgroup.index_eq_card] using hb
+  simpa only [Subgroup.index_eq_card] using! hb
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBTernaryPuncturedPointIndex
 

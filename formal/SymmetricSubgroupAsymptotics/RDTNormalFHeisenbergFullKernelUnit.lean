@@ -9,6 +9,9 @@ import SymmetricSubgroupAsymptotics.NormalFPacketEquivalence
 pair action has the unit packet. Two axes use the actual proper normal F;
 the other thirteen use the joint whole-quotient envelope. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 open BinaryHeisenbergEightNaturalHeads
@@ -46,7 +49,7 @@ theorem heisenberg_full_kernel_unit_normalF_packet
       · intro hu
         exact ⟨e.symm u,by
           change e (e.symm u) ∈ N
-          simpa only [e.apply_symm_apply] using hu, e.apply_symm_apply u⟩
+          simpa only [e.apply_symm_apply] using! hu, e.apply_symm_apply u⟩
     let eqQ := QuotientGroup.congr M N e hmap
     have hp : ∃ W : Subgroup (BinaryHeisenbergFullSplitModel.Model ⧸ M), W.Normal ∧
         MarkedC4.ActualNormalFMarkedPeel.commutatorLog W +
@@ -57,13 +60,13 @@ theorem heisenberg_full_kernel_unit_normalF_packet
             BinaryHeisenbergFullSplitModel.Model) ∈ M ↔ v ∈ chart0.space := by
           change e _ ∈ N ↔ _
           rw [F.heisenbergFullSplitEquiv_inl_mem_iff,h0]
-        simpa only [one_mul] using BinaryHeisenbergFullSplitModel.zero_axis_unit_packet M hm
+        simpa only [one_mul] using! BinaryHeisenbergFullSplitModel.zero_axis_unit_packet M hm
       · have hm (v : V) : (SemidirectProduct.inl (Multiplicative.ofAdd v) :
             BinaryHeisenbergFullSplitModel.Model) ∈ M ↔ v ∈ chart23.space := by
           change e _ ∈ N ↔ _
           rw [F.heisenbergFullSplitEquiv_inl_mem_iff,hc]
-        simpa only [one_mul] using BinaryHeisenbergFullSplitModel.constant_axis_unit_packet M hm
-    simpa only [one_mul] using normalF_packet_of_equiv eqQ 1 8 4 hp
+        simpa only [one_mul] using! BinaryHeisenbergFullSplitModel.constant_axis_unit_packet M hm
+    simpa only [one_mul] using! normalF_packet_of_equiv eqQ 1 8 4 hp
   rcases BinaryHeisenbergFullJointAxisAlternatives.all_axes A with h0|hc|he
   · exact hspecial (Or.inl h0)
   · exact hspecial (Or.inr hc)
@@ -73,7 +76,7 @@ theorem heisenberg_full_kernel_unit_normalF_packet
       chart1.space chart45.space hK.symm
       (chart45.le_of_basis_mem _ (by decide +kernel))
       (F.radical_coordinate_le_derived chart45.space hR) 128
-      (by simpa using hd) (by rw [chart45.card]; decide)
+      (by simpa using! hd) (by rw [chart45.card]; decide)
       (by rw [chart45.card]; norm_num at hu ⊢; omega) N he hnonab
 
 end SymmetricSubgroupAsymptotics.BinaryPairFrame

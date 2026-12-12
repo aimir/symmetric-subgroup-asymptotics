@@ -7,6 +7,7 @@ proof is generic in the model type; this concrete installer supplies
 only the SAME already checked selected14-order witness. No concrete
 model simplicity or order table, new word or new vector is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleCoThreeSmallActionExclusion
 open PrimitiveSocleRawStructure

@@ -7,6 +7,8 @@ original degree generate the full module by POINTWISE products. The
 proof uses the literal coordinate pairing, not group-algebra convolution. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -51,7 +53,7 @@ theorem binary_pointwise_productSpan_eq_top_of_dimension_sum
       change permutationFunctionRepresentationSelfDual (k := ZMod 2) (G := G) a.val b=0
       rw [permutationFunctionRepresentationSelfDual_apply]
       rw [permutation_coordinateSum_apply] at hm
-      simpa only [Pi.mul_apply] using hm)
+      simpa only [Pi.mul_apply] using! hm)
   have hf : Function.Injective f := by
     intro a b he
     apply Subtype.ext

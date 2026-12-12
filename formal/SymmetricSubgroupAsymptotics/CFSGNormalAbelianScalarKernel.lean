@@ -5,6 +5,8 @@ linearly over the scalar quotient on the original carrier. Faithfulness
 is inherited from the original representation. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra IsMulCommutative
 

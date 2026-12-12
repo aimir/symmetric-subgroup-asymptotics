@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.ComponentOrderCubeWreathNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.ComponentOrderCubeWreathNumerics
+
+@[expose] public section
 
 /-! Uniform field/rank ORDER-cube comparisons. Rank growth is controlled
 by exponent doubling, while field growth retains the literal power gap.
 Only small arithmetic starting inequalities are kernel evaluated; there
 is no finite group, subgroup, or action enumeration. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.QuadraticRankOrderCubeNumerics
 
 theorem pow_gap_mono (p q d : ℕ) (hpq : p ≤ q) :

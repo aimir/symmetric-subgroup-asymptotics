@@ -11,6 +11,7 @@ constructs the actual SO source used by the T1 catalogue.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -39,7 +40,7 @@ theorem primitiveAffine_logSquare_axis_total_bound
   have hnormal : Fintype.card {N : Subgroup U // N.Normal} ≤ 2 ^ (m * m) := by
     rw [Fintype.card_eq_nat_card]
     exact normalSubgroup_card_le_two_pow_sq m
-      (by simpa [m, l] using horder)
+      (by simpa [m, l] using! horder)
   have hmenuNat :
       Fintype.card {N : Subgroup U // N.Normal} * 2 ^ m ≤
         2 ^ (m * m + m) := by
@@ -83,7 +84,7 @@ theorem primitiveAffine_logSquare_axis_total_bound
         {N : Subgroup U // N.Normal} {N : Subgroup U // N.Normal}
         (Subtype.fintype Subgroup.Normal) this (Equiv.refl _)
     _ ≤ ((2 ^ (m * m + m) : ℕ) : ℝ) := by
-      exact_mod_cast (by simpa [m, l] using hmenuNat)
+      exact_mod_cast (by simpa [m, l] using! hmenuNat)
     _ = (2 : ℝ) ^ ((m * m + m : ℕ) : ℝ) := by
       rw [Real.rpow_natCast]
       norm_num
@@ -109,10 +110,10 @@ noncomputable def primitiveAffineLarge_soOrderSourceData
       m := m
       order_le := horder
       exponent_small := by
-        simpa [m] using P.eight_mul_logSquare_le hw
+        simpa [m] using! P.eight_mul_logSquare_le hw
       coefficient_total_bound := fun b =>
         primitiveAffine_logSquare_axis_total_bound hw
-          (preE7NonPairAction w U) (by simpa [m] using horder) b }
+          (preE7NonPairAction w U) (by simpa [m] using! horder) b }
 
 /-- Catalogue-facing SO source for a large primitive affine action. -/
 noncomputable def primitiveAffineLarge_rankTailOwnerSourceData

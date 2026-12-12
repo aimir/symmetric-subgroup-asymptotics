@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCharTwoSimpleConjugation
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootSubgroupCommute
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryLongLeviRootActions
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCharTwoSimpleConjugation
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootSubgroupCommute
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryLongLeviRootActions
+
+@[expose] public section
 
 /-! The two folded short positive Levi parameters act on their two
 selected X factors by actual root-word raising. This is a small uniform
 two-node pilot; no action on the full centre or radical is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -21,8 +26,8 @@ local notation "hd" => CartanMatrix.E₆_diag
 local notation "hs" => CartanMatrix.E₆_transpose
 local notation "hp" => E6_positive_definite
 local notation "ho" => CartanMatrix.E₆_off_diag_nonpos
-private abbrev U (K : Type) [CommRing K] := (Matrix Index Index K)ˣ
-private abbrev px (K : Type) [CommRing K] (i : Fin 10) (t : K) : U K :=
+abbrev U (K : Type) [CommRing K] := (Matrix Index Index K)ˣ
+abbrev px (K : Type) [CommRing K] (i : Fin 10) (t : K) : U K :=
   xHom A hd hs hp ho configuration K i (Multiplicative.ofAdd t)
 private abbrev simple (K : Type) [CommRing K] (i : Fin 6) (a : K) : U K :=
   canonicalRoot e6Data K false i a
@@ -33,7 +38,7 @@ private def leftIndex : Fin 2 → Fin 6 := ![0,2]
 private def rightIndex : Fin 2 → Fin 6 := ![5,4]
 private def raisingIndex (n b : Fin 2) : Fin 6 := if n=b then rightIndex n else leftIndex n
 private def otherIndex (n b : Fin 2) : Fin 6 := if n=b then leftIndex n else rightIndex n
-private def foldedIndex : Fin 2 → Fin 4 := ![0,1]
+def foldedIndex : Fin 2 → Fin 4 := ![0,1]
 
 private theorem raising_pairing (n b : Fin 2) :
     integerPairing A (configuration.x (sourceIndex n b))
@@ -103,7 +108,7 @@ theorem short_positive_conjugate_first (K : Type) [Field K] [CharP K 2]
     fin_cases n <;> rw [folded_positive_root] <;> rfl
   rw [hfold]
   by_cases hb : n=b
-  · simpa only [raisingIndex,otherIndex,if_pos hb] using h.2
-  · simpa only [raisingIndex,otherIndex,if_neg hb] using h.1
+  · simpa only [raisingIndex,otherIndex,if_pos hb] using! h.2
+  · simpa only [raisingIndex,otherIndex,if_neg hb] using! h.1
 
 end SymmetricSubgroupAsymptotics.CFSGFFourBinaryShortLeviRootActions

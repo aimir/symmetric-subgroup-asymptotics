@@ -4,6 +4,9 @@ import Mathlib.Analysis.SpecialFunctions.Log.Base
 /-! Elementary logarithmic budgets for the genuine bounded nilpotent
 counts. The exponent constants depend only on the fixed orbit cutoff. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -73,7 +76,7 @@ theorem binary_card_le (C b : ℕ) :
   by_cases hb : b = 0
   · subst b
     simpa only [Nat.cast_zero, zero_pow (by decide : 2 ≠ 0), zero_div,
-      mul_zero, zero_mul, add_zero, Real.rpow_zero] using
+      mul_zero, zero_mul, add_zero, Real.rpow_zero] using!
       zero_family_card_le_one (fun G => IsPGroup 2 G ∧ OrbitCutoffFamilies.OrbitCutoff C G)
   · exact CFSGOrdinaryBoundedBinaryCount.bounded_binary_card_le C b (by omega)
 

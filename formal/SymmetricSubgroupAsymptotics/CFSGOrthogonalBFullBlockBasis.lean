@@ -7,6 +7,7 @@ it does not identify the original Serre source with that algebra. -/
 set_option autoImplicit false
 noncomputable section
 open scoped BigOperators
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBFullBlockBasis
 open CFSGOrthogonalBSerreMatrices CFSGOrthogonalBOriginalRootCandidates
 open CFSGOrthogonalBFullMatrixCoordinates CFSGOrthogonalBFullBlockCoordinates

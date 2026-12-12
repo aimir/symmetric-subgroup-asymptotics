@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.BinaryPairCertificateCapacity
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairCertificateCapacity
+
+@[expose] public section
 
 /-! A physical pair certificate retains its original permutation action,
 normal subgroup, frame, generating tuple, cut and quotient cover. Its actual
 representation capacity is a theorem, not an additional certificate field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -37,7 +42,7 @@ theorem actual_gap (hU : IsPGroup 2 U) :
     C.localCertificate.cutDimension_eq C.frame N]
   have h := C.localCertificate.physical_gap C.frame N C.generators
     C.generators_full hU C.physical_width
-  simpa only [Nat.card_fin] using h
+  simpa only [Nat.card_fin, physicalRepresentation] using h
 end BinaryPhysicalPairCertificate
 
 namespace BinaryPhysicalPairCertificate

@@ -7,6 +7,7 @@ order at most four. This applies equally to literal alternating and PSL2
 realizations, without identifying different models or substituting the
 whole outer rank for the actual quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleOrderThreeSixtySmallQuotient
 open PrimitiveSocleRawStructure

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeight
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPositivePGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeight
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPositivePGroup
+
+@[expose] public section
 
 /-! The coordinate-height premise is discharged on the literal original
 coordinate base. This is the shared E6/E7/E8 positive/negative p-group

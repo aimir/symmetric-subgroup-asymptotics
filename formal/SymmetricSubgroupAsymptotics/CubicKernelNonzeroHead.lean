@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CubicElementaryKernelCoordinates
-import SymmetricSubgroupAsymptotics.ScalarFourDoubleHeadJointCount
+module
+
+public import SymmetricSubgroupAsymptotics.CubicElementaryKernelCoordinates
+public import SymmetricSubgroupAsymptotics.ScalarFourDoubleHeadJointCount
+
+@[expose] public section
 
 /-! A surviving scalar coordinate converts the actual cubic kernel chart
 into the joint headed target interface. Only actual maps are inputs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -49,9 +54,9 @@ def jointData (j : Fin 2)
         intro p hp
         constructor
         · apply MonoidHom.mem_ker.mpr
-          simpa only [Equiv.apply_symm_apply] using hp (perm.symm 0)
+          simpa only [Equiv.apply_symm_apply] using! hp (perm.symm 0)
         · apply MonoidHom.mem_ker.mpr
-          simpa only [Equiv.apply_symm_apply] using hp (perm.symm 1)
+          simpa only [Equiv.apply_symm_apply] using! hp (perm.symm 1)
       coord_twisted := by
         intro q p k
         exact scalar_conj top rho e D hconj q p (perm k)
@@ -71,7 +76,7 @@ def jointData (j : Fin 2)
       joint := ?_ }
   intro p q he
   apply CubicElementaryKernelCoordinates.joint top rho e D
-  simpa only [h,Equiv.apply_symm_apply] using he
+  simpa only [h,Equiv.apply_symm_apply] using! he
 
 end CubicKernelNonzeroHead
 end SymmetricSubgroupAsymptotics

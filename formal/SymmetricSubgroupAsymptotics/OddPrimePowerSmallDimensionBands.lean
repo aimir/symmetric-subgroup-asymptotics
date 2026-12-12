@@ -1,12 +1,17 @@
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Algebra.Ring.Parity
-import Mathlib.Tactic.NormNum
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Algebra.Ring.Parity
+public import Mathlib.Tactic.NormNum
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Elementary degree bands for an actual odd prime power below128.
 Only primality, exponent monotonicity and scalar degree bounds are used;
 there is no finite-group or action catalogue. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.OddPrimePowerSmallDimensionBands
 
 theorem bands (p d r : ℕ) (hp : p.Prime) (hp2 : p ≠ 2)
@@ -36,7 +41,7 @@ theorem bands (p d r : ℕ) (hp : p.Prime) (hp2 : p ≠ 2)
       omega
     have hd_ne : d ≠ 2 := by
       intro he
-      have hh : r = 9 := by simpa only [hp_eq,he] using hr
+      have hh : r = 9 := by simpa only [hp_eq,he] using! hr
       omega
     exact Or.inr (Or.inr (Or.inl ⟨hp_eq,by omega⟩))
   · have hp5 : 5 ≤ p := by

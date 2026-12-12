@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoTorus
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralNormOrbit
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoTorus
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralNormOrbit
+
+@[expose] public section
 
 /-! Rank-two central norm conjugacy in the SAME original fixed-derived
 source. The full quadratic-field torus supplies the norm multiplier;
 no named unitary-group identification is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -64,7 +69,7 @@ theorem rankTwo_exists_conjugate_centralFixed (q : CFSG.PrimePower)
     rw [ha]
     field_simp [hb0]
   refine ⟨rankTwoNaturalTorus q (Units.mk0 a ha0), ?_⟩
-  simpa only [Units.val_mk0, hab] using
+  simpa only [Units.val_mk0, hab] using!
     rankTwoNaturalTorus_centralFixed_conjugation q (Units.mk0 a ha0) b hb
 
 def rankTwoRadicalHom (q : CFSG.PrimePower) (hq : 3 ≤ q.order) :
@@ -95,6 +100,6 @@ theorem rankTwoCentralParameter_conjugate (q : CFSG.PrimePower) (hq : 3 ≤ q.or
     (rankTwoProjectiveCover q hq g)⁻¹ =
     rankTwoProjectiveCover q hq (centralFixed q 0 y.toAdd.val
       (centralParameters_condition q 0 y.toAdd.val y.toAdd.property))
-  simpa only [map_mul, map_inv] using congrArg (rankTwoProjectiveCover q hq) hg
+  simpa only [map_mul, map_inv] using! congrArg (rankTwoProjectiveCover q hq) hg
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

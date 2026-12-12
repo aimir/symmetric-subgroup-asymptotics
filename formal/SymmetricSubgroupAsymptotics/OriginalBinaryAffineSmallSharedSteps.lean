@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineJointWindowStep
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeEightSubnormalOrdinaryGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineJointWindowStep
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeEightSubnormalOrdinaryGenerators
+
+@[expose] public section
 
 /-! Three scalar exceptions repaired by actual group structure.
 The degree-two top has order at most two. In degree-eight fibres every
@@ -8,6 +12,7 @@ three. No smaller MN input, local rank certificate, or group catalogue
 is supplied. The four-point/four-block case is deliberately not included
 because its existing sharing theorem has a stronger smaller-MN premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineSmallSharedSteps
 open OriginalAffineBlockCharacteristicHead OriginalBlockClassBound
@@ -37,21 +42,21 @@ theorem two_dim_two_blocks (hp : P.p = 2)
     (hd : translationDimension J block P = 2) (ht : Fintype.card block.Points = 2)
     (i : block.Points) : MarkedC4.genRank J ≤ traceyPermutationGeneratorCeiling n := by
   have htcard : Nat.card block.Points = 2 := by
-    simpa only [Fintype.card_eq_nat_card] using ht
+    simpa only [Fintype.card_eq_nat_card] using! ht
   have htopcard : Nat.card block.Top ≤ 2 := by
     have hh := Nat.card_le_card_of_injective
       (Subtype.val : block.Top → Equiv.Perm block.Points) Subtype.val_injective
     have hh' : Nat.card block.Top ≤ (Nat.card block.Points).factorial := by
-      simpa only [Nat.card_perm] using hh
+      simpa only [Nat.card_perm] using! hh
     exact hh'.trans_eq (by rw [htcard]; decide)
   have htop : MarkedC4.genRank block.Top ≤ 1 :=
     FiniteGroupBinaryOrderGenerators.genRank_le_of_card_le_two_pow block.Top 1
-      (by simpa using htopcard)
+      (by simpa using! htopcard)
   have hGL : Nat.log 2 (Nat.card (Matrix.GeneralLinearGroup (Fin 2) (ZMod 2))) = 2 := by
     rw [matrix_GL_card_eq_order]
     decide +kernel
   have hh := OriginalBinaryAffineJointCharacteristicCost.genRank_le_joint_primary_cost
-    J block P hp 1 (by simpa using ht) i
+    J block P hp 1 (by simpa using! ht) i
   rw [hd] at hh
   simp only [hGL] at hh
   norm_num at hh
@@ -60,7 +65,7 @@ theorem two_dim_two_blocks (hp : P.p = 2)
     have hhR : (MarkedC4.genRank J : ℝ) ≤ 5 := by linarith
     exact_mod_cast hhR
   have hf : Nat.card block.Fibre = 4 := by
-    simpa only [hp, hd] using fibre_card_eq_prime_pow_dimension J block P
+    simpa only [hp, hd] using! fibre_card_eq_prime_pow_dimension J block P
   have hn : n = 8 := by
     have hh := block.degree_product
     rw [hf, htcard, Nat.card_fin] at hh
@@ -92,7 +97,7 @@ theorem degreeEight_two_or_four_blocks (hdegree : Nat.card block.Fibre = 8)
   have hsource := MarkedC4.genRank_le_of_normal K
   rw [hquot] at hsource
   have htcard : Nat.card block.Points = 2^e := by
-    simpa only [Fintype.card_eq_nat_card] using ht
+    simpa only [Fintype.card_eq_nat_card] using! ht
   have hepos : 0 < e := by rcases he with rfl | rfl <;> omega
   have htop' : MarkedC4.genRank block.Top ≤ quotientCeiling (2^e) e := by
     rw [htcard, tracey_ceiling_power e hepos] at htop
@@ -106,7 +111,7 @@ theorem degreeEight_two_or_four_blocks (hdegree : Nat.card block.Fibre = 8)
   have hn : n = 2^(3+e) := by
     calc
       n = Nat.card block.Fibre * Nat.card block.Points := by
-        simpa only [Nat.card_fin] using block.degree_product.symm
+        simpa only [Nat.card_fin] using! block.degree_product.symm
       _ = 8*2^e := by rw [hdegree, htcard]
       _ = _ := by rw [pow_add]; norm_num
   have htarget : traceyPermutationGeneratorCeiling n =

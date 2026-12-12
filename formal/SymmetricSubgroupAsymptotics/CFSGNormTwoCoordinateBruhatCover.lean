@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootDichotomy
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSimpleGaussFactor
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordTorus
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckComplementTorus
-import SymmetricSubgroupAsymptotics.CFSGSimpleBruhatMultiplication
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootDichotomy
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSimpleGaussFactor
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordTorus
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckComplementTorus
+public import SymmetricSubgroupAsymptotics.CFSGSimpleBruhatMultiplication
+
+@[expose] public section
 
 /-! An actual whole-group Bruhat COVER for the original coordinate Geck
 group, indexed by literal Weyl words. Every local factorization and root

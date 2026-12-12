@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiOriginalTorusAction
-import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentCharacteristicLayers
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiOriginalTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentCharacteristicLayers
+
+@[expose] public section
 
 /-! The original torus acts on the actual unipotent subgroup. The two
 coordinate weights are recorded on the actual subtype, for intrinsic
 automorphism reconstruction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

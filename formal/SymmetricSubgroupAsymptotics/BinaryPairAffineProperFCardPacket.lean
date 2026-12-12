@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.NormalFPacketOfActualProduct
 /-! Parameterized cardinal version of the actual affine proper-F installer.
 Both quotient factors retain the SAME original normal and its actual axis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped commutatorElement
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -76,5 +79,5 @@ theorem affine_properF_unit_packet_of_card_bounds
     nlinarith
   have hp := normalF_unit_packet_of_actual_product_bound W (a+b) b
     (by rw [pow_add]; exact Nat.mul_le_mul hcommCard hcenter) hcenter
-  exact ⟨W,hwN,by simpa only [Nat.cast_add] using hp.1,hp.2⟩
+  exact ⟨W,hwN,by simpa only [Nat.cast_add] using! hp.1,hp.2⟩
 end SymmetricSubgroupAsymptotics.BinaryPairFrame

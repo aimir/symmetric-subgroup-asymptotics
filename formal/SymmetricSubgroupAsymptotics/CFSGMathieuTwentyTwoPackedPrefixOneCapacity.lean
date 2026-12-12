@@ -9,6 +9,7 @@ typed forall. This is bounded proof-check batching of the SAME20160 codes.
 Only after that check does typed shadow/reflection recover the SAME actual
 original group statement and prefix capacity≤1. No other prefix is claimed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyTwoPackedPrefixOneCapacity

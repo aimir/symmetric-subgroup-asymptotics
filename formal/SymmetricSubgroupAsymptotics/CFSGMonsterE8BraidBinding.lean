@@ -6,6 +6,7 @@ import Mathlib.Tactic.FinCases
 subdiagram. Only original presentation relations are used; no root action
 or finite Coxeter recognition is a premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMonsterE8BraidBinding
 open CFSG.Models.MonsterConstruction InvolutionBraidTrace
@@ -30,7 +31,7 @@ theorem adjacent_node (i j : Fin 8) : adjacent i j=true ↔ Adjacent (node i) (n
   fin_cases i <;> fin_cases j <;> simp [adjacent,node,Adjacent]
 
 theorem generator_square (i : Fin 8) : generator i*generator i=1 := by
-  simpa only [pow_two] using CFSGMonsterSelectedDerivedInvolution.generator_square (node i)
+  simpa only [pow_two] using! CFSGMonsterSelectedDerivedInvolution.generator_square (node i)
 
 theorem generator_commute (i j : Fin 8) (hij : adjacent i j=false) :
     generator i*generator j=generator j*generator i := by
@@ -47,9 +48,9 @@ theorem generator_commute (i j : Fin 8) (hij : adjacent i j=false) :
   have hi : (generator i)⁻¹=generator i := inv_eq_of_mul_eq_one_right (generator_square i)
   have hj : (generator j)⁻¹=generator j := inv_eq_of_mul_eq_one_right (generator_square j)
   have ht : (generator i*generator j)⁻¹=generator i*generator j :=
-    inv_eq_of_mul_eq_one_right (by simpa only [generator,pow_two] using hp)
+    inv_eq_of_mul_eq_one_right (by simpa only [generator,pow_two] using! hp)
   have hh : generator j*generator i=generator i*generator j := by
-    simpa only [mul_inv_rev,hi,hj] using ht
+    simpa only [mul_inv_rev,hi,hj] using! ht
   exact hh.symm
 
 theorem generator_braid (i j : Fin 8) (hij : adjacent i j=true) :
@@ -61,7 +62,7 @@ theorem generator_braid (i j : Fin 8) (hij : adjacent i j=true) :
   have hinv : (generator i*generator j*generator i)⁻¹=generator i*generator j*generator i := by
     simp only [mul_inv_rev,hi,hj,mul_assoc]
   have hm : (generator i*generator j*generator i)*(generator j*generator i*generator j)=1 := by
-    simpa only [pow_succ,pow_zero,mul_one,mul_assoc] using hc
+    simpa only [pow_succ,pow_zero,mul_one,mul_assoc] using! hc
   calc
     _=(generator i*generator j*generator i)⁻¹ := hinv.symm
     _=(generator i*generator j*generator i)⁻¹*

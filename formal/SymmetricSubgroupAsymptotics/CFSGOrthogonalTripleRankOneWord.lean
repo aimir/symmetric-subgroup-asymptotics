@@ -1,9 +1,14 @@
-import Mathlib.Algebra.Group.Commute.Basic
-import Mathlib.Data.Fin.Basic
+module
+
+public import Mathlib.Algebra.Group.Commute.Basic
+public import Mathlib.Data.Fin.Basic
+
+@[expose] public section
 
 /-! Regroup three orthogonal rank-one root words without interchanging
 the two factors at the same node. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalTripleRankOneWord
 
 private theorem triple_product {G : Type*} [Monoid G] (a b : Fin 3 → G)

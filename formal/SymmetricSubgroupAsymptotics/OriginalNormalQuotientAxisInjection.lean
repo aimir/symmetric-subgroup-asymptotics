@@ -6,6 +6,7 @@ inject into the normal axes of its quotient. The corresponding quotient
 maps have exactly equal epimorphism counts; no normal-axis multiplicity
 is introduced by passing to the actual quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalNormalQuotientAxisInjection
 variable {G : Type} [Group G] (Z : Subgroup G) [Z.Normal]
@@ -31,7 +32,7 @@ theorem axis_injective : Function.Injective (axis Z) := by
   have hM : (QuotientGroup.mk' Z).ker≤M.val.val := by
     rw [QuotientGroup.ker_mk']
     exact M.property
-  simpa only [Subgroup.comap_map_eq_self hN,Subgroup.comap_map_eq_self hM] using he
+  simpa only [Subgroup.comap_map_eq_self hN,Subgroup.comap_map_eq_self hM] using! he
 
 instance image_axis_normal (N : Above Z) : (axis Z N).val.Normal := (axis Z N).property
 

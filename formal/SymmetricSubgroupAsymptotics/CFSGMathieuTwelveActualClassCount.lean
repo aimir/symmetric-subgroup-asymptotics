@@ -12,6 +12,7 @@ bounds sum to the whole order, forcing coverage and exactness. No advisory
 class table, preservation-to-membership converse, or class-count premise.
 The pinned model is reached only through its checked actual equivalence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators

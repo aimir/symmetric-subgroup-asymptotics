@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticWeylParameterConjugacy
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRootAdditive
-import Mathlib.GroupTheory.Commutator.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticWeylParameterConjugacy
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRootAdditive
+public import Mathlib.GroupTheory.Commutator.Basic
+
+@[expose] public section
 
 /-! The literal commutator of a Weyl-square and an adjacent root is the
 root at parameter -2t. This is a proved matrix-word identity, rather than

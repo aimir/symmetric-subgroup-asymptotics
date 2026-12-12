@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDSingularPrefix
-import SymmetricSubgroupAsymptotics.CFSGFlagPrefixSpan
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveSpace
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryElements
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDSingularPrefix
+public import SymmetricSubgroupAsymptotics.CFSGFlagPrefixSpan
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveSpace
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryElements
+
+@[expose] public section
 
 /-! Literal chain/folded-fork tests and their singular positive prefixes
 in natural D of every rank at least four. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDPartialFlagGeometry
@@ -30,7 +35,7 @@ theorem prefix_zero : positivePrefix K (s + 2) 0 = ⊥ :=
 theorem prefix_span (k : ℕ) (hk : k < s + 3) :
     positivePrefix K (s + 2) (k + 1) = positivePrefix K (s + 2) k ⊔
       Submodule.span K {basisVector K s k} := by
-  simpa only [positivePrefix, basisVector, dif_pos (show k < (s + 4) + (s + 4) by omega)] using
+  simpa only [positivePrefix, basisVector, dif_pos (show k < (s + 4) + (s + 4) by omega)] using!
     (CFSGFlagPrefixSpan.succ_eq_sup_single (K := K) (flagEquiv (s + 4)) k (by omega))
 
 theorem prefix_le_positive (k : ℕ) (hk : k ≤ s + 4) :
@@ -44,7 +49,7 @@ theorem prefix_singular (k : ℕ) (hk : k ≤ s + 3) (v : Index (s + 4) → K)
 
 theorem basis_mem (k : ℕ) (hk : k < s + 3) :
     basisVector K s k ∈ positivePrefix K (s + 2) (k + 1) := by
-  simpa only [basisVector, dif_pos (show k < (s + 4) + (s + 4) by omega), positivePrefix] using
+  simpa only [basisVector, dif_pos (show k < (s + 4) + (s + 4) by omega), positivePrefix] using!
     (CFSGFlagPrefixSpan.single_mem_succ (K := K) (flagEquiv (s + 4)) k (by omega))
 
 theorem basis_singular (k : ℕ) (hk : k < s + 3) :

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSignedRootConjugation
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationRootArrays
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSignedRootConjugation
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationRootArrays
+
+@[expose] public section
 
 /-! Exactly the output lines that commute with the short factor of the
 cleaned D generator. The endpoint at negative coordinate zero is included;
 no assumption that the pure Weyl element is already generated is made. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationCleanedRootCommutation

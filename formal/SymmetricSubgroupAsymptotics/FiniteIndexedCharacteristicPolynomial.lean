@@ -5,6 +5,7 @@ import Mathlib.Logic.Equiv.Fin.Basic
 coordinatewise operator. The checked Fin-family characteristic
 polynomial formula therefore holds for every finite indexing type. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators

@@ -6,6 +6,7 @@ import Mathlib.GroupTheory.Index
 Commuting pairs inject; cancellation of the subgroup order gives the
 index factor. No monotonicity of class count under inclusion is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ConjugacyClassSubgroupIndexBound
 
@@ -30,7 +31,7 @@ theorem class_card_le_index_mul {G : Type*} [Group G] [Finite G]
     card_comm_eq_card_conjClasses_mul_card,← H.card_mul_index] at h
   have h' : Nat.card (ConjClasses H) * Nat.card H ≤
       (H.index * Nat.card (ConjClasses G)) * Nat.card H := by
-    simpa only [Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm] using h
+    simpa only [Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm] using! h
   exact Nat.le_of_mul_le_mul_right h' (Nat.card_pos (α := H))
 
 theorem class_card_le_injective_index {A G : Type*} [Group A] [Group G]

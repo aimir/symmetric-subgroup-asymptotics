@@ -7,6 +7,7 @@ size two or eight. The four-point fibre case is paid. The separate global
 small sporadic failed action remains explicit and is not called a
 subquotient of the given source. No new sharp or half-degree input occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalAffineBoundedSharpTwoFibreReduction
 open TraceySharpHalfDegreeNumerics EightPointHalfDegreeFiniteModelReduction
@@ -41,7 +42,7 @@ theorem genRank_le_sharpFloor_or_two_fibres_or_sporadic_counterexample
   · exact Or.inl (OriginalAffineFiveSevenBoundedSharpStep.genRank_le_sharpFloor J block P (Or.inl h5) hsmall)
   · exact Or.inl (OriginalAffineFiveSevenBoundedSharpStep.genRank_le_sharpFloor J block P (Or.inr h7) hsmall)
   · have hproduct : 8*Nat.card block.Points = n := by
-      simpa only [h8,Nat.card_fin] using block.degree_product
+      simpa only [h8,Nat.card_fin] using! block.degree_product
     have ht := block.degrees_ge_two.2
     exact Or.inr (Or.inl ⟨by omega,Or.inr h8⟩)
   · rcases OriginalAffineNineBoundedSharpStep.genRank_le_sharpFloor_or_sporadic_counterexample

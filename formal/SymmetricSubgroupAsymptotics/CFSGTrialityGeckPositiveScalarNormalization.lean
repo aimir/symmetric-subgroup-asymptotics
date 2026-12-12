@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalPositiveSemilinear
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateOrbitCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalPositiveSemilinear
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateOrbitCardinality
+
+@[expose] public section
 
 /-! A literal inner torus word removes both positive scalar constants.
 The normalized original automorphism still fixes the genuine opposed

@@ -91,9 +91,10 @@ private theorem augmentation_fibre_action (x : augmentation.asSubmodule) :
     _ = fun i ↦ fibreOperator (rectangularCoordinates (augmentationChart.coordinates x.1) i) :=
       rectangularCoordinates.apply_symm_apply _
 
+set_option maxHeartbeats 1000000 in
 theorem augmentation_uniform (W : Submodule ActingRing augmentation.asSubmodule) :
     ModuleGeneratedBy ActingRing W 1 :=
-  ModuleGeneratedBy.one_of_matrixUnits_of_polynomial augmentationCoordinates
+  ModuleGeneratedBy.one_of_matrixUnits_of_polynomial (R := ActingRing) (M := augmentation.asSubmodule) augmentationCoordinates
     matrixScalar augmentation_matrix_action (MonoidAlgebra.single s 1 ^ 2)
     fibreOperator augmentation_fibre_action _ fibreWitness.polynomial_span W
 

@@ -8,6 +8,7 @@ so its full outer rank is not charged to a quotient of order at most two.
 No two-generation assertion is postulated: the displayed head budget is
 an explicit local input, supplied by proved model generators downstream. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleSmallOuterOrdinaryBudgets
 open PrimitiveSocleRawStructure

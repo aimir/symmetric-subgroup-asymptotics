@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoPairSummedSource
-import SymmetricSubgroupAsymptotics.Non2PreE7Y1RankTailInstance
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoPairSummedSource
+public import SymmetricSubgroupAsymptotics.Non2PreE7Y1RankTailInstance
+
+@[expose] public section
 
 /-!
 # The source-summed row for the two central three-pair actions
@@ -13,6 +17,7 @@ binary rank on the same complete source.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -48,14 +53,14 @@ theorem centralProductRankHot_card_le (b : ℕ) :
     by_cases hJ : BinaryRankHot (51 / 200) J.1
     · by_cases hK : BinaryRankHot (51 / 200) K.1
       · have h' : (⟨J.1, hJ⟩ : HB) = ⟨K.1, hK⟩ := by
-          exact Sum.inl.inj (by simpa only [f, hJ, hK, dite_true] using hJK)
+          exact Sum.inl.inj (by simpa only [f, hJ, hK, dite_true] using! hJK)
         exact congrArg (fun z : HB => z.1) h'
       · simp only [f, hJ, hK, dite_true, dite_false, reduceCtorEq] at hJK
     · by_cases hK : BinaryRankHot (51 / 200) K.1
       · simp only [f, hJ, hK, dite_true, dite_false, reduceCtorEq] at hJK
       · have h' : (⟨J.1, J.2.resolve_left hJ⟩ : HI) =
             ⟨K.1, K.2.resolve_left hK⟩ := by
-          exact Sum.inr.inj (by simpa only [f, hJ, hK, dite_false] using hJK)
+          exact Sum.inr.inj (by simpa only [f, hJ, hK, dite_false] using! hJK)
         exact congrArg (fun z : HI => z.1) h'
   have hcard := Nat.card_le_card_of_injective f hf
   rw [Nat.card_sum] at hcard
@@ -133,6 +138,7 @@ theorem completeWeight_cold (b : ℕ)
       normalCount D * completeQuotientWeight (R := Q ⧸ D.E) J +
         (normalCount D * D.lowerConstant) *
           (2 : ℝ) ^ ((3 / 5 : ℝ) * b) := by
+  letI : Fintype (Subgroup Q) := Fintype.ofFinite (Subgroup Q)
   unfold completeQuotientWeight completeQuotientCount normalCount
   rw [Nat.cast_sum]
   calc
@@ -166,6 +172,7 @@ theorem completeWeight_full (b : ℕ)
     (J : Subgroup (Equiv.Perm (Fin b))) :
     completeQuotientWeight (R := Q) J ≤
       normalCount D * ((Nat.factorial b : ℕ) : ℝ) ^ 16 := by
+  letI : Fintype (Subgroup Q) := Fintype.ofFinite (Subgroup Q)
   unfold completeQuotientWeight completeQuotientCount normalCount
   rw [Nat.cast_sum]
   calc
@@ -364,7 +371,7 @@ noncomputable def quotientSummedEnvelope :
       (mul_nonneg (mul_nonneg (by norm_num) C.fullConstant_nonneg)
         (by positivity)) (mul_nonneg (by positivity) hs)
   summed := fun b => by
-    simpa only [zero_mul, Real.rpow_zero, mul_one] using
+    simpa only [zero_mul, Real.rpow_zero, mul_one] using!
       C.summedCompleteWeight_envelope_le b
 
 /-- Public action package.  Forgetting the accepted predicate embeds its
@@ -396,9 +403,10 @@ noncomputable def rawSummedSource :
       ((C.quotientSummedEnvelope).summed b)
     unfold fusionCompleteSourceSum completeQuotientWeight completeQuotientCount
     rw [Nat.cast_sum]
-    exact Finset.sum_le_sum (fun N _ =>
+    convert Finset.sum_le_sum (s := Finset.univ) (fun N _ =>
       fusionSurvivingEpiCount_le_groupEpimorphism_card
-        (preE7NonPairAction 6 U) P N J)
+        (preE7NonPairAction 6 U) P N J) using 1 <;>
+      congr 1 <;> ext N <;> simp
 
 end PreE7DegreeSixCentralProductSource
 

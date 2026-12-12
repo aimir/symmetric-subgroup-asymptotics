@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGCubicNormCurveSpan
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCubicNormCurveSpan
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+
+@[expose] public section
 
 /-! A full span over an extension field gives a lower bound on the
 dimension of the span over the base field. This does not assume that
 the ambient extension-field vector space has the same base dimension. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGScalarRestrictionSpanRank
@@ -18,7 +23,7 @@ theorem finrank_le_base_span (F K V T : Type*)
   obtain ⟨b, hb, hsp, hli⟩ := exists_linearIndependent K (Set.range v)
   letI : Fintype b := Fintype.ofFinite _
   have hB : Submodule.span K (Set.range ((↑) : b → V)) = ⊤ := by
-    simpa only [Subtype.range_coe_subtype, Set.setOf_mem_eq] using hsp.trans hspan
+    simpa only [Subtype.range_coe_subtype, Set.setOf_mem_eq] using! hsp.trans hspan
   let B : Module.Basis b K V := Module.Basis.mk hli hB.ge
   let P := Submodule.span F (Set.range v)
   let w : b → P := fun x => ⟨x.val, Submodule.subset_span (hb x.property)⟩

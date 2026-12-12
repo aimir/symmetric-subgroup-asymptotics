@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalSimilitude
-import SymmetricSubgroupAsymptotics.CFSGTwistedAFixedNaturalImage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalSimilitude
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAFixedNaturalImage
+
+@[expose] public section
 
 /-! Every element of the ORIGINAL fixed Serre group has an actual
 elementary natural lift which is a similitude of the signed form. Only

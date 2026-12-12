@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegerVectorPolynomial
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Data.Finset.Lattice.Fold
-import Mathlib.Tactic.NormNum
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegerVectorPolynomial
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Data.Finset.Lattice.Fold
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! A positive integer linear functional separates any finite set of
 integer vectors. Nonzero difference polynomials have finitely many roots;
@@ -31,7 +35,7 @@ theorem separatorParameter_not_bad (S : Finset (Fin r→ℤ)) :
   intro h
   have hb := Finset.le_sup (s:=badRoots S) (f:=Int.natAbs) h
   have hm : max 2 ((badRoots S).sup Int.natAbs+1)≤(badRoots S).sup Int.natAbs := by
-    simpa only [separatorParameter,Int.natAbs_natCast] using hb
+    simpa only [separatorParameter,Int.natAbs_natCast] using! hb
   omega
 
 theorem separator_injective (S : Finset (Fin r→ℤ)) :

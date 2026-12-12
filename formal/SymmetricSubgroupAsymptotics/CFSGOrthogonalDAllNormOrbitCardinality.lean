@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.HyperbolicNormLevelSliceCardinality
 positive-nonzero norm slice. The bound applies at every norm, in every
 characteristic, and uses actual elementary words. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -34,7 +35,7 @@ theorem norm_slice_le_vectorOrbit [Finite K] (s : ℕ)
       exact congrFun hz (Sum.inl i)
     have hQ : splitQ K w = splitQ K v := by
       change dotDual p.val.1.1 p.val.2 = splitQ K v
-      simpa only [Q, add_zero] using p.property.2
+      simpa only [Q, add_zero] using! p.property.2
     refine ⟨w, ?_⟩
     obtain ⟨g, hg⟩ := exists_map_of_same_norm K s v w hv hw hQ.symm
     exact ⟨g, hg⟩
@@ -53,7 +54,7 @@ theorem norm_slice_le_vectorOrbit [Finite K] (s : ℕ)
       (Nat.card K ^ (s + 2) - 1) * Nat.card K ^ (s + 1) := by
     have h := card_levelSlice (I := Fin (s + 2)) Q (splitQ K v)
     have hs : s + 2 - 1 = s + 1 := by omega
-    simpa only [Fintype.card_fin, Nat.card_unique, mul_one, hs] using h
+    simpa only [Fintype.card_fin, Nat.card_unique, mul_one, hs] using! h
   rw [← hc]
   exact Nat.card_le_card_of_injective e he
 

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4WordCancellation
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4CentralWordMatrix
-import SymmetricSubgroupAsymptotics.CFSGTrialityRelativeWordLanguage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4WordCancellation
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4CentralWordMatrix
+public import SymmetricSubgroupAsymptotics.CFSGTrialityRelativeWordLanguage
+
+@[expose] public section
 
 /-! Every literal D4 Weyl word whose actual root action commutes with
 triality has the same integral action as a word in the two actual fixed
 relative Weyl words. The signed central-root normalization and residual
 central stabilizer are both proved from the original lattice roots. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -49,7 +54,7 @@ theorem exists_relative_word_action (w : List (Fin 4))
   rcases hz with rfl | rfl
   · refine ⟨r, ?_⟩
     have hzero : linearAction [] = 1 := rfl
-    simpa only [hzero, mul_one] using hw
+    simpa only [hzero, mul_one] using! hw
   · refine ⟨r ++ [false,true,false,true,false], ?_⟩
     rw [expandRelative_append, central_stabilizer_expand, linearAction_append]
     exact hw

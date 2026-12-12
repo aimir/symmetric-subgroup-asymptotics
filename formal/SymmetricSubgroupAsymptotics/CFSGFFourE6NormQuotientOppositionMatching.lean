@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6CharacteristicTwoOpposition
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientSelectedCovariance
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6CharacteristicTwoOpposition
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientSelectedCovariance
+
+@[expose] public section
 
 /-! The SAME quotient-to-norm basis matching intertwines the actual
 integral opposition. This is proved on literal fixed-unit representatives
 and orbit-sum basis vectors, not inferred from root weights. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
@@ -35,7 +40,7 @@ theorem normOpposition_normBasis (K:Type) [Field K] [CharP K 2] (k:PairIndex) :
   | inr r=>
     have htwice:diagramIndex (diagramIndex (selectedRepresentative (negativePair (Sum.inr r))))=
         selectedRepresentative (negativePair (Sum.inr r)) := diagramIndex_involutive _
-    simpa only [opposition_selected_inr,diagram_single,htwice] using
+    simpa only [opposition_selected_inr,diagram_single,htwice] using!
       (add_comm
         (Pi.single (diagramIndex (selectedRepresentative (negativePair (Sum.inr r)))) (1:K):Index→K)
         (Pi.single (selectedRepresentative (negativePair (Sum.inr r))) (1:K):Index→K))

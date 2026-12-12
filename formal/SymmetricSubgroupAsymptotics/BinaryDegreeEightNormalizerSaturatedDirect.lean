@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryDegreeEightDirectEntryCoverage
-import SymmetricSubgroupAsymptotics.BinaryOriginalWeightedPartialSelection
-import SymmetricSubgroupAsymptotics.FusionActualOrbitCharts
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryDegreeEightDirectEntryCoverage
+public import SymmetricSubgroupAsymptotics.BinaryOriginalWeightedPartialSelection
+public import SymmetricSubgroupAsymptotics.FusionActualOrbitCharts
+
+@[expose] public section
 
 /-!
 # Normalizer-saturated direct ownership in degree eight
@@ -19,6 +23,7 @@ subgroups of the ambient symmetric group.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical Pointwise
@@ -60,7 +65,7 @@ theorem nonemptyEntry_of_hasWeightedEntryAxis
     (H : HasWeightedEntryAxis U A.1) : Nonempty (DirectEntry8 U A.1) := by
   obtain ⟨hN,hE⟩ := H
   letI : A.1.Normal := hN
-  simpa only using hE
+  simpa only using! hE
 
 /-! ## Actual eight-point orbit models -/
 
@@ -214,7 +219,7 @@ theorem physical_card_le_direct_add_carrierResidual (n : ℕ) :
     rcases direct_or_carrierResidual hH with hd | hc
     · exact ⟨false,hd⟩
     · exact ⟨true,hc⟩)
-  simpa [A,add_comm] using h
+  simpa [A,add_comm] using! h
 
 /-! ## The saturated partial selection -/
 
@@ -295,7 +300,7 @@ theorem direct_recurrence (n : ℕ) (hn : 8 ≤ n) :
   · intro i A J
     exact (selection i).original_envelope A J
   · intro i A
-    simpa only [pow_one,one_mul] using (selection i).moment_le A (n-8) 1
+    simpa only [pow_one,one_mul] using! (selection i).moment_le A (n-8) 1
 
 theorem directRow_nonneg (n m : ℕ) : 0 ≤ directRow n m :=
   fusionPhysicalDirectRow_nonneg (fun _ : Action => 4) action _ _ _

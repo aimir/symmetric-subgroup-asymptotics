@@ -12,6 +12,8 @@ derived-times-centre at most32. No proper-F or offset classification is
 needed in this entire sector. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -69,7 +71,7 @@ theorem heisenberg13_rank_nine_derived_normalF_packet
     exact F.rank_nine_rank_additive_kernel_normalF_packet hU hrank hadd 3 11 5 hbound
       hsourcejoint (by omega) N hN hND himage hnonab
   · have himage : Nat.card (F.top.ker.map (QuotientGroup.mk' N))≤2^8 := by
-      simpa using F.moving_normal_kernel_image_card_le_half hU (0 : Fin 16) N hN
+      simpa using! F.moving_normal_kernel_image_card_le_half hU (0 : Fin 16) N hN
     exact F.rank_nine_rank_additive_joint_normalF_packet hU hrank hadd 3 8 8 hbound
       hquotjoint (by omega) N hND himage hnonab
 

@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.PrimitiveCompositionBoundedReceipt
-import SymmetricSubgroupAsymptotics.PrimitiveNaturalCompositionZero
-import SymmetricSubgroupAsymptotics.PrimitiveCompositionTail
-import SymmetricSubgroupAsymptotics.ChiefTernaryOrderBound
-import SymmetricSubgroupAsymptotics.FaithfulFiniteActionImage
-import SymmetricSubgroupAsymptotics.PrimitiveTernaryThreeTenthsWeight
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveCompositionBoundedReceipt
+public import SymmetricSubgroupAsymptotics.PrimitiveNaturalCompositionZero
+public import SymmetricSubgroupAsymptotics.PrimitiveCompositionTail
+public import SymmetricSubgroupAsymptotics.ChiefTernaryOrderBound
+public import SymmetricSubgroupAsymptotics.FaithfulFiniteActionImage
+public import SymmetricSubgroupAsymptotics.PrimitiveTernaryThreeTenthsWeight
+
+@[expose] public section
 
 /-!
 # Primitive three-tenths weight from published classification
@@ -20,6 +24,7 @@ composition-length theorem through `PrimitiveCompositionTail`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

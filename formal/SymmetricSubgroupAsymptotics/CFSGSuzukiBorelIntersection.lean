@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiSylowAlignment
-import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentProductCoordinates
-import SymmetricSubgroupAsymptotics.CFSGSuzukiFixedLine
-import SymmetricSubgroupAsymptotics.CFSGSuzukiWeylTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiSylowAlignment
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentProductCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiFixedLine
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiWeylTorus
+
+@[expose] public section
 
 /-! The intersection of the two original opposite Suzuki Borels is
 exactly the original normalized diagonal torus. The proof reads two
 original matrix entries, without assuming an abstract BN-pair. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSuzukiBorelIntersection

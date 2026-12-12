@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalTorusRestriction
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorusScalarSurjectivity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalTorusRestriction
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorusScalarSurjectivity
+
+@[expose] public section
 
 /-! Actual inner torus normalization removes both positive scalar
 coefficients. The two remaining field maps are kept separate until a
 genuine original-group coupling relation proves they agree. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPositiveNormalization

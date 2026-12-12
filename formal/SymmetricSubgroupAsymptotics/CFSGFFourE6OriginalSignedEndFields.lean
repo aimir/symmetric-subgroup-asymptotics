@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalEndFields
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalMixedA2
-import SymmetricSubgroupAsymptotics.CFSGA2SemilinearRigidity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalEndFields
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalMixedA2
+public import SymmetricSubgroupAsymptotics.CFSGA2SemilinearRigidity
+
+@[expose] public section
 
 /-! The same field map and reciprocal scalar act on both signs of each
 native F4 end A2. This is a theorem about the actual label-fixing
 subgroup, not a claim that arbitrary F4 automorphisms preserve lengths. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement

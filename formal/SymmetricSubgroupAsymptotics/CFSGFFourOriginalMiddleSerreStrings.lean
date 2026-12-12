@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRelations
-import SymmetricSubgroupAsymptotics.CFSGSerreDiagramLattice
-import Mathlib.Tactic.Module
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRelations
+public import SymmetricSubgroupAsymptotics.CFSGSerreDiagramLattice
+public import Mathlib.Tactic.Module
+
+@[expose] public section
 
 /-! A selected original-source pilot for the F4 integral basis frontier.
 The middle B2 string is normalized in the actual rational Serre quotient

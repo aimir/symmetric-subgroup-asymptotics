@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiFieldAutomorphisms
-import SymmetricSubgroupAsymptotics.CFSGSuzukiTorusNormalizerFaithful
-import SymmetricSubgroupAsymptotics.CFSGCoordinateConjugationNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiFieldAutomorphisms
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiTorusNormalizerFaithful
+public import SymmetricSubgroupAsymptotics.CFSGCoordinateConjugationNormalizer
+
+@[expose] public section
 
 /-! Actual field actions on the literal Suzuki unipotent group. The
 torus normalizer's proved first-layer faithfulness upgrades a prescribed
 field action on the first coordinate to its action on both coordinates.
 No whole rank-one recognition or new faithfulness premise is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -14,7 +19,7 @@ namespace SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentFieldActions
 open CFSGSuzukiFieldParameters CFSGSuzukiUnipotent
 open CFSGSuzukiFieldAutomorphisms CFSGCoordinateConjugationNormalizer
 
-private theorem ambient_mem_unipotent (m : ℕ) (sigma : Field m ≃+* Field m)
+theorem ambient_mem_unipotent (m : ℕ) (sigma : Field m ≃+* Field m)
     (g : CFSGSuzukiTorus.Ambient m) (hg : g ∈ unipotentSubgroup m) :
     ambientAut m sigma g ∈ unipotentSubgroup m := by
   obtain ⟨a,b,rfl⟩ := hg

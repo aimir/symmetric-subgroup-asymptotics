@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.Non2UnipotentPrefixPhysicalOwner
-import SymmetricSubgroupAsymptotics.Non2NoSelectedResidual
-import SymmetricSubgroupAsymptotics.Non2OutsideOrbitMenu
-import SymmetricSubgroupAsymptotics.RepeatedMarkerOwnerBound
+module
+
+public import SymmetricSubgroupAsymptotics.Non2UnipotentPrefixPhysicalOwner
+public import SymmetricSubgroupAsymptotics.Non2NoSelectedResidual
+public import SymmetricSubgroupAsymptotics.Non2OutsideOrbitMenu
+public import SymmetricSubgroupAsymptotics.RepeatedMarkerOwnerBound
+
+@[expose] public section
 
 /-!
 # Exhaustion after the physical E7 unipotent-prefix owner
@@ -21,6 +25,7 @@ complete repeated-marker owner, which already has the typed binary handoff.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

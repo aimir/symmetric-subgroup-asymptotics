@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryThreeSingularRays
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryThreeSingularRays
+
+@[expose] public section
 
 /-! A literal singular residue vector avoids any two one-dimensional
 subspaces, uniformly over all fields including q=2. Three displayed
 singular rays and dimension one suffice; no residue census is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

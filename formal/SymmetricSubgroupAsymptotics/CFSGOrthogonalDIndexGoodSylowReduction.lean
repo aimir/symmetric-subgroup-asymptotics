@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.CFSGOrthogonalBCharTwoGoodSylowReduction
 /-! Exact residual refinement removing the entire original type-D
 family from the good-Sylow task. Other still-open tags are unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction
 

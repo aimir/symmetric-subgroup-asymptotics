@@ -12,6 +12,7 @@ case uses actual two-coordinate axis/graph compression. The original
 translation head has dimension three at prime top two. No new catalogue,
 CFSG callback, current-degree bound, or arbitrary normal-rank lift occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.OriginalAffineEightTwoBlockSharpStep
@@ -53,7 +54,7 @@ theorem quotient_genRank_le_three (height : Nat.card block.Fibre = 8)
     exact hh.trans_eq he
   have htop : MarkedC4.genRank block.Top ≤ 1 :=
     FiniteGroupBinaryOrderGenerators.genRank_le_of_card_le_two_pow block.Top 1
-      (by simpa only [pow_one] using htopcard)
+      (by simpa only [pow_one] using! htopcard)
   obtain ⟨i,⟨e⟩⟩ := exists_quotient_model J block P height
   fin_cases i
   · have hc : Nat.card S.D = 7 :=
@@ -88,7 +89,7 @@ include P in
 theorem genRank_le_six (height : Nat.card block.Fibre = 8) (hn : n = 16) :
     MarkedC4.genRank J ≤ 6 := by
   have hproduct : 8*Nat.card block.Points = n := by
-    simpa only [height,Nat.card_fin] using block.degree_product
+    simpa only [height,Nat.card_fin] using! block.degree_product
   have ht : Nat.card block.Points = 2 := by omega
   have hprime : (Fintype.card block.Points).Prime := by
     rw [Fintype.card_eq_nat_card,ht]
@@ -103,7 +104,7 @@ theorem genRank_le_six (height : Nat.card block.Fibre = 8) (hn : n = 16) :
     exact dvd_pow_self _ hdpos.ne'
   have hp : P.p = 2 := Nat.prime_eq_prime_of_dvd_pow P.p_prime Nat.prime_two hpdiv
   have hd : translationDimension J block P = 3 := Nat.pow_right_injective (by decide : 2 ≤ 2)
-    (by simpa only [hp] using hpow)
+    (by simpa only [hp] using! hpow)
   have hcapacity := ActualWreathPrimeTopChiefOrdinaryBudget.elementary_capacity_le_dimension
     (OriginalBlockOrdinaryCompressionState.initialState J block) (QuotientGroup.mk' P.V)
       (translationChart J block P) block.base hprime
@@ -122,7 +123,7 @@ theorem genRank_le_sharpFloor (height : Nat.card block.Fibre = 8) (hn : n = 16) 
   have hsix : 6 ≤ sharpFloor 16 := TinyPrimeTopSharpFloorNumerics.le_sharpFloor_of_square
     16 6 4 (by decide)
       (TinyPrimeTopSharpFloorNumerics.log_le_of_pow 16 4 (by decide) (by decide)) (by decide)
-  exact (genRank_le_six J block P height hn).trans (by simpa only [hn] using hsix)
+  exact (genRank_le_six J block P height hn).trans (by simpa only [hn] using! hsix)
 
 include P in
 theorem exists_generating_finset (height : Nat.card block.Fibre = 8) (hn : n = 16) :

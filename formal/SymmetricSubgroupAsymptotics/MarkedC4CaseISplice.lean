@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.MarkedC4ProductColumns
-import SymmetricSubgroupAsymptotics.MarkedC4LayerCake
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4ProductColumns
+public import SymmetricSubgroupAsymptotics.MarkedC4LayerCake
+
+@[expose] public section
 
 /-!
 # The numerical Case-I marked-C4 splice
@@ -12,6 +16,7 @@ by independent worst-case estimates.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

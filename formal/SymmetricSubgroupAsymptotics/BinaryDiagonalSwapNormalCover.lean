@@ -11,6 +11,7 @@ positive uniform normal-generator bound lifts without an extra position.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -48,7 +49,7 @@ private theorem translation_inter_ne_bot [Nontrivial V]
       refine ⟨?_, (translations φ).mul_mem
         ((translations_normal φ).conj_mem v hv x) ((translations φ).inv_mem hv)⟩
       have hi := hN.conj_mem x⁻¹ (N.inv_mem hx) v
-      simpa only [mul_assoc] using N.mul_mem hx hi
+      simpa only [mul_assoc] using! N.mul_mem hx hi
     have he : x * v * x⁻¹ * v⁻¹ = 1 := Subgroup.mem_bot.mp (hbot ▸ hc)
     calc
       x * v = (x * v * x⁻¹ * v⁻¹) * (v * x) := by group
@@ -80,7 +81,7 @@ theorem normal_cover [Nontrivial V] (hφ : Function.Injective φ)
     by_cases heq : v.1 = v.2
     · have hdiag : v.1 ∈ S := by
         change (inl (v.1, v.1) : Model φ) ∈ N
-        simpa only [heq] using hvN
+        simpa only [heq] using! hvN
       have hnontriv : v.1 ≠ 1 := by
         intro h
         exact hv1 (Prod.ext h (heq.symm.trans h))
@@ -95,7 +96,7 @@ theorem normal_cover [Nontrivial V] (hφ : Function.Injective φ)
         rw [← map_mul] at h
         change (inl (v.1 * v.2, v.2 * v.1) : Model φ) ∈ N at h
         change (inl (v.1 * v.2, v.1 * v.2) : Model φ) ∈ N
-        simpa only [mul_comm v.2 v.1] using h
+        simpa only [mul_comm v.2 v.1] using! h
       have hnontriv : v.1 * v.2 ≠ 1 := by
         intro h
         apply heq

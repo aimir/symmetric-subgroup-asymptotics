@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootComponents
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexNormalizerIntersection
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPartialFlagUpper
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootComponents
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexNormalizerIntersection
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPartialFlagUpper
+
+@[expose] public section
 
 /-! The genuine component parity excludes the remaining last-plane
 swap in the SAME actual D group, in every characteristic. Thus its
 literal U-normalizer is triangular. No full isometry-group recognition
 or characteristic-two determinant shortcut is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexComponentNormalizer

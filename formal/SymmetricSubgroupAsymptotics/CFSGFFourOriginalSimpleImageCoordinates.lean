@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGFiniteImageCoordinateSpan
-import SymmetricSubgroupAsymptotics.CFSGFFourIntegralRealization
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormSimpleCoefficientPilot
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientStepEntries
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFiniteImageCoordinateSpan
+public import SymmetricSubgroupAsymptotics.CFSGFFourIntegralRealization
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormSimpleCoefficientPilot
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientStepEntries
+
+@[expose] public section
 
 /-! Integral coordinates on the four actual original F4 positive simple
 images. They give source injectivity on their four-vector span, which is
@@ -10,6 +14,7 @@ faithfulness of the complete original representation is assumed. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGFFourOriginalSimpleImageCoordinates
 open CFSG.Models.Chevalley CFSGFFourSerreMatrices
 open CFSGExceptionalNormTwoBases CFSGExceptionalCartanPositiveDefinite
@@ -37,7 +42,9 @@ private theorem erase_col (i:Fin 4) :
     eraseGeck (col i)=.inr (-simpleVector (representative i)) := by
   change Sum.inr (negativeIndex CartanMatrix.E₆ CartanMatrix.E₆_transpose E6_positive_definite
     (E6Index (representative i))).val=Sum.inr (-simpleVector (representative i))
-  rw [negative_val,E6Index_val]
+  simpa only [E6Index_val] using congrArg Sum.inr
+    (negative_val CartanMatrix.E₆ CartanMatrix.E₆_transpose E6_positive_definite
+      (E6Index (representative i)))
 
 theorem integer_coordinate (i j:Fin 4) : integerE j (row i) (col i)=simpleEntryData i j := by
   fin_cases j

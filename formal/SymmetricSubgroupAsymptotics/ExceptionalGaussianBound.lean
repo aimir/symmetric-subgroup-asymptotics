@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.ExceptionalLiftKernel
+module
+
+public import SymmetricSubgroupAsymptotics.ExceptionalLiftKernel
+
+@[expose] public section
 
 /-!
 # Uniform exceptional Gaussian incidence sum

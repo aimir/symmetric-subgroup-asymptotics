@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFixedWords
-import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleHigherLeading
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFixedWords
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleHigherLeading
+
+@[expose] public section
 
 /-! The four original middle parameters are unique. Ambient simple leading
 coordinates recover the first two; the checked higher-factor theorem and
 actual simple-parameter injection recover the last two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -23,7 +28,7 @@ local notation "hp" => E6_positive_definite
 local notation "ho" => CartanMatrix.E₆_off_diag_nonpos
 local instance : DecidableEq (Roots A) := Classical.decEq _
 
-private abbrev simplePositive (K : Type) [Field K] (j : Fin 6) (t : K) : Positive K :=
+abbrev simplePositive (K : Type) [Field K] (j : Fin 6) (t : K) : Positive K :=
   positiveRoot A hd hs hp ho K j t
 
 def matrixMiddleWord (K : Type) [Field K] (a b c d : K) : Positive K :=
@@ -77,7 +82,6 @@ theorem middleWord_parameters_eq (m : ℕ) (a b c d a' b' c' d' : Field m)
   have hl := congrArg (ambientLeading (Field m)) hpos
   have ha := congrArg (fun z : Multiplicative (Fin 6→Field m)=>z.toAdd 2) hl
   have hb := congrArg (fun z : Multiplicative (Fin 6→Field m)=>z.toAdd 3) hl
-  dsimp only at ha hb
   rw [matrixMiddleWord_leading_two,matrixMiddleWord_leading_two] at ha
   rw [matrixMiddleWord_leading_three,matrixMiddleWord_leading_three] at hb
   rw [←ha,←hb] at he
@@ -85,7 +89,7 @@ theorem middleWord_parameters_eq (m : ℕ) (a b c d a' b' c' d' : Field m)
       middleLong (Field m) d'*middleShort (Field m) c' := by
     apply mul_left_cancel (a := modelRoot CartanMatrix.F₄ (Field m) false 1 a*
       modelRoot CartanMatrix.F₄ (Field m) false 2 b)
-    simpa only [middleWord,mul_assoc] using he
+    simpa only [middleWord,mul_assoc] using! he
   have hh := congrArg (rawHom (Field m)) ht
   simp only [map_mul,rawHom_middleLong,rawHom_middleShort] at hh
   have hc := middleFactor_snd_eq (Field m) (RingEquiv.refl (Field m)) d d' c c' hh

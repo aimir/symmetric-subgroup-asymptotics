@@ -17,6 +17,7 @@ power-of-two estimate is supplied for later numerical assembly.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -24,7 +25,7 @@ namespace SymmetricSubgroupAsymptotics
 
 attribute [-instance] originalNormalFintype
 
-private abbrev C2 := Multiplicative (ZMod 2)
+private abbrev C2Local := Multiplicative (ZMod 2)
 private abbrev NormalAxis (G : Type*) [Group G] :=
   {N : Subgroup G // N.Normal}
 
@@ -38,7 +39,7 @@ structure CentralBinaryAxisWeightComparison
   projection : X →* A
   projection_surjective : Function.Surjective projection
   central_kernel : ∀ z ∈ projection.ker, ∀ x : X, z * x = x * z
-  kernelCharacter : projection.ker →* C2
+  kernelCharacter : projection.ker →* C2Local
   kernelCharacter_injective : Function.Injective kernelCharacter
   baseCoefficient : ℕ
   productCoefficient : ℕ
@@ -46,7 +47,7 @@ structure CentralBinaryAxisWeightComparison
     (Nat.card (GroupEpimorphism J A) : ℝ) ≤
       (baseCoefficient : ℝ) * completeQuotientWeight (R := Q) J
   product_bound : ∀ {b : ℕ} (J : Subgroup (Equiv.Perm (Fin b))),
-    (Nat.card (GroupEpimorphism J (A × C2)) : ℝ) ≤
+    (Nat.card (GroupEpimorphism J (A × C2Local)) : ℝ) ≤
       (productCoefficient : ℝ) * completeQuotientWeight (R := Q) J
 
 attribute [instance]
@@ -61,13 +62,13 @@ variable {Q X : Type*} [Group Q] [Finite Q] [Group X] [Finite X]
 /-- Homomorphisms into the central kernel inject into binary characters. -/
 theorem kernel_hom_card_le
     {J : Type*} [Group J] [Finite J] :
-    Nat.card (J →* D.projection.ker) ≤ Nat.card (J →* C2) := by
+    Nat.card (J →* D.projection.ker) ≤ Nat.card (J →* C2Local) := by
   letI : Finite (J →* D.projection.ker) :=
     Finite.of_injective
       (fun f : J →* D.projection.ker ↦ (f : J → D.projection.ker))
       DFunLike.coe_injective
-  letI : Finite (J →* C2) :=
-    Finite.of_injective (fun f : J →* C2 ↦ (f : J → C2))
+  letI : Finite (J →* C2Local) :=
+    Finite.of_injective (fun f : J →* C2Local ↦ (f : J → C2Local))
       DFunLike.coe_injective
   exact Nat.card_le_card_of_injective
     (fun f : J →* D.projection.ker ↦ D.kernelCharacter.comp f)
@@ -80,7 +81,7 @@ theorem epi_card_le {b : ℕ}
     (J : Subgroup (Equiv.Perm (Fin b))) :
     (Nat.card (GroupEpimorphism J X) : ℝ) ≤
       ((D.productCoefficient +
-          D.baseCoefficient * Nat.card (D.A →* C2) : ℕ) : ℝ) *
+          D.baseCoefficient * Nat.card (D.A →* C2Local) : ℕ) : ℝ) *
         completeQuotientWeight (R := Q) J := by
   have hlift := epi_card_le_centralLift (J := J) D.projection
     D.projection_surjective D.central_kernel
@@ -93,32 +94,32 @@ theorem epi_card_le {b : ℕ}
     exact_mod_cast hlift
   have hkerReal :
       (Nat.card (J →* D.projection.ker) : ℝ) ≤
-        Nat.card (J →* C2) := by
+        Nat.card (J →* C2Local) := by
     exact_mod_cast hker
   have htwistReal :
       (Nat.card (GroupEpimorphism J D.A) : ℝ) *
-          Nat.card (J →* C2) ≤
-        Nat.card (GroupEpimorphism J (D.A × C2)) +
+          Nat.card (J →* C2Local) ≤
+        Nat.card (GroupEpimorphism J (D.A × C2Local)) +
           (Nat.card (GroupEpimorphism J D.A) : ℝ) *
-            Nat.card (D.A →* C2) := by
+            Nat.card (D.A →* C2Local) := by
     exact_mod_cast htwist
   calc
     (Nat.card (GroupEpimorphism J X) : ℝ) ≤
         (Nat.card (GroupEpimorphism J D.A) : ℝ) *
           Nat.card (J →* D.projection.ker) := hliftReal
     _ ≤ (Nat.card (GroupEpimorphism J D.A) : ℝ) *
-          Nat.card (J →* C2) :=
+          Nat.card (J →* C2Local) :=
       mul_le_mul_of_nonneg_left hkerReal (Nat.cast_nonneg _)
-    _ ≤ Nat.card (GroupEpimorphism J (D.A × C2)) +
+    _ ≤ Nat.card (GroupEpimorphism J (D.A × C2Local)) +
           (Nat.card (GroupEpimorphism J D.A) : ℝ) *
-            Nat.card (D.A →* C2) := htwistReal
+            Nat.card (D.A →* C2Local) := htwistReal
     _ ≤ D.productCoefficient * completeQuotientWeight (R := Q) J +
           (D.baseCoefficient * completeQuotientWeight (R := Q) J) *
-            Nat.card (D.A →* C2) := by
+            Nat.card (D.A →* C2Local) := by
       exact add_le_add (D.product_bound J)
         (mul_le_mul_of_nonneg_right (D.base_bound J) (Nat.cast_nonneg _))
     _ = ((D.productCoefficient +
-          D.baseCoefficient * Nat.card (D.A →* C2) : ℕ) : ℝ) *
+          D.baseCoefficient * Nat.card (D.A →* C2Local) : ℕ) : ℝ) *
         completeQuotientWeight (R := Q) J := by
       push_cast
       ring
@@ -142,7 +143,7 @@ structure CentralBinaryRecursiveComparison
       (baseCoefficient : ℝ) * completeQuotientWeight (R := Q) J
   product_complete_bound : ∀ {b : ℕ}
       (J : Subgroup (Equiv.Perm (Fin b))),
-    completeQuotientWeight (R := A × C2) J ≤
+    completeQuotientWeight (R := A × C2Local) J ≤
       (productCoefficient : ℝ) * completeQuotientWeight (R := Q) J
 
 namespace CentralBinaryRecursiveComparison
@@ -164,12 +165,12 @@ noncomputable def ofGlobal
   productCoefficient := 1
   base_complete_bound := by
     intro b J
-    simpa only [Nat.cast_one, one_mul] using
+    simpa only [Nat.cast_one, one_mul] using!
       completeQuotientWeight_le_of_surjective
         G.baseQuotient G.baseQuotient_surjective J
   product_complete_bound := by
     intro b J
-    simpa only [Nat.cast_one, one_mul] using
+    simpa only [Nat.cast_one, one_mul] using!
       completeQuotientWeight_le_of_surjective
         G.productQuotient G.productQuotient_surjective J
 
@@ -180,11 +181,11 @@ noncomputable def prodC2
     (nextCoefficient : ℕ)
     (next_complete_bound : ∀ {b : ℕ}
       (J : Subgroup (Equiv.Perm (Fin b))),
-      completeQuotientWeight (R := (A × C2) × C2) J ≤
+      completeQuotientWeight (R := (A × C2Local) × C2Local) J ≤
         (nextCoefficient : ℝ) * completeQuotientWeight (R := Q) J) :
-    CentralBinaryRecursiveComparison Q (R × C2) (A × C2) := by
-  let projectionProduct : R × C2 →* A × C2 :=
-    D.projection.prodMap (MonoidHom.id C2)
+    CentralBinaryRecursiveComparison Q (R × C2Local) (A × C2Local) := by
+  let projectionProduct : R × C2Local →* A × C2Local :=
+    D.projection.prodMap (MonoidHom.id C2Local)
   let kernelFst : projectionProduct.ker →* D.projection.ker :=
     { toFun := fun z =>
         (⟨z.1.1, by
@@ -266,18 +267,18 @@ noncomputable def quotient
       (QuotientGroup.mk'_surjective image.1) J).trans
         (D.base_complete_bound J))
   · intro b J
-    let productMap : A × C2 →* (A ⧸ image.1) × C2 :=
-      (QuotientGroup.mk' image.1).prodMap (MonoidHom.id C2)
+    let productMap : A × C2Local →* (A ⧸ image.1) × C2Local :=
+      (QuotientGroup.mk' image.1).prodMap (MonoidHom.id C2Local)
     have hproductMap : Function.Surjective productMap :=
       (QuotientGroup.mk'_surjective image.1).prodMap
         Function.surjective_id
     have hepi :
-        (Nat.card (GroupEpimorphism J ((A ⧸ image.1) × C2)) : ℝ) ≤
-          completeQuotientWeight (R := (A ⧸ image.1) × C2) J := by
-      let N : NormalAxis ((A ⧸ image.1) × C2) := ⟨⊥, inferInstance⟩
+        (Nat.card (GroupEpimorphism J ((A ⧸ image.1) × C2Local)) : ℝ) ≤
+          completeQuotientWeight (R := (A ⧸ image.1) × C2Local) J := by
+      let N : NormalAxis ((A ⧸ image.1) × C2Local) := ⟨⊥, inferInstance⟩
       exact card_groupEpimorphism_le_completeQuotientWeight J N
         (QuotientGroup.quotientBot
-          (G := (A ⧸ image.1) × C2)).symm
+          (G := (A ⧸ image.1) × C2Local)).symm
     exact hepi.trans ((completeQuotientWeight_le_of_surjective
       productMap hproductMap J).trans (D.product_complete_bound J))
 
@@ -287,7 +288,7 @@ def coefficient : ℕ :=
   ∑ M : NormalAxis R,
     ((D.quotient M).productCoefficient +
       (D.quotient M).baseCoefficient *
-        Nat.card ((D.quotient M).A →* C2))
+        Nat.card ((D.quotient M).A →* C2Local))
 
 theorem coefficient_nonneg : (0 : ℝ) ≤ D.coefficient :=
   Nat.cast_nonneg _
@@ -306,7 +307,7 @@ theorem completeQuotientWeight_le {b : ℕ}
       ∑ M : NormalAxis R,
         (((D.quotient M).productCoefficient +
           (D.quotient M).baseCoefficient *
-            Nat.card ((D.quotient M).A →* C2) : ℕ) : ℝ) *
+            Nat.card ((D.quotient M).A →* C2Local) : ℕ) : ℝ) *
           completeQuotientWeight (R := Q) J := by
       apply Finset.sum_le_sum
       intro M _
@@ -314,7 +315,7 @@ theorem completeQuotientWeight_le {b : ℕ}
     _ = (∑ M : NormalAxis R,
           (((D.quotient M).productCoefficient +
             (D.quotient M).baseCoefficient *
-              Nat.card ((D.quotient M).A →* C2) : ℕ) : ℝ)) *
+              Nat.card ((D.quotient M).A →* C2Local) : ℕ) : ℝ)) *
           completeQuotientWeight (R := Q) J := by
       rw [Finset.sum_mul]
     _ = (D.coefficient : ℝ) *
@@ -336,7 +337,7 @@ theorem coefficient_le_two_pow
   have hterm : ∀ M : NormalAxis R,
       (D.quotient M).productCoefficient +
           (D.quotient M).baseCoefficient *
-            Nat.card ((D.quotient M).A →* C2) ≤
+            Nat.card ((D.quotient M).A →* C2Local) ≤
         2 ^ (c + a + 1) := by
     intro M
     letI : M.1.Normal := M.2
@@ -346,23 +347,23 @@ theorem coefficient_le_two_pow
       exact (Nat.card_le_card_of_surjective
         (QuotientGroup.mk' image.1)
         (QuotientGroup.mk'_surjective image.1)).trans hA
-    have hhom : Nat.card ((A ⧸ image.1) →* C2) ≤ 2 ^ a := by
+    have hhom : Nat.card ((A ⧸ image.1) →* C2Local) ≤ 2 ^ a := by
       calc
-        Nat.card ((A ⧸ image.1) →* C2) ≤
-            Nat.card ((A ⧸ image.1) → C2) :=
+        Nat.card ((A ⧸ image.1) →* C2Local) ≤
+            Nat.card ((A ⧸ image.1) → C2Local) :=
           Nat.card_le_card_of_injective
-            (fun f : (A ⧸ image.1) →* C2 ↦
-              (f : (A ⧸ image.1) → C2))
+            (fun f : (A ⧸ image.1) →* C2Local ↦
+              (f : (A ⧸ image.1) → C2Local))
             DFunLike.coe_injective
         _ = 2 ^ Nat.card (A ⧸ image.1) := by
           rw [Nat.card_fun]
-          norm_num [C2]
+          norm_num [C2Local]
         _ ≤ 2 ^ a := Nat.pow_le_pow_right (by norm_num) hquotientCard
     change D.productCoefficient + D.baseCoefficient *
-        Nat.card ((A ⧸ image.1) →* C2) ≤ _
+        Nat.card ((A ⧸ image.1) →* C2Local) ≤ _
     calc
       D.productCoefficient + D.baseCoefficient *
-          Nat.card ((A ⧸ image.1) →* C2) ≤
+          Nat.card ((A ⧸ image.1) →* C2Local) ≤
         2 ^ c + 2 ^ c * 2 ^ a :=
           Nat.add_le_add hproduct (Nat.mul_le_mul hbase hhom)
       _ = 2 ^ c * (1 + 2 ^ a) := by ring
@@ -379,7 +380,7 @@ theorem coefficient_le_two_pow
     (∑ M : NormalAxis R,
         ((D.quotient M).productCoefficient +
           (D.quotient M).baseCoefficient *
-            Nat.card ((D.quotient M).A →* C2))) ≤
+            Nat.card ((D.quotient M).A →* C2Local))) ≤
       ∑ _M : NormalAxis R, 2 ^ (c + a + 1) := by
         apply Finset.sum_le_sum
         intro M _
@@ -409,7 +410,7 @@ theorem coefficient_le_two_pow_of_card_le_pow
   have hterm : ∀ M : NormalAxis R,
       (D.quotient M).productCoefficient +
           (D.quotient M).baseCoefficient *
-            Nat.card ((D.quotient M).A →* C2) ≤
+            Nat.card ((D.quotient M).A →* C2Local) ≤
         2 ^ (c + a + 1) := by
     intro M
     letI : M.1.Normal := M.2
@@ -421,18 +422,18 @@ theorem coefficient_le_two_pow_of_card_le_pow
         (QuotientGroup.mk'_surjective image.1)).trans hA
     have hcharacter : binaryCharacterRank (A ⧸ image.1) ≤ a :=
       binaryCharacterRank_le_of_card_le_pow (A ⧸ image.1) a hquotientCard
-    have hhom : Nat.card ((A ⧸ image.1) →* C2) ≤ 2 ^ a := by
-      have hcard : Nat.card ((A ⧸ image.1) →* C2) =
+    have hhom : Nat.card ((A ⧸ image.1) →* C2Local) ≤ 2 ^ a := by
+      have hcard : Nat.card ((A ⧸ image.1) →* C2Local) =
           2 ^ binaryCharacterRank (A ⧸ image.1) := by
         rw [binaryAbelianizationGroupHom_card]
         simp
       rw [hcard]
       exact Nat.pow_le_pow_right (by norm_num) hcharacter
     change D.productCoefficient + D.baseCoefficient *
-        Nat.card ((A ⧸ image.1) →* C2) ≤ _
+        Nat.card ((A ⧸ image.1) →* C2Local) ≤ _
     calc
       D.productCoefficient + D.baseCoefficient *
-          Nat.card ((A ⧸ image.1) →* C2) ≤
+          Nat.card ((A ⧸ image.1) →* C2Local) ≤
         2 ^ c + 2 ^ c * 2 ^ a :=
           Nat.add_le_add hproduct (Nat.mul_le_mul hbase hhom)
       _ = 2 ^ c * (1 + 2 ^ a) := by ring
@@ -449,7 +450,7 @@ theorem coefficient_le_two_pow_of_card_le_pow
     (∑ M : NormalAxis R,
         ((D.quotient M).productCoefficient +
           (D.quotient M).baseCoefficient *
-            Nat.card ((D.quotient M).A →* C2))) ≤
+            Nat.card ((D.quotient M).A →* C2Local))) ≤
       ∑ _M : NormalAxis R, 2 ^ (c + a + 1) := by
         apply Finset.sum_le_sum
         intro M _

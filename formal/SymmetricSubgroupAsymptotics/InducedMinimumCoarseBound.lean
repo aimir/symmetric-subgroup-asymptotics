@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.InducedMinimumUniformCapacity
-import SymmetricSubgroupAsymptotics.PrimeGridMiddleElementary
+module
+
+public import SymmetricSubgroupAsymptotics.InducedMinimumUniformCapacity
+public import SymmetricSubgroupAsymptotics.PrimeGridMiddleElementary
+
+@[expose] public section
 
 /-! A coarse actual generator bound used only for the empty prime-to
 support fallback in the logarithmic arithmetic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.InducedMinimumUniformCapacity
@@ -23,7 +28,7 @@ theorem coarse : (capacity H rho : ℝ)≤(Module.finrank (ZMod p) V : ℝ)*H.in
     intro q
     have hw : (primeGridMiddleWidth p (j q) : ℝ)≤(p : ℝ)^j q := by
       exact_mod_cast primeGridMiddleWidth_le_card p (j q)
-    simpa only [mul_one] using hw)
-  simpa only [mul_one] using h
+    simpa only [mul_one] using! hw)
+  simpa only [mul_one] using! h
 
 end SymmetricSubgroupAsymptotics.InducedMinimumUniformCapacity

@@ -6,6 +6,9 @@ successor-degree transfer theorem. The remaining numerical M24 payload is
 outer-only. The21-sporadic good-Sylow guard, all other numerical scopes,
 and four published bundles remain explicit. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

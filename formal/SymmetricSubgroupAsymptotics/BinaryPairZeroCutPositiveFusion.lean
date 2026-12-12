@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryPairZeroCutFusion
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairZeroCutFusion
+
+@[expose] public section
 
 /-! Zero cut also has a strictly positive original gap at pair exponents
 nine and ten. These fixed widths may use finite direct decay without the
 stronger margin used by the uniform wide aggregate. The capacity and
 extension remain those of the original frame and normal subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

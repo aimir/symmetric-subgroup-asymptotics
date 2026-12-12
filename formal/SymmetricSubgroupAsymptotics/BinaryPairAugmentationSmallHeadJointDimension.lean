@@ -5,6 +5,8 @@ original submodule cannot have a hyperplane as its lower pair layer.
 The resulting strict JOINT dimension bound retains the original kernel. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 local instance augmentationSmallHeadJointPrimeTwo : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩

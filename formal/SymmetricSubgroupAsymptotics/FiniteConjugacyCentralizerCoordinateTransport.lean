@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.FiniteConjugacyCentralizerCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteConjugacyCentralizerCoordinates
+
+@[expose] public section
 
 /-!
 # Transport selected centralizer coordinates across a group equivalence
@@ -11,6 +15,7 @@ equivalence is the checked Cayley reflection into that literal subgroup.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -25,11 +30,11 @@ def centralizerSingletonMulEquiv (e : G ≃* H) (g : G) :
   toFun x := ⟨e (x : G), by
     apply Subgroup.mem_centralizer_singleton_iff.mpr
     have hx := Subgroup.mem_centralizer_singleton_iff.mp x.property
-    simpa only [map_mul] using congrArg e hx⟩
+    simpa only [map_mul] using! congrArg e hx⟩
   invFun y := ⟨e.symm (y : H), by
     apply Subgroup.mem_centralizer_singleton_iff.mpr
     have hy := Subgroup.mem_centralizer_singleton_iff.mp y.property
-    simpa only [map_mul, e.symm_apply_apply] using congrArg e.symm hy⟩
+    simpa only [map_mul, e.symm_apply_apply] using! congrArg e.symm hy⟩
   left_inv x := Subtype.ext (e.symm_apply_apply (x : G))
   right_inv y := Subtype.ext (e.apply_symm_apply (y : H))
   map_mul' x y := Subtype.ext (map_mul e (x : G) (y : G))
@@ -40,7 +45,7 @@ def kerCompMulEquiv (f : G →* K) (e : G ≃* H) :
   toFun x := ⟨e.symm (x : H), by exact x.property⟩
   invFun y := ⟨e (y : G), by
     change f (e.symm (e (y : G))) = 1
-    simpa only [e.symm_apply_apply] using y.property⟩
+    simpa only [e.symm_apply_apply] using! y.property⟩
   left_inv x := Subtype.ext (e.apply_symm_apply (x : H))
   right_inv y := Subtype.ext (e.symm_apply_apply (y : G))
   map_mul' x y := Subtype.ext (map_mul e.symm (x : H) (y : H))
@@ -99,7 +104,7 @@ noncomputable def mapEquiv (e : G ≃* H) :
     intro i j hij
     apply D.separated i j
     have h := e.symm.toMonoidHom.map_isConj hij
-    simpa only [MulEquiv.coe_toMonoidHom, e.symm_apply_apply] using h
+    simpa only [MulEquiv.coe_toMonoidHom, e.symm_apply_apply] using! h
   centralizer i :=
     (D.centralizer i).mapCentralizerEquiv e (representative i) rfl
   claimed_class_sum := by

@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.SurjectiveRepresentationGeneratorTransport
 The permutation relation is explicit, so an abstract group equivalence alone
 never substitutes a different permutation action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PairTopNaturalCoordinateDualTransport
 
@@ -30,9 +31,9 @@ def reindex : Representation.IntertwiningMap
       v (coords.symm ((e p : Equiv.Perm L)⁻¹ x))
     have hx : coords ((p : Equiv.Perm I)⁻¹ (coords.symm x))=
         (e p : Equiv.Perm L)⁻¹ x := by
-      simpa only [map_inv, Subgroup.coe_inv, Equiv.apply_symm_apply] using
+      simpa only [map_inv, Subgroup.coe_inv, Equiv.apply_symm_apply] using!
         hact p⁻¹ (coords.symm x)
-    simpa only [Equiv.symm_apply_apply] using
+    simpa only [Equiv.symm_apply_apply] using!
       congrArg (fun y : L => v (coords.symm y)) hx
 
 theorem reindex_injective : Function.Injective (reindex P T e coords hact) := by
@@ -40,7 +41,7 @@ theorem reindex_injective : Function.Injective (reindex P T e coords hact) := by
   funext i
   have hi := congrFun h (coords i)
   change v (coords.symm (coords i))=w (coords.symm (coords i)) at hi
-  simpa only [Equiv.symm_apply_apply] using hi
+  simpa only [Equiv.symm_apply_apply] using! hi
 
 include e coords hact in
 theorem dual_uniform {H : ℕ}

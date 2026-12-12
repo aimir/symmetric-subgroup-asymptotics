@@ -6,6 +6,7 @@ Both actual generator inclusions are checked pointwise by the Lean kernel.
 This states no catalogue completeness, frame bound, or normal bound. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineSixteenTop8CatalogueBinding

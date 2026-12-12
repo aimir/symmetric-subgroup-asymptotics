@@ -6,6 +6,7 @@ normal subgroup of both augmentation models. The proof uses faithful
 translation centralizers and the displayed two-step unipotent action. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -117,7 +118,7 @@ private theorem translation_inter_ne_bot (full : Bool)
           ((modelTranslations_normal full).conj_mem v hv x)
           ((modelTranslations full).inv_mem hv)⟩
         have hi := hN.conj_mem x⁻¹ (N.inv_mem hx) v
-        simpa only [mul_assoc] using N.mul_mem hx hi
+        simpa only [mul_assoc] using! N.mul_mem hx hi
       have he : x * v * x⁻¹ * v⁻¹ = 1 :=
         Subgroup.mem_bot.mp (hbot ▸ hcomm)
       calc

@@ -1,6 +1,7 @@
 import SymmetricSubgroupAsymptotics.Row246SignedTopProfile
 import SymmetricSubgroupAsymptotics.LinearSemidirectActualImageKernelChart
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Row246ActualSignedImage
 open Row246OriginalAffineEmbedding

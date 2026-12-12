@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckEnvelopeBlocks
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckNormalizerEnvelopeTwist
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeBruhatCover
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRootSubgroupTwist
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBruhatCover
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckEnvelopeBlocks
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckNormalizerEnvelopeTwist
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeBruhatCover
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRootSubgroupTwist
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBruhatCover
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! A literal E6 element fixed modulo the elementary centre has an
 actual enlarged relative inversion cell. Central differences remain in
 the simultaneous normalizer; no torus recognition is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -31,7 +36,7 @@ local notation "ho" => CartanMatrix.E₆_off_diag_nonpos
 theorem unitTwist_wordUnit (K : Type) [Field K] (sigma : K≃+*K) (w : List (Fin 6)) :
     unitTwist K sigma (wordUnit A hs hp E6Base E6Index K w)=
       wordUnit A hs hp E6Base E6Index K (w.map e6Permutation) := by
-  simpa only [word_eq_canonicalWord] using unitTwist_word K sigma w
+  simpa only [word_eq_canonicalWord] using! unitTwist_word K sigma w
 
 private theorem twisted_cell_rearrange {G : Type*} [Group G]
     (tau : G →* G) (g z b c w w' : G)

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.SubdirectTailImage
-import SymmetricSubgroupAsymptotics.BinaryMarkedInvariantsCongr
-import SymmetricSubgroupAsymptotics.BinaryMarkedGoursatPeel
+module
+
+public import SymmetricSubgroupAsymptotics.SubdirectTailImage
+public import SymmetricSubgroupAsymptotics.BinaryMarkedInvariantsCongr
+public import SymmetricSubgroupAsymptotics.BinaryMarkedGoursatPeel
+
+@[expose] public section
 
 /-! Install the three-invariant transport on the literal complete tail.
 An original product subgroup and its actual full core have identical marks.
@@ -8,6 +12,7 @@ The one-peel transition can therefore be used without assuming a global
 word recurrence or replacing the tail subgroup by an unrelated group.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

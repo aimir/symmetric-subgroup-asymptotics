@@ -8,6 +8,9 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineImprimitiveNonsolubleExceptio
 and finite certificate declarations are imported unchanged. Only the
 changed consumer declarations and their private helper closure are copied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 
 noncomputable section
 
@@ -44,7 +47,7 @@ noncomputable def degreeEightOrSixteenResidualSource
     PreE7RankTailSourceOrYonedaTopData w U := by
   letI : Nontrivial block.Fibre :=
     Finite.one_lt_card_iff_nontrivial.mp block.degrees_ge_two.1
-  by_cases hsoluble : IsSolvable (P.complement (origin block))
+  by_cases hsoluble : Group.IsSolvable (P.complement (origin block))
   · exact _root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.BinarySmallReduced.binaryAffineExceptionalCharacterIntervalSource_of_capacityException
       block P hZmud lit hgen hClifford hTraceyPerm published
       hexception hbinary hsoluble

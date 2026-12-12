@@ -9,6 +9,7 @@ polynomial chain on twelve coordinates. The polynomial/PID theorem then
 bounds every actual invariant subspace by one generator. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped MonoidAlgebra BigOperators
 

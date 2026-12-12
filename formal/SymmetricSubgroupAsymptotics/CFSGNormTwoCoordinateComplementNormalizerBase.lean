@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateExcludedHeight
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalizerDiagonalFactor
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateExcludedHeight
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalizerDiagonalFactor
+
+@[expose] public section
 
 /-! The FULL actual positive normalizer normalizes every excluded-simple
 complement. Arbitrary diagonal factors are retained; no claim that an

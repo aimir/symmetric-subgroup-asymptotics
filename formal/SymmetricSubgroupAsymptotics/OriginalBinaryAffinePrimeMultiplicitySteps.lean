@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffinePrimeMultiplicityCost
-import SymmetricSubgroupAsymptotics.BinaryAffineJointPrimeMultiplicityNumerics
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineThreeResidualSteps
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffinePrimeMultiplicityCost
+public import SymmetricSubgroupAsymptotics.BinaryAffineJointPrimeMultiplicityNumerics
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineThreeResidualSteps
+
+@[expose] public section
 
 /-! All pure-binary-top original binary affine block steps, with the
 SAME genuine smaller-top coarse ceiling. The three formerly residual
@@ -8,6 +12,7 @@ windows are paid by the joint prime-multiplicity chief budget, without
 solvability, simple two-generation, or CFSG model premises. Arbitrary top
 degrees and the global Tracey theorem remain separate obligations. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffinePrimeMultiplicitySteps
 open OriginalAffineBlockCharacteristicHead OriginalBinaryAffinePrimeMultiplicityCost
@@ -46,10 +51,10 @@ private theorem two_label_top_rank (ht : Nat.card block.Points = 2) :
   have hc := Nat.card_le_card_of_injective
     (Subtype.val : block.Top → Equiv.Perm block.Points) Subtype.val_injective
   have hc' : Nat.card block.Top ≤ (Nat.card block.Points).factorial := by
-    simpa only [Nat.card_perm] using hc
+    simpa only [Nat.card_perm] using! hc
   have htwo : Nat.card block.Top ≤ 2 := hc'.trans_eq (by rw [ht]; decide)
   exact FiniteGroupBinaryOrderGenerators.genRank_le_of_card_le_two_pow block.Top 1
-    (by simpa using htwo)
+    (by simpa using! htwo)
 
 variable (P : PrimitiveAffineProfile block.Component block.Fibre)
 
@@ -58,11 +63,11 @@ private theorem degree_eq_binary_pow (hp : P.p = 2) (e : ℕ)
     n = 2^(translationDimension J block P + e) := by
   calc
     n = Nat.card block.Fibre * Nat.card block.Points := by
-      simpa only [Nat.card_fin] using block.degree_product.symm
+      simpa only [Nat.card_fin] using! block.degree_product.symm
     _ = 2^(translationDimension J block P) * 2^e := by
       rw [fibre_card_eq_prime_pow_dimension J block P,hp,
         show Nat.card block.Points = 2^e by
-          simpa only [Fintype.card_eq_nat_card] using ht]
+          simpa only [Fintype.card_eq_nat_card] using! ht]
     _ = _ := (pow_add _ _ _).symm
 
 theorem small_residual_genRank_le (hp : P.p = 2) (e : ℕ)
@@ -80,31 +85,31 @@ theorem small_residual_genRank_le (hp : P.p = 2) (e : ℕ)
       simp only [primeMultiplicityCost,GL_four_cardFactors] at hc
       norm_num at hc
       have ht2 : Nat.card block.Points = 2 := by
-        simpa only [Fintype.card_eq_nat_card,pow_one] using ht
+        simpa only [Fintype.card_eq_nat_card,pow_one] using! ht
       have htop1 := two_label_top_rank J block ht2
       have hbound : MarkedC4.genRank J ≤ 15 := by omega
-      have hn32 : n = 32 := by simpa only [hd] using hn
+      have hn32 : n = 32 := by simpa only [hd] using! hn
       exact hbound.trans_eq
         ((congrArg traceyPermutationGeneratorCeiling hn32).trans ceiling_thirty_two).symm
     · rw [hd] at hc
       simp only [primeMultiplicityCost,GL_four_cardFactors] at hc
       norm_num at hc
       have ht4 : Nat.card block.Points = 4 := by
-        simpa only [Fintype.card_eq_nat_card,show (2 : ℕ)^2 = 4 by decide] using ht
+        simpa only [Fintype.card_eq_nat_card,show (2 : ℕ)^2 = 4 by decide] using! ht
       have htop3 : MarkedC4.genRank block.Top ≤ 3 := by
-        simpa only [ht4,ceiling_four] using htop
+        simpa only [ht4,ceiling_four] using! htop
       have hbound : MarkedC4.genRank J ≤ 27 := by omega
-      have hn64 : n = 64 := by simpa only [hd] using hn
+      have hn64 : n = 64 := by simpa only [hd] using! hn
       exact hbound.trans_eq
         ((congrArg traceyPermutationGeneratorCeiling hn64).trans ceiling_sixty_four).symm
   · rw [hd] at hc
     simp only [primeMultiplicityCost,GL_five_cardFactors] at hc
     norm_num at hc
     have ht2 : Nat.card block.Points = 2 := by
-      simpa only [Fintype.card_eq_nat_card,pow_one] using ht
+      simpa only [Fintype.card_eq_nat_card,pow_one] using! ht
     have htop1 := two_label_top_rank J block ht2
     have hbound : MarkedC4.genRank J ≤ 27 := by omega
-    have hn64 : n = 64 := by simpa only [hd] using hn
+    have hn64 : n = 64 := by simpa only [hd] using! hn
     exact hbound.trans_eq
       ((congrArg traceyPermutationGeneratorCeiling hn64).trans ceiling_sixty_four).symm
 
@@ -125,7 +130,7 @@ theorem genRank_le_ceiling (hp : P.p = 2) (e : ℕ) (he : 1 ≤ e)
       · rfl
     have hcases : (translationDimension J block P = 4 ∧ (e = 1 ∨ e = 2)) ∨
         (translationDimension J block P = 5 ∧ e = 1) := by
-      simpa [OriginalBinaryAffineThreeResidualSteps.unpaidThree,and_assoc,or_assoc] using hbad
+      simpa [OriginalBinaryAffineThreeResidualSteps.unpaidThree,and_assoc,or_assoc] using! hbad
     exact small_residual_genRank_le J block P hp e ht i hcases htop
 
 theorem exists_generating_finset (hp : P.p = 2) (e : ℕ) (he : 1 ≤ e)

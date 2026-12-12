@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalPositiveDiagramImage
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalDiagonalStability
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckCentralTwistedCellFactors
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalPositiveDiagramImage
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalDiagonalStability
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckCentralTwistedCellFactors
+
+@[expose] public section
 
 /-! Actual original envelope elements factor uniquely into an original
 positive factor and the retained diagonal part. The ambient factors first
@@ -8,6 +12,7 @@ descend through the proved ordinary diagram-fixed image correspondence.
 For Ree-fixed inputs, actual T-stability and uniqueness then make both
 original factors fixed. No ordinary F4 simplicity or D=T is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -46,7 +51,7 @@ theorem model_positive_diagonal_factors_injective (K : Type) [_root_.Field K] [F
     Function.Injective (fun z : modelPositive K × modelDiagonalPart K=>z.1.val*z.2.val) := by
   rintro ⟨u,d⟩ ⟨v,e⟩ he
   have hraw : rawHom K u.val*rawHom K d.val=rawHom K v.val*rawHom K e.val := by
-    simpa only [map_mul] using congrArg (rawHom K) he
+    simpa only [map_mul] using! congrArg (rawHom K) he
   have hi := positive_diagonalNormalizer_factors_injective K
     (a₁ := (⟨rawHom K u.val,u.property⟩,⟨rawHom K d.val,d.property⟩))
     (a₂ := (⟨rawHom K v.val,v.property⟩,⟨rawHom K e.val,e.property⟩)) hraw

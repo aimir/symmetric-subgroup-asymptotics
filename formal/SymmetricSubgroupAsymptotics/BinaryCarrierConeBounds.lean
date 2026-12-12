@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierConeA
-import SymmetricSubgroupAsymptotics.BinaryCarrierConeB
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierConeA
+public import SymmetricSubgroupAsymptotics.BinaryCarrierConeB
+
+@[expose] public section
 
 /-! Universal real inequalities for both carrier cones. The two square
 certificates discharge every matrix positivity claim. The final split is
 exhaustive on the entire original rectangle, including j < ell. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierCone

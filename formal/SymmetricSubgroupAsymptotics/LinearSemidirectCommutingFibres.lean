@@ -9,6 +9,7 @@ The SAME commuting complement pair determines the motion map and the
 joint fixed functionals. No form, character classification, or orbit
 bound is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

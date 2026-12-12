@@ -165,7 +165,7 @@ theorem inducedTwoSpace_binaryTransitiveRestriction_four_mul_head_le_three_mul_i
       have hsum := inducedMackey_index_sum H P
       have hq : q = default := Subsingleton.elim _ _
       subst q
-      simpa only [j, Fintype.sum_unique] using hsum.trans h8
+      simpa only [j, Fintype.sum_unique] using! hsum.trans h8
     have hhead := induced_binaryGroupRestriction_head_bound
       H P hP rho M j hcomponentIndex
     simp only [j, hdim, Fintype.sum_unique] at hhead
@@ -178,7 +178,7 @@ theorem inducedTwoSpace_binaryTransitiveRestriction_four_mul_head_le_three_mul_i
       have hsum := inducedMackey_index_sum H P
       have hq : q = default := Subsingleton.elim _ _
       subst q
-      simpa only [j, Fintype.sum_unique] using hsum.trans h16
+      simpa only [j, Fintype.sum_unique] using! hsum.trans h16
     have hhead := induced_binaryGroupRestriction_head_bound
       H P hP rho M j hcomponentIndex
     simp only [j, hdim, Fintype.sum_unique] at hhead
@@ -259,7 +259,7 @@ theorem inducedTwoSpace_binaryTransitiveRestriction_four_mul_characterHead_le_th
       have hsum := inducedMackey_index_sum H P
       have hq₀ : q₀ = default := Subsingleton.elim _ _
       subst q₀
-      simpa only [j, Fintype.sum_unique] using hsum.trans h8
+      simpa only [j, Fintype.sum_unique] using! hsum.trans h8
     have hhead := induced_binaryGroupRestriction_characterHead_bound
       H P hP rho M j hcomponentIndex
     simp only [j, hdim, Fintype.sum_unique] at hhead
@@ -272,7 +272,7 @@ theorem inducedTwoSpace_binaryTransitiveRestriction_four_mul_characterHead_le_th
       have hsum := inducedMackey_index_sum H P
       have hq₀ : q₀ = default := Subsingleton.elim _ _
       subst q₀
-      simpa only [j, Fintype.sum_unique] using hsum.trans h16
+      simpa only [j, Fintype.sum_unique] using! hsum.trans h16
     have hhead := induced_binaryGroupRestriction_characterHead_bound
       H P hP rho M j hcomponentIndex
     simp only [j, hdim, Fintype.sum_unique] at hhead

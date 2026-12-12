@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCoordinateSplitAction
-import SymmetricSubgroupAsymptotics.PermutationBinaryTwoOrbitSplit
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCoordinateSplitAction
+public import SymmetricSubgroupAsymptotics.PermutationBinaryTwoOrbitSplit
+
+@[expose] public section
 
 /-!
 # Transport of two-orbit augmentation modules
@@ -11,6 +15,7 @@ points.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 
@@ -32,7 +37,7 @@ def relabelOrbitEquiv {I J : Type} (e : I ≃ J)
     refine ⟨h',?_⟩
     change (h' : Equiv.Perm J) (e y)=e x
     dsimp [h']
-    simpa only [e.symm_apply_apply] using congrArg e hh)
+    simpa only [e.symm_apply_apply] using! congrArg e hh)
   invFun := Quotient.map' e.symm (by
     intro x y hxy
     rw [MulAction.orbitRel_apply] at hxy ⊢

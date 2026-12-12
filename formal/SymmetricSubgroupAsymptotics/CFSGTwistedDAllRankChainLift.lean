@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeElementaryGroup
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDAllRankQuadraticPreservation
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedChainLift
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRetainedForkRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeElementaryGroup
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDAllRankQuadraticPreservation
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedChainLift
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRetainedForkRoots
+
+@[expose] public section
 
 /-! The actual fixed-field SL block belongs to the literal relative-root
 group already in rank three. The proof retains exact adjacent roots;
 no original Derived or low-rank classical recognition is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankChainLift

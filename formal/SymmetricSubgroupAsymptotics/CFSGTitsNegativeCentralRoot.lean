@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTitsPositiveCentralRoot
-import SymmetricSubgroupAsymptotics.SubgroupActionIntersectionTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTitsPositiveCentralRoot
+public import SymmetricSubgroupAsymptotics.SubgroupActionIntersectionTransport
+
+@[expose] public section
 
 /-! The actual ambient opposition transports the SAME positive centre
 through the full quotient to the literal negative Sylow centre. This is
 an existing ambient action, not a lift of any target automorphism. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTitsNegativeCentralRoot
@@ -14,6 +19,11 @@ open CFSGReeFFourAmbientCentralQuotientAction CFSGReeFFourDerivedAmbientHom
 open CFSGReeFFourFixedModelEquivalence CFSGReeFFourFixedPositiveFamilies
 open CFSGReeFFourOppositionFixedPositiveNegative CFSGReeFFourOriginalPositiveSylow
 private abbrev D := commutator (originalModelFixed 0)
+
+local instance fixedMulOneClass : MulOneClass (originalModelFixed 0) :=
+  (inferInstance : Group (originalModelFixed 0)).toDivInvMonoid.toMonoid.toMulOneClass
+local instance derivedMulOneClass : MulOneClass D :=
+  (inferInstance : Group D).toDivInvMonoid.toMonoid.toMulOneClass
 
 theorem positive_map_opposition :
     (titsPositiveSylow : Subgroup CFSG.Models.Tits).map

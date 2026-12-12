@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAMinimumIndexLower
-import SymmetricSubgroupAsymptotics.CFSGTypeALeastIndexSquare
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsBounds
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAMinimumIndexLower
+public import SymmetricSubgroupAsymptotics.CFSGTypeALeastIndexSquare
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsBounds
+
+@[expose] public section
 
 /-! A narrow numerical consumer for a future proved actual type-A
 outer-cardinality theorem. The structural outer bound remains explicit;
 this file does not replace or assert a global literature input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeAOuterIndexNumerics

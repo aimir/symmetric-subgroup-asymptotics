@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.BinaryTwistedQuartetPolynomial
 /-! Transfer the literal cubic-twist certificate to two actual acting
 elements. The input records their actual operator sum, not a capacity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped MonoidAlgebra
 namespace SymmetricSubgroupAsymptotics.BinaryTwistedQuartetActualUniform

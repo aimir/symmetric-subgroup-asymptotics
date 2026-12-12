@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSolvabilityReduction
-import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearEvenOrder
-import Mathlib.GroupTheory.SpecificGroups.Alternating
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSolvabilityReduction
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearEvenOrder
+public import Mathlib.GroupTheory.SpecificGroups.Alternating
+
+@[expose] public section
 
 /-! Concrete alternating and projective-linear branches of the even-order
 reduction. The outstanding other model families remain explicit, so the
 odd-order-solvability reduction cannot hide an extra Feit--Thompson premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGReduction
@@ -49,7 +54,7 @@ theorem odd_order_solvable_of_cfsg_and_remaining_models
     (remaining : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
       ¬ IsMulCommutative i.Model → RemainingEvenOrderModel i →
         Even (Nat.card i.Model))
-    (G : Type) [Group G] [Finite G] (hG : Odd (Nat.card G)) : IsSolvable G := by
+    (G : Type) [Group G] [Finite G] (hG : Odd (Nat.card G)) : Group.IsSolvable G := by
   apply odd_order_solvable_of_cfsg_even_models hCFSG ?_ G hG
   intro i _ _ hn
   rcases evenOrder_model_or_remaining i hn with h | h

@@ -9,6 +9,7 @@ boundary. No additional classification or outer bound is used. -/
 top. The retained simple-index inequality supplies the elementary socle
 order exclusion; no A5/S5/A6/S6 model classification is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics
@@ -30,7 +31,7 @@ theorem nonaffine_socle_quotient_card_le_two_of_sufficient
   have hd : Nat.card G∣720 := by
     have h := Subgroup.card_dvd_of_injective (MulAction.toPermHom G (Fin 6))
       (show Function.Injective (MulAction.toPermHom G (Fin 6)) from MulAction.toPerm_injective)
-    simpa only [Nat.card_perm,Nat.card_fin] using h
+    simpa only [Nat.card_perm,Nat.card_fin] using! h
   have hle : Nat.card G≤720 := Nat.le_of_dvd (by decide) hd
   have hm := (finiteGroupSocle G).card_mul_index
   have hcard := D.degreeSix_socle_card_of_sufficient hindex
@@ -103,7 +104,7 @@ include hindex in
 theorem noAbelianNormal_of_sufficient (N : Subgroup G) (hN : N.Normal) (hc : IsMulCommutative N) : N=⊥ := by
   by_contra hne
   letI := hN
-  letI : IsSolvable N := isSolvable_of_comm hc.is_comm.comm
+  letI : Group.IsSolvable N := Group.isSolvable_of_comm hc.is_comm.comm
   let D := nonaffineData_of_sufficient (G := G)
   exact D.oneFactor_no_nontrivial_soluble_normal
     (D.degreeSix_factorCount_one_of_sufficient hindex) N hne

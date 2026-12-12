@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.CFSGSolubleWreathContainersAction
 have degree less than n and use an already constructed top cover. The
 final permutation explicitly records the original whole-point labels. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGSolubleWreathContainers
@@ -36,27 +39,27 @@ def stepGroup (n : ℕ) (below : ∀ d : Fin n, TransitiveSolubleContainerCover 
   (stepBaseGroup n below i.1).map i.2.permCongrHom.toMonoidHom
 
 theorem subgroup_map_soluble {G H : Type*} [Group G] [Group H]
-    (f : G →* H) (K : Subgroup G) [IsSolvable K] : IsSolvable (K.map f) :=
+    (f : G →* H) (K : Subgroup G) [Group.IsSolvable K] : Group.IsSolvable (K.map f) :=
   solvable_of_surjective (f.subgroupMap_surjective K)
 
 theorem stepBaseGroup_soluble (n : ℕ)
     (below : ∀ d : Fin n, TransitiveSolubleContainerCover d.val) (i : StepBaseIndex n below) :
-    IsSolvable (stepBaseGroup n below i) := by
+    Group.IsSolvable (stepBaseGroup n below i) := by
   cases i with
   | inl i => exact primitiveEnvelope_soluble i
   | inr i =>
     rcases i with ⟨p, i, j⟩
-    letI solubleWreathStep_local : IsSolvable (primitiveEnvelope i) := primitiveEnvelope_soluble i
-    letI solubleWreathStep_top : IsSolvable ((below p.val.2).group j) := (below p.val.2).soluble j
+    letI solubleWreathStep_local : Group.IsSolvable (primitiveEnvelope i) := primitiveEnvelope_soluble i
+    letI solubleWreathStep_top : Group.IsSolvable ((below p.val.2).group j) := (below p.val.2).soluble j
     letI solubleWreathStep_product :
-        IsSolvable (wreathEnvelope (primitiveEnvelope i) ((below p.val.2).group j)) :=
+        Group.IsSolvable (wreathEnvelope (primitiveEnvelope i) ((below p.val.2).group j)) :=
       wreathEnvelope_soluble _ _
     exact subgroup_map_soluble _ _
 
 theorem stepGroup_soluble (n : ℕ)
     (below : ∀ d : Fin n, TransitiveSolubleContainerCover d.val) (i : StepIndex n below) :
-    IsSolvable (stepGroup n below i) := by
-  letI solubleWreathStep_base : IsSolvable (stepBaseGroup n below i.1) := stepBaseGroup_soluble n below i.1
+    Group.IsSolvable (stepGroup n below i) := by
+  letI solubleWreathStep_base : Group.IsSolvable (stepBaseGroup n below i.1) := stepBaseGroup_soluble n below i.1
   exact subgroup_map_soluble _ _
 
 theorem stepIndex_card_eq (n : ℕ)

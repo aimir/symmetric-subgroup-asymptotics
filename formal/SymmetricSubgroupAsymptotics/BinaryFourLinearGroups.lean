@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.ProjectiveFourSimplicity
-import SymmetricSubgroupAsymptotics.CFSGTypeAFiniteFieldGeneration
-import SymmetricSubgroupAsymptotics.CoprimeNilpotentProductGenerators
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
-import Mathlib.Data.ZMod.Units
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.ProjectiveFourSimplicity
+public import SymmetricSubgroupAsymptotics.CFSGTypeAFiniteFieldGeneration
+public import SymmetricSubgroupAsymptotics.CoprimeNilpotentProductGenerators
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+public import Mathlib.Data.ZMod.Units
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+@[expose] public section
 
 /-! Literal binary GL4, SL4 and PSL4 identifications. Simplicity is supplied
 by the projective Iwasawa proof, and ordinary generation by the actual
 finite-field elementary-matrix construction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -18,11 +23,11 @@ abbrev General := Matrix.GeneralLinearGroup (Fin 4) (ZMod 2)
 abbrev SL := Matrix.SpecialLinearGroup (Fin 4) (ZMod 2)
 abbrev PSL := Matrix.ProjectiveSpecialLinearGroup (Fin 4) (ZMod 2)
 
-private theorem units_eq_one (u : (ZMod 2)ˣ) : u = 1 := by
+theorem units_eq_one (u : (ZMod 2)ˣ) : u = 1 := by
   revert u
   decide
 
-private def specialGeneralEquivOfUnits {n F : Type} [Fintype n] [DecidableEq n]
+def specialGeneralEquivOfUnits {n F : Type} [Fintype n] [DecidableEq n]
     [Field F] (hF : ∀ u : Fˣ, u = 1) :
     Matrix.SpecialLinearGroup n F ≃* Matrix.GeneralLinearGroup n F :=
   MulEquiv.ofBijective Matrix.SpecialLinearGroup.toGL
@@ -40,14 +45,14 @@ theorem center_eq_bot : Subgroup.center SL = ⊥ := by
   intro z hz
   change z = 1
   let e : Subgroup.center SL ≃* rootsOfUnity 4 (ZMod 2) := by
-    simpa only [Fintype.card_fin] using
+    simpa only [Fintype.card_fin] using!
       (Matrix.SpecialLinearGroup.center_equiv_rootsOfUnity' (R := ZMod 2) (0 : Fin 4))
   have hu : e ⟨z,hz⟩ = 1 := by
     apply Subtype.ext
     exact units_eq_one _
   have hz' : (⟨z,hz⟩ : Subgroup.center SL) = 1 := by
     apply e.injective
-    simpa only [map_one] using hu
+    simpa only [map_one] using! hu
   exact congrArg Subtype.val hz'
 
 def specialProjectiveEquiv : SL ≃* PSL :=
@@ -66,7 +71,7 @@ theorem simple_GL : IsSimpleGroup General := by
 theorem card_GL : Nat.card General = 20160 := by
   have h := Matrix.card_GL_field (𝔽 := ZMod 2) 4
   norm_num [Fin.prod_univ_succ] at h
-  simpa only [General,Nat.card_eq_fintype_card] using h
+  simpa only [General,Nat.card_eq_fintype_card] using! h
 
 theorem genRank_GL_le_two : MarkedC4.genRank General ≤ 2 := by
   have h := CFSGTypeAFiniteFieldGeneration.genRank_le_two (F := ZMod 2) 4

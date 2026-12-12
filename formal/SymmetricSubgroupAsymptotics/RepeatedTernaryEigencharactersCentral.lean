@@ -71,14 +71,14 @@ theorem scalar_of_repeated_character
     have hcomm (g : G) (v : V) : rho n.val (rho g v)=rho g (rho n.val v) := by
       have he := congrArg (fun f : Module.End (ZMod 3) V => f*rho g) (hconj g)
       have hm : rho g*rho n.val=rho n.val*rho g := by
-        simpa only [←map_mul,mul_assoc,inv_mul_cancel,mul_one] using he
+        simpa only [←map_mul,mul_assoc,inv_mul_cancel,mul_one] using! he
       exact congrArg (fun f : Module.End (ZMod 3) V => f v) hm.symm
     have hscalar := IrreducibleCommutingEigenvalue.apply_eq_smul_of_eigenvector
       rho hrho (rho n.val) (a n 0) hcomm (b 0) (b.ne_zero 0) (heigen n 0)
     intro t
     have he := (heigen n t).symm.trans (hscalar (b t))
     have hc := congrArg (fun v : V => b.repr v t) he
-    simpa [Module.Basis.repr_self_apply] using hc
+    simpa [Module.Basis.repr_self_apply] using! hc
 
 theorem separated_of_nonscalar
     (hrho : Representation.IsIrreducible rho)

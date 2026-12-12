@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPairedWeylCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedChainLift
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationMonomialAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPairedWeylCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedChainLift
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationMonomialAction
+
+@[expose] public section
 
 /-! A retained chain root, conjugated by the actual paired Weyl word,
 gives the terminal fork root of the smaller split-D block. Both signs
 and all fixed-field parameters are retained in the same original
 Derived preimage. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDRetainedForkRoots
@@ -42,7 +47,7 @@ theorem conjugation_positive (s : ℕ) (q : CFSG.PrimePower)
     (pairedWeights_ne_zero _ _ _) (pairedWeights_ne_zero _ _ _)
   simpa only [permutation_symm_eq, permutation_positive, permutation_negative,
     hp, hl, if_false, if_true, weights_positive, weights_negative,
-    one_mul, neg_one_mul, div_one, div_neg, neg_neg] using h
+    one_mul, neg_one_mul, div_one, div_neg, neg_neg] using! h
 
 theorem conjugation_negative (s : ℕ) (q : CFSG.PrimePower)
     (i : Fin (s + 4)) (hp : i ≠ pen (s + 2)) (hl : i ≠ last (s + 2))
@@ -60,7 +65,7 @@ theorem conjugation_negative (s : ℕ) (q : CFSG.PrimePower)
     (pairedWeights_ne_zero _ _ _) (pairedWeights_ne_zero _ _ _)
   simpa only [permutation_symm_eq, permutation_positive, permutation_negative,
     hp, hl, if_false, if_true, weights_positive, weights_negative,
-    one_mul, neg_one_mul, div_one, div_neg, neg_neg] using h
+    one_mul, neg_one_mul, div_one, div_neg, neg_neg] using! h
 
 theorem chain_mem (s : ℕ) (q : CFSG.PrimePower) (i j : Fin (s + 3))
     (hij : i ≠ j) (a : fixedField q) :

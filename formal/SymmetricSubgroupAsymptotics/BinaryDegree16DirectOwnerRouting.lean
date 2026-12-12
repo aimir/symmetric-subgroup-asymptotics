@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.BinaryDegree16PhysicalAnalyticClosure
-import SymmetricSubgroupAsymptotics.BinaryOriginalWeightedDirectEntry
-import SymmetricSubgroupAsymptotics.BinarySevenCharacterInstalled
-import SymmetricSubgroupAsymptotics.FusionEpimorphismTransport
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryDegree16PhysicalAnalyticClosure
+public import SymmetricSubgroupAsymptotics.BinaryOriginalWeightedDirectEntry
+public import SymmetricSubgroupAsymptotics.BinarySevenCharacterInstalled
+public import SymmetricSubgroupAsymptotics.FusionEpimorphismTransport
+
+@[expose] public section
 
 /-!
 # Direct routing for the completed degree-sixteen frontier
@@ -18,6 +22,7 @@ exterior correlation is discarded.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 noncomputable section
 open scoped BigOperators Classical Pointwise

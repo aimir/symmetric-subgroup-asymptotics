@@ -5,6 +5,7 @@ import Mathlib.Data.Fintype.Perm
 Its parameters are a prime, a bounded dimension, a soluble subgroup of
 the actual translation automorphism group, and a point permutation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGSolublePrimitiveContainers
@@ -61,8 +62,8 @@ def primitiveEnvelope {n : ℕ} (i : PrimitiveIndex n) : Subgroup (Equiv.Perm (F
   labelledEnvelope (CanonicalTranslation i.1) i.2.1.val ((standardPoints i.1).trans i.2.2)
 
 theorem primitiveEnvelope_soluble {n : ℕ} (i : PrimitiveIndex n) :
-    IsSolvable (primitiveEnvelope i) := by
-  letI solublePrimitiveMenu_complement : IsSolvable i.2.1.val := i.2.1.property
+    Group.IsSolvable (primitiveEnvelope i) := by
+  letI solublePrimitiveMenu_complement : Group.IsSolvable i.2.1.val := i.2.1.property
   exact labelledEnvelope_soluble _ _ _
 
 theorem translationParameter_card_le (n : ℕ) :
@@ -72,7 +73,7 @@ theorem translationParameter_card_le (n : ℕ) :
     intro A B h
     exact TranslationParameter.ext (congrArg Prod.fst h) (congrArg Prod.snd h)
   have h := Nat.card_le_card_of_injective _ hi
-  simpa only [Nat.card_prod, Nat.card_fin] using h
+  simpa only [Nat.card_prod, Nat.card_fin] using! h
 
 theorem primitiveIndex_card_le (n : ℕ) :
     Nat.card (PrimitiveIndex n) ≤

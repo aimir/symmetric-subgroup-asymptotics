@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualNormalFMarkedPeel
 Its groups are original transitive permutation groups and their literal
 normal quotients. This input contains no marked groups or subgroup counts. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.RDTExcessStructure

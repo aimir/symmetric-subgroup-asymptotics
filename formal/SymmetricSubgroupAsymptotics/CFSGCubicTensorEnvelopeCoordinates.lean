@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGCubicTensorEnvelopeDimension
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCubicTensorEnvelopeDimension
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-! Exact coordinates for the cubic semilinear tensor envelope. Its
 distinguished slots read the two fixed scalars and two extension scalars
 back directly, so no division by the orbit length is involved. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

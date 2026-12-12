@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.Non2PreE7SmallC3PacketCountingWithoutCatalog
 /-! Actual-consumer adapter without the composition catalogue. The original
 physical families, rank caps, normal axes and numerical kernels are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -22,7 +23,7 @@ private def positiveChart {n : ℕ}
       change (p.c : ℕ) * Fintype.card TernaryCyclic +
         1 * Fintype.card (Fin (p.m : ℕ)) = n
       rw [hcard, Fintype.card_fin]
-      simpa [Nat.mul_comm] using p.degree_eq)
+      simpa [Nat.mul_comm] using! p.degree_eq)
 
 private def pureChart {n : ℕ}
     (p : RepeatedC3PureProfileIndex n) :
@@ -32,7 +33,7 @@ private def pureChart {n : ℕ}
       simp only [Fintype.sum_unique]
       change (p.c : ℕ) * Fintype.card TernaryCyclic = n
       norm_num [TernaryCyclic]
-      simpa [Nat.mul_comm] using p.degree_eq)
+      simpa [Nat.mul_comm] using! p.degree_eq)
 
 private theorem positiveProfile_normalized_le {n : ℕ}
     (p : RepeatedC3PositiveProfileIndex n) :
@@ -142,7 +143,7 @@ theorem preE7SmallC3PacketRatio_recurrence_without_catalogue
             exactBenchmark n) ≤ preE7SmallC3PureScalar n := by
     unfold preE7SmallC3PureScalar
     exact Finset.sum_le_sum (fun p _ => by
-      simpa only [Nat.cast_add, Nat.cast_one] using pureProfile_normalized_le p)
+      simpa only [Nat.cast_add, Nat.cast_one] using! pureProfile_normalized_le p)
   have hpos' :
       (∑ p : RepeatedC3PositiveProfileIndex n,
         (Nat.card (AssembledOrbitProfileOn
@@ -179,7 +180,7 @@ private theorem positiveLocalFactor_le (c m : ℕ) :
   let d := 3 * m / 20
   have hd : 20 * d ≤ 3 * m := by
     dsimp [d]
-    simpa only [Nat.mul_comm] using Nat.div_mul_le_self (3 * m) 20
+    simpa only [Nat.mul_comm] using! Nat.div_mul_le_self (3 * m) 20
   have ha :
       (3 : ℝ) ^ a ≤ (2 : ℝ) ^ (((8 : ℝ) / 5) * a) := by
     calc
@@ -236,7 +237,7 @@ private theorem positiveExponent_le (c m : ℕ) (hc : 0 < c) :
   have hdivR : ((c * c / 4 : ℕ) : ℝ) * 4 ≤ (c : ℝ) ^ 2 := by
     have hdivR' : ((c * c / 4 : ℕ) : ℝ) * 4 ≤
         (c : ℝ) * c := by exact_mod_cast hdivNat
-    simpa only [pow_two] using hdivR'
+    simpa only [pow_two] using! hdivR'
   have hcR : (1 : ℝ) ≤ c := by exact_mod_cast hc
   have hmR : (0 : ℝ) ≤ m := by positivity
   have hrR : (0 : ℝ) ≤ r := by positivity
@@ -266,7 +267,7 @@ private theorem positiveCoefficient_le {n : ℕ}
     (r : ℝ) / 4 + 1 / 4
   have hn : m + 3 * c = n := by
     dsimp [c, m]
-    simpa [Nat.add_comm] using p.degree_eq
+    simpa [Nat.add_comm] using! p.degree_eq
   have hc : 0 < c := p.c_pos
   have hpoint := fusionWidthPointingRatio_quadratic_le m (3 * c)
   have hlocal := positiveLocalFactor_le c m
@@ -287,7 +288,7 @@ private theorem positiveCoefficient_le {n : ℕ}
     have h := positiveExponent_le c m hc
     rw [← hn]
     push_cast
-    simpa only [E, L, r, add_assoc] using h
+    simpa only [E, L, r, add_assoc] using! h
   have hpow : (2 : ℝ) ^ (E + L) ≤
       (2 : ℝ) ^ (11 - (c : ℝ) * n / 100) :=
     Real.rpow_le_rpow_of_exponent_le (by norm_num) hexp
@@ -380,7 +381,7 @@ private theorem positiveCoefficient_eventually :
         (by positivity)
     _ ≤ eulerProduct⁻¹ ^ 2 *
         ((2 : ℝ) ^ 11 * (2 : ℝ) ^ (-(1 / 250 : ℝ) * n)) :=
-      by simpa only [mul_assoc] using
+      by simpa only [mul_assoc] using!
         mul_le_mul_of_nonneg_left hmain
           (pow_nonneg (inv_nonneg.mpr euler_positive.le) 2)
     _ = _ := by ring
@@ -400,7 +401,7 @@ private theorem positiveIndex_card_le (n : ℕ) :
     Fintype.card (RepeatedC3PositiveProfileIndex n) ≤ (n + 1) ^ 2 := by
   have h := Fintype.card_le_of_injective (positiveIndexCode n)
     (positiveIndexCode_injective n)
-  simpa only [Fintype.card_prod, Fintype.card_fin, pow_two] using h
+  simpa only [Fintype.card_prod, Fintype.card_fin, pow_two] using! h
 
 private theorem positiveKernel_row_eq (n : ℕ) :
     ∑ m ∈ Finset.range n, preE7SmallC3PositiveKernel n m =
@@ -416,7 +417,7 @@ private theorem positiveKernel_row_eq (n : ℕ) :
     omega
   simp [hpm]
 
-private theorem positiveKernel_row_eventually :
+private theorem positiveKernel_row_eventuallyLocal :
     ∀ᶠ n : ℕ in atTop,
       (∑ m ∈ Finset.range n, preE7SmallC3PositiveKernel n m) ≤
         (4 * eulerProduct⁻¹ ^ 2 * (2 : ℝ) ^ 11) *
@@ -479,7 +480,7 @@ private theorem pureExponent_le (c n : ℕ) (hn : 3 * c = n) :
   have hdivR : ((c * c / 4 : ℕ) : ℝ) * 4 ≤ (c : ℝ) ^ 2 := by
     have hdivR' : ((c * c / 4 : ℕ) : ℝ) * 4 ≤
         (c : ℝ) * c := by exact_mod_cast hdivNat
-    simpa only [pow_two] using hdivR'
+    simpa only [pow_two] using! hdivR'
   have hnR : (n : ℝ) = 3 * c := by exact_mod_cast hn.symm
   nlinarith
 
@@ -558,11 +559,11 @@ private theorem pureIndexCode_injective (n : ℕ) :
 
 private theorem pureIndex_card_le (n : ℕ) :
     Fintype.card (RepeatedC3PureProfileIndex n) ≤ n + 1 := by
-  simpa only [Fintype.card_fin] using
+  simpa only [Fintype.card_fin] using!
     Fintype.card_le_of_injective (pureIndexCode n)
       (pureIndexCode_injective n)
 
-private theorem pureScalar_eventually :
+private theorem pureScalar_eventuallyLocal :
     ∀ᶠ n : ℕ in atTop,
       preE7SmallC3PureScalar n ≤ eulerProduct⁻¹ *
         (2 : ℝ) ^ (-(1 / 1000 : ℝ) * n) := by
@@ -650,8 +651,8 @@ noncomputable def preE7SmallC3Packet_exponentialForwardEstimate_without_catalogu
     (h18 : DegreeEighteenTernaryHeadBound) :
     OrdinaryFrontierClosure.ExponentialForwardEstimate
       preE7SmallC3PacketRatio := by
-  let es := eventually_atTop.mp pureScalar_eventually
-  let er := eventually_atTop.mp positiveKernel_row_eventually
+  let es := eventually_atTop.mp pureScalar_eventuallyLocal
+  let er := eventually_atTop.mp positiveKernel_row_eventuallyLocal
   let Ns : ℕ := es.choose
   let Nr : ℕ := er.choose
   have hs := es.choose_spec

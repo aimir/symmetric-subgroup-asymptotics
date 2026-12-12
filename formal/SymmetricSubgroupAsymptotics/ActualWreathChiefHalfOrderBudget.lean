@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.ActualWreathOrdinaryChiefRecurrence
-import SymmetricSubgroupAsymptotics.ActualWreathChiefFactorOrder
-import Mathlib.FieldTheory.Finiteness
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathOrdinaryChiefRecurrence
+public import SymmetricSubgroupAsymptotics.ActualWreathChiefFactorOrder
+public import Mathlib.FieldTheory.Finiteness
+
+@[expose] public section
 
 /-! An actual finite chief-cost aggregate, with no ceiling accumulated
 at individual layers. The proved half-capacity and genuine local factor
 orders give 2^(2*cost) <= |local D|^(number of blocks). This is a coarse
 baseline, not the sharp permutation Tracey bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ActualWreathChiefHalfOrderBudget
 open PermutationalWreathProduct
@@ -17,7 +22,7 @@ theorem card_kernel_mul_card_of_surjective
     Nat.card phi.ker * Nat.card D' = Nat.card D := by
   have hi : phi.ker.index = Nat.card D' := by
     rw [Subgroup.index_ker, MonoidHom.range_eq_top.mpr hphi, Subgroup.card_top]
-  simpa only [hi] using phi.ker.card_mul_index
+  simpa only [hi] using! phi.ker.card_mul_index
 
 theorem elementary_kernel_card
     {D D' : Type} [Group D] [Group D']

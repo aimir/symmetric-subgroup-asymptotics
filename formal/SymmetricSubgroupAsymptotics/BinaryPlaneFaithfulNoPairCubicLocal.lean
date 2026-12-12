@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryPlaneZeroOddOriginalGeometry
 /-! The original no-pair geometry excludes the untwisted local factor of
 an actual top-three lift. This is stronger than abstract top faithfulness. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneFaithfulNoPairCubicLocal
 open BinaryPlanePermutationAffineEquiv

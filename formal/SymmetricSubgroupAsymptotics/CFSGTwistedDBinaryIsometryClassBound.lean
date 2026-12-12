@@ -10,6 +10,7 @@ through its proved binary polar coordinates. The actual relative image
 has index at most four in that full group and acts faithfully; its
 literal central quotient bounds the original twisted-D model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

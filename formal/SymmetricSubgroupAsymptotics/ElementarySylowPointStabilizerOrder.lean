@@ -6,6 +6,7 @@ prime-power action is regular on the SAME original points. Thus each
 original point stabilizer has exactly the Sylow index, which is odd.
 No primitive-group recognition or supplied cardinality certificate occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.ElementarySylowPointStabilizerOrder

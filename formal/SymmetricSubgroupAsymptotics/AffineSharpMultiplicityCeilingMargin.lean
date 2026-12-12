@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.LargeOrbitGeneratorNumerics
-import Mathlib.Data.Real.Sqrt
+module
+
+public import SymmetricSubgroupAsymptotics.LargeOrbitGeneratorNumerics
+public import Mathlib.Analysis.Real.Sqrt
+
+@[expose] public section
 
 /-! A shared sufficient margin for the genuine half and sharper-log
 ordinary costs, including the ACTUAL rounded top ceiling. The lemma is
 pure scalar arithmetic; later original-action consumers must derive its
 margin from their actual local degree and actual complement order. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.AffineSharpMultiplicityCeilingMargin
 
@@ -25,19 +30,19 @@ theorem aggregate_le (C s R g : ℝ) (t : ℕ)
   have hL1 : 1 ≤ L := by
     have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
       (by norm_num : (0 : ℝ) < 2) htR
-    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using hh
+    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using! hh
   have hL : 0 < L := by linarith only [hL1]
   have hrootL : 0 < Real.sqrt L := Real.sqrt_pos.mpr hL
   have hrootS : 0 < Real.sqrt (s+L) := Real.sqrt_pos.mpr (by linarith only [hs,hL])
   have hs1 : 1 ≤ Real.sqrt L := by
-    simpa only [Real.sqrt_one] using Real.sqrt_le_sqrt hL1
+    simpa only [Real.sqrt_one] using! Real.sqrt_le_sqrt hL1
   have hsle : Real.sqrt L ≤ (t : ℝ) :=
     (Real.sqrt_le_iff).mpr ⟨ht0,LargeOrbitGeneratorNumerics.logb_le_square htR⟩
   have hunit : (1 : ℝ) ≤ (t : ℝ)/Real.sqrt L :=
-    (le_div_iff₀ hrootL).mpr (by simpa only [one_mul] using hsle)
+    (le_div_iff₀ hrootL).mpr (by simpa only [one_mul] using! hsle)
   have hdiv : (t : ℝ)/Real.sqrt L ≤ (t : ℝ) :=
     (div_le_iff₀ hrootL).mpr
-      (by simpa only [mul_one] using mul_le_mul_of_nonneg_left hs1 ht0)
+      (by simpa only [mul_one] using! mul_le_mul_of_nonneg_left hs1 ht0)
   have hceilNat : ⌈(t : ℝ)/Real.sqrt L⌉₊ ≤ t := Nat.ceil_le.mpr hdiv
   have hceilR : (⌈(t : ℝ)/Real.sqrt L⌉₊ : ℝ) ≤ t := by exact_mod_cast hceilNat
   have hceil : (⌈(t : ℝ)/Real.sqrt L⌉₊ : ℝ) ≤ (t : ℝ)/Real.sqrt L+1 :=
@@ -83,7 +88,7 @@ theorem aggregate_le (C s R g : ℝ) (t : ℕ)
     convert hh using 1 <;> ring
   have hmarg : B^2*(9*s+64)/36 ≤ R^2 := by
     apply (div_le_iff₀ (by norm_num : (0 : ℝ) < 36)).mpr
-    simpa only [B,mul_comm] using hmargin
+    simpa only [B,mul_comm] using! hmargin
   have hsq : (g*Real.sqrt (s+L))^2 ≤ (R*(t : ℝ))^2 := by
     calc
       _ = g^2*(s+L) := by rw [mul_pow,Real.sq_sqrt (by linarith only [hs,hL])]

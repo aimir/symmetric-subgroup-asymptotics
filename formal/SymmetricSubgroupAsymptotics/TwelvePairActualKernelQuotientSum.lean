@@ -8,6 +8,7 @@ import SymmetricSubgroupAsymptotics.FusionEpimorphismTransport
 normal subgroup need not lie in the binary kernel; its residual top is
 identified with the corresponding quotient of the SAME actual top. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.TwelvePairActualKernelQuotientSum

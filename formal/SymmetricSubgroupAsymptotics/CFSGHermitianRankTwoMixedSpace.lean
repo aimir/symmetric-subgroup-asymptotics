@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianMixedMaximalSpace
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianMixedMaximalSpace
+
+@[expose] public section
 
 /-! The actual mixed-ray representative needs a nonzero perpendicular
 kernel, which already holds for a singular plane. No common kernel for
 two different outside vectors is asserted here. This includes polar rank
 two and is the input to the separate isotropic-rectangle comparison. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

@@ -14,6 +14,7 @@ original source group and the original pair coordinates.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -57,7 +58,7 @@ def affineWreathEmbedding :
   map_one' := by
     apply PermutationalWreathProduct.ext
     · funext i
-      simpa only using congrArg Multiplicative.ofAdd
+      simpa only using! congrArg Multiplicative.ofAdd
         (congrFun F.affineTranslation_one i)
     · exact map_one F.top.rangeRestrict
   map_mul' u v := by
@@ -65,7 +66,7 @@ def affineWreathEmbedding :
     · funext i
       have h := congrFun (F.affineTranslation_mul u v) i
       simpa only [PermutationalWreathProduct.mul_left, Pi.mul_apply,
-        permutationFunctionRepresentation_apply, add_comm] using
+        permutationFunctionRepresentation_apply, add_comm] using!
           congrArg Multiplicative.ofAdd h
     · exact map_mul F.top.rangeRestrict u v
 

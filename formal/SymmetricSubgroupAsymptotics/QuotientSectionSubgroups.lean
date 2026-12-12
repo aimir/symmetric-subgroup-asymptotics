@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.SectionSubgroups
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.SectionSubgroups
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+@[expose] public section
 
 /-!
 # Exact fixed-kernel fibres through the original quotient
@@ -13,6 +17,7 @@ same-source cocycle equivalence supplies the exact fibre cardinality.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPositiveMiddleWords
-import SymmetricSubgroupAsymptotics.CFSGPolarSubspacePoints
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularVectorCount
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPositiveMiddleWords
+public import SymmetricSubgroupAsymptotics.CFSGPolarSubspacePoints
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularVectorCount
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+@[expose] public section
 
 /-! A singular n-space disjoint from the SAME original positive n-space
 has an actual negative-coordinate chart. Its kernel is proved zero from
 the literal Gram norm; no Witt decomposition or polar-label hypothesis
 is supplied as an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBOpposedProjection
@@ -34,7 +39,7 @@ theorem negativeOn_injective (n : ℕ) (Q : Subspaces (gram K n).toBilin')
     have hneg : negativePart K n z.val = 0 := funext hn
     have hm : z.val (middle n) = 0 := by
       have hp : z.val (middle n) ^ 2 = 0 := by
-        simpa [hneg, CFSGParabolicQuadricCount.dotDual] using hnorm
+        simpa [hneg, CFSGParabolicQuadricCount.dotDual] using! hnorm
       exact sq_eq_zero_iff.mp hp
     have hp : z.val ∈ positiveSubspace K n := (mem_positiveSubspace K n z.val).mpr ⟨hn, hm⟩
     have hi : z.val ∈ (Q.val ⊓ positiveSubspace K n : Submodule K (Index n → K)) :=
@@ -50,7 +55,7 @@ def negativeEquiv (n : ℕ) (Q : Subspaces (gram K n).toBilin')
     (hdis : Disjoint Q.val (positiveSubspace K n)) (hdim : Module.finrank K Q.val = n) :
     Q.val ≃ₗ[K] (Fin n → K) :=
   LinearMap.linearEquivOfInjective (negativeOn K n Q.val) (negativeOn_injective K n Q hdis)
-    (by simpa using hdim)
+    (by simpa using! hdim)
 
 def graphLift (n : ℕ) (Q : Subspaces (gram K n).toBilin')
     (hdis : Disjoint Q.val (positiveSubspace K n)) (hdim : Module.finrank K Q.val = n) :

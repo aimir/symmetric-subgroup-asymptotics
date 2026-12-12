@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.GoodSylowPrimeOrderOrdinaryGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.GoodSylowPrimeOrderOrdinaryGenerators
+
+@[expose] public section
 
 /-! Retain the actual ordinary rank of a selected Sylow, rather than
 replacing it by its order multiplicity. Surjective transport retains the
 literal derived/central-quotient map used by original models. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.GoodSylowSelectedRankOrdinaryGenerators
@@ -26,7 +31,7 @@ theorem genRank_le_of_surjective {M : Type} [Group M]
   have hT : Subgroup.closure ((S.image f : Finset M) : Set M) = ⊤ := by
     have he := congrArg (Subgroup.map f) hgen
     simpa only [Finset.coe_image,MonoidHom.map_closure,
-      Subgroup.map_top_of_surjective f hf] using he
+      Subgroup.map_top_of_surjective f hf] using! he
   exact (MarkedC4.genRank_le hT).trans
     (Finset.card_image_le.trans (hcard.le.trans (genRank_le_selected p hgood Q)))
 

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedHeisenbergPilot
-import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergPositive
-import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedPositiveProjection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedHeisenbergPilot
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergPositive
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedPositiveProjection
+
+@[expose] public section
 
 /-! The four diagram-fixed complementary pairs give an actual standard
 Heisenberg subgroup of the original F4 model. The normalized negative Y
 parameters retain the integral pair signs, including in characteristic
 two. Fixedness is proved for every parameter before taking products. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

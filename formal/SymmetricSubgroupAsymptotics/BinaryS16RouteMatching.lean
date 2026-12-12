@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryS16RouteSlotSkeleton
-import SymmetricSubgroupAsymptotics.BinaryS16SourceOrbitRecordStatus
-import SymmetricSubgroupAsymptotics.BinaryS16SourceOrbitReindex
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryS16RouteSlotSkeleton
+public import SymmetricSubgroupAsymptotics.BinaryS16SourceOrbitRecordStatus
+public import SymmetricSubgroupAsymptotics.BinaryS16SourceOrbitReindex
+
+@[expose] public section
 
 /-!
 # Matching the S16 route skeleton across a physical key fibre
@@ -13,6 +17,7 @@ quotient-identity presentation on both sides.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 noncomputable section
 open scoped Classical
@@ -77,7 +82,7 @@ theorem matched_proper_slots
       (subgroup C L) (residualSector C L) r with hproper | hnone
     · obtain ⟨e',he',hslot⟩ := hproper
       have : e' = e := Option.some.inj (he'.symm.trans hr)
-      simpa only [this] using hslot
+      simpa only [this] using! hslot
     · rw [hr] at hnone
       contradiction
   exact ⟨extract H q hkind,

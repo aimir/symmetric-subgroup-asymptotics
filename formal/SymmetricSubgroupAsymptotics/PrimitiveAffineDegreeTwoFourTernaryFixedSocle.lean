@@ -25,6 +25,7 @@ filtration `2 + 1 = 3`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Pointwise
 
@@ -109,7 +110,7 @@ theorem coreSubgroup_isPGroup_three
   intro k
   refine ⟨1, ?_⟩
   apply Subtype.ext
-  simpa only [pow_one] using
+  simpa only [pow_one] using!
     congrArg Subtype.val (S.core_exponent_three ⟨k.1, hKC k.2⟩)
 
 /-- A nonzero top-normal subgroup inside the displayed core has the same
@@ -126,7 +127,7 @@ theorem normalCoreSubgroup_orbit_eq
     let o : S.OrbitBlocks := Quotient.mk'' x
     have ho := S.orbit_card_eq_three o
     simpa only [o, MulAction.orbitRel.Quotient.orbit_mk,
-      Nat.card_coe_set_eq] using ho
+      Nat.card_coe_set_eq] using! ho
   have hKthree : IsPGroup 3 K := S.coreSubgroup_isPGroup_three K hKC
   obtain ⟨a, ha⟩ := hKthree.card_orbit x
   have hKcard : (MulAction.orbit K x).ncard = 3 := by
@@ -136,7 +137,7 @@ theorem normalCoreSubgroup_orbit_eq
     have hne : 3 ^ a ≠ 1 := by
       intro hone
       apply normal_orbit_card_ne_one_of_ne_bot K hK x
-      simpa only [Nat.card_coe_set_eq, ha] using hone
+      simpa only [Nat.card_coe_set_eq, ha] using! hone
     have haone : a = 1 := by
       rcases a with _ | a
       · exact (hne (by simp)).elim
@@ -147,7 +148,7 @@ theorem normalCoreSubgroup_orbit_eq
             simp only [pow_succ]
             nlinarith
           omega
-    simpa only [haone, pow_one] using ha
+    simpa only [haone, pow_one] using! ha
   apply Set.eq_of_subset_of_ncard_le hsub
   rw [hCcard, hKcard]
 
@@ -183,11 +184,11 @@ theorem augmentationPlanes_fixed_eq_zero_of_normalCoreSubgroup
     simp only [permutationFunctionRepresentation_apply, Subgroup.coe_inv]
       at hfix
     rw [← hk]
-    simpa only [inv_inv] using hfix
+    simpa only [inv_inv] using! hfix
   have hsum := (S.mem_augmentationPlanes v.1).1 v.2 B
   have hcard : Nat.card B.1 = 3 := by
     have ho := S.orbit_card_eq_three o
-    simpa only [B, o, MulAction.orbitRel.Quotient.orbit_mk] using ho
+    simpa only [B, o, MulAction.orbitRel.Quotient.orbit_mk] using! ho
   have hsumConst : (∑ y : B.1, v.1 y.1) = v.1 x := by
     simp_rw [hconst]
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_eq_nat_card,
@@ -196,7 +197,7 @@ theorem augmentationPlanes_fixed_eq_zero_of_normalCoreSubgroup
     rw [show (3 : ℕ) = 2 + 1 by norm_num, add_nsmul, htwo,
       zero_add, one_nsmul]
   rw [hsumConst] at hsum
-  simpa only [Pi.zero_apply] using hsum
+  simpa only [Pi.zero_apply] using! hsum
 
 /-- Restriction of the four augmentation planes to one subgroup of the
 displayed ternary core. -/
@@ -271,13 +272,13 @@ theorem augmentationPlanes_no_fixed_vector_mod_normalCoreSubgroup
     have hbot : ρ k j - j ∈ (⊥ : Submodule (ZMod 2) S.augmentationPlanes) := by
       rw [hIJ.disjoint.eq_bot] at hInf
       exact hInf
-    exact sub_eq_zero.mp (by simpa only [Submodule.mem_bot] using hbot)
+    exact sub_eq_zero.mp (by simpa only [Submodule.mem_bot] using! hbot)
   have hjzero : j = 0 := by
     have hjbot : j ∈ (⊥ : Submodule (ZMod 2) S.augmentationPlanes) := by
       rw [← S.augmentationNormalCoreRepresentation_invariants_eq_bot
         K hKC hK]
       exact hjfixed
-    simpa only [Submodule.mem_bot] using hjbot
+    simpa only [Submodule.mem_bot] using! hjbot
   exact hjne hjzero
 
 /-! ## Exact coordinates on the fixed pair section -/
@@ -525,7 +526,7 @@ theorem fixedTopImage_inf_core_eq_bot
   letI : K.Normal := inferInstance
   have hKC : K ≤ S.core := inf_le_right
   have hKne : K ≠ ⊥ := by
-    simpa only [K] using hK
+    simpa only [K] using! hK
   obtain ⟨u, huA, huN⟩ := SetLike.not_le_iff_exists.mp hN
   have hutop : R.frame.top u = 1 :=
     R.frame.coordinateSubgroup_le_kernel
@@ -662,7 +663,7 @@ theorem retainedFixedSoclePart_pairTopImage_card_le_fixedTopImage
       exact congrArg Subtype.val (MonoidHom.mem_ker.mp hx)
     have hrange : R.frame.top.rangeRestrict x.1 = 1 := by
       apply R.topEquiv.symm.injective
-      simpa only [realizedTop, map_one] using htop
+      simpa only [realizedTop, map_one] using! htop
     exact congrArg Subtype.val hrange
   let q : P ⧸ g.ker →* T :=
     QuotientGroup.lift g.ker f (fun _ hx => MonoidHom.mem_ker.mp (hker hx))
@@ -705,15 +706,15 @@ theorem retainedFixedSoclePart_pairTopImage_normalGen_le_one
   have hTtwo : IsPGroup 2 T := by
     rcases hcases with hone | htwo
     · apply IsPGroup.of_card (n := 0)
-      simpa only [pow_zero] using hone
+      simpa only [pow_zero] using! hone
     · apply IsPGroup.of_card (n := 1)
-      simpa only [pow_one] using htwo
+      simpa only [pow_one] using! htwo
   refine (MarkedC4.normalGen_normalSubgroup_le_primeCharacterRank
     2 T hTtwo).trans ?_
   have hcharacters := primeCharacters_pow_finrank_le_card 2 T
   have hpow :
       2 ^ Module.finrank (ZMod 2) (PrimeCharacters 2 T) ≤ 2 ^ 1 := by
-    simpa only [pow_one] using hcharacters.trans hcard
+    simpa only [pow_one] using! hcharacters.trans hcard
   exact (Nat.pow_le_pow_iff_right (by norm_num : 1 < (2 : ℕ))).mp hpow
 
 /-- The literal retained pair kernel is binary: it is an image of the
@@ -747,9 +748,9 @@ theorem retainedFixedSoclePart_isPGroup_two
   have hTtwo : IsPGroup 2 T := by
     rcases hTcases with hone | htwo
     · apply IsPGroup.of_card (n := 0)
-      simpa only [pow_zero] using hone
+      simpa only [pow_zero] using! hone
     · apply IsPGroup.of_card (n := 1)
-      simpa only [pow_one] using htwo
+      simpa only [pow_one] using! htwo
   let f : H →* (preE7PairAction 12 p ⧸ N.1) ⧸ E := q.comp H.subtype
   have hfker : IsPGroup 2 f.ker := by
     let j : f.ker →* E :=
@@ -883,7 +884,7 @@ private theorem minimalNormal_le_center_of_binary_quotient
     have hfix := hmFixed (QuotientGroup.mk' C g)
     change α (QuotientGroup.mk' C g) m = m at hfix
     have hconj : MulAut.conjNormal g m = m := by
-      simpa only [α, QuotientGroup.lift_mk] using hfix
+      simpa only [α, QuotientGroup.lift_mk] using! hfix
     exact mul_inv_eq_iff_eq_mul.mp (congrArg Subtype.val hconj)
   have hInfNe : M ⊓ Subgroup.center Q ≠ ⊥ := by
     intro hbot
@@ -925,7 +926,7 @@ theorem retainedFixedSoclePart_le_center
     (minimalNormal_commutator_full_or_trivial C M hM).resolve_left hMfixed
   have hMC : M ≤ Subgroup.centralizer (C : Set Q) := by
     rw [← Subgroup.commutator_eq_bot_iff_le_centralizer]
-    simpa only [Subgroup.commutator_comm] using hcommBot
+    simpa only [Subgroup.commutator_comm] using! hcommBot
   exact minimalNormal_le_center_of_binary_quotient C M hquot hM hMtwo hMC
 
 /-! ## The four-block Reynolds quotient -/
@@ -1006,7 +1007,7 @@ theorem blockOrbitParity_blockConstant (f : S.Blocks → ZMod 2) :
           MulAction.smul_orbit_eq_orbit_smul S.core (0 : Fin 12) g
     rw [hset]
     let o : S.OrbitBlocks := Quotient.mk'' (g • (0 : Fin 12))
-    simpa only [o, MulAction.orbitRel.Quotient.orbit_mk] using
+    simpa only [o, MulAction.orbitRel.Quotient.orbit_mk] using!
       S.orbit_card_eq_three o
   rw [hcard]
   have htwo : ∀ z : ZMod 2, 2 • z = 0 := by decide
@@ -1020,7 +1021,7 @@ theorem blockConstant_core_fixed (c : S.core) (f : S.Blocks → ZMod 2) :
   change f (S.pointBlock ((c.1)⁻¹ • x)) = f (S.pointBlock x)
   rw [S.pointBlock_smul]
   have hc : ((c.1)⁻¹ : D.top) • S.pointBlock x = S.pointBlock x := by
-    simpa only [Subgroup.coe_inv] using S.core_smul_block c⁻¹ (S.pointBlock x)
+    simpa only [Subgroup.coe_inv] using! S.core_smul_block c⁻¹ (S.pointBlock x)
   rw [hc]
 
 theorem blockConstant_blockOrbitParity_of_core_fixed
@@ -1046,7 +1047,7 @@ theorem blockConstant_blockOrbitParity_of_core_fixed
   have hcard : Nat.card (S.pointBlock x).1 = 3 := by
     let o : S.OrbitBlocks := Quotient.mk'' x
     rw [S.coe_pointBlock]
-    simpa only [o, MulAction.orbitRel.Quotient.orbit_mk] using
+    simpa only [o, MulAction.orbitRel.Quotient.orbit_mk] using!
       S.orbit_card_eq_three o
   rw [hcard]
   have htwo : ∀ z : ZMod 2, 2 • z = 0 := by decide
@@ -1086,7 +1087,7 @@ noncomputable instance blockQuotientPretransitive :
   intro B C
   obtain ⟨g, hg⟩ := MulAction.exists_smul_eq D.top B C
   exact ⟨QuotientGroup.mk' S.core g, by
-    simpa only [S.blockQuotientAction_mk] using hg⟩
+    simpa only [S.blockQuotientAction_mk] using! hg⟩
 
 theorem blockConstant_action (g : D.top) (f : S.Blocks → ZMod 2) :
     permutationFunctionRepresentation (ZMod 2) D.top (Fin 12) g
@@ -1143,7 +1144,7 @@ theorem fixedPairSpace_displacement
     group
   have htop : R.frame.top.rangeRestrict u = R.topEquiv g := by
     apply R.topEquiv.symm.injective
-    simpa only [realizedTop, R.topEquiv.symm_apply_apply] using hu
+    simpa only [realizedTop, R.topEquiv.symm_apply_apply] using! hu
   rw [R.module_action_eq, ← htop, ← hkAdd]
   change R.frame.coordinateTopAction (R.frame.top.rangeRestrict u)
       (R.frame.bits k) - R.frame.bits k ∈ R.frame.ambientAxis N.1
@@ -1215,7 +1216,7 @@ theorem fixedPairSpace_exists_coreFixed_rep
       have hInf : ρ c j - j ∈ (I ⊓ J : Subrepresentation ρ) :=
         ⟨hjDiffI, hjDiffJ⟩
       rw [hIJ.disjoint.eq_bot] at hInf
-      simpa only [Submodule.mem_bot] using hInf
+      simpa only [Submodule.mem_bot] using! hInf
     exact sub_eq_zero.mp hzero
   have hiKernel : i ∈ R.frame.kernelSpace :=
     R.frame.ambientAxis_le_kernelSpace N.1 hi
@@ -1391,7 +1392,7 @@ private theorem fixedBlock_action_lift
           (S.blockConstant w.1.1) - S.blockConstant w.1.1 ∈
         R.frame.kernelSpace :=
       R.frame.ambientAxis_le_kernelSpace N.1 hdisp
-    simpa only [sub_add_cancel] using
+    simpa only [sub_add_cancel] using!
       R.frame.kernelSpace.add_mem hdelta w.1.2
   let gwK : S.blockKernelSpace R := ⟨gw, hgwKernel⟩
   have hsection : S.blockSectionMap R N gwK =

@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankBlockRootCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankConjugateFork
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankChainLift
-import SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicBlockRootCoordinates
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDMatrixScalarExtension
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankBlockRootCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankConjugateFork
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankChainLift
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicBlockRootCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDMatrixScalarExtension
+
+@[expose] public section
 
 /-! The entire smaller split-D group over the actual fixed field has a
 literal relative-root block embedding, already D2 into relative rank3.
 Terminal generators have explicit paired-Weyl conjugate witnesses. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankBlockMembership
@@ -93,7 +98,7 @@ theorem root_mem (n : ℕ) (q : CFSG.PrimePower)
           (g : Mat (q.Extension 2) (n + 3)) =
               1 + Matrix.single (Sum.inl (pen n).castSucc) (Sum.inr (last n).castSucc) (a : q.Extension 2) -
                 Matrix.single (Sum.inl (last n).castSucc) (Sum.inr (pen n).castSucc) (a : q.Extension 2) := by
-            simpa only [g, hj, hneg] using hm
+            simpa only [g, hj, hneg] using! hm
           _ = _ := by
             change _ = (blockUnitHom (q.Extension 2) (n + 2)
               (scalarUnitHom (fixedField q).subtype (n + 2)
@@ -122,7 +127,7 @@ theorem root_mem (n : ℕ) (q : CFSG.PrimePower)
           (g : Mat (q.Extension 2) (n + 3)) =
               1 + Matrix.single (Sum.inr (last n).castSucc) (Sum.inl (pen n).castSucc) (a : q.Extension 2) -
                 Matrix.single (Sum.inr (pen n).castSucc) (Sum.inl (last n).castSucc) (a : q.Extension 2) := by
-            simpa only [g, hj, hneg] using hm
+            simpa only [g, hj, hneg] using! hm
           _ = _ := by
             change _ = (blockUnitHom (q.Extension 2) (n + 2)
               (scalarUnitHom (fixedField q).subtype (n + 2)

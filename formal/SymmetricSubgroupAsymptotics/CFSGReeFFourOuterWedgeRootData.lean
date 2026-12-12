@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterStarColumns
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRaisedRoot
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordDegree
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterStarColumns
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRaisedRoot
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordDegree
+
+@[expose] public section
 
 /-! The six literal E6 roots on the node-1 A3 wedge slice.
 Labels are the lexicographic pairs 01,02,03,12,13,23. Their root sums,
 reflections and zero-or-one pairings are integral statements, before any
 field or Ree fixedness specialization. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

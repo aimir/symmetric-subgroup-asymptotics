@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixOperators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixOperators
+
+@[expose] public section
 
 /-! Transport of a complete quadratic realization along an equality of
 the literal source Cartan matrices. All target matrices are retained. -/

@@ -7,6 +7,7 @@ independent pair system. Here every size-four or size-eight branch retains
 an actual proof that the original action admits no pair frame. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

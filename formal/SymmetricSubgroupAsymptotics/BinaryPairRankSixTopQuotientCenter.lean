@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.QuotientCenterIntegralCoinvariants
 actual rank-six tops. Every nonabelian original normal quotient has centre
 at most256, including excess-two sources; no rank-nine budget is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -15,7 +18,7 @@ theorem rank_six_top_nonabelian_quotient_center_card_le_256
     (hU : IsPGroup 2 U) (hTopRank : 6≤MarkedC4.genRank F.top.range)
     (N : Subgroup U) [N.Normal] (hnonab : ¬∀ a b : U ⧸ N,a*b=b*a) :
     Nat.card (Subgroup.center (U ⧸ N))≤256 := by
-  have hdegree : Nat.card X=32 := by simpa only [Nat.card_fin] using F.card_points
+  have hdegree : Nat.card X=32 := by simpa only [Nat.card_fin] using! F.card_points
   have hAb : Nat.card (Abelianization U)≤1024 := by
     have hh := twoGroup_transitive_abelianization_card_le_quarter_add_two U hU
     rw [hdegree] at hh

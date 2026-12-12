@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartan
+
+@[expose] public section
 
 /-! A positively paired A2 step is an actual original norm-two lattice
 root; it is constructed by its norm identity, not by root recognition. -/

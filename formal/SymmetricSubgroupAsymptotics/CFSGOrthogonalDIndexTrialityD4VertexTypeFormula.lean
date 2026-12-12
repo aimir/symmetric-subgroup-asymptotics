@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4VertexNormalization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4VertexNormalization
+
+@[expose] public section
 
 /-! At EVERY original plane the constructed local permutation
 controls the actual global maximal-clique image. All normalizations
 are by proved type-preserving projective inner automorphisms. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace
@@ -26,7 +31,7 @@ theorem vertex_clique_type_formula (f : MulAut (elementaryProjective K 4))
     rw [planeTransporter_spec] at hc
     exact hc
   have hcancel : naturalCliqueImage K g T0 = T := by
-    simpa only [inv_inv] using naturalCliqueImage_inv_cancel K g⁻¹ T
+    simpa only [inv_inv] using! naturalCliqueImage_inv_cancel K g⁻¹ T
   have him : automorphismCliqueImage K p (normalizedVertexAutomorphism K p f P) T0 =
       naturalCliqueImage K h⁻¹ (automorphismCliqueImage K p f T) := by
     change automorphismCliqueImage K p

@@ -1,5 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixLieFirstLayer
-import Mathlib.LinearAlgebra.Matrix.IsDiag
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixLieFirstLayer
+public import Mathlib.LinearAlgebra.Matrix.IsDiag
+public import Mathlib.Algebra.Lie.OfAssociative
+
+@[expose] public section
 
 /-! Actual triangular decomposition plus height-one projection extracts
 the original negative-generator linear span. Positive and diagonal
@@ -7,6 +12,7 @@ summands have zero negative first layer. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 namespace SymmetricSubgroupAsymptotics.CFSGGradedMatrixLieTriangularLayer
 open CFSGGradedMatrixSupport CFSGGradedMatrixLieFirstLayer
 variable {I K : Type*} [Fintype I] [DecidableEq I] [CommRing K]

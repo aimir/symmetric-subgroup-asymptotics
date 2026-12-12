@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.FusionGoursat
+module
+
+public import SymmetricSubgroupAsymptotics.FusionGoursat
+
+@[expose] public section
 
 /-! Exact original axis and literal epimorphism sums for a pointed orbit. -/
 
 set_option autoImplicit false
 noncomputable section
 open scoped BigOperators Classical
+attribute [local instance] Fintype.ofFinite
 
 namespace SymmetricSubgroupAsymptotics
 

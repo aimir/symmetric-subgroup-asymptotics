@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierParameterProfiles
-import SymmetricSubgroupAsymptotics.BinaryCarrierOriginalCyclicFourReserve
-import SymmetricSubgroupAsymptotics.BinaryMixtureCarrierDecay
-import SymmetricSubgroupAsymptotics.GaussianUniformLower
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierParameterProfiles
+public import SymmetricSubgroupAsymptotics.BinaryCarrierOriginalCyclicFourReserve
+public import SymmetricSubgroupAsymptotics.BinaryMixtureCarrierDecay
+public import SymmetricSubgroupAsymptotics.GaussianUniformLower
+
+@[expose] public section
 
 /-! Actual original profile bins in the large-carrier regime. The source
 occurrence bound is proved from original multiplicities and physical scales.
@@ -10,6 +14,7 @@ the original thirteen action normalizers and occurrence factorials. No
 counting estimate is supplied as a premise.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 open Filter

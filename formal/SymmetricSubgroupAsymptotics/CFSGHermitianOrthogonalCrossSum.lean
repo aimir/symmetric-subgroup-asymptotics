@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
+
+@[expose] public section
 
 /-! The full cross-pairing on an orthogonal one-dimensional extension.
 Both scalar factors, including the genuine field involution, are kept. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan

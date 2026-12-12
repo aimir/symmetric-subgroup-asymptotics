@@ -13,13 +13,15 @@ module supplies the separate physical pointing and numerical margin.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
 namespace SymmetricSubgroupAsymptotics
 namespace Non2UnipotentPrefixFiniteMenu
 
-private abbrev C2 := Multiplicative (ZMod 2)
+-- `C2 := Multiplicative (ZMod 2)` is the public abbreviation imported from
+-- `PrimitiveAffineDegreeSixSmallComparators`; a private copy here would clash with it.
 private abbrev A4 := NaturalA4ScalarFourHead.G
 private abbrev S4 := Equiv.Perm (Fin 4)
 

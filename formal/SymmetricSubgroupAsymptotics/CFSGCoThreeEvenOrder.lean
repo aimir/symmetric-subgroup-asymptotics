@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGCoThreeSelectedWordOrder
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCoThreeSelectedWordOrder
+
+@[expose] public section
 
 /-! The already checked actual Co3 word has element order divisible
 by14. Its factor2 discharges parity without a new matrix-square pilot. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGReduction
 
 theorem co3_even_card

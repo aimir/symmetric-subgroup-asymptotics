@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.OrdinaryRemainderAssembly
+module
+
+public import SymmetricSubgroupAsymptotics.OrdinaryRemainderAssembly
+
+@[expose] public section
 
 /-!
 # The literal odd critical branch
@@ -10,6 +14,7 @@ without carrying a dependent parity cast.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -33,14 +38,12 @@ private theorem criticalSubgroupEmbedding_odd_raw (N : ℕ)
     ∃ J : OddCriticalSubgroupsOn ((2*N+1)/2) (2*N+1),
       J.val = criticalSubgroupEmbedding (2*N+1) K := by
   have hn : ¬ (2*N+1) % 2 = 0 := by omega
-  have hdec : instDecidableEqNat ((2*N+1) % 2) 0 = Decidable.isFalse hn :=
-    Subsingleton.elim _ _
   let j : OddCriticalSubgroupsOn ((2*N+1)/2) (2*N+1) ↪
       Subgroup (Equiv.Perm (Fin (2*N+1))) :=
     ⟨Subtype.val,Subtype.val_injective⟩
   have h := embedding_cast_apply (if_neg hn) j K
   refine ⟨Eq.mp (if_neg hn) K,?_⟩
-  simp only [criticalSubgroupEmbedding,CriticalSubgroups,hdec]
+  simp only [criticalSubgroupEmbedding,CriticalSubgroups,dif_neg hn,id_eq]
   exact h.symm
 
 private theorem oddCriticalSubgroupsOn_mp_val {R S n : ℕ} (h : R = S)
@@ -70,8 +73,6 @@ theorem oddCriticalSubgroup_has_embedding (N : ℕ) (J : OddCriticalSubgroups N)
     ∃ K : CriticalSubgroups (2*N+1),
       criticalSubgroupEmbedding (2*N+1) K = J.val := by
   have hn : ¬ (2*N+1) % 2 = 0 := by omega
-  have hdec : instDecidableEqNat ((2*N+1) % 2) 0 = Decidable.isFalse hn :=
-    Subsingleton.elim _ _
   have hhalf : (2*N+1)/2 = N := by omega
   let hB := congrArg
     (fun R => OddCriticalSubgroupsOn R (2*N+1)) hhalf
@@ -82,7 +83,7 @@ theorem oddCriticalSubgroup_has_embedding (N : ℕ) (J : OddCriticalSubgroups N)
   let K : CriticalSubgroups (2*N+1) := Eq.mpr (if_neg hn) J0
   refine ⟨K,?_⟩
   have h := embedding_cast_apply (if_neg hn) j K
-  simp only [criticalSubgroupEmbedding,CriticalSubgroups,hdec]
+  simp only [criticalSubgroupEmbedding,CriticalSubgroups,dif_neg hn,id_eq]
   calc
     _ = j (Eq.mp (if_neg hn) K) := h
     _ = j J0 := by

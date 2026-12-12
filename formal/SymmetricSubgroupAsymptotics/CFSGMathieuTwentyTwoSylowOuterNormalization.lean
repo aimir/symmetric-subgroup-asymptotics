@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.CFSGOuterCardinalityCancellation
 Only a conditional accepted-image incidence estimate is exported; no
 finite candidate capacity or sporadic class census is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Pointwise
@@ -135,6 +136,6 @@ theorem outer_mul_fiftyFive_le_accepted_product
   rw [outer_mul_fiftyFive_eq_preservingAutomorphisms]
   have hh := Nat.card_le_card_of_injective (evaluation accepted haccepted)
     (evaluation_injective accepted haccepted)
-  simpa only [Nat.card_prod,Nat.card_eq_fintype_card,Fintype.card_coe] using hh
+  simpa only [Nat.card_prod,Nat.card_eq_fintype_card,Fintype.card_coe] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGMathieuTwentyTwoSylowOuterNormalization

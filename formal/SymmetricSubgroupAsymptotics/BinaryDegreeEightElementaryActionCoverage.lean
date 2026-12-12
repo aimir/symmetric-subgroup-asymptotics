@@ -6,6 +6,9 @@ point-conjugate to the original regular8T3 action. The checked26-row
 coverage is used only at degree8. Each excluded row has an actual
 original generator or generator-pair square obstruction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical Pointwise
 
@@ -23,12 +26,12 @@ private theorem tupleSquareTest_of_closure_squares {r : ℕ}
     have he := congrArg (fun a : Subgroup.closure (Set.range g) =>
       (a : Equiv.Perm (Fin 8)) x) (h (closureGenerators g i))
     simpa only [pow_two, Subgroup.coe_mul, Subgroup.coe_one,
-      Equiv.Perm.mul_apply, Equiv.Perm.one_apply] using he
+      Equiv.Perm.mul_apply, Equiv.Perm.one_apply] using! he
   · intro i j x
     have he := congrArg (fun a : Subgroup.closure (Set.range g) =>
       (a : Equiv.Perm (Fin 8)) x) (h (closureGenerators g i * closureGenerators g j))
     simpa only [pow_two, Subgroup.coe_mul, Subgroup.coe_one,
-      Equiv.Perm.mul_apply, Equiv.Perm.one_apply] using he
+      Equiv.Perm.mul_apply, Equiv.Perm.one_apply] using! he
 
 theorem elementary_action_conjugate_regular
     (G : Subgroup (Equiv.Perm (Fin 8))) (hG : IsPGroup 2 G)

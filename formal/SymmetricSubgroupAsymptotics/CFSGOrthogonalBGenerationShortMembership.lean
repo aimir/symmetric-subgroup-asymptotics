@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationSignedPermutation
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationMonomialShortAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationSignedPermutation
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationMonomialShortAction
+
+@[expose] public section
 
 /-! Every literal signed-coordinate short-root unit belongs to the
 actual B elementary group. The proof conjugates an original terminal
 root by a genuine SL-chain signed permutation and retains its parameter. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationShortMembership
@@ -58,7 +63,7 @@ private theorem coordinate_short_mem (s : ℕ) (side : Bool) (i : Fin (s + 1)) (
     ((elementaryRootGroup K (s + 1)).inv_mem P.property)
   rw [hc] at hh
   have ha : l * (l * a) = a := by rw [← mul_assoc, hll, one_mul]
-  simpa only [ha] using hh
+  simpa only [ha] using! hh
 
 theorem shortUnit_mem (s : ℕ) (b : Fin (s + 1) ⊕ Fin (s + 1)) (a : K) :
     shortUnit K (s + 1) b a ∈ elementaryRootGroup K (s + 1) := by

@@ -1,12 +1,17 @@
-import Mathlib.FieldTheory.Finiteness
-import Mathlib.LinearAlgebra.BilinearForm.Properties
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.FieldTheory.Finiteness
+public import Mathlib.LinearAlgebra.BilinearForm.Properties
+public import Mathlib.GroupTheory.GroupAction.Quotient
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Prefix stabilizers of a literal bilinear isometry action. The orbit
 of the next basis vector is encoded by the remaining pairings; the
 earlier pairings are fixed by the actual preserved form. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteBilinearPrefixOrbits
@@ -85,10 +90,10 @@ theorem next_step_card [Finite F] [Finite G]
         apply Fin.ext
         change k+(i.val-k)=i.val
         omega
-      simpa only [heq] using hj
+      simpa only [heq] using! hj
   have hO : Nat.card O ≤ Nat.card F ^ (n-k) := by
     have h := Nat.card_le_card_of_injective encode hinj
-    simpa only [Nat.card_fun, Nat.card_fin] using h
+    simpa only [Nat.card_fun, Nat.card_fin] using! h
   letI : Finite O := Finite.of_injective encode hinj
   let S := MulAction.stabilizer P v
   let e : S ≃ prefixSubgroup rho b (k+1) :=

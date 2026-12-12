@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSupport
-import Mathlib.LinearAlgebra.Matrix.IsDiag
-import Mathlib.GroupTheory.Solvable
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSupport
+public import Mathlib.LinearAlgebra.Matrix.IsDiag
+public import Mathlib.GroupTheory.Solvable
+
+@[expose] public section
 
 /-! A grading-preserving matrix fixing its zero-weight columns is diagonal
 when every nonzero weight has a unique original coordinate. This is the

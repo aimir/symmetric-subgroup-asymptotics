@@ -6,6 +6,9 @@ import Mathlib.Algebra.Module.ZMod
 bits. For a large kernel it lies wholly in that kernel, so a genuine
 nonelementary actual16point top bounds its order by sixteen. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -27,7 +30,7 @@ theorem second_center_axis_constant_displacements
     rw [he]
     have hh := Subgroup.mem_upperCentralSeries_succ_iff.mp
       ((Subgroup.upperCentralSeries U 2).inv_mem hk) u
-    simpa only [Subgroup.upperCentralSeries_one] using hh
+    simpa only [Subgroup.upperCentralSeries_one] using! hh
   have hd : F.coordinateTopAction g⁻¹ v.val-v.val=F.bits c := by
     rw [←hu,←hbits]
     exact (F.bits_commutator u k).symm
@@ -61,7 +64,7 @@ theorem original_second_center_card_le_sixteen_of_large_nonelementary_kernel
       (fun g v x y => F.second_center_axis_constant_displacements g v x y) hnon
   have hWcard : Nat.card W≤16 := by
     rw [Module.natCard_eq_pow_finrank (K := ZMod 2)]
-    simpa only [Nat.card_zmod] using
+    simpa only [Nat.card_zmod] using!
       (Nat.pow_le_pow_right (by decide : 0<(2 : ℕ)) hd)
   have hker : Subgroup.upperCentralSeries U 2≤F.top.ker :=
     F.original_second_center_le_kernel_of_large_kernel hU (0 : Fin 16) (by omega)

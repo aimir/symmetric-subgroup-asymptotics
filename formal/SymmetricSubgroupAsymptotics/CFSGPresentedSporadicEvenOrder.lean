@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGInvolutionOrder
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.Sporadic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGInvolutionOrder
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.Sporadic
+
+@[expose] public section
 
 /-! Eleven literal sporadic presentations have even order whenever they
 are noncommutative. Only their displayed first involutory relator and
 actual two-generator presentation are used. No order or identification
 certificate is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction
 

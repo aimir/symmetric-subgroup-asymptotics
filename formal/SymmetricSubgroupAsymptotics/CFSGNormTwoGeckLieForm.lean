@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckCoordinateForm
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckCoordinateForm
+
+@[expose] public section
 
 /-! The full actual coordinate-base Geck Lie algebra preserves the height
 form. This follows from its literal H/E/F Lie-span, not from a recognition
@@ -7,6 +11,7 @@ set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLieForm
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 open CFSGIntegerMatrixPairing CFSGNormTwoRootPairing CFSGNormTwoGeckGram
 open CFSGNormTwoGeckCoordinateForm
 variable {n : Type*} [Fintype n] [DecidableEq n]

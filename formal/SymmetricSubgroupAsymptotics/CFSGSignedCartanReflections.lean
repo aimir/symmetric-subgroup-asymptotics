@@ -1,6 +1,10 @@
-import Mathlib.Data.Matrix.Cartan
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! The original absolute-Cartan reflection matrices are conjugate to the
 root-lattice reflection matrices by an explicit bipartite sign matrix.

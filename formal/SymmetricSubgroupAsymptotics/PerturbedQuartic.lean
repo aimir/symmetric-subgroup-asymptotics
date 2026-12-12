@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CriticalProfiles
-import SymmetricSubgroupAsymptotics.ShiftedCoefficientRatio
+module
+
+public import SymmetricSubgroupAsymptotics.CriticalProfiles
+public import SymmetricSubgroupAsymptotics.ShiftedCoefficientRatio
+
+@[expose] public section
 
 /-!
 # Exponential loss in the actual exceptional profile sum

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.OrbitProfileAssembly
-import Mathlib.GroupTheory.GroupAction.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.OrbitProfileAssembly
+public import Mathlib.GroupTheory.GroupAction.Basic
+
+@[expose] public section
 
 /-!
 # A full original profile from simultaneous actual orbit charts
@@ -14,6 +18,7 @@ or action-separation premise is needed for this structural construction.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -75,11 +80,11 @@ theorem localChart_image (i : ι) (j : Fin (C.multiplicity i)) :
     relabelSubgroup (C.localChart i j) (U i) = orbitImage H (C.orbitIndex ⟨i,j⟩) :=
   C.fiberChart_image i (C.occurrence i j)
 
-private def toOrbits (z : OrbitProfilePoints Ω C.multiplicity) :
+def toOrbits (z : OrbitProfilePoints Ω C.multiplicity) :
     Σ o : Orbit H, o.orbit :=
   ⟨C.orbitIndex ⟨z.1,z.2.1⟩, C.localChart z.1 z.2.1 z.2.2⟩
 
-private theorem toOrbits_bijective : Function.Bijective C.toOrbits := by
+theorem toOrbits_bijective : Function.Bijective C.toOrbits := by
   constructor
   · rintro ⟨i,j,x⟩ ⟨i',j',x'⟩ h
     have hij : (⟨i,j⟩ : Σ i, Fin (C.multiplicity i)) = ⟨i',j'⟩ :=
@@ -153,7 +158,8 @@ private theorem local_full (i : ι) (j : Fin (C.multiplicity i)) (u : U i) :
   obtain ⟨h,hh⟩ := hu
   refine ⟨h,fun x => ?_⟩
   have hx := congrArg Subtype.val (Equiv.congr_fun hh (e x))
-  simpa only [Equiv.permCongr_apply,Equiv.symm_apply_apply] using hx
+  simp only [Equiv.permCongr_apply,Equiv.symm_apply_apply] at hx
+  exact hx
 
 /-- Fullness is derived from the exact original restriction images. The
 same H supplies every coordinate map and every fullness witness. -/

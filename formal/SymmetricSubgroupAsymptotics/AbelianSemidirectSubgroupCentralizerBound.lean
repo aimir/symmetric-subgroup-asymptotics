@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.BlockKernelClassBound
 the same abelian semidirect product. Both branches retain the literal
 projected complement; no subgroup class-count monotonicity is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.AbelianSemidirectSubgroupCentralizerBound

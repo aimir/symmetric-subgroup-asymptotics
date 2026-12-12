@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.CFSGSimpleIndexPacketOrTitsSporadic
 /-! Actual source-Sylow data reused BEFORE the old one-factor scalar fit.
 No factorCount=1, current-degree threshold or smaller-action hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGInfiniteSylowSimplePolylogRank
@@ -33,7 +34,7 @@ theorem simple_rank
     apply isMulCommutative_iff.mpr
     intro x y
     apply e.injective
-    simpa only [map_mul] using (isMulCommutative_iff.mp h) (e x) (e y)
+    simpa only [map_mul] using! (isMulCommutative_iff.mp h) (e x) (e y)
   have hellM := CFSGReduction.leastProperIndex_of_mulEquiv e ell hell
   have hfield : q.order ^ r ≤ ell :=
     twistedA_admissible_order_power_le_leastProperIndex r hr q hs ell hellM
@@ -117,7 +118,7 @@ theorem simple_rank (q : CFSG.PrimePower)
     have hc := CFSGFFourE6OriginalFiniteBruhatCover.originalPositiveSylow_card_le q.Field q.prime
     rw [q.card_field] at hc
     change Nat.card P ≤ (q.prime ^ q.exponent) ^ 24 at hc
-    simpa only [pow_mul] using hc
+    simpa only [pow_mul] using! hc
   have houter : SufficientOuterOrderBudget ell (Nat.card (Outer D.Simple)) := by
     rw [CFSGReduction.outer_card_congr e]
     exact CFSGFFourCompleteOuterBudget.typeFFour_sufficient_outer_budget q ell hellM
@@ -137,7 +138,7 @@ private theorem field_square_le_index (q : CFSG.PrimePower) (hsmall : q.order �
   by_cases hthree : q.order = 3
   · have hcard : 3 ^ 12 ≤ Nat.card (CFSG.Models.G2 q) := by
       have hh := original_order_lower q.Field
-      simpa only [q.card_field, hthree] using hh
+      simpa only [q.card_field, hthree] using! hh
     have hdvd := SimpleLeastIndexStrictOrdinaryGenerators.card_dvd_factorial
       (CFSG.Models.G2 q) ell hell
     have hle := Nat.le_of_dvd (Nat.factorial_pos ell) hdvd
@@ -147,7 +148,7 @@ private theorem field_square_le_index (q : CFSG.PrimePower) (hsmall : q.order �
       norm_num only [show (8 : ℕ).factorial = 40320 by decide] at hf
       norm_num only [show (3 : ℕ)^12 = 531441 by decide] at hcard
       omega
-    simpa only [hthree, show (3 : ℕ)^2 = 9 by decide] using hnine
+    simpa only [hthree, show (3 : ℕ)^2 = 9 by decide] using! hnine
   · obtain ⟨H, hH, he⟩ := hell.1
     by_cases hchar : q.prime = 3
     · have hq4 : 4 ≤ q.order := by omega
@@ -177,7 +178,7 @@ theorem simple_rank (q : CFSG.PrimePower)
     have hc := CFSGGTwoD4GeckFixedBruhatOrderUpper.originalPositiveSylow_card_le q.Field q.prime
     rw [q.card_field] at hc
     change Nat.card P ≤ (q.prime ^ q.exponent) ^ 6 at hc
-    simpa only [pow_mul] using hc
+    simpa only [pow_mul] using! hc
   have houter : SufficientOuterOrderBudget ell (Nat.card (Outer D.Simple)) := by
     rw [CFSGReduction.outer_card_congr e]
     exact CFSGGTwoCompleteOuterBudget.typeGTwo_sufficient_outer_budget q hsmall ell hellM
@@ -214,7 +215,7 @@ theorem simple_rank (q : CFSG.PrimePower)
     apply PGroupCardPowerDivisibility.card_dvd_prime_pow_of_le P.isPGroup'
     have hc := CFSGTwistedE6GeckOriginalFiniteBruhatCover.originalPositiveSylow_card_le q
     change Nat.card P ≤ (q.prime ^ q.exponent) ^ 48 at hc
-    simpa only [pow_mul] using hc
+    simpa only [pow_mul] using! hc
   have houter : SufficientOuterOrderBudget ell (Nat.card (Outer D.Simple)) := by
     rw [CFSGReduction.outer_card_congr e]
     exact CFSGTwistedE6CompleteOuterBudget.typeTwistedE6_sufficient_outer_budget q ell hellM
@@ -249,7 +250,7 @@ theorem simple_rank (q : CFSG.PrimePower)
     apply PGroupCardPowerDivisibility.card_dvd_prime_pow_of_le P.isPGroup'
     have hc := CFSGTrialityGeckOriginalFiniteBruhatCover.originalSylow_card_le q
     change Nat.card P ≤ (q.prime ^ q.exponent) ^ 12 at hc
-    simpa only [pow_mul] using hc
+    simpa only [pow_mul] using! hc
   have houter : SufficientOuterOrderBudget ell (Nat.card (Outer D.Simple)) := by
     rw [CFSGReduction.outer_card_congr e]
     exact CFSGTrialityCompleteOuterBudget.typeTriality_sufficient_outer_budget q ell hellM
@@ -275,7 +276,7 @@ theorem simple_rank (m : ℕ) (hm : 1 ≤ m)
   letI : Fact (Nat.Prime 3) := ⟨by decide⟩
   have hellM := CFSGReduction.leastProperIndex_of_mulEquiv e ell hell
   have hfield : q.order ^ 1 ≤ ell := by
-    simpa only [pow_one] using
+    simpa only [pow_one] using!
       CFSGReeGTwoPermutationDegree.field_card_le_leastProperIndex m hm ell hellM
   let H := fixedRootGenerated m
   let P : Sylow 3 H := (fixedPositiveSylow m).subtype (positive_le_generated m)
@@ -316,7 +317,7 @@ theorem simple_rank (m : ℕ) (hm : 0 < m)
     Finite.of_injective (derivedAmbientHom m) (derivedAmbientHom_injective m)
   have hellM := CFSGReduction.leastProperIndex_of_mulEquiv e ell hell
   have hfield : q.order ^ 1 ≤ ell := by
-    simpa only [pow_one] using
+    simpa only [pow_one] using!
       CFSGReeFFourPermutationDegree.order_le_leastProperIndex m hm ell hellM
   let P := reePositiveSylow m hm
   let Q := derivedPositiveSylow m hm
@@ -330,7 +331,7 @@ theorem simple_rank (m : ℕ) (hm : 0 < m)
     exact hPQ.trans_eq (CFSGReeFFourOriginalOrderLower.derivedPositiveSylow_card m hm)
   have hP : Nat.card P ∣ q.prime ^ (q.exponent * 12) := by
     apply PGroupCardPowerDivisibility.card_dvd_prime_pow_of_le P.isPGroup'
-    simpa only [pow_mul] using hcard
+    simpa only [pow_mul] using! hcard
   have houter : SufficientOuterOrderBudget ell (Nat.card (Outer D.Simple)) := by
     rw [CFSGReduction.outer_card_congr e]
     exact CFSGReeFFourCompleteOuterBudget.reeFFour_sufficient_outer_budget m hm ell hellM

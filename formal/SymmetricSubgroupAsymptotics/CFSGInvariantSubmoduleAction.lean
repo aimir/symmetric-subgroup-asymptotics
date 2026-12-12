@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGInvariantQuotientAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGInvariantQuotientAction
+
+@[expose] public section
 
 /-! The actual two-sided submodule stabilizer acts on the submodule
 itself. This complements its already checked quotient action. -/

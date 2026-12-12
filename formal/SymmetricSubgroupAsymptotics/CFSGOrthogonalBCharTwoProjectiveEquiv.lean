@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBCharTwoImageKernel
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationImageNoncentral
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBProjectiveRealization
-import SymmetricSubgroupAsymptotics.CFSGCenterQuotientEquiv
-import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryProjectiveCenter
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBCharTwoImageKernel
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationImageNoncentral
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBProjectiveRealization
+public import SymmetricSubgroupAsymptotics.CFSGCenterQuotientEquiv
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryProjectiveCenter
+
+@[expose] public section
 
 /-! The original simple characteristic-two B projective Serre model is
 the actual projective C elementary group. The image kernel is proved
 faithful first; no independent C simplicity theorem is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreMatrices

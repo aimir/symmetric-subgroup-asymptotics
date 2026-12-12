@@ -6,6 +6,7 @@ import Mathlib.Tactic.FinCases
 /-! Actual displayed low rows. Identity padding only gives a common word
 alphabet; every original-seed inclusion is certified by ordinary words. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed5LowModels

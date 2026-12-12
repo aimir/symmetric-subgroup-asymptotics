@@ -5,6 +5,7 @@ the full preserver groups. This is a coordinate transport theorem, with
 the preserved pairing equality proved by each application; no form
 recognition or class-count premise is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -22,13 +23,13 @@ def preserverEquiv (B : LinearMap.BilinForm K V) (C : LinearMap.BilinForm K W)
     calc
       _ = B (g.val (E.symm x)) (g.val (E.symm y)) := hE _ _
       _ = B (E.symm x) (E.symm y) := g.property _ _
-      _ = C x y := by simpa only [E.apply_symm_apply] using (hE (E.symm x) (E.symm y)).symm⟩
+      _ = C x y := by simpa only [E.apply_symm_apply] using! (hE (E.symm x) (E.symm y)).symm⟩
   invFun g := ⟨E.trans (g.val.trans E.symm), by
     intro x y
     change B (E.symm (g.val (E x))) (E.symm (g.val (E y))) = B x y
     calc
       _ = C (g.val (E x)) (g.val (E y)) := by
-        simpa only [E.apply_symm_apply] using
+        simpa only [E.apply_symm_apply] using!
           (hE (E.symm (g.val (E x))) (E.symm (g.val (E y)))).symm
       _ = C (E x) (E y) := g.property _ _
       _ = B x y := hE _ _⟩

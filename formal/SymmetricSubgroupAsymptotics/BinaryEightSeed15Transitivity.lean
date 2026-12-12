@@ -7,6 +7,7 @@ import Mathlib.Tactic.FinCases
 /-! The first literal8T15 generator is the displayed8-cycle. Its first
 eight powers give a small original-point transitivity certificate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryEightSeed15Transitivity
 

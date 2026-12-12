@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.C3PhysicalOwnerBranches
-import SymmetricSubgroupAsymptotics.C3PhysicalFrontier
+module
+
+public import SymmetricSubgroupAsymptotics.C3PhysicalOwnerBranches
+public import SymmetricSubgroupAsymptotics.C3PhysicalFrontier
+
+@[expose] public section
 
 /-!
 # Closing the residual regular-C3 physical branch
@@ -11,6 +15,7 @@ family therefore consists only of the already checked direct and low rows.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

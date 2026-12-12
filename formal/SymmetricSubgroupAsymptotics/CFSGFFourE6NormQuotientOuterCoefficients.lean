@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientOuterProductEntry
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientOuterCoefficientPilot
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientSelectedCoefficients
-import Mathlib.Algebra.CharP.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientOuterProductEntry
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientOuterCoefficientPilot
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientSelectedCoefficients
+public import Mathlib.Algebra.CharP.Basic
+
+@[expose] public section
 
 /-! The outer-node mod-two arithmetic identities hold for the literal
 integral folded Geck operators, hence in every characteristic-two
@@ -81,7 +85,7 @@ private theorem cast_eq_of_mod_two (K:Type*) [CommRing K] [CharP K 2]
 
 theorem cast_outer_short_quotient_linear_zero (K:Type*) [CommRing K] [CharP K 2] (j k:PairIndex) :
     (actualQuotientCoefficient (integerE 0) j k:K)=0 := by
-  simpa only [Int.cast_zero] using cast_eq_of_mod_two K _ 0 (actual_outer_short_quotient_linear_zero j k)
+  simpa only [Int.cast_zero] using! cast_eq_of_mod_two K _ 0 (actual_outer_short_quotient_linear_zero j k)
 
 theorem cast_outer_short_quotient_quadratic (K:Type*) [CommRing K] [CharP K 2] (j k:PairIndex) :
     (actualQuotientCoefficient (positiveSecondZ 0) j k:K)=(actualNormCoefficient (integerE 3) j k:K) :=
@@ -89,7 +93,7 @@ theorem cast_outer_short_quotient_quadratic (K:Type*) [CommRing K] [CharP K 2] (
 
 theorem cast_outer_long_norm_quadratic_zero (K:Type*) [CommRing K] [CharP K 2] (j k:PairIndex) :
     (actualNormCoefficient (positiveSecondZ 3) j k:K)=0 := by
-  simpa only [Int.cast_zero] using cast_eq_of_mod_two K _ 0 (actual_outer_long_norm_quadratic_zero j k)
+  simpa only [Int.cast_zero] using! cast_eq_of_mod_two K _ 0 (actual_outer_long_norm_quadratic_zero j k)
 
 theorem cast_outer_long_quotient_linear (K:Type*) [CommRing K] [CharP K 2] (j k:PairIndex) :
     (actualQuotientCoefficient (integerE 3) j k:K)=(actualNormCoefficient (integerE 0) j k:K) :=

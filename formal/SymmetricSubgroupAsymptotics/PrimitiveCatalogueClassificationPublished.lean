@@ -22,6 +22,7 @@ orders.  Lean obtains the quotient order by Lagrange's theorem and
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -92,7 +93,7 @@ noncomputable def preE7PrimitiveCatalogueClassificationInput_of_published
               let locator := Classical.choice (hcatalogue
                 (preE7NonPairAction w U) (Fin w) exactProfile.profile.E
                 exactProfile.profile.chart
-                (by simpa using hw) (by simpa using hdegree)
+                (by simpa using! hw) (by simpa using! hdegree)
                 (exactProfile.oneFactor_socle_nontrivial hone)
                 (exactProfile.oneFactor_socle_le hone)
                 (exactProfile.factorCount_eq_chart.symm.trans hone))

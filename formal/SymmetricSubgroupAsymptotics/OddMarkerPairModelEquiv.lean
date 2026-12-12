@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryDuplicatePairProfile
-import SymmetricSubgroupAsymptotics.OddMarkerBinaryContraction
-import SymmetricSubgroupAsymptotics.RepeatedOddMarkerPhysicalBinary
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryDuplicatePairProfile
+public import SymmetricSubgroupAsymptotics.OddMarkerBinaryContraction
+public import SymmetricSubgroupAsymptotics.RepeatedOddMarkerPhysicalBinary
+
+@[expose] public section
 
 /-!
 # One natural marker versus one retained pair coordinate
@@ -13,6 +17,7 @@ physical normalizers `6` and `2`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -223,7 +228,7 @@ theorem binaryProduct_full_iff
       exact ⟨⟨binaryProductEquiv Ω m U p b.1,
         Subgroup.mem_map.mpr ⟨b.1,b.2,rfl⟩⟩,hb⟩
 
-private def mappedFamilyEquiv {G D : Type*} [Group G] [Group D]
+def mappedFamilyEquiv {G D : Type*} [Group G] [Group D]
     (e : G ≃* D) (P : Subgroup G → Prop) (Q : Subgroup D → Prop)
     (h : ∀ H, P H ↔ Q (H.map e.toMonoidHom)) :
     {H : Subgroup G // P H} ≃ {J : Subgroup D // Q J} where
@@ -242,7 +247,7 @@ private theorem sign_isPGroup : IsPGroup 2 RepeatedMarkerMergedProfile.Sign := b
   refine ⟨1, ?_⟩
   simpa only [pow_one] using binary_mul_pow_two x
 
-private theorem baseAction_isPGroup (hU : ∀ a, IsPGroup 2 (U a)) :
+theorem baseAction_isPGroup (hU : ∀ a, IsPGroup 2 (U a)) :
     ∀ i, IsPGroup 2 (BaseAction Ω U i) := by
   intro i
   cases i with

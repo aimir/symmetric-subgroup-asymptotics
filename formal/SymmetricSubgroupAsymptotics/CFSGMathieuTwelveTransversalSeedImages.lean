@@ -7,6 +7,7 @@ Every supplied table is independently bound by a whole-point kernel proof.
 No incidence/capacity or other-prefix assertion; no resource cap is raised.
 Original certificate data: Kenta, Apache-2.0, revision7f09e33. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwelveTransversalSeedImages

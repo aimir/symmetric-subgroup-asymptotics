@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalA2
-import SymmetricSubgroupAsymptotics.CFSGE6GeckPairedMixedA2
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalA2
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckPairedMixedA2
+
+@[expose] public section
 
 /-! Literal opposite-simple coefficient-one A2 incidence on both native
 F4 end edges, proved through the SAME actual J projection. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical commutatorElement
@@ -49,7 +54,7 @@ theorem original_paired_mixed_commutator (K : Type) [Field K] [Finite K]
         (simpleInGenerated K false (pairedOrbit j) (Multiplicative.ofAdd (a*b))).val
     simp only [paired_val,hw]
     exact paired_mixed_adjacent K (RingEquiv.refl K) i j hij a b
-  simpa only [map_commutatorElement,map_mul,map_inv,simpleInGenerated_original] using
+  simpa only [map_commutatorElement,map_mul,map_inv,simpleInGenerated_original] using!
     congrArg (generatedToOriginal K) hJ
 
 theorem original_singleton_mixed_commutator (K : Type) [Field K] [Finite K]
@@ -78,7 +83,7 @@ theorem original_singleton_mixed_commutator (K : Type) [Field K] [Finite K]
     simp only [singleton_val,hw]
     exact mixed_adjacent_word CartanMatrix.E₆ CartanMatrix.E₆_transpose E6_positive_definite
       E6Base E6Index K (node i) (node j) hc hc' a b
-  simpa only [map_commutatorElement,map_mul,map_inv,simpleInGenerated_original] using
+  simpa only [map_commutatorElement,map_mul,map_inv,simpleInGenerated_original] using!
     congrArg (generatedToOriginal K) hJ
 
 end SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalMixedA2

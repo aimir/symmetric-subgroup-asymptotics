@@ -13,6 +13,7 @@ to the common budget.  The common numerical window is checked directly for
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -51,7 +52,7 @@ theorem degreeNine_wholeCore_theta_window
   have hw := width_eq block
   have hlog := degreeNine_three_logFive_lt_seven
   have hrF : Fintype.card block.Fibre = 9 := by
-    simpa only [Nat.card_eq_fintype_card] using hr
+    simpa only [Nat.card_eq_fintype_card] using! hr
   rcases hs with hs | hs | hs | hs | hs
   all_goals
     rw [Nat.card_eq_fintype_card] at hs

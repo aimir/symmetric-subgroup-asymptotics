@@ -41,12 +41,12 @@ theorem row282_blocks :
   have hg (i : Fin 5) : (row282Lifts i).right.right ∈ B :=
     Subgroup.subset_closure (Set.mem_range_self i)
   have ha : a ∈ B := by simpa only [row282Lifts,FourBlockSignedSubgroupLiteralSocles.lift,mul_right,right_inl,right_inr,
-    one_mul,Matrix.cons_val_succ,Matrix.cons_val_zero] using hg 2
+    one_mul,Matrix.cons_val_succ,Matrix.cons_val_zero] using! hg 2
   have hb : b ∈ B := by simpa only [row282Lifts,FourBlockSignedSubgroupLiteralSocles.lift,mul_right,right_inl,right_inr,
-    one_mul,Matrix.cons_val_succ,Matrix.cons_val_zero] using hg 3
+    one_mul,Matrix.cons_val_succ,Matrix.cons_val_zero] using! hg 3
   have ht : Equiv.swap (1 : Fin 4) 3 ∈ B := by
     simpa only [row282Lifts,FourBlockSignedSubgroupLiteralSocles.lift,mul_right,right_inl,right_inr,
-      one_mul,Matrix.cons_val_succ,Matrix.cons_val_zero] using hg 4
+      one_mul,Matrix.cons_val_succ,Matrix.cons_val_zero] using! hg 4
   have hs : s ∈ B := by
     have he : b * Equiv.swap 1 3 = s := by decide +kernel
     rw [← he]

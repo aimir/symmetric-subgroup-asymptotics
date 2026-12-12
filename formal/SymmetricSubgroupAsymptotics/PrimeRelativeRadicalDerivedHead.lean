@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.PrimeSubdirectNormalRank
-import SymmetricSubgroupAsymptotics.PrimeRelativeRadical
-import SymmetricSubgroupAsymptotics.PrimeFrattini
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeSubdirectNormalRank
+public import SymmetricSubgroupAsymptotics.PrimeRelativeRadical
+public import SymmetricSubgroupAsymptotics.PrimeFrattini
+
+@[expose] public section
 
 /-! One ambient kernel containment controls the second-radical head of
 EVERY original normal subgroup. In finite p-groups the premise is the
 actual Frattini containment. It must be checked on the ambient group; it
 is not valid for arbitrary binary groups such as a cyclic group of order4. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

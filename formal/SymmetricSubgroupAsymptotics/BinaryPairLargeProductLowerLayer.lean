@@ -7,6 +7,8 @@ lower layer. The actual pointwise products already vanish in the head,
 so in this case the original whole head is bounded by the upper head. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -47,6 +49,6 @@ theorem pairModuleHead_le_upperHead_of_dimension_sum
     rw [hprod,Submodule.comap_top,top_sup_eq]
   have hh := F.pairModuleHead_le_product_quotient_add W
   rw [hden] at hh
-  simpa only [Module.finrank_zero_of_subsingleton,zero_add] using hh
+  simpa only [Module.finrank_zero_of_subsingleton,zero_add] using! hh
 
 end SymmetricSubgroupAsymptotics.BinaryPairFrame

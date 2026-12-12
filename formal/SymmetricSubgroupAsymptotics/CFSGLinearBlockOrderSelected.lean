@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.CFSGChiefPrimeFactorBudget
 representation.  These bounds apply to the actual acting group and every
 chosen original chief trace; they do not assert that a block chart exists. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGLinearBlockOrderSelected
@@ -28,7 +31,7 @@ theorem binary_block_order_dvd {b d : ℕ}
     (hker : ∀ (g : pi.ker) (v : V) (i : Fin b),
       e v i = 0 → e (rho g.val v) i = 0) :
     Nat.card G ∣ (fullLinearOrder 2 d) ^ b * Nat.factorial b := by
-  simpa only [binary_linearEquiv_card, Fintype.card_fin] using
+  simpa only [binary_linearEquiv_card, Fintype.card_fin] using!
     card_dvd_of_block_chart rho hfaithful e pi hker
 
 theorem selected_block_omega :

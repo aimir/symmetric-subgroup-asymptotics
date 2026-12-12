@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveCardinality
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPositiveDerived
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPositiveCentralQuotient
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveCardinality
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPositiveDerived
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPositiveCentralQuotient
+
+@[expose] public section
 
 /-! Opposed actual Sylow subgroups give the order lower bound on the
 same original full-centre quotient. Mutual disjointness after quotient
@@ -8,6 +12,7 @@ is supplied by the proved central p-element theorem; two separate
 injectivity assertions alone would not suffice. The Tits parameter
 is excluded because the full positive group is used inside the derived group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalOrderLower

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryPairFixedCertificates
-import SymmetricSubgroupAsymptotics.BinaryPairSection
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairFixedCertificates
+public import SymmetricSubgroupAsymptotics.BinaryPairSection
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! Fixed-space dimensions from cardinalities of original group fibres.
 This avoids assuming a capacity or replacing a quotient section by an

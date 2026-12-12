@@ -27,6 +27,6 @@ theorem exists_vector (A : Module.End K V) :
     rw [hv, Module.AEval.annihilator_eq_ker_aeval]
   change (p • v : Module.AEval' A) = 0 ↔ aeval A p = 0
   simpa only [LinearMap.mem_ker, LinearMap.toSpanSingleton_apply,
-    RingHom.mem_ker] using hp
+    RingHom.mem_ker] using! hp
 
 end SymmetricSubgroupAsymptotics.LinearMapMaximalAnnihilatorVector

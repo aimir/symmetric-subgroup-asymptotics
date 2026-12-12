@@ -17,6 +17,7 @@ is the reversible four-marker carrier encoding which supplies that callback.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -250,11 +251,11 @@ noncomputable def degreeThreeFourBlockBinaryPositiveForwardEstimate
     have hwn : w ≤ n := le_trans (le_max_left _ _) hn
     have hdegree : n - w + w = n := Nat.sub_add_cancel hwn
     simp only [if_pos hwn, zero_add]
-    simpa only [hdegree] using callback (n - w)
+    simpa only [hdegree] using! callback (n - w)
   · intro n hn
     have hexponent : -(n : ℝ) / 20 = -(1 / 20 : ℝ) * n := by
       ring
-    simpa only [hexponent] using
+    simpa only [hexponent] using!
       hN n (le_trans (le_max_right _ _) hn)
 
 /-- Direct-row data plus the honest positive forward callback.  There is no
@@ -365,7 +366,7 @@ noncomputable def forwardResidualChoice
           degreeThreeFourBlockBinaryExactTerminalRaw_eq_direct_add_positive
             block P hr hs hcomponent hbinary b
         _ ≤ _ := by
-          simpa only [add_comm] using
+          simpa only [add_comm] using!
             add_le_add_right (A.directAggregate b)
               (degreeThreeFourBlockBinaryExactPositiveRaw
                 block P hr hs hcomponent hbinary b)
@@ -378,10 +379,10 @@ noncomputable def forwardResidualChoice
         A.delta A.cutoff
         (degreeThreeFourBlockBinaryExactPositiveRaw
           block P hr hs hcomponent hbinary b)
-        (A.D_nonneg b) (by simpa only [source] using hsum)
+        (A.D_nonneg b) (by simpa only [source] using! hsum)
     simpa only [source, A.alpha_eq,
       degreeThreeFourBlockBinaryExactPositiveNormalized,
-      ordinarySubgroupRatio] using h
+      ordinarySubgroupRatio] using! h
 
 end DegreeThreeFourBlockBinaryExactTerminalForwardData
 

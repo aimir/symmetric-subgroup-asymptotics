@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBHighestRootCoordinates
-import Mathlib.Tactic.Abel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBHighestRootCoordinates
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! The actual highest-root parameters form a faithful additive root
 subgroup. A single nonzero parameter has the same full centralizer as
 the entire original root line. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotent

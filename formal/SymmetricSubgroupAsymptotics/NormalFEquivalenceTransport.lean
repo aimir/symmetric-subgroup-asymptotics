@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualNormalFMarkedPeel
 /-! Transport the same normal target subgroup and both of its actual
 logarithmic invariants through a group equivalence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.NormalFEquivalenceTransport
 open MarkedC4.RDTNormalFInterface MarkedC4.ActualNormalFMarkedPeel
@@ -17,7 +20,7 @@ theorem centralizer_map (e : G ≃* H) (F : Subgroup G) :
     apply Subgroup.mem_centralizer_iff.mpr
     intro x hx
     apply e.injective
-    simpa only [map_mul,e.apply_symm_apply] using
+    simpa only [map_mul,e.apply_symm_apply] using!
       Subgroup.mem_centralizer_iff.mp hy (e x) ⟨x,hx,rfl⟩
 
 theorem commutator_map (e : G ≃* H) (F : Subgroup G) :

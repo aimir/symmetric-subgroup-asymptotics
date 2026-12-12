@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.C3HighOrbitDichotomy
-import SymmetricSubgroupAsymptotics.FusionOrbitProfileChart
-import SymmetricSubgroupAsymptotics.FusionWidthPhysical
-import SymmetricSubgroupAsymptotics.OutsideOrbitTernaryChart
+module
+
+public import SymmetricSubgroupAsymptotics.C3HighOrbitDichotomy
+public import SymmetricSubgroupAsymptotics.FusionOrbitProfileChart
+public import SymmetricSubgroupAsymptotics.FusionWidthPhysical
+public import SymmetricSubgroupAsymptotics.OutsideOrbitTernaryChart
+
+@[expose] public section
 
 /-!
 # Nested physical carriers inside the high regular-C3 branch
@@ -19,6 +23,7 @@ fusion family.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -376,7 +381,7 @@ theorem mem_widthCanonicalFamily_of_relabel {w : ℕ}
   have hm : K ∈ FusionOrbitFamily U (FusionAcceptedOrbitPredicate U P) :=
     fusionDeletedModel_mem_family U K hblock hprojection P hP
   have hr := fusionRelabelledFamily_of_chart
-    (FusionOrbitModel U (FusionAcceptedOrbitPredicate U P))
+    (· ∈ FusionOrbitModel U (FusionAcceptedOrbitPredicate U P))
     ((chart H C.orbit hw e).trans q)
     (fusionWidthPointEquiv w (b + 3) (by
       have hwb := width_le H C.orbit hw
@@ -385,7 +390,8 @@ theorem mem_widthCanonicalFamily_of_relabel {w : ℕ}
       ((chart H C.orbit hw e).trans q) = q := by
     ext x
     simp only [Equiv.trans_apply, Equiv.apply_symm_apply]
-  simpa only [K, FusionWidthCanonicalFamily, relabelSubgroup_trans, he] using hr
+  simp only [K, FusionWidthCanonicalFamily, relabelSubgroup_trans, he] at hr ⊢
+  exact hr
 
 /-- Canonical outer labels are the common specialization used by the final
 finite-width recurrence. -/

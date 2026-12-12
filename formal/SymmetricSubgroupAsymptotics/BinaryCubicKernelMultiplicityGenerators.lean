@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.BinaryCubicKernelMultiplicityUniform
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCubicKernelMultiplicityUniform
+
+@[expose] public section
 
 /-! Explicit packed generators for actual cubic kernel classes of bounded
 multiplicity. Only actual local actions and their subgroup averages are used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators MonoidAlgebra
 attribute [local instance] Fintype.ofFinite

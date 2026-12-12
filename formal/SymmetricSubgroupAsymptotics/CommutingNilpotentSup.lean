@@ -4,6 +4,9 @@ import Mathlib.GroupTheory.NoncommCoprod
 /-! Two elementwise commuting nilpotent subgroups have a nilpotent join,
 including when their intersection is nontrivial. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

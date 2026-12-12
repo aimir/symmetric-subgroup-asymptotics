@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleNormOrbitWords
-import SymmetricSubgroupAsymptotics.CFSGHomDerivedRange
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleNormOrbitWords
+public import SymmetricSubgroupAsymptotics.CFSGHomDerivedRange
+
+@[expose] public section
 
 /-! Fixed conjugates and fixed commutators in the SAME actual positive
 matrix group. Their first layers are respectively scalar norm-orbit

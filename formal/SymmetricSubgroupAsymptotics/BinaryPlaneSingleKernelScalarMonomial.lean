@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.BinaryPlaneSingleKernelScalarAction
-import SymmetricSubgroupAsymptotics.BinaryCubicScalarGeneratorTransfer
-import SymmetricSubgroupAsymptotics.MonomialPolynomialOrbitGenerators
-import Mathlib.Tactic.Convert
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPlaneSingleKernelScalarAction
+public import SymmetricSubgroupAsymptotics.BinaryCubicScalarGeneratorTransfer
+public import SymmetricSubgroupAsymptotics.MonomialPolynomialOrbitGenerators
+public import Mathlib.Tactic.Convert
+
+@[expose] public section
 
 /-! Actual centralizer operators are monomial over the scalar field
 constructed from the actual common cubic. A transitive actual centralizer
 therefore supplies half-degree uniform generation for the larger group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneSingleKernelScalarMonomial
@@ -76,7 +81,7 @@ theorem scalar_monomial (h : centralizer C) (i : I) : ∃ a : Scalarˣ,
     have h2 := (w.left j).injective (h1.trans (map_zero (w.left j)).symm)
     have h3 := congrArg (coordinateChart C i₀ hsingle hO i) h2
     have h10 : (1 : Scalar) = 0 := by
-      simpa only [LinearEquiv.apply_symm_apply,map_zero] using h3
+      simpa only [LinearEquiv.apply_symm_apply,map_zero] using! h3
     exact one_ne_zero h10
   refine ⟨Units.mk0 c hc,?_⟩
   rw [scalarRepresentation_apply]

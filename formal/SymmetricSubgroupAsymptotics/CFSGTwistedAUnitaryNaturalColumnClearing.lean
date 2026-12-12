@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryColumnClearing
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalRadicalSupport
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalFixedSpace
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalKernel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryColumnClearing
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalRadicalSupport
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalFixedSpace
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalKernel
+
+@[expose] public section
 
 /-! Genuine first-column elimination for the SAME natural defining-fixed
 group, all ranks s+2 and all prime powers. Its isometry equation supplies

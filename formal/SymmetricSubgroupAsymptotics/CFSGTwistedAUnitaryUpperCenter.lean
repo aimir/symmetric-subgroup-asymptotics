@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalUpperEmbedding
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalUpperEmbedding
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Intrinsic centre of the ACTUAL defining-fixed upper subgroup. A
 central element has trivial middle factor because its middle matrix acts

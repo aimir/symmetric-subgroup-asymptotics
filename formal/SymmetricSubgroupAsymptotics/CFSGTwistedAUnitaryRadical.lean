@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperIsometry
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperIsometry
+
+@[expose] public section
 
 /-! Genuine signed-Hermitian radical isometries, including q=2.
 Every scalar cross-term equation from the raw array calculation is now

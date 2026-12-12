@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGAlternatingPairOperator
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularRootPlanes
-import Mathlib.Tactic.FieldSimp
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingPairOperator
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularRootPlanes
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-! The SAME original B long-root displacement is the literal bilinear
 pair operator of its two natural vectors. Conjugation transports those
 vectors by the SAME original elementary-group element. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

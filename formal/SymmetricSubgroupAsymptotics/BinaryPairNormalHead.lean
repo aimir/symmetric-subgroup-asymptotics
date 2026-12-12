@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PermutationBinaryHead
-import SymmetricSubgroupAsymptotics.BinaryPairKernelHead
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationBinaryHead
+public import SymmetricSubgroupAsymptotics.BinaryPairKernelHead
+
+@[expose] public section
 
 /-! Every original normal subgroup lying inside an actual pair kernel
 has its own faithful flip subspace. Its complete original-conjugation
@@ -7,6 +11,7 @@ character space is transported exactly before the Boolean-width bound
 is applied. No monotonicity of subgroup heads or enlargement to the full
 flip kernel is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 

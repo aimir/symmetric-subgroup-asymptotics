@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CriticalActionModels
-import SymmetricSubgroupAsymptotics.OrbitProfileAssembly
-import SymmetricSubgroupAsymptotics.OrbitProfileProduct
-import SymmetricSubgroupAsymptotics.CriticalProfiles
+module
+
+public import SymmetricSubgroupAsymptotics.CriticalActionModels
+public import SymmetricSubgroupAsymptotics.OrbitProfileAssembly
+public import SymmetricSubgroupAsymptotics.OrbitProfileProduct
+public import SymmetricSubgroupAsymptotics.CriticalProfiles
+
+@[expose] public section
 
 /-!
 # Exact labelled counts for the concrete four-action profiles

@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryCoordinateFixedFactor
 /-! Sparse certificates for the fixed-kernel and surviving-top factors
 of the ORIGINAL regular K45 quotient centre. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryRegularFortyFiveCoordinateTemplate
 open BinaryRegularEightNaturalRegistry

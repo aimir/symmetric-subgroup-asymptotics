@@ -1,10 +1,15 @@
-import Mathlib.LinearAlgebra.StdBasis
+module
+
+public import Mathlib.LinearAlgebra.StdBasis
+
+@[expose] public section
 
 /-! An additive map preserving every vector line in dimension at least two
 is a scalar map. Linearity over the coefficient field is a conclusion,
 not an input. This is the elementary rigidity needed to compare two
 sesquilinear forms before their field components have been identified. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGAdditiveLinePreservingMap
@@ -44,7 +49,7 @@ theorem exists_scalar (T : (I → K) →+ (I → K))
     funext k
     by_cases hk : k = i
     · subst k
-      simpa only [Pi.smul_apply, smul_eq_mul, Pi.single_eq_same] using hct
+      simpa only [Pi.smul_apply, smul_eq_mul, Pi.single_eq_same] using! hct
     · simp [Pi.smul_apply, Pi.single_apply, hk]
   refine ⟨c, ?_⟩
   intro v

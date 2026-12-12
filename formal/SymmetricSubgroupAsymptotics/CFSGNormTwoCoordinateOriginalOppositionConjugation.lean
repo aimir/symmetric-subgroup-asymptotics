@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOppositionAut
-import SymmetricSubgroupAsymptotics.CFSGPairSwappingAutomorphism
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOppositionAut
+public import SymmetricSubgroupAsymptotics.CFSGPairSwappingAutomorphism
+
+@[expose] public section
 
 /-! Given an actual original automorphism preserving V, conjugation by
 the fixed original opposition gives an actual U-preserving automorphism.
 No automorphism lift or chosen matrix representative is involved. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOppositionConjugation

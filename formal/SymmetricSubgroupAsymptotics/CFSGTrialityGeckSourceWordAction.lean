@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootAction
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckPositiveTwist
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveQuotientInjectivity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootAction
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckPositiveTwist
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveQuotientInjectivity
+
+@[expose] public section
 
 /-! Actual original-source and natural matrix word actions on the SAME
 integral Geck image.  This records an equality of genuine actions, not
 faithfulness of either representation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -17,13 +22,13 @@ open CFSGTrialityGeckPositiveTwist CFSGSerreQuadraticWeylWord
 abbrev MatrixGroup (K : Type) [Field K] := canonicalElementaryGroup rawData K
 abbrev Image (K : Type) [Field K] := (baseChange data K).range
 
-private theorem raw_root_val (K : Type) [Field K] (neg : Bool) (i : Fin 4) (t : K) :
+theorem raw_root_val (K : Type) [Field K] (neg : Bool) (i : Fin 4) (t : K) :
     (canonicalRoot rawData K neg i t : Matrix GeckIndex GeckIndex K) =
       1+t • fieldRoot data K neg i+t^2 • fieldSecond data K neg i := by
   rw [← transported_root_eq K neg i t]
   exact canonicalRoot_val data K neg i t
 
-private theorem raw_root_inv_val (K : Type) [Field K] (neg : Bool) (i : Fin 4) (t : K) :
+theorem raw_root_inv_val (K : Type) [Field K] (neg : Bool) (i : Fin 4) (t : K) :
     (↑((canonicalRoot rawData K neg i t)⁻¹) : Matrix GeckIndex GeckIndex K) =
       1-t • fieldRoot data K neg i+t^2 • fieldSecond data K neg i := by
   rw [← transported_root_eq K neg i t]

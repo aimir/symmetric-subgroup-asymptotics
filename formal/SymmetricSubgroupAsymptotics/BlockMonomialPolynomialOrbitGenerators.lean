@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.MonomialPolynomialOrbitGenerators
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.MonomialPolynomialOrbitGenerators
+public import Mathlib.Logic.Equiv.Fin.Basic
+
+@[expose] public section
 
 /-! Vector-valued block monomial representations. Local transport can be
 any invertible linear map on the fiber, varying with both the group element
@@ -59,7 +63,7 @@ theorem polynomial_span_orbitCover {d n : ℕ} (basis : Module.Basis (Fin d) k W
     exact he ▸ hs
   apply top_unique
   intro x _
-  simpa only [LinearEquiv.apply_symm_apply] using hall (polyEquiv.symm x)
+  simpa only [LinearEquiv.apply_symm_apply] using! hall (polyEquiv.symm x)
 
 theorem uniform_of_derangement_with_basis [Finite G] [Nonempty X]
     {d:ℕ} (basis:Module.Basis (Fin d) k W) (g:G)
@@ -95,7 +99,7 @@ theorem uniform_of_derangement_with_basis [Finite G] [Nonempty X]
   have hpoly : Submodule.span k[X] (Set.range (tuple ∘ E.symm))=⊤ := by
     rw [hrange]
     exact polynomial_span_orbitCover rho hdelta basis g padded hpadded
-  simpa only [Nat.mul_comm] using
+  simpa only [Nat.mul_comm] using!
     uniformSubrepresentationGeneratorBound_of_polynomial rho g (tuple ∘ E.symm) hpoly
 
 theorem uniform_of_transitive [Finite G] [Nontrivial X] [Module.Finite k W]

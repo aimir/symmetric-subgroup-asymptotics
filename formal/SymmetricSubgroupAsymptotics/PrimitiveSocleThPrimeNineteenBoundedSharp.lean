@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveSocleLargePrimePairBoundedSharp
 /-! Consume the original Th prime19 vector certificate in the SAME actual
 D. There is no supplied period, capacity or order premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleThPrimeNineteenBoundedSharp

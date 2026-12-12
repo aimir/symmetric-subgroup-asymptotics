@@ -8,6 +8,8 @@ irreducible representation, every ambient-normal subgroup acts trivially
 or has zero fixed space. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -28,7 +30,7 @@ private def normalFixed
   apply_mem_toSubmodule := by
     intro g v hv n
     let m : N := ⟨g⁻¹ * n.1 * g, by
-      simpa only [inv_inv] using
+      simpa only [inv_inv] using!
         Subgroup.Normal.conj_mem inferInstance n.1 n.2 g⁻¹⟩
     have he : n.1 * g = g * m.1 := by dsimp only [m]; group
     calc
@@ -67,7 +69,7 @@ theorem scalarEnvelope_fixedFree_of_le
   apply Subtype.ext
   funext g
   let n : N := ⟨g⁻¹ * h.1 * g, by
-    simpa only [inv_inv] using
+    simpa only [inv_inv] using!
       Subgroup.Normal.conj_mem inferInstance h.1 (hHN h.2) g⁻¹⟩
   have he := congrArg (fun u : (scalarEnvelope H chi).Space => u.1 g) (hf n)
   change f.1 (g * (g⁻¹ * h.1 * g)) = f.1 g at he

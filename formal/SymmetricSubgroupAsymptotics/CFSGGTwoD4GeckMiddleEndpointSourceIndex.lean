@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointSourceOrbit
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointIsotropy
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleCentralCapacity
-import SymmetricSubgroupAsymptotics.ActualNormalLayerOrbitIndex
-import SymmetricSubgroupAsymptotics.CentralExtensionIsotropicOrbitNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointSourceOrbit
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointIsotropy
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleCentralCapacity
+public import SymmetricSubgroupAsymptotics.ActualNormalLayerOrbitIndex
+public import SymmetricSubgroupAsymptotics.CentralExtensionIsotropicOrbitNumerics
+
+@[expose] public section
 
 /-! The full q^3 central intersection, the endpoint image and the join
 index all come from one literal subgroup of the actual source normalizer.
 The nonzero endpoint orbit and scalar-line isotropy are coupled through
 that exact identity; independent worst-case indices are never multiplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointSourceIndex

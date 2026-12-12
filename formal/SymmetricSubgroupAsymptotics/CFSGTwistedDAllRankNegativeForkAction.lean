@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeElementaryGroup
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDForkPairAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDTerminalRootCommutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeElementaryGroup
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDForkPairAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDTerminalRootCommutation
+
+@[expose] public section
 
 /-! The exact negative paired-root action at parameter one, uniformly
 in low ranks and every characteristic. The quadratic cross term is retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

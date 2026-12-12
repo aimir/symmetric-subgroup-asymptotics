@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryTwistedQuartetTrivialHead
 the entire retained section is not fixed. Averaging is over the actual
 order-three operator only. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryTwistedQuartetFixedHead
 open BinaryTwistedQuartetPolynomial (Bit)

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.C3PhysicalOwnerFiniteContinuation
-import SymmetricSubgroupAsymptotics.RelativeAmbientTransport
+module
+
+public import SymmetricSubgroupAsymptotics.C3PhysicalOwnerFiniteContinuation
+public import SymmetricSubgroupAsymptotics.RelativeAmbientTransport
+
+@[expose] public section
 
 /-!
 # High-C3 continuation with the selected normal pair retained
@@ -18,6 +22,7 @@ is then assembled over only these certified cells.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -226,10 +231,11 @@ theorem c3PhysicalStructuralOwner_alignedFiniteFusionCover
     c3PatternStructuralBranchMenu c3PatternStructuralBranchMenu_natural
       H hd.symm e hordinary' owner howner' i eO himage
   refine ⟨j, ?_⟩
-  simpa only [j, j0, c3HighAlignedFirstOwnerAction,
+  simp only [j, j0, c3HighAlignedFirstOwnerAction,
     c3HighAlignedFirstOwnerWidth, c3HighAlignedFirstOwnerPredicate,
     c3HighFirstOwnerAction, c3HighFirstOwnerWidth,
-    c3HighFirstOwnerPredicate, hphysical] using hmem
+    c3HighFirstOwnerPredicate, hphysical] at hmem ⊢
+  exact hmem
 
 /-- Pointwise estimates for the certified cells assemble at the literal
 deleted complement degree. -/

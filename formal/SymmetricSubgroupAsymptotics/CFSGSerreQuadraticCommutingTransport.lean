@@ -1,13 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticParameterizedCollectingTransport
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRationalRootValues
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRootConjugation
-import SymmetricSubgroupAsymptotics.CFSGUnitConjugationPolynomial
+module
+
+public import Mathlib.Algebra.Lie.OfAssociative
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticParameterizedCollectingTransport
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRationalRootValues
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRootConjugation
+public import SymmetricSubgroupAsymptotics.CFSGUnitConjugationPolynomial
+
+@[expose] public section
 
 /-! Commuting positive root WORDS, transported through the exact
 two-parameter integer polynomials, rather than division after reduction. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 namespace SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCommutingTransport
 open CFSGSerreQuadraticMatrix CFSGSerreQuadraticParameterizedCollectingTransport
 variable {r : ℕ} {A : Matrix (Fin r) (Fin r) ℤ}

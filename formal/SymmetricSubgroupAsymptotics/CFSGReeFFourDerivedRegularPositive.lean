@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorusScalars
-import SymmetricSubgroupAsymptotics.CFSGReeFFourNontrivialTorusUnit
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRegularFixedPositive
-import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorusCommutatorLeading
-import Mathlib.GroupTheory.Commutator.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorusScalars
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourNontrivialTorusUnit
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRegularFixedPositive
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorusCommutatorLeading
+public import Mathlib.GroupTheory.Commutator.Basic
+
+@[expose] public section
 
 /-! An actual commutator in the original exceptional-fixed group has
 all six ambient leading coordinates nonzero when a is not one.
 The existence theorem is restricted to m>0; it says nothing about Tits. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical commutatorElement
@@ -56,7 +61,7 @@ theorem derivedRegular_leading (m : ℕ) (a : (Field m)ˣ) (i : Fin 6) :
       (rawHom (Field m) (derivedRegular m a).val.val) i=
       ((powerHom relativeCartan (fixedTorusTuple m a 1) (foldedCoordinate i) : (Field m)ˣ) : Field m)-1 := by
   have hr : leadingCoordinates A hd hs hp ho (Field m) (regularPositive m).val i=1 := by
-    simpa only [rawHom_regularFixed] using regularFixed_leading m i
+    simpa only [rawHom_regularFixed] using! regularFixed_leading m i
   rw [rawHom_derivedRegular,product_torus_commutator_leading,hr,mul_one,
     CFSGFFourE6ProductTorus.powerHom_torusTuple,scalarTuple_apply]
 

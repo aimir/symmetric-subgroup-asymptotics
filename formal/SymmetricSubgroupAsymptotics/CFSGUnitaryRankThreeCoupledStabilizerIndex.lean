@@ -9,6 +9,7 @@ image, and projected subgroup remain correlated. In characteristic two,
 trivial central intersection gives quadratic singularity, not merely
 polar isotropy. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -40,7 +41,7 @@ theorem rankThree_normalizer_index_mul_layer_cards (q : CFSG.PrimePower)
     (centralRadicalHom_range_eq_kernel q 1) M
   have hV : Nat.card (Multiplicative (Fin (1 + 1) → q.Extension 2)) =
       (q.order ^ 2) ^ 2 := rankThreeVector_card q
-  simpa only [hZ, hV] using hh
+  simpa only [hZ, hV] using! hh
 
 private theorem proper_central_preimage (q : CFSG.PrimePower)
     (M : Subgroup (rankThreeNormalizerExtension q))
@@ -86,9 +87,9 @@ theorem rankThree_binary_semidirect_coupled_index (q : CFSG.PrimePower)
     apply Subgroup.mem_bot.mpr
     exact congrArg (fun x : C => x.val) (Subsingleton.elim (⟨c, hcC⟩ : C) 1)
   have h2 : (2 : q.Extension 2) = 0 := by
-    simpa only [hp] using (CharP.cast_eq_zero (q.Extension 2) q.prime)
+    simpa only [hp] using! (CharP.cast_eq_zero (q.Extension 2) q.prime)
   have hw := radicalQuotientImage_card_le q 1 J hM
-  have hw4 : Nat.card W ≤ 4 := by simpa only [hq] using hw
+  have hw4 : Nat.card W ≤ 4 := by simpa only [hq] using! hw
   have hwd : Nat.card W ∣ 16 := by
     have hh := Subgroup.card_subgroup_dvd_card W
     rw [rankThreeVector_card, hq] at hh
@@ -97,7 +98,7 @@ theorem rankThree_binary_semidirect_coupled_index (q : CFSG.PrimePower)
     have hh := rankThree_normalizer_index_mul_layer_cards q M
     change M.index * Nat.card C * Nat.card W =
       q.order * (q.order ^ 2) ^ 2 * L.index at hh
-    simpa only [hc1, mul_one, hq] using hh
+    simpa only [hc1, mul_one, hq] using! hh
   have ho : 1 < Nat.card W → 9 ≤ (Nat.card W - 1) * L.index := by
     intro hW
     letI : Nontrivial W := Finite.one_lt_card_iff_nontrivial.mp hW
@@ -110,7 +111,7 @@ theorem rankThree_binary_semidirect_coupled_index (q : CFSG.PrimePower)
       (fixedRadicalParameterHom q 1) (unitaryRadicalNormalizerVectorAutHom q 1)
       (unitaryRadicalNormalizer_parameter q 1) M v.val v.property hv1
     have hsmall := rankThree_binary_singular_orbit_card q hq v.val.toAdd hv0 hiso
-    simpa only [ofAdd_toAdd] using hsmall.trans horb
+    simpa only [ofAdd_toAdd] using! hsmall.trans horb
   exact CentralExtensionBinarySingularIndexNumerics.index_ge_twentyFour
     M.index (Nat.card W) L.index Nat.card_pos hw4 hwd
     (Nat.card_pos (α := unitaryRadicalNormalizer q 1 ⧸ L)) he ho
@@ -141,12 +142,12 @@ theorem rankThree_ternary_semidirect_coupled_index (q : CFSG.PrimePower)
       (fixedRadicalParameterHom q 1) (unitaryRadicalNormalizerVectorAutHom q 1)
       (unitaryRadicalNormalizer_parameter q 1) M v.val v.property hv1
     have hsmall := rankThree_ternary_nonzero_orbit_card q hq v.val.toAdd hv0
-    simpa only [ofAdd_toAdd] using hsmall.trans horb
+    simpa only [ofAdd_toAdd] using! hsmall.trans horb
   have hpos : 0 < q.order := by rw [hq]; decide
   have hh := CentralExtensionIsotropicOrbitNumerics.prime_mul_orbit_le_index
     q.prime q.order (q.order ^ 2) M.index (Nat.card C) (Nat.card W) L.index 16
     hpos (pow_pos hpos _) Nat.card_pos Nat.card_pos
     (Nat.card_pos (α := unitaryRadicalNormalizer q 1 ⧸ L)) hc hw he hO ho
-  simpa only [hp] using hh
+  simpa only [hp] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

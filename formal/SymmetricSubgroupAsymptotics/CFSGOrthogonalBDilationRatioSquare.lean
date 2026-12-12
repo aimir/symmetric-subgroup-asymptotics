@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBOpposedProjectionScalars
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBNegativeDilation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBOpposedProjectionScalars
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBNegativeDilation
+
+@[expose] public section
 
 /-! The actual uniform zero-middle ratio is necessarily a nonzero
 square. One original middle-one singular vector and one original mixed
@@ -7,6 +11,7 @@ probe line force the scalar relation; its image norm supplies the square.
 No image-middle hypothesis, onto assumption for representatives, or
 square-class recognition premise is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators

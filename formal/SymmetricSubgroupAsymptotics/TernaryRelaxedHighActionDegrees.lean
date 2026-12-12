@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.TernaryHighActionDegrees
 only primitive degree10 is added, and primitive degree12 is retained
 separately for its semisimple source. All original normal pairs remain. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

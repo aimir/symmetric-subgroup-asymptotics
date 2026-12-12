@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.BinaryFourLocalCubicPointGauge
 /-! Simultaneous cubic/reflection coordinates on an actual four-point
 fibre. All group relations are transported through the actual action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CubicPhysicalReflectionGauge

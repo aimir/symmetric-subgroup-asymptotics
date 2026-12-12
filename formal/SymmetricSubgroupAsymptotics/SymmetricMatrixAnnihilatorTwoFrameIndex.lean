@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.SymmetricMatrixFunctionalDualOrbit
 The invariant subspace and the projected subgroup are the actual
 supplied J and L; no extension-field linearity of J is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

@@ -1,10 +1,14 @@
-import SymmetricSubgroupAsymptotics.TraceyBinaryFormulaInput
-import SymmetricSubgroupAsymptotics.TerminalContraction
-import SymmetricSubgroupAsymptotics.NormalSubgroupOrbitIndex
-import SymmetricSubgroupAsymptotics.PermutationBinaryFourAugmentation
-import SymmetricSubgroupAsymptotics.PermutationBinaryFourNonbinary
-import SymmetricSubgroupAsymptotics.Non2UnipotentSection
-import Mathlib.GroupTheory.OrderOfElement
+module
+
+public import SymmetricSubgroupAsymptotics.TraceyBinaryFormulaInput
+public import SymmetricSubgroupAsymptotics.TerminalContraction
+public import SymmetricSubgroupAsymptotics.NormalSubgroupOrbitIndex
+public import SymmetricSubgroupAsymptotics.PermutationBinaryFourAugmentation
+public import SymmetricSubgroupAsymptotics.PermutationBinaryFourNonbinary
+public import SymmetricSubgroupAsymptotics.Non2UnipotentSection
+public import Mathlib.GroupTheory.OrderOfElement
+
+@[expose] public section
 
 /-!
 # Capacity on the literal nonbinary residual orbits
@@ -17,6 +21,7 @@ remaining degree except four.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite

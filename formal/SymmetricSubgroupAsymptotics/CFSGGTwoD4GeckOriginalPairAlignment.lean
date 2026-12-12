@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalOppositeAlignment
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalParabolicAction
-import SymmetricSubgroupAsymptotics.CFSGOppositeSylowOfAlignment
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalOppositeAlignment
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalParabolicAction
+public import SymmetricSubgroupAsymptotics.CFSGOppositeSylowOfAlignment
+
+@[expose] public section
 
 /-! Every automorphism of the same original G2 model admits an actual
 inner adjustment preserving the literal opposed pair and permuting
 the two minimal parabolics. The Bool permutation remains unrestricted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalPairAlignment

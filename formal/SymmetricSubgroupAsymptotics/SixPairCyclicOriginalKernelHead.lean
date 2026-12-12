@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.RepresentationGeneratorHead
 relative binary head position when an actual original word is a six-cycle
 on the pairs. Correlated flip subspaces are retained separately. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SixPairCyclicOriginalKernelHead
 

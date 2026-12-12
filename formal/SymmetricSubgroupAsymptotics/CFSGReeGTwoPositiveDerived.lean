@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedTorusRegularity
-import SymmetricSubgroupAsymptotics.CFSGFiniteFixedPointFreeCommutator
-import Mathlib.GroupTheory.Subgroup.Centralizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedTorusRegularity
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFixedPointFreeCommutator
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+
+@[expose] public section
 
 /-! The actual positive Ree 3-group lies in the derived subgroup of the
 literal original fixed group. A regular torus element and finite Lang
 surjectivity prove this without a Sylow or group-order formula. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveDerived
@@ -33,7 +38,7 @@ theorem fixedTorus_mem_normalizer (m : ℕ) (t : (Field m)ˣ) :
     have hv := torus_conj_mem m t⁻¹
       (fixedTorusHom m t*u*(fixedTorusHom m t)⁻¹) hu
     simpa only [map_inv, inv_inv, mul_assoc, inv_mul_cancel_left,
-      inv_mul_cancel, mul_one] using hv
+      inv_mul_cancel, mul_one] using! hv
 
 def fixedPositiveTorusAut (m : ℕ) (t : (Field m)ˣ) : MulAut (fixedPositiveGroup m) :=
   (fixedPositiveGroup m).normalizerMonoidHom ⟨fixedTorusHom m t,fixedTorus_mem_normalizer m t⟩

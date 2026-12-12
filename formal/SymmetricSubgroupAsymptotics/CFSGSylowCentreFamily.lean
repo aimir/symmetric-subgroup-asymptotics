@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGInjectiveCenterImage
-import Mathlib.GroupTheory.Sylow
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGInjectiveCenterImage
+public import Mathlib.GroupTheory.Sylow
+
+@[expose] public section
 
 /-! Conjugate intrinsic centres of a Sylow subgroup form an actual
 automorphism-stable subgroup family. This uses conjugacy of literal
 Sylows, not preservation of an externally named root subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 

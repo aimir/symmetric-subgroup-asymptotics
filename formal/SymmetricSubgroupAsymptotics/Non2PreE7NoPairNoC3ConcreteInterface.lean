@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7NoPairNoC3NumericalClosure
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7NoPairNoC3NumericalClosure
+
+@[expose] public section
 
 /-!
 # Shared concrete interface for the final pre-E7 residual
@@ -11,6 +15,7 @@ filter.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

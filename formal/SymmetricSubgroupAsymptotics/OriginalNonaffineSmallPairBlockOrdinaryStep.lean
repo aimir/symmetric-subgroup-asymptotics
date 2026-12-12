@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.OriginalNonaffineDisplayedPairBlockOrdinaryStep
-import SymmetricSubgroupAsymptotics.PrimitiveSocleDegreeBelowTwentyFiveOuterMultiplicity
-import SymmetricSubgroupAsymptotics.NonaffineOnePairSmallDegreeOrdinaryAggregate
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalNonaffineDisplayedPairBlockOrdinaryStep
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleDegreeBelowTwentyFiveOuterMultiplicity
+public import SymmetricSubgroupAsymptotics.NonaffineOnePairSmallDegreeOrdinaryAggregate
+
+@[expose] public section
 
 /-! The actual one-factor pair band completes paired local degrees >=10.
 The original source, full socle, local quotient and inherited top are the
 same throughout. A genuinely ONE pair head is retained below degree 25. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalNonaffineSmallPairBlockOrdinaryStep
 open PrimitiveSocleRawStructure TraceyStrictlySmallerTransitiveActions
@@ -48,17 +53,17 @@ theorem genRank_le_ceiling_of_degree_band (i : block.Points)
   have hb : (B : ℝ) ≤ 3 := by
     dsimp only [B]
     simpa only [hk,Nat.one_mul,Nat.factorial_one,ArithmeticFunction.cardFactors_one,Nat.add_zero]
-      using (show (ArithmeticFunction.cardFactors (Nat.card (Outer D.Simple)) : ℝ) ≤ 3 by exact_mod_cast hout)
+      using! (show (ArithmeticFunction.cardFactors (Nat.card (Outer D.Simple)) : ℝ) ≤ 3 by exact_mod_cast hout)
   have ht : 2 ≤ t := block.degrees_ge_two.2
   have hsimple : MarkedC4.genRank D.Simple ≤ 2 := (MarkedC4.genRank_le hS).trans hcard
   have hs : (MarkedC4.genRank D.Simple : ℝ) ≤ 2 := by exact_mod_cast hsimple
   have htop : (MarkedC4.genRank block.Top : ℝ) ≤ traceyPermutationGeneratorCeiling t := by
     letI : MulAction.IsPretransitive block.Top block.Points := block.top_pretransitive
     have hh := rank_of_faithful_transitive_action n hbelow block.Top block.Points
-      block.degrees_ge_two.2 (by simpa only [Nat.card_fin] using block.degrees_lt.2)
+      block.degrees_ge_two.2 (by simpa only [Nat.card_fin] using! block.degrees_lt.2)
     exact_mod_cast hh
   have hI : 2 ≤ Fintype.card block.Points := by
-    simpa only [Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have hsource := genRank_le_simple_add_outer_rate_of_one_factor (initialState J block) D i hI hk
   simp only [Fintype.card_eq_nat_card] at hsource
   change (MarkedC4.genRank J : ℝ) ≤ (MarkedC4.genRank D.Simple : ℝ)+
@@ -67,7 +72,7 @@ theorem genRank_le_ceiling_of_degree_band (i : block.Points)
     linarith only [hsource,hs,htop]
   have hreal := hcost.trans (NonaffineOnePairSmallDegreeOrdinaryAggregate.one_pair_cost_le
     r t hr hsmall ht B (by positivity) hb)
-  have hproduct : r*t = n := by simpa only [Nat.card_fin] using block.degree_product
+  have hproduct : r*t = n := by simpa only [Nat.card_fin] using! block.degree_product
   have hproductR : (r : ℝ)*(t : ℝ) = (n : ℝ) := by exact_mod_cast hproduct
   simp only [hproductR] at hreal
   have hh := hreal.trans (Nat.le_ceil ((n : ℝ)/Real.sqrt (Real.logb 2 (n : ℝ))))
@@ -118,7 +123,7 @@ theorem genRank_le_ceiling_of_model {M : Type} [Group M] (e : D.Simple ≃* M)
   obtain ⟨ell,hell⟩ := exists_leastProperIndex D.Simple
   have hm := hpacket ell (CFSGReduction.leastProperIndex_of_mulEquiv e ell hell)
   have horder : ell^2 < Nat.card D.Simple := by
-    simpa only [Nat.card_congr e.toEquiv] using hm.1
+    simpa only [Nat.card_congr e.toEquiv] using! hm.1
   have houter : SufficientOuterOrderBudget ell (Nat.card (Outer D.Simple)) := by
     rw [CFSGReduction.outer_card_congr e]
     exact hm.2

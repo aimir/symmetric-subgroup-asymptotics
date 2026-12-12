@@ -5,6 +5,7 @@ transitive permutation groups: a transitive Sylow subgroup supplies the
 seed, and every later single-element adjunction remains transitive. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Pointwise
 

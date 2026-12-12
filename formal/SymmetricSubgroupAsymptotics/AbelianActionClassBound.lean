@@ -6,6 +6,7 @@ import Mathlib.Tactic.Ring
 product with arbitrary complement. Joint commuting quotient pairs are
 retained throughout; no Frobenius or abelian-complement premise is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -38,7 +39,7 @@ theorem commuting_card_le (c : ℕ)
     by_cases he : t=t0
     · rw [if_pos he]
       have hc : Nat.card (Fibre phi t.val.1 t.val.2) ≤ (Nat.card N)^2 := by
-        simpa only [Nat.card_prod,pow_two] using
+        simpa only [Nat.card_prod,pow_two] using!
           Nat.card_le_card_of_injective (fun p : Fibre phi t.val.1 t.val.2 => p.val)
             Subtype.val_injective
       exact hc.trans (Nat.le_add_right _ _)
@@ -50,7 +51,7 @@ theorem commuting_card_le (c : ℕ)
   have hi : (∑ t : CommutingPairs H, if t=t0 then (Nat.card N)^2 else 0)=(Nat.card N)^2 := by
     simp
   rw [Finset.sum_add_distrib,hi] at hs
-  simpa only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Nat.card_eq_fintype_card] using hs
+  simpa only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Nat.card_eq_fintype_card] using! hs
 
 theorem class_card_mul_complement_le (c : ℕ)
     (hfixed : ∀ h : H, h≠1 → Nat.card {n : N // phi h n=n} ≤ c) :
@@ -62,7 +63,7 @@ theorem class_card_mul_complement_le (c : ℕ)
   have hbound : (Nat.card H*Nat.card (ConjClasses (N ⋊[phi] H)))*Nat.card N ≤
       (Nat.card N+c*(Nat.card H*Nat.card (ConjClasses H)))*Nat.card N := by
     simpa only [pow_two,Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm,
-      Nat.add_mul,Nat.mul_add] using hc
+      Nat.add_mul,Nat.mul_add] using! hc
   exact Nat.le_of_mul_le_mul_right hbound (Nat.card_pos (α := N))
 
 theorem class_card_le_fixed (c : ℕ)

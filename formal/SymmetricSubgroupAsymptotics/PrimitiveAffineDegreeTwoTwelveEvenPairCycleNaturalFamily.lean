@@ -12,6 +12,7 @@ flips. The other three form a double flip from one single flip and its
 cycle conjugate. All group and offset certificates are literal point data. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

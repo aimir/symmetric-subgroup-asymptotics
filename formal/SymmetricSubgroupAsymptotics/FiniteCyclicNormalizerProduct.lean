@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGSolubleNormalizerProduct
-import Mathlib.Algebra.Group.Subgroup.Finite
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Data.Finite.Prod
-import Mathlib.Data.ZMod.QuotientGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSolubleNormalizerProduct
+public import Mathlib.Algebra.Group.Subgroup.Finite
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.Data.Finite.Prod
+public import Mathlib.Data.ZMod.QuotientGroup
+
+@[expose] public section
 
 /-! In a finite ambient group, a power-conjugation relation makes one
 literal cyclic subgroup normalize the other. Their actual join is soluble
 and its cardinal is bounded by the two displayed period bounds. No group
 recognition, multiplication table, or exact order premise is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Pointwise
@@ -37,9 +42,9 @@ private theorem product_cover (r y : G) (k : ℕ) (h : y*r*y⁻¹=r^k)
   exact hm
 
 theorem join_solvable (r y : G) (k : ℕ) (h : y*r*y⁻¹=r^k) :
-    IsSolvable ↥(Subgroup.zpowers r ⊔ Subgroup.zpowers y) := by
-  letI : IsSolvable (Subgroup.zpowers r) := isSolvable_of_comm (fun a b => mul_comm' a b)
-  letI : IsSolvable (Subgroup.zpowers y) := isSolvable_of_comm (fun a b => mul_comm' a b)
+    Group.IsSolvable ↥(Subgroup.zpowers r ⊔ Subgroup.zpowers y) := by
+  letI : Group.IsSolvable (Subgroup.zpowers r) := Group.isSolvable_of_comm (fun a b => mul_comm' a b)
+  letI : Group.IsSolvable (Subgroup.zpowers y) := Group.isSolvable_of_comm (fun a b => mul_comm' a b)
   exact CFSGSolubleNormalizerProduct.soluble_of_product_cover
     (Subgroup.zpowers r ⊔ Subgroup.zpowers y) (Subgroup.zpowers r) (Subgroup.zpowers y)
     le_sup_left le_sup_right (powers_le_normalizer r y k h) (product_cover r y k h)

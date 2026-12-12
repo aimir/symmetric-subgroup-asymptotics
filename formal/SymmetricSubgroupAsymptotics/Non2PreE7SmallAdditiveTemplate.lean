@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7ExceptionalCatalogue
-import SymmetricSubgroupAsymptotics.PermutationThreeGroupRank
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7ExceptionalCatalogue
+public import SymmetricSubgroupAsymptotics.PermutationThreeGroupRank
+
+@[expose] public section
 
 /-!
 # The small fixed-degree additive template
@@ -28,6 +32,7 @@ by one character of the derived subgroup `J'`.  Hence
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical commutatorElement
 

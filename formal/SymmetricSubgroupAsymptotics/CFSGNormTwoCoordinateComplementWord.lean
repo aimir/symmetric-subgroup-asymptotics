@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateComplementRoots
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveWordNormalizer
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckComplementNormalizer
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWeylAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateComplementRoots
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveWordNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckComplementNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWeylAction
+
+@[expose] public section
 
 /-! A literal Weyl word normalizing the excluded-simple complement lies
 in N(U), or becomes an element of N(U) after multiplication by the one

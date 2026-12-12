@@ -26,7 +26,7 @@ theorem card_le_four {Q : Type} [Group Q] [Finite Q]
     (hb : IsPGroup 2 L) : Nat.card L≤4 := by
   have h := CubicNormalImageNorm.card_le f hf NaturalS4.klein L
     (NaturalFourNonbinaryQuotientBinaryImage.symmetric_preimage_le f hf hQ L hL hb)
-  simpa only [NaturalS4.card_klein] using h
+  simpa only [NaturalS4.card_klein] using! h
 
 private theorem double_transposition_mem : ∀ v : Equiv.Perm (Fin 4),
     v.cycleType={2,2} → v∈NaturalS4.klein := by decide +kernel
@@ -46,7 +46,7 @@ private theorem alternating_klein_norm : ∀ a : alternatingGroup (Fin 4),
   intro a ha hn v hv
   apply Subtype.ext
   apply klein_norm a.val
-  · simpa only [Subgroup.coe_pow,Subgroup.coe_one] using congrArg Subtype.val ha
+  · simpa only [Subgroup.coe_pow,Subgroup.coe_one] using! congrArg Subtype.val ha
   · intro he; exact hn (Subtype.ext he)
   · exact alternating_klein_mem v hv
 
@@ -71,6 +71,6 @@ theorem alternating_card_le_four {Q : Type} [Group Q] [Finite Q]
     (hb : IsPGroup 2 L) : Nat.card L≤4 := by
   have h := CubicNormalImageNorm.card_le f hf (alternatingGroup.kleinFour (Fin 4)) L
     (NaturalFourNonbinaryQuotientBinaryImage.alternating_preimage_le f hf hQ L hL hb)
-  simpa only [alternatingGroup.kleinFour_card_of_card_eq_four (α := Fin 4) (by simp)] using h
+  simpa only [alternatingGroup.kleinFour_card_of_card_eq_four (α := Fin 4) (by simp)] using! h
 
 end SymmetricSubgroupAsymptotics.NaturalFourCubicNormalImage

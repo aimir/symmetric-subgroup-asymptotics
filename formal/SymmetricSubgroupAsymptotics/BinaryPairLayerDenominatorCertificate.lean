@@ -5,6 +5,9 @@ pair-module head filtration. Displayed radical vectors are already bound
 to the same intrinsic coinvariant radical; product vectors use the same
 actual kernel and pair-sum state. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics
@@ -62,7 +65,7 @@ theorem submoduleOf_le_product_radical
         (⟨K.inclusion (Pi.single i 1) * S.inclusion (Pi.single k 1), hprod i k⟩ :
           L.toSubmodule) := by
     apply Subtype.ext
-    simpa only [Submodule.coe_add, Submodule.coe_sum, Submodule.coe_smul] using C.basis_eq j
+    simpa only [Submodule.coe_add, Submodule.coe_sum, Submodule.coe_smul] using! C.basis_eq j
   rw [he]
   apply Submodule.add_mem
   · apply Submodule.sum_mem

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CoprimeCyclicQuotientSocles
-import SymmetricSubgroupAsymptotics.ElementaryNormalModuleGenerators
-import SymmetricSubgroupAsymptotics.RepresentationGeneratorRestrictionMaschke
+module
+
+public import SymmetricSubgroupAsymptotics.CoprimeCyclicQuotientSocles
+public import SymmetricSubgroupAsymptotics.ElementaryNormalModuleGenerators
+public import SymmetricSubgroupAsymptotics.RepresentationGeneratorRestrictionMaschke
+
+@[expose] public section
 
 /-!
 # Every quotient socle is cyclic for a cyclic coprime elementary extension

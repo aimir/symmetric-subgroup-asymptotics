@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedPartialIsometry
-import SymmetricSubgroupAsymptotics.CFSGHermitianCodimensionOneExtension
-import SymmetricSubgroupAsymptotics.CFSGHermitianFullRankExtension
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2NormSurjectivity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedPartialIsometry
+public import SymmetricSubgroupAsymptotics.CFSGHermitianCodimensionOneExtension
+public import SymmetricSubgroupAsymptotics.CFSGHermitianFullRankExtension
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2NormSurjectivity
+
+@[expose] public section
 
 /-! Extend the ACTUAL opposed local linear pieces to an ambient
 isometry in every original unitary rank at least three. The second
 piece is rescaled by its derived cross multiplier, which changes no
 point. Both ambient parity cases are discharged on the signed form. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

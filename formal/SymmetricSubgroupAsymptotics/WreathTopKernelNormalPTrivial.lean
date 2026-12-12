@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.WreathCompressionNormalPTrivial
+module
+
+public import SymmetricSubgroupAsymptotics.WreathCompressionNormalPTrivial
+
+@[expose] public section
 
 /-! A faithful sign compression cannot conceal a top kernel when the
 actual full local component has no normal p-subgroups.  The sign group
 has exponent p; its coordinate maps therefore make the actual top
 kernel a p-group.  All coordinates remain correlated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.WreathTopKernelNormalPTrivial
 open PermutationalWreathProduct
@@ -53,7 +58,7 @@ theorem topKernel_isPGroup (p : ℕ) (chi : D →* S)
     intro f
     refine ⟨1,?_⟩
     funext i
-    simpa only [pow_one,Pi.pow_apply,Pi.one_apply] using hs (f i)
+    simpa only [pow_one,Pi.pow_apply,Pi.one_apply] using! hs (f i)
   exact hpi.of_injective (signCoordinates rho chi) (signCoordinates_injective rho chi hcore)
 
 theorem topKernel_eq_bot (p : ℕ) (hrho : Function.Injective rho)
@@ -77,11 +82,11 @@ theorem topKernel_eq_bot (p : ℕ) (hrho : Function.Injective rho)
     intro z hz
     have hzM : e z ∈ M := by
       change e.symm (e z) ∈ N
-      simpa only [MulEquiv.symm_apply_apply] using hz
+      simpa only [MulEquiv.symm_apply_apply] using! hz
     rw [hMbot] at hzM
     change z = 1
     apply e.injective
-    simpa only [map_one] using hzM
+    simpa only [map_one] using! hzM
   have hker : Compression.kernel rho phi = topKernel rho := by
     ext g
     constructor

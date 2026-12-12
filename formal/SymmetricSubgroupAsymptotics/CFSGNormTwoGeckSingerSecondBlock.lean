@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSingerFirstBlock
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPairingUnitColumns
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSingerFirstBlock
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPairingUnitColumns
+
+@[expose] public section
 
 /-! The second actual A2 three-root Singer block. The roots and every
 column are bound to the same norm-two lattice and integral Geck word. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

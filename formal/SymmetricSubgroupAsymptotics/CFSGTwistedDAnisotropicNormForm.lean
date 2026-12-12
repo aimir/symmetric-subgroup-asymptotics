@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDLinearParameters
-import SymmetricSubgroupAsymptotics.CFSGTwistedAQuadraticTrace
-import Mathlib.Tactic.FieldSimp
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDLinearParameters
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAQuadraticTrace
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-! The literal quadratic-extension norm is an actual quadratic form
 over the fixed field. Its anisotropy and nondegenerate polar pairing
 hold at every field size, including q=2. Trace surjectivity supplies an
 explicit nonzero polar test; division by two is never used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDAnisotropicNormForm
@@ -75,7 +80,7 @@ theorem polar_left_nondegenerate (q : CFSG.PrimePower) (a : q.Extension 2)
         field_simp [hne, hsa] <;> ring
       _ = 1 := (add_comm _ _).trans ht
   have he := congrArg (fun x : fixedField q => (x : q.Extension 2)) (ha b)
-  dsimp only at he
+  dsimp -failIfUnchanged only at he
   rw [polar_coe] at he
   change a * sigma b + b * sigma a = 0 at he
   exact one_ne_zero (hp.symm.trans he)

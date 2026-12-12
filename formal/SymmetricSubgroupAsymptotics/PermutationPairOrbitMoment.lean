@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PermutationPairOrbitCharacters
-import SymmetricSubgroupAsymptotics.CharacterPairMomentBound
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationPairOrbitCharacters
+public import SymmetricSubgroupAsymptotics.CharacterPairMomentBound
+
+@[expose] public section
 
 /-!
 # The pair moment for an arbitrary original permutation-group family
@@ -11,6 +15,7 @@ chosen original family; no closure under a carrier fusion is assumed here.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 attribute [local instance] Fintype.ofFinite

@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveSocleLargePrimePairBoundedSharp
 /-! Consume the original ON prime11 vector certificate in the SAME actual
 D. No period, capacity, order or model identification premise is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleONPrimeElevenBoundedSharp

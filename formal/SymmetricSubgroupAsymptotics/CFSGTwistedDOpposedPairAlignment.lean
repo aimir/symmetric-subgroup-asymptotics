@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDOpposedTail
-import SymmetricSubgroupAsymptotics.CFSGQuadraticMaximalCrossPairing
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDOpposedTail
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticMaximalCrossPairing
+
+@[expose] public section
 
 /-! A single actual relative-root word aligns BOTH members of every
 disjoint maximal singular pair. The induction retains the same fixed
@@ -7,6 +11,7 @@ tail, its exact dimension, and its disjointness. No independent frame
 choices are silently identified, and the anisotropic rank-two base is
 handled by its actual one-dimensional singular spaces. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDOpposedPairAlignment

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalExchange
-import Mathlib.LinearAlgebra.Projection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalExchange
+public import Mathlib.LinearAlgebra.Projection
+
+@[expose] public section
 
 /-! Construct the ambient linear equivalence from two actual orthogonal
 decompositions and pair-preserving maps on their components. This is an
 explicit direct-sum construction, not an isometry-extension axiom. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -32,7 +37,7 @@ theorem sumEquiv_apply_left (hWC : IsCompl W C) (hTD : IsCompl T D)
     (eW : W ≃ₗ[K] T) (eC : C ≃ₗ[K] D) (w : W) :
     sumEquiv W C T D hWC hTD eW eC w.val = (eW w).val := by
   have hh := sumEquiv_apply_sum W C T D hWC hTD eW eC w 0
-  simpa only [ZeroMemClass.coe_zero,add_zero,map_zero] using hh
+  simpa only [ZeroMemClass.coe_zero,add_zero,map_zero] using! hh
 
 theorem sumEquiv_pair (hWC : IsCompl W C) (hTD : IsCompl T D)
     (eW : W ≃ₗ[K] T) (eC : C ≃ₗ[K] D)

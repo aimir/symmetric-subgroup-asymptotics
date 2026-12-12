@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoFourPairsRetainedCha
 control every lower quotient. No third-line reconstruction or normal menu
 is needed: nonbottom normals descend through the existing S4 projections. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TFXgExistingQuotientSocles
 open Non2UnipotentPrefixFiniteMenu TwoFourDiagonal NaturalS4 SemidirectProduct

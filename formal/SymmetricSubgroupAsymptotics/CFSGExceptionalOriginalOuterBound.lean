@@ -1,18 +1,23 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOuterBound
-import SymmetricSubgroupAsymptotics.CFSGExceptionalNormalizerWordIdentity
-import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
-import SymmetricSubgroupAsymptotics.CFSGExceptionalCartanNeighbors
-import SymmetricSubgroupAsymptotics.CFSGExceptionalDiagramCardinality
-import SymmetricSubgroupAsymptotics.CFSGCartanE6PowerIndex
-import SymmetricSubgroupAsymptotics.CFSGCartanE7PowerIndex
-import SymmetricSubgroupAsymptotics.CFSGCartanE8PowerIndex
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOuterBound
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalNormalizerWordIdentity
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalCartanNeighbors
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalDiagramCardinality
+public import SymmetricSubgroupAsymptotics.CFSGCartanE6PowerIndex
+public import SymmetricSubgroupAsymptotics.CFSGCartanE7PowerIndex
+public import SymmetricSubgroupAsymptotics.CFSGCartanE8PowerIndex
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Actual outer-automorphism bounds for the ORIGINAL pinned untwisted
 E6/E7/E8 Serre projective models. Every root, normalizer-word, graph and
 finite Cartan-image premise is discharged. The E6 literal Cartan-index
 version is retained for the sharper field-of-two consumer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGExceptionalOriginalOuterBound

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleBoundedMultiplePairOrdinary
-import SymmetricSubgroupAsymptotics.OriginalNonaffinePairFamiliesBlockOrdinaryStep
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleBoundedMultiplePairOrdinary
+public import SymmetricSubgroupAsymptotics.OriginalNonaffinePairFamiliesBlockOrdinaryStep
+
+@[expose] public section
 
 /-! Complete primitive ordinary bounds for every proved pair family,
 with arbitrary socle multiplicity and the full original quotient.
 The genuine model pair and index packet are filled internally. Only
 strictly smaller transitive induction is used in the infinite range. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSoclePairFamiliesCompleteOrdinary
 open PrimitiveSocleRawStructure

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalTorusCommutation
-import SymmetricSubgroupAsymptotics.CFSGReeFFourParameterizedTorusCovariance
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedModelEquivalence
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalTorusCommutation
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourParameterizedTorusCovariance
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedModelEquivalence
+
+@[expose] public section
 
 /-! Genuine two-unit torus words in the same original exceptional-fixed
 group. Fixedness follows from the actual signed-root covariance and
 proved simple-torus commutation, not from scalar arithmetic alone. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -47,7 +52,7 @@ theorem fixedTorusWord_fixed (m : ℕ) (a b : (Field m)ˣ) :
     (parameterTorus_commute (Field m) 3 1 (unitPower m 0 a) b)
   have hW := (parameterTorus_commute (Field m) 2 0 (unitPower m 1 b) a).mul_right
     (parameterTorus_commute (Field m) 2 1 (unitPower m 1 b) b)
-  simpa only [mul_assoc] using (hZ.mul_left hW).eq
+  simpa only [mul_assoc] using! (hZ.mul_left hW).eq
 
 def fixedTorus (m : ℕ) (a b : (Field m)ˣ) : originalModelFixed m :=
   ⟨modelProductTorusHom (Field m) (fixedTorusTuple m a b),fixedTorusWord_fixed m a b⟩

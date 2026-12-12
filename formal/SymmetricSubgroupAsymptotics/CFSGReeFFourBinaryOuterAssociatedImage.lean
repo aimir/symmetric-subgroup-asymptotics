@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveAssociatedOuter
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterConstantSubgroup
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryMiddleGenerators
-import Mathlib.GroupTheory.Solvable
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveAssociatedOuter
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterConstantSubgroup
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryMiddleGenerators
+public import Mathlib.GroupTheory.Solvable
+
+@[expose] public section
 
 /-! The actual binary outer associated image is contained in the raw
 image of the proved soluble constant subgroup of cardinality at most six.
 Containment follows from literal positive and Weyl generation of the SAME
 parabolic; no rank-one model or image-generation premise is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOuterAssociatedImage
@@ -29,9 +34,9 @@ local notation "hp" => E6_positive_definite
 private instance : DecidableEq (CFSGNormTwoRootPairing.Roots A) := Classical.decEq _
 private instance fixedFinite : Finite (originalModelFixed 0) :=
   Finite.of_injective (fixedAmbientHom 0) (fixedAmbientHom_injective 0)
-private abbrev P := outerParabolic 0
-private abbrev f := outerAssociatedHom 0
-private abbrev R := (outerConstantSubgroup 0).map (fixedRawHom 0)
+abbrev P := outerParabolic 0
+abbrev f := outerAssociatedHom 0
+abbrev R := (outerConstantSubgroup 0).map (fixedRawHom 0)
 
 private theorem raw_injective : Function.Injective (fixedRawHom 0) := by
   intro x y h
@@ -108,7 +113,7 @@ theorem image_card_le_six : Nat.card f.range ≤ 6 := by
     _ ≤ 6 := outerConstantSubgroup_card_le_six 0
 
 private theorem map_solvable {G H : Type*} [Group G] [Group H]
-    (rho : G →* H) (N : Subgroup G) [IsSolvable N] : IsSolvable (N.map rho) := by
+    (rho : G →* H) (N : Subgroup G) [Group.IsSolvable N] : Group.IsSolvable (N.map rho) := by
   let F : N →* N.map rho :=
     (rho.comp N.subtype).codRestrict _ (fun n => ⟨n.val, n.property, rfl⟩)
   have hF : Function.Surjective F := by
@@ -117,9 +122,9 @@ private theorem map_solvable {G H : Type*} [Group G] [Group H]
     exact ⟨⟨n, hn⟩, Subtype.ext he⟩
   exact solvable_of_surjective (f := F) hF
 
-theorem image_solvable : IsSolvable f.range := by
-  letI : IsSolvable (outerConstantSubgroup 0) := outerConstantSubgroup_solvable 0
-  letI : IsSolvable R := map_solvable (fixedRawHom 0) (outerConstantSubgroup 0)
+theorem image_solvable : Group.IsSolvable f.range := by
+  letI : Group.IsSolvable (outerConstantSubgroup 0) := outerConstantSubgroup_solvable 0
+  letI : Group.IsSolvable R := map_solvable (fixedRawHom 0) (outerConstantSubgroup 0)
   exact solvable_of_solvable_injective (f := Subgroup.inclusion image_le_constant_raw)
     (Subgroup.inclusion_injective image_le_constant_raw)
 

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticInitialRootLines
-import SymmetricSubgroupAsymptotics.CFSGTwistedMonomialRootTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticInitialRootLines
+public import SymmetricSubgroupAsymptotics.CFSGTwistedMonomialRootTransport
+
+@[expose] public section
 
 /-! The short factor in the cleaned mixed Weyl word commutes with all
 upper long roots except coordinate zero, and with the lower long root
 at coordinate zero. These are exact natural matrix identities. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
 open CFSGMonomialUnitRootAction CFSGTwistedMonomialRootTransport

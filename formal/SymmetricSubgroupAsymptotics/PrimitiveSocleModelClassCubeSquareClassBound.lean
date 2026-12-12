@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleComponentClassCubeSquareClassBound
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleComponentClassCubeSquareClassBound
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+
+@[expose] public section
 
 /-! A reusable same-model consumer. Concrete class, outer and index
 budgets are transported along the original displayed simple-model
 equivalence; both raw degree forms and subnormality remain literal. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure
 open CFSGReduction

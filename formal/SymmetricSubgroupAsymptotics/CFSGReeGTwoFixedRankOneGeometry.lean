@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedFactorDescent
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedFactorDescent
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCoordinates
+
+@[expose] public section
 
 /-! Exact positive/opposite intersection and positive normalizer inside
 the SAME original Ree fixed group. The normalizer equality is derived
 from the proved two-cell cover and an explicit nonidentity positive word;
 no Sylow or group-order assertion is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedRankOneGeometry
@@ -81,7 +86,7 @@ theorem fixed_positive_normalizer_eq_borel (m : ℕ) :
     exact positive_le_fixed_borel m ((Subgroup.mem_normalizer_iff.mp hw v).mp hv)
 
 theorem fixed_positive_normalizer_soluble (m : ℕ) :
-    IsSolvable (Subgroup.normalizer (fixedPositiveGroup m:Set (originalModelFixed m))) := by
+    Group.IsSolvable (Subgroup.normalizer (fixedPositiveGroup m:Set (originalModelFixed m))) := by
   rw [fixed_positive_normalizer_eq_borel]
   exact borelGroup_soluble m
 

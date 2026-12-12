@@ -5,6 +5,9 @@ import Mathlib.GroupTheory.PGroup
 /-! Actual point transport preserves binary block kernels and properness
 of the chosen physical block stabilizer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ProductBlockFrame
 variable {X Y I F : Type} {U : Subgroup (Equiv.Perm X)}
@@ -43,7 +46,7 @@ theorem ofPointEquiv_stabilizer_proper (i : I) :
   change C.top g i = i
   change (ofPointEquiv C e points he).top (e g) i = i at hm
   simpa only [ofPointEquiv,MonoidHom.comp_apply,MulEquiv.coe_toMonoidHom,
-    e.symm_apply_apply] using hm
+    e.symm_apply_apply] using! hm
 
 end SymmetricSubgroupAsymptotics.ProductBlockFrame
 end

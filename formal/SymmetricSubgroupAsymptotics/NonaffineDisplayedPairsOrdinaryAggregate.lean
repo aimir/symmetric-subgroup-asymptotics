@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.ImprimitiveMinimumRateScaling
-import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+module
+
+public import SymmetricSubgroupAsymptotics.ImprimitiveMinimumRateScaling
+public import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+
+@[expose] public section
 
 /-! A shared scalar aggregate for two actual local generating pairs.
 The quotient coefficient remains explicit, and the rounded top ceiling
 is paid at every top degree. The local-degree tail is an induction, not
 an action census or a supplied fitting condition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.NonaffineDisplayedPairsOrdinaryAggregate
 open ActualWreathChiefUnitMinimumRate
@@ -17,7 +22,7 @@ theorem dyadic_budget (m : ℕ) (hm : 5 ≤ m) : (m+2)*(m+8) ≤ 3*2^m := by
   | succ m hm ih =>
     have hstep : (m+3)*(m+9) ≤ 2*((m+2)*(m+8)) := by nlinarith only [hm]
     calc
-      (m+1+2)*(m+1+8) ≤ 2*((m+2)*(m+8)) := by simpa only [Nat.add_assoc] using hstep
+      (m+1+2)*(m+1+8) ≤ 2*((m+2)*(m+8)) := by simpa only [Nat.add_assoc] using! hstep
       _ ≤ 2*(3*2^m) := Nat.mul_le_mul_left 2 ih
       _ = 3*2^(m+1) := by rw [pow_succ]; omega
 
@@ -32,8 +37,8 @@ theorem local_degree_margin (r : ℕ) (hr : 25 ≤ r) :
   by_cases hs : r < 32
   · have hLu : L ≤ 5 := by
       have hh := IntegerLogSquareRootCeilingCertificate.log_upper r 1 5
-        (by omega) (by decide) (by simpa only [pow_one] using (show r ≤ 2^5 by omega))
-      simpa only [Nat.cast_one,div_one] using hh
+        (by omega) (by decide) (by simpa only [pow_one] using! (show r ≤ 2^5 by omega))
+      simpa only [Nat.cast_one,div_one] using! hh
     have hroot1 : Real.sqrt (L+1) ≤ 5/2 := Real.sqrt_le_iff.mpr ⟨by norm_num,by linarith only [hLu]⟩
     have hroot4 : Real.sqrt (L+4) ≤ 3 := Real.sqrt_le_iff.mpr ⟨by norm_num,by linarith only [hLu]⟩
     have hprod' := mul_le_mul_of_nonneg_left hroot4 (show 0 ≤ L+1 by linarith only [hL])
@@ -48,8 +53,8 @@ theorem local_degree_margin (r : ℕ) (hr : 25 ≤ r) :
     have hLu : L ≤ (m : ℝ)+1 := by
       have hh := IntegerLogSquareRootCeilingCertificate.log_upper r 1 (m+1)
         (by omega) (by decide)
-        (by simpa only [pow_one] using (Nat.lt_pow_succ_log_self (by decide : 1 < 2) r).le)
-      simpa only [Nat.cast_add,Nat.cast_one,div_one] using hh
+        (by simpa only [pow_one] using! (Nat.lt_pow_succ_log_self (by decide : 1 < 2) r).le)
+      simpa only [Nat.cast_add,Nat.cast_one,div_one] using! hh
     have hmR : (5 : ℝ) ≤ m := by exact_mod_cast hm
     have hroot1 : Real.sqrt (L+1) ≤ ((m : ℝ)+2)/2 := by
       apply Real.sqrt_le_iff.mpr

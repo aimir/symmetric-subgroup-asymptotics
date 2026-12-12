@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.BinaryAbelianization
 /-! An actual equivariant restriction is encoded by pullback of its dual.
 No choice of a replacement elementary quotient or split extension occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.EquivariantBinaryRestrictionCount
@@ -44,7 +45,7 @@ theorem encode_injective : Function.Injective (encode F rho) := by
     have he := congrArg (fun f : rho.dual.IntertwiningMap
       (DerivedHead.conjRep 2 J F) => f ell x) h
     change ell (r.hom x) = ell (s.hom x) at he
-    simpa only [map_sub, sub_eq_zero] using he
+    simpa only [map_sub, sub_eq_zero] using! he
   cases r
   cases s
   cases hh
@@ -64,6 +65,6 @@ theorem card_le [Finite F] {H : ℕ}
     rw [Module.natCard_eq_pow_finrank (K := ZMod 2), Nat.card_zmod]
     rfl
   rw [hc, ← pow_mul] at h
-  simpa only [Nat.mul_comm] using h
+  simpa only [Nat.mul_comm] using! h
 
 end SymmetricSubgroupAsymptotics.EquivariantBinaryRestrictionCount

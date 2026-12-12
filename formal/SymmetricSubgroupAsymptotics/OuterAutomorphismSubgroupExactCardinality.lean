@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.OuterFixedElementEvaluationBound
 the restricted quotient onto; the stated inner-membership condition
 identifies its kernel with the same literal subgroup of the source. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -58,7 +59,7 @@ theorem outer_mul_subgroup_eq_automorphism_subgroup
     rw [← Subgroup.index_ker,q.ker.card_mul_index]
   have hrange : q.range = ⊤ := MonoidHom.range_eq_top.mpr hq
   rw [hrange,Subgroup.card_top,← hker] at hprod
-  simpa only [Nat.mul_comm] using hprod
+  simpa only [Nat.mul_comm] using! hprod
 
 theorem outer_mul_subgroup_eq_automorphism_subgroup_of_center_eq_bot
     (S : Subgroup (MulAut G)) (N : Subgroup G)

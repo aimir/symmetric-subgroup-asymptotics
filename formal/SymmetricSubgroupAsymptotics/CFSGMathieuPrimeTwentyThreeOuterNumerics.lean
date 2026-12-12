@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.CFSGSufficientSimpleIndexBounds
 The elementary inequality 2^13 ≤ 23^3 pays the sharp outer budget.
 No finite capacity or model correspondence is asserted here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuPrimeTwentyThreeOuterNumerics
 open PrimitiveSocleRawStructure

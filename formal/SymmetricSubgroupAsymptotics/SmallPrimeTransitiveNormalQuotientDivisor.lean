@@ -9,6 +9,7 @@ subgroup has order dividing p−1. Frattini retains divisibility, not merely
 an order inequality, and therefore excludes an elementary order9 quotient
 at degrees11/13 without classifying primitive actions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.SmallPrimeTransitiveNormalQuotientDivisor
@@ -18,8 +19,8 @@ private theorem cycle_centralizer_card {p : ℕ} (hp : p.Prime)
     (g : Equiv.Perm (Fin p)) (hg : orderOf g=p) :
     Nat.card (Subgroup.centralizer ({g} : Set (Equiv.Perm (Fin p))))=p := by
   have hc : g.IsCycle := Equiv.Perm.isCycle_of_prime_order''
-    (by simpa only [Fintype.card_fin] using hp)
-    (by simpa only [Fintype.card_fin] using hg)
+    (by simpa only [Fintype.card_fin] using! hp)
+    (by simpa only [Fintype.card_fin] using! hg)
   have hs : g.support.card=p := hc.orderOf.symm.trans hg
   rw [Equiv.Perm.nat_card_centralizer,hc.cycleType,hs]
   rcases hsmall with rfl|rfl|rfl <;> norm_num
@@ -44,7 +45,7 @@ theorem normalizer_card_dvd {p : ℕ} (hp : p.Prime)
       subst y
       have hx := Subgroup.mem_centralizer_iff.mp x.property (g : G) g.property
       change f (g : G)*f x.val=f x.val*f (g : G)
-      simpa only [←map_mul] using congrArg f hx⟩
+      simpa only [←map_mul] using! congrArg f hx⟩
     map_one' := Subtype.ext f.map_one
     map_mul' x y := Subtype.ext (f.map_mul x.val y.val) }
   have hc : Function.Injective c := by
@@ -68,7 +69,7 @@ theorem normalizer_card_dvd {p : ℕ} (hp : p.Prime)
       (hP ▸ Nat.card_le_card_of_injective k hk)
   have hAut : Nat.card (MulAut P)=p-1 := by
     rw [IsCyclic.card_mulAut,hP,Nat.totient_prime hp]
-  simpa only [hcent,hAut] using normalizer_card_dvd_centralizer_mul_aut P
+  simpa only [hcent,hAut] using! normalizer_card_dvd_centralizer_mul_aut P
 
 theorem quotient_card_dvd {p : ℕ} (hp : p.Prime)
     (hsmall : p=7 ∨ p=11 ∨ p=13)
@@ -79,9 +80,9 @@ theorem quotient_card_dvd {p : ℕ} (hp : p.Prime)
   have hd : Nat.card S∣p.factorial := by
     have h := Subgroup.card_dvd_of_injective (MulAction.toPermHom S (Fin p))
       (show Function.Injective (MulAction.toPermHom S (Fin p)) from MulAction.toPerm_injective)
-    simpa only [Nat.card_perm,Nat.card_fin] using h
+    simpa only [Nat.card_perm,Nat.card_fin] using! h
   have hpdiv : p∣Nat.card S := by
-    simpa only [Nat.card_fin] using
+    simpa only [Nat.card_fin] using!
       degree_dvd_card_of_transitive_normal (X := Fin p) S
   have hv : (Nat.card S).factorization p=1 := by
     have hhi := (Nat.factorization_le_iff_dvd (Nat.card_pos (α := S)).ne'

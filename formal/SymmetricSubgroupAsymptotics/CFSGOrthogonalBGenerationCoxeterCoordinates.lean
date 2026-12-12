@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCoxeter
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationShortArrays
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCoxeterMonomial
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCoxeter
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationShortArrays
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCoxeterMonomial
+
+@[expose] public section
 
 /-! Original-coordinate permutation geometry of the actual B Coxeter
 lift. Reuse here is solely of the proved finite coordinate cycle, not of
 any B/C group identification in odd characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCoxeterCoordinates
@@ -49,7 +54,7 @@ theorem spatial_cycle_paired (r : ℕ) (b : Fin (r + 1) ⊕ Fin (r + 1)) :
     cases z <;> rfl
   have hi : Function.Injective (paired (r + 1)) := by
     intro x y h
-    simpa only [paired_paired] using congrArg (paired (r + 1)) h
+    simpa only [paired_paired] using! congrArg (paired (r + 1)) h
   have hs (z : Fin (r + 1) ⊕ Fin (r + 1)) :
       paired (r + 1) (Equiv.swap (Sum.inl (0 : Fin (r + 1))) (Sum.inr 0) z) =
       Equiv.swap (Sum.inl (0 : Fin (r + 1))) (Sum.inr 0) (paired (r + 1) z) := by

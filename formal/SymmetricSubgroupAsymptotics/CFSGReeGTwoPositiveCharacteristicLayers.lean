@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveDerivedKernel
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveDerivedKernel
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+@[expose] public section
 
 /-! Concrete characteristic field layers and their mixed commutator.
 The first quotient is the actual a-coordinate and the derived/centre
 quotient is the actual c-coordinate. No automorphism of U3 is lifted
 to an ambient group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCharacteristicLayers
@@ -21,7 +26,7 @@ local instance reeLayersFirstKernelNormal (m : ℕ) : (firstKernel m).Normal := 
 theorem mem_center_iff_coordinates (m : ℕ) (u : fixedPositiveGroup m) :
     u∈Subgroup.center (fixedPositiveGroup m) ↔ coordinates m u 0=0 ∧ coordinates m u 1=0 := by
   obtain ⟨x,rfl⟩ := fixedPositiveChart_surjective m u
-  simpa only [coordinates_chart] using chart_mem_center_iff m x
+  simpa only [coordinates_chart] using! chart_mem_center_iff m x
 
 def centerInFirst (m : ℕ) : Subgroup (firstKernel m) :=
   (Subgroup.center (fixedPositiveGroup m)).subgroupOf (firstKernel m)
@@ -79,6 +84,6 @@ theorem derived_mixed_commutator (m : ℕ) (u v : fixedPositiveGroup m)
   obtain ⟨x,rfl⟩ := fixedPositiveChart_surjective m u
   obtain ⟨y,rfl⟩ := fixedPositiveChart_surjective m v
   have hx := (chart_mem_firstKernel_iff m x).mp (commutator_le_firstKernel m hu)
-  simpa only [coordinates_chart] using chart_mixed_commutator m x y hx
+  simpa only [coordinates_chart] using! chart_mixed_commutator m x y hx
 
 end SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCharacteristicLayers

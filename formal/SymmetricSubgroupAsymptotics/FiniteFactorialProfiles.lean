@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+module
+
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+
+@[expose] public section
 
 /-!
 # Finite profile sums with their original denominators
@@ -11,6 +15,7 @@ exponential bound. No assertion about which physical profiles occur is made.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 
@@ -61,7 +66,7 @@ theorem sum_le_exp_of_bounded (S : Finset (ι → ℕ)) (w : ι → ℝ)
       exact (Finset.prod_univ_sum (fun i => Finset.range (bound i + 1))
         (fun i k => (w i)⁻¹ ^ k / (k.factorial : ℝ))).symm
     _ ≤ ∏ i, Real.exp ((w i)⁻¹) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro i _
         apply Finset.sum_nonneg
         intro k _

@@ -1,5 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCartanMatrices
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSerreEF
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCartanMatrices
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSerreEF
+
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+@[expose] public section
 
 /-! Integer coroot weights of the actual symplectic simple-root supports,
 in the pinned C-transpose convention. -/

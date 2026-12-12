@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootGenerators
+
+@[expose] public section
 
 /-! Thirty-six explicit positive E6 roots give a LOWER bound only.
 No exhaustive root census or order formula is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 set_option maxRecDepth 4096
 noncomputable section
@@ -11,7 +16,7 @@ namespace SymmetricSubgroupAsymptotics.CFSGE6PositiveRootLowerWitness
 open CFSGIntegerMatrixPairing CFSGNormTwoRootPairing
 open CFSGNormTwoCoordinatePositiveRootGenerators
 
-private def rows : Fin 36 → Fin 6 → ℤ :=
+def rows : Fin 36 → Fin 6 → ℤ :=
   ![
   ![0, 0, 0, 0, 0, 1],
   ![0, 0, 0, 0, 1, 0],
@@ -50,8 +55,8 @@ private def rows : Fin 36 → Fin 6 → ℤ :=
   ![1, 1, 2, 3, 2, 1],
   ![1, 2, 2, 3, 2, 1]]
 
-private theorem rows_norm : ∀ i, integerPairing CartanMatrix.E₆ (rows i) (rows i) = 2 := by decide
-private theorem rows_positive : ∀ i j, 0 ≤ rows i j := by decide
+theorem rows_norm : ∀ i, integerPairing CartanMatrix.E₆ (rows i) (rows i) = 2 := by decide
+theorem rows_positive : ∀ i j, 0 ≤ rows i j := by decide
 private theorem rows_injective : Function.Injective rows := by decide
 
 def positiveWitness (i : Fin 36) : PositiveRoot CartanMatrix.E₆ :=

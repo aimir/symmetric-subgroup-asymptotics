@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7NumericalOwnedPolynomialEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7NumericalOwnedPolynomialEnvelope
+
+@[expose] public section
 
 /-!
 # Polynomial tail rows in the bounded numerical owner menu
@@ -11,6 +15,7 @@ the resulting polynomial into the global subquadratic menu envelope.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -20,17 +25,17 @@ namespace Non2UnipotentPrefixFiniteMenu
 abbrev PreE7BoundedTailNumericalOwnedIndex :=
   Σ fw : Fin 12289, PreE7NumericalOwnedIndex fw.1
 
-private def HasPolynomialTail
+def HasPolynomialTail
     (z : PreE7BoundedTailNumericalOwnedIndex) : Prop :=
   ∃ K : ℝ, ∃ p : ℕ, 0 ≤ K ∧ ∀ b,
     (preE7NumericalOwnedPackage z.2).package.certificate.T b ≤
       K * (1 + (b : ℝ)) ^ p
 
-private noncomputable def boundedTailPolynomialConstant
+noncomputable def boundedTailPolynomialConstant
     (z : PreE7BoundedTailNumericalOwnedIndex) : ℝ :=
   if h : HasPolynomialTail z then Classical.choose h else 1
 
-private noncomputable def boundedTailPolynomialDegree
+noncomputable def boundedTailPolynomialDegree
     (z : PreE7BoundedTailNumericalOwnedIndex) : ℕ :=
   if h : HasPolynomialTail z then
     Classical.choose (Classical.choose_spec h)
@@ -53,7 +58,7 @@ private theorem boundedTailPolynomialRow
     boundedTailPolynomialDegree, dif_pos h]
   exact (Classical.choose_spec (Classical.choose_spec h)).2 b
 
-private noncomputable def boundedTailPolynomialConstantUpper : ℝ :=
+noncomputable def boundedTailPolynomialConstantUpper : ℝ :=
   Classical.choose (Finite.exists_le boundedTailPolynomialConstant)
 
 private theorem boundedTailPolynomialConstant_le_upper
@@ -61,7 +66,7 @@ private theorem boundedTailPolynomialConstant_le_upper
     boundedTailPolynomialConstant z ≤ boundedTailPolynomialConstantUpper :=
   Classical.choose_spec (Finite.exists_le boundedTailPolynomialConstant) z
 
-private noncomputable def boundedTailPolynomialDegreeUpper : ℕ :=
+noncomputable def boundedTailPolynomialDegreeUpper : ℕ :=
   Classical.choose (Finite.exists_le boundedTailPolynomialDegree)
 
 private theorem boundedTailPolynomialDegree_le_upper
@@ -126,7 +131,7 @@ theorem preE7NumericalOwned_tail_envelope :
             (2 : ℝ) ^
               (ε * (w : ℝ) ^ 2 + 0 * w +
                 C * w * Real.log ((n : ℝ) + 2) ^ 2) := by
-          simpa only [Nat.cast_add, Nat.cast_ofNat] using hpow
+          simpa only [Nat.cast_add, Nat.cast_ofNat] using! hpow
         exact hpow'.trans (by
           nth_rewrite 1 [← one_mul ((2 : ℝ) ^ _)]
           exact mul_le_mul_of_nonneg_right hconst (by positivity))
@@ -159,7 +164,7 @@ theorem preE7NumericalOwned_tail_envelope :
     calc
       _ ≤ boundedTailPolynomialConstant z *
           (1 + ((n - w : ℕ) : ℝ)) ^ boundedTailPolynomialDegree z := by
-        simpa [z] using hrowz
+        simpa [z] using! hrowz
       _ ≤ K * (1 + ((n - w : ℕ) : ℝ)) ^ boundedTailPolynomialDegree z :=
         mul_le_mul_of_nonneg_right hconst (by positivity)
       _ ≤ K * (1 + ((n - w : ℕ) : ℝ)) ^

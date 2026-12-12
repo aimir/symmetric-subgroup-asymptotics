@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.ThreePointBinaryKernelNormalQuotients
 original normal denominator has a normally cyclic socle. Coarse cyclic
 and symmetric alternatives follow from the actual three-point action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.SixPointThreePairNonbinaryQuotientSocles
@@ -33,7 +34,7 @@ include E in
       exact ThreePointBinaryKernelNormalQuotients.nonbinary_le_kernel E.top.range
         E.top.rangeRestrict E.top.rangeRestrict_surjective hk N hQ
     have hr : E.top.range=⊤ := Subgroup.eq_top_of_card_eq E.top.range (by
-      simpa only [Nat.card_perm,Nat.card_fin] using h6)
+      simpa only [Nat.card_perm,Nat.card_fin] using! h6)
     have honto : Function.Surjective E.top := MonoidHom.range_eq_top.mp hr
     exact SixPointThreePairSymmetricRetainedSocles.quotient E honto N hN
 

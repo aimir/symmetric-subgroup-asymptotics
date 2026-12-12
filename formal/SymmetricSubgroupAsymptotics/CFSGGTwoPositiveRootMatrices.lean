@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveWordCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveWordCoordinates
+
+@[expose] public section
 
 /-! All six literal positive Weyl words have explicit integral quadratic
 coefficients, with their actual signs. The original normalization is
@@ -6,6 +10,7 @@ positive0, positive1, first, -second, third, -highest. Separate constant
 integer certificates and ring-hom transport prove the formulas in every
 field before any characteristic-three collecting argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoPositiveRootMatrices

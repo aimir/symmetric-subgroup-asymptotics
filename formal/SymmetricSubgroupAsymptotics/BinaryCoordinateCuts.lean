@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCoordinateRegistry
-import SymmetricSubgroupAsymptotics.RepresentationGeneratorInvariants
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCoordinateRegistry
+public import SymmetricSubgroupAsymptotics.RepresentationGeneratorInvariants
+
+@[expose] public section
 
 /-! Exact central cuts and full fixed preimages of the retained coordinate
 module. Original generator tests imply the complete action statements;

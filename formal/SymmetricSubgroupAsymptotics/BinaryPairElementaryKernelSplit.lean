@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.BinaryElementaryPairKernelConstants
 and commutator carries. The sparse regular-eight cocycle certificate then
 gives literal point-conjugacy to its zero-offset model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 
@@ -47,7 +50,7 @@ theorem original_elementary_exists_physical_conjugate_zero_offset_model
   have hi := ha i
   rw [offsetProjection_actualOffsets] at hi
   have hz : F.offset (u i) + (fun j => a (F.top (u i) j)) - a = 0 := by
-    simpa only [hp] using hi
+    simpa only [hp] using! hi
   rw [hz]
   exact F.kernelSpace.zero_mem
 

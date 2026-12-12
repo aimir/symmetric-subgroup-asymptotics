@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalMiddleWords
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordRootCommute
-import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleRootDegrees
-import SymmetricSubgroupAsymptotics.CFSGIntegerDominantSupport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalMiddleWords
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordRootCommute
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleRootDegrees
+public import SymmetricSubgroupAsymptotics.CFSGIntegerDominantSupport
+
+@[expose] public section
 
 /-! The literal highest middle root commutes with the two original F4
 middle simple axes. Its E6 root has pairings 1,0,1 with nodes 2,3,4;
 this argument uses actual root-line membership in every characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix
@@ -37,7 +42,7 @@ private theorem highest_pairing (j : Fin 6) (hj : j=2 ∨ j=3 ∨ j=4) :
   have he : (E6Index j : Roots A).val=(Pi.single j 1 : Fin 6→ℤ) := rfl
   simp only [he,highest_root_degree,matrix_pairing_single_right]
   rcases hj with rfl|rfl|rfl <;>
-    norm_num [Fin.sum_univ_succ,CartanMatrix.E₆,vec_six_two,vec_six_three,vec_six_four]
+    norm_num [Fin.sum_univ_succ,CartanMatrix.E₆,CartanMatrix.E,vec_six_two,vec_six_three,vec_six_four]
 
 variable (K : Type) [Field K] [Finite K] [CharP K 2]
 
@@ -63,6 +68,6 @@ theorem middleLong_commute_two (r t : K) :
   change Commute (highestMiddle K r) (canonicalRoot rawData K false 3 t)
   have h3 := positive_word_commute_simple A hd hs hp ho K [2,4] 3 3
     (highest_pairing 3 (Or.inr (Or.inl rfl))) r t
-  simpa only [canonicalWord,mul_one,highestMiddle] using h3
+  simpa only [canonicalWord,mul_one,highestMiddle] using! h3
 
 end SymmetricSubgroupAsymptotics.CFSGFFourOriginalMiddleLongCentrality

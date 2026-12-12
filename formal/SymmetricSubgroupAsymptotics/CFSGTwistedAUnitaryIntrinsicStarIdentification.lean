@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarPlaneCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarConjugateContainment
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarConeGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarPlaneCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarConjugateContainment
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarConeGeneration
+
+@[expose] public section
 
 /-! Exact ORIGINAL projective intrinsic-star recognition. The join of
 all original centre-root subgroups at points of the literal two-plane
@@ -9,6 +13,7 @@ inclusions are proved using original root words and additive rank-one
 cone generation; no model identification or automorphism callback is
 supplied as a premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

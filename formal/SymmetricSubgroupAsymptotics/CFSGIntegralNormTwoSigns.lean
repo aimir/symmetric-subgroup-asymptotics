@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegralEvenNorm
-import Mathlib.Tactic.Positivity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegralEvenNorm
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 /-! The actual sign property for a positive-definite integral Cartan lattice.
 Off-diagonal nonpositivity and even norms exclude roots with both signs. -/

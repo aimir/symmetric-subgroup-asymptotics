@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateElementaryNormalizerIntersection
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOppositePairData
-import SymmetricSubgroupAsymptotics.CFSGQuotientNormalizerIntersection
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCanonicalSimpleRootLine
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateElementaryNormalizerIntersection
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOppositePairData
+public import SymmetricSubgroupAsymptotics.CFSGQuotientNormalizerIntersection
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCanonicalSimpleRootLine
+
+@[expose] public section
 
 /-! Full-normalizer simple-root recovery in the ORIGINAL projective
 model. The quotient intersection is justified by the actual central
@@ -87,7 +91,7 @@ theorem original_negative_weyl_join_eq_root_join [Finite K] [Nontrivial (Fin r)]
       (Subgroup.subgroupOfEquivOfLe hVH).toMonoidHom (Subgroup.subgroupOfEquivOfLe hVH).injective
   have hh := congrArg (fun S=>S.map (originalProjection A hd hs hp ho K i))
     (elementary_negative_weyl_join_eq_root_join A hd hs hp ho K j)
-  dsimp only at hh
+  dsimp (config := { failIfUnchanged := false }) only at hh
   rw [Subgroup.map_sup,Subgroup.map_sup,
     originalProjection_normalizer_map A hd hs hp ho K ε hε hA hidentity p i _ hVp] at hh
   exact hh

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGAxiomMonsterY443BinaryFacts
-import SymmetricSubgroupAsymptotics.PrimitiveSocleYSectionSmallActionExclusion
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGAxiomMonsterY443BinaryFacts
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleYSectionSmallActionExclusion
+
+@[expose] public section
 
 /-! Small-action exclusion for the actual raw-derived Axiom69 Y443 carrier.
 Inherited simplicity makes its full centre trivial, so the checked literal
@@ -7,6 +11,7 @@ Y-section index theorem applies through a genuine quotient equivalence.
 No old Y555 Monster identification or classification assumption is used.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGAxiomMonsterY443SmallAction

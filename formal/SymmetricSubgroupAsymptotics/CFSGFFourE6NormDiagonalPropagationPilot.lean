@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormSimpleCoefficientPilot
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormSimpleCoefficientPilot
+
+@[expose] public section
 
 /-! A selected 26-edge forest propagates fixed diagonal entries from the
 52 norm-pair coordinates. Every edge is an actual coefficient-one E-step

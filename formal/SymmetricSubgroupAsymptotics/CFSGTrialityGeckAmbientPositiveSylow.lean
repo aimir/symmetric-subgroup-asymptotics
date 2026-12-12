@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGD4WeylDiscriminant
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordDiagramAction
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLatticeWord
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateGoodSylow
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSourceWordAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGD4WeylDiscriminant
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordDiagramAction
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLatticeWord
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateGoodSylow
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSourceWordAction
+
+@[expose] public section
 
 /-! The literal positive D4 matrix subgroup is an ambient Sylow and has
 soluble ambient normalizer. The mod-two lattice obstruction supplies the
 actual normalizing-word identity, including over fields of characteristic
 two; no classical-group recognition or order formula is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix Classical
@@ -103,12 +108,12 @@ theorem ambientPositiveSylow_subgroup (K : Type) [Field K] [Finite K]
     (ambientPositiveSylow K p : Subgroup (MatrixGroup K)) = AmbientPositive K := rfl
 
 theorem ambient_positive_normalizer_soluble (K : Type) [Field K] :
-    IsSolvable (Subgroup.normalizer (AmbientPositive K : Set (MatrixGroup K))) := by
+    Group.IsSolvable (Subgroup.normalizer (AmbientPositive K : Set (MatrixGroup K))) := by
   let N : Subgroup (Matrix GeckIndex GeckIndex K)ˣ :=
     Subgroup.normalizer (Positive K : Set (Matrix GeckIndex GeckIndex K)ˣ) ⊓ MatrixGroup K
   obtain ⟨e, he⟩ := CFSGFiniteWeightFlag.exists_flag
     (weight (CartanMatrix.D 4) (CartanMatrix.D_transpose 4) D4_positive_definite Base coordinateHeight)
-  letI : IsSolvable N := CFSGDiagonalUnipotentExtension.subgroup_soluble e N (Positive K)
+  letI : Group.IsSolvable N := CFSGDiagonalUnipotentExtension.subgroup_soluble e N (Positive K)
     (positive_le_unipotent (CartanMatrix.D 4) (CartanMatrix.D_transpose 4)
       D4_positive_definite Base Index coordinateHeight
       (CFSGNormTwoCoordinateHeight.simple_height (CartanMatrix.D 4) (CartanMatrix.D_diag 4)

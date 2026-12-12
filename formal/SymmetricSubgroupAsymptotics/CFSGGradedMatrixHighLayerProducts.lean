@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSingleDegreeSpan
-import Mathlib.Tactic.NoncommRing
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSingleDegreeSpan
+public import Mathlib.Tactic.NoncommRing
+
+@[expose] public section
 
 /-! The leading layer of an ordered matrix-unit word is additive at
 EVERY positive integer height, before any root-space or characteristic

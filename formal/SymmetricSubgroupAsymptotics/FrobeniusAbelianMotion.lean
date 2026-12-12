@@ -6,6 +6,7 @@ import Mathlib.Algebra.Group.Hom.Defs
 fixed point, its actual multiplicative difference is an automorphism.
 This is the commuting-fibre solver for abelian Frobenius kernels. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FrobeniusAbelianMotion
 

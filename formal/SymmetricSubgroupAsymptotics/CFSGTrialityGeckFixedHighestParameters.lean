@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedLongLine
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckLongA2Commutator
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedLongLine
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckLongA2Commutator
+
+@[expose] public section
 
 /-! The selected highest-root parameter is transformed by the actual
 defining field map. An actual fixed element on that line therefore has
 its parameter in the literal fixed field. This is a raw root-line fact,
 not a quotient fixed-point lifting assertion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

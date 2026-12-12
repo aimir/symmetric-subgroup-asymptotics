@@ -10,6 +10,7 @@ the component: its order enters through the exact divisors `20`, `1344`,
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -47,9 +48,9 @@ private noncomputable def degreeFive_of_budget
     block P q e 20 hq he hqdiv hqmax (by norm_num)
   · have hprime : (Nat.card block.Fibre).Prime := by rw [hr]; norm_num
     have h := component_card_dvd_prime_mul_pred block P hprime
-    simpa only [hr] using h
+    simpa only [hr] using! h
   · exact smallAffine_budget_margin 5 (blocks block) w block.degrees_ge_two.2
-      (by simpa only [hr] using width_eq block) k _ hnum hbudget
+      (by simpa only [hr] using! width_eq block) k _ hnum hbudget
 
 private noncomputable def degreeEight_of_budget
     (hr : Nat.card block.Fibre = 8)
@@ -68,7 +69,7 @@ private noncomputable def degreeEight_of_budget
     block P q e 1344 hq he hqdiv hqmax (by norm_num)
   · exact component_card_dvd_1344 block P hr
   · exact smallAffine_budget_margin 8 (blocks block) w block.degrees_ge_two.2
-      (by simpa only [hr] using width_eq block) k _ hnum hbudget
+      (by simpa only [hr] using! width_eq block) k _ hnum hbudget
 
 private noncomputable def degreeNine_of_budget
     (hr : Nat.card block.Fibre = 9)
@@ -87,7 +88,7 @@ private noncomputable def degreeNine_of_budget
     block P q e 432 hq he hqdiv hqmax (by norm_num)
   · exact component_card_dvd_432 block P hr
   · exact smallAffine_budget_margin 9 (blocks block) w block.degrees_ge_two.2
-      (by simpa only [hr] using width_eq block) k _ hnum hbudget
+      (by simpa only [hr] using! width_eq block) k _ hnum hbudget
 
 private noncomputable def degreeSixteen_of_budget
     (hr : Nat.card block.Fibre = 16)
@@ -106,7 +107,7 @@ private noncomputable def degreeSixteen_of_budget
     block P q e 322560 hq he hqdiv hqmax (by norm_num)
   · exact component_card_dvd_322560 block P hr
   · exact smallAffine_budget_margin 16 (blocks block) w block.degrees_ge_two.2
-      (by simpa only [hr] using width_eq block) k _ hnum hbudget
+      (by simpa only [hr] using! width_eq block) k _ hnum hbudget
 
 /-! ## Prime five -/
 

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStandardSingularSpace
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStandardSingularSpace
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+
+@[expose] public section
 
 /-! Exact coordinates and dimension of the literal standard singular
 space. The index floor((r+1)/2) is derived from the displayed support
 condition, with no unitary Witt-index assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.Data.ZMod.Basic
+module
+
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.Data.ZMod.Basic
+
+@[expose] public section
 
 namespace CFSG.Models.MatrixData
 

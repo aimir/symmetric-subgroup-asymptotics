@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndex
-import Mathlib.Algebra.CharP.Reduced
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndex
+public import Mathlib.Algebra.CharP.Reduced
+
+@[expose] public section
 
 /-! In a finite characteristic-two field every unit is an actual square.
 The proved one-sided coset cover then identifies the SAME elementary
 subgroup with the genuine quadratic even component. The full quadratic
 isometry index improves to two without a determinant criterion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexCharTwo
@@ -23,7 +28,7 @@ theorem unit_is_square (a : Kˣ) : ∃ b : Kˣ, b ^ 2 = a := by
     exact a.ne_zero hc
   refine ⟨Units.mk0 c hc0, ?_⟩
   apply Units.ext
-  simpa only [Units.val_pow_eq_pow_val, Units.val_mk0, pow_two] using hc.symm
+  simpa only [Units.val_pow_eq_pow_val, Units.val_mk0, pow_two] using! hc.symm
 
 theorem elementary_eq_component (s : ℕ) :
     elementaryRootGroup K (s + 4) = componentMatrices K (s + 4) := by

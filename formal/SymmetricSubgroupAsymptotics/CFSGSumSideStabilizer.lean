@@ -1,10 +1,15 @@
-import Mathlib.GroupTheory.Perm.Basic
-import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.Data.Sum.Basic
+module
+
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.Algebra.Group.Subgroup.Basic
+public import Mathlib.Data.Sum.Basic
+
+@[expose] public section
 
 /-! Restrict an actual permutation preserving the two sides of a sum to
 its original point and dual-point types. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSumSideStabilizer
@@ -22,7 +27,7 @@ def sideStabilizer : Subgroup (Equiv.Perm (P⊕H)) where
     exact (ha (b x)).trans (hb x)
   inv_mem' := by
     intro a ha x
-    simpa only [Equiv.apply_symm_apply] using (ha (a.symm x)).symm
+    simpa only [Equiv.apply_symm_apply] using! (ha (a.symm x)).symm
 
 theorem exists_left (a : sideStabilizer (P:=P) (H:=H)) (p : P) :
     ∃q : P,a.val (Sum.inl p)=Sum.inl q := by

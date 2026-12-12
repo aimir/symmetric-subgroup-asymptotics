@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Group.TypeTags.Hom
-import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.Algebra.GroupWithZero.Units.Basic
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Algebra.Group.TypeTags.Hom
+public import Mathlib.Algebra.Group.Subgroup.Basic
+public import Mathlib.Algebra.GroupWithZero.Units.Basic
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-! An actual full unit-scaling root action saturates any nonzero root
 parameter in a normal subgroup. No finite-field or generation claim is

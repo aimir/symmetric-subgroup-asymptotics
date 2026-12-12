@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckDoubleRootSupport
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNegativeColumns
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckCartanDegreeAction
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartan
-import SymmetricSubgroupAsymptotics.CFSGGeckSerreRepresentation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckDoubleRootSupport
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNegativeColumns
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckCartanDegreeAction
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartan
+public import SymmetricSubgroupAsymptotics.CFSGGeckSerreRepresentation
+
+@[expose] public section
 
 /-! The ONE nonzero column of the actual adjacent-root quartic:
 ([E_i,E_j] F_j)^2 v_-i = -v_i. This computes genuine Geck columns;
@@ -22,7 +26,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
     [(rootPairing A hs hp).IsReduced] [(rootPairing A hs hp).IsIrreducible]
 local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "s₀" => coordinateIndexEquiv A hd hs hp ho
-private abbrev MatQ := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) ℚ
+abbrev MatQ := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) ℚ
 private abbrev VecQ := ((b₀).support⊕Roots A)→ℚ
 
 theorem E_negative_other (i j : Fin r) (hij : i≠j) (hA : A i j= -1) :

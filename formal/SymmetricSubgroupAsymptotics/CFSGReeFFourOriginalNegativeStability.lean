@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPositiveNormalizer
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOppositionFixedPositiveNegative
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPositiveNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOppositionFixedPositiveNegative
+
+@[expose] public section
 
 /-! Whole negative-preimage stability in the original Model follows from
 whole positive stability and the actual fixed opposition word. This is
 not a statement that the opposition belongs to the derived subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

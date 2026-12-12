@@ -8,6 +8,9 @@ the ternary kernel has cyclic invariant submodules. Coprime primary types
 combine by a maximum, removing the conservative third generator without
 asserting normal-generator inheritance from an ambient wreath. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

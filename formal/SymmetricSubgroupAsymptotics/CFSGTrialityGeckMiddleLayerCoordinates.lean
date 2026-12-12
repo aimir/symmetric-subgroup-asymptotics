@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeEquiv
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleTensorCovariance
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedLayer
-import SymmetricSubgroupAsymptotics.CFSGTrialityMiddleFixedTensorSpan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeEquiv
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleTensorCovariance
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedLayer
+public import SymmetricSubgroupAsymptotics.CFSGTrialityMiddleFixedTensorSpan
+
+@[expose] public section
 
 /-! Coordinates of the actual first layer of every radical word. A fixed
 word has coordinates in the genuine eight-dimensional base-field tensor
@@ -42,7 +46,7 @@ theorem firstLayer_mem_cubeSpan (K : Type) [Field K] [Finite K]
     (u : middleRadical K) : firstLayer middleWeight u.val ∈ cubeSpan K := by
   obtain ⟨c, hc⟩ := cubeProduct_surjective K (QuotientGroup.mk' (highestInMiddle K) u)
   have he := congrArg (fun z : MiddleQuotient K => (quotientFirstLayerHom K z).toAdd) hc
-  dsimp only at he
+  dsimp -failIfUnchanged only at he
   rw [cubeProduct_firstLayer] at he
   change (∑ a, (c a).toAdd • cubeCoefficient K a) = firstLayer middleWeight u.val at he
   rw [← he]

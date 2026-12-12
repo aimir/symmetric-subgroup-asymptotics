@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.MarkedC4NilpotentSylowFactors
 /-! An arbitrary prime factor and its coprime complement in the literal
 Sylow product of a finite nilpotent group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical BigOperators
 
@@ -39,7 +42,7 @@ theorem primePart_isPGroup : IsPGroup p (PrimePart p G) := by
   letI : Fintype (Sylow (q.1 : ℕ) G) := Fintype.ofFinite _
   apply pi_isPGroup (fun S : Sylow (q.1 : ℕ) G => S)
   intro S
-  simpa only [q.2] using S.isPGroup'
+  simpa only [q.2] using! S.isPGroup'
 
 theorem complement_coprime : Nat.Coprime (Nat.card (Complement p G)) p := by
   letI : Fintype {q : Primes G // (q : ℕ) ≠ p} := Fintype.ofFinite _

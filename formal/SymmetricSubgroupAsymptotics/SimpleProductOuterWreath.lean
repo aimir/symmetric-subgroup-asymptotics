@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.SimpleProductAutomorphismWreath
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.SimpleProductAutomorphismWreath
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+
+@[expose] public section
 
 /-! The outer-coordinate quotient has exactly the inner automorphisms of
 the original simple power as its kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

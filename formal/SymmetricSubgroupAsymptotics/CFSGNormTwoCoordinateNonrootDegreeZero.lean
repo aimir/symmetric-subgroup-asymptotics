@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateReflectionWords
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateGeneratedMixedDegree
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckGeneratedLieInvariance
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWordLatticeSupport
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordAlgebra
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateReflectionWords
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateGeneratedMixedDegree
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckGeneratedLieInvariance
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWordLatticeSupport
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordAlgebra
+
+@[expose] public section
 
 /-! Actual generated rational Geck Lie elements of nonnegative norm-four
 or norm-six degree vanish. An explicit integer reflection descent reaches
@@ -25,7 +29,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
 
 local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "s₀" => coordinateIndexEquiv A hd hs hp ho
-private abbrev CoordMat := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) ℚ
+abbrev CoordMat := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) ℚ
 local notation "Mat" => CoordMat A hd hs hp ho
 local notation "ell" => latticeWeight A hs hp b₀
 

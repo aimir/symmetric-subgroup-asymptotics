@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedDerivedMatrixLift
-import SymmetricSubgroupAsymptotics.CFSGCentralTwistedCommutatorLiftMembership
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedDerivedMatrixLift
+public import SymmetricSubgroupAsymptotics.CFSGCentralTwistedCommutatorLiftMembership
+
+@[expose] public section
 
 /-! Original derived triality actions have fixed matrix lifts inside the
 commutator of the exact action preimage. The retained membership permits
 the root-generation argument on that preimage to reach the SAME original
 derived action; fixed-point exactness is not asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckDerivedLiftMembership

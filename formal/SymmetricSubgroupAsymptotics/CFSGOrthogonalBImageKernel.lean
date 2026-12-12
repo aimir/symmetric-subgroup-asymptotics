@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBImageRealization
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBElementaryCenter
-import SymmetricSubgroupAsymptotics.CFSGUnitConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBImageRealization
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBElementaryCenter
+public import SymmetricSubgroupAsymptotics.CFSGUnitConjugation
+
+@[expose] public section
 
 /-! The actual quadratic-root action on the original B image has kernel
 exactly the actual natural centre, away from characteristic two. -/

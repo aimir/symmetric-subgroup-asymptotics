@@ -9,6 +9,8 @@ WHOLE socle by coprime MAX sharing. The residual binary group itself need
 not have a small socle: only its actual action kernel is bounded. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -34,7 +36,7 @@ private theorem normalGen_le_two_of_card_le_four
       · rintro ⟨y,_,rfl⟩; exact y.property
       · intro hx; exact ⟨⟨x,hx⟩,Subgroup.mem_top _,rfl⟩
     rw [hS,htop] at h
-    simpa only [T,Finset.coe_image] using h.symm
+    simpa only [T,Finset.coe_image] using! h.symm
   have hncl : Subgroup.normalClosure (T : Set G)=N :=
     le_antisymm (Subgroup.normalClosure_le_normal hTN)
       (hcl ▸ Subgroup.closure_le_normalClosure)

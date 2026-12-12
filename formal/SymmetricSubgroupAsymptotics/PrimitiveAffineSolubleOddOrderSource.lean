@@ -14,6 +14,7 @@ inputs.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -43,9 +44,9 @@ theorem complement_card_le_2401_degreeFortyNine
   have hd : C.d = 2 := C.dimension_eq_of_degree_eq_prime_pow P x
     (by norm_num : Nat.Prime 7) (by norm_num) (by norm_num)
   have hfin : Module.finrank (ZMod P.p) C.V = 2 := by
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using hd
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using! hd
   have h := P.complement_card_le_degree_pow_finrank C.equiv x
-  simpa [hfin] using h
+  simpa [hfin] using! h
 
 end PrimitiveAffineProfile
 
@@ -202,8 +203,8 @@ private theorem coefficient_menu
         (16 * (w : ℝ) * Real.log ((w + b + 2 : ℕ) : ℝ) ^ 2) := by
   let m := (Nat.log 2 w + 1) ^ 2
   have hU : Nat.card (preE7NonPairAction w U) ≤ 2 ^ m := by
-    simpa [m] using P.card_le_two_pow_logSquare x
-  have hq' : q ≤ 2 ^ m := by simpa [m] using hq
+    simpa [m] using! P.card_le_two_pow_logSquare x
+  have hq' : q ≤ 2 ^ m := by simpa [m] using! hq
   have hnormal :
       Nat.card {N : Subgroup (preE7NonPairAction w U) // N.Normal} ≤
         2 ^ (m * m) := normalSubgroup_card_le_two_pow_sq m hU
@@ -236,7 +237,7 @@ private theorem coefficient_menu
           (Nat.pow_le_pow_right (by norm_num) (by omega)) le_rfl
       _ = 2 ^ (m * m + m + 1) := by rw [pow_succ]; omega
   have hexp : m * m + m + 1 ≤ 64 * w := by
-    simpa [m] using small_menu_exponent hw hw1024
+    simpa [m] using! small_menu_exponent hw hw1024
   calc
     _ ≤ ((2 ^ (m * m + m + 1) : ℕ) : ℝ) := by exact_mod_cast hnat
     _ = (2 : ℝ) ^ ((m * m + m + 1 : ℕ) : ℝ) := by
@@ -288,9 +289,9 @@ noncomputable def numericalData
         apply Finset.sum_le_sum
         intro N _
         have hiff : N = B ↔ N.1 = ⊥ := ⟨
-          fun hn => by simpa [B] using congrArg Subtype.val hn,
-          fun hn => Subtype.ext (by simpa [B] using hn)⟩
-        simpa only [hiff] using
+          fun hn => by simpa [B] using! congrArg Subtype.val hn,
+          fun hn => Subtype.ext (by simpa [B] using! hn)⟩
+        simpa only [hiff] using!
           axis_tailCoefficient_le P (by omega) hprimitive x D hgen hq horder N
       _ = (Nat.card (preE7NonPairAction w U ≃*
               preE7NonPairAction w U) : ℝ) +
@@ -327,13 +328,13 @@ structure PublishedSolublePrimitiveAffineExceptionalOrderInput where
     (P : PrimitiveAffineProfile (preE7NonPairAction 27 U) (Fin 27))
     (_hprimitive : MulAction.IsPreprimitive
       (preE7NonPairAction 27 U) (Fin 27))
-    (x : Fin 27), IsSolvable (P.complement x) →
+    (x : Fin 27), Group.IsSolvable (P.complement x) →
       Nat.card (P.complement x) ≤ 78
   degreeEightyOne : ∀ (U : PreE7NonPairActionClass 81)
     (P : PrimitiveAffineProfile (preE7NonPairAction 81 U) (Fin 81))
     (_hprimitive : MulAction.IsPreprimitive
       (preE7NonPairAction 81 U) (Fin 81))
-    (x : Fin 81), IsSolvable (P.complement x) →
+    (x : Fin 81), Group.IsSolvable (P.complement x) →
       Nat.card (P.complement x) ≤ 81 ^ 3
 
 namespace PrimitiveAffineSolubleOddExceptionalSource
@@ -388,12 +389,12 @@ private noncomputable def source27
     (hprimitive : MulAction.IsPreprimitive
       (preE7NonPairAction 27 U) (Fin 27))
     (P : PrimitiveAffineProfile (preE7NonPairAction 27 U) (Fin 27))
-    (hsolvable : IsSolvable (P.complement ⟨0, by norm_num⟩)) :
+    (hsolvable : Group.IsSolvable (P.complement ⟨0, by norm_num⟩)) :
     PreE7RankTailOwnerSourceData 27 U := by
   let x : Fin 27 := ⟨0, by norm_num⟩
   by_cases hnontrivial : Nontrivial (P.complement x)
   · letI : Nontrivial (P.complement x) := hnontrivial
-    letI : IsSolvable (P.complement x) := hsolvable
+    letI : Group.IsSolvable (P.complement x) := hsolvable
     let D : SolubleDerivedLength (P.complement x) :=
       Classical.choice (SolubleDerivedLength.nonempty _ inferInstance)
     apply PrimitiveAffineSolubleOddOrderSource.toRankTailOwnerSource
@@ -411,7 +412,7 @@ private noncomputable def source27
       order_le := by
         have hcomp : Nat.card (P.complement x) = 1 :=
           Nat.card_eq_one_iff_unique.mpr ⟨inferInstance, inferInstance⟩
-        have hV : Nat.card P.V = 27 := by simpa using P.card_eq x
+        have hV : Nat.card P.V = 27 := by simpa using! P.card_eq x
         rw [← (P.isComplement'_complement x).card_mul, hcomp, hV]
         norm_num
       slope_window := by
@@ -426,12 +427,12 @@ private noncomputable def source49
     (hprimitive : MulAction.IsPreprimitive
       (preE7NonPairAction 49 U) (Fin 49))
     (P : PrimitiveAffineProfile (preE7NonPairAction 49 U) (Fin 49))
-    (hsolvable : IsSolvable (P.complement ⟨0, by norm_num⟩)) :
+    (hsolvable : Group.IsSolvable (P.complement ⟨0, by norm_num⟩)) :
     PreE7RankTailOwnerSourceData 49 U := by
   let x : Fin 49 := ⟨0, by norm_num⟩
   by_cases hnontrivial : Nontrivial (P.complement x)
   · letI : Nontrivial (P.complement x) := hnontrivial
-    letI : IsSolvable (P.complement x) := hsolvable
+    letI : Group.IsSolvable (P.complement x) := hsolvable
     let D : SolubleDerivedLength (P.complement x) :=
       Classical.choice (SolubleDerivedLength.nonempty _ inferInstance)
     apply PrimitiveAffineSolubleOddOrderSource.toRankTailOwnerSource
@@ -449,7 +450,7 @@ private noncomputable def source49
       order_le := by
         have hcomp : Nat.card (P.complement x) = 1 :=
           Nat.card_eq_one_iff_unique.mpr ⟨inferInstance, inferInstance⟩
-        have hV : Nat.card P.V = 49 := by simpa using P.card_eq x
+        have hV : Nat.card P.V = 49 := by simpa using! P.card_eq x
         rw [← (P.isComplement'_complement x).card_mul, hcomp, hV]
         norm_num
       slope_window := by
@@ -465,12 +466,12 @@ private noncomputable def source81
     (hprimitive : MulAction.IsPreprimitive
       (preE7NonPairAction 81 U) (Fin 81))
     (P : PrimitiveAffineProfile (preE7NonPairAction 81 U) (Fin 81))
-    (hsolvable : IsSolvable (P.complement ⟨0, by norm_num⟩)) :
+    (hsolvable : Group.IsSolvable (P.complement ⟨0, by norm_num⟩)) :
     PreE7RankTailOwnerSourceData 81 U := by
   let x : Fin 81 := ⟨0, by norm_num⟩
   by_cases hnontrivial : Nontrivial (P.complement x)
   · letI : Nontrivial (P.complement x) := hnontrivial
-    letI : IsSolvable (P.complement x) := hsolvable
+    letI : Group.IsSolvable (P.complement x) := hsolvable
     let D : SolubleDerivedLength (P.complement x) :=
       Classical.choice (SolubleDerivedLength.nonempty _ inferInstance)
     apply PrimitiveAffineSolubleOddOrderSource.toRankTailOwnerSource
@@ -488,7 +489,7 @@ private noncomputable def source81
       order_le := by
         have hcomp : Nat.card (P.complement x) = 1 :=
           Nat.card_eq_one_iff_unique.mpr ⟨inferInstance, inferInstance⟩
-        have hV : Nat.card P.V = 81 := by simpa using P.card_eq x
+        have hV : Nat.card P.V = 81 := by simpa using! P.card_eq x
         rw [← (P.isComplement'_complement x).card_mul, hcomp, hV]
         norm_num
       slope_window := by
@@ -508,7 +509,7 @@ noncomputable def rankTailOwnerSourceData
       (preE7NonPairAction w U) (Fin w))
     (P : PrimitiveAffineProfile (preE7NonPairAction w U) (Fin w))
     (hdegree : w = 27 ∨ w = 49 ∨ w = 81)
-    (hsolvable : IsSolvable (P.complement ⟨0, by
+    (hsolvable : Group.IsSolvable (P.complement ⟨0, by
       rcases hdegree with h | h | h <;> omega⟩)) :
     PreE7RankTailOwnerSourceData w U := by
   by_cases h27 : w = 27

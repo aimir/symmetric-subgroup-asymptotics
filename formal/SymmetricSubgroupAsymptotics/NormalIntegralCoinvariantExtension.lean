@@ -7,6 +7,9 @@ import Mathlib.Tactic.Ring
 Only the exponent-p kernel intersection is paid by its relative head;
 all higher cyclic factors in the original normal and top image remain. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics

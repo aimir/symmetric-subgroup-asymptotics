@@ -6,6 +6,7 @@ The SAME original witness is below8 (already impossible), primitive9,
 or primitive10. No local original-action IH is substituted for this
 independent global witness and no model callback is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TenPointGlobalCounterexampleCompleteCFSG
 open EightPointHalfDegreeFiniteModelReduction

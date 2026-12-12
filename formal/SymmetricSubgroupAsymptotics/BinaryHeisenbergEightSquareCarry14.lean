@@ -1,6 +1,9 @@
 import SymmetricSubgroupAsymptotics.BinaryHeisenbergEightSquareCarryData
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1000000
 noncomputable section
@@ -47,6 +50,6 @@ theorem square_carry (x : Offsets) (hsquare : ∀ i, squareMap i x ∈ K14)
   rw [binaryLinearFunctional_ext_basis (target_basis _)] at ht
   have hd : (7 * i.val + chi.val) / 7 = i.val := by omega
   have hm : (7 * i.val + chi.val) % 7 = chi.val := by omega
-  simpa only [targetActual, hd, hm] using ht
+  simpa only [targetActual, hd, hm] using! ht
 
 end SymmetricSubgroupAsymptotics.BinaryHeisenbergEightSquareCarry.Case14

@@ -16,6 +16,7 @@ projectors are applied.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -107,7 +108,7 @@ theorem translationSubmodule_coordinate_ne_zero_of_transport
     (localMap block P
       ((ambientEmbedding block a).left
         ((ambientEmbedding block a).right • i)))).1
-  simpa only [map_zero] using hzero
+  simpa only [map_zero] using! hzero
 
 end PrimitiveAffineImprimitiveBlockTransfer
 end Non2UnipotentPrefixFiniteMenu

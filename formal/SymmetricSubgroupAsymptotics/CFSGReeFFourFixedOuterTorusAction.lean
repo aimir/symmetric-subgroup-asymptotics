@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorusScalarCompatibility
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterTorusAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorusScalarCompatibility
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterTorusAction
+
+@[expose] public section
 
 /-! Every element of the genuine two-unit fixed torus acts by a scalar
 on the literal outer fixed root group, and on its faithful image in the
 same original Ree central quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourFixedOuterTorusAction
@@ -28,11 +33,11 @@ theorem model_fixed_torus_outerWord_action (m : ℕ) (u v : (Field m)ˣ) (a : Fi
     rfl
   have h0 : D*modelRoot CartanMatrix.F₄ (Field m) false 0 a*D⁻¹=
       modelRoot CartanMatrix.F₄ (Field m) false 0 (a*r) := by
-    simpa only [Bool.false_eq_true,if_false] using
+    simpa only [Bool.false_eq_true,if_false] using!
       model_product_torus_action (Field m) (fixedTorusTuple m u v) false 0 a
   have h3 : D*modelRoot CartanMatrix.F₄ (Field m) false 3 (alpha m a)*D⁻¹=
       modelRoot CartanMatrix.F₄ (Field m) false 3 (alpha m a*alpha m r) := by
-    simpa only [Bool.false_eq_true,if_false,hr3] using
+    simpa only [Bool.false_eq_true,if_false,hr3] using!
       model_product_torus_action (Field m) (fixedTorusTuple m u v) false 3 (alpha m a)
   change D*(modelRoot CartanMatrix.F₄ (Field m) false 0 a*
     modelRoot CartanMatrix.F₄ (Field m) false 3 (alpha m a))*D⁻¹=
@@ -53,7 +58,7 @@ theorem original_fixed_torus_outer_action (m : ℕ) (hm : 0<m)
     fixedToOriginal m hm (fixedTorus m u v)*originalOuterHom m hm (Multiplicative.ofAdd a)*
       (fixedToOriginal m hm (fixedTorus m u v))⁻¹=
     originalOuterHom m hm (Multiplicative.ofAdd (a*(outerScalar m u v : Field m))) := by
-  simpa only [map_mul,map_inv] using congrArg (fixedToOriginal m hm)
+  simpa only [map_mul,map_inv] using! congrArg (fixedToOriginal m hm)
     (fixed_torus_outer_parameter_action m u v a)
 
 end SymmetricSubgroupAsymptotics.CFSGReeFFourFixedOuterTorusAction

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentFixedLine
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalDiagramScalars
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentFixedLine
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalDiagramScalars
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+@[expose] public section
 
 /-! In natural dimension three, a literal signed-form similitude which
 preserves the first coordinate line is upper triangular. This is a direct

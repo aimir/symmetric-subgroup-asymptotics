@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBruhatCover
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOppositeIntersection
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeight
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelNormalization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBruhatCover
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOppositeIntersection
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeight
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelNormalization
+
+@[expose] public section
 
 /-! A normalizer element of the actual canonical group has a Weyl-word
 representative normalizing U. Every simple root image of that word and

@@ -9,6 +9,7 @@ traces, each retaining the checked two-class bound. Scalar classes
 contribute at most two. No class formula or torus classification is
 assumed, and characteristic two is included. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -32,12 +33,12 @@ theorem regular_trace_fibre_card_le_one (t : K) (ht : t^2≠4) :
         (representative K c.val.val) (representative K d.val.val)
         c.val.property d.val.property
       · have he : (representative K c.val.val).val.trace=t := c.property
-        simpa only [he] using ht
+        simpa only [he] using! ht
       · exact c.property.trans d.property.symm
     exact (mk_representative K c.val.val).symm.trans
       ((ConjClasses.mk_eq_mk_iff_isConj.mpr hc).trans (mk_representative K d.val.val))
   let code : {c : NonscalarClasses K // classTrace K c.val=t} → Fin 1 := fun _ => 0
-  simpa only [Nat.card_fin] using Nat.card_le_card_of_injective code (fun c d _ => hsub c d)
+  simpa only [Nat.card_fin] using! Nat.card_le_card_of_injective code (fun c d _ => hsub c d)
 
 theorem exceptional_trace_card_le_two : Nat.card {t : K // t^2=4}≤2 := by
   have hcase (t : {t : K // t^2=4}) : t.val=2 ∨ t.val= -2 := by
@@ -53,7 +54,7 @@ theorem exceptional_trace_card_le_two : Nat.card {t : K // t^2=4}≤2 := by
     · exact ht.trans (hi.mp ht).symm
     · have hu : u.val≠2 := fun h => ht (hi.mpr h)
       exact ((hcase t).resolve_left ht).trans ((hcase u).resolve_left hu).symm
-  simpa only [Nat.card_eq_fintype_card, Fintype.card_bool] using
+  simpa only [Nat.card_eq_fintype_card, Fintype.card_bool] using!
     Nat.card_le_card_of_injective code hinj
 
 private theorem sum_indicator {T : Type*} [Fintype T]
@@ -68,8 +69,8 @@ theorem nonscalar_class_card_le : Nat.card (NonscalarClasses K)≤Nat.card K+2 :
   have hb (t : K) : Nat.card {c : NonscalarClasses K // classTrace K c.val=t}≤
       1+(if t^2=4 then 1 else 0) := by
     by_cases ht : t^2=4
-    · simpa only [if_pos ht] using nonscalar_trace_fibre_card_le_two K t
-    · simpa only [if_neg ht, add_zero] using regular_trace_fibre_card_le_one K t ht
+    · simpa only [if_pos ht] using! nonscalar_trace_fibre_card_le_two K t
+    · simpa only [if_neg ht, add_zero] using! regular_trace_fibre_card_le_one K t ht
   calc
     Nat.card (NonscalarClasses K)=
         Nat.card (Σ t : K, {c : NonscalarClasses K // classTrace K c.val=t}) :=

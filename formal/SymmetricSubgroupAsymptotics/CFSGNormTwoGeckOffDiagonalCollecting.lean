@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPositiveCollecting
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalCollecting
-import SymmetricSubgroupAsymptotics.CFSGNormTwoPairingBounds
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPositiveCollecting
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalCollecting
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoPairingBounds
+
+@[expose] public section
 
 /-! All distinct simple roots in the actual norm-two base have Cartan
 entry zero or minus one. Thus the two checked collecting cases exhaust
@@ -32,7 +36,10 @@ theorem cartan_zero_or_neg_one (i j : Fin r) (hne : i≠j) :
     intro h
     apply b.root_ne_neg_of_ne (s j).property (s i).property hroots
     change castVector (s j:Roots A).val= -castVector (s i:Roots A).val
-    simpa only [castVector,Pi.neg_apply,Int.cast_neg] using congrArg castVector h
+    funext k
+    change ((s j : Roots A).val k : ℚ) = -((s i : Roots A).val k : ℚ)
+    simpa only [Pi.neg_apply,Int.cast_neg] using
+      congrArg (fun v : n → ℤ => (v k : ℚ)) h
   have hb := root_pairing_interior A hs hp (s j) (s i) hroots hopp
   have hnonpos := b.cartanMatrix_le_zero_of_ne (s j) (s i) hsupport
   change cartan b s i j ≤ 0 at hnonpos

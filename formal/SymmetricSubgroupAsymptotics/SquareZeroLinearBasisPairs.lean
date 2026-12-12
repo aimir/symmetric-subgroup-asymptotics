@@ -6,6 +6,7 @@ image vectors supply four independent vectors and, in dimension four,
 an actual basis of two difference-orbits. These are all-field linear
 statements, with no Jordan form or finite matrix enumeration. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.SquareZeroLinearBasisPairs
@@ -32,14 +33,14 @@ theorem four_independent_of_independent_images
   intro a ha
   have hrel : a 0 • v+a 1 • N v+a 2 • u+a 3 • N u=0 := by
     simpa only [Fin.sum_univ_four, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_two, Matrix.cons_val_three] using ha
+      Matrix.cons_val_two, Matrix.cons_val_three] using! ha
   have hNrel : a 0 • N v+a 2 • N u=0 := by
     have hh := congrArg N hrel
     simpa only [map_add, map_smul, hN v, hN u, smul_zero,
-      add_zero, zero_add, map_zero] using hh
+      add_zero, zero_add, map_zero] using! hh
   obtain ⟨ha0,ha2⟩ := LinearIndependent.pair_iff.mp hvu _ _ hNrel
   have hrel' : a 1 • N v+a 3 • N u=0 := by
-    simpa only [ha0, ha2, zero_smul, zero_add, add_zero] using hrel
+    simpa only [ha0, ha2, zero_smul, zero_add, add_zero] using! hrel
   obtain ⟨ha1,ha3⟩ := LinearIndependent.pair_iff.mp hvu _ _ hrel'
   intro i
   fin_cases i <;> simp_all
@@ -63,7 +64,7 @@ theorem exists_basis_difference_pairs [FiniteDimensional K V]
   rw [hcf] at hci
   have hfour := four_independent_of_independent_images N hN v u hci
   let b := basisOfLinearIndependentOfCardEqFinrank' ![v,N v,u,N u] hfour
-    (by simpa only [Fintype.card_fin] using hd.symm)
+    (by simpa only [Fintype.card_fin] using! hd.symm)
   refine ⟨b, ?_, ?_⟩ <;>
     simp only [b, coe_basisOfLinearIndependentOfCardEqFinrank', Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three] <;>

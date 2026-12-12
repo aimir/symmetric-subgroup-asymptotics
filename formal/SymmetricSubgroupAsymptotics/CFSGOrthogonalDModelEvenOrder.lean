@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDProjectiveRealization
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryEvenOrder
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDProjectiveRealization
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryEvenOrder
+
+@[expose] public section
 
 /-! Even cardinality for each original, untransposed type-D model,
 using its checked actual elementary-projective realization. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreMatrices
 open CFSG.Models.Chevalley

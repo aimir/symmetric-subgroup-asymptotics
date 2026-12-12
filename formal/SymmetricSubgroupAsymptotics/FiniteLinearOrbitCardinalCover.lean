@@ -1,5 +1,9 @@
-import Mathlib.RepresentationTheory.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+module
+
+public import Mathlib.RepresentationTheory.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+
+@[expose] public section
 
 /-!
 # Sparse linear-orbit coverage from cardinalities
@@ -11,6 +15,7 @@ the linear-action analogue of `FiniteConjugacyCardinalCover`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -49,7 +54,7 @@ theorem coverMap_injective :
   rcases x with ⟨i, x⟩
   rcases y with ⟨j, y⟩
   have hval : (x : V) = (y : V) := by
-    simpa only [coverMap] using hxy
+    simpa only [coverMap] using! hxy
   obtain ⟨g, hg⟩ := x.property
   obtain ⟨h, hh⟩ := y.property
   have horbit : ∃ a : G, rho a (representative i) = representative j := by
@@ -83,7 +88,7 @@ theorem coverMap_surjective :
             rho g (representative i) = v}) =
         Fintype.card V := by
     rw [Fintype.card_sigma]
-    simpa only [Nat.card_eq_fintype_card] using C.orbit_card_sum
+    simpa only [Nat.card_eq_fintype_card] using! C.orbit_card_sum
   exact (ne_of_lt hlt) heq
 
 /-- Every vector is carried from one selected representative by an actual
@@ -94,7 +99,7 @@ theorem covers (v : V) :
   refine ⟨i, ?_⟩
   obtain ⟨g, hg⟩ := x.property
   have hxval : (x : V) = v := by
-    simpa only [coverMap] using hx
+    simpa only [coverMap] using! hx
   exact ⟨g, hg.trans hxval⟩
 
 end FiniteLinearOrbitCardinalCover

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalProducts
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNegativeQuadraticGrade
-import SymmetricSubgroupAsymptotics.CFSGQuadraticTripleProduct
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalProducts
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNegativeQuadraticGrade
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticTripleProduct
+
+@[expose] public section
 
 /-! The product of three actual orthogonal simple-root units is a
 literal integral cubic polynomial, for both signs and every coefficient

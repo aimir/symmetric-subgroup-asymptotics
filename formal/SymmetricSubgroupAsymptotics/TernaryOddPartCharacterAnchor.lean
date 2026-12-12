@@ -15,6 +15,7 @@ still be established for any proposed exceptional pair quotient.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

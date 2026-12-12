@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.ZmudFaithfulCharacterInput
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
+module
+
+public import SymmetricSubgroupAsymptotics.ZmudFaithfulCharacterInput
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+
+@[expose] public section
 
 /-!
 # The socle of a finite elementary abelian group
@@ -11,6 +15,7 @@ translation section has been cut out of a literal quotient.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -36,7 +41,7 @@ theorem finiteGroupSocle_eq_top_of_prime_exponent
     (Nat.dvd_prime hp).mp horder_dvd |>.resolve_left horder_ne_one
   let N : Subgroup G := Subgroup.zpowers g
   have hNcard : Nat.card N = p := by
-    simpa only [N, Nat.card_zpowers] using horder
+    simpa only [N, Nat.card_zpowers] using! horder
   have hNne : N ≠ ⊥ := by
     intro hbot
     have : g = 1 := by

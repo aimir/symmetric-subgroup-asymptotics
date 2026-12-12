@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+@[expose] public section
 
 /-! Outer classes counted by actual inner-normalized automorphism
 forms. A label need not be realized, and normalization need not be
 unique: uniqueness of the normalized automorphism for each label is
 enough. Every normalization is retained as a genuine inner adjustment. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGOuterCardinalityNormalForms

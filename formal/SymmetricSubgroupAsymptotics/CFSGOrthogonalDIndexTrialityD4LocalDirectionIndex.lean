@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4StabilizerAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4AutomorphismCoordinates
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingDirectionGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4StabilizerAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4AutomorphismCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingDirectionGroup
+
+@[expose] public section
 
 /-! The ACTUAL projective-D4 root-plane stabilizer has a constructed
 three-direction homomorphism, whose kernel has index at most six.
 This is a local residue kernel; identifying it with a global natural
 geometry stabilizer is deliberately not asserted here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

@@ -5,6 +5,9 @@ import Mathlib.GroupTheory.Perm.Finite
 alone. No finite action catalogue or rank-preserving quotient premise is
 needed at this endpoint. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.RDTNormalFDegreeFour
@@ -18,7 +21,7 @@ theorem two_le_genRank_of_nonabelian (hnonab : ¬∀ a b : Q,a*b=b*a) :
   obtain ⟨S,hS,hgen⟩ := genRank_spec (G := Q)
   have hsmall : S.card≤1 := by omega
   have hcomm := Subgroup.isMulCommutative_closure (k := (S : Set Q)) (by
-    intro x hx y hy
+    intro x hx y hy _
     have he : x=y := Finset.card_le_one.mp hsmall x hx y hy
     rw [he])
   rw [hgen] at hcomm
@@ -52,7 +55,7 @@ theorem top_log_bounds_of_card_le_eight (hQ : IsPGroup 2 Q)
     hlog _ (Nat.card_pos (α := commutator Q)) hd
   have hzl : centralLog (⊤ : Subgroup Q)≤1 := by
     simpa only [centralLog,targetCentralizer,Subgroup.coe_top,Subgroup.centralizer_univ]
-      using hlog _ (Nat.card_pos (α := Subgroup.center Q)) hz
+      using! hlog _ (Nat.card_pos (α := Subgroup.center Q)) hz
   exact ⟨by linarith,hzl⟩
 
 theorem original_card_le_eight (G : Subgroup (Equiv.Perm (Fin 4)))
@@ -61,7 +64,7 @@ theorem original_card_le_eight (G : Subgroup (Equiv.Perm (Fin 4)))
     rw [Nat.card_eq_fintype_card, Fintype.card_perm]
     decide
   have hd : Nat.card G∣24 := by
-    simpa only [hp] using G.card_subgroup_dvd_card
+    simpa only [hp] using! G.card_subgroup_dvd_card
   obtain ⟨k,hk⟩ := hG.exists_card_eq
   have hkle : k≤3 := by
     by_contra hh

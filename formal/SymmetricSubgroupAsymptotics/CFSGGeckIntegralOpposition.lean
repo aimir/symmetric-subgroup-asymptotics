@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGGeckIntegralMatrices
-import SymmetricSubgroupAsymptotics.CFSGGeckOppositionAlgEquiv
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGeckIntegralMatrices
+public import SymmetricSubgroupAsymptotics.CFSGGeckOppositionAlgEquiv
+
+@[expose] public section
 
 /-! The actual Geck opposition has an integral permutation matrix.
 Consequently conjugating an integral second coefficient stays integral. -/

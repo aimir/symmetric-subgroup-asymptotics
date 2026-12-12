@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FiniteCayleyGroup
-import SymmetricSubgroupAsymptotics.BinaryNormalGeneratorSteps
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteCayleyGroup
+public import SymmetricSubgroupAsymptotics.BinaryNormalGeneratorSteps
+
+@[expose] public section
 
 /-!
 # Exact quotient coset rows for original normal states
@@ -169,7 +173,8 @@ theorem rowQuotientHom_bijective [Finite G]
   refine ⟨(C.toEncoded hgen hcard).rowHom_injective Function.injective_id prev hprev,?_⟩
   apply MonoidHom.range_eq_top.mp
   change ((C.toEncoded hgen hcard).rowHom Function.injective_id prev hprev).range=⊤
-  rw [EncodedCayleyCertificate.rowHom_range,quotient_generators_full hgen]
+  exact ((C.toEncoded hgen hcard).rowHom_range Function.injective_id prev hprev).trans
+    (quotient_generators_full hgen)
 
 def rowQuotientEquiv [Finite G]
     (hgen : Subgroup.closure (Set.range generators)=⊤)

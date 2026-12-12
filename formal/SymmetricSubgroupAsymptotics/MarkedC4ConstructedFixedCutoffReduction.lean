@@ -7,6 +7,7 @@ nilpotent family. Actual physical degrees and the same orbit cutoff remain
 in the target. The sharp binary-word bound is not an input to construction
 of this reduction, and is not asserted here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ConstructedFixedCutoffReduction

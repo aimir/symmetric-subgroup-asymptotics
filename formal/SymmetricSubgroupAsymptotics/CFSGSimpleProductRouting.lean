@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.SemisimpleOuterFibre
+import SymmetricSubgroupAsymptotics.SemisimpleProductNormalSubgroups
 
 /-! An automorphism of an actual finite product of nonabelian simple
 groups routes the original factors through actual factor isomorphisms.
@@ -32,7 +32,8 @@ theorem onto_simple_factor {I : Type*} [Fintype I]
     exact ht1 (by simpa only [Pi.mulSingle_eq_same] using h)
   have hnormal : (K.map f).Normal := Subgroup.Normal.map inferInstance f hf
   have hback : K ≤ f.ker := by
-    rcases IsSimpleGroup.eq_bot_or_eq_top_of_normal (K.map f) hnormal with hb | ht
+    letI : (K.map f).Normal := hnormal
+    rcases IsSimpleGroup.eq_bot_or_eq_top_of_normal (K.map f) with hb | ht
     · intro x hx
       have h : f x ∈ K.map f := ⟨x, hx, rfl⟩
       rw [hb, Subgroup.mem_bot] at h
@@ -92,7 +93,7 @@ theorem simple_product_automorphism_routing {I : Type*} [Fintype I]
     have he : e (Pi.mulSingle j t) = 1 := by
       funext i
       have h := ha i (Pi.mulSingle j t)
-      simpa only [Pi.mulSingle_eq_of_ne (hn i), map_one] using h
+      simpa only [Pi.mulSingle_eq_of_ne (hn i), map_one, Pi.one_apply] using h
     have hx : Pi.mulSingle j t = (1 : ∀ i, S i) :=
       e.injective (he.trans e.map_one.symm)
     exact ht (by simpa only [Pi.mulSingle_eq_same, Pi.one_apply] using congrFun hx j)

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleOrderedTensor
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleTwistOperators
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleRadicalCardinality
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedWordSimpleSigns
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleOrderedTensor
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleTwistOperators
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleRadicalCardinality
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedWordSimpleSigns
+
+@[expose] public section
 
 /-! Actual fixed word lifts of the cubic norm-curve orbit. The initial
 root has an arbitrary literal fixed-field parameter; conjugation by the

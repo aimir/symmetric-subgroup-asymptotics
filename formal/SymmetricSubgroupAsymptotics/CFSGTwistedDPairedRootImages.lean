@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPairedFixedRoots
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedCentralCocycle
-import SymmetricSubgroupAsymptotics.CFSGTwistedDForkPositiveAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPairedFixedRoots
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedCentralCocycle
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDForkPositiveAction
+
+@[expose] public section
 
 /-! Actual natural images of the ORIGINAL paired fixed-root words.
 These give literal test-word membership in the SAME fixed-image preimage;
 original derived-image membership is deliberately not inferred here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDPairedRootImages

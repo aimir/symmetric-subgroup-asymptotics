@@ -8,6 +8,7 @@ actual index at least2048. One dyadic induction proves the integer
 comparison; no numerical menu, parameter rows or increased settings
 are used. Binary and ternary block factors remain explicit. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.LargeIndexPowerThreeEnvelopeNumerics
 
@@ -25,7 +26,7 @@ theorem scaled_power_le_three_power (n : ℕ) (hn : 2048 ≤ n) :
     25*n^198 ≤ 3^n := by
   let l := Nat.log 2 n
   have hl : 11 ≤ l := Nat.le_log_of_pow_le (by decide : 1 < 2)
-    (by simpa only [show (2:ℕ)^11=2048 by decide] using hn)
+    (by simpa only [show (2:ℕ)^11=2048 by decide] using! hn)
   have hupper : n ≤ 2^(l+1) := (Nat.lt_pow_succ_log_self (by decide : 1 < 2) n).le
   have hlower : 2^l ≤ n := Nat.pow_log_le_self 2 (by omega)
   have hexp : 396*(l+1)+10 ≤ 3*n :=

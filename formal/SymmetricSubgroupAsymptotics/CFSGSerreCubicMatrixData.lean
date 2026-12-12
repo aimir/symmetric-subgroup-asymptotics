@@ -1,13 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreSquareZeroMatrixData
-import SymmetricSubgroupAsymptotics.CFSGCubicRootDividedPowers
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreSquareZeroMatrixData
+public import SymmetricSubgroupAsymptotics.CFSGCubicRootDividedPowers
+
+@[expose] public section
 
 /-! Integral descent for a genuine rational Serre matrix representation
 with explicit cubic root coefficients. All source lattice stability is
 proved from multiplication identities before any field reduction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSerreCubicMatrix
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 open CFSG.Models.Chevalley
 variable {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ)
     (I : Type*) [Fintype I] [DecidableEq I]
@@ -48,27 +54,27 @@ def fieldThird (D : Data A I) (K : Type*) [CommRing K] (neg : Bool) (i : Fin n) 
 theorem fieldRoot_square (D : Data A I) (K : Type*) [CommRing K] (neg : Bool) (i : Fin n) :
     fieldRoot D K neg i*fieldRoot D K neg i=fieldSecond D K neg i+fieldSecond D K neg i := by
   have hh := congrArg (Int.castRingHom K).mapMatrix (D.root_square neg i)
-  simpa only [fieldRoot,integerRoot,fieldSecond,map_mul,map_add] using hh
+  simpa only [fieldRoot,integerRoot,fieldSecond,map_mul,map_add] using! hh
 
 theorem fieldRoot_mul_second (D : Data A I) (K : Type*) [CommRing K] (neg : Bool) (i : Fin n) :
     fieldRoot D K neg i*fieldSecond D K neg i=fieldThird D K neg i+fieldThird D K neg i+fieldThird D K neg i := by
   have hh := congrArg (Int.castRingHom K).mapMatrix (D.root_mul_second neg i)
-  simpa only [fieldRoot,integerRoot,fieldSecond,fieldThird,map_mul,map_add] using hh
+  simpa only [fieldRoot,integerRoot,fieldSecond,fieldThird,map_mul,map_add] using! hh
 
 theorem fieldSecond_mul_root (D : Data A I) (K : Type*) [CommRing K] (neg : Bool) (i : Fin n) :
     fieldSecond D K neg i*fieldRoot D K neg i=fieldThird D K neg i+fieldThird D K neg i+fieldThird D K neg i := by
   have hh := congrArg (Int.castRingHom K).mapMatrix (D.second_mul_root neg i)
-  simpa only [fieldRoot,integerRoot,fieldSecond,fieldThird,map_mul,map_add] using hh
+  simpa only [fieldRoot,integerRoot,fieldSecond,fieldThird,map_mul,map_add] using! hh
 
 theorem fieldRoot_mul_third (D : Data A I) (K : Type*) [CommRing K] (neg : Bool) (i : Fin n) :
     fieldRoot D K neg i*fieldThird D K neg i=0 := by
   have hh := congrArg (Int.castRingHom K).mapMatrix (D.root_mul_third neg i)
-  simpa only [fieldRoot,integerRoot,fieldThird,map_mul,map_zero] using hh
+  simpa only [fieldRoot,integerRoot,fieldThird,map_mul,map_zero] using! hh
 
 theorem fieldThird_mul_root (D : Data A I) (K : Type*) [CommRing K] (neg : Bool) (i : Fin n) :
     fieldThird D K neg i*fieldRoot D K neg i=0 := by
   have hh := congrArg (Int.castRingHom K).mapMatrix (D.third_mul_root neg i)
-  simpa only [fieldRoot,integerRoot,fieldThird,map_mul,map_zero] using hh
+  simpa only [fieldRoot,integerRoot,fieldThird,map_mul,map_zero] using! hh
 
 theorem rational_rootVector (D : Data A I) (neg : Bool) (i : Fin n) :
     D.rational (rootVector A neg i)=fieldRoot D ℚ neg i := by
@@ -85,7 +91,7 @@ private theorem operator_mem_subring {B : Type*} [Ring B] [Algebra ℚ B]
     exact T.zero_mem
   · have hlt : k<7 := by omega
     interval_cases k
-    · simpa only [CFSGIntegralCubicRootOperators.operator_zero] using hx
+    · simpa only [CFSGIntegralCubicRootOperators.operator_zero] using! hx
     · rw [CFSGIntegralCubicRootOperators.operator_one]
       exact T.sub_mem (T.mul_mem he hx) (T.mul_mem hx he)
     · rw [CFSGIntegralCubicRootOperators.operator_two]

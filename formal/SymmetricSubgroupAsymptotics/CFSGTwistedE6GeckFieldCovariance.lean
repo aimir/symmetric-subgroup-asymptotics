@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckDiagramCovariance
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticFieldIntertwining
-import SymmetricSubgroupAsymptotics.CFSGSerreOrdinaryTwistModels
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckDiagramCovariance
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticFieldIntertwining
+public import SymmetricSubgroupAsymptotics.CFSGSerreOrdinaryTwistModels
+
+@[expose] public section
 
 /-! Actual diagram--field covariance for the original E6 tensor module,
 including its defining quadratic-extension Frobenius. No fixed-point
 surjectivity or original derived-group generation is asserted. -/
 set_option autoImplicit false
 set_option Elab.async false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFieldCovariance

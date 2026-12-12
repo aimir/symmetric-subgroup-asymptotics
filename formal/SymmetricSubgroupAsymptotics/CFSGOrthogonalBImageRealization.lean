@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBImageFourthCoefficient
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixActions
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBImageFourthCoefficient
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixActions
+
+@[expose] public section
 
 /-! Exact action-range comparison for the original B model and the
 literal quadratic-root matrix group on the SAME actual integral image.

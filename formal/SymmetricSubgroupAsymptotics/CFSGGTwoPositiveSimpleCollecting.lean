@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveActionCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveActionCoordinates
+
+@[expose] public section
 
 /-! Literal two-simple-root collecting in the six checked positive Weyl
 normalizations. The proof compares staged sparse actions on an arbitrary
 vector and checks eight ring identities. It works over every field,
 including characteristic three, with no root-group recognition premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

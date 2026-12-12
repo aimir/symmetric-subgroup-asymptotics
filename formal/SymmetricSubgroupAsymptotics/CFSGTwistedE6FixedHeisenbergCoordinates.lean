@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedBilinearPairing
-import Mathlib.LinearAlgebra.Dual.Basis
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedBilinearPairing
+public import Mathlib.LinearAlgebra.Dual.Basis
+
+@[expose] public section
 
 /-! Standard Heisenberg coordinates inside the actual signed fixed E6
 arrays. A basis and its actual pairing-dual retain the literal central
 delta; no coordinate-sign normalization or fixed-quotient lifting is
 assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -35,7 +40,7 @@ theorem pairing_eq_coordinate_sum (q : CFSG.PrimePower) (delta : Central q)
     ((firstBasis q).sum_repr a)
   simpa only [map_sum, map_smul, smul_eq_mul, firstCoordinates, secondCoordinates,
     LinearEquiv.trans_apply, LinearMap.linearEquivOfInjective_apply,
-    Basis.equivFun_apply, Basis.dualBasis_repr] using hh.symm
+    Basis.equivFun_apply, Basis.dualBasis_repr] using! hh.symm
 
 theorem dot_coordinates (q : CFSG.PrimePower) (delta : Central q)
     (hdelta : delta.val ≠ 0) (b a : Fin 10 → fixedField q) :

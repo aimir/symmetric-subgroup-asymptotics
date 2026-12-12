@@ -6,6 +6,7 @@ an even-degree primitive component is trivial. This retains the actual
 correlated subdirect and its original normal quotient. The oddness premise
 is structural, to be supplied by an actual original point stabilizer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimitiveTwoCoordinateOddKernelOrdinary
@@ -22,7 +23,7 @@ theorem coordinate_injective (f g : N →* L) (hg : Function.Surjective g)
   let A : Subgroup L := f.ker.map g
   letI : A.Normal := Subgroup.Normal.map inferInstance g hg
   have hdiv : Nat.card A ∣ Nat.card f.ker :=
-    Subgroup.card_dvd_of_surjective (g.subgroupMap f.ker) (g.subgroupMap_surjective f.ker)
+    Subgroup.card_dvd_of_surjective (f := (g.subgroupMap f.ker)) (g.subgroupMap_surjective f.ker)
   have hA : A = ⊥ :=
     PrimitiveNormalDegreeDivisibility.eq_bot_of_degree_divisor_not_dvd_card
       (X := X) A 2 heven (fun h => hodd (h.trans hdiv))

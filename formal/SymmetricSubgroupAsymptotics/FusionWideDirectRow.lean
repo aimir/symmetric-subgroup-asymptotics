@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.FusionDirectAggregate
+module
+
+public import SymmetricSubgroupAsymptotics.FusionDirectAggregate
+
+@[expose] public section
 
 /-!
 # The varying-width direct continuation row
@@ -11,6 +15,7 @@ neither that bound nor a physical subgroup-family cover.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical

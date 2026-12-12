@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiDiagonalTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiDiagonalTorus
+
+@[expose] public section
 
 /-! The exact action of the original Suzuki torus parameter. Its first
 unipotent coordinate is multiplied by the inverse original parameter;
 this retains a primitive unit without replacing the field chart. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -19,7 +24,7 @@ theorem original_torus_conjugation (m : ℕ) (c : (Field m)ˣ) (a b : Field m) :
     intro he
     apply hc
     apply (inverseTheta m).injective
-    simpa only [map_zero] using he
+    simpa only [map_zero] using! he
   let d : (Field m)ˣ := Units.mk0 (torusParameter m (c : Field m)) (mul_ne_zero hc hp)
   have hd : normalizedTorusElement m d=torusElement m c := by
     apply Units.ext

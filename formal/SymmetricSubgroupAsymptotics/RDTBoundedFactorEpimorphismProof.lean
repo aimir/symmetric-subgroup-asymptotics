@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.ProductProjectedEpimorphismUniform
 with its arbitrary normal target subgroup and original projection kernel.
 The proof gives constants depending only on the factor-order bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical BigOperators
 
@@ -47,6 +50,6 @@ theorem rdtTheorem46BinaryInput_proved : RDTTheorem46BinaryInput := by
         (Nat.card (Subgroup.centralizer (F : Set Q)) : ℝ) ^ genRank G *
         (Nat.card (⁅F, (⊤ : Subgroup Q)⁆ : Subgroup Q) : ℝ) ^ dN := by
     exact_mod_cast h
-  simpa only [Real.rpow_natCast] using hr
+  simpa only [Real.rpow_natCast] using! hr
 
 end SymmetricSubgroupAsymptotics.RDTBoundedFactorEpimorphismProof

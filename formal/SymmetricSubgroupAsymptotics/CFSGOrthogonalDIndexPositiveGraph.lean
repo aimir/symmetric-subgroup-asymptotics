@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveSpace
-import SymmetricSubgroupAsymptotics.CFSGMatrixShearUnits
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveSpace
+public import SymmetricSubgroupAsymptotics.CFSGMatrixShearUnits
+
+@[expose] public section
 
 /-! The intersection of the original positive space and its image by
 a literal lower shear is the image of the actual shear kernel. This

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGRegularUpperFlagRecovery
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGRegularUpperFlagRecovery
+
+@[expose] public section
 
 /-! A unitriangular subgroup containing one regular upper element has
 its complete coordinate flag intrinsically determined. Its full

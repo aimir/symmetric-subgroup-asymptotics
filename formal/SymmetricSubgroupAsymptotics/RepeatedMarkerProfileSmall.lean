@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.RepeatedMarkerAllocationWeights
-import SymmetricSubgroupAsymptotics.TernaryFullFactorSmall
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedMarkerAllocationWeights
+public import SymmetricSubgroupAsymptotics.TernaryFullFactorSmall
+
+@[expose] public section
 
 /-!
 # Exact empty and one-label marker multiplicity sums
@@ -11,6 +15,7 @@ weight is L3(g)/g!. No asymptotic or physical counting premise is used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 attribute [local instance] Fintype.ofFinite

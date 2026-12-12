@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierActualDecoratedProducer
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierActualDecoratedProducer
+
+@[expose] public section
 
 /-!
 # Uniform numerical retention for bounded carrier words
@@ -11,6 +15,7 @@ has to identify the word's half-degree with the original orbit half-size.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

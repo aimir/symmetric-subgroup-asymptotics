@@ -23,6 +23,7 @@ The sole remaining mathematical input is
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -278,7 +279,7 @@ theorem degreeThreeFourBlockBinary_directTopContribution_le
     (elementaryChart block P).quotientRepresentation
     (elementaryChart block P).originalKernelChart H D b
   have hp : (elementaryChart block P).p = 3 := by
-    simpa only [elementaryChart, localTranslationChart] using
+    simpa only [elementaryChart, localTranslationChart] using!
       (degreeThree_translation_prime_dim block P hr).1
   have hcap := degreeThree_translation_capacity_fourBlocks block P
     hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm hr hs
@@ -392,7 +393,7 @@ theorem degreeThreeFourBlockBinary_directAxis_joint_sum_le
     _ ≤ ∑ J : Subgroup (Equiv.Perm (Fin b)),
         T * (F * A.momentWeight J) :=
       Finset.sum_le_sum (fun J _ ↦ by
-        simpa only [T, F] using
+        simpa only [T, F] using!
           degreeThreeFourBlockBinary_directAxis_joint_le block P
             hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm
             hr hs hcomponent D A J)
@@ -402,7 +403,7 @@ theorem degreeThreeFourBlockBinary_directAxis_joint_sum_le
     _ ≤ T * (F * (subgroupCount (b + A.prefixDegree) : ℝ)) := by
       apply mul_le_mul_of_nonneg_left
       · apply mul_le_mul_of_nonneg_left
-        · simpa only [pow_one, one_mul] using A.moment_le b 1
+        · simpa only [pow_one, one_mul] using! A.moment_le b 1
         · unfold F fusionLocalFactor
           exact mul_nonneg A.liftConstant_nonneg (Real.rpow_nonneg (by norm_num) _)
       · dsimp [T]
@@ -530,7 +531,7 @@ noncomputable def DegreeThreeFourBlockBinaryJointBound.toSummedSource
         unfold fusionCompleteSourceSum completeQuotientWeight
           completeQuotientCount
         rw [Nat.cast_sum]
-        exact Finset.sum_le_sum (fun N _ ↦
+        convert Finset.sum_le_sum (s := Finset.univ) (fun N _ =>
           fusionSurvivingEpiCount_le_groupEpimorphism_card
             (preE7NonPairAction w U) source N J)
       _ ≤ ∑ J : Subgroup (Equiv.Perm (Fin b)),

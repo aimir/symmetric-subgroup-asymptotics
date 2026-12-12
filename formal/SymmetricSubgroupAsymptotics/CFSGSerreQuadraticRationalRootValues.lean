@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalWeyl
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalWeyl
+
+@[expose] public section
 
 /-! The actual rational value and cube of a canonical integral
 quadratic root unit, exposing the half-square only over the rationals. -/

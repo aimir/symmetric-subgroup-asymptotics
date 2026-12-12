@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootPlaneImage
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveSpace
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexAlternatingPlane
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootPlaneImage
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveSpace
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexAlternatingPlane
+
+@[expose] public section
 
 /-! Every original root-plane label is an actual two-dimensional
 totally Q-singular subspace, including characteristic two. This proves
 admissibility of the original labels, not transitivity onto all polar
 two-planes or a projective/building automorphism classification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -25,10 +30,10 @@ theorem standardPlaneMap_injective (s : ℕ) : Function.Injective (standardPlane
   apply Prod.ext
   · have h := congrFun he (Sum.inl 0)
     simpa [standardPlaneMap, planeMap, firstVector, secondVector, Pi.single_apply,
-      zero_ne_second, Ne.symm (zero_ne_second s)] using h
+      zero_ne_second, Ne.symm (zero_ne_second s)] using! h
   · have h := congrFun he (Sum.inl (secondIndex s))
     simpa [standardPlaneMap, planeMap, firstVector, secondVector, Pi.single_apply,
-      zero_ne_second, Ne.symm (zero_ne_second s)] using h
+      zero_ne_second, Ne.symm (zero_ne_second s)] using! h
 
 theorem standardPlaneMap_range (s : ℕ) :
     (standardPlaneMap K s).range = standardRootPlane K s := by
@@ -43,7 +48,7 @@ theorem standardPlaneMap_range (s : ℕ) :
 
 theorem standardRootPlane_finrank (s : ℕ) : Module.finrank K (standardRootPlane K s) = 2 := by
   rw [← standardPlaneMap_range]
-  simpa using LinearMap.finrank_range_of_inj (f := standardPlaneMap K s)
+  simpa using! LinearMap.finrank_range_of_inj (f := standardPlaneMap K s)
     (standardPlaneMap_injective K s)
 
 theorem standardRootPlane_le_positive (s : ℕ) :

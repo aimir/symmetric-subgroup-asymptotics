@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphisms
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphisms
+
+@[expose] public section
 
 /-! A literal finite-field embedding commutes with every arithmetic
 Frobenius power. This extends automorphisms without replacing either
 field by a different model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphisms

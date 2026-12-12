@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.CFSGOrthogonalBCoordinateFlip
 /-! A literal product of the actual coordinate flips, without membership
 or longest-Weyl hypotheses. Every firstFlips retains its exact original action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -32,7 +35,7 @@ theorem flip_spatial (r : ℕ) (j : Fin (r+1)) (b : Fin (r+1) ⊕ Fin (r+1)) :
 theorem flip_middle (r : ℕ) (j : Fin (r+1)) :
     ((flip K r j).val : Mat K (r+1)) *ᵥ Pi.single (middle (r+1)) 1 =
       -Pi.single (middle (r+1)) 1 := by
-  simpa [pos, neg, middle, Equiv.swap_apply_def] using flip_basis K r j (middle (r+1))
+  simpa [pos, neg, middle, Equiv.swap_apply_def] using! flip_basis K r j (middle (r+1))
 
 def firstFlips (r : ℕ) : (k : ℕ) → k≤r+1 → elementaryRootGroup K (r+1)
   | 0,_ => 1
@@ -79,7 +82,7 @@ def opposition (r : ℕ) : elementaryRootGroup K (r+1) := firstFlips K r (r+1) l
 theorem opposition_spatial (r : ℕ) (b : Fin (r+1) ⊕ Fin (r+1)) :
     ((opposition K r).val : Mat K (r+1)) *ᵥ Pi.single (Sum.inl b) 1 =
       -Pi.single (Sum.inl b.swap) 1 := by
-  simpa [opposition, (spatialCoordinate b).isLt] using prefix_spatial K r (r+1) le_rfl b
+  simpa [opposition, (spatialCoordinate b).isLt] using! prefix_spatial K r (r+1) le_rfl b
 
 theorem opposition_middle (r : ℕ) :
     ((opposition K r).val : Mat K (r+1)) *ᵥ Pi.single (middle (r+1)) 1 =

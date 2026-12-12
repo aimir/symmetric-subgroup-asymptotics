@@ -40,7 +40,7 @@ theorem order_budgets
   rw [GeneralFourTwoMatrixEncoding.ambient_card] at hh
   have hb : Nat.card (P.complement x) ≤ 2^15 := hh.trans (by norm_num)
   have hg : Nat.card (preE7NonPairAction 16 U)=16*Nat.card (P.complement x) := by
-    simpa only [P.card_eq x,Nat.card_fin] using (P.isComplement'_complement x).card_mul.symm
+    simpa only [P.card_eq x,Nat.card_fin] using! (P.isComplement'_complement x).card_mul.symm
   exact ⟨by rw [hg]; exact (Nat.mul_le_mul_left 16 hb).trans (by norm_num),hb⟩
 
 include P in

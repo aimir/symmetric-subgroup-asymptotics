@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryPairPrefixChart
-import SymmetricSubgroupAsymptotics.RepresentationFixedDisplacement
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairPrefixChart
+public import SymmetricSubgroupAsymptotics.RepresentationFixedDisplacement
+
+@[expose] public section
 
 /-! Quotienting a literal original extension by a fixed central subspace.
 The extension need not split, and its acting quotient need not have a
 faithful permutation action. Both kernel charts retain the original maps. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.OriginalCentralCutExtension

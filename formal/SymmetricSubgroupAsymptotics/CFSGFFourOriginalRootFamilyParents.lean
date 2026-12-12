@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalRootFamilyProfile
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalHeightFivePaths
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalHeightThreeRaising
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalRootFamilyProfile
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalHeightFivePaths
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalHeightThreeRaising
+
+@[expose] public section
 
 /-! All twenty genuine nonsimple parent paths for the whole-family
 source certificate. Seventeen are literal appended unit steps; the

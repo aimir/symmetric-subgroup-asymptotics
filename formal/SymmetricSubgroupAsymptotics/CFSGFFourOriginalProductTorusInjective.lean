@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalProductTorus
-import SymmetricSubgroupAsymptotics.CFSGFFourRelativeScalarInjective
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalProductTorus
+public import SymmetricSubgroupAsymptotics.CFSGFFourRelativeScalarInjective
+
+@[expose] public section
 
 /-! Literal parameter and product-torus coordinate injectivity in the
 original characteristic-two F4 Model. The integral inverse of the actual
 relative Cartan scalar map recovers all four torus coordinates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -36,7 +41,7 @@ theorem modelRoot_parameter_injective (neg : Bool) (i : Fin 4) :
   simp only [rawHom_root,CFSGFFourE6FixedGeneratedGroup.folded_root_eq_orbitParameter] at h
   have hraw : rawOrbitHom K (RingEquiv.refl K) neg i (Multiplicative.ofAdd a)=
       rawOrbitHom K (RingEquiv.refl K) neg i (Multiplicative.ofAdd b) := by
-    simpa only [rawOrbit_id] using h
+    simpa only [rawOrbit_id] using! h
   exact congrArg Multiplicative.toAdd (rawOrbit_injective K neg i hraw)
 
 theorem modelProductTorusHom_injective : Function.Injective (modelProductTorusHom K) := by
@@ -48,6 +53,6 @@ theorem modelProductTorusHom_injective : Function.Injective (modelProductTorusHo
   rw [he] at hx
   have h := modelRoot_parameter_injective K false i (hx.symm.trans hy)
   apply Units.ext
-  simpa only [Bool.false_eq_true,if_false,one_mul] using h
+  simpa only [Bool.false_eq_true,if_false,one_mul] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGFFourOriginalProductTorusInjective

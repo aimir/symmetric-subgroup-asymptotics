@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.FiniteFieldFunctionalLift
-import SymmetricSubgroupAsymptotics.InvariantAnnihilatorOrbitIndex
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteFieldFunctionalLift
+public import SymmetricSubgroupAsymptotics.InvariantAnnihilatorOrbitIndex
+
+@[expose] public section
 
 /-! A fixed nonzero base-field functional transfers the actual entire
 contragredient orbit of a larger-field linear functional. The original
 annihilator need only be linear over the base field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -32,7 +37,7 @@ theorem functionalMap_injective (f : Module.Dual F K) (hf : f ≠ 0) :
   intro t
   have ht := congrArg (fun φ : Module.Dual F V => φ (t • v)) h
   change f (L v * t) = f (M v * t)
-  simpa only [functionalMap_apply, map_smul, smul_eq_mul, mul_comm] using ht
+  simpa only [functionalMap_apply, map_smul, smul_eq_mul, mul_comm] using! ht
 
 theorem functionalMap_surjective [Module.Finite F K] [Module.Finite K V]
     (f : Module.Dual F K) (hf : f ≠ 0) :

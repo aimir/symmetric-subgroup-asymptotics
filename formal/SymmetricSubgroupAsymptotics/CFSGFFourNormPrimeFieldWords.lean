@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourNormCertificateAction
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalFoldedEquivalence
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourNormCertificateAction
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalFoldedEquivalence
+
+@[expose] public section
 
 /-! Constant-parameter signed root words in the genuine original norm26
 representation. Sparse evaluation commutes with every coefficient-ring map;
 no finite action table, full word matrix, or group recognition is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGFFourNormPrimeFieldWords
 open CFSGFFourNormCertificateAction CFSGFFourNormCertificateSparseAction

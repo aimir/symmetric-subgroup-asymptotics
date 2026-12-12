@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGUpperUnitriangularPGroup
-import SymmetricSubgroupAsymptotics.CFSGUpperTriangularPSubgroups
-import SymmetricSubgroupAsymptotics.CFSGSylowNormalizerMaximality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUpperUnitriangularPGroup
+public import SymmetricSubgroupAsymptotics.CFSGUpperTriangularPSubgroups
+public import SymmetricSubgroupAsymptotics.CFSGSylowNormalizerMaximality
+
+@[expose] public section
 
 /-! Exact assembly of the actual unitriangular Sylow subgroup from its
 literal Borel normalizer containment. The containment is an explicit
 structural lemma parameter here, not a classification or order premise;
 concrete family adapters must install its proved matrix theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGUpperUnitriangular

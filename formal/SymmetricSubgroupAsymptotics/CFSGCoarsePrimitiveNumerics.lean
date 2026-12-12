@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.Data.Nat.Factorial.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-! Elementary degree estimates for the actual full-socle bounds.
 No primitive classification or simple-group theorem is assumed here. -/

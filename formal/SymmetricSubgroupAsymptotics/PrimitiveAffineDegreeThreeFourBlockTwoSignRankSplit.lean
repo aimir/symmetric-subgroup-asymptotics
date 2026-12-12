@@ -13,6 +13,7 @@ the literal block-top action through those labels.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -118,7 +119,7 @@ theorem degreeThreeFourBlockTranslationScalar_eq_iff_sign
           signScalar (Multiplicative.ofAdd (C.frame.bits k j)) := by
       have := congrArg (degreeThreeScalarFieldEquiv block P hr) hk
       simpa only [degreeThreeFourBlockTranslationScalar,
-        RingEquiv.apply_symm_apply, C] using this
+        RingEquiv.apply_symm_apply, C] using! this
     exact congrArg Multiplicative.toAdd
       (signScalar_injective hsign)
   · intro h
@@ -127,7 +128,7 @@ theorem degreeThreeFourBlockTranslationScalar_eq_iff_sign
     have hk := congrFun hfun k
     have hk' : C.frame.bits k i = C.frame.bits k j := by
       simpa only [BinaryPairFrame.fourCoordinateSign,
-        BinaryPairFrame.fourCoordinateSignFunction, C] using hk
+        BinaryPairFrame.fourCoordinateSignFunction, C] using! hk
     exact congrArg (degreeThreeScalarFieldEquiv block P hr).symm
       (congrArg (fun z : ZMod 2 ↦ signScalar (Multiplicative.ofAdd z)) hk')
 
@@ -224,7 +225,7 @@ theorem degreeThreeFourBlockTranslationScalarLabel_card_two
     _ = 2 := by
       simpa only [degreeThreeFourBlockSignedIsotypeProfile,
         BinaryPairFrame.fourCoordinateSignedIsotypeProfile,
-        DegreeThreeFourBlockSignedIsotypeProfile.isotypeCount] using htwo
+        DegreeThreeFourBlockSignedIsotypeProfile.isotypeCount] using! htwo
 
 attribute [local instance] Fintype.ofFinite
 
@@ -246,7 +247,7 @@ theorem degreeThreeFourBlockTranslationScalarLabel_fibre_card_two
   have htwo' : Nat.card (BinaryPairFrame.FourCoordinateSign C.frame) = 2 := by
     simpa only [degreeThreeFourBlockSignedIsotypeProfile,
       BinaryPairFrame.fourCoordinateSignedIsotypeProfile,
-      DegreeThreeFourBlockSignedIsotypeProfile.isotypeCount, C] using htwo
+      DegreeThreeFourBlockSignedIsotypeProfile.isotypeCount, C] using! htwo
   calc
     Fintype.card (Coordinate
         (degreeThreeFourBlockTranslationScalar block P hr hs hcomponent) a) =
@@ -353,7 +354,7 @@ theorem degreeThreeFourBlockReindexedAction_zero_iff
     block P hr hs hcomponent q (idx.symm i)
   have htop' : C.frame.top (C.sourceEquiv q) i =
       idx ((ambientEmbedding block a).right • idx.symm i) := by
-    simpa only [q, C, idx, idx.apply_symm_apply] using htop
+    simpa only [q, C, idx, idx.apply_symm_apply] using! htop
   have hv : v.1 (idx.symm i) = x.1 i := by
     have h := degreeThreeFourBlockReindexedTranslationEquiv_apply
       block P hs v i
@@ -371,7 +372,7 @@ theorem degreeThreeFourBlockReindexedAction_zero_iff
     rw [degreeThreeFourBlockReindexedActionEquiv_apply,
       degreeThreeFourBlockReindexedTranslationEquiv_apply,
       idx.symm_apply_apply]
-    simpa only [q, L] using htransport
+    simpa only [q, L] using! htransport
   rw [hcoordinate, hv]
   constructor
   · intro hzero
@@ -379,7 +380,7 @@ theorem degreeThreeFourBlockReindexedAction_zero_iff
       (localMap block P
         ((ambientEmbedding block a).left
           ((ambientEmbedding block a).right • idx.symm i)))).injective
-    simpa only [map_zero] using hzero
+    simpa only [map_zero] using! hzero
   · intro hzero
     rw [hzero, map_zero]
 
@@ -511,7 +512,7 @@ theorem degreeThreeFourBlockTwoSign_translation_finrank_eq_two_or_four
         have h := degreeThreeFourBlockTranslationScalarLabel_fibre_card_two
           block P hr hs hcomponent htwo a
         rw [Fintype.card_eq_nat_card] at h
-        simpa only [scalar] using h)
+        simpa only [scalar] using! h)
       (degreeThreeFourBlockTwoSign_scalarized_components_equidimensional
         block P hr hs hcomponent e)
   have hreindex :=

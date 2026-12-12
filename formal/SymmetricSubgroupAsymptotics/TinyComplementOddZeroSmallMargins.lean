@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.TinyComplementOddSmallDimensionMargins
+module
+
+public import SymmetricSubgroupAsymptotics.TinyComplementOddSmallDimensionMargins
+
+@[expose] public section
 
 /-! Uniform zero-matching margins for the remaining small odd primary.
 For a nonpure top the actual complementary factor is at least two, so
 the ceiling rounding costs at most half a primary unit. This is retained
 in the dimension-one/two estimates instead of a free full unit. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TinyComplementOddZeroSmallMargins
 

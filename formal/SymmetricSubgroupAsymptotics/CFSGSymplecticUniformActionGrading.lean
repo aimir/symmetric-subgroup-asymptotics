@@ -5,6 +5,7 @@ actual diagonal grading and Jacobi. No sparse coefficient table oracle. -/
 set_option autoImplicit false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticUniformActionGrading
+attribute [local instance 100] LieRing.ofAssociativeRing
 open CFSGSymplecticSerreMatrices CFSGSymplecticOriginalRootCandidates
 open CFSGSymplecticUniformRootCoordinates CFSGSymplecticUniformRootGrading
 variable (r : ℕ)

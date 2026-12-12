@@ -8,7 +8,9 @@ public import SymmetricSubgroupAsymptotics.External.Clifford.SubrepresentationLa
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-/- Port of the Apache-2.0 Qiuzhen-CFSG/CFSG source at
+/- Root-level names here end in `_ssa`: the pinned AxiomMath/CFSG revision ships the same source
+(namespace `CFSG.Theory.Representation`), and identical root names clash when both are imported.
+Port of the Apache-2.0 Qiuzhen-CFSG/CFSG source at
 96b2a02085dc678f3e0a97b334c31ada599c55fd (Theory/Representation/RepMap.lean).
 Local changes provide compatibility with the pinned Lean 4.30 toolchain. -/
 
@@ -196,22 +198,22 @@ public theorem comp_assoc
     (f.comp g).comp h = f.comp (g.comp h) :=
   rfl
 
-public lemma _root_.Function.Surjective.injective_RepMapComp_right (hg : Surjective g) :
+public lemma _root_.Function.Surjective.injective_RepMapComp_right_ssa (hg : Surjective g) :
     Injective fun f : ρ₂ →ₗ ρ₃ ↦ f.comp g :=
   fun _ _ h ↦ ext <| hg.forall.2 (RepMap.ext_iff.1 h)
 
 @[simp]
 public theorem cancel_right (hg : Surjective g) : f.comp g = f'.comp g ↔ f = f' :=
-  hg.injective_RepMapComp_right.eq_iff
+  hg.injective_RepMapComp_right_ssa.eq_iff
 
-public lemma _root_.Function.Injective.injective_RepMapComp_left (hf : Injective f) :
+public lemma _root_.Function.Injective.injective_RepMapComp_left_ssa (hf : Injective f) :
     Injective fun g : ρ₁ →ₗ ρ₂ ↦ f.comp g :=
   fun g₁ g₂ (h : f.comp g₁ = f.comp g₂) ↦ ext fun x ↦ hf <| by rw [← comp_apply, h, comp_apply]
 
 
 @[simp]
 public theorem cancel_left (hf : Injective f) : f.comp g = f.comp g' ↔ g = g' :=
-  hf.injective_RepMapComp_left.eq_iff
+  hf.injective_RepMapComp_left_ssa.eq_iff
 
 variable {F G V W : Type*} [CommRing F] [Monoid G] [AddCommMonoid V] [AddCommMonoid W]
   [Module F V] [Module F W] (ρ : Representation F G V) (σ : Representation F G W)
@@ -385,13 +387,13 @@ public def range : Subrepresentation σ := {
 variable {F G V W : Type*} [Field F] [Monoid G] [AddCommGroup V] [AddCommGroup W]
   [Module F V] [Module F W] {ρ : Representation F G V} {σ : Representation F G W}
 
-public theorem _root_.Representation.eq_bot_iff {p : Subrepresentation ρ} :
+public theorem _root_.Representation.eq_bot_iff_ssa {p : Subrepresentation ρ} :
     p = ⊥ ↔ ∀ x ∈ p, x = 0 := by
   have : p.toSubmodule = ⊥ ↔ p = ⊥ := (StrictMono.apply_eq_bot_iff fun ⦃a b⦄ a_1 ↦ a_1)
   rw [← this, Submodule.eq_bot_iff]
   rfl
 
-public theorem _root_.Representation.eq_top_iff' {p : Subrepresentation ρ} :
+public theorem _root_.Representation.eq_top_iff_ssa' {p : Subrepresentation ρ} :
     p = ⊤ ↔ ∀ x, x ∈ p := by
   have : p.toSubmodule = ⊤ ↔ p = ⊤ := (StrictMono.apply_eq_top_iff fun ⦃a b⦄ a_1 ↦ a_1)
   rw [← this, Submodule.eq_top_iff']
@@ -412,14 +414,14 @@ public theorem irreducible_of_inj {f : ρ →ₗ σ} [Nontrivial V] [inst : IsIr
   }
   refine fun _ ↦ ⟨b, ?_, ?_⟩
   · contrapose ha1
-    rw [not_lt_top_iff, Representation.eq_top_iff'] at ha1 ⊢
+    rw [not_lt_top_iff, Representation.eq_top_iff_ssa'] at ha1 ⊢
     intro v
     have : f v ∈ Submodule.map f.toLinearMap a.toSubmodule := ha1 (f v)
     obtain ⟨x, hx1, hx2⟩ := Submodule.mem_map.mp this
     rw [← h hx2]
     exact hx1
   · contrapose ha2
-    rw [Representation.eq_bot_iff] at ⊢ ha2
+    rw [Representation.eq_bot_iff_ssa] at ⊢ ha2
     exact fun v hv ↦ h (RepMap.map_zero f ▸ ha2 (f v) (Submodule.mem_map_of_mem hv))
 
 end RepMap

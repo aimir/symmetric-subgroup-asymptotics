@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.BinaryRegularEightNaturalRegistryCharts
 the already checked K30 and the SAME checked axis22. Small coordinates
 replace a whole ambient module/normal enumeration. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1000000
@@ -42,10 +45,10 @@ theorem central_coordinate_capacity :
       ∀ t : H, rho t v - v ∈ chart22.space} ≤ 8 :=
     BinaryCoordinateFixedTopCardBounds.fixed_card_le_coordinate_count
       rho chart30 chart22 generators 8 (by
-        simpa only [Nat.card_eq_fintype_card] using fixed_count)
+        simpa only [Nat.card_eq_fintype_card] using! fixed_count)
   have ht0 := BinaryCoordinateFixedTopCardBounds.top_card_le rho chart30 chart22
     rowEquiv centralGenerators 2 (by
-      simpa only [Nat.card_eq_fintype_card] using central_top_count)
+      simpa only [Nat.card_eq_fintype_card] using! central_top_count)
   let f : {t : H // t ∈ Subgroup.center H ∧
       ∀ v, v ∈ chart30.space → rho t v - v ∈ chart22.space} →
     {t : H // centralGenerators t ∧
@@ -69,13 +72,13 @@ theorem coordinate_capacity :
       ∀ t : H, rho t v - v ∈ chart22.space} ≤ 8 :=
     BinaryCoordinateFixedTopCardBounds.fixed_card_le_coordinate_count
       rho chart30 chart22 generators 8 (by
-        simpa only [Nat.card_eq_fintype_card] using fixed_count)
+        simpa only [Nat.card_eq_fintype_card] using! fixed_count)
   have ht : Nat.card {t : H // ∀ v, v ∈ chart30.space →
       rho t v - v ∈ chart22.space} ≤ 16 := by
-    simpa only [true_and] using
+    simpa only [true_and] using!
       BinaryCoordinateFixedTopCardBounds.top_card_le rho chart30 chart22
         rowEquiv (fun _ => True) 16 (by
-          simpa only [Nat.card_eq_fintype_card, true_and] using top_count)
+          simpa only [Nat.card_eq_fintype_card, true_and] using! top_count)
   exact (Nat.mul_le_mul hf ht).trans (by rw [chart22.card]; decide)
 
 end SymmetricSubgroupAsymptotics.BinaryEightTop29K30Axis22Pilot

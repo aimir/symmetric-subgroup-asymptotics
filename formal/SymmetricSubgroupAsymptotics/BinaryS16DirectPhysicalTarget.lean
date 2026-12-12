@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.BinaryS16DirectFixedSupportClosure
-import SymmetricSubgroupAsymptotics.BinaryCarrierOriginalLabelWordTarget
-import SymmetricSubgroupAsymptotics.BinaryS16CanonicalMixedBlockTable
-import SymmetricSubgroupAsymptotics.BinaryS16FusionNaturalPointChart
-import SymmetricSubgroupAsymptotics.BinaryS16JointCertifiedWord
-import SymmetricSubgroupAsymptotics.BinaryCarrierFusionEmbeddingFormula
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryS16DirectFixedSupportClosure
+public import SymmetricSubgroupAsymptotics.BinaryCarrierOriginalLabelWordTarget
+public import SymmetricSubgroupAsymptotics.BinaryS16CanonicalMixedBlockTable
+public import SymmetricSubgroupAsymptotics.BinaryS16FusionNaturalPointChart
+public import SymmetricSubgroupAsymptotics.BinaryS16JointCertifiedWord
+public import SymmetricSubgroupAsymptotics.BinaryCarrierFusionEmbeddingFormula
+
+@[expose] public section
 
 /-!
 # The direct physical target on one fixed-support fibre
@@ -16,6 +20,7 @@ relabelling of unchanged critical or cyclic-four blocks occurs here.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 noncomputable section
 open scoped Classical

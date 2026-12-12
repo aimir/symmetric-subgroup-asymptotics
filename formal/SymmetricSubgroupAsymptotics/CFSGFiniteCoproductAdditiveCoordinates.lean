@@ -1,10 +1,15 @@
-import Mathlib.GroupTheory.NoncommPiCoprod
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+module
+
+public import Mathlib.GroupTheory.NoncommPiCoprod
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+
+@[expose] public section
 
 /-! Read additive coordinates of a finite coproduct from its literal
 single-coordinate factors. The abstract group boundary avoids expanding
 concrete matrix and quotient implementations during this calculation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFiniteCoproductAdditiveCoordinates

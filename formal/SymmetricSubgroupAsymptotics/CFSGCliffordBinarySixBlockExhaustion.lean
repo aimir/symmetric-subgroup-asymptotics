@@ -6,6 +6,8 @@ dimension six. All proper block counts come from the canonical Clifford
 decomposition and spend at most eleven prime-factor units. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra
 

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.AdditiveNonzeroOrbitIndex
-import SymmetricSubgroupAsymptotics.CFSGSymplecticNaturalVectorOrbit
+module
+
+public import SymmetricSubgroupAsymptotics.AdditiveNonzeroOrbitIndex
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticNaturalVectorOrbit
+
+@[expose] public section
 
 /-! The literal elementary symplectic matrices act transitively on
 nonzero natural vectors. Their actual action bounds the index of any
 subgroup preserving a nonzero additive subgroup; no full-field
 linearity or larger symplectic-group recognition is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -59,6 +64,6 @@ theorem card_le_additive_subgroup_card_mul_index [Finite K]
     exists_map_nonzero K r hr x y hx hy
   have h := AdditiveNonzeroOrbitIndex.card_le_subgroup_card_mul_index
     hz ht L W hW v hvW hv
-  simpa only [Nat.card_fun, Nat.card_sum, Nat.card_fin, ← two_mul] using h
+  simpa only [Nat.card_fun, Nat.card_sum, Nat.card_fin, ← two_mul] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticAdditiveOrbitIndex

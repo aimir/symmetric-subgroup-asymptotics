@@ -45,7 +45,7 @@ theorem card18 : Nat.card R18=120 := by
 theorem card19 : Nat.card R19=60 := by
   calc
     _=Nat.card (alternatingGroup (Fin 5)) := Nat.card_congr complementEquiv19.symm.toEquiv
-    _=60 := by simpa only [Nat.card_fin] using (nat_card_alternatingGroup (α := Fin 5))
+    _=60 := by simpa only [Nat.card_fin] using! (nat_card_alternatingGroup (α := Fin 5))
 
 theorem chief18 (s : ActualChiefSeries R18) : actualChiefSeriesAbelianLength s ≤ 1 :=
   symmetric_equiv_chief_bound 5 (by decide) complementEquiv18.symm s

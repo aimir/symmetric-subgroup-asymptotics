@@ -4,6 +4,9 @@ import Mathlib.Data.Fintype.BigOperators
 equivalence is structural; individual finite fibre counts can then be
 checked separately without evaluating one large subtype enumeration. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 namespace SymmetricSubgroupAsymptotics
 open scoped BigOperators
 

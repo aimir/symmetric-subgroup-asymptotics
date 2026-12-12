@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineNormalAxisReduction
-import SymmetricSubgroupAsymptotics.FusionEpimorphismLifts
-import SymmetricSubgroupAsymptotics.BinaryPairRepresentation
-import SymmetricSubgroupAsymptotics.PermutationPrimeGroupRank
-import Mathlib.RingTheory.LittleWedderburn
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineNormalAxisReduction
+public import SymmetricSubgroupAsymptotics.FusionEpimorphismLifts
+public import SymmetricSubgroupAsymptotics.BinaryPairRepresentation
+public import SymmetricSubgroupAsymptotics.PermutationPrimeGroupRank
+public import Mathlib.RingTheory.LittleWedderburn
+
+@[expose] public section
 
 /-!
 # The original bottom fibre of a primitive affine group
@@ -125,7 +129,7 @@ theorem representationActionEndRepresentation_ker
     intro x
     have hx := LinearMap.congr_fun (MonoidHom.mem_ker.mp hg) x
     simpa [representationActionEndRepresentation,
-      representationActionEndLinearMap] using hx
+      representationActionEndLinearMap] using! hx
   · intro hg
     apply MonoidHom.mem_ker.mpr
     apply LinearMap.ext
@@ -134,7 +138,7 @@ theorem representationActionEndRepresentation_ker
       have hmap : sigma g = 1 := MonoidHom.mem_ker.mp hg
       exact DFunLike.congr_fun hmap x
     simpa [representationActionEndRepresentation,
-      representationActionEndLinearMap] using hx
+      representationActionEndLinearMap] using! hx
 
 /-- A faithful irreducible representation of a noncommutative finite group
 has Schur rank at least two.  Rank one would identify its endomorphism ring
@@ -162,12 +166,12 @@ theorem two_le_schurRank_of_irreducible_faithful_noncommutative
   let d := Module.finrank E sigma.asModule
   have htower : Module.finrank k sigma.asModule =
       Module.finrank k E * d := by
-    simpa [E, d] using
+    simpa [E, d] using!
       (schur_simple_finrank_tower
         (k := k) (R := k[B]) (X := sigma.asModule))
   have hApos : 0 < Module.finrank k sigma.asModule := Module.finrank_pos
   have hprod : 0 < Module.finrank k E * d := by
-    simpa [htower] using hApos
+    simpa [htower] using! hApos
   have hEpos : 0 < Module.finrank k E :=
     pos_of_mul_pos_left hprod (Nat.zero_le d)
   have hdpos : 0 < d := pos_of_mul_pos_right hprod (Nat.zero_le _)
@@ -180,11 +184,11 @@ theorem two_le_schurRank_of_irreducible_faithful_noncommutative
   by_contra htwo
   have hdlt : d < 2 := by
     apply Nat.lt_of_not_ge
-    simpa [d] using htwo
+    simpa [d] using! htwo
   have hd1 : d = 1 := by omega
   have hEndFinrank : Module.finrank E (Module.End E sigma.asModule) = 1 := by
     rw [Module.finrank_linearMap, show Module.finrank E sigma.asModule = 1 by
-      simpa [d] using hd1]
+      simpa [d] using! hd1]
   let eEnd : E ≃+* Module.End E sigma.asModule :=
     RingEquiv.ofBijective (algebraMap E (Module.End E sigma.asModule))
       (Module.Free.bijective_algebraMap_of_finrank_eq_one
@@ -265,12 +269,12 @@ theorem representationSchurCapacity_le_half_of_irreducible_faithful_noncommutati
       exact Module.finrank_pos
     have hdenpos : (0 : ℝ) < f * d := by exact_mod_cast hprodNat
     rw [Nat.cast_mul]
-    apply (div_le_iff₀ (by simpa [f, d] using hdenpos)).mpr
+    apply (div_le_iff₀ (by simpa [f, d] using! hdenpos)).mpr
     have hfd' : (f : ℝ) * 2 ≤ f * d := by
       exact_mod_cast (show f * 2 ≤ f * d by
-        exact Nat.mul_le_mul_left f (by simpa [d] using hd2))
+        exact Nat.mul_le_mul_left f (by simpa [d] using! hd2))
     have hfd : (2 : ℝ) * f ≤ f * d := by nlinarith
-    simpa [f, d] using (show (f : ℝ) ≤ (1 / 2 : ℝ) * (f * d) by
+    simpa [f, d] using! (show (f : ℝ) ≤ (1 / 2 : ℝ) * (f * d) by
       nlinarith)
 
 /-- A finite-dimensional simple target has Schur capacity at most one.
@@ -322,7 +326,7 @@ theorem schurCapacity_le_one_of_simple
     have hApos : (0 : ℝ) < Module.finrank k A := by
       exact_mod_cast Module.finrank_pos (R := k) (M := A)
     apply (div_le_iff₀ hApos).mpr
-    simpa only [one_mul] using (show
+    simpa only [one_mul] using! (show
       (Module.finrank k (Module.End R A) : ℝ) ≤ Module.finrank k A by
         exact_mod_cast hEnd)
 
@@ -434,8 +438,7 @@ theorem complementRepresentation_apply
       (P.complementAction x) C.equiv.toMonoidHom C.equiv.surjective
       (P.complementAction_preserves_equiv_ker hprimitive C x) h
       (C.equiv.symm (Multiplicative.ofAdd v))
-  convert he using 1
-  · simp
+  simpa using! he
 
 /-- The elementary translation chart, now regarded as the exact kernel of
 the canonical affine projection. -/
@@ -533,7 +536,7 @@ theorem complementRepresentation_irreducible
     refine ⟨MulAut.conjNormal q v, ?_, rfl⟩
     apply (P.mem_subrepresentationTranslationSubgroup hprimitive C x W _).mpr
     rw [← P.complementAction_projection hprimitive x q v]
-    simpa only [ofAdd_toAdd, C.equiv.symm_apply_apply] using hact
+    simpa only [ofAdd_toAdd, C.equiv.symm_apply_apply] using! hact
   have hKle : K ≤ P.V := Subgroup.map_subtype_le K₀
   have hK := P.minimal hprimitive K hKnormal hKle
   have hK₀ : K₀ = ⊥ ∨ K₀ = ⊤ := by
@@ -542,7 +545,7 @@ theorem complementRepresentation_irreducible
       exact (K₀.map_eq_bot_iff_of_injective P.V.subtype_injective).mp hbot
     · right
       apply Subgroup.map_injective P.V.subtype_injective
-      simpa only [K, ← MonoidHom.range_eq_map, Subgroup.range_subtype] using htop
+      simpa only [K, ← MonoidHom.range_eq_map, Subgroup.range_subtype] using! htop
   rcases hK₀ with hbot | htop
   · left
     apply Subrepresentation.toSubmodule_injective
@@ -553,7 +556,7 @@ theorem complementRepresentation_irreducible
       let v : P.V := C.equiv.symm (Multiplicative.ofAdd a)
       have hv : v ∈ K₀ :=
         (P.mem_subrepresentationTranslationSubgroup hprimitive C x W v).mpr (by
-          simpa [v] using ha)
+          simpa [v] using! ha)
       rw [hbot] at hv
       have hv1 : v = 1 := Subgroup.mem_bot.mp hv
       have ha0 : a = 0 := by
@@ -580,7 +583,7 @@ theorem complementRepresentation_irreducible
       have hv : v ∈ K₀ := by rw [htop]; exact Subgroup.mem_top v
       have hvW :=
         (P.mem_subrepresentationTranslationSubgroup hprimitive C x W v).mp hv
-      simpa [v] using hvW
+      simpa [v] using! hvW
 
 /-- The exact complement representation retains the faithful conjugation
 action of the literal point stabilizer. -/
@@ -599,7 +602,7 @@ theorem complementRepresentation_injective
   apply Multiplicative.toAdd.injective
   have hz := DFunLike.congr_fun hh (C.equiv v).toAdd
   rw [P.complementRepresentation_apply] at hz
-  simpa using hz
+  simpa using! hz
 
 /-- The primitive translation module has intrinsic Schur capacity at most
 one. -/
@@ -615,11 +618,11 @@ theorem complementRepresentation_schurCapacity_le_one
 
 /-- Nonsolubility in particular rules out commutativity. -/
 theorem noncommutative_of_not_isSolvable
-    {G : Type u} [Group G] (h : ¬ IsSolvable G) :
+    {G : Type u} [Group G] (h : ¬ Group.IsSolvable G) :
     ¬ IsMulCommutative G := by
   intro hcomm
   apply h
-  exact isSolvable_of_comm (fun a b => hcomm.is_comm.comm a b)
+  exact Group.isSolvable_of_comm (fun a b => hcomm.is_comm.comm a b)
 
 /-- A noncommutative affine complement has the strict Schur-capacity bound
 needed by the nonsoluble primitive-affine family. -/
@@ -668,7 +671,7 @@ theorem bottom_epimorphism_card_le_schur_one
   · exact_mod_cast (Fact.out : P.p.Prime).one_lt.le
   · have hb : 0 ≤ (b : ℝ) / P.p := by positivity
     have hc := P.complementRepresentation_schurCapacity_le_one hprimitive C x
-    simpa [M] using mul_le_mul_of_nonneg_right hc hb
+    simpa [M] using! mul_le_mul_of_nonneg_right hc hb
 
 /-- Strict bottom-fibre count for a noncommutative affine complement.  This
 is the original-source form used in the nonsoluble affine envelope. -/
@@ -702,7 +705,7 @@ theorem bottom_epimorphism_card_le_schur_half
   · have hb : 0 ≤ (b : ℝ) / P.p := by positivity
     have hc := P.complementRepresentation_schurCapacity_le_half
       hprimitive C x hnoncomm
-    simpa [M] using mul_le_mul_of_nonneg_right hc hb
+    simpa [M] using! mul_le_mul_of_nonneg_right hc hb
 
 end PrimitiveAffineProfile
 

@@ -11,6 +11,7 @@ the four polynomial-block projectors. Four larger original actions
 contain exactly that tuple at the identity point chart. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

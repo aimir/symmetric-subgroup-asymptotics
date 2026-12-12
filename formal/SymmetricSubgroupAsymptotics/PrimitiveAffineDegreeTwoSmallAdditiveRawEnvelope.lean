@@ -15,6 +15,7 @@ it introduces no catalogue or structural input.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -56,9 +57,11 @@ theorem completeQuotientWeight_le_rawEnvelope {b : ℕ}
   unfold completeQuotientWeight completeQuotientCount
   rw [Nat.cast_sum]
   calc
-    (∑ N : {N : Subgroup (preE7NonPairAction w i) // N.Normal},
+    _ = (∑ N : {N : Subgroup (preE7NonPairAction w i) // N.Normal},
         (Nat.card
-          (GroupEpimorphism J (preE7NonPairAction w i ⧸ N.1)) : ℝ)) ≤
+          (GroupEpimorphism J (preE7NonPairAction w i ⧸ N.1)) : ℝ)) := by
+      congr 1 <;> ext N <;> simp
+    _ ≤
         ∑ N : {N : Subgroup (preE7NonPairAction w i) // N.Normal},
           ((D.axis N).mainCoefficient *
               completeQuotientWeight (R := D.R) J +
@@ -66,7 +69,7 @@ theorem completeQuotientWeight_le_rawEnvelope {b : ℕ}
               (2 : ℝ) ^ (D.tailSlope * b)) := by
       apply Finset.sum_le_sum
       intro N _
-      simpa only [zero_mul, Real.rpow_zero, mul_one] using
+      simpa only [zero_mul, Real.rpow_zero, mul_one] using!
         ((D.axis N).envelope J)
     _ = D.rawMainCoefficient * completeQuotientWeight (R := D.R) J +
         D.rawTailCoefficient * (2 : ℝ) ^ (D.tailSlope * b) := by
@@ -91,7 +94,7 @@ noncomputable def quotientSummedEnvelope :
     have h := Finset.sum_le_sum (s := Finset.univ)
       (fun (J : Subgroup (Equiv.Perm (Fin b))) _ =>
         D.completeQuotientWeight_le_rawEnvelope J)
-    simpa only [zero_mul, Real.rpow_zero, mul_one, add_zero] using h
+    simpa only [zero_mul, Real.rpow_zero, mul_one, add_zero] using! h
 
 end PreE7SmallAdditiveData
 end Non2UnipotentPrefixFiniteMenu

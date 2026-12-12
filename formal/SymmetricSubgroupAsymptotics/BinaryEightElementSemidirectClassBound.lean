@@ -9,6 +9,7 @@ full case the subgroup is identified with its OWN projected semidirect
 product, whose action is genuinely irreducible or genuinely reducible.
 No ambient subgroup-class monotonicity or action census is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

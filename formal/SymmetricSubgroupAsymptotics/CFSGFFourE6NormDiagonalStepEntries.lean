@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormDiagonalPropagationPilot
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientStepEntries
-import Mathlib.LinearAlgebra.Matrix.IsDiag
-import Mathlib.Algebra.CharP.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormDiagonalPropagationPilot
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientStepEntries
+public import Mathlib.LinearAlgebra.Matrix.IsDiag
+public import Mathlib.Algebra.CharP.Basic
+
+@[expose] public section
 
 /-! The selected diagonal-propagation edges are literal entries of the
 actual positive E6 root units in characteristic two. Reification uses
@@ -57,13 +61,13 @@ theorem unit_step_entry (K:Type) [Field K] [CharP K 2]
     intro h
     apply hne
     have hraw:=congrArg eraseGeck h
-    simpa only [erase_actualIndex] using hraw
+    simpa only [erase_actualIndex] using! hraw
   have hroot (a b:Index):fieldRoot rawData K false i a b=(e6EZ i a b:K):=rfl
   have hsecond (a b:Index):fieldSecond rawData K false i a b=(e6SecondZ i a b:K):=rfl
   have hEc:(stepEntry i r s:K)=1 := by
-    simpa only [Int.cast_one] using cast_eq_of_mod_two K (stepEntry i r s) 1 (by simpa using hE)
+    simpa only [Int.cast_one] using! cast_eq_of_mod_two K (stepEntry i r s) 1 (by simpa using! hE)
   have hDc:(secondEntry i r s:K)=0 := by
-    simpa only [Int.cast_zero] using cast_eq_of_mod_two K (secondEntry i r s) 0 (by simpa using hD)
+    simpa only [Int.cast_zero] using! cast_eq_of_mod_two K (secondEntry i r s) 0 (by simpa using! hD)
   rw [canonicalRoot_val]
   simp only [one_smul,one_pow,Matrix.add_apply,hroot,hsecond,e6EZ_entry,e6SecondZ_entry,
     erase_actualIndex,Matrix.one_apply,if_neg hactual,hEc,hDc,zero_add,add_zero]
@@ -72,10 +76,10 @@ private theorem diagonal_eq_of_commuting_entry (K:Type) [Field K]
     (M X:Matrix Index Index K) (hdiag:M.IsDiag) (hcomm:M*X=X*M)
     (r s:Index) (hentry:X r s=1) : M r r=M s s := by
   have h:=congrArg (fun N:Matrix Index Index K=>N r s) hcomm
-  dsimp only at h
+  dsimp (config := {failIfUnchanged := false}) only at h
   rw [←hdiag.diagonal_diag,Matrix.diagonal_mul,Matrix.mul_diagonal] at h
   change M r r*X r s=X r s*M s s at h
-  simpa only [hentry,mul_one,one_mul] using h
+  simpa only [hentry,mul_one,one_mul] using! h
 
 theorem rawDiag_step_eq (K:Type) [Field K] [CharP K 2]
     (M:Matrix Index Index K) (hdiag:M.IsDiag)
@@ -85,22 +89,22 @@ theorem rawDiag_step_eq (K:Type) [Field K] [CharP K 2]
   obtain ⟨hne,hchild,hparent,hE,hD⟩:=steps_entries e he
   have hrow:rawNorm (row e)=2 := by
     cases h:e.reversed
-    · simpa [row,h] using hchild
-    · simpa [row,h] using hparent
+    · simpa [row,h] using! hchild
+    · simpa [row,h] using! hparent
   have hcol:rawNorm (col e)=2 := by
     cases h:e.reversed
-    · simpa [col,h] using hparent
-    · simpa [col,h] using hchild
+    · simpa [col,h] using! hparent
+    · simpa [col,h] using! hchild
   have hne':row e≠col e := by
     cases h:e.reversed
-    · simpa [row,col,h] using hne
-    · simpa [row,col,h] using Ne.symm hne
+    · simpa [row,col,h] using! hne
+    · simpa [row,col,h] using! Ne.symm hne
   have hentry:=unit_step_entry K e.node (row e) (col e) hrow hcol hne' hE hD
   have hvalues:=diagonal_eq_of_commuting_entry K M _ hdiag (hcomm e.node) _ _ hentry
   have hraw:rawDiag K M (row e)=rawDiag K M (col e) := by
-    simpa only [rawDiag,dif_pos hrow,dif_pos hcol] using hvalues
+    simpa only [rawDiag,dif_pos hrow,dif_pos hcol] using! hvalues
   cases h:e.reversed
-  · simpa [row,col,h] using hraw
-  · simpa [row,col,h] using hraw.symm
+  · simpa [row,col,h] using! hraw
+  · simpa [row,col,h] using! hraw.symm
 
 end SymmetricSubgroupAsymptotics.CFSGFFourE6NormDiagonalStepEntries

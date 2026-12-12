@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedTorusAction
-import Mathlib.Data.Finset.Card
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedTorusAction
+public import Mathlib.Data.Finset.Card
+
+@[expose] public section
 
 /-! Any torus unit different from 1 and -1 acts without nonidentity
 fixed points on the actual positive Ree subgroup. Such a unit exists
 for every simple-family parameter m at least one. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedTorusRegularity
@@ -19,7 +24,7 @@ private theorem alpha_square (m : ℕ) (x : Field m) (hx : x≠0)
   rw [alpha_twice, map_pow, h] at hh
   have hp : x^3*1=x^3*x := by
     calc
-      x^3*1 = (x^2)^2 := by simpa only [mul_one] using hh
+      x^3*1 = (x^2)^2 := by simpa only [mul_one] using! hh
       _ = x^3*x := by ring
   exact (mul_left_cancel₀ (pow_ne_zero 3 hx) hp).symm
 
@@ -27,7 +32,7 @@ private theorem alpha_fixed (m : ℕ) (x : Field m) (hx : x≠0)
     (h : alpha m x=x) : x=1 ∨ x=-1 := by
   have hh := congrArg (alpha m) h
   rw [alpha_twice, h] at hh
-  have hp : x*x^2=x*1 := by simpa only [←pow_succ',mul_one] using hh
+  have hp : x*x^2=x*1 := by simpa only [←pow_succ',mul_one] using! hh
   exact (sq_eq_one_iff).mp (mul_left_cancel₀ hx hp)
 
 theorem rootScale_zero_ne_one (m : ℕ) (t : (Field m)ˣ) (ht : t≠1) :
@@ -109,11 +114,11 @@ theorem exists_regular_unit (m : ℕ) (hm : 1≤m) :
     have hn : 2<Nat.card ((Field m)ˣ) := by
       rw [Nat.card_units,field_card]
       omega
-    simpa only [Nat.card_eq_fintype_card] using hn
+    simpa only [Nat.card_eq_fintype_card] using! hn
   have hs : ({1,-1} : Finset ((Field m)ˣ)).card≤2 := Finset.card_insert_le _ _ |>.trans (by simp)
   obtain ⟨t,_,ht⟩ := Finset.exists_mem_notMem_of_card_lt_card
     (s := ({1,-1} : Finset ((Field m)ˣ))) (t := Finset.univ)
-    (hs.trans_lt (by simpa only [Finset.card_univ] using hc))
-  exact ⟨t,by simpa only [Finset.mem_insert,Finset.mem_singleton,not_or] using ht⟩
+    (hs.trans_lt (by simpa only [Finset.card_univ] using! hc))
+  exact ⟨t,by simpa only [Finset.mem_insert,Finset.mem_singleton,not_or] using! ht⟩
 
 end SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedTorusRegularity

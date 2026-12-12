@@ -1,9 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDPositiveCommutation
-import SymmetricSubgroupAsymptotics.CFSGSquareZeroAdjoint
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDPositiveCommutation
+public import SymmetricSubgroupAsymptotics.CFSGSquareZeroAdjoint
+
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+@[expose] public section
 
 /-! The two Serre-power families for the original simply laced D table. -/
 set_option autoImplicit false
 set_option Elab.async false
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreMatrices
 variable (R : Type*) [CommRing R] (r : ℕ)
 

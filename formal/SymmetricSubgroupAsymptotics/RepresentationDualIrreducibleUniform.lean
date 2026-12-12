@@ -23,7 +23,7 @@ theorem representation_uniform_one_of_irreducible
   obtain ⟨v,hv⟩ := exists_ne (0 : rho.asModule)
   have hgen : RepresentationGeneratedBy rho 1 := by
     refine ⟨fun _ => v,?_⟩
-    simpa only [Set.range_const] using IsSimpleModule.span_singleton_eq_top k[G] hv
+    simpa only [Set.range_const] using! IsSimpleModule.span_singleton_eq_top k[G] hv
   exact RepresentationGeneratedBy.uniform_of_semisimple rho hgen
 
 theorem representation_dual_irreducible [FiniteDimensional k V]
@@ -50,7 +50,7 @@ theorem representation_dual_irreducible [FiniteDimensional k V]
       intro ell hell
       have hh := hv (rho.dual g⁻¹ ell) (W.apply_mem_toSubmodule g⁻¹ hell)
       change ell (rho (g⁻¹)⁻¹ v)=0 at hh
-      simpa only [inv_inv] using hh }
+      simpa only [inv_inv] using! hh }
   have hdouble := Subspace.dualCoannihilator_dualAnnihilator_eq (W := W.toSubmodule)
   rcases eq_bot_or_eq_top N with hn | hn
   · have ha : W.toSubmodule.dualCoannihilator=⊥ :=

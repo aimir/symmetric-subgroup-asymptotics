@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryPairExtraction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryPairExtraction
+
+@[expose] public section
 
 /-! Propagation of the recovered actual long-root array through every
 original positive and negative coordinate of the Coxeter cycle. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryLongPropagation
@@ -24,7 +29,7 @@ theorem preimage_long_mem (s : ℕ) (H : Subgroup ((Mat K (s+1))ˣ))
   have hh := conjugation_long (K:=K) s a
   have hc := congrArg (fun A : Mat K (s+1) =>
     (↑((coxeterWeyl K s).val⁻¹) : Mat K (s+1))*A*((coxeterWeyl K s).val : Mat K (s+1))) hh
-  simpa only [mul_assoc,Units.inv_mul_cancel_left,Units.inv_mul,Units.mul_inv,one_mul,mul_one] using hc.symm
+  simpa only [mul_assoc,Units.inv_mul_cancel_left,Units.inv_mul,Units.mul_inv,one_mul,mul_one] using! hc.symm
 
 theorem side_long_mem (s : ℕ) (H : Subgroup ((Mat K (s+1))ˣ))
     (hW : (coxeterWeyl K s).val∈H) (side : Bool)
@@ -48,7 +53,7 @@ theorem all_long_mem (s : ℕ) (H : Subgroup ((Mat K (s+3))ˣ))
     ∀a : Index (s+3),HasArray H (longArray a) := by
   have h1 := long_negative_one_mem s H hX hW
   have hc : cyclePerm (s+2) (Sum.inr (0 : Fin (s+3)))=Sum.inr (⟨1,by omega⟩ : Fin (s+3)) := by
-    simpa only [eq_self_iff_true,if_true] using cyclePerm_shift (s+2) true 0 (by omega)
+    simpa only [eq_self_iff_true,if_true] using! cyclePerm_shift (s+2) true 0 (by omega)
   have h0 : HasArray H (longArray (Sum.inr (0 : Fin (s+3)))) := by
     apply preimage_long_mem (s+2) H hW
     rw [hc]

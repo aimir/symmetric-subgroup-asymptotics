@@ -1,10 +1,15 @@
-import Mathlib.Algebra.BigOperators.Group.List.Basic
-import Mathlib.Data.List.Range
+module
+
+public import Mathlib.Algebra.BigOperators.Group.List.Basic
+public import Mathlib.Data.List.Range
+
+@[expose] public section
 
 /-! Finite transition certificates for an actual action. The transition
 order is application order, hence the corresponding group product is
 reversed. No faithfulness or group-specific relation is assumed here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGFiniteActionPathCertificate
 

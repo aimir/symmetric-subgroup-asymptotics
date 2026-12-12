@@ -5,6 +5,7 @@ import Mathlib.Tactic.NormNum
 /-! Basis changes remove the leading-coefficient hypothesis from the
 literal characteristic-two binary quadratic isometry bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

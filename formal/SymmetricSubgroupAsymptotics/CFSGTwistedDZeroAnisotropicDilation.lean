@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDOpposedCommonRatio
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDOpposedCommonRatio
+
+@[expose] public section
 
 /-! The common mixed ratio is realized on EVERY zero-anisotropic
 singular ray by a literal norm-lifted negative dilation of the original
 nonsplit space. This supplies the full hyperbolic fixation needed by
 the slice kernel, beyond fixation of the two coordinate halves. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDZeroAnisotropicDilation
@@ -67,7 +72,7 @@ theorem exists_dilation (n : ℕ) (q : CFSG.PrimePower) (hn : 2 ≤ n)
       rw [negativeDilation_zero_anisotropic n q c v ha, hct]
     let R := ray (fixedQuadraticForm n q) v hv0 hQ
     by_cases hx0 : x = 0
-    · have hvy : v = y := by simpa only [hx0, zero_add] using he
+    · have hvy : v = y := by simpa only [hx0, zero_add] using! he
       have hRy : R.val ≤ negativeSpace n q :=
         (Submodule.span_singleton_le_iff_mem _ _).mpr (hvy ▸ hy)
       rw [hfixZ R hRy]
@@ -75,7 +80,7 @@ theorem exists_dilation (n : ℕ) (q : CFSG.PrimePower) (hn : 2 ≤ n)
       rw [hD, hx0, zero_add, ← hvy]
       exact (Submodule.span_singleton_smul_eq (isUnit_iff_ne_zero.mpr ht) v).symm
     by_cases hy0 : y = 0
-    · have hvx : v = x := by simpa only [hy0, add_zero] using he
+    · have hvx : v = x := by simpa only [hy0, add_zero] using! he
       have hRx : R.val ≤ positiveSpace n q :=
         (Submodule.span_singleton_le_iff_mem _ _).mpr (hvx ▸ hx)
       rw [hfixP R hRx]

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllNormVectorOrbit
-import SymmetricSubgroupAsymptotics.CFSGTwistedDLinearParameters
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAnisotropicNormForm
-import SymmetricSubgroupAsymptotics.HyperbolicNormLevelSliceCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllNormVectorOrbit
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDLinearParameters
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAnisotropicNormForm
+public import SymmetricSubgroupAsymptotics.HyperbolicNormLevelSliceCardinality
+
+@[expose] public section
 
 /-! Every nonzero actual twisted-D natural orbit contains a whole norm
 slice. The literal anisotropic quadratic-extension coordinate contributes
 q squared, with no characteristic-prime factor or abstract model change. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -68,7 +73,7 @@ theorem norm_slice_le_vectorOrbit (n : ℕ) (q : CFSG.PrimePower)
     calc
       Nat.card S = (q.order ^ (n + 2) - 1) * q.order ^ 2 * q.order ^ (n + 1) := by
         simpa only [fixedField_card, CFSGTwistedANaturalMatrices.extension_two_card,
-          Fintype.card_fin, hn] using hh
+          Fintype.card_fin, hn] using! hh
       _ = (q.order ^ (n + 2) - 1) * (q.order ^ 2 * q.order ^ (n + 1)) := by ac_rfl
       _ = (q.order ^ (n + 2) - 1) * q.order ^ (2 + (n + 1)) :=
         congrArg (fun a : ℕ => (q.order ^ (n + 2) - 1) * a)

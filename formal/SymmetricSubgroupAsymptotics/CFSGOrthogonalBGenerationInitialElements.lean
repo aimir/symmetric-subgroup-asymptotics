@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationForkTorus
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCoxeter
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationForkTorus
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCoxeter
+
+@[expose] public section
 
 /-! The literal odd-field B candidate in every rank at least three.
 Its short root is terminal, and its initial long root is the adjacent
 negative chain root; no rank-parity split is hidden in this definition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationInitialElements

@@ -4,6 +4,9 @@ import Mathlib.Data.Finset.Sort
 /-! Three actual incomparable labels are covered by the sparse certificate.
 Only a three-element subset of the retained leading antichain is selected. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryRegular46HeadThreeMonomial

@@ -1,5 +1,6 @@
 import SymmetricSubgroupAsymptotics.Non2LiftBound
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalKernelModuleChart
 variable {G B : Type} [Group G] [Group B]
@@ -22,7 +23,7 @@ variable {G B : Type} [Group G] [Group B]
       have h : x*Multiplicative.ofAdd (A.ρ (pi q) v)*x⁻¹=
           Multiplicative.ofAdd (A.ρ (pi q) v) := by simp [mul_comm]
       have he := congrArg (fun z : Multiplicative A => (e z : G)) h
-      simpa only [map_mul,map_inv,Subgroup.coe_mul,Subgroup.coe_inv] using he
+      simpa only [map_mul,map_inv,Subgroup.coe_mul,Subgroup.coe_inv] using! he
     calc
       (e (Multiplicative.ofAdd (A.ρ (pi q) v)) : G) =
           (e x : G)*(e (Multiplicative.ofAdd (A.ρ (pi q) v)) : G)*(e x : G)⁻¹ := hc.symm

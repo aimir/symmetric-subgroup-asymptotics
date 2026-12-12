@@ -5,12 +5,13 @@ import Mathlib.GroupTheory.Nilpotent
 /-! Solvability follows from the actual small degree27 complement orders.
 The only three-prime order78 has a normal Sylow13 subgroup and quotient6. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
 
 theorem isSolvable_of_card_seventyEight
-    {G : Type} [Group G] [Finite G] (hG : Nat.card G=78) : IsSolvable G := by
+    {G : Type} [Group G] [Finite G] (hG : Nat.card G=78) : Group.IsSolvable G := by
   letI : Fact (Nat.Prime 13) := ⟨by decide⟩
   let P : Sylow 13 G := Classical.choice inferInstance
   have hP : Nat.card P=13 := by
@@ -21,7 +22,7 @@ theorem isSolvable_of_card_seventyEight
     rw [hP,hG] at hm
     omega
   have hdiv : Nat.card (Sylow 13 G)∣6 := by
-    simpa only [hi] using P.card_dvd_index
+    simpa only [hi] using! P.card_dvd_index
   have hle : Nat.card (Sylow 13 G)≤6 := Nat.le_of_dvd (by decide) hdiv
   have hmod := card_sylow_modEq_one 13 G
   change Nat.card (Sylow 13 G)%13=1%13 at hmod
@@ -30,9 +31,9 @@ theorem isSolvable_of_card_seventyEight
   letI : (P : Subgroup G).Normal := Sylow.normal_of_subsingleton P
   letI : Group.IsNilpotent P := P.isPGroup'.isNilpotent
   have hQ : Nat.card (G⧸(P : Subgroup G))=6 := by rw [←Subgroup.index_eq_card,hi]
-  letI : IsSolvable (G⧸(P : Subgroup G)) :=
+  letI : Group.IsSolvable (G⧸(P : Subgroup G)) :=
     burnsideTwoPrimeSolvability.solvable (G⧸(P : Subgroup G)) 2 3 1 1
-      Nat.prime_two Nat.prime_three (by simpa only [pow_one] using hQ)
+      Nat.prime_two Nat.prime_three (by simpa only [pow_one] using! hQ)
   exact solvable_of_ker_le_range (P : Subgroup G).subtype
     (QuotientGroup.mk' (P : Subgroup G)) (by
       rw [QuotientGroup.ker_mk',Subgroup.range_subtype])
@@ -41,7 +42,7 @@ theorem isSolvable_of_small_twentySeven_complement_order
     {G : Type} [Group G] [Finite G]
     (hG : Nat.card G=12 ∨ Nat.card G=13 ∨ Nat.card G=24 ∨
       Nat.card G=26 ∨ Nat.card G=39 ∨ Nat.card G=48 ∨ Nat.card G=78) :
-    IsSolvable G := by
+    Group.IsSolvable G := by
   rcases hG with h | h | h | h | h | h | h
   · exact (SmallAffineTwoPrimeOrders.certificate burnsideTwoPrimeSolvability 10 h).solvable
   · exact (SmallAffineTwoPrimeOrders.certificate burnsideTwoPrimeSolvability 11 h).solvable

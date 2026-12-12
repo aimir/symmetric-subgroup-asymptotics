@@ -6,6 +6,7 @@ quotients over a field of order25. The original upper-root additive
 action and original determinant-one torus supply the generic fixed-count
 obstruction. Neither simplicity nor subgroup recognition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -33,7 +34,7 @@ theorem slTwo_proper_index_ge_fifteen {K : Type*} [Field K] [Finite K]
       torus_conjugation (by decide : (0:Fin 2)≠1) c (a:K)
     rw [hact] at he
     simpa only [MulAction.fixedBy,MulAction.compHom_smul_def,upperHom,mul_comm]
-      using he.symm
+      using! he.symm
   · intro a
     exact CFSGSLTwoProperIndexLower.exists_moved_coset H hH a a.ne_zero
 

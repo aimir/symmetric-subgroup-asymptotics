@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGProjectiveAffinePermutation
-import SymmetricSubgroupAsymptotics.CFSGProjectiveSpanVectors
-import SymmetricSubgroupAsymptotics.CFSGCoordinateSpanMembership
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveAffinePermutation
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveSpanVectors
+public import SymmetricSubgroupAsymptotics.CFSGCoordinateSpanMembership
+
+@[expose] public section
 
 /-! Coordinate fibres in the original affine chart are the spans of an
 actual affine point and the corresponding coordinate points at infinity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical LinearAlgebra.Projectivization
@@ -19,13 +24,13 @@ private theorem directionVector_ne_zero (i : n) (j : {j : n // j≠i}) :
     directionVector (F:=F) i j≠0 := by
   intro he
   have hh := congrArg (fun x : Vector (F:=F) (n:=n) => x (Sum.inr j.val)) he
-  simpa only [directionVector,Pi.single_eq_same,Pi.zero_apply,one_ne_zero] using hh
+  simpa only [directionVector,Pi.single_eq_same,Pi.zero_apply,one_ne_zero] using! hh
 
 def fibreVector (v : n→F) (i : n) : Option {j : n // j≠i}→Vector (F:=F) (n:=n)
   | none => vector v
   | some j => directionVector i j
 
-private theorem fibreVector_ne_zero (v : n→F) (i : n) (j : Option {j : n // j≠i}) :
+theorem fibreVector_ne_zero (v : n→F) (i : n) (j : Option {j : n // j≠i}) :
     fibreVector v i j≠0 := by
   cases j with
   | none => exact vector_ne_zero v
@@ -58,7 +63,7 @@ private theorem direction_span (i : n) (x : Vector (F:=F) (n:=n)) :
     · cases u
       exact h0
     · by_cases hji : j=i
-      · simpa only [hji] using hi
+      · simpa only [hji] using! hi
       · exact (hk ⟨Sum.inr_ne_inl,fun he => hji (Sum.inr_injective he)⟩).elim
 
 private theorem fibre_range (v : n→F) (i : n) :
@@ -81,9 +86,9 @@ private theorem vector_mem_fibre_span (v w : n→F) (i : n) :
     obtain ⟨hz0,hzi⟩ := (direction_span i z).mp hz
     have h0 := congrArg (fun x : Vector (F:=F) (n:=n) => x (Sum.inl ())) he
     have ha : a=1 := by
-      simpa only [vector_zeroCoord,Pi.add_apply,Pi.smul_apply,smul_eq_mul,hz0,mul_one,add_zero] using h0.symm
+      simpa only [vector_zeroCoord,Pi.add_apply,Pi.smul_apply,smul_eq_mul,hz0,mul_one,add_zero] using! h0.symm
     have hi := congrArg (fun x : Vector (F:=F) (n:=n) => x (Sum.inr i)) he
-    simpa only [vector_coord,Pi.add_apply,Pi.smul_apply,smul_eq_mul,hzi,ha,one_mul,add_zero] using hi
+    simpa only [vector_coord,Pi.add_apply,Pi.smul_apply,smul_eq_mul,hzi,ha,one_mul,add_zero] using! hi
   · intro hi
     refine ⟨1,vector w-vector v,?_,?_⟩
     · apply (direction_span i _).mpr
@@ -126,6 +131,6 @@ theorem affinePermutation_fibre_iff
     (Projectivization.Subspace.span (Set.range (fibrePoint w i))) (f.val (point v))
   simp only [Equiv.symm_apply_apply] at hh
   rw [mapSubspace_span,image_fibre_points f hf w i,←point_affinePermutation f hf v] at hh
-  simpa only [point_mem_fibre_span] using hh
+  simpa only [point_mem_fibre_span] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGProjectiveAffineChart

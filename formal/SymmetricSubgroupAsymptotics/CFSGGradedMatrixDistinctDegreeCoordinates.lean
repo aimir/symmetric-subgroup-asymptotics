@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSingleDegreeSpan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSingleDegreeSpan
+
+@[expose] public section
 
 /-! Literal lattice-degree projections recover coefficients in a finite
 family of nonzero operators in distinct degrees. This separation does not

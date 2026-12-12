@@ -1,8 +1,12 @@
-import Mathlib.Data.Fintype.Perm
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Nat.Choose.Multinomial
-import Mathlib.Logic.Equiv.Sum
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.Logic.Equiv.Sum
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-! Exact allocation of original labelled positions to an already selected
 finite type of distinct labels. Prescribed fibre sizes have the multinomial
@@ -14,6 +18,7 @@ of bijections between the actual allocation fibres, including repeated sizes.
 There is no physical subgroup count or normalizer premise in these identities.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 attribute [local instance] Fintype.ofFinite

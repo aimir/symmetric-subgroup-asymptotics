@@ -23,6 +23,7 @@ import SymmetricSubgroupAsymptotics.CFSGCoThreeSelectedPositiveThirtyTwoWordIter
 import SymmetricSubgroupAsymptotics.CFSGCoThreeSelectedPositiveThirtyTwoWordIteration22
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGCoThreeSelectedPositiveThirtyTwoPrimeTwentyThree
@@ -64,7 +65,7 @@ theorem return_twentyThree : (wordEnd^23) (vectors 0)=vectors 0 := by
   exact h.trans (show vectors 23=vectors 0 from rfl)
 
 theorem nonreturn_one : wordEnd (vectors 0)≠vectors 0 := by
-  have h : wordEnd (vectors 0)=vectors 1 := by simpa only [pow_one] using pow_initial ⟨1,by decide⟩
+  have h : wordEnd (vectors 0)=vectors 1 := by simpa only [pow_one] using! pow_initial ⟨1,by decide⟩
   have hn : vectors 1 (0 : Fin 22)≠vectors 0 0 := by decide +kernel
   intro he
   exact hn (congrFun (h.symm.trans he) 0)

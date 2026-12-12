@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.Non2SchurActionKernel
-import SymmetricSubgroupAsymptotics.NormalSubgroupOrbitIndex
-import Mathlib.Data.Fintype.Units
-import Mathlib.FieldTheory.Finiteness
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.RingTheory.LittleWedderburn
+module
+
+public import SymmetricSubgroupAsymptotics.Non2SchurActionKernel
+public import SymmetricSubgroupAsymptotics.NormalSubgroupOrbitIndex
+public import Mathlib.Algebra.GroupWithZero.Units.Fintype
+public import Mathlib.FieldTheory.Finiteness
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.RingTheory.LittleWedderburn
+
+@[expose] public section
 
 /-!
 # The scalar Schur row has three-element image
@@ -69,14 +73,15 @@ theorem schurSimpleActionEndRepresentation_ker
   constructor
   · intro hg x
     have hx := LinearMap.congr_fun (MonoidHom.mem_ker.mp hg) x
-    simpa [schurSimpleActionEndRepresentation,
-      schurSimpleActionEndLinearMap] using hx
+    simp [schurSimpleActionEndRepresentation,
+      schurSimpleActionEndLinearMap, schurSimpleActionRepresentation] at hx
+    exact hx
   · intro hg
     apply MonoidHom.mem_ker.mpr
     apply LinearMap.ext
     intro x
-    simpa [schurSimpleActionEndRepresentation,
-      schurSimpleActionEndLinearMap] using hg x
+    change MonoidAlgebra.single g (1 : ZMod 2) • x = x
+    exact hg x
 
 /-- A nonfixed product-degree-two row has image of order exactly three over
 its Schur ring. -/

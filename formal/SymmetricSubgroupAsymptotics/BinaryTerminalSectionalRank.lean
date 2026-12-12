@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimeSectionalCharacterRank
-import SymmetricSubgroupAsymptotics.BinaryTransgressionExact
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeSectionalCharacterRank
+public import SymmetricSubgroupAsymptotics.BinaryTransgressionExact
+
+@[expose] public section
 
 /-! The terminal H² inflation defect is controlled by the sectional bound
 of the original ambient group. The subgroup to which that bound is applied
 is the actual evaluation kernel inside the actual terminal subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeHighestRoot
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeHighestRoot
+
+@[expose] public section
 
 /-! The centre of the actual relative defining-characteristic Sylow is
 the additive group of the literal fixed field. No polar reconstruction
 or automorphism-counting statement is assumed here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeUnipotentCenter
@@ -18,10 +23,10 @@ theorem highest_injective (s : ℕ) (q : CFSG.PrimePower) :
   apply Subtype.ext
   have he := congrArg (fun u : unipotent s q =>
     (u.val.val : Mat (q.Extension 2) (s + 4)) (Sum.inl 0) (Sum.inr (secondIndex s))) h
-  dsimp only at he
+  dsimp -failIfUnchanged only at he
   rw [highestInRelativeU_val, highestInRelativeU_val] at he
   simpa [plusArray, Matrix.one_apply, Matrix.single_apply,
-    zero_ne_second, Ne.symm (zero_ne_second s)] using he
+    zero_ne_second, Ne.symm (zero_ne_second s)] using! he
 
 theorem highest_zero (s : ℕ) (q : CFSG.PrimePower) : highestInRelativeU s q 0 = 1 := by
   apply Subtype.ext

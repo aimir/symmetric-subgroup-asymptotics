@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineSixteenFrameRow7NormalState2C
 
 /-! Assembled transitions for normal state 2.  Generated from a selected certificate; Lean rechecks all words. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 noncomputable section

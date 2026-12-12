@@ -1,5 +1,10 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7Sns2MainNumerics
-import SymmetricSubgroupAsymptotics.Non2PreE7NumericalOwnedTailPolynomialEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.GrowingQuotientExceptionalAggregation
+public import SymmetricSubgroupAsymptotics.Non2PreE7Sns2MainNumerics
+public import SymmetricSubgroupAsymptotics.Non2PreE7NumericalOwnedTailPolynomialEnvelope
+
+@[expose] public section
 
 /-!
 # Global secondary numerics for the disjoint numerical/SNS2 catalogue
@@ -11,6 +16,7 @@ row contributes no secondary term.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -29,7 +35,7 @@ noncomputable def preE7Sns2OwnedMenuEquiv (w : ℕ) :
     rintro ⟨k, ⟨U, hk, hsource⟩⟩
     have hko : k = preE7Sns2OwnerIndex := by
       apply preE7NoPairNoC3EarlierOwnerEquiv.injective
-      simpa only [preE7Sns2OwnerIndex_family] using hk
+      simpa only [preE7Sns2OwnerIndex_family] using! hk
     subst k
     rfl
   right_inv := by
@@ -99,7 +105,7 @@ private theorem preE7Sns2_exceptionalTotal_three_eq_five (n : ℕ) :
       omega
     exact preE7Sns2_exceptionalWidthSum_zero_below_five hwlt
 
-private theorem preE7Sns2_secondary_three_eq_five (n : ℕ) :
+theorem preE7Sns2_secondary_three_eq_five (n : ℕ) :
     growingQuotientSecondaryError 3
         (fun w i => preE7Sns2MenuCoefficient (w := w) i)
         (fun w i => preE7Sns2MenuExceptional (w := w) i)
@@ -117,29 +123,29 @@ private theorem preE7Sns2_secondary_three_eq_five (n : ℕ) :
   intro b _
   rw [preE7Sns2_coldRow_three_eq_five]
 
-private def preE7NumericalOwnedT (w : ℕ)
+def preE7NumericalOwnedT (w : ℕ)
     (j : PreE7NumericalOwnedIndex w) (b : ℕ) : ℝ :=
   (preE7NumericalOwnedPackage j).package.certificate.T b
 
-private def preE7NumericalOwnedX (w : ℕ)
+def preE7NumericalOwnedX (w : ℕ)
     (j : PreE7NumericalOwnedIndex w) (b : ℕ) : ℝ :=
   (preE7NumericalOwnedPackage j).package.certificate.X b
 
-private def preE7NumericalOwnedA (w : ℕ)
+def preE7NumericalOwnedA (w : ℕ)
     (j : PreE7NumericalOwnedIndex w) : ℝ :=
   Nat.card (Subgroup.normalizer
     (preE7NonPairAction w j.2.1 : Set (Equiv.Perm (Fin w))))
 
-private def preE7NumericalOwnedTheta (w : ℕ)
+def preE7NumericalOwnedTheta (w : ℕ)
     (j : PreE7NumericalOwnedIndex w) : ℝ :=
   (preE7NumericalOwnedPackage j).package.certificate.theta
 
-private theorem preE7NumericalOwnedT_nonneg :
+theorem preE7NumericalOwnedT_nonneg :
     ∀ w j b, 0 ≤ preE7NumericalOwnedT w j b := by
   intro w j b
   exact (preE7NumericalOwnedPackage j).package.certificate.T_nonneg b
 
-private theorem preE7NumericalOwnedA_pos :
+theorem preE7NumericalOwnedA_pos :
     ∀ w j, 0 < preE7NumericalOwnedA w j := by
   intro w j
   unfold preE7NumericalOwnedA
@@ -183,16 +189,16 @@ private theorem preE7NumericalOwnedIndex_subquadratic
 private theorem preE7NumericalOwnedTail_envelope :
     SubquadraticLinearLogSquaredMenuNumeratorBound 3
       preE7NumericalOwnedT := by
-  simpa only [preE7NumericalOwnedT] using
+  simpa only [preE7NumericalOwnedT] using!
     Non2UnipotentPrefixFiniteMenu.preE7NumericalOwned_tail_envelope
 
-private theorem preE7NumericalOwned_tailGap :
+theorem preE7NumericalOwned_tailGap :
     ∀ w j, preE7NumericalOwnedTheta w j ≤
       (halfDegree w : ℝ) / 4 - preE7CharacterRho * w / 4 := by
   exact (growingQuotientParameterBound_of_entryParameters
     (fun w j => (preE7NumericalOwnedPackage j).parameters)).2
 
-private theorem preE7NumericalOwned_tailMenu
+theorem preE7NumericalOwned_tailMenu
     (hLMM : LucchiniMenegazzoMorigiTransitiveCountInput) :
     GrowingMenuMassBound 3 preE7NumericalOwnedT preE7NumericalOwnedA :=
   growingMenuMassBound_of_subquadraticLinearLogSquared (by omega) _ _
@@ -205,7 +211,7 @@ private theorem preE7NumericalOwned_tailMenu
     (preE7NumericalOwnedIndex_subquadratic hLMM)
     preE7NumericalOwnedTail_envelope
 
-private noncomputable def preE7NumericalOwned_exceptional
+noncomputable def preE7NumericalOwned_exceptional
     (hcoarse : FusionCoarseEstimate (fun n => (subgroupCount n : ℝ))) :
     ExponentialScalarBound
       (growingQuotientExceptionalTotal 3 preE7NumericalOwnedX) := by
@@ -219,7 +225,7 @@ private noncomputable def preE7NumericalOwned_exceptional
     · exact hzero
     · omega
 
-private noncomputable def preE7NumericalOwned_secondary
+noncomputable def preE7NumericalOwned_secondary
     (hLMM : LucchiniMenegazzoMorigiTransitiveCountInput)
     (hcoarse : FusionCoarseEstimate (fun n => (subgroupCount n : ℝ))) :
     OrdinaryFrontierClosure.ExponentialForwardEstimate
@@ -243,23 +249,23 @@ private noncomputable def preE7NumericalOwned_secondary
     preE7NumericalOwned_tailGap
     (preE7NumericalOwned_tailMenu hLMM) htailPhysical
   let Eexceptional := (preE7NumericalOwned_exceptional hcoarse).toForwardEstimate
-  simpa only [growingQuotientSecondaryError, tailError] using
+  simpa only [growingQuotientSecondaryError, tailError] using!
     OrdinaryFrontierClosure.ExponentialForwardEstimate.add Ecold Eexceptional
 
-private def preE7Sns2OwnedT (w : ℕ)
+def preE7Sns2OwnedT (w : ℕ)
     (j : PreE7Sns2OwnedIndex w) (b : ℕ) : ℝ :=
   preE7Sns2MenuCoefficient (preE7Sns2OwnedMenuIndex j) b
 
-private def preE7Sns2OwnedX (w : ℕ)
+def preE7Sns2OwnedX (w : ℕ)
     (j : PreE7Sns2OwnedIndex w) (b : ℕ) : ℝ :=
   preE7Sns2MenuExceptional (preE7Sns2OwnedMenuIndex j) b
 
-private def preE7Sns2OwnedA (w : ℕ)
+def preE7Sns2OwnedA (w : ℕ)
     (j : PreE7Sns2OwnedIndex w) : ℝ :=
   Nat.card (Subgroup.normalizer
     (preE7NonPairAction w j.2.1 : Set (Equiv.Perm (Fin w))))
 
-private def preE7Sns2OwnedTheta (w : ℕ)
+def preE7Sns2OwnedTheta (w : ℕ)
     (j : PreE7Sns2OwnedIndex w) : ℝ :=
   preE7Sns2MenuSlope (preE7Sns2OwnedMenuIndex j)
 
@@ -286,7 +292,7 @@ private theorem preE7Sns2Owned_exceptionalWidthSum_eq_menu (b w : ℕ) :
     (fun i => preE7Sns2OwnedX w i b)
     (fun i => preE7Sns2MenuExceptional i b) (fun _ => rfl)
 
-private theorem preE7Sns2Owned_secondary_eq_menu_three (n : ℕ) :
+theorem preE7Sns2Owned_secondary_eq_menu_three (n : ℕ) :
     growingQuotientSecondaryError 3 preE7Sns2OwnedT preE7Sns2OwnedX
         preE7Sns2OwnedA preE7Sns2OwnedTheta n =
       growingQuotientSecondaryError 3
@@ -309,7 +315,7 @@ private theorem preE7Sns2Owned_secondary_eq_menu_three (n : ℕ) :
     intro w _
     exact preE7Sns2Owned_exceptionalWidthSum_eq_menu (n - w) w
 
-private noncomputable def preE7Sns2Owned_secondary
+noncomputable def preE7Sns2Owned_secondary
     (hcoarse : FusionCoarseEstimate (fun n => (subgroupCount n : ℝ)))
     (hFS : FusariSpigaBinaryNormalSubgroupInput)
     (hOuter : SemisimpleOuterFactorPermutationBound)
@@ -399,7 +405,7 @@ private theorem preE7NumericalSns2_exceptionalTotal_split (n : ℕ) :
       exact preE7NumericalSns2_exceptionalWidthSum_split (n - w) w
     _ = _ := by simp only [Finset.sum_add_distrib]
 
-private theorem preE7NumericalSns2_secondary_split (n : ℕ) :
+theorem preE7NumericalSns2_secondary_split (n : ℕ) :
     growingQuotientSecondaryError 3 preE7NumericalSns2T
         preE7NumericalSns2X preE7NumericalSns2A
         preE7NumericalSns2Theta n =

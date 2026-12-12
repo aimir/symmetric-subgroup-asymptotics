@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryPermutationClassBound
-import SymmetricSubgroupAsymptotics.BinaryTransitivePowerSevenBoundary
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPermutationClassBound
+public import SymmetricSubgroupAsymptotics.BinaryTransitivePowerSevenBoundary
+
+@[expose] public section
 
 /-!
 # Installing the actual binary class theorem in the new character envelope
@@ -11,6 +15,7 @@ premise. This neither proves nor modifies the distinct old 38/25 input.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -18,7 +23,7 @@ namespace SymmetricSubgroupAsymptotics.BinarySevenCharacterInstalled
 
 theorem class_input : BinarySevenPermutationClassInput := by
   intro b P hP
-  simpa only [Nat.card_fin] using
+  simpa only [Nat.card_fin] using!
     BinaryPermutationClassBound.literal_class_card_pow_seven_le (Fin b) P hP
 
 /-- Arbitrary exterior, actual binary target and original automorphism factor. -/

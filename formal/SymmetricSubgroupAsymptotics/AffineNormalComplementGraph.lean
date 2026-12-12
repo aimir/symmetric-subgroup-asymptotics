@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.AffineFixedTopNormalFibre
-import SymmetricSubgroupAsymptotics.PrimeActionQuotient
-import SymmetricSubgroupAsymptotics.PrimeSectionalCharacterRank
-import SymmetricSubgroupAsymptotics.SchurRepresentation
+module
+
+public import SymmetricSubgroupAsymptotics.AffineFixedTopNormalFibre
+public import SymmetricSubgroupAsymptotics.PrimeActionQuotient
+public import SymmetricSubgroupAsymptotics.PrimeSectionalCharacterRank
+public import SymmetricSubgroupAsymptotics.SchurRepresentation
+
+@[expose] public section
 
 /-!
 # Normal complements as equivariant prime-field graphs
@@ -17,6 +21,7 @@ sectional prime rank of the original ambient group.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
@@ -324,7 +329,7 @@ private theorem code_injective :
     (Subgroup.map (D.1.comap pi).subtype) hrange
   simpa [restrictedSubgroup,
     Subgroup.map_subgroupOf_eq_of_le (subgroup_le_preimage pi D N),
-    Subgroup.map_subgroupOf_eq_of_le (subgroup_le_preimage pi D M)] using hmap
+    Subgroup.map_subgroupOf_eq_of_le (subgroup_le_preimage pi D M)] using! hmap
 
 end NormalFixedImageComplementFibre
 

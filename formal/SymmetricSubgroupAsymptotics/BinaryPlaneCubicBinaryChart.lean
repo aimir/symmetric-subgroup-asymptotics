@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryTwistedQuartetPolynomial
 /-! Every nonidentity order-three binary local operator has the exact
 canonical binary matrix used by the two-seed quartet certificate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneCubicBinaryChart
 open BinaryPlanePermutationAffineEquiv

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7Sns2MenuMass
-import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailSource
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7Sns2MenuMass
+public import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailSource
+
+@[expose] public section
 
 /-!
 # The semisimple outer factor from the primitive generator theorem
@@ -20,6 +24,7 @@ estimates pay the factor involving the source degree.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -228,7 +233,7 @@ theorem semisimpleOuterFactorPermutationBound_of_primitiveGenerator
     calc
       1 + C.factorWeight L i ≤
           1 + (Nat.card (C.factor i ≃* C.factor i) : ℝ) * L :=
-        by simpa [add_comm] using add_le_add_right hweight 1
+        by simpa [add_comm] using! add_le_add_right hweight 1
       _ ≤ (Nat.card (C.factor i ≃* C.factor i) : ℝ) * (L + 1) := by
         nlinarith
       _ ≤ (2 : ℝ) ^ (a * X) * (2 : ℝ) ^ (2 * X) :=
@@ -298,7 +303,7 @@ theorem semisimpleOuterFactorPermutationBound_of_primitiveGenerator
         ∏ i : C.ι,
           (2 : ℝ) ^
             (3 * Real.logb 2 (Nat.card (C.factor i) : ℝ) * X) :=
-      Finset.prod_le_prod
+      Finset.prod_le_prod₀
         (fun i _ => add_nonneg zero_le_one (C.factorWeight_nonneg hL i))
         (fun i _ => hfactor i)
     _ = (2 : ℝ) ^

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimeGridMiddleCapacity
-import Mathlib.Order.Monotone.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeGridMiddleCapacity
+public import Mathlib.Order.Monotone.Basic
+
+@[expose] public section
 
 /-! Exact middle-binomial rates decrease with the number of coordinates.
 This permits a lower primary exponent on every actual Sylow orbit; the
 ambient index need not itself be a prime power. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CentralBinomialNormalizedAntitone
 

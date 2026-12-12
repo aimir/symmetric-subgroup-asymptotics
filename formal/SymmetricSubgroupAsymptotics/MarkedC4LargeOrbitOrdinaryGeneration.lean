@@ -15,6 +15,7 @@ The resulting tuple is lifted to the SAME original source, retaining the
 literal projection kernel. No container, recovery, or marked estimate is a
 literature input in this file. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.LargeOrbitOrdinaryGeneration
@@ -25,7 +26,7 @@ open ActualLargeOrbitKernel ActualLargeOrbitImage
 Only ordinary soluble permutation groups occur in this hypothesis. -/
 def PublishedProposition62 : Prop :=
   ∀ rate : ℝ, 0 < rate → ∃ C : ℕ, 2 ≤ C ∧
-    ∀ (X : Type) [Fintype X] (H : Subgroup (Equiv.Perm X)) [IsSolvable H],
+    ∀ (X : Type) [Fintype X] (H : Subgroup (Equiv.Perm X)) [Group.IsSolvable H],
       (∀ x : X, 1 < Nat.card (MulAction.orbit H x) →
         C ≤ Nat.card (MulAction.orbit H x)) →
       (genRank H : ℝ) ≤ rate * Fintype.card X
@@ -35,8 +36,8 @@ def tupleLength (rate : ℝ) (b : ℕ) : ℕ := ⌈rate * b⌉₊
 
 variable {C b : ℕ} {rate : ℝ}
 
-theorem image_solvable (G : Subgroup (PermutationGroup b)) [IsSolvable G] :
-    IsSolvable (projection G C).range :=
+theorem image_solvable (G : Subgroup (PermutationGroup b)) [Group.IsSolvable G] :
+    Group.IsSolvable (projection G C).range :=
   solvable_of_surjective (f := (projection G C).rangeRestrict)
     (projection G C).rangeRestrict_surjective
 
@@ -45,20 +46,20 @@ after taking its actual generating set. This also handles a trivial image. -/
 theorem image_generators
     (hrate : 0 ≤ rate)
     (hordinary : ∀ (X : Type) [Fintype X]
-      (H : Subgroup (Equiv.Perm X)) [IsSolvable H],
+      (H : Subgroup (Equiv.Perm X)) [Group.IsSolvable H],
         (∀ x : X, 1 < Nat.card (MulAction.orbit H x) →
           C ≤ Nat.card (MulAction.orbit H x)) →
         (genRank H : ℝ) ≤ rate * Fintype.card X)
-    (G : Subgroup (PermutationGroup b)) [IsSolvable G] :
+    (G : Subgroup (PermutationGroup b)) [Group.IsSolvable G] :
     ∃ S : Finset (projection G C).range,
       S.card ≤ tupleLength rate b ∧
       Subgroup.closure (S : Set (projection G C).range) = ⊤ := by
   letI : Fintype (largePoints G C) := Fintype.ofFinite _
-  letI : IsSolvable (projection G C).range := image_solvable G
+  letI : Group.IsSolvable (projection G C).range := image_solvable G
   have hrank := hordinary (largePoints G C) (projection G C).range
     (fun x _ => orbit_lower G C x)
   have hdegree : Fintype.card (largePoints G C) ≤ b := by
-    simpa only [Nat.card_eq_fintype_card] using degree_le G C
+    simpa only [Nat.card_eq_fintype_card] using! degree_le G C
   have hdegree' : (Fintype.card (largePoints G C) : ℝ) ≤ b := by exact_mod_cast hdegree
   obtain ⟨S,hcard,hgen⟩ := genRank_spec (G := (projection G C).range)
   refine ⟨S,?_,hgen⟩
@@ -72,7 +73,7 @@ The kernel and generators here are the literal objects used in recovery. -/
 theorem exists_cutoff_relative_tuples (h62 : PublishedProposition62)
     (rate : ℝ) (hrate : 0 < rate) :
     ∃ C : ℕ, 2 ≤ C ∧
-      ∀ (b : ℕ) (G : Subgroup (PermutationGroup b)) [IsSolvable G],
+      ∀ (b : ℕ) (G : Subgroup (PermutationGroup b)) [Group.IsSolvable G],
         ∃ t : Fin (tupleLength rate b) → G,
           Subgroup.closure (Set.range t ∪ (projection G C).ker) = ⊤ := by
   obtain ⟨C,hC,hordinary⟩ := h62 rate hrate

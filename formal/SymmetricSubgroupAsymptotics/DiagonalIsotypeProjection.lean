@@ -1,7 +1,11 @@
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
-import Mathlib.Data.Set.Finite.Range
+module
+
+public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.Algebra.Field.Basic
+public import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
+public import Mathlib.Data.Set.Finite.Range
+
+@[expose] public section
 
 /-!
 # Exact isotype projections for a finite diagonal coordinate family
@@ -18,6 +22,7 @@ their possibly characteristic-divisible coordinate multiplicities.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

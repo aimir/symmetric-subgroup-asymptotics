@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.ChiefOrbitEvaluation
-import SymmetricSubgroupAsymptotics.PrimeRelativeHeadChain
+module
+
+public import SymmetricSubgroupAsymptotics.ChiefOrbitEvaluation
+public import SymmetricSubgroupAsymptotics.PrimeRelativeHeadChain
+
+@[expose] public section
 
 /-! A constructed local elementary layer yields an actual ambient-normal
 relative-head step. The lower group is its literal kernel in the original

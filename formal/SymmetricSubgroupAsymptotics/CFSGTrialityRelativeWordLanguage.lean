@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedBruhatCell
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionRootLabels
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4WordDiscriminant
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedBruhatCell
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionRootLabels
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4WordDiscriminant
+
+@[expose] public section
 
 /-! Words in the two literal triality-fixed Weyl words. Every expanded
 word is actually fixed on the original natural matrices, hence its
 actual root action commutes with triality by proved block uniqueness.
 The six signed long roots are reached by displayed relative words. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -67,7 +72,7 @@ theorem relative_root_action_commutes (w : List Bool) (k : Roots (CartanMatrix.D
         D4_positive_definite Base Index ℚ (expandRelative w)) =
       wordUnit (CartanMatrix.D 4) (CartanMatrix.D_transpose 4)
         D4_positive_definite Base Index ℚ (expandRelative w) := by
-    simpa only [word_eq_canonicalWord] using relative_word_fixed ℚ (RingEquiv.refl ℚ) w
+    simpa only [word_eq_canonicalWord] using! relative_word_fixed ℚ (RingEquiv.refl ℚ) w
   have hi := fixed_bruhat_cell_block ℚ (RingEquiv.refl ℚ)
     (wordUnit (CartanMatrix.D 4) (CartanMatrix.D_transpose 4)
       D4_positive_definite Base Index ℚ (expandRelative w)) 1 1 (expandRelative w)

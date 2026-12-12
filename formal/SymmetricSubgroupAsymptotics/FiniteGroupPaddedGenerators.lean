@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailSource
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailSource
+
+@[expose] public section
 
 /-!
 # Padded generators for a finite group
@@ -10,6 +14,7 @@ finite-group input used by the SNS complete quotient envelope.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

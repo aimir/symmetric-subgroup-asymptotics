@@ -7,6 +7,7 @@ binding also binds the original point permutations, so the new frame
 does not replace the physical source action. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

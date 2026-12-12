@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualNeighborData
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualNeighborData
+
+@[expose] public section
 
 /-! A concrete q^4 lower bound for the actual normalized R11 common-
 neighbour set in every split D rank>=5. Only a small explicit chart is
 counted; no full singular-vector census or classical-group order occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualNeighborCount

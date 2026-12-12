@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPackedTailSixteenPilot
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedMatrixChart
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPackedTailSixteenPilot
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedMatrixChart
+
+@[expose] public section
 
 /-! Decode the compact ten-bit product into the already checked literal
 Boolean chart.  This is a symbolic fold argument, with no finite cases
 and no faithfulness assumption on the group representation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourPackedTailMatrixSemantics
 open BinaryPackedMatrix CFSGReeFFourPackedOrderedBitMatrices

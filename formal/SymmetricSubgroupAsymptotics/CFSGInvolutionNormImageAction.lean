@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
-import Mathlib.Algebra.Module.Submodule.Range
+module
+
+public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
+public import Mathlib.Algebra.Module.Submodule.Range
+
+@[expose] public section
 
 /-! Commuting linear actions restrict to the actual image of 1+P.
 For an involution this image lies in its fixed space. No faithfulness
@@ -28,7 +32,7 @@ theorem map_mem_normImage (P:M→ₗ[R]M) (f:M→ₗ[R]M)
   change f y+P (f y)=f x
   rw [←hc,←map_add,hy]
 
-private theorem inverse_commutes (P:M→ₗ[R]M) (f:M≃ₗ[R]M)
+theorem inverse_commutes (P:M→ₗ[R]M) (f:M≃ₗ[R]M)
     (hc:∀x,f (P x)=P (f x)) : ∀x,f.symm (P x)=P (f.symm x) := by
   intro x
   apply f.injective

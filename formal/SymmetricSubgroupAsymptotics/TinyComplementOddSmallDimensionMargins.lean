@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.TinyComplementOddMargins
+module
+
+public import SymmetricSubgroupAsymptotics.TinyComplementOddMargins
+
+@[expose] public section
 
 /-! Whole lower-dimensional odd-primary intervals. Every estimate
 optimizes the matching and remaining charges of the SAME order. The
 small constants are proved by rational square comparisons; no top
 representatives, finite action catalogue or fitted conclusion is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TinyComplementOddSmallDimensionMargins
 open TinyComplementOddMargins

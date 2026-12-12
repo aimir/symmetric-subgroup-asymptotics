@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckAmbientPositiveSylow
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRegularFixedPositive
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRegularPositiveUniqueness
-import SymmetricSubgroupAsymptotics.CFSGRegularElementSylowIntersection
-import SymmetricSubgroupAsymptotics.CFSGCentralTwistedCommutatorLift
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckAmbientPositiveSylow
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRegularFixedPositive
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRegularPositiveUniqueness
+public import SymmetricSubgroupAsymptotics.CFSGRegularElementSylowIntersection
+public import SymmetricSubgroupAsymptotics.CFSGCentralTwistedCommutatorLift
+
+@[expose] public section
 
 /-! The FULL fixed upper subgroup is a Sylow in the actual twist-fixed
 E6 matrix group with soluble normalizer. A genuine fixed regular element
 forces uniqueness of the ambient upper Sylow; whole generation is separate. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
@@ -45,8 +50,8 @@ theorem fixedPositiveSylow_coe (q : CFSG.PrimePower) :
     (fixedPositiveSylow q : Subgroup (MatrixFixed q))=FixedUpper q := rfl
 
 theorem fixed_upper_normalizer_soluble (q : CFSG.PrimePower) :
-    IsSolvable (Subgroup.normalizer (FixedUpper q : Set (MatrixFixed q))) := by
-  letI : IsSolvable (Subgroup.normalizer
+    Group.IsSolvable (Subgroup.normalizer (FixedUpper q : Set (MatrixFixed q))) := by
+  letI : Group.IsSolvable (Subgroup.normalizer
       ((ambientPositiveSylow (q.Extension 2) q.prime : Subgroup (MatrixGroup (q.Extension 2))) :
         Set (MatrixGroup (q.Extension 2)))) := by
     rw [ambientPositiveSylow_coe]

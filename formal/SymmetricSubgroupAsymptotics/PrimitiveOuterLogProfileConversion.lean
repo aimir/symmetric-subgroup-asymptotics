@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimitiveOuterLogProfile
-import SymmetricSubgroupAsymptotics.PrimitiveOuterOrderNumerics
-import SymmetricSubgroupAsymptotics.PrimitiveSemisimpleCompressionProfileData
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveOuterLogProfile
+public import SymmetricSubgroupAsymptotics.PrimitiveOuterOrderNumerics
+public import SymmetricSubgroupAsymptotics.PrimitiveSemisimpleCompressionProfileData
+
+@[expose] public section
 
 /-! # Converting the outer-log profile to primitive compression data -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

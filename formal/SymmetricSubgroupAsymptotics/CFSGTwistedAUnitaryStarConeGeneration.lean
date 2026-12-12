@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarRankOneAction
-import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoConeGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarRankOneAction
+public import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoConeGeneration
+
+@[expose] public section
 
 /-! Rank-one elements generate the actual natural shear group. The
 proof pulls back an arbitrary subgroup to literal Hermitian coefficients
 and uses the proved additive cone generation, retaining every original
 root word and the same natural fixed group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -54,6 +59,6 @@ theorem naturalRootStarGroup_le_of_rankOne (q : CFSG.PrimePower) (s : ℕ)
   have hmem : (starHermitianEquiv q s t ht htc) x.toAdd ∈ P := by rw [hP]; trivial
   change starFixed q s ((starHermitianEquiv q s t ht htc).symm
     ((starHermitianEquiv q s t ht htc) x.toAdd)) ∈ H at hmem
-  simpa only [AddEquiv.symm_apply_apply] using hmem
+  simpa only [AddEquiv.symm_apply_apply] using! hmem
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

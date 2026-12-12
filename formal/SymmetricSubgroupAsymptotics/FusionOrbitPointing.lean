@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.FusionLabelCounting
-import SymmetricSubgroupAsymptotics.FusionGoursatCount
-import Mathlib.GroupTheory.Subgroup.Centralizer
+module
+
+public import SymmetricSubgroupAsymptotics.FusionLabelCounting
+public import SymmetricSubgroupAsymptotics.FusionGoursatCount
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+
+@[expose] public section
 
 /-!
 # Literal distinguished-orbit pointing and deletion
@@ -70,7 +74,7 @@ def FusionOrbitModel (P : Subgroup (U × Equiv.Perm Z) → Prop) :
 
 /-- Physical subgroups admitting the indicated original orbit model. -/
 def FusionOrbitFamily (P : Subgroup (U × Equiv.Perm Z) → Prop) :=
-  FusionLabelledFamily (FusionOrbitModel U P)
+  FusionLabelledFamily (· ∈ FusionOrbitModel U P)
 
 theorem fusionOrbitModel_card (P : Subgroup (U × Equiv.Perm Z) → Prop) :
     Nat.card (FusionOrbitModel U P) = Nat.card {H // P H} := by
@@ -81,7 +85,7 @@ theorem fusionOrbitModel_card (P : Subgroup (U × Equiv.Perm Z) → Prop) :
 
 theorem fusionOrbitModel_natural (P : Subgroup (U × Equiv.Perm Z) → Prop)
     (hP : FusionOrbitNatural U P) :
-    FusionLabelNatural (fusionPointingSymmetries U) (FusionOrbitModel U P) := by
+    FusionLabelNatural (fusionPointingSymmetries U) (· ∈ FusionOrbitModel U P) := by
   rintro s ⟨c,rfl⟩ K ⟨H,rfl⟩
   exact ⟨⟨H.1.map (fusionOrbitCoordinateChange U c).toMonoidHom,hP c H.1 H.2⟩,
     fusionOrbitAction_map_coordinateChange U c H.1⟩
@@ -95,9 +99,9 @@ theorem fusionOrbitFamily_card_le [Fintype Ω] [Fintype Z]
         ((Fintype.card Z).factorial *
           (Nat.card (Subgroup.normalizer (U : Set (Equiv.Perm Ω))) : ℝ)) *
             Nat.card {H // P H} := by
-  have h := fusion_original_pointing_bound U (FusionOrbitModel U P)
+  have h := fusion_original_pointing_bound U (· ∈ FusionOrbitModel U P)
     (fusionOrbitModel_natural U P hP)
-  have hc : Nat.card {K // FusionOrbitModel U P K}=Nat.card {H // P H} :=
+  have hc : Nat.card {K // K ∈ FusionOrbitModel U P}=Nat.card {H // P H} :=
     fusionOrbitModel_card U P
   rw [hc] at h
   exact h

@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.PrimeCharacterOrderDivisibility
 binary relative head. The literal Klein subgroup is killed by a cubic
 conjugate norm; the remaining original quotient has odd order. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryFourA4NormalRelativeHead
 open BinaryFourBlockAugmentation BinaryKleinTernaryNormalChain SemidirectProduct
@@ -41,7 +42,7 @@ private theorem absolute_head_zero_of_card_dvd_three
     (H : Type) [Group H] [Finite H] (hH : Nat.card H ∣ 3) :
     Module.finrank (ZMod 2) (PrimeCharacters 2 H) = 0 := by
   let r := Module.finrank (ZMod 2) (PrimeCharacters 2 H)
-  have hd : 2 ^ r ∣ 3 := (primeCharacters_pow_finrank_dvd_card 2 H).trans hH
+  have hd : 2 ^ r ∣ 3 := (primeCharacters_pow_finrank_dvd_card' 2 H).trans hH
   by_contra hr
   have hrpos : 0 < r := Nat.pos_of_ne_zero hr
   obtain ⟨k, hk⟩ := Nat.exists_eq_add_of_le hrpos
@@ -72,7 +73,7 @@ theorem normal_relative_head_zero (N : Subgroup Complement) [N.Normal] :
       (fun z => ⟨inr z, rfl⟩)).toEquiv,
       Nat.card_congr (Multiplicative.toAdd : Ternary ≃ ZMod 3), Nat.card_zmod]
   have hcard : Nat.card (normalChainQuotient kleinKernel N) ∣ 3 := by
-    simpa only [hquot] using
+    simpa only [hquot] using!
       (normalChainQuotient kleinKernel N).card_subgroup_dvd_card
   have hz := absolute_head_zero_of_card_dvd_three _ hcard
   have h := primeRelativeHead_chain_le_absolute kleinKernel N 2 hKN

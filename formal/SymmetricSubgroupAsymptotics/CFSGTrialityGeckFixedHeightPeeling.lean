@@ -1,19 +1,25 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedHeightClassLifting
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedHeightClassLifting
+
+@[expose] public section
 
 /-! Genuine fixed-height peeling: remove the displayed fixed section
 product and retain an actually fixed element of the next height tail. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedHeightPeeling
+attribute [local instance] CFSGTrialityGeckHeightQuotientTwist.quotientGroup
 open CFSGTrialityGeckFixedHeightClassLifting CFSGTrialityGeckWordHeightCoordinates
 open CFSGTrialityGeckWordCoordinateTwist CFSGTrialityGeckWordRootIndex
 open CFSGTrialityGeckHeightCoordinateAction CFSGTrialityGeckHeightQuotientTwist
 open CFSGTrialityGeckPositiveTwist CFSGNormTwoCoordinateRootHeightFiltration
 open CFSGTrialityD4NormTwo
 
-private abbrev PeelPositive (K : Type) [Field K] :=
+abbrev PeelPositive (K : Type) [Field K] :=
   CFSGNormTwoCoordinateRootHeightQuotient.PositiveGroup (CartanMatrix.D 4)
     (CartanMatrix.D_diag 4) (CartanMatrix.D_transpose 4) D4_positive_definite
     (CartanMatrix.D_off_diag_nonpos 4) K

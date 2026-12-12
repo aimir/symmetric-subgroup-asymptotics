@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylFunctionalIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylFunctionalIntersection
+
+@[expose] public section
 
 /-! The genuine positive Weyl remainder lies in a functional tail when
 every root remaining positive has the stated positive functional height.
 This uses the checked sign-part generation, not an assumed coordinate
 chart or fixed-point section surjectivity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -43,7 +48,7 @@ theorem positive_intersection_le_functionalTail (K : Type) [Field K] [Finite K]
     rintro _ ⟨k,a,rfl⟩
     have hk : ∀ j,0≤(wordRoot A hs hp b₀ s₀ w k.val.val).val j := by
       simpa only [signRoots,Bool.false_eq_true,if_false,Finset.mem_filter,
-        Finset.mem_univ,true_and] using k.property
+        Finset.mem_univ,true_and] using! k.property
     exact root_mem_functionalTail A hd hs hp ho K f n k.val.val k.val.property
       (hf k.val hk) a.toAdd
   exact hle hu

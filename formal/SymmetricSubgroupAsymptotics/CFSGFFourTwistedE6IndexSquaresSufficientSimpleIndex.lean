@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalIndexSquare
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalIndexSquare
-import SymmetricSubgroupAsymptotics.CFSGTrialityIndexSquareSufficientSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalIndexSquare
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalIndexSquare
+public import SymmetricSubgroupAsymptotics.CFSGTrialityIndexSquareSufficientSimpleIndex
+
+@[expose] public section
 
 /-! The original F4 and twisted E6 index squares are proved. Their
 remaining model-budget leaves now request only the outer-order bound.
 The separate triality outer leaf and all other residuals are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

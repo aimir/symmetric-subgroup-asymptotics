@@ -6,6 +6,8 @@ transitive four-point binary group has no excessive proper normal.
 No finite catalogue or published excess classification is used. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -23,7 +25,7 @@ theorem normalGen_eq_zero_of_proper_card_le_two
   have hN : Nat.card N ≤ 1 := by nlinarith
   have hp := MarkedC4.ActualNormalGeneratorDensity.two_pow_normalGen_le_card N
   have hpzero : 2 ^ MarkedC4.normalGen N ≤ 2 ^ 0 := by
-    simpa only [pow_zero] using hp.trans hN
+    simpa only [pow_zero] using! hp.trans hN
   have hzero := (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp hpzero
   omega
 
@@ -62,7 +64,7 @@ theorem twoGroup_transitive_degree_four_proper_normalGen_le_one
       apply pGroup_uniformSubrepresentationGeneratorBound_of_head_le hU
       intro M
       have hh := pGroup_permutationSubrepresentationHead_le_div hU M
-      simpa only [hpoints] using hh
+      simpa only [hpoints] using! hh
     have hb := D.frame.normalGen_le_uniform_add_actual_top hact 1 hu N
     change MarkedC4.normalGen N ≤ 1 + MarkedC4.normalGen (N.map f) at hb
     omega

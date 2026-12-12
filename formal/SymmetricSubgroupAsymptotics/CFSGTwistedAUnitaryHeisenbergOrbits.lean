@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergIndex
-import SymmetricSubgroupAsymptotics.CFSGCentralTransitiveAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergIndex
+public import SymmetricSubgroupAsymptotics.CFSGCentralTransitiveAction
+
+@[expose] public section
 
 /-! Exact Heisenberg divisibility on an ACTUAL radical orbit where its
 centre acts nontrivially. The centre-orbit count is the index of the
 literal vector image of the original point stabilizer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

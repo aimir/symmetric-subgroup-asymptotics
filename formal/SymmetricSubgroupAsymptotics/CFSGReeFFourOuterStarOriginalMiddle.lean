@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterStarMiddleWord
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareOriginalWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterStarMiddleWord
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareOriginalWords
+
+@[expose] public section
 
 /-! The selected four-root conjugation identity is bound to the actual
 original fixed middle words for every parameter, including zero.
 The selected parameter itself need not be Ree-fixed; no such membership
 is used or claimed. The full outer root and higher layers are separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarScalarTransport
-import SymmetricSubgroupAsymptotics.CFSGFiniteScalarConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarScalarTransport
+public import SymmetricSubgroupAsymptotics.CFSGFiniteScalarConjugation
+
+@[expose] public section
 
 /-! The actual base-field automorphism of an ORIGINAL unitary star
 stabilizer. The ring laws and bijectivity follow from conjugation of
 the proved scalar centroid and finiteness of the actual Frobenius-fixed
 field; no field semilinearity is supplied to the construction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -50,7 +55,7 @@ theorem unitaryStarScalarRing_injective (q : CFSG.PrimePower) :
     A.val 0 0) h
   apply Subtype.ext
   change a.val * 1 = b.val * 1 at h00
-  simpa only [mul_one] using h00
+  simpa only [mul_one] using! h00
 
 theorem unitaryStarScalarRing_conjugate (q : CFSG.PrimePower) (s : ℕ)
     (t : q.Extension 2) (ht : t ≠ 0) (htc : t ∈ centralParameters q (s + 1))
@@ -68,7 +73,7 @@ theorem unitaryStarScalarRing_conjugate (q : CFSG.PrimePower) (s : ℕ)
   change unitaryStarCoefficientAut q s t ht htc f hinc
     (CFSGHermitianTwoByTwoRankOne.fixedScaleHom (definingFieldAutomorphism q 2) a.val a.property
       ((unitaryStarCoefficientAut q s t ht htc f hinc).symm A)) = _
-  simpa only [AddEquiv.apply_symm_apply] using he ((unitaryStarCoefficientAut q s t ht htc f hinc).symm A)
+  simpa only [AddEquiv.apply_symm_apply] using! he ((unitaryStarCoefficientAut q s t ht htc f hinc).symm A)
 
 def unitaryStarFixedFieldAut (q : CFSG.PrimePower) (s : ℕ)
     (t : q.Extension 2) (ht : t ≠ 0) (htc : t ∈ centralParameters q (s + 1))
@@ -100,6 +105,6 @@ theorem unitaryStarFixedFieldAut_intertwines (q : CFSG.PrimePower) (s : ℕ)
   change unitaryStarCoefficientAut q s t ht htc f hinc
     (unitaryStarScalarRing q a ((unitaryStarCoefficientAut q s t ht htc f hinc).symm
       (unitaryStarCoefficientAut q s t ht htc f hinc A))) = _ at he
-  simpa only [AddEquiv.symm_apply_apply] using he
+  simpa only [AddEquiv.symm_apply_apply] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

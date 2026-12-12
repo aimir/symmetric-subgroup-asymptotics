@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalMiddleWeylScalarWord
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalMiddleWeylCoset
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormMatrixDiagonal
-import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleWeylCoordinateSteps
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalMiddleWeylScalarWord
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalMiddleWeylCoset
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormMatrixDiagonal
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleWeylCoordinateSteps
+
+@[expose] public section
 
 /-! The actual source residual of a retained negative-middle scalar lies
 in the actual diagonal preimage. Only one element membership is reflected
 through the central quotient; no quotient automorphism is lifted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix

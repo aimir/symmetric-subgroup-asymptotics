@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeTorusIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeTorusIndex
+
+@[expose] public section
 
 /-! The paired-torus image on the norm-one residual plane has index at
 most two. This is the actual fibre of the original norm/quotient map,
 with its norm component equal to one, rather than a cardinal heuristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDNormOneTorusIndex

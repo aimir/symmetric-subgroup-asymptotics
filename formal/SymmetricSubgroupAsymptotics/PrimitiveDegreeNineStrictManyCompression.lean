@@ -6,6 +6,7 @@ degree at most eight. This strict local reduction supplies the original
 minimal-block compression whenever the original action has at least two
 blocks, without any local parity loss or primitive catalogue. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure
 

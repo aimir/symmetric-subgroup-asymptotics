@@ -1,16 +1,22 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckGenerators
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNormalizedEntries
-import SymmetricSubgroupAsymptotics.CFSGSerreLocalNilpotence
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckGenerators
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNormalizedEntries
+public import SymmetricSubgroupAsymptotics.CFSGSerreLocalNilpotence
+
+@[expose] public section
 
 /-! A genuine rational representation of the ORIGINAL G2 Serre quotient
 in the literal folded D4 Geck matrices. Both Serre powers follow from
 actual finite-dimensional sl2 triples. This constructs the rational map,
 not an integral/group action comparison or source faithfulness. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckSerreRepresentation
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 open CFSGGTwoD4GeckGenerators CFSGTrialityD4NormTwo CFSGNormTwoGeckColumns
 open CFSG.Models.Chevalley
 
@@ -37,7 +43,7 @@ theorem positive_ne_zero (i : Fin 2) : positive i≠0 := by
   have hh := congrArg (fun M : Mat=>M (.inl (Index (representative i)))
     (.inr (negativeIndex (CartanMatrix.D 4) (CartanMatrix.D_transpose 4)
       D4_positive_definite (Index (representative i))))) h
-  dsimp only at hh
+  dsimp -failIfUnchanged only at hh
   rw [positive_selected_entry,Matrix.zero_apply] at hh
   exact one_ne_zero hh
 
@@ -46,14 +52,14 @@ theorem cartan_ne_zero (i : Fin 2) : cartan i≠0 := by
   have hh := HE i i
   rw [h,zero_lie,CartanMatrix.G₂_diag] at hh
   have he : (2:ℚ) • positive i=0 := by
-    simpa only [two_smul] using hh.symm
+    simpa only [two_smul] using! hh.symm
   exact positive_ne_zero i ((smul_eq_zero.mp he).resolve_left (by norm_num))
 
 def sl2Triple (i : Fin 2) : IsSl2Triple (cartan i) (positive i) (negative i) where
   h_ne_zero := cartan_ne_zero i
-  lie_e_f := by simpa only [if_pos rfl] using EF i i
-  lie_h_e_nsmul := by simpa only [CartanMatrix.G₂_diag,two_smul] using HE i i
-  lie_h_f_nsmul := by simpa only [CartanMatrix.G₂_diag,two_smul] using HF i i
+  lie_e_f := by simpa only [if_pos rfl] using! EF i i
+  lie_h_e_nsmul := by simpa only [CartanMatrix.G₂_diag,two_smul] using! HE i i
+  lie_h_f_nsmul := by simpa only [CartanMatrix.G₂_diag,two_smul] using! HF i i
 
 theorem positive_serre (i j : Fin 2) :
     (LieAlgebra.ad ℚ Mat (positive i)^(-CartanMatrix.G₂ i j).toNat) ⁅positive i,positive j⁆=0 := by
@@ -120,7 +126,7 @@ theorem rational_image_mem_geck (x : RationalLie CartanMatrix.G₂) :
     cases g with
     | H i=>
       rw [rationalRepresentation_H]
-      have he : ⁅positive i,negative i⁆=cartan i := by simpa only [if_pos rfl] using EF i i
+      have he : ⁅positive i,negative i⁆=cartan i := by simpa only [if_pos rfl] using! EF i i
       rw [←he]
       exact T.lie_mem (positive_mem_geck i) (negative_mem_geck i)
     | E i=>rw [rationalRepresentation_E];exact positive_mem_geck i

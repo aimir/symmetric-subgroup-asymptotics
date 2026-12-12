@@ -6,6 +6,7 @@ Point lookup is division by2^(5*p) followed by mod32, replacing the large
 passed raw map at each valid point; the existing typed shadow is retained.
 No fresh seeds, candidate evaluation or desired capacity premise occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyTwoPackedPointMaps
 open SignedPermutationWordPointEvaluation SignedPermutationWordPointEncoding

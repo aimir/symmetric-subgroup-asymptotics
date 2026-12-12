@@ -9,6 +9,8 @@ large sections use the checked nonelementary faithfulness theorem.
 Every normal N and its original top image remain unchanged. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 
@@ -45,7 +47,7 @@ theorem small_top_section_le_six_unit
     (F.section_base_abelianization_card_le N).trans hTopAb
   by_cases hsmall : Module.finrank (ZMod 2) (F.kernelSpace ⧸ F.normalSpace N) ≤ 4
   · have hQcard : Nat.card (U ⧸ N) ≤ 512 := by
-      simpa using F.section_order_le_of_finrank_le N 4 32 hsmall htop
+      simpa using! F.section_order_le_of_finrank_le N 4 32 hsmall htop
     have hcenter : Nat.card (Subgroup.center (U ⧸ N)) ≤ 16 := by
       by_cases hBab : ∀ a b : B, a*b=b*a
       · letI smallTopSectionUnit_baseComm : IsMulCommutative B := ⟨⟨hBab⟩⟩
@@ -75,7 +77,7 @@ theorem small_top_section_le_six_unit
         have hi : Nat.card (F.sectionRepresentation N).invariants ≤ 4 := by
           rw [show Nat.card (F.sectionRepresentation N).invariants =
               2 ^ Module.finrank (ZMod 2) (F.sectionRepresentation N).invariants from by
-                simpa only [Nat.card_zmod] using
+                simpa only [Nat.card_zmod] using!
                   (Module.natCard_eq_pow_finrank (K := ZMod 2)
                     (V := (F.sectionRepresentation N).invariants))]
           exact Nat.pow_le_pow_right (by decide : 0 < (2 : ℕ)) (by omega)
@@ -86,7 +88,7 @@ theorem small_top_section_le_six_unit
   · have hlarge : 4 < Module.finrank (ZMod 2) (F.kernelSpace ⧸ F.normalSpace N) := by omega
     have hcenter := F.large_eight_section_center_card_le_four N hact hU hnon (by simp) hlarge
     have hQcard : Nat.card (U ⧸ N) ≤ 2048 := by
-      simpa using F.section_order_le_of_finrank_le N 6 32 hsection htop
+      simpa using! F.section_order_le_of_finrank_le N 6 32 hsection htop
     exact BinaryRankFiveCardUnitBounds.unit_of_card_le_twoThousand_center_le_four
       hQ hQrank hQcard hcenter
 

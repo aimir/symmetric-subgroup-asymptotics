@@ -1,4 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSerreEF
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSerreEF
+
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+@[expose] public section
 
 /-! Exact support/triangularity of the literal symplectic positive simple
 roots. These are uniform index arguments, not finite matrix certificates. -/

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSingerAdjoint
-import SymmetricSubgroupAsymptotics.CFSGLinearFixedComplement
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSingerAdjoint
+public import SymmetricSubgroupAsymptotics.CFSGLinearFixedComplement
+
+@[expose] public section
 
 /-! Every Cartan column of the actual Singer word has order dividing
 seven: its complement to the two A2 Cartan columns is fixed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -48,26 +53,26 @@ theorem singer_cartan_seven (K : Type*) [CommRing K] [CharP K 2] (i j : Fin r)
     rw [←integerPairing_eq_cartan A hs hp b,integer_symmetric A hs];exact hij
   have hpx : p x=x+a • e := unit_cartan_general A hs hp b s K i k
   have hpu : p u=u := by
-    simpa only [CharP.ofNat_eq_zero K 2,zero_smul,add_zero] using unit_cartan A hs hp b s K i
+    simpa only [CharP.ofNat_eq_zero K 2,zero_smul,add_zero] using! unit_cartan A hs hp b s K i
   have hpv : p v=v+e := by
-    simpa only [hcij,habs1,Int.cast_one,one_smul] using
+    simpa only [hcij,habs1,Int.cast_one,one_smul] using!
       unit_cartan_general A hs hp b s K i (s j)
   have hqx : q x=x+a • u := by
-    simpa only [hsub] using weyl_cartan_general A hs hp b s K i k
+    simpa only [hsub] using! weyl_cartan_general A hs hp b s K i k
   have hqu : q u=u := by
     simpa only [RootPairing.Base.cartanMatrix_apply_same,habs2,Int.cast_ofNat,
-      CharP.ofNat_eq_zero K 2,zero_smul,sub_zero] using weyl_cartan_general A hs hp b s K i (s i)
+      CharP.ofNat_eq_zero K 2,zero_smul,sub_zero] using! weyl_cartan_general A hs hp b s K i (s i)
   have hqv : q v=v+u := by
-    simpa only [hcij,habs1,Int.cast_one,one_smul,hsub] using
+    simpa only [hcij,habs1,Int.cast_one,one_smul,hsub] using!
       weyl_cartan_general A hs hp b s K i (s j)
   have htx : t x=x+c • v := by
-    simpa only [hsub] using weyl_cartan_general A hs hp b s K j k
+    simpa only [hsub] using! weyl_cartan_general A hs hp b s K j k
   have htu : t u=u+v := by
-    simpa only [hcji,habs1,Int.cast_one,one_smul,hsub] using
+    simpa only [hcji,habs1,Int.cast_one,one_smul,hsub] using!
       weyl_cartan_general A hs hp b s K j (s i)
   have htv : t v=v := by
     simpa only [RootPairing.Base.cartanMatrix_apply_same,habs2,Int.cast_ofNat,
-      CharP.ofNat_eq_zero K 2,zero_smul,sub_zero] using weyl_cartan_general A hs hp b s K j (s j)
+      CharP.ofNat_eq_zero K 2,zero_smul,sub_zero] using! weyl_cartan_general A hs hp b s K j (s j)
   have hc := CFSGLinearFixedComplement.complement_fixed p q t x u v e a c
     hpx hpu hpv hqx hqu hqv htx htu htv
   have hfix : singerOperator A hs hp b s K i j (x-c • u-a • v)=x-c • u-a • v := by

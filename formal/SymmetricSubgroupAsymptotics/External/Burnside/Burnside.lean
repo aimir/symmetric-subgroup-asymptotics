@@ -1,3 +1,5 @@
+module
+
 /-
 Copyright (c) 2026 Rado Kirov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -7,11 +9,14 @@ Authors: Rado Kirov
 https://github.com/ianklatzco/odd-order-lean/tree/22f7b889b7919c0487057b928079b79baf4f2e00/
 leaneval/finite_group_isSolvable_of_card_eq_prime_pow_mul_prime_pow/Submission.
 Upstream attribution and Apache-2.0 license are retained. -/
-import SymmetricSubgroupAsymptotics.External.Burnside.SchurZassenhaus
-import SymmetricSubgroupAsymptotics.External.Burnside.CharacterArith
-import Mathlib.GroupTheory.Nilpotent
-import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
-import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
+public import SymmetricSubgroupAsymptotics.External.Burnside.SchurZassenhaus
+public import SymmetricSubgroupAsymptotics.External.Burnside.CharacterArith
+public import Mathlib.GroupTheory.Nilpotent
+public import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
+public import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
+
+public import Mathlib.RingTheory.Norm.Transitivity
+@[expose] public section
 
 /-!
 # Burnside's `p^a q^b` theorem
@@ -62,10 +67,10 @@ open scoped ClassFunction
 universe u
 
 private theorem port_isIntegral_intCast (z : ℤ) : IsIntegral ℤ (z : ℂ) := by
-  simpa using (isIntegral_algebraMap (R := ℤ) (A := ℂ) (x := z))
+  simpa using! (isIntegral_algebraMap (R := ℤ) (A := ℂ) (x := z))
 
 private theorem port_isIntegral_natCast (n : ℕ) : IsIntegral ℤ (n : ℂ) := by
-  simpa using port_isIntegral_intCast (n : ℤ)
+  simpa using! port_isIntegral_intCast (n : ℤ)
 
 /-! ### A shared analytic kit: eigen-projections and the scalar-action lemma
 
@@ -111,7 +116,7 @@ private theorem Module.End.exists_zeta_pow_eigenProjections {f : Module.End ℂ 
         have : ∑ j ∈ range n, ζ⁻¹ ^ (i * j) = 0 := by
           have := geom_sum_eq hne1 n
           simp only [hpow1, sub_self, zero_div] at this
-          simpa only [pow_mul] using this
+          simpa only [pow_mul] using! this
         rw [this, zero_smul]
     calc ∑ j ∈ range n, Q j
         = (n : ℂ)⁻¹ • ∑ j ∈ range n, ∑ i ∈ range n, ζ⁻¹ ^ (i * j) • f ^ i := by
@@ -183,7 +188,7 @@ private theorem Module.End.exists_zeta_pow_eigenProjections {f : Module.End ℂ 
     refine ⟨fun x => LinearMap.mem_range_self _ x, fun x hx => ?_⟩
     obtain ⟨y, rfl⟩ := hx
     have := congrArg (fun T : Module.End ℂ V => T y) (hQQ j)
-    simpa [Module.End.mul_apply] using this
+    simpa [Module.End.mul_apply] using! this
   exact ⟨Q, hQsum, hfQ, hproj⟩
 
 end EigenKit
@@ -297,7 +302,7 @@ private theorem Module.End.eq_smul_one_of_trace_eq_mul_finrank {V : Type*} [AddC
     refine LinearMap.ext fun x => ?_
     have hx := (hproj j).map_mem x
     rw [hrange0] at hx
-    simpa using hx
+    simpa using! hx
   by_cases hexists : ∃ j ∈ range n, m j ≠ 0
   · obtain ⟨j₀, hj₀mem, hj₀ne⟩ := hexists
     have hother0 : ∀ j ∈ range n, j ≠ j₀ → Q j = 0 := by
@@ -355,14 +360,14 @@ private theorem Irr.exists_eq_sum_zeta_pow_mul_natCast (χ : Irr G) (g : G) {ζ 
   obtain ⟨m, hm⟩ := Module.End.trace_eq_sum_zeta_pow_mul_natCast hn hpow1 hζ
   have hχg : χ g = trace ℂ (↥N) (MonoidAlgebra.actionEnd (↥N) g) := by
     have := congrArg (fun φ : ClassFunction G => φ g) hχ
-    simpa [MonoidAlgebra.moduleCharacter_apply] using this
+    simpa [MonoidAlgebra.moduleCharacter_apply] using! this
   have hχ1 : χ 1 = (Module.finrank ℂ (↥N) : ℂ) := by
     have := congrArg (fun φ : ClassFunction G => φ 1) hχ
-    simpa [MonoidAlgebra.moduleCharacter_one] using this
+    simpa [MonoidAlgebra.moduleCharacter_one] using! this
   refine ⟨m, ?_, ?_⟩
   · have h1 := hm 1
     rw [hχg]
-    simpa using h1
+    simpa using! h1
   · have h0 := hm 0
     simp only [pow_zero, one_mul] at h0
     rw [LinearMap.trace_one ℂ (↥N)] at h0
@@ -390,7 +395,7 @@ theorem Irr.eq_zero_or_norm_eq (χ : Irr G) (g : G) {d : ℕ} (hd : (χ 1 : ℂ)
         ((ConjClasses.mem_carrier_iff_mk_eq.mp
           (ConjClasses.mem_carrier_iff_mk_eq.mpr c.out_eq)).trans (hcdef ▸ rfl))
     have := χ.toClassFunction.apply_eq_of_isConj hxc
-    simpa using this
+    simpa using! this
   have homega : Irr.omega χ c = (Nat.card c.carrier : ℂ) * χ g / d := by
     rw [Irr.omega_eq, hcout, hd]
   have hcardmul : (Nat.card c.carrier : ℂ) * (χ g / d) = Irr.omega χ c := by
@@ -538,10 +543,10 @@ theorem Irr.mem_ker_iff (χ : Irr G) (g : G) : g ∈ χ.ker ↔ χ g = χ 1 := b
     χ.exists_simple'.choose_spec.2
   have hχg : χ g = trace ℂ N (MonoidAlgebra.actionEnd N g) := by
     have := congrArg (fun φ : ClassFunction G => φ g) hχ
-    simpa [MonoidAlgebra.moduleCharacter_apply] using this
+    simpa [MonoidAlgebra.moduleCharacter_apply] using! this
   have hχ1 : χ 1 = (Module.finrank ℂ N : ℂ) := by
     have := congrArg (fun φ : ClassFunction G => φ 1) hχ
-    simpa [MonoidAlgebra.moduleCharacter_one] using this
+    simpa [MonoidAlgebra.moduleCharacter_one] using! this
   have hkeriff : g ∈ χ.ker
       ↔ Representation.ofModule' (k := ℂ) (G := G) N g = 1 := Iff.rfl
   rw [hkeriff]
@@ -600,10 +605,10 @@ private theorem Irr.exists_scalar_of_norm_eq_degree (χ : Irr G) (g : G) {d : �
     χ.exists_simple'.choose_spec.2
   have hχg : χ g = trace ℂ N (MonoidAlgebra.actionEnd N g) := by
     have := congrArg (fun φ : ClassFunction G => φ g) hχ
-    simpa [MonoidAlgebra.moduleCharacter_apply] using this
+    simpa [MonoidAlgebra.moduleCharacter_apply] using! this
   have hχ1 : χ 1 = (Module.finrank ℂ N : ℂ) := by
     have := congrArg (fun φ : ClassFunction G => φ 1) hχ
-    simpa [MonoidAlgebra.moduleCharacter_one] using this
+    simpa [MonoidAlgebra.moduleCharacter_one] using! this
   have hd0 : d ≠ 0 := by
     obtain ⟨d', hd'0, hd'⟩ := χ.exists_degree
     have : (d : ℂ) = (d' : ℂ) := hd.symm.trans hd'
@@ -699,7 +704,7 @@ theorem not_isSimpleGroup_of_conjClasses_card_eq_prime_pow [IsSimpleGroup G]
     have hne_one : χ0 ≠ Irr.one := (Finset.mem_erase.mp hχ0mem).1
     have hkertop : χ0.ker ≠ ⊤ := fun h => hne_one (Irr.eq_one_of_ker_eq_top χ0 h)
     have hkerbot : χ0.ker = ⊥ :=
-      (IsSimpleGroup.eq_bot_or_eq_top_of_normal χ0.ker (Irr.ker.normal χ0)).resolve_right hkertop
+      (IsSimpleGroup.eq_bot_or_eq_top_of_normal χ0.ker).resolve_right hkertop
     have hgcenter : g ∈ Subgroup.center G := by
       rw [Subgroup.mem_center_iff]
       intro h
@@ -715,8 +720,7 @@ theorem not_isSimpleGroup_of_conjClasses_card_eq_prime_pow [IsSimpleGroup G]
       rw [hbot, Subgroup.mem_bot] at hgcenter
       exact hg1 hgcenter
     have hcenter_top : Subgroup.center G = ⊤ :=
-      (IsSimpleGroup.eq_bot_or_eq_top_of_normal (Subgroup.center G)
-        inferInstance).resolve_left hcenter_ne_bot
+      (IsSimpleGroup.eq_bot_or_eq_top_of_normal (Subgroup.center G)).resolve_left hcenter_ne_bot
     exact hab (Subgroup.center_eq_top_iff.mp hcenter_top)
   · -- the bad case: every nonprincipal character has `p ∣ deg` or vanishes at `g` — impossible
     have hall2 : ∀ χ0 ∈ Finset.univ.erase (Irr.one : Irr G),
@@ -816,7 +820,7 @@ set_option linter.unusedFintypeInType false in
 strong induction on `n` is available (the group type `G` itself cannot be inducted on). -/
 private theorem burnside_solvable_aux (p q : ℕ) (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) :
     ∀ n : ℕ, ∀ {a b : ℕ} {G : Type*} [Group G] [Finite G],
-      Nat.card G = n → n = p ^ a * q ^ b → IsSolvable G := by
+      Nat.card G = n → n = p ^ a * q ^ b → Group.IsSolvable G := by
   intro n
   induction n using Nat.strong_induction_on with
   | _ n ih =>
@@ -829,7 +833,7 @@ private theorem burnside_solvable_aux (p q : ℕ) (hp : p.Prime) (hq : q.Prime) 
     · haveI : Subsingleton G := (Nat.card_eq_one_iff_unique.mp (hn1 ▸ hcardG)).1
       infer_instance
     by_cases hcomm : ∀ x y : G, x * y = y * x
-    · exact isSolvable_of_comm hcomm
+    · exact Group.isSolvable_of_comm hcomm
     by_cases hexistsN : ∃ N : Subgroup G, N.Normal ∧ N ≠ ⊥ ∧ N ≠ ⊤
     · obtain ⟨N, hNnormal, hNbot, hNtop⟩ := hexistsN
       haveI := hNnormal
@@ -843,8 +847,8 @@ private theorem burnside_solvable_aux (p q : ℕ) (hp : p.Prime) (hq : q.Prime) 
       have hNlt : Nat.card N < n := by rw [← hcardG]; exact Subgroup.card_lt_card_of_ne_top hNtop
       have hQlt : Nat.card (G ⧸ N) < n := by
         rw [← hcardG]; exact Subgroup.card_quotient_lt_card_of_ne_bot hNbot
-      haveI hNsolv : IsSolvable N := ih (Nat.card N) hNlt rfl hNeq
-      haveI hQsolv : IsSolvable (G ⧸ N) := ih (Nat.card (G ⧸ N)) hQlt rfl hQeq
+      haveI hNsolv : Group.IsSolvable N := ih (Nat.card N) hNlt rfl hNeq
+      haveI hQsolv : Group.IsSolvable (G ⧸ N) := ih (Nat.card (G ⧸ N)) hQlt rfl hQeq
       exact solvable_of_ker_le_range N.subtype (QuotientGroup.mk' N)
         (le_of_eq (by rw [QuotientGroup.ker_mk', Subgroup.range_subtype]))
     · exfalso
@@ -858,7 +862,7 @@ private theorem burnside_solvable_aux (p q : ℕ) (hp : p.Prime) (hq : q.Prime) 
         exact hexistsN ⟨H, hHnormal, hcon.1, hcon.2⟩⟩
       have hab : ¬ IsMulCommutative G := mt isMulCommutative_iff.mp hcomm
       have hcenterbot : Subgroup.center G = ⊥ := by
-        rcases hsimple.eq_bot_or_eq_top_of_normal (Subgroup.center G) inferInstance with h | h
+        rcases hsimple.eq_bot_or_eq_top_of_normal (Subgroup.center G) with h | h
         · exact h
         · exact absurd (isMulCommutative_iff.mpr fun x y =>
             (Subgroup.mem_center_iff.mp (h ▸ Subgroup.mem_top x) y).symm) hab
@@ -891,7 +895,7 @@ private theorem burnside_solvable_aux (p q : ℕ) (hp : p.Prime) (hq : q.Prime) 
               = (z0 : (Q : Subgroup G)) * w :=
             fun w => Subgroup.mem_center_iff.mp z0.2 w
           have hval := congrArg (fun t : (Q : Subgroup G) => (t : G)) (hcommQ ⟨x, hx⟩)
-          simpa [hzdef] using hval.symm
+          simpa [hzdef] using! hval.symm
         have hQdvdCent : Nat.card Q ∣ Nat.card (Subgroup.centralizer ({z} : Set G)) :=
           Subgroup.card_dvd_of_le hQlecent
         obtain ⟨m, hm⟩ := hQdvdCent
@@ -919,7 +923,7 @@ private theorem burnside_solvable_aux (p q : ℕ) (hp : p.Prime) (hq : q.Prime) 
                 * Nat.card (Subgroup.centralizer ({z} : Set G)) = 1 * Nat.card G := by
               rw [hclasseq, one_mul]
             rw [hkeq] at hone
-            simpa using hone
+            simpa using! hone
           have hzcenter : z ∈ Subgroup.center G := by
             rw [Subgroup.mem_center_iff]
             intro g
@@ -934,7 +938,7 @@ solvable. The headline result of the M2 character-theory plan, formalized via th
 dichotomy (Stage 1), the class-size lemma (Stage 2), and strong induction on `|G|` combined with
 the Sylow-center pigeonhole for the simple case (Stage 3). -/
 theorem burnside_solvable {p q : ℕ} [Fact p.Prime] [Fact q.Prime] {a b : ℕ} {G : Type*}
-    [Group G] [Finite G] (h : Nat.card G = p ^ a * q ^ b) : IsSolvable G := by
+    [Group G] [Finite G] (h : Nat.card G = p ^ a * q ^ b) : Group.IsSolvable G := by
   by_cases hpq : p = q
   · -- degenerate case: `p = q`, so `G` is a single prime's `p`-group, hence nilpotent/solvable
     subst hpq

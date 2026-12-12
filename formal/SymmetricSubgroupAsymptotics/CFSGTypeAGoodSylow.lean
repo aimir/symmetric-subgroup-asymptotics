@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGUpperUnitriangularSylow
-import SymmetricSubgroupAsymptotics.CFSGUpperUnitriangularNormalizer
-import SymmetricSubgroupAsymptotics.CFSGUpperTriangularSoluble
-import SymmetricSubgroupAsymptotics.CFSGTypeAUpperOppositeGeneration
-import SymmetricSubgroupAsymptotics.CFSGGoodSylowPrimeSurjective
-import Mathlib.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUpperUnitriangularSylow
+public import SymmetricSubgroupAsymptotics.CFSGUpperUnitriangularNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGUpperTriangularSoluble
+public import SymmetricSubgroupAsymptotics.CFSGTypeAUpperOppositeGeneration
+public import SymmetricSubgroupAsymptotics.CFSGGoodSylowPrimeSurjective
+public import Mathlib.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup
+
+@[expose] public section
 
 /-! Actual good defining-characteristic Sylow data for every literal
 PSL_n over a finite field, n≥2. The unitriangular Sylow, its original
@@ -11,6 +15,7 @@ soluble normalizer, and the signed-reversal conjugating element are all
 constructed in the same matrix group before taking its actual center
 quotient. There is no remaining normalizer/order/generation premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeAGoodSylow
@@ -26,8 +31,8 @@ def actualUpperSylow (F : Type*) [Field F] [Finite F] (p n : ℕ)
 
 theorem actualUpperSylow_normalizer_soluble (F : Type*) [Field F] [Finite F]
     (p n : ℕ) [Fact p.Prime] [CharP F p] :
-    IsSolvable (Subgroup.normalizer (actualUpperSylow F p n : Set (SL F n))) := by
-  letI : IsSolvable (borel F n) := borel_soluble F n
+    Group.IsSolvable (Subgroup.normalizer (actualUpperSylow F p n : Set (SL F n))) := by
+  letI : Group.IsSolvable (borel F n) := borel_soluble F n
   exact solvable_of_solvable_injective
     (f := Subgroup.inclusion (normalizer_upperUnitriangular_le_borel F n))
     (Subgroup.inclusion_injective _)

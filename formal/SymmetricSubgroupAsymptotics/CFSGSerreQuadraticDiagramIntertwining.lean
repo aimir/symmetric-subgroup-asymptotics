@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixOperators
-import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorExt
-import SymmetricSubgroupAsymptotics.CFSGSerreDiagramLattice
-import Mathlib.LinearAlgebra.Matrix.Reindex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixOperators
+public import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorExt
+public import SymmetricSubgroupAsymptotics.CFSGSerreDiagramLattice
+public import Mathlib.LinearAlgebra.Matrix.Reindex
+
+@[expose] public section
 
 /-! Actual diagram covariance through a quadratic Serre realization.
 Matching the original integer generator images proves intertwining on
@@ -11,6 +15,7 @@ assumed. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 open scoped TensorProduct
 namespace SymmetricSubgroupAsymptotics.CFSGSerreQuadraticDiagramIntertwining
 open CFSG.Models.Chevalley CFSGSerreDiagram CFSGSerreQuadraticMatrix

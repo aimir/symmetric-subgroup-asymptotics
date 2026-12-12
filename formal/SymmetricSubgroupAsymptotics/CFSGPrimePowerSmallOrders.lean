@@ -5,6 +5,7 @@ import Lean.Elab.Tactic.Omega
 /-! Small field-order arithmetic follows from the literal prime-power
 parameters; it requires no catalogue or classification hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGPrimePowerSmallOrders
 
 theorem order_isPrimePow (q : CFSG.PrimePower) : IsPrimePow q.order :=

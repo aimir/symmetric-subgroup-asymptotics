@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticStarPairs
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexR11Action
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticShell
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticStarPairs
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexR11Action
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticShell
+
+@[expose] public section
 
 /-! Every original singular point lies on an actual R11 seed pair.
 An original elementary word takes its axis to e0; the companions e1
 and f1 are pulled back by the inverse word. Valid also over F2. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

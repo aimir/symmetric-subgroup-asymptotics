@@ -8,6 +8,8 @@ translation differences and full prefix stability retain all lower terms;
 the dimension-thirteen endpoint has just three genuine generators. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra
 namespace SymmetricSubgroupAsymptotics

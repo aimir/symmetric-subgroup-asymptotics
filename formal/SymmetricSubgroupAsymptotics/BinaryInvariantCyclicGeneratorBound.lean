@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryInvariantCyclicOrbitRegistry
-import SymmetricSubgroupAsymptotics.InducedSubrepresentationCount
-import SymmetricSubgroupAsymptotics.RepresentationCoordinateHeads
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryInvariantCyclicOrbitRegistry
+public import SymmetricSubgroupAsymptotics.InducedSubrepresentationCount
+public import SymmetricSubgroupAsymptotics.RepresentationCoordinateHeads
+
+@[expose] public section
 
 /-!
 # Module-generator bounds from cyclic invariant-state registries
@@ -97,7 +101,7 @@ theorem representationGeneratedBy_of_iSup_binaryOrbitSpan
       exact hx
     have hxP := hWPbase hxW
     change rho.asModuleEquiv.symm (rho.asModuleEquiv x) ∈ P at hxP
-    simpa only [LinearEquiv.symm_apply_apply] using hxP
+    simpa only [LinearEquiv.symm_apply_apply] using! hxP
   have hcode : ∀ j, code j ∈ W.asSubmodule := by
     intro j
     apply hPW
@@ -111,7 +115,7 @@ theorem representationGeneratedBy_of_iSup_binaryOrbitSpan
   have hmap := congrArg (Submodule.map e.toLinearMap) hsubtype
   rw [Submodule.map_top, LinearMap.range_eq_top.mpr e.surjective,
     Submodule.map_span, ← Set.range_comp] at hmap
-  simpa only [Function.comp_apply, e] using hmap
+  simpa only [Function.comp_apply, e] using! hmap
 
 /-- Finite padded cyclic generators for every state in a complete invariant
 registry.  The generated source proves `state_eq` by following the already

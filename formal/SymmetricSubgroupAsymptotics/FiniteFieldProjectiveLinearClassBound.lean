@@ -7,6 +7,7 @@ import Mathlib.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup
 SL via the proved determinant/gcd conjugacy fibre, then the SAME full
 central quotient PSL. There is no source recognition or action census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -26,7 +27,7 @@ theorem general_class_card_le_coefficients :
     rw [Module.finrank_pi]
     exact Fintype.card_pos
   exact hc.trans (by
-    simpa only [Module.finrank_pi] using
+    simpa only [Module.finrank_pi] using!
       FiniteFieldLinearCyclicClassBound.class_card_le_coefficients (K := K) (V := I → K) hd)
 
 private theorem special_class_card_le_gcd_mul_general :
@@ -49,7 +50,7 @@ private theorem special_class_card_le_gcd_mul_general :
         change f (ConjClasses.mk A)=c
         rw [hA]
         exact a.property
-      simpa only [hc] using SpecialLinearConjugacyFibre.class_fibre_card_le_gcd K I A
+      simpa only [hc] using! SpecialLinearConjugacyFibre.class_fibre_card_le_gcd K I A
     · letI : IsEmpty {a : ConjClasses (Matrix.SpecialLinearGroup I K) // f a=c} :=
         ⟨fun a => he ⟨a⟩⟩
       simp only [Nat.card_of_isEmpty,Nat.zero_le]

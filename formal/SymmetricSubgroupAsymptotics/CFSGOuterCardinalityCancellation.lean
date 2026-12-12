@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! Actual inner/outer order cancellation for a finite nonabelian
 simple group. No quantitative automorphism estimate is assumed here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOuterCardinalityCancellation
 open PrimitiveSocleRawStructure

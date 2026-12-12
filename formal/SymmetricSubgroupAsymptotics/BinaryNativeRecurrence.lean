@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryNativeOwnerPartition
-import SymmetricSubgroupAsymptotics.BinaryFrontierTransport
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryNativeOwnerPartition
+public import SymmetricSubgroupAsymptotics.BinaryFrontierTransport
+
+@[expose] public section
 
 /-!
 # Native complete binary-error recurrence
@@ -12,6 +16,7 @@ native interface consumed by the odd-marker transport.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical

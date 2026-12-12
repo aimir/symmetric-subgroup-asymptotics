@@ -1,19 +1,27 @@
-import SymmetricSubgroupAsymptotics.CentralKernelSelfNormalizerInjectivity
-import SymmetricSubgroupAsymptotics.CFSGTitsPositiveSelfNormalizer
-import SymmetricSubgroupAsymptotics.CFSGTitsAmbientPairAlignment
+module
+
+public import SymmetricSubgroupAsymptotics.CentralKernelSelfNormalizerInjectivity
+public import SymmetricSubgroupAsymptotics.CFSGTitsPositiveSelfNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGTitsAmbientPairAlignment
+
+@[expose] public section
 
 /-! The FULL binary derived-centre quotient is actually injective.
 This follows from the checked exact Sylow normalizer and the already
 proved quotient injectivity on that SAME Sylow, so no full-centre
 vanishing or automorphism-lifting assumption is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTitsDerivedCentralQuotientEquivalence
 open CFSGTitsPositiveSelfNormalizer CFSGTitsAmbientPairAlignment
 open CFSGReeFFourOriginalPositiveSylow CFSGReeFFourFixedModelEquivalence
 open CFSGReeFFourAmbientCentralQuotientAction CFSGReeFFourAllParameterDerivedPositive
-private abbrev D := commutator (originalModelFixed 0)
+abbrev D := commutator (originalModelFixed 0)
+
+local instance derivedMulOne : MulOne D :=
+  (inferInstance : Group D).toDivInvMonoid.toMonoid.toMulOneClass.toMulOne
 
 theorem derivedReeHom_injective : Function.Injective (derivedReeHom 0) :=
   CentralKernelSelfNormalizerInjectivity.injective (derivedReeHom 0)
@@ -25,8 +33,9 @@ theorem derived_center_eq_bot : Subgroup.center D=⊥ :=
     ((derivedReeHom 0).ker_eq_bot_iff.mpr derivedReeHom_injective)
 
 def derivedEquivTits : D≃*CFSG.Models.Tits :=
-  MulEquiv.ofBijective (derivedReeHom 0)
-    ⟨derivedReeHom_injective,derivedReeHom_surjective 0⟩
+  { Equiv.ofBijective (derivedReeHom 0)
+      ⟨derivedReeHom_injective,derivedReeHom_surjective 0⟩ with
+    map_mul' := (derivedReeHom 0).map_mul' }
 
 theorem derivedEquivTits_apply (d : D) : derivedEquivTits d=derivedReeHom 0 d := rfl
 

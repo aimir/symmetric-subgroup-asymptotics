@@ -6,6 +6,7 @@ import Mathlib.Algebra.Group.Subgroup.Pointwise
 /-! Fixed affine point actions over every actual GL3(2) subgroup. Literal
 linear conjugacy transports the SAME translations and original8points. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.BinaryThreeAffineRowActions
@@ -48,7 +49,7 @@ theorem linear_apply (c : Linear) (v : Translation) :
   rw [GeneralThreeTwoPointAction.action_apply,
     GeneralThreeTwoPointAction.points.symm_apply_apply]
   apply congrArg GeneralThreeTwoPointAction.points
-  simpa only [MulEquiv.apply_symm_apply] using
+  simpa only [MulEquiv.apply_symm_apply] using!
     ElementaryZModAutomorphismCoordinates.matrixEquiv_apply 2 3 (automorphism c) v.toAdd
 
 /-- The full affine point image with this exact actual linear subgroup. -/

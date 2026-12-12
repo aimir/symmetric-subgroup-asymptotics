@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGDiagramMonomialSubgroup
-import SymmetricSubgroupAsymptotics.CFSGCartanE6PowerIndex
-import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedSimpleParameters
-import SymmetricSubgroupAsymptotics.CFSGSerreConcreteDiagrams
-import Mathlib.Algebra.Group.Units.Equiv
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGDiagramMonomialSubgroup
+public import SymmetricSubgroupAsymptotics.CFSGCartanE6PowerIndex
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedSimpleParameters
+public import SymmetricSubgroupAsymptotics.CFSGSerreConcreteDiagrams
+public import Mathlib.Algebra.Group.Units.Equiv
+
+@[expose] public section
 
 /-! Compatible E6 relative root scalings are literal field-diagram fixed
 six-tuples. The Cartan map restricts to them with image index at most
 three. This is valid for every involution and every characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

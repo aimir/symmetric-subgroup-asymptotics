@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalGenerators
+
+@[expose] public section
 
 /-! Original generator tests for the absolute prime-evaluation kernel.
 The top relative radical is the same literal subgroup of G as that kernel.

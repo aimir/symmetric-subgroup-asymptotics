@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegerRootCharacter
-import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorusRootAction
-import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleRootDegrees
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegerRootCharacter
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorusRootAction
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleRootDegrees
+
+@[expose] public section
 
 /-! The three actual middle A3 word characters, expressed through the
 simple scalars of the same raw E6 product torus. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix Classical

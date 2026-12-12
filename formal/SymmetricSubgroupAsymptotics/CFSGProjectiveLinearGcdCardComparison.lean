@@ -5,6 +5,7 @@ import Mathlib.GroupTheory.SpecificGroups.Cyclic
 /-! The exact finite-field gcd replaces the dimension-only central
 scalar budget in the actual original PGL/PSL order comparison. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGProjectiveLinearGcdCardComparison
 open CFSGProjectiveLinearCardComparison CFSGTypeAGeneralLinearCardBound

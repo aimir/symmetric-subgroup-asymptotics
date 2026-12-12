@@ -7,6 +7,7 @@ import Mathlib.Tactic.FinCases
 /-! Eight short orbit words in the original five-generator alphabet certify
 transitivity of literal8T22 on its actual points. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryEightSeed22Transitivity
 private def g : FiniteGeneratorWord (Fin 5) := .generator 0

@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.Algebra.Group.Subgroup.Finite
+module
+
+public import Mathlib.GroupTheory.Commutator.Basic
+public import Mathlib.Algebra.Group.Subgroup.Finite
+
+@[expose] public section
 
 /-! Finite original commutator words certify a normal-subgroup saturation
 property. If every displayed D-row outside R generates the displayed
@@ -8,6 +12,7 @@ tuple, every whole-ambient normal subgroup B≤D is comparable with R.
 No normal-subgroup enumeration, centralizer dimension assumption or
 replacement of whole-ambient normality by intrinsic normality is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 open scoped commutatorElement
 
 namespace SymmetricSubgroupAsymptotics

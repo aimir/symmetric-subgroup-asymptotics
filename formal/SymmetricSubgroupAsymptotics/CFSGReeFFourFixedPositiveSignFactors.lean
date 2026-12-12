@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourUniqueInversionCells
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourUniqueInversionCells
+
+@[expose] public section
 
 /-! Both actual positive sign factors of an exceptional-fixed element
 are fixed when the literal word is fixed. This is a consequence of the
 checked original envelope/inversion uniqueness, not fixed-point lifting. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -41,7 +46,7 @@ theorem exists_fixed_positive_sign_factors (m : ℕ) (r : List (Fin 4))
     change W*reeAutomorphism m p*W⁻¹ = W*p*W⁻¹
     have h := hc.1
     change reeAutomorphism m (W*p*W⁻¹) = W*p*W⁻¹ at h
-    simpa only [map_mul,map_inv,hWlocal] using h
+    simpa only [map_mul,map_inv,hWlocal] using! h
   exact ⟨p,hp,hpfixed,v,hv,hc.2,hprod,hpW⟩
 
 end SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveSignFactors

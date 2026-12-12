@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierS16TaggedPositiveRoutes
-import SymmetricSubgroupAsymptotics.BinaryS16JointOrbitData
-import SymmetricSubgroupAsymptotics.BinaryS16RecordedBlockRecovery
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierS16TaggedPositiveRoutes
+public import SymmetricSubgroupAsymptotics.BinaryS16JointOrbitData
+public import SymmetricSubgroupAsymptotics.BinaryS16RecordedBlockRecovery
+
+@[expose] public section
 
 /-!
 # The source action retained by an S16 positive-block record
@@ -18,6 +22,7 @@ remain separate carrier-transport statements.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Pointwise
 
@@ -214,27 +219,27 @@ theorem degreeEightOrbitImage_eq_of_record_eq
       OrbitProfileFromOrbits.orbitImage K D.orbit.1)
     (hrecord : B.toRecord = D.toRecord)
     (horbit : D.orbit.1.orbit = B.orbit.1.orbit) :
-    relabelSubgroup (Equiv.setCongr horbit.symm)
+    relabelSubgroup (Set.equivOfEq horbit.symm)
         (OrbitProfileFromOrbits.orbitImage H B.orbit.1) =
       OrbitProfileFromOrbits.orbitImage K D.orbit.1 := by
   have haction : degreeEightSourceAction B.toRecord.route =
       degreeEightSourceAction D.toRecord.route :=
     degreeEightSourceAction_eq_of_record_eq hrecord
-  have hchart : B.chart.trans (Equiv.setCongr horbit.symm) = D.chart := by
+  have hchart : B.chart.trans (Set.equivOfEq horbit.symm) = D.chart := by
     apply Equiv.ext
     intro i
     apply Subtype.ext
     exact degreeEightRepresentative_eq_of_record_eq hrecord i
   calc
-    relabelSubgroup (Equiv.setCongr horbit.symm)
+    relabelSubgroup (Set.equivOfEq horbit.symm)
         (OrbitProfileFromOrbits.orbitImage H B.orbit.1) =
-        relabelSubgroup (Equiv.setCongr horbit.symm)
+        relabelSubgroup (Set.equivOfEq horbit.symm)
           (relabelSubgroup B.chart
             (degreeEightSourceAction B.toRecord.route)) :=
-      congrArg (relabelSubgroup (Equiv.setCongr horbit.symm)) hB.symm
-    _ = relabelSubgroup (B.chart.trans (Equiv.setCongr horbit.symm))
+      congrArg (relabelSubgroup (Set.equivOfEq horbit.symm)) hB.symm
+    _ = relabelSubgroup (B.chart.trans (Set.equivOfEq horbit.symm))
           (degreeEightSourceAction B.toRecord.route) :=
-      relabelSubgroup_trans B.chart (Equiv.setCongr horbit.symm) _
+      relabelSubgroup_trans B.chart (Set.equivOfEq horbit.symm) _
     _ = relabelSubgroup D.chart
           (degreeEightSourceAction D.toRecord.route) := by
       rw [hchart,haction]
@@ -255,27 +260,27 @@ theorem degreeSixteenOrbitImage_eq_of_record_eq
       OrbitProfileFromOrbits.orbitImage K D.orbit.1)
     (hrecord : B.toRecord = D.toRecord)
     (horbit : D.orbit.1.orbit = B.orbit.1.orbit) :
-    relabelSubgroup (Equiv.setCongr horbit.symm)
+    relabelSubgroup (Set.equivOfEq horbit.symm)
         (OrbitProfileFromOrbits.orbitImage H B.orbit.1) =
       OrbitProfileFromOrbits.orbitImage K D.orbit.1 := by
   have haction : degreeSixteenSourceAction B.toRecord.route =
       degreeSixteenSourceAction D.toRecord.route :=
     degreeSixteenSourceAction_eq_of_record_eq hrecord
-  have hchart : B.chart.trans (Equiv.setCongr horbit.symm) = D.chart := by
+  have hchart : B.chart.trans (Set.equivOfEq horbit.symm) = D.chart := by
     apply Equiv.ext
     intro i
     apply Subtype.ext
     exact degreeSixteenRepresentative_eq_of_record_eq hrecord i
   calc
-    relabelSubgroup (Equiv.setCongr horbit.symm)
+    relabelSubgroup (Set.equivOfEq horbit.symm)
         (OrbitProfileFromOrbits.orbitImage H B.orbit.1) =
-        relabelSubgroup (Equiv.setCongr horbit.symm)
+        relabelSubgroup (Set.equivOfEq horbit.symm)
           (relabelSubgroup B.chart
             (degreeSixteenSourceAction B.toRecord.route)) :=
-      congrArg (relabelSubgroup (Equiv.setCongr horbit.symm)) hB.symm
-    _ = relabelSubgroup (B.chart.trans (Equiv.setCongr horbit.symm))
+      congrArg (relabelSubgroup (Set.equivOfEq horbit.symm)) hB.symm
+    _ = relabelSubgroup (B.chart.trans (Set.equivOfEq horbit.symm))
           (degreeSixteenSourceAction B.toRecord.route) :=
-      relabelSubgroup_trans B.chart (Equiv.setCongr horbit.symm) _
+      relabelSubgroup_trans B.chart (Set.equivOfEq horbit.symm) _
     _ = relabelSubgroup D.chart
           (degreeSixteenSourceAction D.toRecord.route) := by
       rw [hchart,haction]
@@ -294,7 +299,7 @@ theorem orbitImage_eq_of_positive_certificate_records
     (hO : recordOfCertificate H o CO = some r)
     (hP : recordOfCertificate K p CP = some r)
     (horbit : p.orbit = o.orbit) :
-    relabelSubgroup (Equiv.setCongr horbit.symm)
+    relabelSubgroup (Set.equivOfEq horbit.symm)
         (OrbitProfileFromOrbits.orbitImage H o) =
       OrbitProfileFromOrbits.orbitImage K p := by
   cases CO with
@@ -324,10 +329,10 @@ theorem orbitImage_eq_of_positive_certificate_records
           have hrecord : B.toRecord = D.toRecord :=
             MixedBlockRecord.degree8.inj hmixed
           apply degreeEightOrbitImage_eq_of_record_eq B D
-          · simpa [B] using degreeEightChangedBlock_sourceAction W rfl R
-          · simpa [D] using degreeEightChangedBlock_sourceAction W' rfl R'
+          · simpa [B] using! degreeEightChangedBlock_sourceAction W rfl R
+          · simpa [D] using! degreeEightChangedBlock_sourceAction W' rfl R'
           · exact hrecord
-          · simpa [B,D] using horbit
+          · simpa [B,D] using! horbit
       | carrier16 W' hpoint' R' =>
           have hmixed : MixedBlockRecord.degree8
                 (R.changedBlock W hpoint).toRecord =
@@ -369,10 +374,10 @@ theorem orbitImage_eq_of_positive_certificate_records
           have hrecord : B.toRecord = D.toRecord :=
             MixedBlockRecord.degree16.inj hmixed
           apply degreeSixteenOrbitImage_eq_of_record_eq B D
-          · simpa [B] using degreeSixteenChangedBlock_sourceAction W rfl R
-          · simpa [D] using degreeSixteenChangedBlock_sourceAction W' rfl R'
+          · simpa [B] using! degreeSixteenChangedBlock_sourceAction W rfl R
+          · simpa [D] using! degreeSixteenChangedBlock_sourceAction W' rfl R'
           · exact hrecord
-          · simpa [B,D] using horbit
+          · simpa [B,D] using! horbit
 
 /-- Public recorded-orbit form used after canonical-table matching.  Equality
 of the retained record and of the literal point set already aligns the full
@@ -384,7 +389,7 @@ theorem recordedOrbit_orbitImage_eq
     (o : RecordedOrbit H hH) (p : RecordedOrbit K hK)
     (hrecord : recordOf K hK p = recordOf H hH o)
     (horbit : p.1.orbit = o.1.orbit) :
-    relabelSubgroup (Equiv.setCongr horbit.symm)
+    relabelSubgroup (Set.equivOfEq horbit.symm)
         (OrbitProfileFromOrbits.orbitImage H o.1) =
       OrbitProfileFromOrbits.orbitImage K p.1 := by
   apply orbitImage_eq_of_positive_certificate_records

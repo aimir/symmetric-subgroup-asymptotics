@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.BinaryCoinducedNormalizerPointCover
 bound. These are sixteen-point coordinate identities; no group or normal
 subgroup census and no final head estimate is a premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryFourCubicNormalizerPointShapes

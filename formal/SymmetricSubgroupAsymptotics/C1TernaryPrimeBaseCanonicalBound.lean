@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.C1A4QuotientTopEpi
+module
+
+public import SymmetricSubgroupAsymptotics.C1A4QuotientTopEpi
+
+@[expose] public section
 
 /-!
 # Canonical physical bound for the degree-twelve prime-base owner
@@ -9,6 +13,7 @@ result on the canonical width-twelve family used by the finite continuation.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

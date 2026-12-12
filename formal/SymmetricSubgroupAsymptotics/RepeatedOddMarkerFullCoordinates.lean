@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.RepeatedOddMarkerImage
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedOddMarkerImage
+
+@[expose] public section
 
 /-!
 # Full original marker coordinates are constant on an exact state fibre
@@ -11,6 +15,7 @@ or independence assumption is made.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.RepeatedOddMarkerFullCoordinates

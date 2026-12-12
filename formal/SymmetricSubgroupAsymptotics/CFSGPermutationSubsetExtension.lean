@@ -4,6 +4,9 @@ import Mathlib.GroupTheory.Perm.MaximalSubgroups
 /-! The split embedding's pure first coordinate is the literal extension
 by the identity, hence stabilizes the original subset. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical Pointwise
 

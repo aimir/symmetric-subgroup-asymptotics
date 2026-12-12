@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPerfectProjection
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorusScalars
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorusGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPerfectProjection
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorusScalars
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorusGroup
+
+@[expose] public section
 
 /-! Actual outer root conjugation by the fixed torus, and its faithful
 passage to the pinned original Ree derived/full-centre quotient. The
 positive parameter is scaled by a square; squaring on the field units
 is already proved onto. No ordinary F4 simplicity is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -42,12 +47,12 @@ private theorem model_torus_outer_action (m : ℕ) (a : (Field m)ˣ) (t : Field 
     modelProductTorusHom (Field m) (fixedTorusTuple m a 1)
   have h0 : D*modelRoot CartanMatrix.F₄ (Field m) false 0 t*D⁻¹=
       modelRoot CartanMatrix.F₄ (Field m) false 0 (t*(a : Field m)^2) := by
-    simpa only [Bool.false_eq_true,if_false,outer_scalar_first] using
+    simpa only [Bool.false_eq_true,if_false,outer_scalar_first] using!
       model_product_torus_action (Field m) (fixedTorusTuple m a 1) false 0 t
   have h3 : D*modelRoot CartanMatrix.F₄ (Field m) false 3 (alpha m t)*D⁻¹=
       modelRoot CartanMatrix.F₄ (Field m) false 3
         (alpha m t*(alpha m (a : Field m))^2) := by
-    simpa only [Bool.false_eq_true,if_false,outer_scalar_last] using
+    simpa only [Bool.false_eq_true,if_false,outer_scalar_last] using!
       model_product_torus_action (Field m) (fixedTorusTuple m a 1) false 3 (alpha m t)
   change D*(modelRoot CartanMatrix.F₄ (Field m) false 0 t*
       modelRoot CartanMatrix.F₄ (Field m) false 3 (alpha m t))*D⁻¹=
@@ -101,7 +106,7 @@ theorem original_torus_outer_action (m : ℕ) (hm : 0<m) (a : (Field m)ˣ)
       fixedToOriginal m hm (fixedOuterHom m (Multiplicative.ofAdd t))*
         (fixedToOriginal m hm (fixedTorusHom m (a,1)))⁻¹=
     fixedToOriginal m hm (fixedOuterHom m (Multiplicative.ofAdd (t*(a : Field m)^2)))
-  simpa only [map_mul,map_inv] using
+  simpa only [map_mul,map_inv] using!
     congrArg (fixedToOriginal m hm) (fixed_torus_outer_action m a t)
 
 end SymmetricSubgroupAsymptotics.CFSGReeFFourOuterTorusAction

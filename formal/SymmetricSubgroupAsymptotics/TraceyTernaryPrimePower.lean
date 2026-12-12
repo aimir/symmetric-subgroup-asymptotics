@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.TraceyTernaryEnvelope
-import SymmetricSubgroupAsymptotics.TraceyPrimePowerInput
-import SymmetricSubgroupAsymptotics.TraceySylowIndices
+module
+
+public import SymmetricSubgroupAsymptotics.TraceyTernaryEnvelope
+public import SymmetricSubgroupAsymptotics.TraceyPrimePowerInput
+public import SymmetricSubgroupAsymptotics.TraceySylowIndices
+
+@[expose] public section
 
 /-! Exact ternary conversion and integer aggregation of the published
 prime-power factors. The orbit exponents and degree sum are literal

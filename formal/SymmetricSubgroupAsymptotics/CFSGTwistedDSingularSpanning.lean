@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticHyperbolicSpanning
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPolePolar
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticHyperbolicSpanning
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPolePolar
+
+@[expose] public section
 
 /-! Singular vectors span the SAME actual defining-fixed quadratic
 space. The pole decomposition includes its smaller fixed tail, and hence
 also the anisotropic norm plane. No split-space replacement is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDSingularSpanning
@@ -32,7 +37,7 @@ theorem singular_span_eq_top (n : ℕ) (q : CFSG.PrimePower) :
   intro v _
   have hv := hle (show (poleEquiv n q v) ∈ ⊤ from trivial)
   change (poleEquiv n q).symm (poleEquiv n q v) ∈ S at hv
-  simpa only [LinearEquiv.symm_apply_apply] using hv
+  simpa only [LinearEquiv.symm_apply_apply] using! hv
 
 theorem linearMap_ext_of_singular (n : ℕ) (q : CFSG.PrimePower)
     {T : Type*} [AddCommGroup T] [Module (fixedField q) T]
@@ -48,6 +53,6 @@ theorem linearMap_ext_of_singular (n : ℕ) (q : CFSG.PrimePower)
   apply LinearMap.ext
   intro v
   have hv := LinearMap.congr_fun he (poleEquiv n q v)
-  simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply] using hv
+  simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply] using! hv
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedDSingularSpanning

@@ -1,5 +1,9 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.GroupTheory.Perm.Basic
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.GroupTheory.Perm.Basic
+
+@[expose] public section
 
 /-! A finite signed-set inversion count decreases under a simple
 reflection. All roots other than the distinguished positive root are

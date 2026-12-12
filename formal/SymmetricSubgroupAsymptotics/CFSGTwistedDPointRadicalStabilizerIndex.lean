@@ -1,16 +1,21 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPointRadicalExtension
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllNormOrbitCardinality
-import SymmetricSubgroupAsymptotics.NondegenerateBilinearAnnihilatorOrbitIndex
-import SymmetricSubgroupAsymptotics.AbelianSemidirectStabilizerIndex
-import Mathlib.Algebra.Module.ZMod
-import Mathlib.Algebra.Algebra.RestrictScalars
-import Mathlib.LinearAlgebra.Quotient.Card
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPointRadicalExtension
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllNormOrbitCardinality
+public import SymmetricSubgroupAsymptotics.NondegenerateBilinearAnnihilatorOrbitIndex
+public import SymmetricSubgroupAsymptotics.AbelianSemidirectStabilizerIndex
+public import Mathlib.Algebra.Module.ZMod
+public import Mathlib.Algebra.Algebra.RestrictScalars
+public import Mathlib.LinearAlgebra.Quotient.Card
+
+@[expose] public section
 
 /-! One subgroup of the actual twisted-D point semidirect product
 supplies BOTH its additive kernel and projected relative subgroup. The
 kernel is only prime-field linear; the preserved natural polar form
 transfers its genuine annihilator orbit to the actual natural orbit. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

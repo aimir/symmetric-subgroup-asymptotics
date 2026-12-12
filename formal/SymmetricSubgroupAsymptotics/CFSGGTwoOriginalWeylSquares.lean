@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalRankTwoTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalRankTwoTorus
+
+@[expose] public section
 
 /-! Exact square bindings for the two differently oriented ORIGINAL Weyl
 words. The short comparison uses the checked staged natural action, not
 any ordinary-G2 simplicity or abstract rank-one recognition theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

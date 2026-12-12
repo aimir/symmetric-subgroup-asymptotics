@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryAbelianization
-import SymmetricSubgroupAsymptotics.TerminalRecords
-import Mathlib.GroupTheory.Goursat
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryAbelianization
+public import SymmetricSubgroupAsymptotics.TerminalRecords
+public import Mathlib.GroupTheory.Goursat
+
+@[expose] public section
 
 /-!
 # Actual terminal images as quotient graphs
@@ -12,6 +16,7 @@ binary quotient. No splitting condition on later central lifts is assumed.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -31,30 +36,30 @@ def terminalVerticalSpace (Y : Subgroup (Multiplicative V × T)) : Submodule (ZM
   change Multiplicative.ofAdd v ∈ Y.goursatFst ↔ _
   exact Subgroup.mem_goursatFst
 
-private def terminalImageProjection (Y : TerminalFullImages (V := V) (T := T)) : Y.1 →* T :=
+def terminalImageProjection (Y : TerminalFullImages (V := V) (T := T)) : Y.1 →* T :=
   (MonoidHom.snd (Multiplicative V) T).comp Y.1.subtype
 
 omit [Module (ZMod 2) V] in
-private theorem terminalImageProjection_surjective (Y : TerminalFullImages (V := V) (T := T)) :
+theorem terminalImageProjection_surjective (Y : TerminalFullImages (V := V) (T := T)) :
     Function.Surjective (terminalImageProjection Y) := by
   intro t
   have ht : t ∈ Y.1.map (MonoidHom.snd (Multiplicative V) T) := by rw [Y.2]; trivial
   obtain ⟨x,hx,ht⟩ := Subgroup.mem_map.mp ht
   exact ⟨⟨x,hx⟩,ht⟩
 
-private def terminalImageQuotient (Y : TerminalFullImages (V := V) (T := T)) :
+def terminalImageQuotient (Y : TerminalFullImages (V := V) (T := T)) :
     Y.1 →* Multiplicative (V ⧸ terminalVerticalSpace Y.1) :=
   (AddMonoidHom.toMultiplicative (terminalVerticalSpace Y.1).mkQ.toAddMonoidHom).comp
     ((MonoidHom.fst (Multiplicative V) T).comp Y.1.subtype)
 
-private theorem terminalImageProjection_ker_le (Y : TerminalFullImages (V := V) (T := T)) :
+theorem terminalImageProjection_ker_le (Y : TerminalFullImages (V := V) (T := T)) :
     (terminalImageProjection Y).ker ≤ (terminalImageQuotient Y).ker := by
   intro x hx
   change x.1.2 = 1 at hx
   change (terminalVerticalSpace Y.1).mkQ x.1.1.toAdd = 0
   change x.1.1.toAdd ∈ (terminalVerticalSpace Y.1).mkQ.ker
   rw [(terminalVerticalSpace Y.1).ker_mkQ,mem_terminalVerticalSpace]
-  simpa only [← hx] using x.2
+  simpa only [← hx, ofAdd_toAdd, Prod.mk.eta] using x.2
 
 /-- The original quotient graph character, obtained by descent from the
 actual subgroup. -/
@@ -124,12 +129,12 @@ theorem terminalGraphCharacter_recovers (Y : TerminalFullImages (V := V) (T := T
   · intro hx
     exact terminalGraphCharacter_apply Y ⟨x,hx⟩
 
-private def terminalGraphParameterMap :
+def terminalGraphParameterMap :
     (Σ U : Submodule (ZMod 2) V, T →* Multiplicative (V ⧸ U)) →
       TerminalFullImages (V := V) (T := T) :=
   fun p ↦ ⟨terminalQuotientGraph p.1 p.2,terminalQuotientGraph_full p.1 p.2⟩
 
-private theorem terminalGraphParameterMap_injective :
+theorem terminalGraphParameterMap_injective :
     Function.Injective (terminalGraphParameterMap (V := V) (T := T)) := by
   rintro ⟨U,f⟩ ⟨W,g⟩ h
   have he : terminalQuotientGraph U f = terminalQuotientGraph W g := congrArg Subtype.val h
@@ -150,7 +155,7 @@ private theorem terminalGraphParameterMap_injective :
   subst g
   rfl
 
-private theorem terminalGraphParameterMap_surjective :
+theorem terminalGraphParameterMap_surjective :
     Function.Surjective (terminalGraphParameterMap (V := V) (T := T)) := by
   intro Y
   exact ⟨⟨terminalVerticalSpace Y.1,terminalGraphCharacter Y⟩,

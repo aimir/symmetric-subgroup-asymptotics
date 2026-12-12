@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticWeylWord
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordDegree
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticWeylWord
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordDegree
+
+@[expose] public section
 
 /-! The actual field-valued Geck word is the base change of a literal
 unimodular INTEGER word. Its inverse remains integral as well. -/

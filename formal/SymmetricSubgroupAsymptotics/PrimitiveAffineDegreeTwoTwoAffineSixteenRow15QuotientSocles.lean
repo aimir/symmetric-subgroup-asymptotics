@@ -20,8 +20,7 @@ open PrimitiveAffineDegreeTwoTwoAffineSixteenRow15WreathTop
 
 theorem linear_center_eq_bot : Subgroup.center R = ⊥ := by
   letI : IsSimpleGroup R := Row20.linearGroup_isSimpleGroup
-  rcases IsSimpleGroup.eq_bot_or_eq_top_of_normal (Subgroup.center R)
-      (inferInstance : (Subgroup.center R).Normal) with h | h
+  rcases IsSimpleGroup.eq_bot_or_eq_top_of_normal (Subgroup.center R) with h | h
   · exact h
   exfalso
   let s : R := ⟨singer, Row20.singer_mem⟩

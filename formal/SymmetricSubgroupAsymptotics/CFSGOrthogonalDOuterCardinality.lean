@@ -1,16 +1,21 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDAutomorphismCardinality
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDCenterCardinality
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexCardinality
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDProjectiveCenter
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDProjectiveRealization
-import SymmetricSubgroupAsymptotics.CFSGOuterCardinalityCancellation
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDAutomorphismCardinality
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDCenterCardinality
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexCardinality
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDProjectiveCenter
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDProjectiveRealization
+public import SymmetricSubgroupAsymptotics.CFSGOuterCardinalityCancellation
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+
+@[expose] public section
 
 /-! Actual inner/outer cancellation for the SAME original D projective
 model in rank at least five. The point-image order, actual O/E index and
 literal elementary centre give |Out| <= 8|Aut(K)|, uniformly in
 characteristic, without a named orthogonal automorphism theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDOuterCardinality
 open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDIndexQuadraticForm

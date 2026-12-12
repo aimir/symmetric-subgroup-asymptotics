@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.C3PrimeBaseAlignedLocal
-import SymmetricSubgroupAsymptotics.C1BinaryNineRegularTop
-import SymmetricSubgroupAsymptotics.C1DegreeNineSourcePatternFusion
-import SymmetricSubgroupAsymptotics.TernaryHighOwnerCapacity
+module
+
+public import SymmetricSubgroupAsymptotics.C3PrimeBaseAlignedLocal
+public import SymmetricSubgroupAsymptotics.C1BinaryNineRegularTop
+public import SymmetricSubgroupAsymptotics.C1DegreeNineSourcePatternFusion
+public import SymmetricSubgroupAsymptotics.TernaryHighOwnerCapacity
+
+@[expose] public section
 
 /-!
 # Degree-twelve rows on aligned high-C3 cells
@@ -16,6 +20,7 @@ pattern retained by the cell predicate itself.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

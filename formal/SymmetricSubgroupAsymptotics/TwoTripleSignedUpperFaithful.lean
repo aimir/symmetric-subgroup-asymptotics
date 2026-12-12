@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.TwoTripleSignedAffineCoordinates
 /-! The signed two-coordinate action is faithful. This is a receipt on
 the fixed eight-element upper, not on any subgroup or normal catalogue. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TwoTripleSignedUpperFaithful
 open TwoTripleSignedUpperLinearAction

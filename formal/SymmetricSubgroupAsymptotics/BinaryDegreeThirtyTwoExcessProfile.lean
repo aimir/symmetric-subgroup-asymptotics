@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualCaseIITargetStructure
 /-! Exact degree32 excess packet, with the actual proper-normal saving
 proved internally from the original source and literal point action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryDegreeThirtyTwoExcessProfile
@@ -39,7 +42,7 @@ theorem proposition53_degree_thirty_two
       (i = 2 → 32 = 8 ∨ 32 = 16 ∨ 32 = 32) := by
   letI : MulAction.IsPretransitive G (Fin 32) := ⟨htrans⟩
   have hall (N : Subgroup G) [N.Normal] : normalGen N ≤ 10 := by
-    simpa only [Nat.card_fin] using twoGroup_transitive_normalGen_le_quarter_add_two G hG N
+    simpa only [Nat.card_fin] using! twoGroup_transitive_normalGen_le_quarter_add_two G hG N
   by_cases hten : ∃ N : Subgroup G, N.Normal ∧ normalGen N = 10
   · have hexcess : HasExcess G 32 2 := by
       constructor

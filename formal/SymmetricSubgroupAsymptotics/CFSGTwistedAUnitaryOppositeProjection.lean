@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMaximalSubspaceNormalization
-import SymmetricSubgroupAsymptotics.CFSGFiniteHermitianSimilitudeRigidity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMaximalSubspaceNormalization
+public import SymmetricSubgroupAsymptotics.CFSGFiniteHermitianSimilitudeRigidity
+
+@[expose] public section
 
 /-! Projection of a literal Hermitian dual vector onto the opposite
 coordinate half. It retains every pairing with the standard singular
 space and its entire image is pair-zero. This provides separating
 singular vectors without a Witt or dimension-formula hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix BigOperators

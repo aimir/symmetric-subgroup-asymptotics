@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFixedSubgroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFixedSubgroup
+
+@[expose] public section
 
 /-! The exact two-coordinate multiplication law of the actual original
 middle fixed subgroup. This is derived from the proved four-coordinate
 source-word law and the actual field twist, before any chart equivalence
 or automorphism reconstruction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped CharTwo

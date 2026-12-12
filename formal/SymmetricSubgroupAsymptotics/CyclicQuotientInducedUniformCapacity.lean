@@ -43,6 +43,6 @@ theorem cyclicQuotient_induced_uniform_capacity
     · exact hs.eq ha hb h
     · exact hs.eq' ha hb h
   have h := hc.of_injective e.toIntertwiningMap e.toLinearEquiv.injective
-  simpa only [Nat.mul_one] using h
+  simpa only [Nat.mul_one] using! h
 
 end SymmetricSubgroupAsymptotics

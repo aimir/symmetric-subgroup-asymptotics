@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualGlobalMarkGeneratorRank
 markers and proper marker projections are both allowed. Their cutoff is
 four, independently of the number of global marker coordinates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualMarkerCoordinateImages
@@ -29,7 +30,7 @@ theorem ontoFactor_surjective (i : Fin r) : Function.Surjective (ontoFactor r A 
 
 theorem factor_card_le_four (i : Fin r) : Nat.card (Factor r A i)≤4 := by
   have h := Nat.card_le_card_of_injective (Factor r A i).subtype Subtype.val_injective
-  simpa only [C4,Nat.card_congr Multiplicative.toAdd,Nat.card_zmod] using h
+  simpa only [C4,Nat.card_congr Multiplicative.toAdd,Nat.card_zmod] using! h
 
 theorem factor_binary (i : Fin r) : IsPGroup 2 (Factor r A i) := by
   have h : IsPGroup 2 C4 := by

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryIntrinsicStarIdentification
-import SymmetricSubgroupAsymptotics.CFSGTwoPlaneShearDiagonal
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryIntrinsicStarIdentification
+public import SymmetricSubgroupAsymptotics.CFSGTwoPlaneShearDiagonal
+
+@[expose] public section
 
 /-! Literal projective Hermitian coefficients: the original cover is
 injective on the whole natural shear subgroup, because every displayed
@@ -7,6 +11,7 @@ diagonal entry is one. Thus the original intrinsic root star is
 multiplicatively equivalent to the actual additive Hermitian carrier,
 with no scalar kernel left unaccounted for. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -34,7 +39,7 @@ theorem projectiveStarParameters_injective (q : CFSG.PrimePower) (s : ℕ) :
     apply Subtype.ext
     apply Subtype.ext
     apply Units.ext
-    simpa only [← h00, one_smul] using hc
+    simpa only [← h00, one_smul] using! hc
   exact Multiplicative.toAdd.injective (starFixed_injective q s hx)
 
 def projectiveHermitianStarHom (q : CFSG.PrimePower) (s : ℕ)

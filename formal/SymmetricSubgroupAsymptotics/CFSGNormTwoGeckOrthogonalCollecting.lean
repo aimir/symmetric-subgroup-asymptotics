@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticOrthogonalCollecting
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalWeylCollecting
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPositivePGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticOrthogonalCollecting
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalWeylCollecting
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPositivePGroup
+
+@[expose] public section
 
 /-! Literal orthogonal simple-root words over every coefficient ring.
 The original Serre relations discharge the rational bracket conditions;

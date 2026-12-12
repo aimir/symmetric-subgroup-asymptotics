@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4EmbeddedPermutationOrbit
 
 /-! Canonical slot restriction preserves the original orbit cutoff. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.SupportedRestrictionCutoff

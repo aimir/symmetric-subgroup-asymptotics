@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleImage
-import SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalCrossSum
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleImage
+public import SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalCrossSum
+
+@[expose] public section
 
 /-! Literal middle scaling in the original signed five-space. A norm-one
 coefficient gives an actual linear isometry, not an ambient action input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

@@ -86,7 +86,8 @@ theorem grading_cartan_sum :
     intro i
     have hd : diagonal r (gradingMatrix r)=fun k=>(integerWeight r k:ℚ) := by
       funext k
-      simp [diagonal,gradingMatrix,diagonalWeight,integerWeight]
+      change gradingMatrix r (.inl k) (.inl k) = (integerWeight r k : ℚ)
+      simp [gradingMatrix,diagonalWeight,integerWeight]
     change CFSGOrthogonalDRationalCartanCoordinates.coordinates r hr
       (diagonal r (gradingMatrix r)) i=coefficient r hr i
     rw [hd,CFSGOrthogonalDRationalCartanCoordinates.coordinates_cast]

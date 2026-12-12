@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGPSLTwoCosetCardinality
-import SymmetricSubgroupAsymptotics.CFSGPSLTwoBorelIntersection
-import SymmetricSubgroupAsymptotics.CFSGPSLTwoTorusCardinality
-import SymmetricSubgroupAsymptotics.CFSGPSLTwoProjectiveScalars
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPSLTwoCosetCardinality
+public import SymmetricSubgroupAsymptotics.CFSGPSLTwoBorelIntersection
+public import SymmetricSubgroupAsymptotics.CFSGPSLTwoTorusCardinality
+public import SymmetricSubgroupAsymptotics.CFSGPSLTwoProjectiveScalars
+
+@[expose] public section
 
 /-! Original Borel/product coordinates and order comparison for PSL2.
 The actual projective torus is retained, so no unjustified division by
@@ -55,7 +59,7 @@ theorem borelProduct_injective : Function.Injective (borelProduct (F:=F)) := by
     (pairTorus (F:=F)) (projectiveRoot (F:=F)) 1 hc
   intro a b he
   apply hi
-  simpa only [mul_one] using congrArg (fun z : projectiveBorel (F:=F) => z.val) he
+  simpa only [borelProduct,mul_one] using congrArg (fun z : projectiveBorel (F:=F) => z.val) he
 
 theorem borelProduct_surjective : Function.Surjective (borelProduct (F:=F)) := by
   intro b

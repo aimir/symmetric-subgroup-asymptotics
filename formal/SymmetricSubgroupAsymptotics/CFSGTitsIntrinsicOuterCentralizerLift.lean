@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicOuterCentralizer
-import SymmetricSubgroupAsymptotics.InjectiveSubgroupCentralizerLift
-import SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicRadicalOrderedTail
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedDerivedInversionFacts
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicOuterCentralizer
+public import SymmetricSubgroupAsymptotics.InjectiveSubgroupCentralizerLift
+public import SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicRadicalOrderedTail
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedDerivedInversionFacts
+
+@[expose] public section
 
 /-! Centralization in the intrinsic Tits flag lifts to literal
 centralization of the SAME original ordered tail. Only the checked
 injectivity of the full-centre quotient on that source intersection is
 used. No automorphism of Tits is lifted to the ambient fixed group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicOuterCentralizerLift
@@ -19,7 +24,7 @@ open CFSGReeFFourMiddlePositiveIntersectionNormalizer CFSGReeFFourFixedDerivedIn
 open CFSGReeFFourRelativePositiveSubgroups CFSGReeFFourOriginalPositiveSylow
 open CFSGReeFFourBinaryPositiveOrderedParameters CFSGTitsIntrinsicRadicalOrderedTail
 open CFSGOpposedPeelingOrderedParameters CFSGReeFFourInversionPeelingWords
-private abbrev D := commutator (originalModelFixed 0)
+abbrev D := commutator (originalModelFixed 0)
 private def kSource : D := ⟨reflectionWord 0,reflectionWord_mem_derived 0⟩
 
 private theorem five_normalizes (m : ℕ) : fiveWord m∈Subgroup.normalizer
@@ -43,10 +48,19 @@ private theorem kSource_normalizes : kSource∈Subgroup.normalizer (sourceInters
   (middlePositiveIntersection 0).le_normalizer_comap D.subtype
     (reflectionWord_normalizes_intersection 0)
 
+local instance derivedMulOne : MulOne D :=
+  (inferInstance : Group D).toDivInvMonoid.toMonoid.toMulOneClass.toMulOne
+local instance sourceMulOne : MulOne sourceIntersection :=
+  (inferInstance : Group sourceIntersection).toDivInvMonoid.toMonoid.toMulOneClass.toMulOne
+
 private theorem restricted_injective : Function.Injective
     ((derivedReeHom 0).comp sourceIntersection.subtype) := sourceHom_injective
 
 private theorem kSource_value : outerReflection=derivedReeHom 0 kSource := outerReflection_value
+
+private theorem subtype_commute {G : Type*} [Group G] (H : Subgroup G)
+    (a b : H) (h : Commute a b) : Commute (a : G) (b : G) :=
+  congrArg (fun z : H => (z : G)) h.eq
 
 private theorem map_commute_transfer {G H : Type*} [Group G] [Group H]
     (f : G→*H) (k u : G) (a x : H) (hk : a=f k) (hu : f u=x)
@@ -68,7 +82,7 @@ theorem exists_original_commuting_lift (x : CFSG.Models.Tits)
   have hd : Commute kSource u :=
     InjectiveSubgroupCentralizerLift.commute_of_map (derivedReeHom 0) sourceIntersection
       restricted_injective kSource u kSource_normalizes hu hm
-  exact ⟨⟨u,hu⟩,he,hd.map D.subtype⟩
+  exact ⟨⟨u,hu⟩,he,subtype_commute D kSource u hd⟩
 
 theorem exists_original_commuting_parameters (x : CFSG.Models.Tits)
     (hx : x∈outerCentralizerFlag) :

@@ -9,6 +9,7 @@ normal-chain proof handles every original quotient simultaneously; no normal
 subgroup census is used. Its checked opposite-pair natural capacity is two. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveSymmetricEdgeSignSocles

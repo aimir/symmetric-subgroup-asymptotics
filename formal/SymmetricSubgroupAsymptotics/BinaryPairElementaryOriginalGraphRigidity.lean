@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.BinaryElementary16GraphHeadRigidity
 forms. Exact original layer dimensions and literal source rows force its
 zero graph, without an elementary-sixteen invariant-subspace census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -60,14 +63,14 @@ theorem elementary_six_le_head_forces_original_layers
       S.toSubmodule ≤ L.toSubmodule := by
     have hp := F.actual_kernel_pairSum_product_le_constantLayer W
     rw [hK] at hp
-    simpa only [S,L,F.literalPairLayer_space] using hp
+    simpa only [S,L,F.literalPairLayer_space] using! hp
   have hb := hwide.trans (F.pairModuleHead_le_literalLayers _ hH W)
   rw [hK] at hb
   obtain ⟨hs,hl⟩ := BinaryPairLayerHead8T3Kernel23.six_le_pair_head_forces_layers S L hp hb
   constructor
-  · simpa only [S,F.literalPairLayer_space,BinaryRegularEightNaturalRegistry.states_space] using
+  · simpa only [S,F.literalPairLayer_space,BinaryRegularEightNaturalRegistry.states_space] using!
       congrArg Subrepresentation.toSubmodule hs
-  · simpa only [L,F.literalPairLayer_space,BinaryRegularEightNaturalRegistry.states_space] using
+  · simpa only [L,F.literalPairLayer_space,BinaryRegularEightNaturalRegistry.states_space] using!
       congrArg Subrepresentation.toSubmodule hl
 
 theorem elementary_parity_layers_exists_original_graph_chart
@@ -126,7 +129,7 @@ theorem elementary_original_zero_graph
     rwa [← F.originalCoordinateSubrepresentation_head W]
   have he := BinaryElementary16GraphHeadRigidity.form_eq_zero_of_large_head
     F.originalCoordinateRepresentation u (F.originalCoordinateSubrepresentation W) p hp hact hhead
-  simpa only [he] using hp
+  simpa only [he] using! hp
 
 end BinaryPairFrame
 end SymmetricSubgroupAsymptotics

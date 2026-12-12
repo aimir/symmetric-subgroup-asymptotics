@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.Nilpotent
-import Mathlib.Order.Atoms.Finite
+module
+
+public import Mathlib.GroupTheory.Nilpotent
+public import Mathlib.Order.Atoms.Finite
+
+@[expose] public section
 
 /-!
 # Coverage from local finite p-group transitions

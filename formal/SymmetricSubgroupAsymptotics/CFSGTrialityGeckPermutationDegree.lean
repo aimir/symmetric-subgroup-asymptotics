@@ -1,7 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalSimpleParameters
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeScalarTorus
-import SymmetricSubgroupAsymptotics.CFSGSquareScalarPermutationDegree
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalSignedSemilinear
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalOppositeSylows
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalSimpleParameters
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeScalarTorus
+public import SymmetricSubgroupAsymptotics.CFSGSquareScalarPermutationDegree
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+
+@[expose] public section
 
 /-! A degree bound from the literal short-root action in the ORIGINAL
 triality group. The actual short torus word conjugates a parameter by a
@@ -9,10 +15,15 @@ square. Weighted Burnside therefore gives q^3 <= 2[ G : H ] for every
 proper subgroup H. No order formula, minimum-index theorem, or lifted
 automorphism is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckPermutationDegree
+attribute [local instance]
+  CFSGTrialityGeckOriginalSignedSemilinear.originalInv
+  CFSGTrialityGeckOriginalSignedSemilinear.originalDivisionMonoid
+  CFSGTrialityGeckOriginalOppositeSylows.originalOne
 open CFSGTrialityGeckOriginalSimpleParameters CFSGTrialityGeckRelativeScalarTorus
 open CFSGTrialityGeckShortTorusConjugation CFSGTrialityGeckGeneratedOriginalProjection
 open CFSGTrialityGeckSignedSimpleParameters CFSGTrialityGeckRelativeRootGenerated
@@ -44,7 +55,7 @@ theorem original_short_torus_conjugation (q : CFSG.PrimePower)
     apply Subtype.ext
     exact shortTorusWord_conjugate (q.Extension 3) (definingFieldAutomorphism q 3) c t
   have he := congrArg (generatedToOriginal q) hh
-  simpa only [map_mul, map_inv] using he
+  simpa only [map_mul, map_inv] using! he
 
 theorem extension_card_le_twice_of_root_movement (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.TrialityD4 q)] {X : Type*} [Finite X]
@@ -63,7 +74,7 @@ theorem extension_card_le_twice_of_root_movement (q : CFSG.PrimePower)
         (originalShortHom q false (Multiplicative.ofAdd (a : q.Extension 3)))
         (originalShortTorus q c))
     rw [original_short_torus_conjugation] at he
-    simpa only [MulAction.fixedBy, MulAction.compHom_smul_def] using he.symm
+    simpa only [MulAction.fixedBy, MulAction.compHom_smul_def] using! he.symm
   · exact hmove
 
 theorem extension_card_le_twice_proper_index (q : CFSG.PrimePower)

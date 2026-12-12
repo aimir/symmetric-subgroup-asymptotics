@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalGroup
+
+@[expose] public section
 
 /-! Entrywise support characterization of the literal radical arrays,
 and a generic two-axis conjugation support lemma. This is actual matrix

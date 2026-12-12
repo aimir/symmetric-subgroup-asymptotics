@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineExceptionalActualAssembly
 /-! Assemble actual component sources, intercepting every degree16 component
 before the old finite composition package can be requested. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.ActualAffineSources

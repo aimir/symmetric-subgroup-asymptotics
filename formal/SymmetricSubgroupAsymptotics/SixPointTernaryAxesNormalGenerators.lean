@@ -9,6 +9,7 @@ S3 × S3, with both coordinate maps retained. Hence it has all-normal
 bound two. No bound is inherited from an ambient overgroup. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

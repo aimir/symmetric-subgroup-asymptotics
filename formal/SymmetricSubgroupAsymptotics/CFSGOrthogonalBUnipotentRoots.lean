@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotent
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationSLChain
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationLongElements
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotent
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationSLChain
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationLongElements
+
+@[expose] public section
 
 /-! Actual chain, quadratic short and skew long roots in the SAME
 natural B unipotent subgroup. Every membership is proved from its
 original root word and actual flag coordinates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotent
@@ -46,8 +51,8 @@ theorem chainElement_mem_unipotent (n : ℕ) (i j : Fin n) (hij : i < j) (a : K)
     change ((chainElement K n i j (ne_of_lt hij) a).val : Mat K n) x x = 1
     rw [chainElement_val]
     simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.sub_apply,
-      single_diag_zero K (pos n i) (pos n j) (by simpa [pos] using ne_of_lt hij) 1 x,
-      single_diag_zero K (neg n j) (neg n i) (by simpa [neg] using ne_of_gt hij) 1 x,
+      single_diag_zero K (pos n i) (pos n j) (by simpa [pos] using! ne_of_lt hij) 1 x,
+      single_diag_zero K (neg n j) (neg n i) (by simpa [neg] using! ne_of_gt hij) 1 x,
       Matrix.one_apply_eq, sub_self, smul_zero, add_zero]
 
 def chainInU (n : ℕ) (i j : Fin n) (hij : i < j) (a : K) : unipotent K n :=
@@ -94,7 +99,7 @@ theorem skewElement_val (h2 : (2 : K) ≠ 0) (s : ℕ)
     ((skewElement K s i j a).val : Mat K (s + 1)) =
       1 + a • (Matrix.single (pos (s + 1) i) (neg (s + 1) j) 1 -
         Matrix.single (pos (s + 1) j) (neg (s + 1) i) 1) :=
-  longRootElement_val K h2 s _ _ (by simpa using hij) (by intro h; cases h) a
+  longRootElement_val K h2 s _ _ (by simpa using! hij) (by intro h; cases h) a
 
 theorem skewElement_mem_unipotent (h2 : (2 : K) ≠ 0) (s : ℕ)
     (i j : Fin (s + 1)) (hij : i ≠ j) (a : K) :

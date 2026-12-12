@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixData
-import Mathlib.GroupTheory.Subgroup.Centralizer
+module
+
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixData
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+
+@[expose] public section
 
 /-! A noncommutative closure contained in two fibres of an injective map
 must occupy both fibres. The occupied elements are genuine original
@@ -18,12 +22,12 @@ theorem exists_left_fibre (s : Set G) (f : G → A) (hf : Function.Injective f)
   by_contra h
   apply hn
   apply Subgroup.isMulCommutative_closure
-  intro x hx y hy
+  intro x hx y hy hne
   have hxa : f x ≠ a := fun he => h ⟨x,hx,he⟩
   have hya : f y ≠ a := fun he => h ⟨y,hy,he⟩
   have hxy : x = y := hf (((hs x hx).resolve_left hxa).trans
     ((hs y hy).resolve_left hya).symm)
-  rw [hxy]
+  exact False.elim (hne hxy)
 
 theorem exists_right_fibre (s : Set G) (f : G → A) (hf : Function.Injective f)
     (a b : A) (hs : ∀ g ∈ s, f g = a ∨ f g = b)

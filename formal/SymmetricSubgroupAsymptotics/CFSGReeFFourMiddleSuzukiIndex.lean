@@ -1,15 +1,23 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSuzukiBorelHom
-import SymmetricSubgroupAsymptotics.CFSGSuzukiQuadraticTorusStabilizerIndex
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedAmbientHom
-import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSuzukiBorelHom
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiQuadraticTorusStabilizerIndex
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedAmbientHom
+public import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+
+@[expose] public section
 
 /-! The genuine middle Suzuki Borel acts on the SAME original Ree F4
 cosets. A surviving actual central parameter moves a point, and the
 quadratic/torus argument uses its one pulled-back stabilizer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSuzukiIndex
+local instance originalOne (m : ℕ) : One (CFSG.Models.ReeF4 m) :=
+  (inferInstance : Group (CFSG.Models.ReeF4 m)).toDivInvMonoid.toMonoid.toMulOneClass.toOne
+
 open CFSGReeFFourFieldParameters CFSGReeFFourMiddleSuzukiBorelHom
 open CFSGReeFFourFixedModelEquivalence CFSGReeFFourFixedAmbientHom
 open CFSGReeFFourPerfectProjection CFSGSuzukiCentralExtensionLayers
@@ -44,6 +52,6 @@ theorem middle_suzuki_le_proper_index (m : ℕ) (hm : 0 < m)
       _ = (MulAction.orbit (Borel m) x).ncard := MulAction.index_stabilizer _ _
       _ ≤ _ := Set.ncard_le_card _
   rw [field_card] at hb
-  simpa only [Subgroup.index_eq_card] using hb
+  simpa only [Subgroup.index_eq_card] using! hb
 
 end SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSuzukiIndex

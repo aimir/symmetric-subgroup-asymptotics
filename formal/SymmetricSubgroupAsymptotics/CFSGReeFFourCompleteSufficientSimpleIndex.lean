@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourCompleteOuterBudget
-import SymmetricSubgroupAsymptotics.CFSGReeFFourIndexSquareSufficientSimpleIndex
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoCompleteSufficientSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourCompleteOuterBudget
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourIndexSquareSufficientSimpleIndex
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoCompleteSufficientSimpleIndex
+
+@[expose] public section
 
 /-! Both numerical obligations for every original ReeF4 parameter are
 proved. The remaining numerical callback excludes this entire family;
 the separate Tits model is unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

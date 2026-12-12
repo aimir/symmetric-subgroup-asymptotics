@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGDiagonalMatrixUnits
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailMatrixEmbedding
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGDiagonalMatrixUnits
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailMatrixEmbedding
+
+@[expose] public section
 
 /-! A literal diagonal on one hyperbolic coordinate pair, and its
 transport through the actual first-pair identity extension. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDCoordinateDiagonal

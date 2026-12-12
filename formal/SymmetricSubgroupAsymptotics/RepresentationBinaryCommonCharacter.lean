@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.RepresentationDisplacementCharacters
-import SymmetricSubgroupAsymptotics.LinearMapEvaluationSeparator
+module
+
+public import SymmetricSubgroupAsymptotics.RepresentationDisplacementCharacters
+public import SymmetricSubgroupAsymptotics.LinearMapEvaluationSeparator
+
+@[expose] public section
 
 /-! A common character for the actual four-dimensional binary residual.
 
@@ -15,6 +19,7 @@ No split extension, module replacement, or carrier identification is
 assumed or constructed here.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.RepresentationBinaryCommonCharacter
@@ -175,7 +180,7 @@ theorem exists_common_character_two_blocks
       have ha := hformula g a
       rw [hg,hc,one_smul] at ha
       change a-a=actionDelta ρ g₀ a at ha
-      simpa only [sub_self] using ha.symm
+      simpa only [sub_self, LinearMap.zero_apply] using ha.symm
   · intro hc
     apply LinearMap.ext
     intro a

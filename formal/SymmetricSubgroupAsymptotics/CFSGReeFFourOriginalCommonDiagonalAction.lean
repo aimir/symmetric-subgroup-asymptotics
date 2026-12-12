@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalCommonPositiveField
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalCommonPositiveField
+
+@[expose] public section
 
 /-! The normalized common positive field determines the action on the
 literal original torus.  The two genuine scalar coordinates are
 injective, and field automorphisms commute with the defining Frobenius
 powers.  No ambient automorphism lift is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

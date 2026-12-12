@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootLeadingAxes
-import SymmetricSubgroupAsymptotics.CFSGSimpleCoordinateAxes
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootLeadingAxes
+public import SymmetricSubgroupAsymptotics.CFSGSimpleCoordinateAxes
+
+@[expose] public section
 
 /-! The first-layer image of the actual simple-root subgroup IS the
 entire corresponding coordinate axis, with no parameter or field-size

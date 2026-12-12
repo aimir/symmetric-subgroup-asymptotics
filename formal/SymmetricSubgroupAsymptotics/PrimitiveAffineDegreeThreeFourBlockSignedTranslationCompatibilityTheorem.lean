@@ -12,6 +12,7 @@ coordinate's local scalar with the retained sign bit.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -49,7 +50,7 @@ noncomputable def degreeThreeFourBlockSignedTranslationCompatibility
       rw [degreeThreeFourBlockOriginalPairKernelElement_val] at hk₀
       have hkTop : degreeThreeSignedQuotientPairTop block P q = 1 := by
         simpa [degreeThreeSignedQuotientPairFrame,
-          BinaryPairFrame.ofEquiv] using hk₀
+          BinaryPairFrame.ofEquiv] using! hk₀
       apply Subtype.ext
       exact hkTop
     have hcoordinate :=

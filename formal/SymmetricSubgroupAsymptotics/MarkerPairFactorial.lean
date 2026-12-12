@@ -1,6 +1,10 @@
-import Mathlib.Data.Nat.Choose.Bounds
-import Mathlib.Tactic.NormNum
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Data.Nat.Choose.Bounds
+public import Mathlib.Tactic.NormNum
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! The exact occurrence-factorial cost of merging q selected pairs with
 p original pairs is a rising factorial. Even if q! from an arbitrary
@@ -9,6 +13,7 @@ same coarse pair-selection bound, with no physical quotient assertion.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.MarkerPairFactorial
 
 theorem ratio_eq_rising (p q : ℕ) :

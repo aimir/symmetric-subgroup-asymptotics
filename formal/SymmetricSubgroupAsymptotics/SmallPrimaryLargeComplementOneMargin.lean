@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.SmallPrimaryLargeComplementTwoMargins
+module
+
+public import SymmetricSubgroupAsymptotics.SmallPrimaryLargeComplementTwoMargins
+
+@[expose] public section
 
 /-! A dimension-one interval with the actual total multiplicity one.
 Keeping the matching and remaining charges joint leaves no constant
 1/M term after maximization. A single root-ratio bound then pays the
 whole complementary interval, including the actual ceiling error. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SmallPrimaryLargeComplementOneMargin
 

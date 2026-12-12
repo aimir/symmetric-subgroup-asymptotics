@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryCenter
-import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearPointAction
-import SymmetricSubgroupAsymptotics.CFSGQuotientActionIndexUpper
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryCenter
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearPointAction
+public import SymmetricSubgroupAsymptotics.CFSGQuotientActionIndexUpper
+
+@[expose] public section
 
 /-! Actual projective point stabilizers in the original elementary D
 central quotient. A single original chain root moves a point, so a
 proper stabilizer supplies the upper index bound. No transitivity or
 identification with a full orthogonal group is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization Matrix

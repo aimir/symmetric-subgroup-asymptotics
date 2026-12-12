@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticTransvectionForm
-import Mathlib.Algebra.Module.Equiv.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticTransvectionForm
+public import Mathlib.Algebra.Module.Equiv.Basic
+
+@[expose] public section
 
 /-! Genuine natural symplectic transvections on the original paired
 vector space. Their commutation relation is exactly orthogonality,

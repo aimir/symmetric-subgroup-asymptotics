@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticInitialLongRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticInitialLongRoots
+
+@[expose] public section
 
 /-! The two commuting actual root lines used by the nonbinary
 extraction. The short root is the first original negative simple root;
@@ -17,9 +21,13 @@ def initialShortMatrix (K : Type) [Field K] (r : ℕ) (hr : 0 < r) : Mat K (r + 
 theorem initialShortRoot_coe (K : Type) [Field K] (r : ℕ) (hr : 0 < r) (a : K) :
     ((initialShortRoot K r a).val : Mat K (r + 1)) = 1 + a • initialShortMatrix K r hr := by
   change 1 + a • rootMatrix K (r + 1) true 0 = _
-  simp only [rootMatrix, if_true, negative, positive, Fin.val_zero,
-    show 0 + 1 < r + 1 by omega, dite_true, Matrix.transpose_sub, Matrix.transpose_single,
-    initialShortMatrix]
+  have h0 : (0 : Fin (r + 1)).val + 1 < r + 1 := by
+    change 0 + 1 < r + 1
+    omega
+  simp only [rootMatrix, if_true, negative]
+  rw [positive, dif_pos h0]
+  simp only [Matrix.transpose_sub, Matrix.transpose_single, initialShortMatrix,
+    Fin.val_zero, zero_add]
 
 @[simp] theorem initialShortRoot_zero (K : Type) [Field K] (r : ℕ) :
     initialShortRoot K r 0 = 1 := elementaryRoot_zero K (r + 1) true 0

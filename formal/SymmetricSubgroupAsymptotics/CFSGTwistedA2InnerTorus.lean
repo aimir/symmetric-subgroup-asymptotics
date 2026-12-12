@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2PairNormalizerRestriction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2PairNormalizerRestriction
+
+@[expose] public section
 
 /-! Actual inner alignment and retained inner torus. Its conjugation
 action is injective because the original simple group has a genuinely
 moved Sylow; no ambient unitary simplicity is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Pointwise

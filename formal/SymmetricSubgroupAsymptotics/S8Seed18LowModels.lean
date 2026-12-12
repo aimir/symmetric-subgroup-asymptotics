@@ -5,6 +5,7 @@ import Mathlib.Tactic.FinCases
 /-! Four literal low candidates above original8T18. They are the actual
 seed and three displayed root adjunctions; this asserts no completeness. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.S8Seed18LowModels
 open S8Seed18LeftCosets

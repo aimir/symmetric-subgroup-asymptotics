@@ -5,6 +5,7 @@ import Mathlib.GroupTheory.Index
 /-! Normalizer order accounting uses the actual conjugation homomorphism.
 This contains no classification or finite permutation enumeration. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics

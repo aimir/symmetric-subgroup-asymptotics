@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.BinaryBlockOrdinaryGeneratorInduction
-import SymmetricSubgroupAsymptotics.PermutationStabilizerInduced
-import SymmetricSubgroupAsymptotics.InducedMinimumCharacteristicBounds
-import SymmetricSubgroupAsymptotics.BinaryChainCentralBinomialBudget
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryBlockOrdinaryGeneratorInduction
+public import SymmetricSubgroupAsymptotics.PermutationStabilizerInduced
+public import SymmetricSubgroupAsymptotics.InducedMinimumCharacteristicBounds
+public import SymmetricSubgroupAsymptotics.BinaryChainCentralBinomialBudget
+
+@[expose] public section
 
 /-! An actual binary block step with an arbitrary original top. The
 correlated bit kernel embeds into induction of the trivial line from an
@@ -9,6 +13,7 @@ actual point stabilizer. Only the TOP DEGREE is a power of two; the top
 group need not be a 2-group and need not have a binary block chain.
 No Tracey or McIver--Neumann input is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryBlockCentralBinomialOrdinaryStep
 open BinaryChainCentralBinomialBudget
@@ -22,12 +27,12 @@ theorem permutation_uniform {G I : Type} [Group G] [Finite G] [Finite I]
   let H : Subgroup G := MulAction.stabilizer G i
   let rho := Representation.trivial (ZMod 2) H (ZMod 2)
   have hi : H.index = 2^k := by
-    simpa only [H, MulAction.index_stabilizer_of_transitive] using hcard
+    simpa only [H, MulAction.index_stabilizer_of_transitive] using! hcard
   have hc := InducedMinimumUniformCapacity.characteristic_primePower H rho k hi
   have hcR : (InducedMinimumUniformCapacity.capacity H rho : ℝ) ≤
       (2 : ℝ)^k * (middle k : ℝ) / (2 : ℝ)^k := by
     simpa only [Module.finrank_self, Nat.cast_one, one_mul, hi, Nat.cast_pow,
-      show (2-1 : ℕ) = 1 from rfl, Nat.mul_one, middle] using hc
+      show (2-1 : ℕ) = 1 from rfl, Nat.mul_one, middle] using! hc
   have hp : (2 : ℝ)^k ≠ 0 := pow_ne_zero _ (by norm_num)
   have hcap : InducedMinimumUniformCapacity.capacity H rho ≤ middle k := by
     have heq : (2 : ℝ)^k * (middle k : ℝ) / (2 : ℝ)^k = middle k := by

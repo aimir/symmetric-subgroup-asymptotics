@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalPositiveSylow
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSylowCenterFamily
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalPositiveSylow
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSylowCenterFamily
+
+@[expose] public section
 
 /-! Arbitrary automorphisms of the ORIGINAL simple projective Serre model
 preserve the conjugate family of its actual projected dominant-root

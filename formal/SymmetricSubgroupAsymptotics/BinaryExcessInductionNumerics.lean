@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.BinaryZeroCutWideParameters
 /-! The elementary-top branch of the binary excess induction closes by
 a discrete Pascal recurrence, without an asymptotic binomial estimate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics
 
 /-- From pair degree32 onward, the natural-module middle width plus the
@@ -22,6 +23,6 @@ theorem binary_middle_add_rank_le_half_power (k : ℕ) (hk : 5 ≤ k) :
           2 * k.choose (k / 2) + 2 * k := by omega
       _ = 2 * (k.choose (k / 2) + k) := by ring
       _ ≤ 2 * 2 ^ (k - 1) := Nat.mul_le_mul_left 2 ih
-      _ = 2 ^ ((k + 1) - 1) := by simpa only [Nat.add_sub_cancel] using hp.symm
+      _ = 2 ^ ((k + 1) - 1) := by simpa only [Nat.add_sub_cancel] using! hp.symm
 
 end SymmetricSubgroupAsymptotics

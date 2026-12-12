@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityNormTorusScalars
-import Mathlib.Tactic.Linarith
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityNormTorusScalars
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! The literal three-factor Frobenius norm is onto the actual cubic
 fixed field, on elements and on units. Finite-field norm surjectivity
 and the proved cardinalities identify the norm without an additional
 group-theoretic or fixed-point-surjectivity assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityCubicNormSurjectivity

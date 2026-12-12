@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryCommonEightExtraShearLeading
 /-! The additional original top shear acts triangularly on the same two
 polynomial layers. Its lift error is arbitrary and never discarded. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace BinaryBooleanFourPolynomialCoordinates

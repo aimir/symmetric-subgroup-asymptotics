@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierNormalProfiles8T26
-import SymmetricSubgroupAsymptotics.BinaryCarrierWordHistory
-import SymmetricSubgroupAsymptotics.BinaryCarrierStarEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierNormalProfiles8T26
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWordHistory
+public import SymmetricSubgroupAsymptotics.BinaryCarrierStarEnvelope
+
+@[expose] public section
 
 /-! Exact carrier rows for every normal of the literal X=8T26 factor.
 The complete original normal registry supplies the witness; repeated rows
 retain distinct original axes. This binds the nine displayed X row values
 without using their number as a subgroup count or asserting a weight bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

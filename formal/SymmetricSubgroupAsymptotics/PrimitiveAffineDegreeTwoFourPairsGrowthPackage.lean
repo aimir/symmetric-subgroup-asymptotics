@@ -11,6 +11,7 @@ and its transport remain usable without importing asymptotic estimates.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -178,7 +179,7 @@ noncomputable def degreeTwoFourPairRepresentativeGrowthPackage
     (published : PublishedDegreeTwoFourPairClassification)
     (p : PreE7PairActionClass 4) :
     PreE7DegreeTwoPairQuotientGrowthPackage (preE7PairAction 4 p) := by
-  simpa only [preE7FourPairNonPairAction_literal] using
+  simpa only [preE7FourPairNonPairAction_literal] using!
     (Classical.choice (published p)).quotientGrowthPackage hZmud lit
 
 /-- The representative growth wrapper projects to the representative

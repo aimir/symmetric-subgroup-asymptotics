@@ -5,6 +5,7 @@ The coefficients are actual diagonal entries; no root table is assumed.
 Jacobi gives the weight support of every nonzero raising coefficient. -/
 set_option autoImplicit false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDUniformCorootWeights
 open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDOriginalRootCandidates
 open CFSGOrthogonalDUniformRationalFamily CFSGOrthogonalDUniformGramCoordinates

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectivePointIndex
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectivePointIndex
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+
+@[expose] public section
 
 /-! The actual original type-C least proper index is at most the
 number of natural projective points. The upper bound needs only one
 moved point, not a full symplectic-group identification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
 open PrimitiveSocleRawStructure CFSGReduction
@@ -14,7 +19,7 @@ theorem naturalPoints_card_mul_units (r : ℕ) :
     Nat.card (NaturalPoints K r) * (Nat.card K - 1) =
       Nat.card K ^ (2 * r) - 1 := by
   simpa only [NaturalPoints, Nat.card_fun, Nat.card_sum, Nat.card_fin, two_mul]
-    using (Projectivization.card K (Index r → K)).symm
+    using! (Projectivization.card K (Index r → K)).symm
 
 theorem elementary_leastProperIndex_le_naturalPoints (r ell : ℕ)
     (hell : LeastProperIndex (elementaryProjective K (r + 1)) ell) :
@@ -53,6 +58,6 @@ theorem typeC_leastProperIndex_mul_field_sub_one (r : ℕ) (hr : 2 ≤ r)
     exact hell
   have h := CFSGSymplecticSerreMatrices.serreTypeC_leastProperIndex_mul_field_sub_one
     q.Field (r - 1) ell hell'
-  simpa only [he, q.card_field] using h
+  simpa only [he, q.card_field] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGReduction

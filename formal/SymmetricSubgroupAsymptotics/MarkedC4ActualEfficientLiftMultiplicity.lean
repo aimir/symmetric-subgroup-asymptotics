@@ -5,6 +5,7 @@ Each lift of a fixed diagonal generator is a coset of the actual previous
 prefix kernel. The product below retains the SAME diagonals and generator
 numbers used for recovery of the literal subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualEfficientLiftMultiplicity

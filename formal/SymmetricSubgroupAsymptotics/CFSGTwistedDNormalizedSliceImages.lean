@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDSliceCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicProjectionCoupling
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDSliceCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicProjectionCoupling
+
+@[expose] public section
 
 /-! Actual image rays on a fixed nonzero anisotropic slice have a
 representative with EXACTLY the original hyperbolic projection, and its
 anisotropic tail is unique. Both projection scalars are the single scalar
 proved on actual mixed planes; no preservation of the slice is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDNormalizedSliceImages

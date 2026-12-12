@@ -18,14 +18,14 @@ theorem normal_of_le_center (A : Subgroup G) (hA : A ≤ Subgroup.center G) :
     A.Normal := ⟨by
   intro a ha g
   have hc := Subgroup.mem_center_iff.mp (hA ha) g
-  simpa only [hc, mul_assoc, mul_inv_cancel, mul_one] using ha⟩
+  simpa only [hc, mul_assoc, mul_inv_cancel, mul_one] using! ha⟩
 
 theorem le_socle (p : ℕ) [Fact p.Prime] (A : Subgroup G)
     (hcentral : A ≤ Subgroup.center G) (hpow : ∀ a : A, (a : G) ^ p = 1) :
     A ≤ finiteGroupSocle G := by
   intro a ha
   by_cases hane : a = 1
-  · simpa only [hane] using (finiteGroupSocle G).one_mem
+  · simpa only [hane] using! (finiteGroupSocle G).one_mem
   let M := Subgroup.zpowers a
   have hMA : M ≤ A := by
     intro x hx

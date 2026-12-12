@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.GrowingQuotientForwardEstimate
-import SymmetricSubgroupAsymptotics.FusionPhysicalUnion
-import SymmetricSubgroupAsymptotics.FusionWidthPhysical
+module
+
+public import SymmetricSubgroupAsymptotics.GrowingQuotientForwardEstimate
+public import SymmetricSubgroupAsymptotics.FusionPhysicalUnion
+public import SymmetricSubgroupAsymptotics.FusionWidthPhysical
+
+@[expose] public section
 
 /-!
 # Assembly of literal growing quotient families
@@ -12,6 +16,7 @@ literally throughout the assembly.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical

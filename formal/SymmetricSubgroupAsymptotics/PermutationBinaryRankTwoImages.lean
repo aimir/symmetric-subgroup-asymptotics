@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PermutationBinaryRankTwoOrbits
-import SymmetricSubgroupAsymptotics.PermutationBinaryOrbitSection
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationBinaryRankTwoOrbits
+public import SymmetricSubgroupAsymptotics.PermutationBinaryOrbitSection
+
+@[expose] public section
 
 /-! The two actual orbit images in the common-character residual.
 
@@ -12,6 +16,7 @@ orbit images have order four and exponent two. No splitting of the
 original module across its two orbit coordinates is assumed.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 attribute [local instance] Fintype.ofFinite
@@ -59,13 +64,13 @@ theorem binary_two_orbit_trivial_section_no_cyclic_transitive
     intro o S
     by_cases ho : o=o₀
     · subst o
-      simpa only [b,if_pos rfl,hcyclicCard] using
+      simpa only [b,if_pos rfl,hcyclicCard] using!
         (permutation_subrepresentationHead_le_cyclicOrbitCount S g)
     · let x : o.orbit := ⟨o.nonempty_orbit.choose,o.nonempty_orbit.choose_spec⟩
       have hb := twoGroup_permutationSubrepresentationHead_le_width hG 2
-        (by simpa using hcard o) x S
+        (by simpa using! hcard o) x S
       norm_num at hb
-      simpa only [b,if_neg ho] using hb
+      simpa only [b,if_neg ho] using! hb
   let q' : M.toRepresentation.Coinvariants →ₗ[k] A :=
     Representation.Coinvariants.lift M.toRepresentation q (by
       intro g
@@ -166,7 +171,7 @@ theorem transitive_image_regular_of_pow_two [MulAction.IsPretransitive G X]
     rw [← map_pow]
     exact hsquare g y
   have hinv : ∀ t : T,t⁻¹=t := fun t =>
-    inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using hsq t)
+    inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using! hsq t)
   have hcomm : ∀ s t : T,s*t=t*s := by
     intro s t
     calc

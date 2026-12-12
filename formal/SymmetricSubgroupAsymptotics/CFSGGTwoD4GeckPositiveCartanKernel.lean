@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckCartanDiagonals
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeightLeadingKernel
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckCartanDiagonals
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeightLeadingKernel
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveGeneration
+
+@[expose] public section
 
 /-! Both actual folded G2 Cartans have trivial centralizer in the
 ENTIRE ambient D4 positive group. Integer leading root degrees are
@@ -8,10 +12,12 @@ separated before reduction; the proved primitive two-Cartan weights
 kill every height parameter in all characteristics. This gives positive
 injectivity for the SAME original G2 cubic integral-image action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckPositiveCartanKernel
+attribute [local instance] CFSGTrialityGeckHeightQuotientTwist.quotientGroup
 open CFSGGTwoD4GeckGenerators CFSGGTwoD4GeckCartanDiagonals
 open CFSGGTwoD4GeckFoldedWeights CFSGGTwoD4GeckImageRealization CFSGFFourGradedCartanAction
 open CFSGTrialityD4NormTwo CFSGTrialityGeckPositiveTwist
@@ -82,8 +88,7 @@ theorem commuting_cartans_next_tail (K : Type) [Field K] (u : Positive K)
   apply (height_leading_zero_iff_next_tail (CartanMatrix.D 4) (CartanMatrix.D_diag 4)
     (CartanMatrix.D_transpose 4) D4_positive_definite (CartanMatrix.D_off_diag_nonpos 4) K h hh u hu).mp
   exact hlead.trans (by
-    simp only [hz,zero_smul,Finset.sum_const_zero]
-    rfl)
+    simp only [hz,zero_smul,Finset.sum_const_zero])
 
 theorem positive_cartan_centralizer_trivial (K : Type) [Field K] (u : Positive K)
     (hc : ∀i : Fin 2,Commute (u.val : Matrix GeckIndex GeckIndex K) (fieldCartan K i)) : u=1 := by
@@ -96,7 +101,7 @@ theorem positive_cartan_centralizer_trivial (K : Type) [Field K] (u : Positive K
       exact Subgroup.mem_top u
     | succ n ih =>
       have he := commuting_cartans_next_tail K u hc ((n : ℤ)+1) (by omega) ih
-      simpa only [Nat.cast_add,Nat.cast_one,add_assoc] using he
+      simpa only [Nat.cast_add,Nat.cast_one,add_assoc] using! he
   have hu := ht (rootHeightBound (CartanMatrix.D 4))
   rw [terminal_tail_eq_bot] at hu
   exact Subgroup.mem_bot.mp hu

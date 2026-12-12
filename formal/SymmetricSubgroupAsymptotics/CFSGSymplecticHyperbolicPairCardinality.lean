@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticHyperbolicPairAction
-import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveRootLift
-import SymmetricSubgroupAsymptotics.CFSGLinearFunctionalFibres
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticHyperbolicPairAction
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveRootLift
+public import SymmetricSubgroupAsymptotics.CFSGLinearFunctionalFibres
+
+@[expose] public section
 
 /-! Exact finite-field hyperbolic-pair count from literal affine
 functional fibres. Combined with the actual stabilizer recurrence, this
 counts the same elementary symplectic group without a published order
 formula. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticStabilizerCoordinates
@@ -21,7 +26,7 @@ variable (K : Type) [Field K] [Finite K]
     change pairing n v ((pairing n v x)⁻¹ • x) = 1
     rw [pairing_smul_right, inv_mul_cancel₀ hx]
   have h := CFSGLinearFunctionalFibres.card_fibre (pairingDual n v) w hw a
-  simpa only [Fintype.card_sum, Fintype.card_fin, ← two_mul] using h
+  simpa only [Fintype.card_sum, Fintype.card_fin, ← two_mul] using! h
 
  abbrev NonzeroVectors (n : ℕ) := {v : Index n → K // v ≠ 0}
 
@@ -43,7 +48,7 @@ variable (K : Type) [Field K] [Finite K]
   letI : Fintype K := Fintype.ofFinite K
   have h := Fintype.card_subtype_compl (fun v : Index n → K => v = 0)
   simpa only [Nat.card_eq_fintype_card, Fintype.card_subtype_eq, Fintype.card_fun,
-    Fintype.card_sum, Fintype.card_fin, ← two_mul] using h
+    Fintype.card_sum, Fintype.card_fin, ← two_mul] using! h
 
  theorem hyperbolicPairs_card (n : ℕ) :
     Nat.card (HyperbolicPairs K n) =

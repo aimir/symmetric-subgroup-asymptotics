@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4NilpotentGenerationRelativeRow
 /-! One literal bounded-orbit family is shared by the relative and product
 steps. The selected retained subgroup inherits its cutoff by orbit inclusion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.OrbitCutoffFamilies
@@ -23,7 +24,7 @@ theorem OrbitCutoff.mono {C b : ℕ} {K G : Subgroup (PermutationGroup b)}
   exact (Nat.card_le_card_of_injective f hf).trans_lt (hG x)
 
 abbrev SolubleFamily (C b : ℕ) :=
-  {G : Subgroup (PermutationGroup b) // IsSolvable G ∧ OrbitCutoff C G}
+  {G : Subgroup (PermutationGroup b) // Group.IsSolvable G ∧ OrbitCutoff C G}
 abbrev NilpotentFamily (C b : ℕ) :=
   {K : Subgroup (PermutationGroup b) // Group.IsNilpotent K ∧ OrbitCutoff C K}
 

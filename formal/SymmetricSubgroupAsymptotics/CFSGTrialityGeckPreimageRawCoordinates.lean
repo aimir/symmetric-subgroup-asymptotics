@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckPositiveDerivedEquiv
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveRaw
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckPositiveDerivedEquiv
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveRaw
+
+@[expose] public section
 
 /-! Exact raw-matrix coordinates of the SAME original derived-image
 preimage. Its positive Sylow maps onto the entire genuine fixed U;
@@ -57,7 +61,7 @@ theorem preimageRawInclusion_fixed (q : CFSG.PrimePower) (g : naturalDerivedPrei
     unitTwist (q.Extension 3) (definingFieldAutomorphism q 3) (preimageRawInclusion q g)=
       preimageRawInclusion q g := by
   have hh := congrArg (fun v : MatrixGroup (q.Extension 3)=>v.val) g.val.property
-  dsimp only at hh
+  dsimp -failIfUnchanged only at hh
   change (matrixGroupTwist (q.Extension 3) (definingFieldAutomorphism q 3) g.val.val).val=
     g.val.val.val at hh
   rw [matrixGroupTwist_val] at hh

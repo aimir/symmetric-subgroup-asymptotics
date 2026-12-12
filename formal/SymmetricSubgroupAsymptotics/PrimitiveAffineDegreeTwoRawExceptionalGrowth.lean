@@ -13,6 +13,7 @@ factor at its actual ambient width.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped Classical
@@ -123,7 +124,7 @@ theorem rankTail51RawExceptional_eventually
   have hbM : b ≤ M := Nat.le_add_right _ _
   have hMN : N ≤ M := hbN.trans hbM
   have hM3 : M ≤ 3 * b := by
-    simpa only [M, q] using rankTail51_degree_le_three_mul b hb1
+    simpa only [M, q] using! rankTail51_degree_le_three_mul b hb1
   have hM3R : (M : ℝ) ≤ 3 * (b : ℝ) := by exact_mod_cast hM3
   have hM0 : (0 : ℝ) ≤ M := by positivity
   have hb0 : (0 : ℝ) ≤ b := by positivity
@@ -163,7 +164,7 @@ theorem rankTail51RawExceptional_eventually
     have hsquare' :
         (M : ℝ) ^ 2 / 16 - (q : ℝ) * (51 / 200) * b ≤
           (b : ℝ) ^ 2 / 16 - (b : ℝ) ^ 2 / 40000 + 1 / 4 := by
-      simpa only [M, q, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat] using
+      simpa only [M, q, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat] using!
         hsquare
     dsimp [epsilon, gamma] at heM ⊢
     push_cast at hsquare' ⊢

@@ -1,10 +1,15 @@
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.FinCases
+module
+
+public import Mathlib.GroupTheory.Commutator.Basic
+public import Mathlib.Tactic.Group
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! Three central diagonal commutators collect across four by three
 ordered factors. Neither of the two input families is assumed abelian. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 open scoped commutatorElement
 namespace SymmetricSubgroupAsymptotics.ThreeCentralBracketProduct

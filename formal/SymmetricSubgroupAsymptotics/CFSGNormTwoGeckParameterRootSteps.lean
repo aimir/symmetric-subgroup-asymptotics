@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterTripleColumns
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPairingUnitColumns
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterTripleColumns
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPairingUnitColumns
+
+@[expose] public section
 
 /-! Arbitrary-parameter columns on the actual two-root strings. The
 negative columns are obtained from the same integral opposition, rather

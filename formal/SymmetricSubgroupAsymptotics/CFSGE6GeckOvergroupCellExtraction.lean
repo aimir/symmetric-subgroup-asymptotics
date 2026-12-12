@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckOvergroupWeylExtraction
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedRangeFactor
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckOvergroupWeylExtraction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedRangeFactor
+
+@[expose] public section
 
 /-! Actual overgroups of the upper envelope inside the fixed-action
 preimage contain a folded simple Weyl representative as soon as they
 contain an element outside the envelope. This uses genuine fixed cell
 coordinates; no torus recognition or source faithfulness is assumed. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
@@ -48,7 +53,7 @@ theorem preimage_relative_cell (K : Type) [Field K] [Finite K] (sigma : K≃+*K)
   let v0 := inversionEmbedding K (expandRelative r) v
   have hW : unitTwist K sigma W=W := by
     dsimp only [W]
-    simpa only [word_eq_canonicalWord] using relative_word_fixed K sigma r
+    simpa only [word_eq_canonicalWord] using! relative_word_fixed K sigma r
   have hcell : unitTwist K sigma (b*W*v0)=z.val*(b*W*v0) := by
     calc
       _=unitTwist K sigma g.val := congrArg (unitTwist K sigma) he.symm

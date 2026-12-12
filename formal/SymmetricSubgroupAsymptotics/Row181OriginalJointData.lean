@@ -1,6 +1,7 @@
 import SymmetricSubgroupAsymptotics.Row181OriginalQuotientSocles
 import SymmetricSubgroupAsymptotics.LiteralCyclicOrbitWitness
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Row181OriginalBlockKernel
 open Non2UnipotentPrefixFiniteMenu

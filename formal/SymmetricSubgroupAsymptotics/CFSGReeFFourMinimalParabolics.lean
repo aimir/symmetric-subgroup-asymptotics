@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGMinimalOvergroupsOfGenerators
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBorelOvergroupExtraction
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterParabolicFlag
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMinimalOvergroupsOfGenerators
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBorelOvergroupExtraction
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterParabolicFlag
+
+@[expose] public section
 
 /-! The two literal relative parabolics are exactly the minimal strict
 overgroups of the actual positive normalizer in the original fixed
 group. Separation is supplied by the two proved integer flags, and
 exhaustion by actual fixed-Bruhat/simple-seed extraction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

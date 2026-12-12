@@ -1,8 +1,14 @@
-import Mathlib.GroupTheory.GroupAction.CardCommute
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.Logic.Equiv.Sum
-import Mathlib.Algebra.Group.Commute.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import Mathlib.GroupTheory.GroupAction.CardCommute
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.Logic.Equiv.Sum
+public import Mathlib.Algebra.Group.Commute.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.Group.ConjFinite
+public import Mathlib.GroupTheory.Coset.Card
+
+@[expose] public section
 
 /-! The class-count extension inequality for an actual finite group and
 an actual normal subgroup. Conjugation by N on one original quotient
@@ -12,6 +18,7 @@ one quotient class. No splitting or class-count hypothesis is used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 

@@ -7,6 +7,7 @@ sum-plus-cardinality of its actual cycle lengths. Consequently, removing
 one even cycle still leaves another even cycle. No finite action or
 matrix data is involved. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.EvenCycleMultisetParity
 
@@ -45,7 +46,7 @@ theorem cycleType_exponent_even {X : Type*} [Fintype X] [DecidableEq X]
   have hunit : (-1 : ℤˣ)^(sigma.cycleType.sum+sigma.cycleType.card) = 1 :=
     (Equiv.Perm.sign_of_cycleType sigma).symm.trans hsign
   have hint : (-1 : ℤ)^(sigma.cycleType.sum+sigma.cycleType.card) = 1 := by
-    simpa only [Units.val_pow_eq_pow_val] using congrArg (fun u : ℤˣ => (u : ℤ)) hunit
+    simpa only [Units.val_pow_eq_pow_val] using! congrArg (fun u : ℤˣ => (u : ℤ)) hunit
   exact (neg_one_pow_eq_one_iff_even (by decide : (-1 : ℤ) ≠ 1)).mp hint
 
 end SymmetricSubgroupAsymptotics.EvenCycleMultisetParity

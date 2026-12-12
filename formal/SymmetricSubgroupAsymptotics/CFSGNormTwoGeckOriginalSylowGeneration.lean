@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSylowGeneration
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckModelEvenOrder
-import SymmetricSubgroupAsymptotics.CFSGGoodSylowPrimeSurjective
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSylowGeneration
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckModelEvenOrder
+public import SymmetricSubgroupAsymptotics.CFSGGoodSylowPrimeSurjective
+
+@[expose] public section
 
 /-! Actual two-conjugate-Sylow generation of the ORIGINAL simple
 projective Serre model. The source/image comparison is only through its

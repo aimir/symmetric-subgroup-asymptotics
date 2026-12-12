@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexCenter
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexCenter
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+@[expose] public section
 
 /-! In odd characteristic the SAME natural elementary B group has
 trivial centre, so its original full-centre quotient map is an actual
 isomorphism. This is not an assumed automorphism-lifting principle. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreMatrices
 

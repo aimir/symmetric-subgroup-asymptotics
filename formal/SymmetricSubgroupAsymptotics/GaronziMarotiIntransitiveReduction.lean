@@ -9,6 +9,7 @@ image and its literal kernel on the complementary points. The only
 induction input is GM at strictly smaller degrees at least four; no
 transitive/primitive or block-action case is asserted here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.GaronziMarotiIntransitiveReduction
 open PermutationCharacterRankSplit SmallPermutationClassBudgets
@@ -41,7 +42,7 @@ theorem class_card_le_small_degree
     letI : Subsingleton G := ⟨fun g h =>
       eq_of_smul_eq_smul (α := X) (fun x => Subsingleton.elim (g • x) (h • x))⟩
     have hc : Nat.card (ConjClasses G) ≤ 1 := by
-      simpa only [Nat.card_unique] using Nat.card_le_card_of_surjective
+      simpa only [Nat.card_unique] using! Nat.card_le_card_of_surjective
         (@ConjClasses.mk G _) ConjClasses.mk_surjective
     exact hc.trans hpos
   · let f : G →* Equiv.Perm X := MulAction.toPermHom G X

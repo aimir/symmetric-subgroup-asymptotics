@@ -8,6 +8,7 @@ preservation follows from Data.rational and the injective integer cast;
 it is not an additional Data field or a faithfulness assumption. -/
 set_option autoImplicit false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGSerreSquareZeroLieRealization
 open CFSG.Models.Chevalley CFSGSerreIntegralLieAlgebra
 open CFSGSerreSquareZeroMatrix

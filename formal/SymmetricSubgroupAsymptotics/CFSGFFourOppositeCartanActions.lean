@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSubgroups
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSubgroups
+
+@[expose] public section
 
 /-! Opposite strict matrix groups cannot have the same nontrivial action
 on a diagonal Cartan. The statement concerns their literal conjugation

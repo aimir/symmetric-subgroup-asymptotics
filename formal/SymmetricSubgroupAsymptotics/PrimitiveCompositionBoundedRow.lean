@@ -1,4 +1,8 @@
-import Mathlib.Data.Nat.Factorization.Basic
+module
+
+public import Mathlib.Data.Nat.Factorization.Basic
+
+@[expose] public section
 
 /-!
 # Bounded primitive three-tenths receipt rows
@@ -11,6 +15,7 @@ are discharged symbolically in `PrimitiveNaturalCompositionZero`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 namespace SymmetricSubgroupAsymptotics
 

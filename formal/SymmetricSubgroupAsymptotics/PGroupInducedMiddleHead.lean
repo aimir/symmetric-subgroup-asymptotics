@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PGroupInducedHead
-import SymmetricSubgroupAsymptotics.PrimeGridMiddleBound
-import SymmetricSubgroupAsymptotics.FibreAntichainWidth
+module
+
+public import SymmetricSubgroupAsymptotics.PGroupInducedHead
+public import SymmetricSubgroupAsymptotics.PrimeGridMiddleBound
+public import SymmetricSubgroupAsymptotics.FibreAntichainWidth
+
+@[expose] public section
 
 /-! The intrinsic head of every actual induced subrepresentation of a
 finite p-group is bounded by the exact middle width of its actual p-grid. -/
@@ -57,7 +61,7 @@ theorem pGroup_coinduced_injective_coinvariant_middle
     (primeGridMiddleWidth p t) hcode
     (primeGrid_antichain_card_le_middle p t (Fact.out : p.Prime).pos)
     (fun i _ j _ hij hf => hsep i j hij hf)
-  simpa only [Finset.card_univ,Fintype.card_fin] using h
+  simpa only [Finset.card_univ,Fintype.card_fin] using! h
 
 theorem pGroup_induced_subrepresentationHead_le_middle
     (p : ℕ) [Fact p.Prime] (hG : IsPGroup p G)

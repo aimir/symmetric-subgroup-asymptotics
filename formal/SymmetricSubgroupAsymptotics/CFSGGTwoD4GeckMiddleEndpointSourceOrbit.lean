@@ -1,15 +1,20 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleSourceEndpointAction
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddlePositiveShear
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointWeylAction
-import SymmetricSubgroupAsymptotics.ScalarPlaneShearSwapOrbit
-import SymmetricSubgroupAsymptotics.CentralExtensionLayerOrbitIndex
-import Mathlib.Algebra.CharP.Reduced
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleSourceEndpointAction
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddlePositiveShear
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointWeylAction
+public import SymmetricSubgroupAsymptotics.ScalarPlaneShearSwapOrbit
+public import SymmetricSubgroupAsymptotics.CentralExtensionLayerOrbitIndex
+public import Mathlib.Algebra.CharP.Reduced
+
+@[expose] public section
 
 /-! The nonzero endpoint orbit has exactly q^2-1 elements under the
 actual source-normalizer intersection. Cube Frobenius supplies every
 shear parameter; the actual normalizing Weyl word supplies the opposite
 shears. All acting words lie in the original generated source. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointSourceOrbit

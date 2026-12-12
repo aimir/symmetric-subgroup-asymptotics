@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootCoefficientCoordinates
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSelectedRootElement
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixHighLayerProducts
-import SymmetricSubgroupAsymptotics.CFSGGradedQuadraticUnit
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeight
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootCoefficientCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSelectedRootElement
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixHighLayerProducts
+public import SymmetricSubgroupAsymptotics.CFSGGradedQuadraticUnit
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeight
+
+@[expose] public section
 
 /-! Actual first nonzero height coefficient of EVERY selected positive
 root word, in every field. The two original integral root coefficients
@@ -28,7 +32,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
 local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "s₀" => coordinateIndexEquiv A hd hs hp ho
 local notation "ell" => latticeWeight A hs hp b₀
-private abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
+abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
 
 def heightWeight : (b₀).support⊕Roots A→ℤ := fun j=>height (ell j)
 

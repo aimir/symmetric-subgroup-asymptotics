@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGMatrixBlockCell
-import Mathlib.Data.Sym.Card
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Algebra.Ring.Parity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMatrixBlockCell
+public import Mathlib.Data.Sym.Card
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Algebra.Ring.Parity
+
+@[expose] public section
 
 /-! Exact cardinality of literal symmetric matrices, via their entries
 on unordered pairs, including the diagonal. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymmetricMatrixCardinality
 
@@ -18,14 +23,14 @@ theorem symmetricMatrix_card (R I : Type*) [Finite R] [Fintype I] :
     Nat.card (SymmetricMatrix R I) = Nat.card R ^ ((Nat.card I + 1).choose 2) := by
   rw [Nat.card_congr (entriesEquiv R I), Nat.card_fun]
   congr 1
-  simpa only [Nat.card_eq_fintype_card] using (Sym2.card (α := I))
+  simpa only [Nat.card_eq_fintype_card] using! (Sym2.card (α := I))
 
 theorem twice_choose_two_succ (r : ℕ) : 2 * (r + 1).choose 2 = r * (r + 1) := by
   rw [Nat.choose_two_right, Nat.add_sub_cancel]
   have hd : 2 ∣ (r + 1) * r := by
     rw [mul_comm]
     exact Nat.two_dvd_mul_add_one r
-  simpa only [mul_comm] using Nat.mul_div_cancel' hd
+  simpa only [mul_comm] using! Nat.mul_div_cancel' hd
 
 theorem symmetricMatrix_pair_card (R : Type*) [Finite R] (r : ℕ) :
     Nat.card (SymmetricMatrix R (Fin r) × SymmetricMatrix R (Fin r)) =

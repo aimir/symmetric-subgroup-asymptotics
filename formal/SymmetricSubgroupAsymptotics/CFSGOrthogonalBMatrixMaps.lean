@@ -1,7 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreMatrices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreMatrices
+
+@[expose] public section
 
 /-! Literal coefficient change for B root and exponential matrices. -/
 set_option autoImplicit false
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreMatrices
 variable (R : Type*) [CommRing R] (r : ℕ)
 

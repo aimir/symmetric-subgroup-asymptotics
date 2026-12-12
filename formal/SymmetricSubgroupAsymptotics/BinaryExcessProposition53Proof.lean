@@ -9,6 +9,9 @@ proved source theorems; no published excess or replacement classification
 premise is added. Original point degree and ambient normal generation
 are retained through the complete small-degree/tail split. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -22,7 +25,7 @@ theorem publishedProposition53Binary_proved :
   · obtain ⟨N,hN,hbig⟩ := hhigh
     letI := hN
     have hb := twoGroup_transitive_normalGen_le_quarter_of_large_degree G hG
-      (by simpa only [Nat.card_fin] using hlarge) N
+      (by simpa only [Nat.card_fin] using! hlarge) N
     simp only [Nat.card_fin] at hb
     have hm := (Nat.le_div_iff_mul_le (by decide : 0 < 4)).mp hb
     have hr : (normalGen N : ℝ) * 4 ≤ (n : ℝ) := by exact_mod_cast hm
@@ -33,7 +36,7 @@ theorem publishedProposition53Binary_proved :
       (MulAction.stabilizer G x) ⊤ le_top
     have hcard : n = 2 ^ s.length := by
       simpa only [Subgroup.relIndex_top_right,
-        MulAction.index_stabilizer_of_transitive G x,Nat.card_fin] using s.relIndex
+        MulAction.index_stabilizer_of_transitive G x,Nat.card_fin] using! s.relIndex
     have hlo : 2 ≤ s.length := by
       by_contra h
       have hp := Nat.pow_le_pow_right (by decide : 0 < 2) (by omega : s.length ≤ 1)

@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.ChiefCompositionLength
 when that kernel's intersection with its upper group lies in its lower
 group. The result records the actual projected section, not only its order. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -48,7 +49,7 @@ def normalSectionProjectionEquiv
       have hbker : a⁻¹*(b : G)∈B := B.mul_mem (B.inv_mem (hAB ha)) b.property
       have haA : a⁻¹*(b : G)∈A := hinter ⟨heker,hbker⟩
       have h := A.mul_mem ha haA
-      simpa only [mul_inv_cancel_left] using h
+      simpa only [mul_inv_cancel_left] using! h
   exact normalSectionQuotientEquiv B A q hq hk
 
 /-- The actual relative index is unchanged by that section projection. -/

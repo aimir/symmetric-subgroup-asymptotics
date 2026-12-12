@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterSignedConjugation
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalRootCoordinates
-import SymmetricSubgroupAsymptotics.CFSGReeFFourSignedBlockWeylGeneration
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeRootIntersections
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterSignedConjugation
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalRootCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourSignedBlockWeylGeneration
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeRootIntersections
+
+@[expose] public section
 
 /-! The genuine negative outer parameter hom and its intrinsic original
 q-block. Its source is defined by actual Weyl conjugation, with the signed
 word identity proved separately; quotient injectivity is inherited only
 through the proved original positive chart. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeOuterCoordinates

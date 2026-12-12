@@ -7,6 +7,9 @@ import Mathlib.Algebra.Field.ZMod
 of its actual correlated kernel vector and original top permutation. This
 binds sparse affine-coordinate rows without a multiplication/action table. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 
@@ -49,7 +52,7 @@ theorem affinePermutation_coordinates_injective
   subst s
   funext j
   have hh := congrArg Prod.snd (hp (t.symm j))
-  simpa only [Equiv.apply_symm_apply] using hh
+  simpa only [Equiv.apply_symm_apply] using! hh
 
 /-- The action is the same original top action on the actual kernel. -/
 def splitAffineLinearAction : F.top.range →* (F.kernelSpace ≃ₗ[ZMod 2] F.kernelSpace) :=

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryDegree16DirectOwnerRouting
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryDegree16DirectOwnerRouting
+
+@[expose] public section
 
 /-!
 # Normalizer-saturated direct ownership in degree sixteen
@@ -17,6 +21,7 @@ exponentially contractive original-weight row.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -133,7 +138,7 @@ theorem nonemptyEntry_of_hasWeightedEntryAxis
     Nonempty (BinaryOriginalWeightedDirectEntry U A.1) := by
   obtain ⟨hN,hE⟩ := H
   letI : A.1.Normal := hN
-  simpa only using hE
+  simpa only using! hE
 
 end EntryTransport
 
@@ -181,25 +186,25 @@ theorem prefix_eq_two_mul (A : {N : Subgroup U // N.Normal}) :
     C.prefixDegree A = 2*C.markerHalf A := by
   cases hC : C A with
   | none => simp [prefixDegree,markerHalf,hC]
-  | some E => simpa [prefixDegree,markerHalf,hC] using E.prefix_eq_two_mul
+  | some E => simpa [prefixDegree,markerHalf,hC] using! E.prefix_eq_two_mul
 
 theorem prefix_lt (hh : 0 < h) (A : {N : Subgroup U // N.Normal}) :
     C.prefixDegree A < 2*h := by
   cases hC : C A with
   | none => simp [prefixDegree,hC]; omega
-  | some E => simpa [prefixDegree,hC] using E.prefix_lt
+  | some E => simpa [prefixDegree,hC] using! E.prefix_lt
 
 theorem liftConstant_nonneg (A : {N : Subgroup U // N.Normal}) :
     0 ≤ C.liftConstant A := by
   cases hC : C A with
   | none => simp [liftConstant,hC]
-  | some E => simpa [liftConstant,hC] using E.liftConstant_nonneg
+  | some E => simpa [liftConstant,hC] using! E.liftConstant_nonneg
 
 theorem gapParameter_pos (A : {N : Subgroup U // N.Normal}) :
     0 < C.gapParameter A := by
   cases hC : C A with
   | none => simp [gapParameter,hC]
-  | some E => simpa [gapParameter,hC] using E.gapParameter_pos
+  | some E => simpa [gapParameter,hC] using! E.gapParameter_pos
 
 theorem firstMoment_le (A : {N : Subgroup U // N.Normal}) (b : ℕ) :
     (∑ J : Subgroup (Equiv.Perm (Fin b)), C.momentWeight A J) ≤
@@ -208,7 +213,7 @@ theorem firstMoment_le (A : {N : Subgroup U // N.Normal}) (b : ℕ) :
   | none =>
       simp [momentWeight,prefixDegree,hC]
   | some E =>
-      simpa only [momentWeight,prefixDegree,hC,pow_one,one_mul] using
+      simpa only [momentWeight,prefixDegree,hC,pow_one,one_mul] using!
         E.moment_le b 1
 
 /-- Absent entries may be filled by zero numerical data exactly when their
@@ -226,7 +231,7 @@ theorem original_envelope {b : ℕ}
   | none => simp [prefixDegree,liftConstant,gapParameter,momentWeight,hC,
       hexcluded A hC J]
   | some E =>
-      simpa only [prefixDegree,liftConstant,gapParameter,momentWeight,hC] using
+      simpa only [prefixDegree,liftConstant,gapParameter,momentWeight,hC] using!
         E.original_envelope P J
 
 end PartialSelection
@@ -284,7 +289,7 @@ theorem selection_excluded {b : ℕ} (i : Action)
   intro beta hbeta
   have haxis : HasWeightedEntryAxis (h := 8) (action i) A.1 := by
     simpa only [localPredicate,fusionFullGoursatEncode,
-      fusionQuotientGraph_axis,QuotientGroup.ker_mk'] using hbeta
+      fusionQuotientGraph_axis,QuotientGroup.ker_mk'] using! hbeta
   have hentry := @nonemptyEntry_of_hasWeightedEntryAxis 8 (action i) A haxis
   exact (selection_eq_none_iff i A).mp hA hentry
 

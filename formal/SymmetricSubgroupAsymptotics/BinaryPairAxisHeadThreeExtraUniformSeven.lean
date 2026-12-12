@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairAxisNaturalModule
 translations and the extra shear, generates every original natural
 submodule by seven elements. No kernel vector is replaced by a monomial. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 open BinaryBooleanFourPolynomialCoordinates

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailDecomposition
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualCorrection
-import Mathlib.Tactic.Abel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailDecomposition
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualCorrection
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! Every vector perpendicular to the original first positive axis has
 an explicit head/companion/corrected-tail decomposition. In particular,
 the residual summand used below is the SAME literal quadratic space,
 not an unproved choice of a Witt complement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualDecomposition

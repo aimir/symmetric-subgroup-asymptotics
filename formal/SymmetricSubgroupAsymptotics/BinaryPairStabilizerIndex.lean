@@ -6,6 +6,7 @@ stabilizer. For the nontrivial pair-kernel branch, a genuine kernel flip
 supplies the two cosets and hence the actual coinduced pair filtration. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

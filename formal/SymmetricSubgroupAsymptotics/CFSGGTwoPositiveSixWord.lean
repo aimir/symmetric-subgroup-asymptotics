@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveActionCoordinates
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveRootWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveActionCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveRootWords
+
+@[expose] public section
 
 /-! Division-free six-word coordinates for the literal positive root
 words. Six sparse entries recover all six parameters, over every
 commutative ring. The source Model word has exactly this native image.
 No equality of a full positive subgroup with these words is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -142,7 +147,7 @@ theorem positiveWord_injective (K : Type) [Field K] : Function.Injective (positi
   intro a b h
   apply matrixWord_injective K
   have he := congrArg (fun u : (Mat K)ˣ => (u:Mat K)) h
-  simpa only [positiveWord_val] using he
+  simpa only [positiveWord_val] using! he
 
 def modelWord (K : Type) [Field K] (a : Fin 6 → K) : Model CartanMatrix.G₂ K :=
   positiveModel K 0 (a 0)*positiveModel K 1 (a 1)*positiveModel K 2 (a 2)*
@@ -157,6 +162,6 @@ theorem modelWord_injective (K : Type) [Field K] : Function.Injective (modelWord
   intro a b h
   apply positiveWord_injective K
   have he := congrArg (fun g : Model CartanMatrix.G₂ K => (modelEquivNatural K g).val) h
-  simpa only [modelWord_native] using he
+  simpa only [modelWord_native] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGGTwoPositiveSixWord

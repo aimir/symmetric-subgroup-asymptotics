@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4NilpotentPointGridEquivariance
 /-! Uniform finite-alphabet actions on the actual original label code.
 Their equivariance is derived from the constructed physical grid. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.NilpotentLabelledActions
@@ -23,14 +24,14 @@ private theorem binary_bound :
   have ha := (Nat.le_add_right (Nat.card (BinarySupport K (Fin b)))
     (Nat.card (OddSupport K (Fin b)))).trans h
   change Nat.card (PhysicalGridLabels.Active (BinaryFiber K (Fin b))) ≤ Nat.card (Fin b) at ha
-  simpa only [Nat.card_fin,Nat.card_eq_fintype_card,Fintype.card_fin] using ha
+  simpa only [Nat.card_fin,Nat.card_eq_fintype_card,Fintype.card_fin] using! ha
 private theorem odd_bound :
     Fintype.card (PhysicalGridLabels.Active (OddFiber K (Fin b)))≤b := by
   have h := physical_budget K (Fin b)
   have hd := (Nat.le_add_left (Nat.card (OddSupport K (Fin b)))
     (Nat.card (BinarySupport K (Fin b)))).trans h
   change Nat.card (PhysicalGridLabels.Active (OddFiber K (Fin b))) ≤ Nat.card (Fin b) at hd
-  simpa only [Nat.card_fin,Nat.card_eq_fintype_card,Fintype.card_fin] using hd
+  simpa only [Nat.card_fin,Nat.card_eq_fintype_card,Fintype.card_fin] using! hd
 
 def binary : K →* Equiv.Perm (Fin (b+1)) :=
   (ActiveCoordinateLabels.action (BinaryFiber K (Fin b)) (binary_bound K)).comp
@@ -125,11 +126,11 @@ theorem source_eq {L : Subgroup (PermutationGroup b)} [Group.IsNilpotent L]
   · rintro ⟨p,o,h⟩
     refine ⟨⟨p.val,hp ▸ p.property⟩,⟨o.val,ho ▸ o.property⟩,?_⟩
     intro x
-    simpa only [hc] using h x
+    simpa only [hc] using! h x
   · rintro ⟨p,o,h⟩
     refine ⟨⟨p.val,hp.symm ▸ p.property⟩,⟨o.val,ho.symm ▸ o.property⟩,?_⟩
     intro x
-    simpa only [hc] using h x
+    simpa only [hc] using! h x
 def pairMap : K →* (binary K).range × (odd K).range :=
   (binary K).rangeRestrict.prod (odd K).rangeRestrict
 
@@ -169,7 +170,7 @@ theorem odd_range_coprime_four : Nat.Coprime (Nat.card (odd K).range) 4 := by
       ((equiv K) ((equiv K).symm (1,(equiv K g).2))).2 =
       ActiveCoordinateLabels.action (OddFiber K (Fin b)) (odd_bound K) (equiv K g).2
     rw [(equiv K).apply_symm_apply]
-  exact Nat.Coprime.of_dvd_left (Subgroup.card_dvd_of_surjective f hf)
+  exact Nat.Coprime.of_dvd_left (Subgroup.card_dvd_of_surjective (f := f) hf)
     (odd_card_coprime_four K)
 
 theorem hom_card_le_binary_range :
@@ -195,13 +196,13 @@ theorem binary_support (g : K) (x : Fin (b+1))
     (hx : x.val=0 ∨ Nat.card (BinarySupport K (Fin b))<x.val) : binary K g x=x := by
   apply action_fixes_outside (BinaryFiber K (Fin b)) (binary_bound K) (equiv K g).1 x
   change x.val=0 ∨ Nat.card (PhysicalGridLabels.Active (BinaryFiber K (Fin b)))<x.val at hx
-  simpa only [Nat.card_eq_fintype_card] using hx
+  simpa only [Nat.card_eq_fintype_card] using! hx
 
 theorem odd_support (g : K) (x : Fin (b+1))
     (hx : x.val=0 ∨ Nat.card (OddSupport K (Fin b))<x.val) : odd K g x=x := by
   apply action_fixes_outside (OddFiber K (Fin b)) (odd_bound K) (equiv K g).2 x
   change x.val=0 ∨ Nat.card (PhysicalGridLabels.Active (OddFiber K (Fin b)))<x.val at hx
-  simpa only [Nat.card_eq_fintype_card] using hx
+  simpa only [Nat.card_eq_fintype_card] using! hx
 
 theorem binary_range_isPGroup : IsPGroup 2 (binary K).range := by
   let f : Binary K →* (binary K).range := (binary K).rangeRestrict.comp

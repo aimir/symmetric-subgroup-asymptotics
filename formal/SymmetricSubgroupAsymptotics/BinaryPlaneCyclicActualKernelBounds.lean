@@ -6,6 +6,8 @@ binary-plane linear wreath image. No independent local Singer hypothesis
 or final quotient-socle bound is an input. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -67,6 +69,6 @@ theorem kernel_fixedFree (hR : IsPGroup 2 R) (hC : ¬ IsPGroup 2 C) :
     (actual_block_transitive C hsurj c i₀ hcycle) (j a) (fun o ↦ by
       rw [← Representation.IntertwiningMap.isIntertwining _ _ j (o : C) a,ha o])
   apply hj
-  simpa only [map_zero] using hja
+  simpa only [map_zero] using! hja
 
 end SymmetricSubgroupAsymptotics.BinaryPlaneCyclicActualKernelBounds

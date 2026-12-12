@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBorelCenterAxes
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBorelCenterAxes
+
+@[expose] public section
 
 /-! The first intrinsic centre axis is exactly the original natural
 long-root subgroup, with its original field parameters and action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent

@@ -2,6 +2,9 @@ import SymmetricSubgroupAsymptotics.BinaryRegularEightNaturalRegistryCharts
 import SymmetricSubgroupAsymptotics.BinaryCoordinateDisplacementCertificate
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1000000
 noncomputable section
@@ -363,7 +366,7 @@ def radicalCertificate (i : Fin 47) :
   termVector j t := displacementVector i j t
   basis_eq j := by
     apply Subtype.ext
-    simpa only [Submodule.coe_sum] using radical_basis_eq i j
+    simpa only [Submodule.coe_sum] using! radical_basis_eq i j
 private theorem generator_basis_mem_radical : ∀ i g j,
   rho (generators g) ((charts i).2.inclusion (Pi.single j 1)) -
     (charts i).2.inclusion (Pi.single j 1) ∈ (radicalCharts i).2.space := by decide +kernel

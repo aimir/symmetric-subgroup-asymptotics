@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.SmallReeScaledClassEnvelopeNumerics
 q=3 prime factor is retained; one polynomial induction covers q≥4.
 The exponent66 is the proved coarse original-model ceiling. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.HeisenbergScaledClassEnvelopeNumerics
 

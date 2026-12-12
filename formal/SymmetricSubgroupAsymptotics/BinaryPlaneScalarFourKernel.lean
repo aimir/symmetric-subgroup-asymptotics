@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.ScalarFourHeadDefinitions
 /-! Scalar-four coordinates on the actual translation kernel of S4.
 The selected cubic is a displayed two-by-two binary matrix. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneScalarFourKernel
 open BinaryPlanePermutationAffineEquiv LinearSemidirectCoprimeSocleBounds

@@ -1,11 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierAboveDerivedRows16
-import SymmetricSubgroupAsymptotics.BinaryCarrierCrossingRows16
-import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalRows16
-import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalRows16T1547
-import SymmetricSubgroupAsymptotics.BinaryCarrierPairIntermediate16T1082
-import SymmetricSubgroupAsymptotics.BinaryCarrierPairIntermediate16T1083
-import SymmetricSubgroupAsymptotics.BinaryCarrierPairIntermediate16T1084
-import SymmetricSubgroupAsymptotics.BinaryCarrierPairIntermediate16T1547
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierAboveDerivedRows16
+public import SymmetricSubgroupAsymptotics.BinaryCarrierCrossingRows16
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalRows16
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalRows16T1547
+public import SymmetricSubgroupAsymptotics.BinaryCarrierPairIntermediate16T1082
+public import SymmetricSubgroupAsymptotics.BinaryCarrierPairIntermediate16T1083
+public import SymmetricSubgroupAsymptotics.BinaryCarrierPairIntermediate16T1084
+public import SymmetricSubgroupAsymptotics.BinaryCarrierPairIntermediate16T1547
+
+@[expose] public section
 
 /-! Exhaustive row alternatives for every original normal axis of the
 four pair-family masters. The split retains the actual containments:
@@ -14,6 +18,7 @@ proves comparability only in the branch inside D. The original normal
 axis is never replaced by a row label, and no weight or owner assertion
 or count of normals follows from these alternatives. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -32,7 +37,7 @@ theorem intermediate_actualRow_two_cases (N : NormalAxis Original)
     (hRN : R < N.1) (hND : N.1 < D) :
     BinaryCarrierWord.actualRow (A := factor) N = ⟨1,2,1,1,2,2⟩ ∨
       BinaryCarrierWord.actualRow (A := factor) N = ⟨2,3,2,1,3,1⟩ := by
-  simpa only [rowOfProfile, Nat.cast_one] using
+  simpa only [rowOfProfile, Nat.cast_one, Nat.cast_ofNat] using
     actualRow_two_cases_of_profile (A := factor) N (1,2,1,1,2,2) (2,3,2,1,3,1)
       (BinaryCarrierPairIntermediate16T1082.normal_profile N.1 hRN hND)
 
@@ -79,7 +84,7 @@ theorem intermediate_actualRow_two_cases (N : NormalAxis Original)
     (hRN : R < N.1) (hND : N.1 < D) :
     BinaryCarrierWord.actualRow (A := factor) N = ⟨1,2,1,1,2,2⟩ ∨
       BinaryCarrierWord.actualRow (A := factor) N = ⟨2,3,2,1,3,1⟩ := by
-  simpa only [rowOfProfile, Nat.cast_one] using
+  simpa only [rowOfProfile, Nat.cast_one, Nat.cast_ofNat] using
     actualRow_two_cases_of_profile (A := factor) N (1,2,1,1,2,2) (2,3,2,1,3,1)
       (BinaryCarrierPairIntermediate16T1083.normal_profile N.1 hRN hND)
 
@@ -124,7 +129,7 @@ theorem intermediate_actualRow_two_cases (N : NormalAxis Original)
     (hRN : R < N.1) (hND : N.1 < D) :
     BinaryCarrierWord.actualRow (A := factor) N = ⟨1,2,1,1,2,2⟩ ∨
       BinaryCarrierWord.actualRow (A := factor) N = ⟨2,3,2,1,3,1⟩ := by
-  simpa only [rowOfProfile, Nat.cast_one] using
+  simpa only [rowOfProfile, Nat.cast_one, Nat.cast_ofNat] using
     actualRow_two_cases_of_profile (A := factor) N (1,2,1,1,2,2) (2,3,2,1,3,1)
       (BinaryCarrierPairIntermediate16T1084.normal_profile N.1 hRN hND)
 
@@ -169,7 +174,7 @@ theorem intermediate_actualRow_two_cases (N : NormalAxis Original)
     (hRN : R < N.1) (hND : N.1 < D) :
     BinaryCarrierWord.actualRow (A := factor) N = ⟨1,4,2,2,2,2⟩ ∨
       BinaryCarrierWord.actualRow (A := factor) N = ⟨2,5,2,2,3,1⟩ := by
-  simpa only [rowOfProfile, Nat.cast_one] using
+  simpa only [rowOfProfile, Nat.cast_one, Nat.cast_ofNat] using
     actualRow_two_cases_of_profile (A := factor) N (1,4,2,2,2,2) (2,5,2,2,3,1)
       (BinaryCarrierPairIntermediate16T1547.normal_profile N.1 hRN hND)
 

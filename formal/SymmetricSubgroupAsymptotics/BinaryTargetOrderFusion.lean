@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryTargetOrderMoments
-import SymmetricSubgroupAsymptotics.BinaryPhysicalPairFusion
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryTargetOrderMoments
+public import SymmetricSubgroupAsymptotics.BinaryPhysicalPairFusion
+
+@[expose] public section
 
 /-! Actual target-order fusion on each literal original normal axis.
 
@@ -16,6 +20,7 @@ remain explicit; no conjugacy-class estimate or numerical character-branch
 majorant is assumed.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 open Filter
@@ -274,11 +279,19 @@ theorem physical_kernel_bound (hU : IsPGroup 2 U) (b : ℕ)
           (C.gapParameter N) +
         fusionColdKernel b h (C.liftConstant N)
           (Nat.card (Subgroup.normalizer (U : Set (Equiv.Perm (Fin (2*h))))) : ℝ)
-          (16*C.gapParameter N) * ((subgroupCount b : ℝ)/exactBenchmark b)) :=
-  fusionPhysical_kernel_bound U b P hP C.prefixDegree C.liftConstant C.gapParameter
+          (16*C.gapParameter N) * ((subgroupCount b : ℝ)/exactBenchmark b)) := by
+  have hfin : Fintype.ofFinite (Subgroup (Equiv.Perm (Fin b))) =
+      (inferInstance : Fintype (Subgroup (Equiv.Perm (Fin b)))) := Subsingleton.elim _ _
+  have haxes : Fintype.ofFinite (Subgroup U) =
+      (inferInstance : Fintype (Subgroup U)) := Subsingleton.elim _ _
+  have hbound := fusionPhysical_kernel_bound U b P hP C.prefixDegree C.liftConstant C.gapParameter
     (fun N J => C.momentWeight N J) C.liftConstant_nonneg
     (fun N => (C.gapParameter_pos N).le) (fun N J => C.momentWeight_nonneg N J)
-    (C.original_envelope hU b P hexcluded) (fun N q hq => C.momentWeight_moment_le N b q hq)
+    (C.original_envelope hU b P hexcluded) (fun N q hq => by
+      rw [hfin]
+      exact C.momentWeight_moment_le N b q hq)
+  rw [haxes] at hbound
+  exact hbound
 
 end BinaryPairOrderSelection
 

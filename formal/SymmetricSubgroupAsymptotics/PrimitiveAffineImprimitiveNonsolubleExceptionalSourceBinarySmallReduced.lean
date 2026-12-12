@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineImprimitiveSmallCatalogueCapa
 and finite certificate declarations are imported unchanged. Only the
 changed consumer declarations and their private helper closure are copied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 
 noncomputable section
 
@@ -33,7 +36,7 @@ noncomputable def degreeEightOrSixteenNonsolubleSource
       (A := preE7NonPairAction w U) basePoint)
     (P : PrimitiveAffineProfile block.Component block.Fibre)
     (hdegree : Nat.card block.Fibre = 8 ∨ Nat.card block.Fibre = 16)
-    (hnonsolvable : ¬ IsSolvable (P.complement (origin block))) :
+    (hnonsolvable : ¬ Group.IsSolvable (P.complement (origin block))) :
     PreE7RankTailSourceOrYonedaTopData w U := by
   let S : ComponentSource hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm
       block P := by

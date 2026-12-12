@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.SixPointTernaryQuarterTurnNormalGenerators
 existing axes/quarter-turn models. Each finite receipt checks only the
 72 fixed model elements on six points; no image search is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TwoTripleProperUpperModelCovers
 open SemidirectProduct

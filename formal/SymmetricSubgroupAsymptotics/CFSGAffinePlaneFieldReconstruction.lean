@@ -1,12 +1,17 @@
-import Mathlib.Algebra.Ring.Equiv
-import Mathlib.Algebra.GroupWithZero.Units.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.Ring.Equiv
+public import Mathlib.Algebra.GroupWithZero.Units.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! The field operations are forced by two explicit affine-plane
 incidence configurations. This is the algebraic part of a normalized
 projective-frame reconstruction, not a global automorphism assertion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGAffinePlaneFieldReconstruction
@@ -26,7 +31,7 @@ theorem map_mul_of_collinear (s : F≃F) (h0 : s 0=0) (h1 : s 1=1)
     dsimp only
     ring
   have hh := hcol _ _ _ hc
-  simpa [Collinear,coordinateMap,h0,h1] using hh
+  simpa [Collinear,coordinateMap,h0,h1] using! hh
 
 theorem map_complement_of_collinear (s : F≃F) (h0 : s 0=0) (h1 : s 1=1)
     (hcol : ∀ p q r,Collinear p q r→
@@ -38,7 +43,7 @@ theorem map_complement_of_collinear (s : F≃F) (h0 : s 0=0) (h1 : s 1=1)
     ring
   have hh := hcol _ _ _ hc
   have he : -s (1-a)=s a-1 := by
-    simpa [Collinear,coordinateMap,h0,h1] using hh
+    simpa [Collinear,coordinateMap,h0,h1] using! hh
   apply neg_injective
   rw [he]
   ring
@@ -56,9 +61,9 @@ private theorem map_neg_one (s : F≃F) (h1 : s 1=1)
     have hh : (-1 : F)=1 := s.injective (hm'.trans h1.symm)
     exact hm'.trans hh.symm
   · have hh := congrArg (fun z : F => z-1) hp
-    simpa only [add_sub_cancel_right,zero_sub] using hh
+    simpa only [add_sub_cancel_right,zero_sub] using! hh
 
-private theorem map_add_of_mul_complement (s : F≃F) (h0 : s 0=0) (h1 : s 1=1)
+theorem map_add_of_mul_complement (s : F≃F) (h0 : s 0=0) (h1 : s 1=1)
     (hmul : ∀ a b,s (a*b)=s a*s b) (hcomp : ∀ a,s (1-a)=1-s a)
     (x y : F) : s (x+y)=s x+s y := by
   let h : F→*₀F := { toFun := s, map_zero' := h0, map_one' := h1, map_mul' := hmul }

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoFieldParameters
-import Mathlib.LinearAlgebra.Matrix.Notation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoFieldParameters
+public import Mathlib.LinearAlgebra.Matrix.Notation
+
+@[expose] public section
 
 /-! Division-free arithmetic for the six-coordinate Ree fixed-point equations.
 
@@ -8,6 +12,7 @@ not identify that map with an action on a root group: the original signed
 collecting and coordinate bridge must supply that identification separately.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -49,11 +54,11 @@ theorem fixed_iff_normalForm (alpha : K ≃+* K)
     have h4 : -(x 0) ^ 3 * alpha (x 0) - alpha (x 2) = x 4 := by
       have he := congrFun hx 4
       change -(alpha.symm (x 1)) ^ 3 * alpha (x 0) - alpha (x 2) = x 4 at he
-      simpa only [← h1, alpha.symm_apply_apply] using he
+      simpa only [← h1, alpha.symm_apply_apply] using! he
     have h5 : (x 0) ^ 3 * (alpha (x 0)) ^ 2 + alpha (x 3) = x 5 := by
       have he := congrFun hx 5
       change (alpha.symm (x 1)) ^ 3 * (alpha (x 0)) ^ 2 + alpha (x 3) = x 5 at he
-      simpa only [← h1, alpha.symm_apply_apply] using he
+      simpa only [← h1, alpha.symm_apply_apply] using! he
     ext i
     fin_cases i
     · rfl

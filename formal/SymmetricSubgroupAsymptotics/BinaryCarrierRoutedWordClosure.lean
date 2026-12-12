@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryDegreeEightPhysicalAnalyticClosure
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryDegreeEightPhysicalAnalyticClosure
+
+@[expose] public section
 
 /-!
 # Routed exact-axis words enter the carrier mixture
@@ -13,6 +17,7 @@ additional markings.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -71,7 +76,7 @@ theorem carrierAxis_map_sourceProductEquiv
     refine Subgroup.mem_map.mpr ⟨y i,hyaxis,?_⟩
     have hi := congrFun he i
     change (R i).sourceEquiv (y i) = _ at hi
-    simpa using hi
+    simpa using! hi
   · intro hx
     obtain ⟨y,hy,he⟩ := Subgroup.mem_map.mp hx
     change MonoidHom.mulSingle (fun i => (slots A N R i).Source) i x ∈
@@ -82,7 +87,7 @@ theorem carrierAxis_map_sourceProductEquiv
     by_cases hji : j = i
     · subst j
       simpa only [sourceProductEquiv_toMonoidHom_apply,
-        MonoidHom.mulSingle_apply,Pi.mulSingle_eq_same] using he
+        MonoidHom.mulSingle_apply,Pi.mulSingle_eq_same] using! he
     · simp [sourceProductEquiv,slots,hji]
 
 /-- The original unmarked fixed-axis stratum. -/

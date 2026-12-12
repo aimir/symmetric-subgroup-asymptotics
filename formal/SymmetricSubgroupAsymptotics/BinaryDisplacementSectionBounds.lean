@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryCharacterKernelDisplacement
-import SymmetricSubgroupAsymptotics.RepresentationDisplacementCharacters
-import SymmetricSubgroupAsymptotics.BinaryZeroCutWideParameters
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCharacterKernelDisplacement
+public import SymmetricSubgroupAsymptotics.RepresentationDisplacementCharacters
+public import SymmetricSubgroupAsymptotics.BinaryZeroCutWideParameters
+
+@[expose] public section
 
 /-! The actual bounds needed by a linear evaluation separator. The
 original fixed space and the complete displacement space each obey the
@@ -8,6 +12,7 @@ Boolean-width bound. Every original character-line slice obeys the
 coupled two-orbit bound, including the fixed-space term. No separator or
 capacity inequality is assumed or concluded here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

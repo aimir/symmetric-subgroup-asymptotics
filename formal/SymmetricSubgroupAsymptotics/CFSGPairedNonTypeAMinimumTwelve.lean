@@ -13,6 +13,7 @@ below degree twelve. The binary C/B case retains its literal projective
 matrix quotient and original simplicity. This is a uniform action
 argument, with no minimum-index catalogue or generator assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGPairedNonTypeAMinimumTwelve
 open PrimitiveSocleRawStructure CFSGReduction
@@ -31,7 +32,7 @@ private theorem two_ne_zero (q : CFSG.PrimePower) (hp : q.prime ≠ 2) :
   exact hp ((Nat.prime_dvd_prime_iff_eq q.prime_isPrime Nat.prime_two).mp hd)
 
 private theorem prime_le_order (q : CFSG.PrimePower) : q.prime ≤ q.order := by
-  simpa only [pow_one] using
+  simpa only [pow_one] using!
     (Nat.pow_le_pow_right q.prime_isPrime.pos (show 1 ≤ q.exponent from q.exponent_pos))
 
 private theorem binary_projective (q : CFSG.PrimePower) (hq : q.prime = 2)
@@ -78,7 +79,7 @@ theorem typeC (r : ℕ) (hr : 2 ≤ r) (q : CFSG.PrimePower)
         have h3 : q.order = 3 := by omega
         have hd : 2 ∣ 3 := by
           have hp : q.prime ∣ q.order := dvd_pow_self _ q.exponent_pos.ne'
-          simpa only [hchar,h3] using hp
+          simpa only [hchar,h3] using! hp
         norm_num at hd
       have hpow : 16 ≤ q.order^2 := Nat.pow_le_pow_left hq4 2
       have hi := typeC_rankTwo_binary_field_square_le_proper_index_of_four_le q hchar hq4 H hH

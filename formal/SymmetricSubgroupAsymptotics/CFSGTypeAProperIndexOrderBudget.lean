@@ -10,6 +10,7 @@ original A model, including rank one. The higher-rank original root
 space supplies q^r<=index; PSL2 supplies q<=2*index, sufficient for a
 fixed eleven-power budget. No exceptional-field enumeration is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeAProperIndexOrderBudget
@@ -18,7 +19,7 @@ open CFSGReduction PrimitiveSocleRawStructure
 theorem typeA_higher_field_power_le_proper_index (r : ℕ) (hr : 2 ≤ r) (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.A r q)]
     (H : Subgroup (CFSG.Models.A r q)) (hH : H≠⊤) : q.order^r ≤ H.index := by
-  simpa only [q.card_field] using
+  simpa only [q.card_field] using!
     CFSGTypeAIndexReindex.field_power_le_proper_index (F:=q.Field) r hr H hH
 
 theorem typeA_higher_outer_card_le_index_square (r : ℕ) (hr : 2 ≤ r) (q : CFSG.PrimePower)
@@ -26,7 +27,7 @@ theorem typeA_higher_outer_card_le_index_square (r : ℕ) (hr : 2 ≤ r) (q : CF
     (H : Subgroup (CFSG.Models.A r q)) (hH : H≠⊤) :
     Nat.card (Outer (CFSG.Models.A r q)) ≤ H.index^2 := by
   have hraw : Nat.card (Outer (CFSG.Models.A r q)) ≤ 2*(r+1)*q.exponent := by
-    simpa only [CFSGFiniteFieldAutomorphisms.primePower_card_ringAut q] using
+    simpa only [CFSGFiniteFieldAutomorphisms.primePower_card_ringAut q] using!
       CFSGTypeAOuterCardinality.outer_card_le (F:=q.Field) q.prime (by omega : 3≤r+1)
   have hq : 2 ≤ q.order := q.prime_isPrime.two_le.trans
     (Nat.le_self_pow (Nat.ne_of_gt q.exponent_pos) q.prime)
@@ -54,7 +55,7 @@ theorem typeA_rank_one_order_outer_le_index_eleven (q : CFSG.PrimePower)
     Nat.card (CFSG.Models.A 1 q)*Nat.card (Outer (CFSG.Models.A 1 q)) ≤ H.index^11 := by
   have hm : 2 ≤ H.index := H.one_lt_index_of_ne_top hH
   have hqm : q.order ≤ 2*H.index := by
-    simpa only [q.card_field] using
+    simpa only [q.card_field] using!
       CFSGPSLTwoGeometry.field_card_le_twice_proper_index (F:=q.Field) H hH
   have hqm2 : q.order ≤ H.index^2 := hqm.trans (by nlinarith)
   have hf : q.exponent ≤ q.order := q.exponent.lt_two_pow_self.le.trans

@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryPlaneAlternatingRankOneUniform
 image. The zero odd-kernel axis is exposed separately: a nonbinary top
 does not imply a nonzero local odd kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneAlternatingOddKernelUniform

@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.InducedTernaryWidthEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.InducedTernaryWidthEnvelope
+
+@[expose] public section
 
 /-! Literal small values of the canonical integer ternary width envelope.
 These are coefficient identities; no classification of top groups is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

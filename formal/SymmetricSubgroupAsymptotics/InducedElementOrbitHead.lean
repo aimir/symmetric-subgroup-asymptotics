@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.InducedElementHead
-import Mathlib.GroupTheory.DoubleCoset
+module
+
+public import SymmetricSubgroupAsymptotics.InducedElementHead
+public import Mathlib.GroupTheory.DoubleCoset
+
+@[expose] public section
 
 /-! Actual finite cyclic-orbit representatives bound the invariant character
 head of every original induced subrepresentation. The coverage hypothesis
 is an equality in the original group and the coinduced fibre twists remain
 unchanged. No orbit classification or literature estimate is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 variable {k G V : Type} [Field k] [Group G] [AddCommGroup V] [Module k V]
@@ -30,7 +35,7 @@ theorem coinducedElementFixed_apply_mul_zpow (H : Subgroup G)
     inv_mem' := by
       intro a ha y
       have he := ha (y*a⁻¹)
-      simpa only [mul_assoc, inv_mul_cancel, mul_one] using he.symm }
+      simpa only [mul_assoc, inv_mul_cancel, mul_one] using! he.symm }
   have hg : g ∈ S := by
     intro y
     have hf := (mem_representationElementFixedSpace _ _ _).mp f.2
@@ -77,7 +82,7 @@ theorem induced_elementFixedSpace_le_orbitRepresentatives
     exact (inducedElementCoinducedEquiv H ρ).toLinearEquiv.injective (congrArg Subtype.val he)
   have hd := ev.finrank_le_finrank_of_injective hi
   simpa only [Module.finrank_pi_fintype, Finset.sum_const, Finset.card_univ,
-    Nat.nsmul_eq_mul] using hd
+    Nat.nsmul_eq_mul] using! hd
 
 /-- Every actual induced subrepresentation satisfies the finite-representative
 bound, without a semisimplicity or splitting hypothesis. -/
@@ -105,7 +110,7 @@ theorem cyclicOrbitRepresentativeCover_doubleCoset (H : Subgroup G) (g : G) :
   intro x
   let q := DoubleCoset.mk H (Subgroup.zpowers g) x
   obtain ⟨h, hh, a, ha, hx⟩ :=
-    (DoubleCoset.eq H (Subgroup.zpowers g) q.out x).mp (DoubleCoset.out_eq' _ _ q)
+    DoubleCoset.eq.mp (DoubleCoset.out_eq' q)
   obtain ⟨n, hn⟩ := Subgroup.mem_zpowers_iff.mp ha
   refine ⟨q, ⟨h, hh⟩, n, ?_⟩
   change h * q.out * g ^ n = x
@@ -125,9 +130,9 @@ theorem induced_subrepresentationCharacterHead_le_cyclicDoubleCosets
           Module.finrank (ZMod p) V₀ := by
   let Q := DoubleCoset.Quotient (H : Set G₀) (Subgroup.zpowers g : Set G₀)
   letI : Finite Q := Finite.of_surjective (DoubleCoset.mk H (Subgroup.zpowers g))
-    (fun q => ⟨q.out, DoubleCoset.out_eq' _ _ q⟩)
+    (fun q => ⟨q.out, DoubleCoset.out_eq' q⟩)
   letI : Fintype Q := Fintype.ofFinite Q
-  simpa only [Nat.card_eq_fintype_card] using
+  simpa only [Nat.card_eq_fintype_card] using!
     induced_subrepresentationCharacterHead_le_orbitRepresentatives H ρ g
       (fun q : Q => q.out) (cyclicOrbitRepresentativeCover_doubleCoset H g) M
 

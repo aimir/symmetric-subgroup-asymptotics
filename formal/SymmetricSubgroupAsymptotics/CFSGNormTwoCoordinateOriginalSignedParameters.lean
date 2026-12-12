@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSimpleParameters
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordPairCollecting
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSimpleParameters
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordPairCollecting
+
+@[expose] public section
 
 /-! The same original projection supplies parameters for all signed
 root groups. Actual Weyl transports of positive A2 commutators push

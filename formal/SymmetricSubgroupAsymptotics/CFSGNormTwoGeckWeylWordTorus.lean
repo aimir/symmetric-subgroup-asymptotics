@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordAlgebra
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylTorusNormalization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordAlgebra
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylTorusNormalization
+
+@[expose] public section
 
 /-! Every literal Weyl word normalizes the SAME actual diagonal torus.
 This includes inverse conjugation, with no ambient finiteness premise. -/

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticHeisenbergWords
-import SymmetricSubgroupAsymptotics.CFSGSymplecticNaturalPairingPreservation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticHeisenbergWords
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticNaturalPairingPreservation
+
+@[expose] public section
 
 /-! Actual elementary conjugation transports the literal shear by its
 natural vector action whenever it fixes the first isotropic vector.
 This is an equality of actual original elements, not a normalizer or
 parabolic recognition premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

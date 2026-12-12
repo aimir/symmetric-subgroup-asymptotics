@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreMatrices
-import Mathlib.Logic.Equiv.Fin.Rotate
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreMatrices
+public import Mathlib.Logic.Equiv.Fin.Rotate
+
+@[expose] public section
 
 /-! The literal coordinate permutation of the binary D Coxeter word:
 a signed cycle on the first r-1 pairs and a sign exchange on the last
@@ -58,9 +62,9 @@ theorem cyclePerm_paired (s : ℕ) (a : Index (s + 2)) :
     · have hp := cyclePerm_shift s false i.val hi
       have hn := cyclePerm_shift s true i.val hi
       cases side
-      · simpa only [Bool.false_eq_true, if_false, paired] using
+      · simpa only [Bool.false_eq_true, ite_false, ite_true, paired] using
           hn.trans (congrArg paired hp).symm
-      · simpa only [if_true, paired] using
+      · simpa only [Bool.false_eq_true, ite_false, ite_true, paired] using
           hp.trans (congrArg paired hn).symm
     · by_cases hp : i.val = s
       · have he : i = (Fin.last s).castSucc := Fin.ext hp

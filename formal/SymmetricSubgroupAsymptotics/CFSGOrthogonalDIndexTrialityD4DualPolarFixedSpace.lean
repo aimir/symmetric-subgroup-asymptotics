@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4DualPolarConnectivity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4DualPolarConnectivity
+
+@[expose] public section
 
 /-! Increasing the target intersection in a codimension-one step
 FORCES preservation of the previous intersection. Consequently the
 maximal-singular graph remains connected while containing any fixed
 common subspace. No residual quotient coordinates are required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4PolarHyperplane

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.QuaternaryPauliHeisenbergRepresentation
-import SymmetricSubgroupAsymptotics.QuaternaryUnitarySymplecticEmbedding
+module
+
+public import SymmetricSubgroupAsymptotics.QuaternaryPauliHeisenbergRepresentation
+public import SymmetricSubgroupAsymptotics.QuaternaryUnitarySymplecticEmbedding
+
+@[expose] public section
 
 /-! The SAME faithful Pauli27 representation lies in the ACTUAL F4
 unitary subgroup, and hence in the literal binary symplectic group.
 The Fourier and phase elements are the checked displayed matrices.
 No group order, splitting, model recognition or index is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.QuaternaryPauliUnitaryRepresentation
 open CFSGHeisenbergCoordinateGroup QuaternaryPauliHeisenbergRepresentation
@@ -14,7 +19,7 @@ private theorem character_norm : ∀ t : P,
     QuaternaryUnitarySymplecticEmbedding.squaring (character t)*character t=1 := by
   decide +kernel
 
-private theorem monomial_unitary (a b c : P) :
+theorem monomial_unitary (a b c : P) :
     QuaternaryUnitarySymplecticEmbedding.adjoint P (monomial a b c)*monomial a b c=1 := by
   funext i j
   rw [Matrix.mul_apply,Finset.sum_eq_single (j+a)]
@@ -24,7 +29,7 @@ private theorem monomial_unitary (a b c : P) :
     by_cases h : i=j
     · subst j
       rw [show monomial a b c (i+a) i=character (c+b*i) by simp [monomial]]
-      simpa only [Matrix.one_apply,if_pos rfl] using character_norm (c+b*i)
+      simpa only [Matrix.one_apply,if_pos rfl] using! character_norm (c+b*i)
     · have he : j+a≠i+a := fun hh => h (add_right_cancel hh).symm
       rw [show monomial a b c (j+a) i=0 by simp [monomial,he],map_zero,zero_mul]
       simp [Matrix.one_apply,h]

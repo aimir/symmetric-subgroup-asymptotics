@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NegativeRootUnits
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPositivePGroup
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeight
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NegativeRootUnits
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPositivePGroup
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeight
+
+@[expose] public section
 
 /-! Both signed folded root subgroups lie in the literal corresponding
 E6 unipotent subgroups, and together generate the actual F4 matrix group.

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGE6FiniteRootMenu
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6FiniteRootMenu
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
+
+@[expose] public section
 
 /-! The literal E6 diagram involution fixes at most twelve positive
 integral roots. The finite menu is already complete by reflection

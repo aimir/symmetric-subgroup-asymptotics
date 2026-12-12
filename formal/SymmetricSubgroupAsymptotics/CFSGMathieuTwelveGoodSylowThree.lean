@@ -8,6 +8,9 @@ The injective literal representation supplies the faithful12-action, order
 divisibility, and four3-cycle element. The involutory presentation generator
 conjugates that3-element to a second generating3-subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -22,13 +25,13 @@ theorem pinnedX_square : pinnedX ^ 2 = 1 := by
   have h := PresentedGroup.one_of_mem
     (rels := {w | w ∈ relators}) (x := (FreeGroup.of (0 : Fin 2)) ^ 2)
     (by change _ ∈ relators; exact List.mem_cons_self)
-  simpa only [pinnedX, map_pow, PresentedGroup.of] using h
+  simpa only [pinnedX, map_pow, PresentedGroup.of] using! h
 
 theorem pinnedY_cube : pinnedY ^ 3 = 1 := by
   have h := PresentedGroup.one_of_mem
     (rels := {w | w ∈ relators}) (x := (FreeGroup.of (1 : Fin 2)) ^ 3)
     (by change _ ∈ relators; exact List.mem_cons_of_mem _ List.mem_cons_self)
-  simpa only [pinnedY, map_pow, PresentedGroup.of] using h
+  simpa only [pinnedY, map_pow, PresentedGroup.of] using! h
 
 theorem pinnedY_ne_one : pinnedY ≠ 1 := by
   intro h
@@ -63,13 +66,13 @@ theorem conjugate_zpowers_isPGroup :
     IsPGroup 3 (Subgroup.zpowers (pinnedX * pinnedY * pinnedX⁻¹)) := by
   have hc : (pinnedX * pinnedY * pinnedX⁻¹) ^ 3 = 1 := by
     have h := congrArg (MulAut.conj pinnedX) pinnedY_cube
-    simpa only [map_pow, map_one, MulAut.conj_apply] using h
+    simpa only [map_pow, map_one, MulAut.conj_apply] using! h
   have hd : Nat.card (Subgroup.zpowers (pinnedX * pinnedY * pinnedX⁻¹)) ∣ 3 := by
     rw [Nat.card_zpowers]
     exact orderOf_dvd_of_pow_eq_one hc
   rcases (by decide : Nat.Prime 3).eq_one_or_self_of_dvd _ hd with h | h
-  · exact IsPGroup.of_card (n := 0) (by simpa only [pow_zero] using h)
-  · exact IsPGroup.of_card (n := 1) (by simpa only [pow_one] using h)
+  · exact IsPGroup.of_card (n := 0) (by simpa only [pow_zero] using! h)
+  · exact IsPGroup.of_card (n := 1) (by simpa only [pow_one] using! h)
 
 theorem conjugate_zpowers_sup_eq_top [IsSimpleGroup Model] :
     Subgroup.zpowers (pinnedX * pinnedY * pinnedX⁻¹) ⊔ Subgroup.zpowers pinnedY = ⊤ := by

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFiniteQuotientFamilyProduct
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateExactHeightLayer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFiniteQuotientFamilyProduct
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateExactHeightLayer
+
+@[expose] public section
 
 /-! Actual one-height collection in the Geck MATRIX image-U. Every
 element of the h-tail is one fixed ordered product with one parameter

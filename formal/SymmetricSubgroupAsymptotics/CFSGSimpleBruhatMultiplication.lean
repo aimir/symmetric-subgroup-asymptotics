@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGWeylWordBruhatCover
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGWeylWordBruhatCover
+
+@[expose] public section
 
 /-! The local Bruhat multiplication step from a genuine complement
 factorization, a uniform positive/negative root dichotomy, and the

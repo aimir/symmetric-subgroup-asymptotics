@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalPreimageProjection
-import SymmetricSubgroupAsymptotics.CFSGQuotientOppositeAlignment
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalPreimageProjection
+public import SymmetricSubgroupAsymptotics.CFSGQuotientOppositeAlignment
+
+@[expose] public section
 
 /-! Actual positive-conjugator transitivity descends to the SAME original
 simple triality model. The negative target is the exact image of the
 literal fixed-negative preimage; no quotient automorphism is lifted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalOppositeAlignment
@@ -25,8 +30,8 @@ theorem original_opposite_conjugate_by_positive (q : CFSG.PrimePower)
         (originalNegative q).map (MulAut.conj b).toMonoidHom := by
   have h := opposite_alignment_map (originalPreimageProjection q)
     (originalPreimageProjection_surjective q)
-    (preimageSylow q : Subgroup (naturalDerivedPreimage q)) (preimageNegative q)
-    (preimageSylow q : Subgroup (naturalDerivedPreimage q))
+    (preimageSylow q).toSubgroup (preimageNegative q)
+    (preimageSylow q).toSubgroup
     (originalPreimageProjection_positive_injective q)
     (preimage_opposite_conjugate_by_positive q) g
   rw [originalPreimageProjection_positive_image] at h

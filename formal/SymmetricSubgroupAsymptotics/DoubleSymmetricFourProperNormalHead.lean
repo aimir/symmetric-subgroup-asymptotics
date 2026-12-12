@@ -8,6 +8,7 @@ has at most one binary relative-head position. The proper-image branch
 uses the checked zero head of proper S4 normals; the full-image branch
 is isomorphic to S4. No normal-subgroup enumeration is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.DoubleSymmetricFourProperNormalHead
 local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
@@ -48,7 +49,7 @@ private theorem symmetric_character_rank :
     have hcard := Subgroup.card_eq_card_quotient_mul_card_subgroup f.ker
     rw [hquot] at hcard
     have hle : Nat.card M≤48 := by
-      simpa only [hB] using Nat.card_le_card_of_injective M.subtype Subtype.val_injective
+      simpa only [hB] using! Nat.card_le_card_of_injective M.subtype Subtype.val_injective
     have hnot : Nat.card M≠48 := fun h => hne (M.eq_top_of_card_eq (h.trans hB.symm))
     have hp : 0<Nat.card f.ker := Nat.card_pos
     have hone : Nat.card f.ker=1 := by omega
@@ -68,7 +69,7 @@ private theorem symmetric_character_rank :
         (TwelvePointRemainingStructural.proper_normal_binary_relative_head_zero I hfull)
     have hi : Module.finrank (ZMod 2) (primeRelativeCharacters 2 (M ⊓ beta.ker))≤1 := by
       have hc : Nat.card (M ⊓ beta.ker : Subgroup B)≤2 := by
-        simpa only [hker] using Nat.card_le_card_of_injective
+        simpa only [hker] using! Nat.card_le_card_of_injective
           (Subgroup.inclusion (inf_le_right : M ⊓ beta.ker≤beta.ker))
           (Subgroup.inclusion_injective (inf_le_right : M ⊓ beta.ker≤beta.ker))
       have hd := (primeCharacters_pow_finrank_le_card 2 (M ⊓ beta.ker : Subgroup B)).trans hc

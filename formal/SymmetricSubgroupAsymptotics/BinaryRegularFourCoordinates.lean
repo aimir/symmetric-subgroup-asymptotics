@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.BinaryPairRankTwoTopOrders
-import Mathlib.Algebra.Module.ZMod
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.FieldTheory.Finiteness
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairRankTwoTopOrders
+public import Mathlib.Algebra.Module.ZMod
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.FieldTheory.Finiteness
+
+@[expose] public section
 
 /-! Additive coordinates for an actual regular four-point image.
 
@@ -10,6 +14,7 @@ cardinality and exponent construct a reversible binary coordinate map;
 no permutation action is replaced before a point chart transports it.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

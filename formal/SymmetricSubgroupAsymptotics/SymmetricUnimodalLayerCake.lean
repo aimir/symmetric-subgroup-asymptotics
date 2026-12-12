@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CentralBinomialPeakedness
+module
+
+public import SymmetricSubgroupAsymptotics.CentralBinomialPeakedness
+
+@[expose] public section
 
 /-! An integral layer-cake decomposition of a symmetric unimodal finite
 sequence into nonnegative centered interval indicators. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics

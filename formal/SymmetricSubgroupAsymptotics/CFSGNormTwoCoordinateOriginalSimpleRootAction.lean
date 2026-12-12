@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOppositeComplementNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOppositeComplementNormalizer
+
+@[expose] public section
 
 /-! A genuine original automorphism fixing BOTH literal opposite
 Sylows permutes the literal simple-root subgroups by a genuine Cartan
 diagram permutation. Root lifting is now deduced from intrinsic
 complement normalizers and proved intersections, not from axes alone. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSimpleRootAction
@@ -75,6 +80,6 @@ theorem exists_simpleFullRootLine_permutation
     ε hε hA hidentity p i θ hθ hdom f hV hU
   refine ⟨σ,hCartan,?_⟩
   intro j
-  simpa only [originalSimpleRootGroup_eq_fullRootLine] using hR j
+  simpa only [originalSimpleRootGroup_eq_fullRootLine] using! hR j
 
 end SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSimpleRootAction

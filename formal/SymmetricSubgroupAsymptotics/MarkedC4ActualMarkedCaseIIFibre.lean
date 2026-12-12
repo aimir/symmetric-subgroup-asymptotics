@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualNormalFFibrePeel
 /-! Actual arbitrary-F Case-II marked fibre count. The RDT4.6 source
 geometry is CONSTRUCTED from the same A with one global marking group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualMarkedCaseIIFibre

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeWordEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeWordEnvelope
+
+@[expose] public section
 
 /-! Twelve explicit triality-compatible lattice actions suffice.
 The six signed central-root images and two checked central stabilizers
 give a finite menu. Matrix ratios remain in enlarged D, not assumed T. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -57,7 +62,7 @@ theorem exists_menu_action (w : List (Fin 4))
   rcases hz with rfl|rfl
   · refine ⟨(neg,s,false),?_⟩
     have hz : linearAction []=1 := rfl
-    simpa only [menuWord,Bool.false_eq_true,if_false,List.append_nil,hz,mul_one] using hw
+    simpa only [menuWord,Bool.false_eq_true,if_false,List.append_nil,hz,mul_one] using! hw
   · refine ⟨(neg,s,true),?_⟩
     change linearAction w=linearAction (expandRelative (r++[false,true,false,true,false]))
     rw [expandRelative_append,central_stabilizer_expand,linearAction_append]

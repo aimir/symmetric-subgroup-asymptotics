@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveRootIntrinsic
-import SymmetricSubgroupAsymptotics.CFSGSylowCentreFamily
-import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyPermutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveRootIntrinsic
+public import SymmetricSubgroupAsymptotics.CFSGSylowCentreFamily
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyPermutation
+
+@[expose] public section
 
 /-! An actual original-model automorphism action on the natural
 conjugate central points. Its stability is proved through intrinsic
 Sylow centres and the actual original projective cover. No named-root
 preservation or semilinear automorphism hypothesis is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -65,7 +70,7 @@ theorem unitaryCentralPointLabel_stable (q : CFSG.PrimePower) (s : ℕ)
       (MulAut.conj (unitaryProjectiveCover q s h)).toMonoidHom =
     ((projectiveCentralRootLine q s).map
       (MulAut.conj (unitaryProjectiveCover q s g)).toMonoidHom).map f.toMonoidHom
-  simpa only [← projectiveCentralRootLine_eq_sylow_center q s] using hh
+  simpa only [← projectiveCentralRootLine_eq_sylow_center q s] using! hh
 
 def unitaryCentralPointActionHom (q : CFSG.PrimePower) (s : ℕ) :
     MulAut (CFSG.Models.TwistedA (s + 3) q) →* Equiv.Perm (unitaryCentralPoints q s) :=

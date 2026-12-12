@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldRootSteps
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylRootStrings
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldRootSteps
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylRootStrings
+
+@[expose] public section
 
 /-! Unit columns selected by the actual integer root pairing, with all
 zero and root-step conditions discharged from the norm-two geometry. -/

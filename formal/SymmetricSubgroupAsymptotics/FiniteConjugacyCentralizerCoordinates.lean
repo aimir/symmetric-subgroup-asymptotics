@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FiniteConjugacyCentralizerChunk
-import SymmetricSubgroupAsymptotics.FiniteConjugacyGeneratorInvariant
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteConjugacyCentralizerChunk
+public import SymmetricSubgroupAsymptotics.FiniteConjugacyGeneratorInvariant
+
+@[expose] public section
 
 /-!
 # Reversible coordinate charts for selected centralizers
@@ -11,6 +15,7 @@ theorems.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -48,9 +53,9 @@ noncomputable def toCardCertificate :
   topCard := D.topCard
   claimedCard := D.claimedCard
   kernel_card := by
-    simpa using Nat.card_congr D.kernelChart
+    simpa using! Nat.card_congr D.kernelChart
   top_card := by
-    simpa using Nat.card_congr D.topChart
+    simpa using! Nat.card_congr D.topChart
   product_card := D.product_card
 
 /-- The literal centralizer order obtained from the reversible charts. -/

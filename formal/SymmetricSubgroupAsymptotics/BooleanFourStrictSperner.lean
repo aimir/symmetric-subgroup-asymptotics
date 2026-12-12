@@ -6,6 +6,9 @@ import Lean.Elab.Tactic.Omega
 The proof uses LYM and five scalar binomial coefficients; it does not
 enumerate families of subsets. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics
 
@@ -32,7 +35,7 @@ theorem boolean_four_antichain_card_six_member_card
     Finset.sum_lt_sum (fun t _ => boolean_four_reciprocal_choose_bound t)
       ⟨s, hs, boolean_four_reciprocal_choose_strict s hne⟩
   have hlym : (∑ t ∈ A, ((4).choose t.card : ℚ)⁻¹) ≤ 1 := by
-    simpa only [Fintype.card_fin] using
+    simpa only [Fintype.card_fin] using!
       (Finset.lubell_yamamoto_meshalkin_inequality_sum_inv_choose (𝕜 := ℚ) hA)
   have hone : (∑ _t ∈ A, (1 : ℚ) / 6) = 1 := by
     simp only [Finset.sum_const, hcard]

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateAllRootParameters
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightSupport
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveHeightNormalForm
-import SymmetricSubgroupAsymptotics.CFSGIntegralNormTwoSigns
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateAllRootParameters
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightSupport
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveHeightNormalForm
+public import SymmetricSubgroupAsymptotics.CFSGIntegralNormTwoSigns
+
+@[expose] public section
 
 /-! An original lattice-root subgroup lies in actual U precisely when
 the root is positive. Negative integer-height coefficients cannot hide
@@ -24,7 +28,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
     [Fintype (Roots A)] [DecidableEq (Roots A)]
     [(rootPairing A hs hp).IsReduced] [(rootPairing A hs hp).IsIrreducible]
 local notation "b₀" => coordinateBase A hd hs hp ho
-private abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
+abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
 
 theorem negative_height_root_not_positive (K : Type) [Field K] (k : Roots A)
     (hk : height k.val<0) : selectedRootElement A hd hs hp ho K k 1∉PositiveGroup A hd hs hp ho K := by

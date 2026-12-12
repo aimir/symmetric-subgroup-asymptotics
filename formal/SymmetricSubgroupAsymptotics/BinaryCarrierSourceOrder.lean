@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryStructuredPolynomialBound
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryStructuredPolynomialBound
+
+@[expose] public section
 
 /-! A coordinate-wise order budget bounds the same original source and
 its binary character rank. The embedding need not have full projections;
@@ -6,6 +10,7 @@ in particular, the bounds apply to every literal tail subgroup of a
 carrier word, without replacing it by the whole direct product.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 
@@ -20,7 +25,7 @@ theorem binaryCarrier_source_card_le_pow
   calc
     _ ≤ Nat.card (∀ i, A i) := Nat.card_le_card_of_injective f hf
     _ = ∏ i, Nat.card (A i) := Nat.card_pi
-    _ ≤ ∏ i, 2^(a i) := Finset.prod_le_prod
+    _ ≤ ∏ i, 2^(a i) := Finset.prod_le_prod₀
       (fun _ _ => Nat.zero_le _) (fun i _ => ha i)
     _ = _ := Finset.prod_pow_eq_pow_sum _ _ _
 

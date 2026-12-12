@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedTensorImage
 exactly actual short-root conjugation under the faithful tensor embedding.
 No named representation or full normalizer image is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityBinaryTensorTranslationAction
@@ -38,7 +39,7 @@ def translationAction (q : CFSG.PrimePower) (hq : q.order=2) :
 theorem translationAction_curve (q : CFSG.PrimePower) (hq : q.order=2) (a t : K q) :
     translationAction q hq (Multiplicative.ofAdd a) (curve q t)=curve q (a+t) := by
   have h := (curveBasis q hq).equiv_apply t (curveBasis q hq) (Equiv.addLeft a)
-  simpa only [curveBasis_apply] using h
+  simpa only [curveBasis_apply] using! h
 
 theorem translationAction_matrix (q : CFSG.PrimePower) (hq : q.order=2)
     (a : K q) (c : fullEnvelope q) :

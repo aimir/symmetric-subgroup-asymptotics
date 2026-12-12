@@ -25,6 +25,9 @@ import SymmetricSubgroupAsymptotics.CFSGMathieuTwentyThreeFirstTwentyOneCapacity
 whitelists. These lists bound genuine pinned fixed-product automorphisms via
 their original faithful action; survivors need not be automorphisms. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyThreePackedFullPointFibreCapacity
 open scoped BigOperators

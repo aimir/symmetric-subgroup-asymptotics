@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUniformPositiveTables
 coefficients. All matrices are those of the pinned natural B model. -/
 set_option autoImplicit false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBUniformCorootWeights
 open CFSGOrthogonalBSerreMatrices CFSGOrthogonalBOriginalRootCandidates
 open CFSGOrthogonalBFullMatrixCoordinates CFSGOrthogonalBFullBlockCoordinates

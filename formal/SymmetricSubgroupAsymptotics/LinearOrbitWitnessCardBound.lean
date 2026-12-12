@@ -6,6 +6,9 @@ import Mathlib.Tactic.Abel
 the source. The injection uses actual products u_i*d in the original
 group; no multiplication table or independent row group is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -36,8 +39,8 @@ theorem subgroup_card_mul_le_of_linear_orbit_witnesses
       exact hsep i j hn hdiff
     apply Prod.ext hij
     apply Subtype.ext
-    exact mul_left_cancel (by simpa only [hij] using he)
+    exact mul_left_cancel (by simpa only [hij] using! he)
   have hc := Nat.card_le_card_of_injective f hf
-  simpa only [Nat.card_prod, Nat.card_fin] using hc
+  simpa only [Nat.card_prod, Nat.card_fin] using! hc
 
 end SymmetricSubgroupAsymptotics

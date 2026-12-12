@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDDerivedFixed
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalQuadraticTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDDerivedFixed
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalQuadraticTwist
+
+@[expose] public section
 
 /-! The actual original Derived natural preimage acts on the literal
 fixed-vector carrier. This follows from checked matrix fixedness, not
 from a presumed identification with a nonsplit classical group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

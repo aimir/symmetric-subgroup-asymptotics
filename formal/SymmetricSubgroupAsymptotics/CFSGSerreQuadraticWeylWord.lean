@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticWeylConjugationTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticWeylConjugationTransport
+
+@[expose] public section
 
 /-! Literal canonical Weyl words over every coefficient ring, including
 integers. Exact cast transport keeps both unit inverses integral. -/

@@ -31,11 +31,11 @@ theorem primitiveVector_image (j : BasisIndex r) :
     · exact difference_image r ij
     · exact long_image r i
     · exact sum_image r ij
-    · simpa only [matrix,CFSGSymplecticUniformRootMatrixArithmetic.difference,
+    · simpa only [primitiveVector,root,matrix,CFSGSymplecticUniformRootMatrixArithmetic.difference,
         Matrix.transpose_sub,Matrix.transpose_single] using difference_negative_image r ij
-    · simpa only [matrix,CFSGSymplecticUniformRootMatrixArithmetic.long,
+    · simpa only [primitiveVector,root,matrix,CFSGSymplecticUniformRootMatrixArithmetic.long,
         Matrix.transpose_single] using long_negative_image r i
-    · simpa only [matrix,CFSGSymplecticUniformRootMatrixArithmetic.sumRoot,
+    · simpa only [primitiveVector,root,matrix,CFSGSymplecticUniformRootMatrixArithmetic.sumRoot,
         Matrix.transpose_add,Matrix.transpose_single] using sum_negative_image r ij
 
 theorem primitive_coordinates (j : BasisIndex r) :

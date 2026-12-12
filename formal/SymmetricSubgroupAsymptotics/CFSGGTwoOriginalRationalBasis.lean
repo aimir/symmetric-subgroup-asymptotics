@@ -1,4 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalMatrixCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalMatrixCoordinates
+public import Mathlib.Algebra.Lie.OfAssociative
+
+@[expose] public section
 
 /-! An actual basis of the ORIGINAL rational G2 Serre quotient.
 Spanning comes from generator invariance in that quotient; independence
@@ -9,6 +14,7 @@ set_option Elab.async false
 noncomputable section
 open scoped BigOperators
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoOriginalRationalBasis
 open CFSGGTwoOriginalFourteenFamily CFSGGTwoOriginalPositiveBracketTable
 open CFSGGTwoOriginalPositiveSerreStrings CFSGGTwoSerreMatrices

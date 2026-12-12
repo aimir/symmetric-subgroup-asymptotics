@@ -106,7 +106,7 @@ private theorem logb_two_five_lt_seven_thirds_degreeThree :
   simp only [Real.logb_pow,
     Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2), mul_one] at hlog
   exact (lt_div_iff₀ (by norm_num : (0 : ℝ) < 3)).2 (by
-    simpa only [mul_comm] using hlog)
+    simpa only [mul_comm] using! hlog)
 
 /-- Final correlated source for the nonzero signed-kernel, three-block cell.
 No finite action classification enters: the faithful quotient action and all
@@ -126,15 +126,15 @@ noncomputable def degreeThreeThreeBlockNonzeroCorrelatedSource
   let D := I.toCompleteCharacterIntervalData hZmud
   apply boundedCompleteCharacterSource D lit .acert
   · have hw9 : w = 9 := by
-      simpa only [hr, hs] using width_eq block
+      simpa only [hr, hs] using! width_eq block
     have hq6 : quotientDegree block = 6 := by
       rw [quotientDegree_eq, hr, hs]
     have hIq6 : I.quotientDegree = 6 := by
-      simpa only [I, degreeThreeThreeBlockNonzero_socleInterval] using hq6
+      simpa only [I, degreeThreeThreeBlockNonzero_socleInterval] using! hq6
     have hDq6 : D.quotientDegree = 6 := by
       simpa only [D,
         SocleGeneratorCharacterIntervalData.toCompleteCharacterIntervalData_quotientDegree]
-        using hIq6
+        using! hIq6
     have hwR : (w : ℝ) = 9 := by exact_mod_cast hw9
     have heven : evenWidth w = 8 := by
       rw [hw9]
@@ -154,7 +154,7 @@ noncomputable def degreeThreeThreeBlockNonzeroCorrelatedSource
       rw [hslots]
       norm_num
     have hw9 : w = 9 := by
-      simpa only [hr, hs] using width_eq block
+      simpa only [hr, hs] using! width_eq block
     have hwR : (w : ℝ) = 9 := by exact_mod_cast hw9
     have hhalf : halfDegree w = 4 := by
       rw [hw9]
@@ -166,7 +166,7 @@ noncomputable def degreeThreeThreeBlockNonzeroCorrelatedSource
     norm_num [preE7CharacterRho]
     linarith
   · have hw9 : w = 9 := by
-      simpa only [hr, hs] using width_eq block
+      simpa only [hr, hs] using! width_eq block
     omega
 
 end PrimitiveAffineImprimitiveBlockTransfer

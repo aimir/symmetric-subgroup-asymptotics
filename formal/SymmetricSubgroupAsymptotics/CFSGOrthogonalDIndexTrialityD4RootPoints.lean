@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NeighborFlags
-import Mathlib.Data.Finite.Card
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NeighborFlags
+public import Mathlib.SetTheory.Cardinal.NatCard
+
+@[expose] public section
 
 /-! The original intersection-point coordinate in the D4 residue is
 the actual projective line of the original root plane. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization

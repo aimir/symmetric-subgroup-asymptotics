@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormDiagonalStepEntries
-import SymmetricSubgroupAsymptotics.CFSGFFourE6CharacteristicTwoNormBasis
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormDiagonalStepEntries
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6CharacteristicTwoNormBasis
+
+@[expose] public section
 
 /-! A diagonal matrix fixing the actual norm26 space and commuting with
 the six positive E6 simple units is one. The 52 norm coordinates are seeds;
@@ -36,7 +40,7 @@ private theorem diagonal_value_of_fixed_vector (M:Matrix Index Index K) (hdiag:M
   have h:=congrFun hv r
   rw [←hdiag.diagonal_diag,Matrix.mulVec_diagonal] at h
   change M r r*v r=v r at h
-  simpa only [hr,mul_one] using h
+  simpa only [hr,mul_one] using! h
 
 theorem norm_seed_values (M:Matrix Index Index K) (hdiag:M.IsDiag)
     (hnorm:∀k:PairIndex,M*ᵥ(normBasis K k).val=(normBasis K k).val) :
@@ -67,16 +71,16 @@ theorem diagonal_eq_one (M:Matrix Index Index K) (hdiag:M.IsDiag)
           exact hrep0
         have h:=hfixed k
         rw [←eraseGeck_fixedRepresentative k] at h
-        simpa only [hrep] using h
+        simpa only [hrep] using! h
       · rw [hrep,eraseGeck_selectedRepresentative]
         exact (hseeds k).1
       · rw [hrep,eraseGeck_partnerRepresentative]
         exact (hseeds k).2
-    simpa only [rawDiag_erase] using hraw
+    simpa only [rawDiag_erase] using! hraw
   ext i j
   by_cases hij:i=j
   · subst j
-    simpa only [Matrix.one_apply_eq] using hall i
+    simpa only [Matrix.one_apply_eq] using! hall i
   · rw [hdiag hij,Matrix.one_apply,if_neg hij]
 
 end SymmetricSubgroupAsymptotics.CFSGFFourE6NormDiagonalResidual

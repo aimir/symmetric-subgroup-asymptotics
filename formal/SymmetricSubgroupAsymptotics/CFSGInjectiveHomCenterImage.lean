@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.Subgroup.Center
-import Mathlib.Algebra.Group.Subgroup.Ker
+module
+
+public import Mathlib.GroupTheory.Subgroup.Center
+public import Mathlib.Algebra.Group.Subgroup.Ker
+
+@[expose] public section
 
 /-! The actual centre of the range of an injective group homomorphism
 is exactly the image of the actual source centre. -/

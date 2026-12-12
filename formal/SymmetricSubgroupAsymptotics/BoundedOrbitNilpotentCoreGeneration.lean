@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.BoundedNilpotentCoreGeneration
 /-! The bounded-orbit consumer of nilpotent-core generation follows from
 actual orbit images and the proved mixed-prime abelian-section estimate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.OrdinaryNilpotentGeneration
@@ -11,7 +14,7 @@ def nilpotentControlCutoff (C : ℕ) : ℕ := C.factorial*((C.factorial).factori
 
 theorem bounded_orbit_nilpotent_core_generation
     (hKP : KovacsPraegerAbelianizationBound)
-    {C b : ℕ} (G : Subgroup (PermutationGroup b)) [IsSolvable G]
+    {C b : ℕ} (G : Subgroup (PermutationGroup b)) [Group.IsSolvable G]
     (hG : OrbitCutoffFamilies.OrbitCutoff C G) :
     ∃ (K : Subgroup G) (S : Finset G), Group.IsNilpotent K ∧
       S.card≤nilpotentControlCutoff C*Nat.sqrt (2*b) ∧
@@ -26,7 +29,7 @@ cutoff constant by this larger fixed constant. The original group and its
 nilpotent-count family remain on the original physical cutoff. -/
 theorem bounded_orbit_nilpotent_core_generation_real
     (hKP : KovacsPraegerAbelianizationBound)
-    {C b : ℕ} (G : Subgroup (PermutationGroup b)) [IsSolvable G]
+    {C b : ℕ} (G : Subgroup (PermutationGroup b)) [Group.IsSolvable G]
     (hG : OrbitCutoffFamilies.OrbitCutoff C G) :
     ∃ (K : Subgroup G) (S : Finset G), Group.IsNilpotent K ∧
       (S.card : ℝ)≤4*((nilpotentControlCutoff C).factorial : ℝ)*Real.sqrt (2*b : ℕ) ∧

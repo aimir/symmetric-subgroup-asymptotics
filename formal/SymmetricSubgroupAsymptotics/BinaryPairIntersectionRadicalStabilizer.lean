@@ -7,6 +7,9 @@ image to stabilize every kernel vector modulo the intersection radical.
 Small stabilizer certificates therefore recover the literal full kernel
 inside the original normal subgroup, without enlarging that subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical commutatorElement
 

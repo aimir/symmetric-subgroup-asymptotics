@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryPairAffineCommutator
-import SymmetricSubgroupAsymptotics.BinaryFourTranslationMoments
-import SymmetricSubgroupAsymptotics.OriginalNormalIntersectionGuard
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairAffineCommutator
+public import SymmetricSubgroupAsymptotics.BinaryFourTranslationMoments
+public import SymmetricSubgroupAsymptotics.OriginalNormalIntersectionGuard
+
+@[expose] public section
 
 /-! Nonzero parity in an exact original regular-coordinate chart.
 
@@ -14,6 +18,7 @@ two-regular-orbit chart. In particular this module does not classify
 zero twists, identify split carriers, or assume N=N∩ker(top).
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -66,11 +71,11 @@ theorem central_intersection_quotient_mem_top_kernel
     intro t
     obtain ⟨v,rfl⟩ := F.top.rangeRestrict_surjective t
     have hq : QuotientGroup.mk' S (v*u)=QuotientGroup.mk' S (u*v) := by
-      simpa only [map_mul] using
+      simpa only [map_mul] using!
         (Subgroup.mem_center_iff.mp hu (QuotientGroup.mk' S v))
     have he := congrArg π hq
     change F.top.rangeRestrict (v*u)=F.top.rangeRestrict (u*v) at he
-    simpa only [map_mul] using he
+    simpa only [map_mul] using! he
   obtain ⟨δ,hδ₁,hδ₂⟩ := hcentralChart (F.top.rangeRestrict u) htc
   let χ : H → ZMod 2 := fun h =>
     BinaryTranslationMoments.parity (leftFunction e (F.affineTranslation (F.affineTopLift h)))
@@ -100,8 +105,8 @@ theorem central_intersection_quotient_mem_top_kernel
   intro x
   obtain ⟨z,rfl⟩ := e.surjective x
   cases z with
-  | inl v => simpa only [hδ,zero_add,Equiv.Perm.one_apply] using hδ₁ v
-  | inr v => simpa only [hδ,zero_add,Equiv.Perm.one_apply] using hδ₂ v
+  | inl v => simpa only [hδ,zero_add,Equiv.Perm.one_apply] using! hδ₁ v
+  | inr v => simpa only [hδ,zero_add,Equiv.Perm.one_apply] using! hδ₂ v
 
 include hcoordinate hV haction hcentralChart hlower hparity in
 /-- The whole original normal subgroup is recovered only after the

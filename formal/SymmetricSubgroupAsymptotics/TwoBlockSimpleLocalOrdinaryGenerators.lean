@@ -7,6 +7,7 @@ costs the ACTUAL local ordinary rank plus its actual top rank. Existing
 literal top-kernel coordinate surjectivity retains diagonal correlations;
 the actual top transporter supplies the coordinate swap. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.TwoBlockSimpleLocalOrdinaryGenerators

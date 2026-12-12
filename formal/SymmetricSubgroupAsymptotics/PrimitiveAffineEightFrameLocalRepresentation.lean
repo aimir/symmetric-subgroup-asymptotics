@@ -14,6 +14,7 @@ checked local matrix homomorphism and its injectivity.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 noncomputable section
 open scoped Classical
@@ -94,9 +95,9 @@ noncomputable def pointedLocalBinaryPlaneEquiv
     (by
       rcases L.local_card with h3 | h6
       · exact Or.inl (by
-          simpa only [Nat.card_congr L.targetEquiv.toEquiv] using h3)
+          simpa only [Nat.card_congr L.targetEquiv.toEquiv] using! h3)
       · exact Or.inr (by
-          simpa only [Nat.card_congr L.targetEquiv.toEquiv] using h6))
+          simpa only [Nat.card_congr L.targetEquiv.toEquiv] using! h6))
     hV (by simp) hrho (hsigma.comp L.targetEquiv.injective)
 
 /-- Restrict the quotient-level binary-plane equivalence to the actual

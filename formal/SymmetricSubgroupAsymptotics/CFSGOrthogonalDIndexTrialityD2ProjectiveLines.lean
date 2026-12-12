@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2ProjectiveFactors
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2ProjectiveFactors
+
+@[expose] public section
 
 /-! Actual determinant-zero matrix rays are exactly PG1×PG1. Existence
 uses the proved nonzero outer factorization; uniqueness uses actual
 range/transpose-range. This is symbolic over every field, not a census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization

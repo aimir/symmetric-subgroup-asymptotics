@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGDiagonalMatrixEntryWeights
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalSimpleImageCoordinates
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalSeparatingCartan
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalRootFamilyProfile
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGDiagonalMatrixEntryWeights
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalSimpleImageCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalSeparatingCartan
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalRootFamilyProfile
+
+@[expose] public section
 
 /-! The existing actual simple unit entries are Cartan eigenfunctionals
 on arbitrary E6 matrices. Diagonality plus the checked simple image unit
 coordinate identifies the weights, with no root-coordinate census. -/
 set_option autoImplicit false
 set_option Elab.async false
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGFFourOriginalSimpleCoordinateWeights
@@ -40,7 +45,7 @@ theorem simple_cartan_coordinate (i b:Fin 4) (M:Mat) :
   change ⁅cartan b,M⁆ (row i) (col i)=(A b i:ℚ)*M (row i) (col i)
   apply entry_weight_of_unit_seed (cartan b) (cartan_isDiag b) (positive i)
     (row i) (col i) (A b i:ℚ) ?_ ?_ M
-  · simpa only [if_pos rfl] using positive_coordinate i i
+  · simpa using positive_coordinate i i
   · simpa only [Int.cast_smul_eq_zsmul] using HE b i
 
 private theorem simple_testWeight : ∀i:Fin 4,

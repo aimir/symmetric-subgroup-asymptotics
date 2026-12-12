@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootProductOrthogonality
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexAdjacentRootProducts
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootProductOrthogonality
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexAdjacentRootProducts
+
+@[expose] public section
 
 /-! Exact natural D root-line incidence: for distinct literal labels,
 the commuting/root-product test is equivalent to meeting in a point
 inside a Q-singular three-space. All fields are included. This file does
 not identify the three D4 maximal-clique types or assert triality bounds. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootDisplacements

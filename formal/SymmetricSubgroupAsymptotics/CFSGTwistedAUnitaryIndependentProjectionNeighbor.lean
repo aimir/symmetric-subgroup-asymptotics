@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCommonNeighborOutside
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRankFourProjection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCommonNeighborOutside
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRankFourProjection
+
+@[expose] public section
 
 /-! Independent actual half-projections exclude the middle-vector
 obstruction, yielding a literal singular common neighbor outside W. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

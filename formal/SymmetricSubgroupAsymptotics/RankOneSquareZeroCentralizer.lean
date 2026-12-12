@@ -6,6 +6,7 @@ chart. The first value belongs to one kernel coset; all remaining kernel
 basis images avoid the two-element image line. This gives the uniform
 bound k*(k-2)^(dim(kernel)-1), without counting a matrix group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.RankOneSquareZeroCentralizer
@@ -27,10 +28,10 @@ theorem commuting_fixes_image (hK : Nat.card K=2) (N : V →ₗ[K] V)
   obtain ⟨c,hc⟩ := range_scalar N hr v hv (a (N v)) ⟨a v,ha v⟩
   have hc0 : c ≠ 0 := by
     intro h0
-    have hz : a (N v)=0 := by simpa only [h0,zero_smul] using hc.symm
+    have hz : a (N v)=0 := by simpa only [h0,zero_smul] using! hc.symm
     exact hv (a.injective (hz.trans (map_zero a).symm))
   have hc1 : c=1 := (scalar_eq_zero_or_one hK c).resolve_left hc0
-  simpa only [hc1,one_smul] using hc.symm
+  simpa only [hc1,one_smul] using! hc.symm
 
 def fiberEquivKer (N : V →ₗ[K] V) (v : V) :
     {x : V // N x=N v} ≃ N.ker where
@@ -47,7 +48,7 @@ theorem card_le [Finite V] (hK : Nat.card K=2) (N : V →ₗ[K] V)
   letI : FiniteDimensional K V := Module.Finite.of_finite
   obtain ⟨v,hv⟩ : ∃v : V, N v ≠ 0 := by
     by_contra hn
-    have hall : ∀v : V, N v=0 := by simpa only [not_exists,not_not] using hn
+    have hall : ∀v : V, N v=0 := by simpa only [not_exists,not_not] using! hn
     have hz : N=0 := by ext v; exact hall v
     have hdim : Module.finrank K N.range=0 := by
       rw [LinearMap.range_eq_bot.mpr hz]
@@ -118,7 +119,7 @@ theorem card_le [Finite V] (hK : Nat.card K=2) (N : V →ₗ[K] V)
     have hh := hker y
     change a.val (x-c • v)=a'.val (x-c • v) at hh
     rw [map_sub,map_sub,map_smul,map_smul,hval] at hh
-    simpa only [sub_add_cancel] using congrArg (fun z : V => z+c • a'.val v) hh
+    simpa only [sub_add_cancel] using! congrArg (fun z : V => z+c • a'.val v) hh
   letI : Fintype I := Fintype.ofFinite I
   letI : Fintype W := Fintype.ofFinite W
   have hJ : Nat.card J=Nat.card I-1 := by
@@ -126,14 +127,14 @@ theorem card_le [Finite V] (hK : Nat.card K=2) (N : V →ₗ[K] V)
     simp [Fintype.card_subtype_compl]
   have hT : Nat.card T=Nat.card W-2 := by
     let t : T ≃ ↥(({0,w} : Finset W)ᶜ) := {
-      toFun := fun x => ⟨x.val,by simpa using x.property⟩
-      invFun := fun x => ⟨x.val,by simpa using x.property⟩
+      toFun := fun x => ⟨x.val,by simpa using! x.property⟩
+      invFun := fun x => ⟨x.val,by simpa using! x.property⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
     rw [Nat.card_congr t,Nat.card_eq_fintype_card,Fintype.card_coe,
       Finset.card_compl,Finset.card_pair hw.symm,Nat.card_eq_fintype_card]
   have hd : Module.finrank K W=Nat.card I := by
-    simpa only [Nat.card_eq_fintype_card] using Module.finrank_eq_card_basis b
+    simpa only [Nat.card_eq_fintype_card] using! Module.finrank_eq_card_basis b
   calc
     Nat.card {a : V ≃ₗ[K] V // Commute e a} ≤
         Nat.card ({x : V // N x=N v} × (J → T)) :=

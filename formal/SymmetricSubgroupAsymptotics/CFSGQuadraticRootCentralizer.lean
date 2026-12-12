@@ -1,4 +1,8 @@
-import Mathlib.Data.Matrix.Basis
+module
+
+public import Mathlib.Data.Matrix.Basis
+
+@[expose] public section
 
 /-! Recover the true linear root from its quadratic unipotent in odd
 characteristic. The quadratic coefficient is retained and cancelled
@@ -24,7 +28,7 @@ theorem commutes_linear_of_commutes_quadratic (h2 : (2 : K) ≠ 0)
   have hD : A * D = D * A := by
     ext i j
     have hh := congrArg (fun M : Matrix I I K => M i j) hN2
-    simp only [mul_add, add_mul, Pi.add_apply] at hh
+    simp only [mul_add, add_mul, Matrix.add_apply] at hh
     apply mul_left_cancel₀ h2
     simpa only [two_mul] using hh
   rw [hD] at hsum

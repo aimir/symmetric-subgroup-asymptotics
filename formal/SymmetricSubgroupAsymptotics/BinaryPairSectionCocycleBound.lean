@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryPairSection
-import SymmetricSubgroupAsymptotics.TransitiveBinaryCocycleBound
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairSection
+public import SymmetricSubgroupAsymptotics.TransitiveBinaryCocycleBound
+
+@[expose] public section
 
 /-! The original pair-section coefficient is bounded using generators
 of its actual transitive top. Both quotient maps and the cut action are
 the literal ones attached to the original frame and normal subgroup.
 No splitting, generator bound, or cohomology estimate is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace BinaryPairFrame

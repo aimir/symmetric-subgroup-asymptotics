@@ -7,6 +7,9 @@ and their checked faithful23-point images. Every valid code has one of22
 first and21 second addresses. Literal whitelist lengths may vary freely;
 no uniform per-prefix bound or aggregate20 capacity is assumed here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -69,7 +72,7 @@ theorem card_le_sum_of_injective [IsSimpleGroup Model]
     exact congrArg (fun p : (i : I) × accepted i => p.2.val) he
   have hc := Nat.card_le_card_of_injective encode hinj
   simpa only [Nat.card_sigma,Nat.card_eq_fintype_card,
-    Fintype.card_sigma,Fintype.card_coe] using hc
+    Fintype.card_sigma,Fintype.card_coe] using! hc
 
 theorem pointFibre_card_le_sum [IsSimpleGroup Model]
     {I : Type} [Fintype I] (accepted : I → Finset (Equiv.Perm (Fin 23)))
@@ -122,7 +125,7 @@ theorem pointFibre_card_le_whitelist_sum [IsSimpleGroup Model]
         pointFibre_card_le_sum (fun p : Prefix => acceptedElements p.1 p.2 (whitelist p.1 p.2)) hcover
       _ ≤ ∑ p : Prefix, (whitelist p.1 p.2).length :=
         Finset.sum_le_sum (fun p _ => acceptedElements_card_le_length p.1 p.2 (whitelist p.1 p.2))
-  simpa only [Prefix,Fintype.sum_prod_type] using hsum
+  simpa only [Prefix,Fintype.sum_prod_type] using! hsum
 
 theorem three_mul_outer_card_le_twice_whitelist_sum [Finite Model] [IsSimpleGroup Model]
     (hnon : ¬ IsMulCommutative Model)

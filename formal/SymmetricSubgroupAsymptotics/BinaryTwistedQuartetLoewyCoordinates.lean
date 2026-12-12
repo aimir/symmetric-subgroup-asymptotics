@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryTwistedQuartetPolynomial
 These identities do not assume that an invariant binary subspace is
 stable under an extra F4 scalar operator. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 namespace SymmetricSubgroupAsymptotics.BinaryTwistedQuartetLoewyCoordinates
 open BinaryTwistedQuartetPolynomial (Bit Plane cubic)
 abbrev Space := Fin 4 → Plane

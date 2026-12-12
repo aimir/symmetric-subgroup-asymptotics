@@ -8,6 +8,7 @@ primary's bounded20-pair diagnostic supplied data only; the whole-point
 certificates here carry the mathematical obligation. Original Apache-2.0
 generator data remain in the independently ported source unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuElevenPresentationWords
@@ -53,14 +54,14 @@ theorem all_relators : ∀ r ∈ CFSG.Models.Presentations.M11.relators,
   intro r hr
   simp only [CFSG.Models.Presentations.M11.relators,List.mem_cons,List.not_mem_nil,or_false] at hr
   rcases hr with rfl|rfl|rfl|rfl|rfl
-  · simpa only [map_pow,FreeGroup.lift_apply_of,generators_zero] using relator_zero
-  · simpa only [map_pow,FreeGroup.lift_apply_of,generators_one] using relator_one
+  · simpa only [map_pow,FreeGroup.lift_apply_of,generators_zero] using! relator_zero
+  · simpa only [map_pow,FreeGroup.lift_apply_of,generators_one] using! relator_one
   · simpa only [map_pow,map_mul,FreeGroup.lift_apply_of,generators_zero,generators_one]
-      using relator_two
+      using! relator_two
   · simpa only [map_pow,map_mul,FreeGroup.lift_apply_of,generators_zero,generators_one]
-      using relator_three
+      using! relator_three
   · simpa only [map_pow,map_mul,map_inv,FreeGroup.lift_apply_of,generators_zero,generators_one]
-      using relator_four
+      using! relator_four
 
 theorem y_ne_one : y≠1 := by
   have hmove : y.val (2 : Fin 11)≠2 := by decide +kernel

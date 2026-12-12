@@ -5,6 +5,9 @@ import Mathlib.Algebra.Field.ZMod
 chart's defect factors through those constraints. Only individual basis
 columns are needed; no enumeration of all coordinate vectors occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryCoordinateSpace
 local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩

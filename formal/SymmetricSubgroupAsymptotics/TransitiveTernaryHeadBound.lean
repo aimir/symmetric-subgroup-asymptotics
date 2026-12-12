@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PermutationThreeGroupRank
-import SymmetricSubgroupAsymptotics.TernaryIndexWidthValues
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationThreeGroupRank
+public import SymmetricSubgroupAsymptotics.TernaryIndexWidthValues
+
+@[expose] public section
 
 /-!
 # Sharp elementary heads of transitive ternary groups
@@ -15,6 +19,7 @@ quotient recursion.  In particular, degrees `3`, `9`, and `27` have bounds
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

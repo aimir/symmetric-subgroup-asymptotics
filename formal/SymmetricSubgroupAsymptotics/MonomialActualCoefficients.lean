@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.MonomialPolynomialOrbitGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.MonomialPolynomialOrbitGenerators
+
+@[expose] public section
 
 /-! Coordinate coefficients are extracted from the actual monomial
 representation. Their nonzero and cocycle equations are proved from its
 actual basis action, before any orbit restriction is constructed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MonomialActualCoefficients
@@ -48,7 +53,7 @@ theorem action_apply (g : G) (v : I → k) (i : I) :
         intro h
         apply hxa
         have hh := congrArg (fun z => g⁻¹ • z) h
-        have ha : a = x := by simpa only [inv_smul_smul] using hh
+        have ha : a = x := by simpa only [inv_smul_smul] using! hh
         exact ha.symm
       have hi := congrFun hu i
       simp only [Pi.smul_apply,Pi.single_eq_of_ne hix,smul_zero] at hi

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.DerivedGeneratorWords
-import SymmetricSubgroupAsymptotics.GeneratedAction16.DataChunk034
+module
+
+public import SymmetricSubgroupAsymptotics.DerivedGeneratorWords
+public import SymmetricSubgroupAsymptotics.GeneratedAction16.DataChunk034
+
+@[expose] public section
 
 /-! Original-generator square certificates on the literal 16T1332 closure.
 The finite point equations are checked by the kernel. No order, catalogue
 coverage, or ambient symmetric-group derived membership is inferred. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierDerived16T1332
 

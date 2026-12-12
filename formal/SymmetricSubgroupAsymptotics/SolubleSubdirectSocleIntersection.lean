@@ -8,6 +8,8 @@ conjugation modules, retaining arbitrary subdirect correlations. -/
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical IsMulCommutative MonoidAlgebra
 
@@ -36,7 +38,7 @@ def projection (i : I) : preimage F f →* finiteGroupSocle (F i) where
   map_mul' a b := Subtype.ext (map_mul _ a.1 b.1)
 
 theorem preimage_isMulCommutative
-    [∀ i, Finite (F i)] [∀ i, IsSolvable (F i)]
+    [∀ i, Finite (F i)] [∀ i, Group.IsSolvable (F i)]
     (hf : Function.Injective f) : IsMulCommutative (preimage F f) := by
   apply isMulCommutative_iff.mpr
   intro a b
@@ -90,7 +92,7 @@ end Conjugation
 /-- The key reverse inclusion is proved for the actual correlated normal
 subgroup, not for an unconstrained product of its coordinate images. -/
 theorem preimage_le_socle [Finite I]
-    [∀ i, Finite (F i)] [∀ i, IsSolvable (F i)]
+    [∀ i, Finite (F i)] [∀ i, Group.IsSolvable (F i)]
     (hf : Function.Injective f)
     (hs : ∀ i, Function.Surjective (coordinate F f i)) :
     preimage F f ≤ finiteGroupSocle G := by
@@ -113,7 +115,7 @@ theorem preimage_le_socle [Finite I]
   exact le_socle_of_semisimple (preimage F f)
 
 theorem preimage_eq_socle [Finite I]
-    [∀ i, Finite (F i)] [∀ i, IsSolvable (F i)]
+    [∀ i, Finite (F i)] [∀ i, Group.IsSolvable (F i)]
     (hf : Function.Injective f)
     (hs : ∀ i, Function.Surjective (coordinate F f i)) :
     preimage F f = finiteGroupSocle G := by

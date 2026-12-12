@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingFactor
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRootSubgroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingFactor
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRootSubgroup
+
+@[expose] public section
 
 /-! The actual first-height coordinate homomorphism on the original U.
 Its additive simple-root generators have exactly the standard independent
@@ -41,7 +45,7 @@ theorem leadingCoordinates_mul (K : Type) [Field K] (u v : rootGroup A hs hp b�
   have hh := congrArg (fun M : Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K=>
     M (Sum.inl (s₀ i)) (Sum.inr (negativeIndex A hs hp (s₀ i))))
       (firstLayer_mul w u.val v.val hu hv)
-  dsimp only at hh
+  dsimp (config := { failIfUnchanged := false }) only at hh
   rw [firstLayer_entry,Matrix.add_apply,firstLayer_entry,firstLayer_entry] at hh
   exact hh
 

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleWeylMatrixEntries
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleWeylMatrixEntries
+
+@[expose] public section
 
 /-! Sparse finite transitions act in the actual norm26 representation.
 The computational labels reindex the proved basis bijectively; coefficient
 certificates over F2 are transported to every characteristic-two field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix BigOperators

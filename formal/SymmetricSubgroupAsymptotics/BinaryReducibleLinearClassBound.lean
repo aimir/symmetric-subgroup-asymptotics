@@ -7,6 +7,7 @@ most five classes. An invariant plane gives the literal complement
 action. An invariant line gives an actual invariant annihilator plane
 for the faithful contragredient action of the SAME group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -38,7 +39,7 @@ theorem class_card_le_five [Finite K] [Finite V] [Finite G]
   letI : Finite (Module.Dual K V) := Finite.of_injective
     (fun ℓ : Module.Dual K V => (ℓ : V → K)) DFunLike.coe_injective
   have hd : Module.finrank K V = 3 :=
-    FiniteBinarySmallCentralizerBounds.finrank_eq_of_card_pow hK 3 (by simpa using hV)
+    FiniteBinarySmallCentralizerBounds.finrank_eq_of_card_pow hK 3 (by simpa using! hV)
   have hpos : 0 < Module.finrank K W := by
     apply Nat.pos_of_ne_zero
     intro hz

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7C2Wreath
-import SymmetricSubgroupAsymptotics.Non2PreE7NaturalS4Group
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7C2Wreath
+public import SymmetricSubgroupAsymptotics.Non2PreE7NaturalS4Group
+
+@[expose] public section
 
 /-!
 # The literal normal menu and second derived head of natural `A₄ ≀ C₂`
@@ -16,6 +20,7 @@ anti-diagonal three-cycle in `G'` acts on `V` without fixed points.  Hence:
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 

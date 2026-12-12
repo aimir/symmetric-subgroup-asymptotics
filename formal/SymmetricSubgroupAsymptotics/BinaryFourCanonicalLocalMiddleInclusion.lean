@@ -5,6 +5,7 @@ active plane. The explicit basis change is localCycle.symm, retaining the
 canonical odd reflection as well as the ternary action. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryFourBlockAugmentation

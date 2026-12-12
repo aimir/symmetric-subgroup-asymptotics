@@ -13,6 +13,8 @@ bounds. In the remaining case a literal self-centralizing simple minimal
 normal subgroup leaves a quotient with at most five prime factors. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra IsMulCommutative
 
@@ -25,7 +27,7 @@ theorem trace_abelianLength_le_fourteen
     (hindex : PrimitiveSocleRawStructure.SufficientSimpleIndexBounds)
     (rho : Representation (ZMod 2) G V)
     (hrho : Representation.IsIrreducible rho) (hf : Function.Injective rho)
-    (hd : Module.finrank (ZMod 2) V = 6) (hn : ¬ IsSolvable G)
+    (hd : Module.finrank (ZMod 2) V = 6) (hn : ¬ Group.IsSolvable G)
     (T : FixedTargetCompositionTrace G) : T.envelope.abelianLength ≤ 14 := by
   by_cases hAb : ∃ N : Subgroup G, N.Normal ∧ N ≠ ⊥ ∧ IsMulCommutative N
   · obtain ⟨N, hNn, hN, hNc⟩ := hAb

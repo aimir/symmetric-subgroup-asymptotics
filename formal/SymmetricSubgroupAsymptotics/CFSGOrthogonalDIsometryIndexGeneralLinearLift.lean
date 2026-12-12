@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSLDouble
-import SymmetricSubgroupAsymptotics.CFSGMatrixDiagonalBlockLift
-import SymmetricSubgroupAsymptotics.CFSGGeneralLinearDeterminantCosets
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticForm
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSLDouble
+public import SymmetricSubgroupAsymptotics.CFSGMatrixDiagonalBlockLift
+public import SymmetricSubgroupAsymptotics.CFSGGeneralLinearDeterminantCosets
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticForm
+
+@[expose] public section
 
 /-! Actual paired GL lifts preserve the split quadratic form in every
 characteristic. Their determinant-one part lies in the SAME original
 elementary D group, and their remaining parameter is the actual GL
 determinant. No full isometry-group identification is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7AffineModel
-import SymmetricSubgroupAsymptotics.FiniteThreeNormalChainSocleGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7AffineModel
+public import SymmetricSubgroupAsymptotics.FiniteThreeNormalChainSocleGenerators
+
+@[expose] public section
 
 /-!
 # The normal chain of an irreducible affine group with simple complement
@@ -11,6 +15,7 @@ middle-state generator for the quotient-socle interface.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -61,8 +66,8 @@ theorem normal_eq_bot_or_Vsub_or_top [IsSimpleGroup R]
   have hker : π.ker ≤ N := by
     rw [← range_inl_eq_ker_rightHom]
     exact Vsub_le_normal hirr N hbot
-  have hmap : (N.map π).Normal := hN.map π rightHom_surjective
-  rcases IsSimpleGroup.eq_bot_or_eq_top_of_normal (N.map π) hmap with hm | hm
+  haveI hmap : (N.map π).Normal := hN.map π rightHom_surjective
+  rcases IsSimpleGroup.eq_bot_or_eq_top_of_normal (N.map π) with hm | hm
   · left
     calc
       N = (N.map π).comap π := (Subgroup.comap_map_eq_self hker).symm

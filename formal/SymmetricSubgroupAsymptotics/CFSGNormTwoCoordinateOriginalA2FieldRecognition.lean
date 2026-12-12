@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalRootDegree
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePairCollecting
-import SymmetricSubgroupAsymptotics.CFSGRootParameterAutomorphism
-import SymmetricSubgroupAsymptotics.CFSGFieldScaledRootHom
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalRootDegree
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePairCollecting
+public import SymmetricSubgroupAsymptotics.CFSGRootParameterAutomorphism
+public import SymmetricSubgroupAsymptotics.CFSGFieldScaledRootHom
+
+@[expose] public section
 
 /-! Semilinearity on ACTUAL original positive A2 root pairs. The proved
 integral commutator sign is absorbed in the sum-root parameter. Thus an
@@ -10,6 +14,7 @@ has the same field automorphism on the two original root parameters.
 No commutator or source-faithfulness hypothesis is added. -/
 set_option autoImplicit false
 set_option Elab.async false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalA2FieldRecognition
 open CFSG.Models.Chevalley CFSGIntegerMatrixPairing CFSGNormTwoRootPairing

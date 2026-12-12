@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSLDouble
-import SymmetricSubgroupAsymptotics.CFSGTypeAIndexReindex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSLDouble
+public import SymmetricSubgroupAsymptotics.CFSGTypeAIndexReindex
+
+@[expose] public section
 
 /-! A stronger actual D root-star subgroup. The fixed-centre SL root
 space is embedded by simultaneous coordinate reindexing and the literal
 D double embedding. Faithfulness pulls a central-image condition back
 to the SAME SL group, proving injectivity after the D centre quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexStarSubgroup

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalBruhatCells
-import SymmetricSubgroupAsymptotics.CFSGReeFFourAmbientPositiveStability
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalBruhatCells
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourAmbientPositiveStability
+
+@[expose] public section
 
 /-! The enlarged raw envelope inside the SAME original Model is its
 literal positive normalizer. Ambient regular uniqueness proves the
 reverse inclusion. Thus the actual exceptional automorphism preserves
 this whole envelope, without a positive-generator or torus assertion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

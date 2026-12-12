@@ -15,6 +15,7 @@ premise of the two-or-four rank split.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -105,12 +106,12 @@ def moduleEncodeTransport
         intro hi
         apply hj
         have := (hlabel i).2 hi
-        simpa only [i, sigma.apply_symm_apply] using this
+        simpa only [i, sigma.apply_symm_apply] using! this
       have hxi : x.1 i = 0 := by
         simp only [x, moduleEncodeInclusion, moduleExtension]
         exact dif_neg hia
       have hyi : y.1 (sigma i) = 0 := (hzero x i).2 hxi
-      simpa only [i, sigma.apply_symm_apply] using hyi
+      simpa only [i, sigma.apply_symm_apply] using! hyi
     rw [moduleExtension_restriction_eq_of_supported scalar b y.1 hySupport]
     exact y.2
   map_add' w z := by
@@ -155,12 +156,12 @@ theorem moduleEncodeTransport_injective
       intro hi
       apply hj
       have := (hlabel i).2 hi
-      simpa only [i, sigma.apply_symm_apply] using this
+      simpa only [i, sigma.apply_symm_apply] using! this
     have hui : (moduleEncodeInclusion scalar K a u).1 i = 0 := by
       simp only [moduleEncodeInclusion, moduleExtension]
       exact dif_neg hia
     have hTi := (hzero (moduleEncodeInclusion scalar K a u) i).2 hui
-    simpa only [i, sigma.apply_symm_apply] using hTi
+    simpa only [i, sigma.apply_symm_apply] using! hTi
   have hTx : T x = T x' := by
     apply Subtype.ext
     funext j
@@ -175,7 +176,7 @@ theorem moduleEncodeTransport_injective
   have hxx_val : (x : ι → V) = (x' : ι → V) := congrArg Subtype.val hxx
   have hmodule : moduleExtension scalar a w.1 =
       moduleExtension scalar a z.1 := by
-    simpa only [x, x', moduleEncodeInclusion] using hxx_val
+    simpa only [x, x', moduleEncodeInclusion] using! hxx_val
   exact (moduleRestriction_extension scalar a w.1).symm.trans
     ((congrArg (moduleRestriction scalar a) hmodule).trans
       (moduleRestriction_extension scalar a z.1))
@@ -201,12 +202,12 @@ theorem moduleEncode_finrank_eq_of_coordinate_transport
   have hlabel' : ∀ j,
       scalar (sigma.symm j) = a.1 ↔ scalar j = b.1 := by
     intro j
-    simpa only [sigma.apply_symm_apply] using (hlabel (sigma.symm j)).symm
+    simpa only [sigma.apply_symm_apply] using! (hlabel (sigma.symm j)).symm
   have hzero' : ∀ (y : K) (j : ι),
       (T.symm y).1 (sigma.symm j) = 0 ↔ y.1 j = 0 := by
     intro y j
     have h := hzero (T.symm y) (sigma.symm j)
-    simpa only [T.apply_symm_apply, sigma.apply_symm_apply] using h.symm
+    simpa only [T.apply_symm_apply, sigma.apply_symm_apply] using! h.symm
   have hba : Module.finrank k (ModuleEncode scalar K b) ≤
       Module.finrank k (ModuleEncode scalar K a) :=
     (moduleEncodeTransport scalar K b a sigma.symm T.symm hlabel' hzero').finrank_le_finrank_of_injective

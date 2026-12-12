@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinarySubdirectJointTransition
-import SymmetricSubgroupAsymptotics.JointCapacitySupport
+module
+
+public import SymmetricSubgroupAsymptotics.BinarySubdirectJointTransition
+public import SymmetricSubgroupAsymptotics.JointCapacitySupport
+
+@[expose] public section
 
 /-! The marked one-peel transition on the original full subdirect group.
 The same source supplies character rank, the maximum over derived normals,
 and the actual terminal H² defect. No positive-sign assumption is made on
 the first mark. This is the local input to the carrier word recurrence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

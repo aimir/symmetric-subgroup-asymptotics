@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.PerfectSubdirect
-import Mathlib.Algebra.Group.Pi.Lemmas
-import Mathlib.Data.Finset.NoncommProd
-import Mathlib.Algebra.Group.Subgroup.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.PerfectSubdirect
+public import Mathlib.Algebra.Group.Pi.Lemmas
+public import Mathlib.Data.Finset.NoncommProd
+public import Mathlib.Algebra.Group.Subgroup.Finite
+
+@[expose] public section
 
 /-! Normal subgroups of a product of nonabelian simple groups retain
 whole original factors. A surjective coordinate is isolated by actual
 commutators, then perfectness supplies its entire coordinate subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 namespace SymmetricSubgroupAsymptotics.CFSGNormalSubgroupSimpleProduct
@@ -57,7 +62,7 @@ variable {I : Type*} [DecidableEq I] (S : I → Type*) [∀ i, Group (S i)]
       have hg : f g ∈ f.range := ⟨g, rfl⟩
       rw [hb] at hg
       exact Subgroup.mem_bot.mp hg
-    simpa only [hz, Pi.mulSingle_one] using N.one_mem
+    simpa only [hz, Pi.mulSingle_one] using! N.one_mem
   · letI : Group.IsPerfect (S i) := simple_perfect_of_nonabelian (hn i)
     exact coordinate_mem_of_normal_surjective S N i (MonoidHom.range_eq_top.mp ht) (g.val i)
 
@@ -74,7 +79,7 @@ variable {I : Type*} [DecidableEq I] (S : I → Type*) [∀ i, Group (S i)]
       obtain ⟨x, hx, hxi⟩ := hg i (by trivial)
       have h := coordinate_mem_of_normal_simple S N hn ⟨x, hx⟩ i
       have he : x i = g i := hxi
-      simpa only [he] using h
+      simpa only [he] using! h
     rw [← Finset.noncommProd_mulSingle g]
     exact N.noncommProd_mem _ (fun i _ => hi i)
 

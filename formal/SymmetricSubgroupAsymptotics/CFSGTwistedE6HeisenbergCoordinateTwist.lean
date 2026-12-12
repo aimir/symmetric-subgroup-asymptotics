@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6HeisenbergParameterSigns
-import SymmetricSubgroupAsymptotics.CFSGCommutingParameterTwist
-import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergPositive
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6HeisenbergParameterSigns
+public import SymmetricSubgroupAsymptotics.CFSGCommutingParameterTwist
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergPositive
+
+@[expose] public section
 
 /-! The actual diagram--field twist on ordered Heisenberg root products.
 The normalization of the Y roots is retained in its signed coefficient
@@ -8,6 +12,7 @@ map.  Separate stability of the commuting X and Y families prevents a
 central reordering correction.  Fixedness is tested through the actual
 faithful positive-root product, not assumed on its quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryAffineDominantPrimeSwitchNumerics
 simple-factor packet. Finite Tits/sporadic values are absorbed in a
 finite natural supremum; no finiteness/model callback is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -39,7 +42,7 @@ theorem exists_uniform_outer_log_budget (hCFSG : CFSG.CFSGClassification) :
   have hL : 1 ≤ Real.logb 2 (ell : ℝ) := by
     have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ)<2)
       (by norm_num : (0 : ℝ)<2) (by exact_mod_cast hell2 : (2 : ℝ)≤ell)
-    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ)<2)] using hh
+    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ)<2)] using! hh
   have hlog := logb_nat_le_self (Nat.card (Outer D.Simple))
   rcases CFSGSimpleIndexPacketOrTitsSporadic.factor_packet_or_actual_remaining_model D hCFSG with
       hp | ⟨i,hi,⟨e⟩⟩

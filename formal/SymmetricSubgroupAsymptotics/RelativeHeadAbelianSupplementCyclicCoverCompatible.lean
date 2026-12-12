@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.TwelvePointRemainingStructuralAbelianSupplem
 /-! A full-image relative head uses two cyclic abelianization positions,
 including cyclic-four positions. Their order is not charged as dimension. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBVectorCoordinates
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRationalForm
-import Mathlib.LinearAlgebra.Matrix.BilinearForm
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBVectorCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRationalForm
+public import Mathlib.LinearAlgebra.Matrix.BilinearForm
+
+@[expose] public section
 
 /-! Exact original odd-dimensional Gram norm in positive/negative/middle
 coordinates. No quadratic-form isomorphism or counting assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators Matrix
@@ -36,7 +41,7 @@ theorem positive_or_negative_nonzero (n : ℕ) (v : Index n → K) (hv : v ≠ 0
     intro hn
     have hm : v (middle n) ^ 2 = 0 := by
       rw [gram_norm_coordinates, hp, hn] at hs
-      simpa only [Pi.zero_apply, zero_mul, add_zero, Finset.sum_const_zero, zero_add] using hs
+      simpa only [Pi.zero_apply, zero_mul, add_zero, Finset.sum_const_zero, zero_add] using! hs
     have hm0 : v (middle n) = 0 := sq_eq_zero_iff.mp hm
     apply hv
     funext x

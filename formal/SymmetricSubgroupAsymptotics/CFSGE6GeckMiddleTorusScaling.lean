@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordTorusScaling
-import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddlePairedCollecting
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLatticeWord
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWordTorusScaling
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddlePairedCollecting
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLatticeWord
+
+@[expose] public section
 
 /-! Actual coroot scalars on the two middle factors, computed from
 small literal E6 lattice words. The paired height-two factor has node-3
 weight one; the height-three factor has weights (1,0,1) at nodes 2,3,4. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix
@@ -85,7 +90,7 @@ theorem middleLong_torus_outer (K : Type) [Field K] (j : Fin 2) (t : Kˣ) (a : K
     rw [word_coroot]
     fin_cases j <;> decide
   rw [hw,zpow_one] at hh
-  simpa only [rootWord,canonicalWord,mul_one,highestMiddle] using hh
+  simpa only [rootWord,canonicalWord,mul_one,highestMiddle] using! hh
 
 theorem middleLong_torus_three (K : Type) [Field K] (t : Kˣ) (a : K) :
     parameterTorus A hs hp E6Base E6Index K 3 t*highestMiddle K a*
@@ -94,6 +99,6 @@ theorem middleLong_torus_three (K : Type) [Field K] (t : Kˣ) (a : K) :
   have hw : integerPairing A (E6Index 3 : Roots A).val
       (wordRoot A hs hp E6Base E6Index [2,4] (E6Index 3)).val=0 := by rw [word_coroot]; decide
   rw [hw,zpow_zero,mul_one] at hh
-  simpa only [rootWord,canonicalWord,mul_one,highestMiddle] using hh
+  simpa only [rootWord,canonicalWord,mul_one,highestMiddle] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleTorusScaling

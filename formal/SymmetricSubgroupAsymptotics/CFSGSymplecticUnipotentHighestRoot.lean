@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentCenterParameters
-import SymmetricSubgroupAsymptotics.CFSGSymplecticActualRootStabilizers
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentCenterParameters
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticActualRootStabilizers
+
+@[expose] public section
 
 /-! The actual highest long-root group is central in C-unipotent U.
 In characteristic different from two it is the entire centre. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent
@@ -33,15 +38,15 @@ theorem unipotent_fixes_first_vector (r : ℕ) (g : unipotent K (r + 1)) :
   | inl i =>
     by_cases hi : i = 0
     · subst i
-      simpa only [Matrix.col_apply, Pi.single_eq_same] using g.property.2 (Sum.inl 0)
+      simpa only [Matrix.col_apply, Pi.single_eq_same] using! g.property.2 (Sum.inl 0)
     · have hi' : flagEquiv (r + 1) (Sum.inl (0 : Fin (r + 1))) < flagEquiv (r + 1) (Sum.inl i) := by
         change 0 < i.val
         have hz : i.val ≠ 0 := by intro h; exact hi (Fin.ext h)
         omega
       have hz := g.property.1 hi'
-      simpa [Matrix.col_apply, Pi.single_apply, hi, Ne.symm hi] using hz
+      simpa [Matrix.col_apply, Pi.single_apply, hi, Ne.symm hi] using! hz
   | inr i =>
-    simpa [Matrix.col_apply, Pi.single_apply] using unipotent_lower_left_zero K (r + 1) g i 0
+    simpa [Matrix.col_apply, Pi.single_apply] using! unipotent_lower_left_zero K (r + 1) g i 0
 
 theorem highestLongInU_mem_center (r : ℕ) (hr : 0 < r) (a : K) :
     highestLongInU (K := K) r hr a ∈ Subgroup.center (unipotent K (r + 1)) := by

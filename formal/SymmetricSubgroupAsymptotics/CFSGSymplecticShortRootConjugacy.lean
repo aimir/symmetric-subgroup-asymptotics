@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveShortRoot
-import SymmetricSubgroupAsymptotics.CFSGSymplecticFirstTorusShortExtraction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveShortRoot
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticFirstTorusShortExtraction
+
+@[expose] public section
 
 /-! All nonidentity elements of the actual projective short-root group
 are conjugate by actual coordinate-torus words. This is valid over
 every field, including orders two and three. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
 

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortAdjointTriple
-import SymmetricSubgroupAsymptotics.CFSGQuadraticRankOneIntertwiner
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortAdjointTriple
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticRankOneIntertwiner
+
+@[expose] public section
 
 /-! An actual short rank-one word intertwining a positive short element
 with a nonidentity negative one has the forced inverse parameters.

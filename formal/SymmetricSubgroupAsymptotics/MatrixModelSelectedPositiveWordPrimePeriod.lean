@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MatrixModelSelectedProductPrimePeriod
 Letters true/false denote the original A/B fibres. The word remains a
 literal list; no whole operator order or model identification is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.MatrixModelSelectedPositiveWordPrimePeriod
@@ -59,12 +60,12 @@ theorem exists_prime_dvd_orderOf (p n : ℕ) (a b : Array String)
     rw [map_pow,show unitEnd p n a b g=wordEnd p n a b word from hword word]
   have hd : MulAction.period g v ∣ r :=
     MulAction.pow_smul_eq_iff_period_dvd.mp ((hpow r).trans hreturn)
-  have hone : g • v=wordEnd p n a b word v := by simpa only [pow_one] using hpow 1
+  have hone : g • v=wordEnd p n a b word v := by simpa only [pow_one] using! hpow 1
   have hne : MulAction.period g v≠1 := by
     intro he
     exact hmoved (hone.symm.trans (MulAction.period_eq_one_iff.mp he))
   have he : MulAction.period g v=r := (Nat.dvd_prime hr).mp hd |>.resolve_left hne
-  exact ⟨g,by simpa only [he] using MulAction.period_dvd_orderOf g v⟩
+  exact ⟨g,by simpa only [he] using! MulAction.period_dvd_orderOf g v⟩
 
 theorem prime_dvd_card (p n : ℕ) (a b : Array String)
     (word : List Bool) (r : ℕ) (hr : r.Prime) (v : Vector p n)

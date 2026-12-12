@@ -11,6 +11,7 @@ the diagonal translation copy. All statements are structural.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -75,12 +76,12 @@ theorem action_injective [Nontrivial V] (hφ : Function.Injective φ) :
       apply MulEquiv.ext
       intro v
       have he := congrArg (fun f : MulAut (V × V) ↦ (f (v, 1)).1) h
-      simpa only [action_one, MulAut.one_apply] using he
+      simpa only [action_one, MulAut.one_apply] using! he
     exact Prod.ext (hφ (hr.trans φ.map_one.symm)) rfl
   · obtain ⟨v, hv⟩ := exists_ne (1 : V)
     have he := congrArg (fun f : MulAut (V × V) ↦ (f (v, 1)).1) h
     have hv1 : 1 = v := by
-      simpa only [action_swap, map_one, MulAut.one_apply] using he
+      simpa only [action_swap, map_one, MulAut.one_apply] using! he
     exact (hv hv1.symm).elim
 
 def projection : Model φ →* Local φ × Binary where

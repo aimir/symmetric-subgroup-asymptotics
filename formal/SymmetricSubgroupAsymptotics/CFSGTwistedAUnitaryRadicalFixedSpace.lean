@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalRadical
-import SymmetricSubgroupAsymptotics.CFSGTwistedAQuadraticTrace
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalRadical
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAQuadraticTrace
+
+@[expose] public section
 
 /-! The literal all-q radical arrays fix exactly their first coordinate
 line. This uses actual trace-solvable arrays, including characteristic2;
@@ -67,7 +71,6 @@ theorem radicalArrays_fixed_iff (q : CFSG.PrimePower) (s : ℕ)
     obtain ⟨t, ht, htc⟩ := exists_nonzero_central_parameter q s
     have h0 := congrArg (fun y : Index (Fin (s + 1)) → q.Extension 2 => y (.inl ()))
       (hx 0 t htc)
-    dsimp only at h0
     rw [upperArray_mulVec_head, firstRow_zero, zero_dotProduct, add_zero] at h0
     have hlast : x (.inr (.inr ())) = 0 :=
       (mul_eq_zero.mp (add_eq_left.mp h0)).resolve_left ht
@@ -77,7 +80,6 @@ theorem radicalArrays_fixed_iff (q : CFSG.PrimePower) (s : ℕ)
       obtain ⟨b, hb⟩ := condition_exists q s (Pi.single i 1)
       have hi := congrArg (fun y : Index (Fin (s + 1)) → q.Extension 2 => y (.inl ()))
         (hx (Pi.single i 1) b hb)
-      dsimp only at hi
       rw [upperArray_mulVec_head, hlast, mul_zero, add_zero] at hi
       change x (.inl ()) + dotProduct (firstRow q s (Pi.single i 1)) z = x (.inl ()) at hi
       rw [firstRow_single_dot] at hi

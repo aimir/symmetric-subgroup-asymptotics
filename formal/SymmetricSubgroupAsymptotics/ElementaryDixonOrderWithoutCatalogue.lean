@@ -7,6 +7,9 @@ minimal-block and orbit induction from the primitive order estimate. All
 components, tops, and orbit images are the actual permutation images. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical BigOperators
 attribute [local instance] Fintype.ofFinite
@@ -17,10 +20,10 @@ open Non2UnipotentPrefixFiniteMenu
 theorem transitive_order
     (G X : Type) [Group G] [Finite G] [Finite X] [MulAction G X]
     [FaithfulSMul G X] [MulAction.IsPretransitive G X] [Nonempty X]
-    [IsSolvable G] : Nat.card G ^ 3 ≤ 24 ^ (Nat.card X - 1) := by
+    [Group.IsSolvable G] : Nat.card G ^ 3 ≤ 24 ^ (Nat.card X - 1) := by
   suffices h : ∀ n : ℕ, ∀ (A Y : Type) [Group A] [Finite A] [Finite Y]
       [MulAction A Y] [FaithfulSMul A Y] [MulAction.IsPretransitive A Y]
-      [Nonempty Y] [IsSolvable A], Nat.card Y = n →
+      [Nonempty Y] [Group.IsSolvable A], Nat.card Y = n →
       Nat.card A ^ 3 ≤ 24 ^ (n - 1) by
     exact h (Nat.card X) G X rfl
   intro n
@@ -34,18 +37,18 @@ theorem transitive_order
       have ha : Nat.card A = 1 := Nat.card_eq_one_iff_unique.mpr
         ⟨inferInstance, inferInstance⟩
       rw [ha]
-      simpa only [one_pow] using Nat.succ_le_of_lt
+      simpa only [one_pow] using! Nat.succ_le_of_lt
         (pow_pos (by decide : 0 < 24) (n - 1))
     · letI : Nontrivial Y := not_subsingleton_iff_nontrivial.mp hY
       by_cases hprimitive : MulAction.IsPreprimitive A Y
       · letI := hprimitive
-        simpa only [hcard] using primitive_order A Y
+        simpa only [hcard] using! primitive_order A Y
       · let x : Y := Classical.arbitrary Y
         let D := Classical.choice (originalMinimalBlock_nonempty (A := A) x hprimitive)
-        letI : IsSolvable D.Component := solvable_of_surjective
+        letI : Group.IsSolvable D.Component := solvable_of_surjective
           (f := (originalBlockFibreAction D.map D.map_equivariant D.base).rangeRestrict)
           (originalBlockFibreAction D.map D.map_equivariant D.base).rangeRestrict_surjective
-        letI : IsSolvable D.Top := solvable_of_surjective
+        letI : Group.IsSolvable D.Top := solvable_of_surjective
           (f := D.topMap.rangeRestrict) D.topMap.rangeRestrict_surjective
         letI : Nontrivial D.Fibre := Finite.one_lt_card_iff_nontrivial.mp
           (by have := D.degrees_ge_two.1; omega)
@@ -59,7 +62,7 @@ theorem transitive_order
         letI : Finite W := Finite.of_equiv ((D.Points → D.Component) × D.Top)
           PermutationalWreathProduct.coordinateEquiv.symm
         have hG : Nat.card A ≤ Nat.card D.Component ^ Nat.card D.Points * Nat.card D.Top := by
-          simpa only [PermutationalWreathProduct.natCard] using
+          simpa only [PermutationalWreathProduct.natCard] using!
             Nat.card_le_card_of_injective
               (ActualBlockWreathEmbedding.embedding D.map D.map_equivariant D.base)
               (ActualBlockWreathEmbedding.embedding_injective D.map D.map_equivariant D.base)
@@ -113,7 +116,7 @@ theorem orbitImagesHom_injective [FaithfulSMul G X] :
 
 omit [Finite G] in
 theorem arbitrary_order
-    [FaithfulSMul G X] [IsSolvable G] : Nat.card G ^ 3 ≤ 24 ^ Nat.card X := by
+    [FaithfulSMul G X] [Group.IsSolvable G] : Nat.card G ^ 3 ≤ 24 ^ Nat.card X := by
   let O := OrbitIndex (G := G) (X := X)
   letI : Fintype O := Fintype.ofFinite O
   letI (o : O) : Fintype o.orbit := Fintype.ofFinite _
@@ -121,7 +124,7 @@ theorem arbitrary_order
   have hfactor (o : O) : Nat.card (orbitImage o) ^ 3 ≤ 24 ^ Nat.card o.orbit := by
     letI : Nonempty o.orbit := ⟨⟨o.out,
       MulAction.orbitRel.Quotient.mem_orbit.mpr (Quotient.out_eq' o)⟩⟩
-    letI : IsSolvable (orbitImage o) := solvable_of_surjective
+    letI : Group.IsSolvable (orbitImage o) := solvable_of_surjective
       (f := (MulAction.toPermHom G o.orbit).rangeRestrict)
       (MulAction.toPermHom G o.orbit).rangeRestrict_surjective
     letI : MulAction.IsPretransitive (orbitImage o) o.orbit := ⟨by
@@ -131,7 +134,7 @@ theorem arbitrary_order
     exact (transitive_order (orbitImage o) o.orbit).trans
       (Nat.pow_le_pow_right (by decide) (Nat.sub_le _ _))
   have hcard : ∑ o : O, Nat.card o.orbit = Nat.card X := by
-    simpa only [Nat.card_eq_fintype_card, Fintype.card_sigma] using
+    simpa only [Nat.card_eq_fintype_card, Fintype.card_sigma] using!
       (Nat.card_congr (MulAction.selfEquivSigmaOrbits' G X)).symm
   have hG : Nat.card G ≤ ∏ o : O, Nat.card (orbitImage o) := by
     have h := Nat.card_le_card_of_injective
@@ -142,7 +145,7 @@ theorem arbitrary_order
       Nat.pow_le_pow_left hG _
     _ = ∏ o : O, Nat.card (orbitImage o) ^ 3 := by
       rw [Finset.prod_pow]
-    _ ≤ ∏ o : O, 24 ^ Nat.card o.orbit := Finset.prod_le_prod
+    _ ≤ ∏ o : O, 24 ^ Nat.card o.orbit := Finset.prod_le_prod₀
       (fun _ _ => Nat.zero_le _) (fun o _ => hfactor o)
     _ = 24 ^ Nat.card X := by rw [Finset.prod_pow_eq_pow_sum, hcard]
 
@@ -153,7 +156,7 @@ theorem dixonOrder_of_primitive_inputs
   intro X _ H _
   have hc := arbitrary_order (G := H) (X := X)
   have hc' : Nat.card H ^ 3 ≤ 24 ^ Fintype.card X := by
-    simpa only [Nat.card_eq_fintype_card] using hc
+    simpa only [Nat.card_eq_fintype_card] using! hc
   have hreal : (Nat.card H : ℝ) ^ 3 ≤ (24 : ℝ) ^ Fintype.card X := by
     exact_mod_cast hc'
   apply (pow_le_pow_iff_left₀ (Nat.cast_nonneg _) (by positivity)

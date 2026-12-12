@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourDerivedAmbientHom
-import SymmetricSubgroupAsymptotics.CFSGRegularElementSylowPreimage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourDerivedAmbientHom
+public import SymmetricSubgroupAsymptotics.CFSGRegularElementSylowPreimage
+
+@[expose] public section
 
 /-! The actual intersection of U with the original fixed group's derived
 subgroup is Sylow, with soluble normalizer, for m>0. This does not identify
 that intersection with all of fixed U or handle the Tits parameter. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourDerivedPositiveSylow
@@ -24,9 +29,9 @@ theorem derivedPositiveSylow_coe (m : ℕ) (hm : 0<m) :
   exact (derivedPositive_eq_preimage m).symm
 
 theorem derived_positive_normalizer_soluble (m : ℕ) (hm : 0<m) :
-    IsSolvable (Subgroup.normalizer
+    Group.IsSolvable (Subgroup.normalizer
       (derivedPositive m : Set (commutator (originalModelFixed m)))) := by
-  letI : IsSolvable (Subgroup.normalizer
+  letI : Group.IsSolvable (Subgroup.normalizer
       ((ambientSylow (Field m) 2 : Subgroup (AmbientGroup (Field m))) :
         Set (AmbientGroup (Field m)))) := by
     rw [ambientSylow_coe]

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGHeisenbergCoordinateGroup
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.Tactic.FieldSimp
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHeisenbergCoordinateGroup
+public import Mathlib.GroupTheory.Commutator.Basic
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-! The vector quotient and literal centre of the coordinate Heisenberg
 group. The commutator is a nondegenerate alternating bilinear form in

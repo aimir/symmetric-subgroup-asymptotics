@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedRadicalKernel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedRadicalKernel
+
+@[expose] public section
 
 /-! Faithful restriction of the ORIGINAL model's opposite-pair
 stabilizer to its SAME radical. The map uses the proved actual upper
 projective equivalence and the proved global Sylow-action kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

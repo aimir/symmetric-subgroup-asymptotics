@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2SchurMixedSocleDimension
-import SymmetricSubgroupAsymptotics.Non2SchurRowCertificates
+module
+
+public import SymmetricSubgroupAsymptotics.Non2SchurMixedSocleDimension
+public import SymmetricSubgroupAsymptotics.Non2SchurRowCertificates
+
+@[expose] public section
 
 /-!
 # Assigning an actual Schur row to the four capacity branches

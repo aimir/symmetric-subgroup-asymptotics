@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.MarkerNormalizedRow
+module
+
+public import SymmetricSubgroupAsymptotics.MarkerNormalizedRow
+
+@[expose] public section
 
 /-! Regrouping the complete positive-defect numerical marker row by its
 actual lower target degree. Every state is counted once. No bound on the
 target sequence, and no physical counting comparison, is assumed here. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical

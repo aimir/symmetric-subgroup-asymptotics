@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineSixteenFrameRow19NormalCore
 
 /-! Transition checks for normal state 2, classes 0--10.  Generated from a selected certificate; Lean rechecks all words. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 noncomputable section
@@ -84,7 +85,7 @@ theorem parentWords_checked : ∀ (r : Fin 11) (k : Fin 6),
     (PrimitiveAffineSixteenFrameRow19NormalCore.stateGenerators (PrimitiveAffineSixteenFrameRow19NormalCore.child 2 (classIndex r)))
     (parentWords r k) (PrimitiveAffineSixteenFrameRow19NormalCore.stateGenerators 2 k)
   simpa only [PrimitiveAffineSixteenFrameRow19NormalCore.stateGenerators_eq_used,
-    PrimitiveAffineSixteenFrameRow19NormalCore.sourceCode_encode_used] using
+    PrimitiveAffineSixteenFrameRow19NormalCore.sourceCode_encode_used] using!
       ((FiniteGeneratorWord.evalCodeOps_eq_evalCode PrimitiveAffineSixteenFrameRow19NormalCore.sourceCode
         (fun q ↦ PrimitiveAffineSixteenFrameRow19NormalCore.usedCode
           (PrimitiveAffineSixteenFrameRow19NormalCore.stateUsed (PrimitiveAffineSixteenFrameRow19NormalCore.child 2 (classIndex r)) q))
@@ -100,7 +101,7 @@ theorem representativeWords_checked : ∀ r : Fin 11,
     (representativeWord r) (PrimitiveAffineSixteenFrameRow19NormalCore.topRepresentative (classIndex r))
   simpa only [PrimitiveAffineSixteenFrameRow19NormalCore.stateGenerators_eq_used,
     PrimitiveAffineSixteenFrameRow19NormalCore.topRepresentative_eq_used,
-    PrimitiveAffineSixteenFrameRow19NormalCore.sourceCode_encode_used] using
+    PrimitiveAffineSixteenFrameRow19NormalCore.sourceCode_encode_used] using!
       ((FiniteGeneratorWord.evalCodeOps_eq_evalCode PrimitiveAffineSixteenFrameRow19NormalCore.sourceCode
         (fun q ↦ PrimitiveAffineSixteenFrameRow19NormalCore.usedCode
           (PrimitiveAffineSixteenFrameRow19NormalCore.stateUsed (PrimitiveAffineSixteenFrameRow19NormalCore.child 2 (classIndex r)) q))
@@ -117,7 +118,7 @@ theorem childWords_checked : ∀ (r : Fin 11) (k : Fin 6),
     (PrimitiveAffineSixteenFrameRow19NormalCore.stateGenerators (PrimitiveAffineSixteenFrameRow19NormalCore.child 2 (classIndex r)) k)
   simpa only [PrimitiveAffineSixteenFrameRow19NormalCore.stateGenerators_eq_used,
     PrimitiveAffineSixteenFrameRow19NormalCore.topRepresentative_eq_used,
-    PrimitiveAffineSixteenFrameRow19NormalCore.sourceCode_encode_used] using
+    PrimitiveAffineSixteenFrameRow19NormalCore.sourceCode_encode_used] using!
       ((FiniteNormalJoinWord.evalCodeWith_eq PrimitiveAffineSixteenFrameRow19NormalCore.sourceCode PrimitiveAffineSixteenFrameRow19NormalCore.usedEncode
         (fun q ↦ PrimitiveAffineSixteenFrameRow19NormalCore.usedCode (PrimitiveAffineSixteenFrameRow19NormalCore.stateUsed 2 q))
         (PrimitiveAffineSixteenFrameRow19NormalCore.usedCode (PrimitiveAffineSixteenFrameRow19NormalCore.representativeUsed (classIndex r)))

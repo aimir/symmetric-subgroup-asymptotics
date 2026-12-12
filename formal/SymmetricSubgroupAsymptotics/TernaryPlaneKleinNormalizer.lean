@@ -12,6 +12,7 @@ rather than enumerating subgroups of `GL₂(3)`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -30,7 +31,7 @@ standard bits. -/
 theorem kleinRange_eq_pairSubgroup
     (f : V4 →* GL3) (_hf : Function.Injective f) :
     f.range = kleinPairSubgroup (f firstBit) (f secondBit) := by
-  simpa only [firstBit, secondBit, kleinFirstBit, kleinSecondBit] using
+  simpa only [firstBit, secondBit, kleinFirstBit, kleinSecondBit] using!
     binaryKleinRange_eq_pairSubgroup f _hf
 
 private theorem firstBit_ne_one : firstBit ≠ 1 := by decide
@@ -167,7 +168,7 @@ theorem le_normalizer_of_normalizes_kleinRange
     have hback := (Subgroup.normal_subgroupOf_iff hKH).mp hnormal
       (h * k * h⁻¹) h⁻¹ hk (H.inv_mem hh)
     simpa only [inv_inv, mul_assoc, inv_mul_cancel_left,
-      mul_inv_cancel_right, inv_mul_cancel, mul_one] using hback
+      mul_inv_cancel_right, inv_mul_cancel, mul_one] using! hback
 
 /-- Any subgroup which normalizes a faithful `C₂²` matrix image has order
 at most eight. -/

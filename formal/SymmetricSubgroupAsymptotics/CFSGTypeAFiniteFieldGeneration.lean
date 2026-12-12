@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeASLTwoGeneration
-import SymmetricSubgroupAsymptotics.CFSGTypeATwistedCycleGeneration
-import SymmetricSubgroupAsymptotics.CFSGTypeAPrimeFieldCycleGeneration
-import SymmetricSubgroupAsymptotics.CFSGTypeACyclicCoordinates
-import Mathlib.Algebra.CharP.CharAndCard
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeASLTwoGeneration
+public import SymmetricSubgroupAsymptotics.CFSGTypeATwistedCycleGeneration
+public import SymmetricSubgroupAsymptotics.CFSGTypeAPrimeFieldCycleGeneration
+public import SymmetricSubgroupAsymptotics.CFSGTypeACyclicCoordinates
+public import Mathlib.Algebra.CharP.CharAndCard
+
+@[expose] public section
 
 /-! Uniform two-generation for the literal matrix type-A family. The
 rank-one case uses its separate Weyl identity; dimensions at least three
 use a signed coordinate cycle. Fields of order two or three are handled
 by the uniform prime-field root-one argument, without a finite census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -23,13 +28,13 @@ theorem exists_generating_pair_of_four (m : ℕ) (hm : 3≤m) (hcard : 4≤Nat.c
   let i : Fin m := ⟨0,by omega⟩
   let σ := finRotate m
   have hσ : σ.IsCycleOn (Finset.univ : Finset (Fin m)) := finRotate_cycle m (by omega)
-  have hi : i≠σ.symm i := predecessor_ne (by simpa using (show 2≤m by omega)) σ hσ i
+  have hi : i≠σ.symm i := predecessor_ne (by simpa using! (show 2≤m by omega)) σ hσ i
   let W : Matrix.SpecialLinearGroup (Fin m) F := signedPermutation i σ
   obtain ⟨g,hg⟩ := IsCyclic.exists_generator (α:=Fˣ)
   let x := torus hi g
   let y := elementary hi 1*W
   refine ⟨x,y,CFSGTypeATwistedCycleGeneration.eq_top_of_twisted_cycle
-    (by simpa using hm) hcard σ hσ W (weights i σ) rfl (weights_ne_zero i σ)
+    (by simpa using! hm) hcard σ hσ W (weights i σ) rfl (weights_ne_zero i σ)
     i g hg hi _ ?_ ?_⟩
   · exact Subgroup.subset_closure (by simp [x])
   · exact Subgroup.subset_closure (by simp [y])
@@ -41,11 +46,11 @@ theorem exists_generating_pair_prime (m : ℕ) (hm : 2≤m) (p : ℕ)
   let i : Fin m := ⟨0,by omega⟩
   let σ := finRotate m
   have hσ : σ.IsCycleOn (Finset.univ : Finset (Fin m)) := finRotate_cycle m hm
-  have hi : i≠σ.symm i := predecessor_ne (by simpa using hm) σ hσ i
+  have hi : i≠σ.symm i := predecessor_ne (by simpa using! hm) σ hσ i
   let W : Matrix.SpecialLinearGroup (Fin m) F := signedPermutation i σ
   let x := elementary hi (1 : F)
   refine ⟨x,W,CFSGTypeAPrimeFieldCycleGeneration.eq_top_of_prime_field_edge p hcard
-    (by simpa using hm) σ hσ W (weights i σ) rfl (weights_ne_zero i σ)
+    (by simpa using! hm) σ hσ W (weights i σ) rfl (weights_ne_zero i σ)
     _ ?_ i hi ?_⟩
   · exact Subgroup.subset_closure (by simp)
   · exact Subgroup.subset_closure (by simp [x])
@@ -77,7 +82,7 @@ theorem genRank_le_two (m : ℕ) (hm : 2≤m) (hsmall : m=2→4≤Nat.card F) :
   obtain ⟨x,y,hxy⟩ := exists_generating_pair m hm hsmall
   have hc : Subgroup.closure
       (({x,y} : Finset (Matrix.SpecialLinearGroup (Fin m) F)) : Set (Matrix.SpecialLinearGroup (Fin m) F))=⊤ := by
-    simpa only [Finset.coe_insert,Finset.coe_singleton] using hxy
+    simpa only [Finset.coe_insert,Finset.coe_singleton] using! hxy
   exact (MarkedC4.genRank_le hc).trans Finset.card_le_two
 
 /-- The quotient is the original literal PSL matrix model. -/
@@ -89,14 +94,14 @@ theorem psl_exists_generating_pair (m : ℕ) (hm : 2≤m) (hsmall : m=2→4≤Na
   refine ⟨q x,q y,?_⟩
   have he := congrArg (Subgroup.map q) hxy
   simpa only [MonoidHom.map_closure,Set.image_insert_eq,Set.image_singleton,
-    Subgroup.map_top_of_surjective q (QuotientGroup.mk'_surjective _)] using he
+    Subgroup.map_top_of_surjective q (QuotientGroup.mk'_surjective _)] using! he
 
 theorem psl_genRank_le_two (m : ℕ) (hm : 2≤m) (hsmall : m=2→4≤Nat.card F) :
     MarkedC4.genRank (Matrix.ProjectiveSpecialLinearGroup (Fin m) F)≤2 := by
   obtain ⟨x,y,hxy⟩ := psl_exists_generating_pair m hm hsmall
   have hc : Subgroup.closure
       (({x,y} : Finset (Matrix.ProjectiveSpecialLinearGroup (Fin m) F)) : Set (Matrix.ProjectiveSpecialLinearGroup (Fin m) F))=⊤ := by
-    simpa only [Finset.coe_insert,Finset.coe_singleton] using hxy
+    simpa only [Finset.coe_insert,Finset.coe_singleton] using! hxy
   exact (MarkedC4.genRank_le hc).trans Finset.card_le_two
 
 end SymmetricSubgroupAsymptotics.CFSGTypeAFiniteFieldGeneration

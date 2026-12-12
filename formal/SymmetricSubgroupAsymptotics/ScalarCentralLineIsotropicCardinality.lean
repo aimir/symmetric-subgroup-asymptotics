@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGHeisenbergFiniteFieldIsotropy
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHeisenbergFiniteFieldIsotropy
+
+@[expose] public section
 
 /-! Isotropy with an enlarged actual central kernel. Its intersection
 may be diagonal across a distinguished scalar line and all the other
@@ -6,6 +10,7 @@ central coordinates. Pulling that SAME intersection back to the actual
 line preserves the prime-field annihilator argument; no quotient is
 declared centre-proper and no full-field linearity is imposed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ScalarCentralLineIsotropicCardinality
@@ -69,7 +74,7 @@ theorem card_le_of_scalar_line_pairing
   have hs : Nat.card W^2 ≤ Nat.card V := by
     rw [hw,hv,←pow_mul]
     exact Nat.pow_le_pow_right (Fact.out : p.Prime).pos
-      (by simpa only [Nat.mul_comm] using hd)
+      (by simpa only [Nat.mul_comm] using! hd)
   have hc : Nat.card V=(Nat.card F^m)^2 := by
     rw [Module.natCard_eq_pow_finrank (K := F) (V := V),hdim,←pow_mul]
     congr 1

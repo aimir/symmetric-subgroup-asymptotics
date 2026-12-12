@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSLTwoBruhat
-import SymmetricSubgroupAsymptotics.SylowActualNormalizerLift
-import SymmetricSubgroupAsymptotics.CFSGRankOneCosetAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSLTwoBruhat
+public import SymmetricSubgroupAsymptotics.SylowActualNormalizerLift
+public import SymmetricSubgroupAsymptotics.CFSGRankOneCosetAction
+
+@[expose] public section
 
 /-! The original triangular subgroup, Sylow normalizer and two-cell
 action of PSL2, using its actual quotient by the SL2 centre. All field
@@ -33,7 +37,6 @@ theorem center_le_borel : Subgroup.center (SL2 (F:=F))≤borel (F:=F) := by
   intro g hg
   have he := Matrix.SpecialLinearGroup.scalar_eq_self_of_mem_center hg (0 : Fin 2)
   have hh := congrArg (fun M : Matrix (Fin 2) (Fin 2) F => M 1 0) he
-  dsimp only at hh
   change g.val 1 0=0
   simpa [Matrix.scalar_apply] using hh.symm
 
@@ -110,7 +113,7 @@ theorem two_cells (g : PSL (F:=F)) :
       rw [←upperRoot_map_projection]
       exact ⟨u.val,u.property,rfl⟩
     refine Or.inr ⟨⟨projection b.val,⟨b.val,b.property,rfl⟩⟩,⟨projection u.val,hu⟩,?_⟩
-    simpa only [map_mul] using congrArg (projection (F:=F)) he
+    simpa only [map_mul,projectiveWeyl] using congrArg (projection (F:=F)) he
 
 abbrev Points := PSL (F:=F) ⧸ projectiveBorel (F:=F)
 

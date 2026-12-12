@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryTargetOrderMoments
-import SymmetricSubgroupAsymptotics.BinaryRankHotDefinition
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryTargetOrderMoments
+public import SymmetricSubgroupAsymptotics.BinaryRankHotDefinition
+
+@[expose] public section
 
 /-!
 # Tilted tails of the binary character rank
@@ -19,6 +23,7 @@ input is used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

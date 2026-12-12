@@ -3,6 +3,7 @@ import Mathlib.Tactic.FinCases
 
 /-! Literal14/F5 selected caches; digit bounds and both pack bindings are independently kernel checked. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix BigOperators

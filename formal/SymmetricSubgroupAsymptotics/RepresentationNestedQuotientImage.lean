@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.RepresentationSelfDualNestedQuotient
-import SymmetricSubgroupAsymptotics.RepresentationHeadExact
-import SymmetricSubgroupAsymptotics.RepresentationDualSubquotientGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.RepresentationSelfDualNestedQuotient
+public import SymmetricSubgroupAsymptotics.RepresentationHeadExact
+public import SymmetricSubgroupAsymptotics.RepresentationDualSubquotientGenerators
+
+@[expose] public section
 
 /-!
 # A nested quotient as the image of an intertwiner

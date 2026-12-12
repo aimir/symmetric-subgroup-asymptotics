@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalOppositeAlignment
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalMiddleParabolic
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveSylow
-import SymmetricSubgroupAsymptotics.CFSGCentralKernelPElements
-import SymmetricSubgroupAsymptotics.CFSGOppositeSylowOfAlignment
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalOppositeAlignment
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalMiddleParabolic
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveSylow
+public import SymmetricSubgroupAsymptotics.CFSGCentralKernelPElements
+public import SymmetricSubgroupAsymptotics.CFSGOppositeSylowOfAlignment
+
+@[expose] public section
 
 /-! Every automorphism of the SAME original Ree quotient can be adjusted
 by an inner automorphism to preserve the literal positive and negative
@@ -10,6 +14,7 @@ Sylow images. Mutual disjointness uses the proved central-kernel theorem,
 not two separate injectivity assertions. No automorphism lift or ordinary
 F4 simplicity is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPairAlignment
@@ -23,7 +28,7 @@ local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
 
 private instance fixedFinite (m : ℕ) : Finite (originalModelFixed m) :=
   Finite.of_injective (fixedAmbientHom m) (fixedAmbientHom_injective m)
-private instance originalFinite (m : ℕ) : Finite (CFSG.Models.ReeF4 m) :=
+instance originalFinite (m : ℕ) : Finite (CFSG.Models.ReeF4 m) :=
   Finite.of_surjective (derivedReeHom m) (derivedReeHom_surjective m)
 
 def originalOppositeSylow (m : ℕ) (hm : 0<m) : Sylow 2 (CFSG.Models.ReeF4 m) :=

@@ -6,6 +6,7 @@ permutations. Block equality is tested on the six original simple roots
 and transported to the literal integral lattice matrices. The only finite
 certificate is injectivity of these sixteen 6-by-6 matrices. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

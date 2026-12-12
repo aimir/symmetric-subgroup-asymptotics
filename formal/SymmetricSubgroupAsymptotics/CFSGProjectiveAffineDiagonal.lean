@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGProjectiveAffineFibres
-import SymmetricSubgroupAsymptotics.CFSGAffineCoordinateExtraction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveAffineFibres
+public import SymmetricSubgroupAsymptotics.CFSGAffineCoordinateExtraction
+
+@[expose] public section
 
 /-! The fixed projective frame forces the actual affine permutation to
 use one common coordinate permutation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical LinearAlgebra.Projectivization
@@ -82,7 +87,7 @@ theorem affinePermutation_diagonal
   have hh : OnLine (point (affinePermutation f hf (fun _ : n => a)))
       (point (affinePermutation f hf 0))
       (point (affinePermutation f hf (fun _ : n => (1:F)))) := by
-    simpa only [point_affinePermutation] using hline
+    simpa only [point_affinePermutation] using! hline
   rw [affinePermutation_zero,affinePermutation_one f hf b hs] at hh
   exact coordinate_eq_of_onLine _ hh i j
 

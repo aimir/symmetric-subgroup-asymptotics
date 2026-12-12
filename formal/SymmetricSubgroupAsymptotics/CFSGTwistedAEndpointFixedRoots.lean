@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAPairedFixedRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAPairedFixedRoots
+
+@[expose] public section
 
 /-! The endpoint pair is genuinely orthogonal for every literal A rank
 at least three. No rank-two adjacent pair is included. -/

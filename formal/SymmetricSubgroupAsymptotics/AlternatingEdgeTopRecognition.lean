@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.AlternatingEdgeOriginalProjectorHeads
 /-! Recognize an actual edge A4 image from containment and two original
 word witnesses. Only the fixed four-point permutation action is finite. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.AlternatingEdgeTopRecognition
 open AlternatingEdgeOriginalProjectorHeads (Top)

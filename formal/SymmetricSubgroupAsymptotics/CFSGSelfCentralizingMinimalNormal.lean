@@ -7,6 +7,9 @@ import Mathlib.GroupTheory.Commutator.Basic
 every nontrivial normal subgroup. If it is simple, the actual ambient
 quotient has order at most its outer automorphism group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical commutatorElement
 

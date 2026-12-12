@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.InvolutionBraidTrace
-import SymmetricSubgroupAsymptotics.CFSGYSectionEvenOrder
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.InvolutionBraidTrace
+public import SymmetricSubgroupAsymptotics.CFSGYSectionEvenOrder
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! A literal common E6 node labeling and its actual Y braid semantics.
 The proposed third A2 word is a definition only: its cube and its
 commutations must be supplied by checked braid traces, not root images. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGYE6SelectedWords
@@ -34,7 +39,7 @@ theorem adjacent_node (arms : Arms) (i j : Fin 6) :
 
 theorem generator_square (arms : Arms) (i : Fin 6) :
     generator arms i * generator arms i = 1 := by
-  simpa only [pow_two] using y_generator_sq arms (node arms i)
+  simpa only [pow_two] using! y_generator_sq arms (node arms i)
 
 theorem generator_commute (arms : Arms) (i j : Fin 6)
     (hij : adjacent i j = false) :
@@ -55,9 +60,9 @@ theorem generator_commute (arms : Arms) (i j : Fin 6)
     inv_eq_of_mul_eq_one_right (generator_square arms j)
   have ht : (generator arms i * generator arms j)⁻¹ =
       generator arms i * generator arms j :=
-    inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using hp)
+    inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using! hp)
   have he : generator arms j * generator arms i = generator arms i * generator arms j := by
-    simpa only [mul_inv_rev, hi, hj] using ht
+    simpa only [mul_inv_rev, hi, hj] using! ht
   exact he.symm
 
 theorem generator_braid (arms : Arms) (i j : Fin 6)
@@ -74,7 +79,7 @@ theorem generator_braid (arms : Arms) (i j : Fin 6)
   have hi : (a * b * a)⁻¹ = a * b * a := by
     simp only [mul_inv_rev, hai, hbi, mul_assoc]
   have hm : (a * b * a) * (b * a * b) = 1 := by
-    simpa only [pow_succ, pow_zero, mul_one, mul_assoc] using hc
+    simpa only [pow_succ, pow_zero, mul_one, mul_assoc] using! hc
   change a * b * a = b * a * b
   calc
     _ = (a * b * a)⁻¹ := hi.symm
@@ -122,7 +127,7 @@ def derivedWord (arms : Arms) (w : List (Fin 6)) (hlen : Even w.length) :
   obtain ⟨k, hk⟩ := hlen
   have hs : Abelianization.of (generator arms 0) ^ 2 = 1 := by
     have hg : generator arms 0 ^ 2 = 1 := by
-      simpa only [pow_two] using generator_square arms 0
+      simpa only [pow_two] using! generator_square arms 0
     rw [← map_pow, hg, map_one]
   rw [hk, ← two_mul, pow_mul, hs, one_pow]
 
@@ -135,13 +140,13 @@ theorem derivedA_cube (arms : Arms) : derivedA arms ^ 3 = 1 := by
   change eval arms wordA ^ 3 = 1
   have h := y_adjacent_product_cube arms (near arms 0 0) (near arms 0 1)
     (by simp [Adjacent, near])
-  simpa [eval, wordA, value, generator, node] using h
+  simpa [eval, wordA, value, generator, node] using! h
 
 theorem derivedB_cube (arms : Arms) : derivedB arms ^ 3 = 1 := by
   apply Subtype.ext
   change eval arms wordB ^ 3 = 1
   have h := y_adjacent_product_cube arms (near arms 1 0) (near arms 1 1)
     (by simp [Adjacent, near])
-  simpa [eval, wordB, value, generator, node] using h
+  simpa [eval, wordB, value, generator, node] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGYE6SelectedWords

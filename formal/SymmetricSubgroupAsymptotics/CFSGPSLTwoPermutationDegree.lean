@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSquareScalarPermutationDegree
-import SymmetricSubgroupAsymptotics.CFSGPSLTwoRootCoordinates
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSquareScalarPermutationDegree
+public import SymmetricSubgroupAsymptotics.CFSGPSLTwoRootCoordinates
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+
+@[expose] public section
 
 /-! The actual PSL2 torus identifies the square-scalar fixed counts in
 the original root action. Every proper coset action of simple PSL2
 therefore has degree at least half the original field cardinality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -28,7 +33,7 @@ theorem field_card_le_twice_of_root_movement [Finite X]
         (projectiveUpper (F:=F) (a : F)) (projectiveTorus (F:=F) c))
     rw [projective_torus_conjugation] at he
     simpa only [MulAction.fixedBy,MulAction.compHom_smul_def,
-      projectiveUpperHom_apply,mul_comm] using he.symm
+      projectiveUpperHom_apply,mul_comm] using! he.symm
   · exact hmove
 
 theorem field_card_le_twice_proper_index [IsSimpleGroup (PSL (F:=F))]

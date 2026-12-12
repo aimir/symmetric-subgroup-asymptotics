@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRankTwoSingularSpan
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitarySubspaceCompression
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRankTwoSingularSpan
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitarySubspaceCompression
+
+@[expose] public section
 
 /-! Literal singular vectors span every natural unitary space of
 positive rank. Even vector dimensions use their coordinate axes;
 odd dimensions use the checked three-space trace base and hyperbolic
 middle induction. The smallest fields are retained throughout. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators

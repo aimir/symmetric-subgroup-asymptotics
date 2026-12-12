@@ -1,6 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGExceptionalIntegralGram
-import SymmetricSubgroupAsymptotics.CFSGIntegralGramRootFiniteness
-import SymmetricSubgroupAsymptotics.CFSGNormTwoRootPairing
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalIntegralGram
+public import SymmetricSubgroupAsymptotics.CFSGIntegralGramRootFiniteness
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoRootPairing
+
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+@[expose] public section
 
 /-! Finite actual norm-two root types for the three pinned E Cartan matrices.
 Only fixed rectangular Gram identities are computed; no root enumeration occurs. -/
@@ -12,8 +17,8 @@ namespace SymmetricSubgroupAsymptotics.CFSGExceptionalNormTwoFinite
 open CFSGIntegerMatrixPairing CFSGNormTwoRootPairing
 open CFSGExceptionalIntegralGram CFSGExceptionalCartanPositiveDefinite
 
-private def sixToEight (i : Fin 6) : Fin 8 := ⟨i.val,by omega⟩
-private def sevenToEight (i : Fin 7) : Fin 8 := ⟨i.val,by omega⟩
+def sixToEight (i : Fin 6) : Fin 8 := ⟨i.val,by omega⟩
+def sevenToEight (i : Fin 7) : Fin 8 := ⟨i.val,by omega⟩
 
 def gramSix : Matrix (Fin 8) (Fin 6) ℤ := fun i j=>integerColumns i (sixToEight j)
 def gramSeven : Matrix (Fin 8) (Fin 7) ℤ := fun i j=>integerColumns i (sevenToEight j)
@@ -21,13 +26,13 @@ def gramSeven : Matrix (Fin 8) (Fin 7) ℤ := fun i j=>integerColumns i (sevenTo
 theorem gramSix_identity : gramSix.transpose*gramSix=(4:ℤ) • CartanMatrix.E₆ := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    norm_num [gramSix,sixToEight,integerColumns,integerRows,CartanMatrix.E₆,
+    norm_num [gramSix,sixToEight,integerColumns,integerRows,CartanMatrix.E₆,CartanMatrix.E,
       Matrix.mul_apply,Fin.sum_univ_succ]
 
 theorem gramSeven_identity : gramSeven.transpose*gramSeven=(4:ℤ) • CartanMatrix.E₇ := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    norm_num [gramSeven,sevenToEight,integerColumns,integerRows,CartanMatrix.E₇,
+    norm_num [gramSeven,sevenToEight,integerColumns,integerRows,CartanMatrix.E₇,CartanMatrix.E,
       Matrix.mul_apply,Fin.sum_univ_succ]
 
 instance rootsE6_finite : Finite (Roots CartanMatrix.E₆) :=

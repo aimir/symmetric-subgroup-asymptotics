@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.BinaryFourProjectiveSpread
 kernel elements. This strengthens cyclicity using the checked three
 literal scalar alternatives; it is not an order/census input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryFourProjectiveSpread
@@ -42,6 +43,6 @@ theorem action_kernel_card_le_three
     change kappa x=kappa y
     exact (hcode x).trans ((congrArg (fun j : Fin 3 => ![1,scalar,scalar^2] j) h).trans
       (hcode y).symm)
-  simpa only [Nat.card_fin] using Nat.card_le_card_of_injective code hinj
+  simpa only [Nat.card_fin] using! Nat.card_le_card_of_injective code hinj
 
 end SymmetricSubgroupAsymptotics.BinaryFourProjectiveSpread

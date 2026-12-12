@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.FiniteGroupBinaryOrderGenerators
-import SymmetricSubgroupAsymptotics.CoprimeNilpotentProductGenerators
-import Mathlib.Algebra.Group.Action.End
-import Mathlib.Data.Finite.Perm
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteGroupBinaryOrderGenerators
+public import SymmetricSubgroupAsymptotics.CoprimeNilpotentProductGenerators
+public import Mathlib.Algebra.Group.Action.End
+public import Mathlib.Data.Finite.Perm
+
+@[expose] public section
 
 /-! Strictly smaller-action induction for ordinary generators. The
 three-point full symmetric exception is retained in the sharp induction
 hypothesis and paid internally in the rounded consequence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PermutationOrdinarySmallerActions
 
@@ -37,7 +42,7 @@ private theorem faithful_card_le_factorial (H Y : Type) [Group H] [Finite H] [Fi
     [MulAction H Y] [FaithfulSMul H Y] : Nat.card H≤(Nat.card Y).factorial := by
   have h := Nat.card_le_card_of_injective (MulAction.toPermHom H Y)
     MulAction.toPerm_injective
-  simpa only [Nat.card_perm] using h
+  simpa only [Nat.card_perm] using! h
 
 /-- Rounded smaller-action generation includes the full S3. Its actual
 order six forces at most two ordinary generators. -/
@@ -46,7 +51,7 @@ theorem rounded_rank_of_smaller (n : ℕ) (hbelow : SmallerActionBound n)
     (hlt : Nat.card Y<n) : 2*MarkedC4.genRank H≤Nat.card Y+1 := by
   by_cases hthree:Nat.card Y=3
   · have hcard : Nat.card H≤6 := by
-      simpa only [hthree] using faithful_card_le_factorial H Y
+      simpa only [hthree] using! faithful_card_le_factorial H Y
     have hrank : MarkedC4.genRank H≤2 := by
       by_contra h
       have hh : 3≤MarkedC4.genRank H := by omega

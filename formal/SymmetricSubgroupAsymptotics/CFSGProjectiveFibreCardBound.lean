@@ -1,12 +1,17 @@
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.Module.Defs
-import Mathlib.Algebra.Field.Defs
+module
+
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.Module.Defs
+public import Mathlib.Algebra.Field.Defs
+
+@[expose] public section
 
 /-! A map whose fibres consist of proportional nonzero vectors has
 at most q elements per fibre. This coarse bound avoids choosing a
 projective normalization or assuming a projective counting formula. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGProjectiveFibreCardBound

@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.ActualBlockSemisimpleRoundingGap
 normal subgroup, quotient and original block action is retained, while the
 local numerical condition is weakened to the exact sufficient margin. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

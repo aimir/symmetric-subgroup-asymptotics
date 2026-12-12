@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleWeylCoordinateSteps
-import SymmetricSubgroupAsymptotics.CFSGFiniteActionPathCertificate
-import Mathlib.Data.List.OfFn
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleWeylCoordinateSteps
+public import SymmetricSubgroupAsymptotics.CFSGFiniteActionPathCertificate
+public import Mathlib.Data.List.OfFn
+
+@[expose] public section
 
 /-! The selected sparse certificates evaluate ONE column of two actual
 root products in the same folded F4 group. Other columns, and therefore
 whole-word equality, remain separate obligations. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix BigOperators
@@ -34,8 +39,8 @@ private theorem finite_action_path {G V : Type*} [Monoid G]
     have hz := hstep (0 : Fin (N+1))
     rw [Fin.castSucc_zero] at hz
     rw [hz]
-    simpa only [Fin.succ_last] using ih (fun i=>g i.succ) (fun i=>v i.succ)
-      (fun i=>by simpa only [Fin.castSucc_succ] using hstep i.succ)
+    simpa only [Fin.succ_last] using! ih (fun i=>g i.succ) (fun i=>v i.succ)
+      (fun i=>by simpa only [Fin.castSucc_succ] using! hstep i.succ)
 
 private theorem finite_action_fixed {G V : Type*} [Monoid G]
     (act : G→V→V) (hone : ∀x,act 1 x=x)
@@ -110,6 +115,7 @@ theorem leftWord_column_zero : matrixAction K (leftWord K)*ᵥ(Pi.single 0 (1:K)
     (fun n=>supportVector K (leftSupports n)) (Pi.single 0 1) hstart hfinal
     (fun i=>support_transition K _ _ (left_axes i) _ _ (left_column_transitions i))
 
+set_option maxRecDepth 2048 in
 theorem rightWord_column_zero : matrixAction K (rightWord K)*ᵥ(Pi.single 0 (1:K))=Pi.single 0 1 := by
   have hend : rightSupports (Fin.last 56)={0} := by
     change rightSupports (56 : Fin 57)={0}

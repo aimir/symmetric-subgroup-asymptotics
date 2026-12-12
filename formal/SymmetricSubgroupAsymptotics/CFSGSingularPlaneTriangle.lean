@@ -1,9 +1,14 @@
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+module
+
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+
+@[expose] public section
 
 /-! A triangle of singular planes has a common point unless their
 span is singular. The proof uses their actual submodule intersections,
 not an abstract polar-space or building theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSingularPlaneTriangle
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
@@ -43,10 +48,10 @@ theorem orthogonal_of_no_common_point (B : LinearMap.BilinForm K V)
     exact hn (he.ge.trans inf_le_right)
   have hNA : N⊓A=⊥ := by
     change (P⊓Q)⊓(P⊓R)=⊥
-    simpa only [N,inf_assoc,inf_left_comm,inf_left_idem] using hNZ
+    simpa only [N,inf_assoc,inf_left_comm,inf_left_idem] using! hNZ
   have hNC : N⊓C=⊥ := by
     change (P⊓Q)⊓(Q⊓R)=⊥
-    simpa only [N,inf_assoc,inf_left_comm,inf_left_idem] using hNZ
+    simpa only [N,inf_assoc,inf_left_comm,inf_left_idem] using! hNZ
   have heP : N⊔A=P := join_lines N A P hPQ hPR hP hNA inf_le_left inf_le_left
   have heQ : N⊔C=Q := join_lines N C Q hPQ hQR hQ hNC inf_le_right inf_le_left
   intro x hx y hy

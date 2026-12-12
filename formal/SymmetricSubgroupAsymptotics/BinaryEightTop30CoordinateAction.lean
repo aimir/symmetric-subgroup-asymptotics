@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryRegularEightNaturalRegistryCharts
 Only the already checked reversible spaces are reused; invariance is
 checked against this original top's own three generators. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryEightTop30CoordinateAction
 abbrev H := Subgroup.closure (Set.range BinaryMenuCayley8T30.generators)

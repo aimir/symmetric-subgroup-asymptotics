@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PrimeDerivedProperIntersection
-import Lean.Elab.Tactic.Omega
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeDerivedProperIntersection
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! A normal subgroup crossing the original derived subgroup determines
 a one-dimensional space of whole-group invariant derived characters
@@ -8,6 +12,7 @@ have zero common radical. No quotient-center or double-annihilator
 identification is used here. In characteristic two the nonzero original
 character itself is unique, not merely its scalar line. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -51,9 +56,10 @@ theorem derivedCharactersVanishingOn_eq_span_of_crossing
     derivedCharactersVanishingOn p (N ⊓ commutator G) =
       Submodule.span (ZMod p) {χ} := by
   symm
-  apply Submodule.eq_of_le_of_finrank_eq
+  apply Submodule.eq_of_le_of_finrank_eq (K := ZMod p)
+    (V := primeRelativeCharacters p (commutator G))
     ((Submodule.span_singleton_le_iff_mem χ _).mpr hχ)
-  rw [finrank_span_singleton hχ0,
+  rw [finrank_span_singleton (K := ZMod p) (V := primeRelativeCharacters p (commutator G)) hχ0,
     derivedCharactersVanishingOn_finrank_eq_one_of_crossing p hker hG hpair N hnotND hnotDN]
 
 /-- The spanning character is an actual invariant character on G',

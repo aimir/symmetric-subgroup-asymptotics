@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.SubgroupProductClassBound
-import Mathlib.GroupTheory.PGroup
+module
+
+public import SymmetricSubgroupAsymptotics.SubgroupProductClassBound
+public import Mathlib.GroupTheory.PGroup
+
+@[expose] public section
 
 /-! A p-group specialization of the correlated-product class bound.
 Only actual p-subgroups of the original ambient coordinates need class
@@ -9,6 +13,7 @@ a p-group. The ambient coordinate groups themselves need not be p-groups.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

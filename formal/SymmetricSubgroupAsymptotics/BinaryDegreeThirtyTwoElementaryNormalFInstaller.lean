@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.DerivedThirtyTwoNormalFBound
 capacities on the same original derived chart. The exposed capacities are
 intermediate finite obligations, not replacement literature assumptions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -44,7 +47,7 @@ theorem elementary_rank_ten_packet_of_hyperplane_capacities
     have hc := Nat.card_le_card_of_injective
       (fun z : Subgroup.center U => (z : U) • F.frame (0,0))
       (transitive_center_evaluation_injective (F.frame (0,0)))
-    have hdegree : Nat.card X=32 := by simpa only [Nat.card_fin] using F.card_points
+    have hdegree : Nat.card X=32 := by simpa only [Nat.card_fin] using! F.card_points
     exact hc.trans_eq hdegree
   apply derived_thirty_two_normalF_packet hderived hsourceCenter ?_ N hnonab
   intro L _ _hLzero hLproper

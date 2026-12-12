@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4SingleMarkError
 /-! A proved all-physical-degree monotone negligible error for the actual
 bounded binary moment. This is ready for the physical odd convolution. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualBoundedBinaryError
 open RDTOriginalWordStructure RDTNormalFInterface

@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.CubicAllNormalB6Envelope
 /-! The actual repeated-head fiber-product kernel in simultaneous vector
 coordinates. This supplies the all-normal source, without listing normals. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics

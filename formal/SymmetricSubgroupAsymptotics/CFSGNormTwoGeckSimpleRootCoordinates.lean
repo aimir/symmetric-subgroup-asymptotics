@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPrimitiveRootEntry
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLatticeDegree
-import Mathlib.Tactic.Abel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPrimitiveRootEntry
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLatticeDegree
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! Literal coordinate functionals separate the original simple Geck
 root operators over EVERY coefficient field. This supplies genuine
@@ -60,7 +64,6 @@ theorem simple_coefficients_unique (K : Type) [Field K] (c d : Fin r→K)
   funext i
   have hh := congrArg (fun M : Matrix (b.support⊕Roots A) (b.support⊕Roots A) K=>
     M (Sum.inl (s i)) (Sum.inr (negativeIndex A hs hp (s i)))) h
-  dsimp only at hh
   rw [simple_sum_coordinate,simple_sum_coordinate] at hh
   exact hh
 

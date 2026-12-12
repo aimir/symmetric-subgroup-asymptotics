@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGMatrixFlagNormalizer
-import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentEntryTests
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMatrixFlagNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentEntryTests
+
+@[expose] public section
 
 /-! The actual C-unipotent normalizer preserves the same isotropic
 complete flag. All entry tests are supplied by literal root words. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent
 open CFSGSymplecticSerreMatrices

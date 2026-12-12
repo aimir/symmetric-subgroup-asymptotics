@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.CFSGPrimeOrdinaryFactorProfile
 integer exponential comparisons and statements about the SAME faithful
 permutation action; no odd-order classification theorem is involved. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOddPermutationDensity
@@ -21,7 +24,7 @@ private theorem square_le_three_pow {p : ℕ} (hp : 3 ≤ p) : p^2 ≤ 3^(p-1) :
         _ = 3^(k+1+2) := by rw [show k+1+2=(k+2)+1 by omega,pow_succ];ring
   obtain ⟨k,hk⟩ := Nat.exists_eq_add_of_le hp
   rw [hk]
-  simpa only [show 3+k-1=k+2 by omega,show 3+k=k+3 by omega] using haux k
+  simpa only [show 3+k-1=k+2 by omega,show 3+k=k+3 by omega] using! haux k
 
 /-- sqrt(3) is an order-per-point ceiling for every odd prime group. -/
 theorem prime_order_density_le {p : ℕ} (hp : 3 ≤ p) :

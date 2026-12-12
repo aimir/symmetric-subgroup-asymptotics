@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.GeneralThreeTwoSubgroupCoverage
-import SymmetricSubgroupAsymptotics.FiniteSubgroupAdjunctionTransport
+module
+
+public import SymmetricSubgroupAsymptotics.GeneralThreeTwoSubgroupCoverage
+public import SymmetricSubgroupAsymptotics.FiniteSubgroupAdjunctionTransport
+
+@[expose] public section
 
 /-! Exact coverage of actual GL(3,2) subgroups, retaining the literal image
 of every certified row under the actual matrix equivalence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 

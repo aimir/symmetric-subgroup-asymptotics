@@ -5,6 +5,7 @@ import Mathlib.Data.Finite.Sigma
 weighted-block code. The mass cap is retained in the index subtype;
 no bound on unselected members of the original family is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators

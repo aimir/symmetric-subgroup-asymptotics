@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperMiddleArrays
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperMiddleArrays
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
+
+@[expose] public section
 
 /-! Complete adjacent nonvanishing for an actual three-block upper
 array. The proof keeps the same coordinates and the actual middle

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticStabilizerCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryGeneration
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticStabilizerCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryGeneration
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.Logic.Equiv.Fin.Basic
+
+@[expose] public section
 
 /-! The rank-one symplectic base case is ordinary two-coordinate
 Gaussian elimination. Both elementary matrices are literal original

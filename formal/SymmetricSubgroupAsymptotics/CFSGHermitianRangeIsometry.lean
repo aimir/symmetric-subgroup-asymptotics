@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalExchange
-import Mathlib.Algebra.Module.Submodule.Equiv
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalExchange
+public import Mathlib.Algebra.Module.Submodule.Equiv
+
+@[expose] public section
 
 /-! Transport an actual pairing-preserving map to the literal range of
 an injective source embedding. This keeps the partial isometry concrete
 when the source is presented as a product of opposed spaces. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -30,7 +35,7 @@ theorem onRange_pair (sigma : K ≃+* K) (H : Matrix I I K)
       hermitianPair sigma H x.val y.val := by
   obtain ⟨u,rfl⟩ := (LinearEquiv.ofInjective a ha).surjective x
   obtain ⟨v,rfl⟩ := (LinearEquiv.ofInjective a ha).surjective y
-  simpa only [onRange_apply,LinearEquiv.ofInjective_apply] using hpair u v
+  simpa only [onRange_apply,LinearEquiv.ofInjective_apply] using! hpair u v
 
 theorem range_nondegenerate (sigma : K ≃+* K) (H : Matrix I I K)
     (a : U →ₗ[K] (I → K))

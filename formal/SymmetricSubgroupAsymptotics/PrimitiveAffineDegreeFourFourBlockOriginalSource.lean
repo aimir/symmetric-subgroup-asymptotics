@@ -13,6 +13,7 @@ the composite epimorphism records its preimage in the literal row.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -34,7 +35,7 @@ noncomputable def degreeFourFourBlockSource_of_retainedSocles
     PreE7RankTailSourceOrYonedaTopData w U := by
   apply degreeFourCharacterIntervalSource block P hZmud lit .acomp
     (fun N hN => ?_) hr (by omega) (by omega)
-  simpa [hs, degreeFourSocleSlots] using hgen N hN
+  simpa [hs, degreeFourSocleSlots] using! hgen N hN
 
 /-- Transport each actual original quotient through an exact literal
 group chart. No arbitrary subgroup of an overgroup is used. -/

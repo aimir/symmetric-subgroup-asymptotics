@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveSpace
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailLinearExtension
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularComponents
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveSpace
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailLinearExtension
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularComponents
+
+@[expose] public section
 
 /-! Literal one-pair-crossed maximal singular spaces. Their dimensions,
 quadratic zero, and distance ONE from the original positive space are

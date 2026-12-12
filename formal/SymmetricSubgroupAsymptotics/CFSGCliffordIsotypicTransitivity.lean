@@ -4,6 +4,8 @@ import SymmetricSubgroupAsymptotics.CFSGCliffordIsotypicPermutation
 The components and their permutation are those of the original restriction. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra
 
@@ -29,12 +31,12 @@ theorem exists_component_transport (C D : Components rho H) :
     apply (Subrepresentation.irreducible_iff_isAtom U).mpr
     apply (e.isAtom_iff U).mp
     change IsAtom (e (e.symm S))
-    simpa only [e.apply_symm_apply] using isSimpleModule_iff_isAtom.mp hs
+    simpa only [e.apply_symm_apply] using! isSimpleModule_iff_isAtom.mp hs
   have hW : Representation.IsIrreducible W.toRepresentation := by
     apply (Subrepresentation.irreducible_iff_isAtom W).mpr
     apply (e.isAtom_iff W).mp
     change IsAtom (e (e.symm T))
-    simpa only [e.apply_symm_apply] using isSimpleModule_iff_isAtom.mp ht
+    simpa only [e.apply_symm_apply] using! isSimpleModule_iff_isAtom.mp ht
   obtain ⟨g, ⟨f⟩⟩ :=
     CliffordRawRestriction.proved.conjugateTypes rho hrho H U W hU hW
   let f' : Theory.Representation.conjugateRep (G := G) (H := H)

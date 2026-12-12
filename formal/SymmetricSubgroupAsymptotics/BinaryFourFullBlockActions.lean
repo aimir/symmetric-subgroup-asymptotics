@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.BinaryFourFullBlockCoordinates
 The complement is the already checked Klein-by-three model. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

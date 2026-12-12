@@ -11,6 +11,7 @@ in the common signed affine group.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -42,7 +43,7 @@ theorem projection_idempotent (r : Fin 8) :
   fin_cases r <;> revert i c j <;> decide +kernel
 
 def Core (r : Fin 8) : Submodule Scalar Vector where
-  carrier := fun v => projection r v = v
+  carrier := {v | projection r v = v}
   zero_mem' := map_zero _
   add_mem' := by
     intro v w hv hw
@@ -81,7 +82,7 @@ theorem core_card_lower (r : Fin 8) : 9 ≤ Nat.card (Multiplicative (Core r)) :
     rw [Nat.card_eq_fintype_card]
     decide +kernel
   rw [hc] at h
-  simpa only [Nat.card_congr Multiplicative.toAdd] using h
+  simpa only [Nat.card_congr Multiplicative.toAdd] using! h
 
 theorem core_exponent_three (r : Fin 8) (v : Multiplicative (Core r)) :
     v ^ (3 : ℕ) = 1 := by
@@ -103,7 +104,7 @@ theorem core_preserved (r : Fin 8) (q : Complement r) (v : Vector)
     (invariant_matrix r q.val q.property)
   change projection r v = v at hv
   change projection r (linear (toSigned q.val) v) = linear (toSigned q.val) v
-  simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe, hv] using h
+  simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe, hv] using! h
 
 def coreLinear (r : Fin 8) (q : Complement r) : Core r ≃ₗ[Scalar] Core r where
   toFun v := ⟨linear (toSigned q.val) v.val, core_preserved r q v.val v.property⟩

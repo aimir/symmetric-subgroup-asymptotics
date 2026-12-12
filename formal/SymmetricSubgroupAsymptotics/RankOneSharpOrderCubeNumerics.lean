@@ -7,6 +7,7 @@ import Lean.Elab.Tactic.Omega
 one ratio comparison. The PSL2 component cube uses degree twelve and
 starts at the actual half-field index 32. No field menu is enumerated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.RankOneSharpOrderCubeNumerics
 
 theorem polynomial_step (b d m₀ m : ℕ) (hm₀ : 0<m₀) (hm : m₀≤m)

@@ -20,6 +20,8 @@ The exceptional alternative is an actual group equivalence to the same
 faithful eight-point Heisenberg action. No catalogue input is assumed. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

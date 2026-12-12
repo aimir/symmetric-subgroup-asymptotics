@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.DerivedQuotientSubgroupBound
 quotient's normal-F packet. Large axes with nonzero top image use the
 actual small quotient, rather than an unrelated centre estimate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -74,7 +77,7 @@ theorem heisenberg_normalF_of_axis_envelopes
       have hd2 : Nat.card (commutator (U ⧸ N)) ≤ 2 := by
         apply quotient_derived_card_le_of_subgroup N (F.coordinateSubgroup R) hRleN hRD
         rw [hRcard, hD]
-        simpa only [Nat.mul_comm] using hDsmall
+        simpa only [Nat.mul_comm] using! hDsmall
       exact RDTNormalFSmallSixteenOrder.top_packet_of_card_bounds (hd2.trans (by decide)) hz16
     · have hc : Nat.card (Subgroup.center (U ⧸ N)) ≤ 2 ^ zn := by
         apply F.center_card_le_of_joint_axis N zn

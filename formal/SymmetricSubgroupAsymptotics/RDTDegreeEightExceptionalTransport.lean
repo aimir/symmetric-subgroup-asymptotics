@@ -13,6 +13,9 @@ No classification or numerical bound is assumed by these transport lemmas.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.RDTDegreeEightExceptionalTransport
@@ -26,7 +29,7 @@ theorem normalGen_map_equiv [Finite G] [Finite H]
     (e : G ≃* H) (N : Subgroup G) [N.Normal] :
     normalGen (N.map e.toMonoidHom) = normalGen N := by
   exact MarkedC4.ActualMarkZeroNormalRank.normalGen_map_eq
-    e.toMonoidHom e.surjective N (fun x _ hx => e.injective (by simpa using hx))
+    e.toMonoidHom e.surjective N (fun x _ hx => e.injective (by simpa using! hx))
 
 theorem hasExcess_of_equiv [Finite G] [Finite H]
     (e : G ≃* H) {n i : ℕ} (h : HasExcess G n i) : HasExcess H n i := by
@@ -53,7 +56,7 @@ def centerEquiv (e : G ≃* H) : Subgroup.center G ≃* Subgroup.center H where
     rw [Subgroup.mem_center_iff]
     intro g
     apply e.injective
-    simpa only [map_mul, e.apply_symm_apply] using
+    simpa only [map_mul, e.apply_symm_apply] using!
       Subgroup.mem_center_iff.mp h.property (e g)⟩
   left_inv g := Subtype.ext (e.symm_apply_apply g)
   right_inv h := Subtype.ext (e.apply_symm_apply h)
@@ -83,11 +86,11 @@ theorem subgroup_eq_bot_or_prime_subgroup
   rcases (N.subgroupOf D).eq_bot_or_eq_top_of_prime_card with h | h
   · left
     have hm := congrArg (fun K : Subgroup D => K.map D.subtype) h
-    simpa only [Subgroup.map_subgroupOf_eq_of_le hND, Subgroup.map_bot] using hm
+    simpa only [Subgroup.map_subgroupOf_eq_of_le hND, Subgroup.map_bot] using! hm
   · right
     have hm := congrArg (fun K : Subgroup D => K.map D.subtype) h
     simpa only [Subgroup.map_subgroupOf_eq_of_le hND,
-      ← MonoidHom.range_eq_map, D.range_subtype] using hm
+      ← MonoidHom.range_eq_map, D.range_subtype] using! hm
 
 /-- The extraspecial quotient implication uses the literal derived
 subgroup and centre, rather than a classification label or quotient census. -/
@@ -136,7 +139,7 @@ theorem quotient_packet_of_equiv [Finite G] [Finite H]
     apply hnonab
     intro x y
     apply q.injective
-    simpa only [map_mul] using h (q x) (q y)
+    simpa only [map_mul] using! h (q x) (q y)
   have hM : M = ⊥ := normal_eq_bot_of_nonabelian_quotient hderived
     (hcard ▸ Nat.prime_two) M hMnonab
   have hN : N = ⊥ := by
@@ -144,7 +147,7 @@ theorem quotient_packet_of_equiv [Finite G] [Finite H]
     intro x hx
     have he : e x ∈ M := ⟨x, hx, rfl⟩
     rw [hM, Subgroup.mem_bot] at he
-    exact e.injective (by simpa using he)
+    exact e.injective (by simpa using! he)
   subst N
   let eq : (G ⧸ (⊥ : Subgroup G)) ≃* H := (QuotientGroup.quotientBot).trans e
   have hc : centralLog (⊤ : Subgroup H) = 1 := by

@@ -7,6 +7,9 @@ proper-normal rank gap in EVERY excess-one degree. Hence the full original
 abelianization is elementary, and a SAME rank-preserving denominator is
 derived, without computational abelianization tests in degree16 or32. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
@@ -56,6 +59,6 @@ theorem binary_excess_one_rank_preserving_denominator_le_commutator
   have hk := pGroup_kernel_le_commutator_of_rank_preserving_abelianization_exponent
     2 hG (QuotientGroup.mk' N) (QuotientGroup.mk'_surjective N)
     (binary_excess_one_abelianization_exponent n G hn hG htrans hexcess) hrank
-  simpa only [QuotientGroup.ker_mk'] using hk
+  simpa only [QuotientGroup.ker_mk'] using! hk
 
 end SymmetricSubgroupAsymptotics

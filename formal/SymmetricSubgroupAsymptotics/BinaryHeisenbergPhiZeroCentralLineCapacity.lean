@@ -9,6 +9,9 @@ import Mathlib.Data.Fintype.Pi
 Only seven retained scalar constraints and sixteen point words are checked;
 there is no enumeration of the256-element inner group or outer lifts. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxHeartbeats 2000000
 noncomputable section
@@ -84,7 +87,7 @@ theorem allowed_card_le : Nat.card {i : Fin 4 // ∀ j : Fin 10,
     (fun _ : {i : Fin 4 // ∀ j : Fin 10,
       candidateAction i (K.inclusion (Pi.single j 1))-K.inclusion (Pi.single j 1)∈line.space} => (() : Unit))
     (fun a b _ => Subsingleton.elim a b)
-  simpa only [Nat.card_unique] using hc
+  simpa only [Nat.card_unique] using! hc
 private def words : Fin 16 → List (Fin 6) := ![[],[4,2],[2],[4,3],[3],[5,3,2],[3,2],[2,4,2],[0],[4,2,0],[2,0],[4,3,0],[3,0],[5,3,2,0],[3,2,0],[2,4,2,0]]
 private theorem word_points : ∀ x : Fin 16,pointWordPermutation generators (words x) 0=x := by decide +kernel
 private theorem candidate_test : ∀ y : Fin 16,

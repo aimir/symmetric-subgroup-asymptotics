@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalPositiveRootFamily
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSimpleLeadingImages
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalRootRecognition
-import SymmetricSubgroupAsymptotics.CFSGCommutativeConjugateImage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalPositiveRootFamily
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSimpleLeadingImages
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalRootRecognition
+public import SymmetricSubgroupAsymptotics.CFSGCommutativeConjugateImage
+
+@[expose] public section
 
 /-! Intrinsic recognition of the literal simple coordinate axes in the
 ORIGINAL group's positive abelianization. They are precisely the nonzero
@@ -57,7 +61,7 @@ theorem intrinsicLeadingAxes_eq_axes
       (originalConjugateRootLine A hd hs hp ho K i θ g) hkU hg u he.symm
     have hm := congrArg (fun S : Subgroup (originalPositive A hd hs hp ho K i)=>
       S.map (originalLeadingHom A hd hs hp ho K p i)) hr
-    dsimp only at hm
+    dsimp (config := { failIfUnchanged := false }) only at hm
     rw [conjugate_map_eq] at hm
     have hsame : L=((originalFullRootLine A hd hs hp ho K i k).subgroupOf
         (originalPositive A hd hs hp ho K i)).map (originalLeadingHom A hd hs hp ho K p i) :=

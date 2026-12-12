@@ -6,6 +6,7 @@ proper subgroup of the original simple unitary model. The SAME pulled
 back middle-extension stabilizer gives the coupled lower bound. The
 middle special-unitary vector dimension is at least three. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -49,7 +50,7 @@ private theorem higherCoupledIndex_of_central_survival
   obtain ⟨x, hx⟩ := CFSGConjugateSubgroupDegree.exists_moved_coset_of_ne_one H hH _ ha
   letI : MulAction (higherUnitaryPointParabolic q s) (G ⧸ H) := MulAction.compHom _ F
   have hb := higherUnitary_coupled_degree_of_central_motion q s x a hx
-  simpa only [Subgroup.index_eq_card] using hb
+  simpa only [Subgroup.index_eq_card] using! hb
 
 theorem twistedA_shifted_higher_coupled_proper_index (q : CFSG.PrimePower) (s : ℕ)
     [IsSimpleGroup (CFSG.Models.TwistedA (s + 4) q)]
@@ -75,6 +76,6 @@ theorem twistedA_higher_coupled_proper_index (r : ℕ) (hr : 4 ≤ r) (q : CFSG.
   obtain ⟨s, hs⟩ : ∃ s : ℕ, r = s + 4 := ⟨r - 4, by omega⟩
   subst r
   have he : 2 * (s + 4) - 5 = 2 * s + 3 := by omega
-  simpa only [he, mul_assoc] using twistedA_shifted_higher_coupled_proper_index q s H hH
+  simpa only [he, mul_assoc] using! twistedA_shifted_higher_coupled_proper_index q s H hH
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

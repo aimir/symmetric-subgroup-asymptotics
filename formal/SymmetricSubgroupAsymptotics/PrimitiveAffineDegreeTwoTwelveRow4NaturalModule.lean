@@ -8,6 +8,7 @@ three polynomial generators bound every invariant subspace by the PID
 theorem, with a literal basis check on the original twelve points. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

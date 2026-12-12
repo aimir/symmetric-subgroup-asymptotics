@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortCentralizerCardinality
-import SymmetricSubgroupAsymptotics.CFSGTrialityRelativeWordLanguage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortCentralizerCardinality
+public import SymmetricSubgroupAsymptotics.CFSGTrialityRelativeWordLanguage
+
+@[expose] public section
 
 /-! The actual fixed positive subgroup as a subgroup of raw Geck units,
 with a typed membership criterion and relative-Weyl conjugation closure.

@@ -12,6 +12,7 @@ order at least eight.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -93,7 +94,7 @@ theorem degreeThreeFourBlockTwoSign_exists_pairKernel_conjugate_ne
   have htwo' : Nat.card (BinaryPairFrame.FourCoordinateSign F) = 2 := by
     simpa only [degreeThreeFourBlockSignedIsotypeProfile,
       BinaryPairFrame.fourCoordinateSignedIsotypeProfile,
-      DegreeThreeFourBlockSignedIsotypeProfile.isotypeCount, C, F] using htwo
+      DegreeThreeFourBlockSignedIsotypeProfile.isotypeCount, C, F] using! htwo
   let i₀ := BinaryPairFrame.twoSignCoordinate F htwo' 0
   let i₁ := BinaryPairFrame.twoSignCoordinate F htwo' 1
   let target : Multiplicative (ZMod 2) × Multiplicative (ZMod 2) :=
@@ -160,7 +161,7 @@ theorem degreeThreeFourBlockTwoSignSection_exists_top_outside_pairKernel
       (k : C.action) * (k₀ : C.action) =
         (k₀ : C.action) * (k : C.action) := by
     have := congrArg (fun z : F.top.ker => (z : C.action)) hcomm
-    simpa using this
+    simpa using! this
   have hconjMap :
       degreeThreeFourBlockTwoSignSectionPairKernelTopHom
           block P hr hs hcomponent N (MulAut.conjNormal u k₀) =

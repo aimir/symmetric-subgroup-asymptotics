@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.TernaryRelaxedHighActionDegrees
 /-! Actual-consumer adapter without the composition catalogue. The original
 physical families, rank caps, normal axes and numerical kernels are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -99,7 +100,7 @@ theorem repeatedC3Tail_local_threeTwentieths_without_catalogue
           hChief hgen hindex published8 h18 (X := q.orbit) N
         have ht3 : Module.finrank (ZMod 3) (primeRelativeCharacters 3 N) ≤ 1 := by
           simpa only [h3, ternaryRelaxedStabilityBound,
-            if_neg (by decide : (3 : ℕ) ≠ 10), ternaryStabilityBound_three] using ht
+            if_neg (by decide : (3 : ℕ) ≠ 10), ternaryStabilityBound_three] using! ht
         omega)
     have hp' := hp.map (orbitEquiv G q).permCongrHom.toMonoidHom
     change IsPGroup 3

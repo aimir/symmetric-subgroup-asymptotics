@@ -13,6 +13,7 @@ The affine-model range and irreducibility bindings remain separate work.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

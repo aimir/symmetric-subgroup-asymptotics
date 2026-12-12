@@ -7,6 +7,7 @@ Their actual conjugation normalizes the embedded Heisenberg group in
 odd characteristic. The quotient coordinates transform by inverse
 transpose, and the raw long-root entry is unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -42,7 +43,7 @@ theorem tailMatrix_preserves_pairing (A : SL2 (F := K)) :
     PreservesPairing 2 (tailMatrix K A) := by
   intro v w
   have hd : A.val 0 0 * A.val 1 1 - A.val 0 1 * A.val 1 0 = 1 := by
-    simpa only [Matrix.det_fin_two] using A.property
+    simpa only [Matrix.det_fin_two] using! A.property
   calc
     CFSGSymplecticTransvectionGeometry.pairing 2 (tailMatrix K A *ᵥ v) (tailMatrix K A *ᵥ w) =
         (v (Sum.inl 0) * w (Sum.inr 0) - v (Sum.inr 0) * w (Sum.inl 0)) +
@@ -77,7 +78,7 @@ theorem tailMatrix_intertwine (hTwo : (2 : K) ≠ 0)
   let x := A.val 1 1 * g.a 0 - A.val 1 0 * g.b 0
   let y := A.val 0 0 * g.b 0 - A.val 0 1 * g.a 0
   have hd : A.val 0 0 * A.val 1 1 - A.val 0 1 * A.val 1 0 = 1 := by
-    simpa only [Matrix.det_fin_two] using A.property
+    simpa only [Matrix.det_fin_two] using! A.property
   have hx : x * A.val 0 0 + y * A.val 1 0 = g.a 0 := by
     calc
       _ = (A.val 0 0 * A.val 1 1 - A.val 0 1 * A.val 1 0) * g.a 0 := by dsimp [x, y]; ring
@@ -121,6 +122,6 @@ theorem tailHom_range_normalizes (hTwo : (2 : K) ≠ 0) :
   · exact hforward A g
   · intro hg
     have hh := hforward A⁻¹ _ hg
-    simpa only [map_inv, inv_inv, mul_assoc, inv_mul_cancel_left, inv_mul_cancel, mul_one] using hh
+    simpa only [map_inv, inv_inv, mul_assoc, inv_mul_cancel_left, inv_mul_cancel, mul_one] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticHeisenbergTail

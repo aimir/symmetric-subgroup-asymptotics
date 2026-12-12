@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSectionRootParameters
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWeylAction
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCanonicalSimpleRootLine
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSectionRootParameters
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWeylAction
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCanonicalSimpleRootLine
+
+@[expose] public section
 
 /-! Arbitrary elements of a literal positive-simple Weyl-word root line
 have parameters in that SAME word chart. Root-line equality absorbs the
 integral selected-root sign, so no sign-one convention is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

@@ -28,6 +28,7 @@ its conclusion as an input does not formalize those computations or
 their completeness. This module consolidates logical dependencies only.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

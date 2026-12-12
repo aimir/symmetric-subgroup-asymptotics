@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4PointTypeOrthogonality
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPlaneActionFaithful
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4PointTypeOrthogonality
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPlaneActionFaithful
+
+@[expose] public section
 
 /-! Incidence recovers each original plane from its singular points.
 Consequently the constructed point action of the actual index-three
 subgroup is faithful whenever the original projective model is simple. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

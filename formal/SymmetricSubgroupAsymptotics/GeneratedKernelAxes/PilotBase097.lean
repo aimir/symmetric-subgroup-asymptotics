@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.BinaryCoordinateRegistry
-import SymmetricSubgroupAsymptotics.BinaryFiniteCoordinateAction
-import SymmetricSubgroupAsymptotics.BinaryNormalGeneratorChecks
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.Pilot056
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCoordinateRegistry
+public import SymmetricSubgroupAsymptotics.BinaryFiniteCoordinateAction
+public import SymmetricSubgroupAsymptotics.BinaryNormalGeneratorChecks
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.Pilot056
+
+@[expose] public section
 
 /-! Complete invariant axes for one literal correlated flip module.
 Reversible charts, actual generator stability and sparse orbit joins are
 kernel checked. No normal-lift enumeration is a proof premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 set_option linter.unusedVariables false

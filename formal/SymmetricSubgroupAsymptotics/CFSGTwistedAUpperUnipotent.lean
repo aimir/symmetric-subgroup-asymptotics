@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAIntervalFixedCorrespondence
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalSL
-import SymmetricSubgroupAsymptotics.CFSGUpperUnitriangularPGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAIntervalFixedCorrespondence
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalSL
+public import SymmetricSubgroupAsymptotics.CFSGUpperUnitriangularPGroup
+
+@[expose] public section
 
 /-! A literal upper-unitriangular defining-characteristic subgroup in the
 SAME original twisted-A fixed source, all ranks and all prime powers.

@@ -52,7 +52,7 @@ theorem orderThree_subgroup_fin_three_eq_ternaryNaturalC3
     rcases Int.units_eq_one_or (Equiv.Perm.sign g) with hsign | hsign
     · exact hsign
     · rw [hsign] at hsignpow
-      norm_num at hsignpow
+      exact absurd hsignpow (by decide)
   apply Subgroup.eq_of_le_of_card_ge hle
   rw [nat_card_alternatingGroup, hT]
   norm_num [Nat.card_eq_fintype_card]
@@ -196,7 +196,7 @@ private theorem ternaryThree_subrepresentation_cyclic
               exact orbitLinearSum_mem M x.1 x.2 c))
         refine ⟨fun _ ↦ 0, ?_⟩
         apply Subtype.ext
-        simpa only [zero_smul, Finset.sum_const_zero] using hx.symm
+        simpa only [zero_smul, Finset.sum_const_zero] using! hx.symm
 
 /-- Generator-strength form of the preceding fixed regular-module
 calculation. -/
@@ -230,7 +230,7 @@ theorem naturalC3Ternary_uniformSubrepresentationGeneratorBound_one :
     simp only [Representation.asModuleEquiv_map_smul,
       Representation.asAlgebraHom_single,
       LinearEquiv.apply_symm_apply, generator]
-    simpa only [LinearMap.smul_apply] using hc
+    simpa only [LinearMap.smul_apply] using! hc
   rw [heq] at hsum
   exact hsum
 

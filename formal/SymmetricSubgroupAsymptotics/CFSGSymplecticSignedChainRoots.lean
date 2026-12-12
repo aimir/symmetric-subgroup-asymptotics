@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCoxeterSingleAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCoxeterSingleAction
+
+@[expose] public section
 
 /-! Signed same-side chain-root matrices. On the positive side these
 are the original negative simple roots; on the negative side they are

@@ -1,8 +1,12 @@
-import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Tactic.NoncommRing
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Algebra.Algebra.Basic
+public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.Tactic.NoncommRing
+public import Mathlib.Tactic.Module
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! A rational cubic-nilpotent exponential acts linearly on an actual
 adjoint string of length two. This is a coefficient calculation, not a

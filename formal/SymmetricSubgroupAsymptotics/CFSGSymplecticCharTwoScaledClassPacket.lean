@@ -13,6 +13,7 @@ head. Higher Siegel and binary point stabilizers give the SAME point
 quantity. The checked binary rank-four class code fills its head.
 No original-C simplicity is needed when this is applied to actual B. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticCharTwoScaledClassPacket
@@ -82,11 +83,11 @@ theorem elementary_scaled_class_cube_le_proper_index
       (QuotientGroup.mk'_surjective _)
   have horder : Nat.card (elementaryProjective q.Field (s+3)) ≤
       q.order^(2*(s+3)^2+(s+3)) := hquot.trans (by
-    simpa only [q.card_field] using
+    simpa only [q.card_field] using!
       CFSGSymplecticSharpOrderUpper.elementary_card_le_quadratic_power q.Field (s+3))
   have hout : Nat.card (Outer (elementaryProjective q.Field (s+3))) ≤ 3*q.exponent := by
     simpa only [Nat.add_assoc,Nat.reduceAdd,
-      CFSGFiniteFieldAutomorphisms.primePower_card_ringAut q] using
+      CFSGFiniteFieldAutomorphisms.primePower_card_ringAut q] using!
       CFSGSymplecticPointRootLabels.binary_outer_card_le
         (K := q.Field) (s+2) (by omega)
   have hf : q.exponent ≤ q.order := q.exponent.lt_two_pow_self.le.trans
@@ -104,7 +105,7 @@ theorem elementary_scaled_class_cube_le_proper_index
       have hb := CFSGSymplecticBinaryHigherSiegelIndex.projective_two_frame_le_two_mul_proper_index
         q.Field (s+2) (by omega) K hK
       simpa only [q.card_field,show s+3-2=s+1 by omega,show s+2-1=s+1 by omega,
-        Nat.add_assoc,Nat.reduceAdd] using hb
+        Nat.add_assoc,Nat.reduceAdd] using! hb
     · have hq2 : q.order=2 := by omega
       have hb := CFSGSymplecticBinaryPointIndex.binary_point_radical_proper_index
         q.Field (q.card_field.trans hq2) (s+3) (by omega) K hK
@@ -126,7 +127,7 @@ theorem elementary_scaled_class_cube_le_proper_index
         (ConjClasses.map_surjective (QuotientGroup.mk'_surjective _))).trans
         (CFSGSymplecticSmallClassBounds.binary_rankFour q.Field (q.card_field.trans hq2))
     have ho : Nat.card (Outer (elementaryProjective q.Field 4)) ≤ 3 := by
-      simpa only [he,mul_one] using hout
+      simpa only [he,mul_one] using! hout
     have hi : 56 ≤ J.index := by
       have hh := hindex J hJ
       norm_num [hq2] at hh

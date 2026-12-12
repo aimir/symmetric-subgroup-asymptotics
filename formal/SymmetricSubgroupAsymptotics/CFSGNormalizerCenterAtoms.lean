@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Group.Subgroup.Pointwise
-import Mathlib.GroupTheory.Subgroup.Center
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+public import Mathlib.GroupTheory.Subgroup.Center
+
+@[expose] public section
 
 /-! Intrinsic minimal subgroups in the actual centre of an actual
 subgroup, normalized by its actual normalizer. Both the subgroup and

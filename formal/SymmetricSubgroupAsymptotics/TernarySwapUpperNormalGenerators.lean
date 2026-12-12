@@ -9,6 +9,7 @@ case is the faithful irreducible affine action on the prime ternary group.
 Neither proof uses a normal-subgroup list. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

@@ -6,6 +6,7 @@ normal generators of an image which is already normal in that group.
 The map need not be onto the larger ambient group. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

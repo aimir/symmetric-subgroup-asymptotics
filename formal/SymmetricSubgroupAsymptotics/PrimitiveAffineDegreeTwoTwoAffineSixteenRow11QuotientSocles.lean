@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.FiniteNormalRegistrySocleOfQuotientBounds
 /-! The actual row11 top is the checked local Top20 times the binary block swap. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

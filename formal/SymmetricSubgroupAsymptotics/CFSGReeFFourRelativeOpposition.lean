@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeOppositionLattice
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeWeylRawWords
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordAlgebra
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeOppositionLattice
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeWeylRawWords
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordAlgebra
+
+@[expose] public section
 
 /-! The bounded opposition word is an actual exceptional-fixed element
 of the original F4 Model. Its raw value is the same word certified on
 the lattice, without a fixed-point quotient lift or a whole-U claim. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

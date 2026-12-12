@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSupport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSupport
+
+@[expose] public section
 
 /-! A homogeneous element of a linear span of operators in distinct
 literal degrees belongs to the corresponding single generator line.

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSingleDegreeSpan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSingleDegreeSpan
+
+@[expose] public section
 
 /-! A first homogeneous coefficient in a quadratic matrix unit can be
 recovered by literal lattice-degree projection. Distinct root degrees
@@ -15,7 +19,10 @@ variable {I K V : Type*} [Fintype I] [DecidableEq I] [CommRing K]
 theorem degreePart_one_zero (weight : I→V) (d : V) (hd : d≠0) :
     degreePart weight d (1 : Matrix I I K)=0 :=
   degreePart_zero_of_other weight d 0 1
-    (by simpa only [add_zero] using supported_one (R:=K) weight) hd
+    (by
+      simp only [add_zero]
+      change Supported weight id (1 : Matrix I I K)
+      exact supported_one (R:=K) weight) hd
 
 theorem degreePart_quadratic (weight : I→V) (d : V) (E D : Matrix I I K)
     (hE : Supported weight (fun v=>v+d) E)

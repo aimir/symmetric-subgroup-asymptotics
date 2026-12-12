@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4AutomorphismCliqueAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4RootStabilizerTypeAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4AutomorphismCliqueAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4RootStabilizerTypeAction
+
+@[expose] public section
 
 /-! Every original automorphism at every original plane is normalized
 by ACTUAL projective inner automorphisms into the proved root stabilizer.
 The resulting local natural-type permutation is constructed internally. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

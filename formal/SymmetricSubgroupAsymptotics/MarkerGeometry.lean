@@ -1,6 +1,10 @@
-import Mathlib.Data.Fintype.Card
-import Mathlib.SetTheory.Cardinal.Finite
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Exact natural-number geometry of marker collapse, including both
 parities, zero defect, and the number of profiles at each fixed defect.
@@ -8,6 +12,7 @@ The balance equation retains the original and collapsed support sizes.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 namespace SymmetricSubgroupAsymptotics.MarkerGeometry
 

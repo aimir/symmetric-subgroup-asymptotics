@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreDiagramModel
-import SymmetricSubgroupAsymptotics.CFSGSerreTwistGraphProjection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreDiagramModel
+public import SymmetricSubgroupAsymptotics.CFSGSerreTwistGraphProjection
+
+@[expose] public section
 
 /-! For a Cartan-preserving permutation and exponent one, the literal
 generated twist graph is exactly the graph of the actual diagram action.
@@ -33,7 +37,7 @@ theorem twistGraph_le_conjugationGraph :
   apply LinearEquiv.toLinearMap_injective
   have hc := conjugate_isRootElement A K p hA negative i t gh.1 h1
   have h2' : gh.2.toLinearMap = rootOperator A K negative (p i) t := by
-    simpa only [pow_one] using h2
+    simpa only [IsRootElement,pow_one] using h2
   exact h2'.trans hc.symm
 
 theorem mem_twistGraph_iff (gh : Ambient A K × Ambient A K) :

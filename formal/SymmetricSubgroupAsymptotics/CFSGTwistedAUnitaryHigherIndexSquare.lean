@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectivePointIndex
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveOrderLower
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
-import Mathlib.LinearAlgebra.Projectivization.Cardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectivePointIndex
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveOrderLower
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+public import Mathlib.LinearAlgebra.Projectivization.Cardinality
+
+@[expose] public section
 
 /-! The least-index square inequality for every original unitary model
 of rank at least four. The point count is deliberately coarse; the
 literal opposite Sylow product already supplies the required margin. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization
@@ -20,7 +25,7 @@ theorem unitaryNaturalPoints_card_le (q : CFSG.PrimePower) (r : ℕ) :
     (Nat.le_self_pow (Nat.ne_of_gt q.exponent_pos) q.prime)
   have hc : Nat.card (unitaryNaturalPoints q r) * (q.order ^ 2 - 1) =
       q.order ^ (2 * (r + 1)) - 1 := by
-    simpa only [Nat.card_fun, Nat.card_fin, extension_two_card, ← pow_mul] using
+    simpa only [Nat.card_fun, Nat.card_fin, extension_two_card, ← pow_mul] using!
       (Projectivization.card (q.Extension 2) (Fin (r + 1) → q.Extension 2)).symm
   have hd : q.order ≤ q.order ^ 2 - 1 := by nlinarith [Nat.sub_add_cancel (by nlinarith : 1 ≤ q.order ^ 2)]
   have he : 2 * (r + 1) = (2 * r + 1) + 1 := by omega

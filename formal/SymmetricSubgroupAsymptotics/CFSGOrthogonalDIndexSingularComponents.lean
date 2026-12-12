@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularTransport
+
+@[expose] public section
 
 /-! The proved triple parity defines a genuine component stabilizer
 inside the actual linear isometry group. Its subgroup laws are proved

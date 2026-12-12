@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6HeightOrbitChart
-import SymmetricSubgroupAsymptotics.CFSGFFourFilteredChartCardinality
-import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedHeightLifting
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6HeightOrbitChart
+public import SymmetricSubgroupAsymptotics.CFSGFFourFilteredChartCardinality
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedHeightLifting
+
+@[expose] public section
 
 /-! Nine independent parameters in the ACTUAL folded positive
 centralizer of EVERY relative-Weyl image of the E6 highest root. Each
@@ -8,6 +12,7 @@ height chart is separated in the actual next-tail quotient. Only these
 charts, their genuine folded membership and integer orthogonality are
 used; no exact F4 order or presumed fixed ordered normal form occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -78,7 +83,7 @@ theorem filteredWord_separation (K : Type) [Field K] [Finite K] (r : List (Fin 4
       centralizerTail K r (n+1)) : c=d := by
   apply heightWord_coset_separation K r n c d
   have hn : (((n+1:ℕ):ℤ)+1)=(n:ℤ)+1+1 := by omega
-  simpa only [filteredWord,hn] using he.2
+  simpa only [filteredWord,hn] using! he.2
 
 theorem parameters_card (K : Type) [Field K] [Finite K] (r : List (Fin 4)) (n : ℕ) :
     Nat.card (Parameters K r n)=Nat.card K^Nat.card (HeightReps r n) := by

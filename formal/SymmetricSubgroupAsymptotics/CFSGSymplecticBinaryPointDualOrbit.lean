@@ -6,6 +6,7 @@ of the generic dual-orbit theorem. This yields a uniform lower orbit
 bound for every normalized actual central character, not a chosen
 quadratic-form orbit or an assumed transitivity statement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -55,6 +56,6 @@ theorem actual_dual_orbit_card_lower [Finite K] (hK : Nat.card K = 2)
   have h := BinaryQuadraticLiftDualOrbit.dual_orbit_card_lower hK
     (vectorLinearHom K (s+1)) (vectorLinearHom_preserves_polar K (s+1))
     (exists_vector_transvection K s hs) φ hφ
-  simpa only [Fintype.card_fin, Nat.add_sub_cancel] using h
+  simpa only [Fintype.card_fin, Nat.add_sub_cancel] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryPointDualOrbit

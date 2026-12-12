@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.PermutationPairOrbitMarks
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationPairOrbitMarks
+
+@[expose] public section
 
 /-!
 # The point budget for actual pair orbits
@@ -9,6 +13,7 @@ without choosing orbit representatives or an orbit-profile presentation.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 attribute [local instance] Fintype.ofFinite

@@ -5,6 +5,7 @@ import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 The definitions are coefficients, not a named-model identification.
 Only the first two whole relators and one nonidentity entry are claimed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGJankoOneSevenMatrices
@@ -55,8 +56,8 @@ theorem matrixA_ne_one : matrixA≠1 := by
 def unitA : Matrix.GeneralLinearGroup (Fin 7) (ZMod 11) where
   val := matrixA
   inv := matrixA
-  val_inv := by simpa only [pow_two] using matrixA_square
-  inv_val := by simpa only [pow_two] using matrixA_square
+  val_inv := by simpa only [pow_two] using! matrixA_square
+  inv_val := by simpa only [pow_two] using! matrixA_square
 
 def unitB : Matrix.GeneralLinearGroup (Fin 7) (ZMod 11) where
   val := matrixB

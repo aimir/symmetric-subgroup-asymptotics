@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryPlaneFixedFreeInvolution
-import SymmetricSubgroupAsymptotics.PrimitiveAffineComplementNormalPSubgroup
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPlaneFixedFreeInvolution
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineComplementNormalPSubgroup
+
+@[expose] public section
 
 /-! Bind an arbitrary four-point labelling to the SAME primitive affine
 profile.  Its regular elementary binary subgroup is exactly the native
@@ -8,6 +12,7 @@ complement.  In particular this image has no normal binary subgroup.
 No simplicity, subgroup census, or chosen-complement identification is
 assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineFourNativeLinearKernel
@@ -52,7 +57,7 @@ theorem translation_le_kernel
       have hfix : v • e.symm z = e.symm z := by
         apply e.injective
         change e (g • e.symm z) = e (e.symm z)
-        simpa only [Equiv.apply_symm_apply] using hz
+        simpa only [Equiv.apply_symm_apply] using! hz
       exact hv (P.eq_one_of_smul_eq (e.symm z) v hfix)
     exact BinaryPlaneFixedFreeInvolution.linearPart_eq_one _ hσ2 hfree
 

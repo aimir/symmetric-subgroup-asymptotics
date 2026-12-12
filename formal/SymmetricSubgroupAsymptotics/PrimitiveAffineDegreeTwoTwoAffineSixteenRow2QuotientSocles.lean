@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.FiniteNormalRegistrySocleOfQuotientBounds
 kernel and the already checked local affine normal chain. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

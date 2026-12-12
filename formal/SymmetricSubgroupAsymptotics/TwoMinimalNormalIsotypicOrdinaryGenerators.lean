@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.MinimalNormalIsotypicRelativeOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.MarkedC4SocleSurjectiveImage
+module
+
+public import SymmetricSubgroupAsymptotics.MinimalNormalIsotypicRelativeOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.MarkedC4SocleSurjectiveImage
+
+@[expose] public section
 
 /-! Ordinary sharing across TWO ACTUAL disjoint minimal normals. The
 second factor is identified with its literal image in the first quotient;
@@ -7,6 +11,7 @@ Noether's third isomorphism retains the original quotient by their join.
 The one/two-minimal-normal cover is not assumed to be the full socle here:
 that actual primitive-action binding is a separate theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.TwoMinimalNormalIsotypicOrdinaryGenerators

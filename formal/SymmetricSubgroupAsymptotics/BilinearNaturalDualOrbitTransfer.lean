@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.FiniteFieldFunctionalOrbitTransfer
-import Mathlib.LinearAlgebra.BilinearForm.Properties
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteFieldFunctionalOrbitTransfer
+public import Mathlib.LinearAlgebra.BilinearForm.Properties
+
+@[expose] public section
 
 /-! A preserved nondegenerate bilinear form identifies actual natural
 and contragredient orbits. Composition with one fixed base-field
 functional then transfers the same orbit after restriction of scalars. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

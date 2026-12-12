@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.CFSGCoOneSelectedUpstreamPositiveWord
 
 /-! SAME selected positive Co1 word/e1/11 packed data; no numerical experiment. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

@@ -6,6 +6,7 @@ The numerical order budget and the exact quotient-order form both imply
 the same bound for every actual chief series. No old catalogue receipt is
 an input to this adapter. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace Non2UnipotentPrefixFiniteMenu
@@ -42,7 +43,7 @@ def ofOrders (E : Subgroup G) [E.Normal] [IsSimpleGroup E]
     SmallAffineSimpleNormalChiefCertificate G cap where
   core := E
   noncommutative := hnc
-  order_budget := by simpa only [hG,hE] using hbudget
+  order_budget := by simpa only [hG,hE] using! hbudget
 
 end SmallAffineSimpleNormalChiefCertificate
 

@@ -5,6 +5,7 @@ ranks at most two. Both the complete finite top-map count and every
 original kernel fibre are retained. This does not assert coordinate
 existence for any group or representative. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.ScalarFourCentralTopCoordinates
@@ -80,7 +81,7 @@ theorem cold_envelope_two (hc : c≤2) (hd : d≤2)
       (Nat.card (GroupEpimorphism J T) : ℝ)*
         ((Nat.card Q^Nat.card T : ℕ) : ℝ)*((2^(2*((51*b)/200)) : ℕ) : ℝ) := by
     have hnreal := (Nat.cast_le (α := ℝ)).mpr hn
-    simpa only [Nat.cast_mul,mul_assoc] using hnreal
+    simpa only [Nat.cast_mul,mul_assoc] using! hnreal
   calc
     _ ≤ _ := hn'
     _ ≤ ((Nat.card (T ≃* T) : ℝ)*(2 : ℝ)^((Real.logb 2 5/3)*b))*

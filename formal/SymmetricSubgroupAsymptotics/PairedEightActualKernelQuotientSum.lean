@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.BinaryPairKernelCard
 eight-pair action. Both the exact module section and its residual top
 are constructed from that same original normal subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.PairedEightActualKernelQuotientSum

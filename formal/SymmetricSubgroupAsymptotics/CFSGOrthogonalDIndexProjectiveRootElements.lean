@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveRootAdjacency
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveRootAdjacency
+
+@[expose] public section
 
 /-! The actual central quotient root-element set is intrinsically the
 union of its defining-characteristic Sylow-centre root subgroups. Its
 automorphism invariance is obtained inside the SAME quotient, without
 lifting any automorphism to a natural matrix action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveRootAdjacency
@@ -51,7 +56,7 @@ theorem automorphism_isProjectiveRootElement_iff [Finite K]
   constructor
   · intro hz
     have h := automorphism_isProjectiveRootElement K p s f.symm (f z) hz
-    simpa only [MulEquiv.symm_apply_apply] using h
+    simpa only [MulEquiv.symm_apply_apply] using! h
   · exact automorphism_isProjectiveRootElement K p s f z
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveRootAdjacency

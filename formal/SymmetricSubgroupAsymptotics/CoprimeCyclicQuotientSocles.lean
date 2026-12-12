@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.NonPrimeAbelianSoclePart
-import SymmetricSubgroupAsymptotics.PrimePrimarySocleTypeSharing
-import SymmetricSubgroupAsymptotics.SocleNormalGeneratorNumber
-import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
-import Mathlib.GroupTheory.QuotientGroup.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.NonPrimeAbelianSoclePart
+public import SymmetricSubgroupAsymptotics.PrimePrimarySocleTypeSharing
+public import SymmetricSubgroupAsymptotics.SocleNormalGeneratorNumber
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+public import Mathlib.GroupTheory.QuotientGroup.Finite
+
+@[expose] public section
 
 /-!
 # Quotient socles for a prime kernel and a coprime cyclic quotient
@@ -19,6 +23,7 @@ is part of this group-theoretic argument.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -71,7 +76,7 @@ theorem primarySocle_le (p : ℕ) [Fact p.Prime]
     Nat.eq_one_of_dvd_coprimes (hcop.pow_left d) (hd ▸ dvd_rfl) hdiv
   have hbot : M.map q = ⊥ := (Subgroup.card_eq_one).mp hcard
   have hker := (Subgroup.map_eq_bot_iff (H := M) (f := q)).mp hbot
-  simpa only [q, QuotientGroup.ker_mk'] using hker
+  simpa only [q, QuotientGroup.ker_mk'] using! hker
 
 theorem nonprimarySocle_isCyclic (p : ℕ) [Fact p.Prime]
     (E : Subgroup G) [E.Normal] (hE : IsPGroup p E)
@@ -150,7 +155,7 @@ theorem quotientSocle_of_kernel (p : ℕ) [Fact p.Prime]
       ((QuotientGroup.mk'_surjective F).comp hpi) (Subgroup.le_comap_map pi E)
   letI : IsCyclic (Q ⧸ F) := isCyclic_of_surjective f hf
   have hcopF : Nat.Coprime p (Nat.card (Q ⧸ F)) :=
-    hcop.of_dvd_right (Subgroup.card_dvd_of_surjective f hf)
+    hcop.of_dvd_right (Subgroup.card_dvd_of_surjective (f := f) hf)
   apply socleBound_of_kernel p F (hE.map pi) hcopF
   intro H hH hHF
   letI := hH

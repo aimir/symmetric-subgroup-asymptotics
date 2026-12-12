@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGJankoOneSevenMatrixCertificates
 The selected word is x*y*x*y^2; no whole-word order or image/model
 identification is asserted here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGJankoOneCommwordLinearBinding

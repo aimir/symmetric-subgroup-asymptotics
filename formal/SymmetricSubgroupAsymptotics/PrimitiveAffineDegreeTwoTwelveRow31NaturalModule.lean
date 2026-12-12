@@ -7,6 +7,7 @@ quaternary three-block template. This establishes the retained natural
 capacity two directly on the original top and its original points. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleFullCentralLine
-import SymmetricSubgroupAsymptotics.ScalarCentralLineIsotropicCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleFullCentralLine
+public import SymmetricSubgroupAsymptotics.ScalarCentralLineIsotropicCardinality
+
+@[expose] public section
 
 /-! The endpoint image of any actual subgroup missing the primitive
 highest-root parameter one has order at most q. Its intersection with
 the entire q^3 centre is retained, including diagonal intersections. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointIsotropy
@@ -46,6 +51,6 @@ theorem vector_image_card_le (K : Type) [Field K] [Finite K] [CharP K 3]
       (CFSGScalarPlanePairing.pairing_full _ (initialPairingCoefficient_ne_zero K))
       (by simp only [Module.finrank_fintype_fun_eq_card,Fintype.card_fin])
       (scalarLine K hcard) C hline W hW
-  simpa only [pow_one] using hw
+  simpa only [pow_one] using! hw
 
 end SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointIsotropy

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGPSLTwoRootCoordinates
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPSLTwoRootCoordinates
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Exact scalar lifting of equality in the literal PSL2 quotient. The
 central scalar has square one; projective equality is never replaced by

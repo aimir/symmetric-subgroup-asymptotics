@@ -35,7 +35,7 @@ theorem residualTop_card_eq :
     (inferInstance : (pi.ker ⊔ N).Normal).map pi hpi
   let e := quotientEquivOfKerLe pi hpi (pi.ker ⊔ N) le_sup_left
   have he := Nat.card_congr e.toEquiv
-  simpa only [hmap] using he
+  simpa only [hmap] using! he
 
 include E hpi in
 /-- No split extension or restriction `N ≤ ker pi` is used. A cyclic

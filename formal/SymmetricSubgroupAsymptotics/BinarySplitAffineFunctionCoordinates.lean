@@ -7,6 +7,9 @@ import Mathlib.Tactic.Ring
 point-function action. Sparse stabilizer certificates can use these rows
 without constructing a multiplication or an action table. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 

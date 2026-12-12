@@ -1,15 +1,20 @@
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.GroupTheory.Index
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Tactic.Group
+module
+
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+public import Mathlib.GroupTheory.Commutator.Basic
+public import Mathlib.GroupTheory.Coset.Card
+public import Mathlib.GroupTheory.Index
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! An actual centralizer index is bounded by the possible commutators
 of a fixed finite tuple. No nilpotency or generator-rank premise is needed.
 The code retains the original left cosets and original normal commutator.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace CentralizerCosetCode

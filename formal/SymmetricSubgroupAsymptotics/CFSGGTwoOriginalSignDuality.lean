@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGMatrixUnitInverseTranspose
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalNaturalEquivalence
-import SymmetricSubgroupAsymptotics.CFSGGTwoWeylMonomial
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveRootWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMatrixUnitInverseTranspose
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalNaturalEquivalence
+public import SymmetricSubgroupAsymptotics.CFSGGTwoWeylMonomial
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveRootWords
+
+@[expose] public section
 
 /-! Actual sign-duality of the whole original G2 Model, transported from
 inverse-transpose on the independently proved faithful natural image.
 Both literal simple Weyl words are fixed. This does not use ordinary G2
 simplicity, a projective lifting assertion, or a root-system recognition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoOriginalSignDuality
@@ -40,7 +45,7 @@ theorem rawDual_root (neg : Bool) (i : Fin 2) (t : K) :
   rw [rawDual_apply,modelEquivNatural_root]
   exact inverseTranspose_root K neg i t
 
-private theorem rawDual_range_le : (rawDual K).range≤naturalGroup K := by
+theorem rawDual_range_le : (rawDual K).range≤naturalGroup K := by
   apply CFSGGeneratedActionRange.range_le_of_generators (rootSet A K)
     (rootSet_generate A K) (rawDual K) (naturalGroup K)
   rintro _ ⟨neg,i,t,rfl⟩

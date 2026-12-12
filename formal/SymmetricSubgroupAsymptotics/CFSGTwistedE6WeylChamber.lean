@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateInversionCount
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveWordNormalizer
-import SymmetricSubgroupAsymptotics.CFSGExceptionalNormalizerWordIdentity
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCartanDiagramWords
-import SymmetricSubgroupAsymptotics.CFSGSerreConcreteDiagrams
-import Mathlib.Data.ZMod.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateInversionCount
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveWordNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalNormalizerWordIdentity
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCartanDiagramWords
+public import SymmetricSubgroupAsymptotics.CFSGSerreConcreteDiagrams
+public import Mathlib.Data.ZMod.Basic
+
+@[expose] public section
 
 /-! The literal E6 Weyl action has a negative simple image unless it is
 the identity. This uses the already proved integral E6 chamber rigidity,
@@ -41,7 +45,7 @@ theorem exists_negative_simple (w : List (Fin 6)) (hw : linearAction w≠1) :
   intro i
   rcases CFSGIntegralNormTwoSigns.norm_two_coordinates_one_sign CartanMatrix.E₆
       CartanMatrix.E₆_transpose E6_positive_definite
-      (fun j=>by rw [CartanMatrix.E₆_diag j];exact even_two)
+      (fun j => ⟨1, CartanMatrix.E₆_diag j⟩)
       CartanMatrix.E₆_off_diag_nonpos (rootAction w (E6Index i)).val
       (rootAction w (E6Index i)).property with hpos|hneg
   · exact hpos

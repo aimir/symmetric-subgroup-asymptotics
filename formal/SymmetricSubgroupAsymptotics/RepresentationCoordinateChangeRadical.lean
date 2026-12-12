@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.RepresentationCoordinateChangeCoinvariants
 /-! Exact original coinvariant denominators, including their ambient
 coordinate images, are retained by an intertwining linear equivalence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -44,7 +47,7 @@ theorem subrepresentation_radical (B : Subrepresentation rho) :
   have h := representationEquiv_coinvariantsKer_map f
   have hm := congrArg
     (fun P => P.map (subrepresentation rho e B).toSubmodule.subtype) h
-  dsimp only at hm
+  try dsimp only at hm
   rw [← Submodule.map_comp] at hm
   rw [← Submodule.map_comp]
   rw [← hm]

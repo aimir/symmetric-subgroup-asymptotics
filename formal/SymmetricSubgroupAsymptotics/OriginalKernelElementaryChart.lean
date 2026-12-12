@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.LinearSemidirectUniformNormalGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.LinearSemidirectUniformNormalGenerators
+
+@[expose] public section
 
 /-! Convert an exact original kernel-module chart to elementary conjugation
 coordinates. The original action agrees after inflation, so uniform module
@@ -38,7 +42,7 @@ theorem elementaryChart_representation_comp :
       (QuotientGroup.mk' pi.ker g) a=
     (E.equiv.symm (E.equiv (Multiplicative.ofAdd (A.ρ (pi g) a)))).toAdd at h
   rw [E.equiv.symm_apply_apply] at h
-  simpa only [toAdd_ofAdd] using h
+  simpa only [toAdd_ofAdd] using! h
 
 theorem elementaryChart_uniform (hpi : Function.Surjective pi) (r : ℕ)
     (hu : UniformSubrepresentationGeneratorBound A.ρ r) :

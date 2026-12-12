@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentShortRoots
-import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentCenterShear
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentShortRoots
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentCenterShear
+
+@[expose] public section
 
 /-! Actual sparse C-root words test every upper entry of the isotropic
 complete flag. The paired extra matrix entry lies in a different row,
 so no abstract flag-recognition premise is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent
@@ -40,7 +45,7 @@ theorem unipotent_entry_test (r : ℕ) (hr : 0 < r)
       intro v
       change (((coordinateShortUnit K r i j (ne_of_lt hij') 1 : Mat K (r + 1)) *ᵥ v) - v)
         (Sum.inl i) = v (Sum.inl j)
-      simpa only [one_mul] using coordinateShort_displacement_pos r i j (ne_of_lt hij') (1 : K) v
+      simpa only [one_mul] using! coordinateShort_displacement_pos r i j (ne_of_lt hij') (1 : K) v
     | inr j =>
       by_cases h : i = j
       · subst j
@@ -67,7 +72,7 @@ theorem unipotent_entry_test (r : ℕ) (hr : 0 < r)
       intro v
       change (((coordinateShortUnit K r j i (ne_of_lt hji) (-1) : Mat K (r + 1)) *ᵥ v) - v)
         (Sum.inr i) = v (Sum.inr j)
-      simpa only [neg_neg, one_mul] using
+      simpa only [neg_neg, one_mul] using!
         coordinateShort_displacement_neg r j i (ne_of_lt hji) (-1 : K) v
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent

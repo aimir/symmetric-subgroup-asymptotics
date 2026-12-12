@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGLinearFunctionalKernelScalar
-import SymmetricSubgroupAsymptotics.CFSGEmbeddedLinearRayScalar
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGLinearFunctionalKernelScalar
+public import SymmetricSubgroupAsymptotics.CFSGEmbeddedLinearRayScalar
+
+@[expose] public section
 
 /-! Bilinear pairings with the same literal zero locus differ by one
 nonzero scalar, provided the first pairing separates its left variable.
 The proof first retains each actual functional kernel, then uses linear
 ray rigidity to couple all the scalars. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGBilinearZeroLocusScalar
 variable {K U V : Type*} [Field K] [AddCommGroup U] [Module K U]

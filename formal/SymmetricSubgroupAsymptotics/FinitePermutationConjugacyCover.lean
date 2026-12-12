@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FiniteConjugacyCover
-import SymmetricSubgroupAsymptotics.FinitePermutationEncoding
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteConjugacyCover
+public import SymmetricSubgroupAsymptotics.FinitePermutationEncoding
+
+@[expose] public section
 
 /-! Sparse conjugacy covers for original encoded permutation groups.
 The row map and its completeness come from the original Cayley certificate.
@@ -7,6 +11,7 @@ Only pointwise equations with conjugators in those same rows are supplied.
 No row-group multiplication table or distinctness of representatives is needed. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.EncodedCayleyCertificate
 

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianIndependentMixedRatios
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianIndependentMixedRatios
+
+@[expose] public section
 
 /-! One mixed scalar works across an opposed pair of singular planes.
 Independent directions are compared by a constructed isotropic rectangle;
 collinear directions are connected through a vector outside their line.
 This proves the polar-rank-two case without a common-kernel hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -49,7 +54,7 @@ theorem hermitian_rankTwo_opposed_common_ratio
       · exact a.val.property
       · exact b.val.property
     have hdspan : Module.finrank K (Submodule.span K (Set.range ![a.val.val,b.val.val])) = 2 := by
-      simpa only [Fintype.card_fin] using finrank_span_eq_card hab
+      simpa only [Fintype.card_fin] using! finrank_span_eq_card hab
     have hspan : Submodule.span K (Set.range ![a.val.val,b.val.val]) = Z.val :=
       Submodule.eq_of_le_of_finrank_le hle (by rw [hdZ, hdspan])
     exact hermitian_mixed_ratios_eq_of_independent sigma H eps heps hflip hswap f hf P Z

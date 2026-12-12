@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSupport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSupport
+
+@[expose] public section
 
 /-! Actual matrix-unit subgroups preserving grading blocks, and acting
 as the identity on the associated graded space. Their intersection is
@@ -48,7 +52,7 @@ def preservingUnits (weight : I→ℤ) : Subgroup (Matrix I I K)ˣ where
     intro u hu
     exact inverse_supported weight u hu
 
-private theorem strict_mul (weight : I→ℤ) (M N : Matrix I I K)
+theorem strict_mul (weight : I→ℤ) (M N : Matrix I I K)
     (hM : ∀ i j,weight i≤weight j→M i j=(1 : Matrix I I K) i j)
     (hN : ∀ i j,weight i≤weight j→N i j=(1 : Matrix I I K) i j) :
     ∀ i j,weight i≤weight j→(M*N) i j=(1 : Matrix I I K) i j := by

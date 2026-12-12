@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.LargestPrimePowerEntropy
-import SymmetricSubgroupAsymptotics.TraceyQuadraticLcmEntropy
+module
+
+public import SymmetricSubgroupAsymptotics.LargestPrimePowerEntropy
+public import SymmetricSubgroupAsymptotics.TraceyQuadraticLcmEntropy
+
+@[expose] public section
 
 /-! If every actual primary factor is at mostM, the actual degree divides
 lcm(1,...,M). The new quadratic entropy then bounds any coprime rate by a
 fixed logarithmic fraction. No prime support or action is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.LargestPrimePowerQuadraticEntropy
 
@@ -13,7 +18,7 @@ theorem degree_dvd_lcmUpto (t M : ℕ) (ht : t ≠ 0) (hM : 1 ≤ M)
     t ∣ Nat.lcmUpto M := by
   have hh := TraceyElementarySharperLogBudget.otherPart_dvd_lcmUpto 1 t M ht hM
     (fun p hp _ => hmax p hp)
-  simpa only [one_pow,Nat.div_one] using hh
+  simpa only [one_pow,Nat.div_one] using! hh
 
 theorem log_le_third_square (t M : ℕ) (ht : t ≠ 0) (hM : 1 ≤ M)
     (hmax : ∀ p ∈ t.primeFactors, p^t.factorization p ≤ M) :

@@ -1,6 +1,10 @@
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.GroupTheory.Commutator.Basic
+public import Mathlib.Tactic.Group
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! A direct double-commutator identity extracting an actual root
 parameter from a diagonal element and a twisted Weyl element. The

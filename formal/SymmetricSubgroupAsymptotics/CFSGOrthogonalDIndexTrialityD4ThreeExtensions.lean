@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4CrossExtensions
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2ProjectiveLines
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4CrossExtensions
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2ProjectiveLines
+
+@[expose] public section
 
 /-! Actual Q-singular three-spaces above the fixed D4 root plane are
 exactly the pairs of opposite maximal-extension parameters. This is
 derived from original restriction and residual rank-one factors. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

@@ -60,7 +60,7 @@ theorem generatedBy_orbitCover {n : ℕ} (representative : Fin n → X)
     have hm := S.toSubmodule.smul_mem (coefficient s g⁻¹) hg
     have hc : coefficient s g⁻¹ * coefficient s g = 1 := by
       rw [← map_mul, inv_mul_cancel, map_one]
-    simpa only [smul_smul, hc, one_smul] using hm
+    simpa only [smul_smul, hc, one_smul] using! hm
   have hall (v : X → ZMod 3) : v ∈ S := by
     have hdecomp : (∑ i, v i • (Pi.single i 1 : X → ZMod 3)) = v := by
       calc

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAProjectivePointRoots
-import SymmetricSubgroupAsymptotics.CFSGTypeARootTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAProjectivePointRoots
+public import SymmetricSubgroupAsymptotics.CFSGTypeARootTorus
+
+@[expose] public section
 
 /-! Literal determinant-one normalization of a nonzero coordinate vector.
 A pivot shear and an actual two-coordinate torus suffice; no projective
 vector or arbitrary GL determinant is substituted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -58,7 +63,7 @@ theorem exists_normalize (b c : n) (hbc : b≠c) (v : n→F) (hv : v≠0) :
   have hp : (a.toLin' v) b≠0 := by
     rw [show a.toLin' v=v+v j • Pi.single b 1 from transvectionSL_apply hz v]
     simpa only [Pi.add_apply,Pi.smul_apply,Pi.single_eq_same,smul_eq_mul,
-      mul_one,hb0,zero_add] using hj
+      mul_one,hb0,zero_add] using! hj
   obtain ⟨g,hg⟩ := normalize_nonzero_pivot b c hbc (a.toLin' v) hp
   refine ⟨g*a,?_⟩
   rw [map_mul,LinearEquiv.mul_apply]

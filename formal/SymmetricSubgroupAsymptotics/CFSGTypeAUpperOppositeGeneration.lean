@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGUpperUnitriangular
-import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialRootAction
-import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryGeneration
-import SymmetricSubgroupAsymptotics.CFSGTypeACyclicCoordinates
-import Mathlib.Data.Fin.Rev
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUpperUnitriangular
+public import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialRootAction
+public import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryGeneration
+public import SymmetricSubgroupAsymptotics.CFSGTypeACyclicCoordinates
+public import Mathlib.Data.Fin.Rev
+
+@[expose] public section
 
 /-! The literal upper-unitriangular subgroup and its conjugate by an
 actual determinant-one reversing matrix generate SL in every dimension
@@ -11,6 +15,7 @@ turns a lower root into an upper root; its coefficient is rescaled by
 the exact nonzero signed monomial weights. No finiteness, simplicity,
 Sylow maximality, or normalizer assertion is assumed here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -53,7 +58,7 @@ theorem elementary_mem_opposite {i j : Fin n} (hji : j < i) (a : F) :
   change W*elementary (ne_of_lt hrev) b*W⁻¹=elementary (ne_of_gt hji) a
   have hc := monomial_conjugation W (Fin.revPerm : Equiv.Perm (Fin n)) d
     (reversingLift_coe F n hn) (ne_of_lt hrev) b (hd _)
-  simpa only [Fin.revPerm_symm,Fin.revPerm_apply,Fin.rev_rev,hcoef] using hc
+  simpa only [Fin.revPerm_symm,Fin.revPerm_apply,Fin.rev_rev,hcoef] using! hc
 
 /-- Exact subgroup supremum in the original special linear group. -/
 theorem upper_opposite_sup :

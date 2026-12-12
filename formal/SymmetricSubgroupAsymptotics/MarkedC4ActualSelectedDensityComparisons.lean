@@ -5,6 +5,7 @@ import Mathlib.Data.List.Basic
 by the literal prefix tableau. Consequently its local entry comparisons and
 monotone diagonal densities are constructed from the actual peeling plan. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualSelectedDensityComparisons
@@ -18,7 +19,7 @@ theorem reverseOrder_symm_val {ρ : I → Finset I → ℝ} {l : List I}
 
 theorem reverseOrder_apply {ρ : I → Finset I → ℝ} {l : List I}
     (h : Plan ρ Finset.univ l) (i : Fin l.length) :
-    reverseOrder h i=l.reverse[i.val]'(by simpa only [List.length_reverse] using i.isLt) := rfl
+    reverseOrder h i=l.reverse[i.val]'(by simpa only [List.length_reverse] using! i.isLt) := rfl
 
 theorem initialLabels_eq_take {ρ : I → Finset I → ℝ} {l : List I}
     (h : Plan ρ Finset.univ l) (m : ℕ) :
@@ -48,7 +49,7 @@ theorem selected_maximum {ρ : I → Finset I → ℝ} {l : List I}
   have he : reverseOrder h i=l[l.length-1-i.val]'hk := by
     exact (reverseOrder_apply h i).trans
       (List.getElem_reverse (l := l) (i := i.val)
-        (by simpa only [List.length_reverse] using i.isLt))
+        (by simpa only [List.length_reverse] using! i.isLt))
   have hn : l.length-(i.val+1)=l.length-1-i.val := by omega
   rw [initialLabels_eq_tail,hn,he]
   exact hm

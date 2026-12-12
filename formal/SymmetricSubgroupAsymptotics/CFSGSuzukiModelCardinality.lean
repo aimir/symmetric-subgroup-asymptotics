@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiOppositeIntersection
-import SymmetricSubgroupAsymptotics.CFSGRankOneTwoCellCardinality
-import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentProductCoordinates
-import SymmetricSubgroupAsymptotics.CFSGSuzukiBruhatDecomposition
-import SymmetricSubgroupAsymptotics.CFSGSuzukiGoodSylow
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiOppositeIntersection
+public import SymmetricSubgroupAsymptotics.CFSGRankOneTwoCellCardinality
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentProductCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiBruhatDecomposition
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiGoodSylow
+
+@[expose] public section
 
 /-! The order of the pinned actual Suzuki matrix model, derived from
 its original Borel and opposite-U Bruhat cells. No Suzuki order formula
 or order-based group recognition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSuzukiModelCardinality
@@ -55,7 +60,7 @@ theorem model_card (m : ℕ) :
   have hU : Nat.card (modelUnipotent m)=Nat.card (unipotentSubgroup m) :=
     Nat.card_congr (Subgroup.subgroupOfEquivOfLe (unipotentSubgroup_le_model m)).toEquiv
   rw [hB,hU,borelEnvelope_card,unipotentSubgroup_card,Nat.card_units] at hc
-  simpa only [Nat.add_comm] using hc
+  simpa only [Nat.add_comm] using! hc
 
 theorem model_even_card (m : ℕ) : Even (Nat.card (CFSG.Models.Suzuki m)) := by
   apply even_iff_two_dvd.mpr

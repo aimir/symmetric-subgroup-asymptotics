@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleSource
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalWeylSquares
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleSource
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalWeylSquares
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! The actual square of the short Weyl word is the source involution.
 Its opposite signs on the central plane and scalar line are literal
 original torus actions, not assumptions about a Levi representation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleSourceInvolution

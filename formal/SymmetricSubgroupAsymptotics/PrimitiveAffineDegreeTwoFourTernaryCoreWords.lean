@@ -11,6 +11,7 @@ asked to decide itself.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -136,7 +137,7 @@ theorem translate_coreVector_mem (r : Fin 8)
     exact membership.mem r j
   obtain ⟨g, hg, he⟩ := hm
   have heq := literalAction_injective (phase r) he
-  simpa only [heq] using hg
+  simpa only [heq] using! hg
 
 end PrimitiveAffineDegreeTwoFourTernaryCoreWords
 end SymmetricSubgroupAsymptotics

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.RepresentationElementHead
-import Mathlib.RepresentationTheory.FiniteIndex
+module
+
+public import SymmetricSubgroupAsymptotics.RepresentationElementHead
+public import Mathlib.RepresentationTheory.FiniteIndex
+
+@[expose] public section
 
 /-! A single actual cyclic coset orbit bounds every induced subrepresentation
 head by the original fibre dimension. The coinduced function relation retains

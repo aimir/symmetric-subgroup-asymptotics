@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzPackedRowZeroPilot
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzPackedRowZeroPilot
+
+@[expose] public section
 
 /-! Exactly rows8 through15.
 Generated from one hash-guarded first Suz matrix and its first column only.
@@ -6,6 +10,7 @@ Literal data require the closed kernel bindings and scalar checks below.
 No resource limit is raised. The checked row-zero pilot supplies the shared
 column and row-zero theorem; its source bytes are guarded by the producer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -85,6 +90,7 @@ def row08Code : ℕ := 129736075554941489266497194452307216745
 
 theorem raw_row_08_binding : ∀ j : Fin 64,
     rawDigit CFSG.Models.MatrixGroups.Suz.rows1 8 j.val = row08Digit j.val := by
+  simp only [rawDigit, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem packed_row_08_binding : ∀ j : Fin 64,
@@ -176,6 +182,7 @@ def row09Code : ℕ := 85507116931633720968544044335052753442
 
 theorem raw_row_09_binding : ∀ j : Fin 64,
     rawDigit CFSG.Models.MatrixGroups.Suz.rows1 9 j.val = row09Digit j.val := by
+  simp only [rawDigit, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem packed_row_09_binding : ∀ j : Fin 64,
@@ -267,6 +274,7 @@ def row10Code : ℕ := 177328836532026486826103373647525816336
 
 theorem raw_row_10_binding : ∀ j : Fin 64,
     rawDigit CFSG.Models.MatrixGroups.Suz.rows1 10 j.val = row10Digit j.val := by
+  simp only [rawDigit, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem packed_row_10_binding : ∀ j : Fin 64,
@@ -358,6 +366,7 @@ def row11Code : ℕ := 49734509929504320121583033391257096857
 
 theorem raw_row_11_binding : ∀ j : Fin 64,
     rawDigit CFSG.Models.MatrixGroups.Suz.rows1 11 j.val = row11Digit j.val := by
+  simp only [rawDigit, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem packed_row_11_binding : ∀ j : Fin 64,
@@ -449,6 +458,7 @@ def row12Code : ℕ := 86932446285829436303378915427910043716
 
 theorem raw_row_12_binding : ∀ j : Fin 64,
     rawDigit CFSG.Models.MatrixGroups.Suz.rows1 12 j.val = row12Digit j.val := by
+  simp only [rawDigit, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem packed_row_12_binding : ∀ j : Fin 64,
@@ -540,6 +550,7 @@ def row13Code : ℕ := 177339836981046364127331832095973070489
 
 theorem raw_row_13_binding : ∀ j : Fin 64,
     rawDigit CFSG.Models.MatrixGroups.Suz.rows1 13 j.val = row13Digit j.val := by
+  simp only [rawDigit, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem packed_row_13_binding : ∀ j : Fin 64,
@@ -631,6 +642,7 @@ def row14Code : ℕ := 24391514991862980774886526162270593601
 
 theorem raw_row_14_binding : ∀ j : Fin 64,
     rawDigit CFSG.Models.MatrixGroups.Suz.rows1 14 j.val = row14Digit j.val := by
+  simp only [rawDigit, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem packed_row_14_binding : ∀ j : Fin 64,
@@ -722,6 +734,7 @@ def row15Code : ℕ := 50928989934656790392912064749035477673
 
 theorem raw_row_15_binding : ∀ j : Fin 64,
     rawDigit CFSG.Models.MatrixGroups.Suz.rows1 15 j.val = row15Digit j.val := by
+  simp only [rawDigit, String.toUTF8_eq_toByteArray]
   decide +kernel
 
 theorem packed_row_15_binding : ∀ j : Fin 64,

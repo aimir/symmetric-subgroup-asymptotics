@@ -9,6 +9,8 @@ original subdirect subgroup, its literal maximal full tail, and the same
 normal subgroup. No stronger proper-normal classification is assumed. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -28,7 +30,7 @@ private theorem proper_normalGen_eq_zero_of_degree_le_two
   have hpos : 0 < Nat.card V := Nat.card_pos
   have hV : Nat.card V ≤ 1 := by nlinarith
   have hp := MarkedC4.ActualNormalGeneratorDensity.two_pow_normalGen_le_card V
-  have hpzero : 2 ^ normalGen V ≤ 2 ^ 0 := by simpa only [pow_zero] using hp.trans hV
+  have hpzero : 2 ^ normalGen V ≤ 2 ^ 0 := by simpa only [pow_zero] using! hp.trans hV
   have hzero := (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp hpzero
   omega
 
@@ -97,7 +99,7 @@ theorem publishedTheorem55Binary_of_proposition53
     have hh := BinaryExcessWeightedTail.normalGen_le n K hK L hfull tail hmax N (1 / 4)
       (fun i hi V hV hproper => by
         letI := hV
-        simpa only [one_div, div_eq_mul_inv, one_mul, mul_comm] using (hlocal i V hproper).2.2 (hno i hi))
-    simpa only [one_div, div_eq_mul_inv, one_mul, mul_comm] using hh
+        simpa only [one_div, div_eq_mul_inv, one_mul, mul_comm] using! (hlocal i V hproper).2.2 (hno i hi))
+    simpa only [one_div, div_eq_mul_inv, one_mul, mul_comm] using! hh
 
 end SymmetricSubgroupAsymptotics

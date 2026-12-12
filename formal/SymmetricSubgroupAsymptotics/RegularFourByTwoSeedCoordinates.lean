@@ -7,6 +7,7 @@ import Mathlib.Tactic.NormNum
 generators and all eight original points remain literal. Its automorphism
 2-group theorem is transported through this checked explicit chart. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.RegularFourByTwoSeedCoordinates
 open FourByTwoAutomorphismBinary
@@ -45,7 +46,7 @@ theorem hom_bijective : Function.Bijective hom := by
   apply (Fintype.bijective_iff_injective_and_card hom).mpr
   refine ⟨hom_injective,?_⟩
   have hH : Fintype.card H = 8 := by
-    simpa only [Nat.card_eq_fintype_card] using BinaryMenuCayley8T2.exact_card
+    simpa only [Nat.card_eq_fintype_card] using! BinaryMenuCayley8T2.exact_card
   rw [hH]
   norm_num [Model]
 

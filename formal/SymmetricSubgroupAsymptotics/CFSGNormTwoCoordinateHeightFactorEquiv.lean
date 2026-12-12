@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeightFactorUniqueness
-import Mathlib.Algebra.Group.Subgroup.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeightFactorUniqueness
+public import Mathlib.Algebra.Group.Subgroup.Finite
+
+@[expose] public section
 
 /-! Exact one-step factor equivalence and cardinal recursion for the
 ACTUAL positive-root height filtration. The layer is the full parameter

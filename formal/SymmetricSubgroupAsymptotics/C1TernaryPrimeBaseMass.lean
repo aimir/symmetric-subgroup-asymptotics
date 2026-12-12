@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.C1OriginalNormalEpiSum
-import SymmetricSubgroupAsymptotics.C1TernaryPrimeBaseQuotient
-import SymmetricSubgroupAsymptotics.PermutationThreeGroupRank
+module
+
+public import SymmetricSubgroupAsymptotics.C1OriginalNormalEpiSum
+public import SymmetricSubgroupAsymptotics.C1TernaryPrimeBaseQuotient
+public import SymmetricSubgroupAsymptotics.PermutationThreeGroupRank
+
+@[expose] public section
 
 /-!
 # The exact numerical interface for the ternary prime-base owner
@@ -24,6 +28,7 @@ the quotients of `A4`, split extension, or replacement source is assumed.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -175,7 +180,8 @@ theorem physical_owner_bound_of_numerical_inputs
     apply mul_le_mul_of_nonneg_right
     · nlinarith [hC N, (Nat.cast_nonneg b : (0 : ℝ) ≤ b)]
     · positivity
-  simpa only [c1EarlierExponent] using hm.trans hinflate
+  simp only [c1EarlierExponent]
+  exact hm.trans hinflate
 
 end C1TernaryPrimeBaseOwnerWitness
 end SymmetricSubgroupAsymptotics

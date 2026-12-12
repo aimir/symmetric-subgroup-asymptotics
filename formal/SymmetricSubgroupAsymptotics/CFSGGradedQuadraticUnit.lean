@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSubgroups
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSubgroups
+
+@[expose] public section
 
 /-! A quadratic root word remembers its two actual homogeneous
 coefficients. Conjugating them transports the degrees, without assuming
@@ -48,8 +52,10 @@ theorem preserves_of_height_zero (weight : I→L) (d : L) (H : L→+ℤ)
     Supported (H∘weight) id (u : Matrix I I K) := by
   obtain ⟨E,D,he,hE,hD⟩ := hu
   have hEh : Supported (H∘weight) id E := by
+    change Supported (H∘weight) (fun w => w) E
     simpa only [hd,add_zero] using support_apply_height weight d H E hE
   have hDh : Supported (H∘weight) id D := by
+    change Supported (H∘weight) (fun w => w) D
     simpa only [map_add,hd,zero_add,add_zero] using support_apply_height weight (d+d) H D hD
   rw [he]
   exact supported_add (supported_add (supported_one (H∘weight)) hEh) hDh

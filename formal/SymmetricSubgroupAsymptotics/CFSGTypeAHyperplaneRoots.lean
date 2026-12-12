@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAPointRootCardinality
-import SymmetricSubgroupAsymptotics.CFSGTypeAProjectiveTransvectionGeometry
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAPointRootCardinality
+public import SymmetricSubgroupAsymptotics.CFSGTypeAProjectiveTransvectionGeometry
+
+@[expose] public section
 
 /-! The actual hyperplane-root groups: all original transvections with
 one fixed linear form and vectors in its original kernel. Their image
 in PSL is injectively parametrized by that additive kernel and has the
 same q^(n-1) cardinality as an original point-root group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeAHyperplaneRoots
@@ -91,7 +96,7 @@ theorem hyperplaneRootHom_injective {f : Dual F (n→F)} (hf : f≠0) :
   have he := hyperplaneRootSL_eq_one_of_mem_center hf v hc
   obtain ⟨x,hx⟩ := exists_nonzero_value hf
   have hh := congrArg (fun A : SL (F:=F) (n:=n) => A.toLin' x) he
-  dsimp only at hh
+  dsimp -failIfUnchanged only at hh
   rw [map_one,hyperplaneRootSLHom_apply] at hh
   change x+f x • v.toAdd.val=x at hh
   have hz : f x • v.toAdd.val=0 := add_left_cancel (hh.trans (add_zero x).symm)

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveSixthConstraint
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryMiddleSquareColumns
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveSixthConstraint
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryMiddleSquareColumns
+
+@[expose] public section
 
 /-! Reuse of the checked full e2 column. The literal y² probe fixes e2;
 its four selected row equations kill bits8,9,10,11 without any additional
 symbolic column certificate. Together with X only bits5 and7 remain.
 This is a statement about covered ORIGINAL elements, not matrix faithfulness. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveSquareConstraints
@@ -49,23 +54,23 @@ theorem square_bits_zero_of_matrix_commute (b : Fin 12 → Bool)
   rw [middle_square_apply_five] at h5
   have hz3 : columnTwo (bitValues b) 3=0 := add_eq_right.mp h5
   have h11 : b 11=false := bool_scalar_zero (b 11) (by
-    simpa [columnTwo,bitValues] using hz3)
+    simpa [columnTwo,bitValues] using! hz3)
   have h6 := congrFun hf (6 : Fin 26)
   rw [middle_square_apply_six] at h6
   have hz34 : columnTwo (bitValues b) 3+columnTwo (bitValues b) 4=0 :=
     add_eq_right.mp h6
   have h9 : b 9=false := bool_scalar_zero (b 9) (by
-    simpa [columnTwo,bitValues,h11] using hz34)
+    simpa [columnTwo,bitValues,h11] using! hz34)
   have hr9 := congrFun hf (9 : Fin 26)
   rw [middle_square_apply_nine] at hr9
   have hz7 : columnTwo (bitValues b) 7=0 := add_eq_right.mp hr9
   have h10 : b 10=false := bool_scalar_zero (b 10) (by
-    simpa [columnTwo,bitValues,h11] using hz7)
+    simpa [columnTwo,bitValues,h11] using! hz7)
   have h23 := congrFun hf (23 : Fin 26)
   rw [middle_square_apply_twentyThree] at h23
   have hz21 : columnTwo (bitValues b) 21=0 := add_eq_right.mp h23
   have h8 : b 8=false := bool_scalar_zero (b 8) (by
-    simpa [columnTwo,bitValues,h9,h10,h11] using hz21)
+    simpa [columnTwo,bitValues,h9,h10,h11] using! hz21)
   exact ⟨h8,h9,h10,h11⟩
 
 theorem chart_square_commute (u : originalModelFixed 0) (b : Fin 12 → Bool)
@@ -79,7 +84,8 @@ theorem chart_square_commute (u : originalModelFixed 0) (b : Fin 12 → Bool)
     have he : wordValue (Field 0) (probeLetters 2)=((fourCycle 0)^2).val :=
       probe_letters_value 0 2
     rw [he]
-    exact hy.map (originalModelFixed 0).subtype
+    change u.val * ((fourCycle 0)^2).val = ((fourCycle 0)^2).val * u.val
+    exact congrArg (fun z : originalModelFixed 0 => z.val) hy.eq
   have hm := wordMatrix_commute_of_wordValue_commute (Field 0) _ _ hv
   rw [encoded_word_matrix,probe_two_matrix] at hm
   exact hm
@@ -99,6 +105,7 @@ theorem outer_square_code_of_commute (u : originalModelFixed 0) (b : Fin 12 → 
     OuterSquareCode b := by
   have hs := first_five_and_six_zero_of_commute u b hb hx
   have ht := square_bits_zero_of_commute u b hb hy
+  clear hx hy hb
   intro i hi5 hi7
   fin_cases i <;> simp_all
 

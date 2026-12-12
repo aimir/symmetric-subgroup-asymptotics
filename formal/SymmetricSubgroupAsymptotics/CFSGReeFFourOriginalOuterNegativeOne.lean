@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeOuterCoordinates
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterRankOneConstraint
-import SymmetricSubgroupAsymptotics.CFSGCentralRootNegativeOneRigidity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeOuterCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterRankOneConstraint
+public import SymmetricSubgroupAsymptotics.CFSGCentralRootNegativeOneRigidity
+
+@[expose] public section
 
 /-! Positive one fixes negative one on the actual original outer block.
 The original quotient relation is reflected by the proved central-kernel
 p-element lemma and the actual positive Sylow injection. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalOuterNegativeOne
@@ -33,7 +38,7 @@ private theorem source_outer_word (m : ℕ) :
         outerFixedReflection m := by
   rw [fixedNegativeOuterHom_value]
   have he : fixedOuterWeyl m 1=outerFixedReflection m := Subtype.ext (fixedOuterWeyl_one_val m)
-  simpa only [fixedOuterWeyl,Units.val_one,inv_one] using he
+  simpa only [fixedOuterWeyl,Units.val_one,inv_one] using! he
 
 private theorem source_outer_intertwines (m : ℕ) :
     (fixedOuterHom m (Multiplicative.ofAdd 1)*fixedNegativeOuterHom m (Multiplicative.ofAdd (-1))*
@@ -60,9 +65,9 @@ theorem negative_outer_one_fixed (m : ℕ) (hm : 0<m) (f : MulAut (CFSG.Models.R
       (P : Subgroup (originalModelFixed m)).subtype) := by
     intro x y he
     have hx : x.val∈fixedPositive m := by
-      simpa only [P,fixedPositiveSylow_coe] using x.property
+      simpa only [P,fixedPositiveSylow_coe] using! x.property
     have hy : y.val∈fixedPositive m := by
-      simpa only [P,fixedPositiveSylow_coe] using y.property
+      simpa only [P,fixedPositiveSylow_coe] using! y.property
     have hh : ((fixedToOriginal m hm).comp (fixedPositive m).subtype) ⟨x.val,hx⟩=
         ((fixedToOriginal m hm).comp (fixedPositive m).subtype) ⟨y.val,hy⟩ := he
     exact Subtype.ext (congrArg (fun z : fixedPositive m=>z.val)

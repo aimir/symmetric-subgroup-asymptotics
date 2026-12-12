@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleSmallOrbit
-import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleExchange
-import SymmetricSubgroupAsymptotics.SubgroupOrbitFixedMovedSeparation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleSmallOrbit
+public import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleExchange
+public import SymmetricSubgroupAsymptotics.SubgroupOrbitFixedMovedSeparation
+
+@[expose] public section
 
 /-! Two actual sources in the SAME original Model force two disjoint
 orbits of size at least twenty-seven. The first small orbit is fixed by
 the short central element; the exceptional-image source centralizes that
 element pointwise, so its moved orbit is disjoint from the first. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleTwoOrbits

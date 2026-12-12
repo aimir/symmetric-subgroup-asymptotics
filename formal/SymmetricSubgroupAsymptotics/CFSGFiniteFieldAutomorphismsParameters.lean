@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsBounds
-import SymmetricSubgroupAsymptotics.External.CFSG.Parameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsBounds
+public import SymmetricSubgroupAsymptotics.External.CFSG.Parameters
+
+@[expose] public section
 
 /-! Exact field-automorphism facts on the pinned CFSG field types.
 These are facts about the original field automorphisms only; a future
 simple-group outer bound must separately prove its actual structural
 map to field, graph, and diagonal factors. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphisms
@@ -27,10 +32,10 @@ theorem primePower_exists_frobenius_pow (q : CFSG.PrimePower) (σ : q.Field ≃+
 
 theorem primePower_card_ringAut_le_logb (q : CFSG.PrimePower) :
     (Nat.card (q.Field ≃+* q.Field) : ℝ)≤Real.logb 2 q.order := by
-  simpa only [q.card_field] using card_ringAut_le_logb q.Field
+  simpa only [q.card_field] using! card_ringAut_le_logb q.Field
 
 theorem primePower_exponent_le_logb (q : CFSG.PrimePower) :
     (q.exponent : ℝ)≤Real.logb 2 q.order := by
-  simpa only [primePower_card_ringAut q] using primePower_card_ringAut_le_logb q
+  simpa only [primePower_card_ringAut q] using! primePower_card_ringAut_le_logb q
 
 end SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphisms

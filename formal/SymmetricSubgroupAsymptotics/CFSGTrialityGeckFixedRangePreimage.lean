@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckActionRangeTwist
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMatrixActionCentralKernel
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeRootGenerated
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckEnvelopeBlocks
-import SymmetricSubgroupAsymptotics.CFSGCentralTwistedRootNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckActionRangeTwist
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMatrixActionCentralKernel
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeRootGenerated
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckEnvelopeBlocks
+public import SymmetricSubgroupAsymptotics.CFSGCentralTwistedRootNormalizer
+
+@[expose] public section
 
 /-! The full preimage of the fixed ACTUAL action range has central
 twist difference, by the proved matrix-action kernel theorem. Its
 diagonal part normalizes the genuinely fixed positive/negative root
 generated subgroup. Arbitrary fixed-point surjectivity is not used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

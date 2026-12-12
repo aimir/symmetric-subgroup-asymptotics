@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGRankOnePairAutomorphisms
-import SymmetricSubgroupAsymptotics.CFSGInnerActionFaithfulness
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGRankOnePairAutomorphisms
+public import SymmetricSubgroupAsymptotics.CFSGInnerActionFaithfulness
+
+@[expose] public section
 
 /-! An ordered opposite Sylow-pair stabilizer restricts faithfully to
 one root group when that root group is transitive on all the other Sylows.
 Faithfulness uses the SAME simple group's inner action, not a lift. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Pointwise
@@ -40,7 +45,7 @@ theorem eq_one_of_fixed_root_and_opposite [IsSimpleGroup G]
   intro Q
   change f • Q=Q
   by_cases hQ : Q=P
-  · simpa only [hQ] using hfP
+  · simpa only [hQ] using! hfP
   · obtain ⟨u,hu⟩ := htrans Q hQ
     rw [←hu,automorphism_conjugation_smul,hfix,hfO]
 

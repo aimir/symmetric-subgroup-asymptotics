@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleWeylBasisLabels
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormMatrixNegativeAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleWeylBasisLabels
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormMatrixNegativeAction
+
+@[expose] public section
 
 /-! Actual signed parameter-one matrix entries for the selected middle
 rank-two word. The finite matrices are identified with the same faithful
 norm26 action through an explicit bijection of its proved basis labels. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix

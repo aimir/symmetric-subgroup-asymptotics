@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveUnipotent
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveUnipotent
+
+@[expose] public section
 
 /-! Equal original projective representatives with a common nonzero
 fixed vector are equal whenever their quotient is an actual scalar.
 Here scalar recognition is the checked literal D-centre theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -31,9 +36,9 @@ theorem eq_of_projective_eq_of_joint_fixed (s : ℕ)
       _ = ((a • (1 : Mat K (s + 4))) * (v.val : Mat K (s + 4))) *ᵥ x := by rw [hm]
       _ = a • x := by
         rw [← Matrix.mulVec_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec, hv]
-  have ha1 : a = 1 := smul_left_injective K hx (by simpa only [one_smul] using hax.symm)
+  have ha1 : a = 1 := smul_left_injective K hx (by simpa only [one_smul] using! hax.symm)
   apply Subtype.ext
   apply Units.ext
-  simpa only [ha1, one_smul, one_mul] using hm
+  simpa only [ha1, one_smul, one_mul] using! hm
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveFixedVector

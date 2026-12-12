@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.NonaffineLocalDegreeOrdinaryTailNumerics
-import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+module
+
+public import SymmetricSubgroupAsymptotics.NonaffineLocalDegreeOrdinaryTailNumerics
+public import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+
+@[expose] public section
 
 /-! Real LOCAL-degree budgets for the uniform nonaffine block recurrence.
 The top-degree normalization is separate; neither a group-rank inequality
 nor a desired aggregate is an input here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.NonaffineLocalDegreeOrdinaryRealTail
 
@@ -21,13 +26,13 @@ private theorem dyadic_data (r : ℕ) (hr : 1024 ≤ r) :
   let m := Nat.log 2 r
   have hr0 : r ≠ 0 := by omega
   have hm : 10 ≤ m := Nat.le_log_of_pow_le (by decide : 1 < 2)
-    (show 2^10 ≤ r by simpa only [show (2 : ℕ)^10 = 1024 by decide] using hr)
+    (show 2^10 ≤ r by simpa only [show (2 : ℕ)^10 = 1024 by decide] using! hr)
   have hp : (2 : ℝ)^m ≤ (r : ℝ) := by exact_mod_cast Nat.pow_log_le_self 2 hr0
   have hh := IntegerLogSquareRootCeilingCertificate.log_upper r 1 (m+1)
     (by omega) (by decide)
-    (by simpa only [pow_one] using (Nat.lt_pow_succ_log_self (by decide : 1 < 2) r).le)
+    (by simpa only [pow_one] using! (Nat.lt_pow_succ_log_self (by decide : 1 < 2) r).le)
   refine ⟨m,hm,hp,?_⟩
-  simpa only [Nat.cast_add,Nat.cast_one,div_one] using hh
+  simpa only [Nat.cast_add,Nat.cast_one,div_one] using! hh
 
 theorem multiple_factor_budget (r : ℕ) (hr : 1024 ≤ r) :
     (Real.sqrt (r : ℝ)+(Real.logb 2 (r : ℝ))^2+5*Real.logb 2 (r : ℝ)+3/2)*

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoAxes
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoAxes
+
+@[expose] public section
 
 /-! Uniform no-axis-hit reconstruction for the normalized Hermitian
 cone. Semilinearity over the fixed scalars, proved from the centroid,
 is used here only to rule out a nonzero diagonal-mixing functional.
 There is no small-field exception or division by two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -23,7 +28,7 @@ theorem axis1_image_of_semilinear (sigma tau : K ≃+* K)
     E (axis1 sigma a ha) = axis1 sigma (tau a * beta)
       (by rw [map_mul, automorphism_fixed_of_commute sigma tau hcomm a ha, hbeta]) := by
   have hh := hscalar a ha (axis1 sigma 1 (map_one sigma))
-  simpa only [fixedScaleHom_axis1, mul_one, haxis] using hh
+  simpa only [fixedScaleHom_axis1, mul_one, haxis] using! hh
 
 theorem axis1_surjective_of_semilinear (sigma tau : K ≃+* K)
     (hcomm : Function.Commute sigma tau) (E : parameters sigma ≃+ parameters sigma)
@@ -38,7 +43,7 @@ theorem axis1_surjective_of_semilinear (sigma tau : K ≃+* K)
   have ha := automorphism_symm_fixed_of_commute sigma tau hcomm (d / beta) hdiv
   refine ⟨tau.symm (d / beta), ha, ?_⟩
   have hh := axis1_image_of_semilinear sigma tau hcomm E hscalar beta hbeta haxis _ ha
-  simpa only [tau.apply_symm_apply, div_mul_cancel₀ d hbeta0] using hh
+  simpa only [tau.apply_symm_apply, div_mul_cancel₀ d hbeta0] using! hh
 
 theorem first_diagonal_mixing_zero (sigma tau : K ≃+* K)
     (hsigma : ∀ x, sigma (sigma x) = x) (hcomm : Function.Commute sigma tau)

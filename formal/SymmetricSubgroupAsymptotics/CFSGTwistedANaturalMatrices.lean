@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Lie.Matrix
-import Mathlib.Data.Matrix.Basis
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Algebra.Lie.Matrix
+public import Mathlib.Data.Matrix.Basis
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-!
 # Natural matrices for the literal rank-r Serre A table

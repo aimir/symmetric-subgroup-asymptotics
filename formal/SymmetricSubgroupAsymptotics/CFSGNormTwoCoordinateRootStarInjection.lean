@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightLeading
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixOrderedFirstLayer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightLeading
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixOrderedFirstLayer
+
+@[expose] public section
 
 /-! Root-star parameters are separated by their genuine integral lattice
 degrees, after any integral functional taking value one on the selected
@@ -7,6 +11,7 @@ roots. This includes the common head-coordinate of an A-chain star.
 The argument applies in every characteristic and uses no logarithm or
 assumed injectivity of a root product. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootStarInjection
@@ -24,7 +29,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
     [(rootPairing A hs hp).IsReduced] [(rootPairing A hs hp).IsIrreducible]
 local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "ell" => latticeWeight A hs hp b₀
-private abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
+abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
 
 def functionalWeight (H : (Fin r→ℤ)→+ℤ) : (b₀).support⊕Roots A→ℤ := H∘ell
 
@@ -45,11 +50,11 @@ theorem root_firstLayer (K : Type) [Field K] (H : (Fin r→ℤ)→+ℤ)
       a • selectedFieldCoefficient A hd hs hp ho K k := by
   have hfirst : Supported (functionalWeight A hd hs hp ho H) (fun w=>w+1)
       (selectedFieldCoefficient A hd hs hp ho K k) := by
-    simpa only [hk] using support_apply_height ell k.val H _
+    simpa only [hk] using! support_apply_height ell k.val H _
       (selectedFieldCoefficient_support A hd hs hp ho K k)
   have hsecond : Supported (functionalWeight A hd hs hp ho H) (fun w=>w+2)
       (selectedSecondCoefficient A hd hs hp ho K k) := by
-    simpa only [map_add,hk] using support_apply_height ell (k.val+k.val) H _
+    simpa only [map_add,hk] using! support_apply_height ell (k.val+k.val) H _
       (selectedSecondCoefficient_support A hd hs hp ho K k)
   have hdev : (selectedRootElement A hd hs hp ho K k a : CoordMat A hd hs hp ho K)-1=
       a • selectedFieldCoefficient A hd hs hp ho K k+
@@ -80,7 +85,7 @@ theorem rootProduct_firstLayer (K : Type) [Field K] (H : (Fin r→ℤ)→+ℤ)
     exact root_strict A hd hs hp ho K H (f j) (hf j) (v j)
   have hh := (list_product_firstLayer (functionalWeight A hd hs hp ho H) _ hl).2
   have hterm (j : Fin n) := root_firstLayer A hd hs hp ho K H (f j) (hf j) (v j)
-  simpa only [rootProduct,←List.ofFn_comp',List.sum_ofFn,hterm] using hh
+  simpa only [rootProduct,←List.ofFn_comp',List.sum_ofFn,hterm] using! hh
 
 theorem rootProduct_injective (K : Type) [Field K] (H : (Fin r→ℤ)→+ℤ)
     {n : ℕ} (f : Fin n→Roots A) (hf : Function.Injective f)

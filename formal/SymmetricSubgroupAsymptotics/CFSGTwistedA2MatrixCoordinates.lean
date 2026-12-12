@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalCartan
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalCartan
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! Eight integral matrix coordinates for the literal natural A2 model.
 The same coordinate table works over every commutative coefficient ring,

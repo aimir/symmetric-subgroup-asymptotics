@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourInnerBracketSquareSupports
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCharTwoRootWordRewrite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourInnerBracketSquareSupports
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCharTwoRootWordRewrite
+
+@[expose] public section
 
 /-! Whole-block semantics of literal selected-root words. Reverse words
 represent inverses because the SAME parameter1 root elements are involutions
 in characteristic two. Only complete y, reflected-y, C/D/E and T/S blocks
 are bound; no individual selected root is assumed exceptional-fixed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -81,27 +86,27 @@ def outerSquareRoots : List (Roots A) :=
 theorem value_outerRoots (b : Fin 3) :
     rootValue K (outerRoots b)=CFSGReeFFourInnerBracketFixedBlocks.outerBlock K b := by
   simpa only [outerRoots,rootValue_cons,rootValue_nil,mul_one,mul_assoc,
-    CFSGReeFFourInnerBracketFixedBlocks.outerParameter] using
+    CFSGReeFFourInnerBracketFixedBlocks.outerParameter] using!
     (CFSGReeFFourInnerBracketFixedBlocks.outerBlock_eq K b).symm
 
 theorem value_middleRoots (b : Fin 2) :
     rootValue K (middleRoots b)=CFSGReeFFourInnerBracketFixedBlocks.middleBlock K b := by
   simpa only [middleRoots,rootValue_cons,rootValue_nil,mul_one,mul_assoc,
-    CFSGReeFFourInnerBracketFixedBlocks.middleParameter] using
+    CFSGReeFFourInnerBracketFixedBlocks.middleParameter] using!
     (CFSGReeFFourInnerBracketFixedBlocks.middleBlock_eq K b).symm
 
 theorem value_yRoots : rootValue K yRoots=yWord K := by
-  simpa only [yRoots,rootValue_cons,rootValue_nil,mul_one,mul_assoc,yParameter] using
+  simpa only [yRoots,rootValue_cons,rootValue_nil,mul_one,mul_assoc,yParameter] using!
     (yWord_eq K).symm
 
 theorem value_squareRoots : rootValue K squareRoots=squareWord K := by
-  simpa only [squareRoots,rootValue_cons,rootValue_nil,mul_one,mul_assoc,bracketParameter] using
+  simpa only [squareRoots,rootValue_cons,rootValue_nil,mul_one,mul_assoc,bracketParameter] using!
     (squareWord_eq K).symm
 
 theorem value_outerSquareRoots : rootValue K outerSquareRoots=
     (MulAut.conj (canonicalWord e6Data K [0,5,1])) (squareWord K) := by
   simpa only [outerSquareRoots,rootValue_cons,rootValue_nil,mul_one,mul_assoc,
-    outerSquareParameter] using (squareWord_outer_conjugate K).symm
+    outerSquareParameter] using! (squareWord_outer_conjugate K).symm
 
 private theorem reflected_parameter (i : Fin 4) :
     (MulAut.conj (canonicalWord e6Data K [0,5,1])) (yParameter K i 1)=
@@ -125,6 +130,6 @@ theorem value_reflectedRoots : rootValue K reflectedRoots=
   have he := (congrArg F (yWord_eq K)).trans (hm.trans
     (congrArg₂ (fun a c => a*c)
       (congrArg₂ (fun a c => a*c) (congrArg₂ (fun a c => a*c) h0 h1) h2) h3))
-  simpa only [reflectedRoots,rootValue_cons,rootValue_nil,mul_one,mul_assoc] using he.symm
+  simpa only [reflectedRoots,rootValue_cons,rootValue_nil,mul_one,mul_assoc] using! he.symm
 
 end SymmetricSubgroupAsymptotics.CFSGReeFFourInnerBracketRootWordSemantics

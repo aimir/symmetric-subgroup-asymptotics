@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.LocalChiefNonabelianStep
-import SymmetricSubgroupAsymptotics.LocalChiefCoprimeOrderStep
-import SymmetricSubgroupAsymptotics.LocalChiefIntersectionStep
-import SymmetricSubgroupAsymptotics.ChiefTernaryWeights
-import SymmetricSubgroupAsymptotics.AbelianMinimalNormal
+module
+
+public import SymmetricSubgroupAsymptotics.LocalChiefNonabelianStep
+public import SymmetricSubgroupAsymptotics.LocalChiefCoprimeOrderStep
+public import SymmetricSubgroupAsymptotics.LocalChiefIntersectionStep
+public import SymmetricSubgroupAsymptotics.ChiefTernaryWeights
+public import SymmetricSubgroupAsymptotics.AbelianMinimalNormal
+
+@[expose] public section
 
 /-! Every actual local chief factor installs its correct original
 intersection step. The three alternatives are proved from the actual

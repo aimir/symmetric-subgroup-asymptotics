@@ -5,6 +5,7 @@ The local weight is independently known data: it must not contain the
 unknown transitive count at the current or any other degree. Only the
 single smaller top count in the final recurrence is recursive. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open Filter
@@ -62,8 +63,8 @@ theorem nodeWeight_eventually (A : ℕ) (b : ℕ → ℕ → ℕ)
     dsimp only [degreeTerm]
     split_ifs with h
     · obtain ⟨hr,ht,heq⟩ := h
-      simpa only [heq] using hN r (n/r) hr ht (by omega)
-    · simpa only [Nat.cast_zero] using (show (0 : ℝ) ≤ E by linarith only [hE])
+      simpa only [heq] using! hN r (n/r) hr ht (by omega)
+    · simpa only [Nat.cast_zero] using! (show (0 : ℝ) ≤ E by linarith only [hE])
   have hsum : (∑ r ∈ Finset.range (n+1), (degreeTerm b n r : ℝ)) ≤
       ((n : ℝ)+1)*E := by
     calc

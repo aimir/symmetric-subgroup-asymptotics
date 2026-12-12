@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.NaturalThreeNormalClassification
 import Mathlib.Data.ZMod.Basic
 import Mathlib.GroupTheory.Perm.Fin
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinarySymmetricThreeAugmentation
 open BinarySymmetricThreeTwoRowUniform (Bit Space)

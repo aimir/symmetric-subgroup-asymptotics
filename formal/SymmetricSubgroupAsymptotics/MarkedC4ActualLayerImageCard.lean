@@ -5,6 +5,7 @@ The diagonal quotient is factored through an ACTUAL surjection; no extension
 of characters from subgroups is invoked. This is valid for original finite
 nonabelian sources and their commutative target images. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualLayerImageCard

@@ -8,6 +8,7 @@ classes. A surjective homomorphism whose kernel is precisely {1,z}
 has exactly these pairs as its conjugacy-class fibres. The finite
 class-count identity retains the actual homomorphism and kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CentralInvolutionConjugacyClasses
 variable {G Q : Type*} [Group G] [Group Q]

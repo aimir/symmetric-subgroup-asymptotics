@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryLongLeviCentralFixedAxes
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryLongLeviCentralCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryLongLeviCentralFixedAxes
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryLongLeviCentralCoordinates
+
+@[expose] public section
 
 /-! Full actual positive-long Levi covariance on the same seven central
 coordinates. The shear is additive in characteristic two; no K-linearity
 is asserted here, and its literal square term is retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -19,9 +24,9 @@ private theorem square_add {K : Type} [CommRing K] [CharP K 2] (x y : K) :
     (x+y)^2=x^2+y^2+(x*y+x*y) := by ring
     _=x^2+y^2 := by rw [CharTwo.add_self_eq_zero,add_zero]
 
-private abbrev Raw (K : Type) := K × ((Fin 3 → K) × (Fin 3 → K))
+abbrev Raw (K : Type) := K × ((Fin 3 → K) × (Fin 3 → K))
 
-private def longShearAdd (K : Type) [Field K] [CharP K 2] (a : K) : Raw K →+ Raw K where
+def longShearAdd (K : Type) [Field K] [CharP K 2] (a : K) : Raw K →+ Raw K where
   toFun x := (x.1+a*(x.2.1 2)^2,(x.2.1,x.2.2+Pi.single 2 (a*x.2.1 2)))
   map_zero' := by
     change ((0 : K)+a*0^2,((0 : Fin 3 → K),(0 : Fin 3 → K)+Pi.single (2 : Fin 3) (a*0)))=(0,(0,0))
@@ -77,8 +82,8 @@ private theorem seven_axis_ext {K G : Type} [AddCommGroup K] [Group G]
     apply Prod.ext
     · simp
     · apply Prod.ext
-      · simpa using hu0
-      · simpa using hv0
+      · simpa using! hu0
+      · simpa using! hv0
   calc
     f x = f (Multiplicative.ofAdd (c,(0,0))) *
         f (Multiplicative.ofAdd (0,(Pi.single (0 : Fin 3) (u 0),0))) *

@@ -62,6 +62,7 @@ theorem trans {H : Subgroup G} {g : ι → G} {u v w : Word ι}
     (h : Link H g u v) (k : Link H g v w) : Link H g u w := by
   have hh := H.mul_mem h k
   change (eval g u * (eval g v)⁻¹) * (eval g v * (eval g w)⁻¹) ∈ H at hh
+  change eval g u * (eval g w)⁻¹ ∈ H
   simpa only [mul_assoc,inv_mul_cancel_left] using hh
 
 theorem right {H : Subgroup G} {g : ι → G} {u v : Word ι}

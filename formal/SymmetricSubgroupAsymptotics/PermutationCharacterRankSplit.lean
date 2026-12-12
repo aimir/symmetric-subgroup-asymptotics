@@ -1,10 +1,14 @@
-import SymmetricSubgroupAsymptotics.PrimeRelativeCharacters
-import Mathlib.Algebra.Group.Action.End
-import Mathlib.GroupTheory.GroupAction.SubMulAction
-import Mathlib.GroupTheory.PGroup
-import Mathlib.Data.Finite.Card
-import Mathlib.Data.Nat.ModEq
-import Mathlib.Logic.Equiv.Sum
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeRelativeCharacters
+public import Mathlib.Algebra.Group.Action.End
+public import Mathlib.GroupTheory.GroupAction.SubMulAction
+public import Mathlib.GroupTheory.PGroup
+public import Mathlib.SetTheory.Cardinal.NatCard
+public import Mathlib.Data.Nat.ModEq
+public import Mathlib.Logic.Equiv.Sum
+
+@[expose] public section
 
 /-! The intransitive character-rank step for an actual permutation action.
 Restriction to an invariant subset gives its literal permutation image.
@@ -13,6 +17,7 @@ The extension inequality and relative-to-absolute inclusion then split
 the rank. No comparison of a subgroup's rank with its ambient rank is used.
 The final induction interface still requires the bounds on smaller actions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.PermutationCharacterRankSplit
@@ -94,8 +99,9 @@ theorem rank_le_image_add_kernel [Finite G] (S : SubMulAction G X)
 theorem card_split [Finite X] (S : SubMulAction G X) :
     Nat.card S + Nat.card ↥(Sᶜ) = Nat.card X := by
   classical
-  simpa only [Nat.card_sum] using
-    Nat.card_congr (Equiv.sumCompl (fun x : X => x ∈ S))
+  have h := Nat.card_congr (Equiv.sumCompl (fun x : X => x ∈ S))
+  rw [Nat.card_sum] at h
+  exact h
 
 theorem degrees_lt [Finite X] (S : SubMulAction G X)
     (hS : (S : Set X).Nonempty) (hC : (Sᶜ : Set X).Nonempty) :

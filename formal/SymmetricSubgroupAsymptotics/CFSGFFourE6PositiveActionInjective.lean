@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveCartanKernel
-import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveSylow
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalGoodSylow
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveCartanKernel
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveSylow
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalGoodSylow
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-! The actual positive Sylow injects into the SAME original F4 action
 image, so its cardinality survives that surjective source-image step.

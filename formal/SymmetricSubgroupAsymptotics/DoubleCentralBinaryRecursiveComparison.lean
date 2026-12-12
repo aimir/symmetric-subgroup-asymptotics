@@ -11,6 +11,7 @@ of the particular permutation action used later to realize the comparator.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -81,7 +82,7 @@ noncomputable def centralProductComparison
   let D := centralComparison A pi hpi hcentral hkernel
   apply D.prodC2 1
   intro b J
-  simpa only [Nat.cast_one, one_mul] using
+  simpa only [Nat.cast_one, one_mul] using!
     completeQuotientWeight_le_of_surjective
       (MonoidHom.id (Comparator A)) Function.surjective_id J
 
@@ -111,7 +112,7 @@ theorem mapAfterCentralAxis_central_kernel
       ∀ x, z * x = x * z := by
   intro z hz x
   have hz' : z ∈ pi.ker.map (QuotientGroup.mk' S.C) := by
-    simpa only [mapAfterCentralAxis, QuotientGroup.ker_lift] using hz
+    simpa only [mapAfterCentralAxis, QuotientGroup.ker_lift] using! hz
   exact (Subgroup.mem_center_iff.mp (S.quotientKernel_le_center hz') x).symm
 
 theorem mapAfterCentralAxis_kernel_card_le
@@ -135,7 +136,7 @@ theorem mapAfterCentralAxis_kernel_card_le
   rw [Subgroup.index_ker, f.range_eq_top_of_surjective hf,
     Nat.card_congr Subgroup.topEquiv.toEquiv, hkerCard] at hcard
   have hcard' : 2 * Nat.card L = Nat.card pi.ker := by
-    simpa only [K] using hcard
+    simpa only [K] using! hcard
   have hLcard : Nat.card L ≤ 2 := by omega
   have hkerLift : (mapAfterCentralAxis A pi S).ker = L := by
     simpa only [mapAfterCentralAxis, K, q, L,
@@ -195,7 +196,7 @@ noncomputable def centralSeriesComparison
       product_complete_bound := Dprod.completeQuotientWeight_le }
   · intro z hz x
     have hzC : z ∈ S.C := by
-      simpa only [QuotientGroup.ker_mk'] using hz
+      simpa only [QuotientGroup.ker_mk'] using! hz
     exact (Subgroup.mem_center_iff.mp (S.C_le_center hzC) x).symm
   · rw [QuotientGroup.ker_mk', S.C_card]
 

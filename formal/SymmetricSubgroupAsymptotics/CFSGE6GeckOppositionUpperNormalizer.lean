@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckOppositeOrbitParabolic
-import SymmetricSubgroupAsymptotics.CFSGE6GeckIntermediateOvergroup
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateOrbitCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckOppositeOrbitParabolic
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckIntermediateOvergroup
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateOrbitCardinality
+
+@[expose] public section
 
 /-! Actual relative opposition transports the whole positive fixed
 normalizer onto the whole negative fixed normalizer inside J. Elements
 of the simultaneous ambient normalizer that lie in J normalize both
 fixed root parts, since J is pointwise fixed by the same twist. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

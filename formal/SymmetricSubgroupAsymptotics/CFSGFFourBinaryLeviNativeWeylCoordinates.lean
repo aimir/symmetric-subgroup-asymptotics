@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryNativeCentralAction
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryShortLeviWeylRoots
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSimpleWeyl
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryNativeCentralAction
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryShortLeviWeylRoots
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSimpleWeyl
+
+@[expose] public section
 
 /-! Actual native short Weyl words swap both paired-coordinate blocks.
 Their point lift fixes the central coordinate because the literal dot
 product is unchanged. This matches the displayed F4 Weyl axis formulas. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

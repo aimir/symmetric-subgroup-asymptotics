@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6FoldedCenterScalars
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDiagonalCartan
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCharTwoColumnRigidity
-import SymmetricSubgroupAsymptotics.CFSGFFourE6ActionCentralKernel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6FoldedCenterScalars
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDiagonalCartan
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCharTwoColumnRigidity
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6ActionCentralKernel
+
+@[expose] public section
 
 /-! The actual folded matrix group has trivial centre in characteristic
 two. Its central elements fix Cartan columns and commute with every
@@ -9,6 +13,7 @@ ambient signed simple unit; actual Weyl root-column transport kills the
 entire diagonal residual. Consequently the SAME original image action
 is faithful, without an ordinary F4 simplicity assumption.
 -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

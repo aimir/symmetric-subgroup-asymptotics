@@ -1,6 +1,7 @@
 import SymmetricSubgroupAsymptotics.Row74PairProjectionGraph
 import SymmetricSubgroupAsymptotics.Row74OriginalPrimitivePairTop
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Row74OriginalFaithfulPairTop
 open Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer

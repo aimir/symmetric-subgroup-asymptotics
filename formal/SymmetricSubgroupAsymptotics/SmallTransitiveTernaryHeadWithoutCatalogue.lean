@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveTernaryStrictHeadAwayFromTenTwelve
 /-! The direct actual degree6/9 small-head induction without degree18 or a
 global strict-head input. Only actual local primitive6/9 bounds are used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -29,17 +30,17 @@ theorem transitive_degreeSix_ternaryHead_le_one_without_catalogue
       Classical.choice (originalMinimalBlock_nonempty ω₀ hp)
     let r := Nat.card D.Fibre
     let s := Nat.card D.Points
-    have hr : 2 ≤ r := by simpa only [r] using D.degrees_ge_two.1
-    have hs : 2 ≤ s := by simpa only [s] using D.degrees_ge_two.2
+    have hr : 2 ≤ r := by simpa only [r] using! D.degrees_ge_two.1
+    have hs : 2 ≤ s := by simpa only [s] using! D.degrees_ge_two.2
     have hrs : r * s = 6 := by
-      simpa only [r, s, hdegree] using D.degree_product
+      simpa only [r, s, hdegree] using! D.degree_product
     have hrle : r ≤ 6 := Nat.le_of_dvd (by decide) ⟨s, hrs.symm⟩
     have hsle : s ≤ 6 := Nat.le_of_dvd (by decide) ⟨r, by
-      simpa [Nat.mul_comm] using hrs.symm⟩
+      simpa [Nat.mul_comm] using! hrs.symm⟩
     have hfactors : (r = 2 ∧ s = 3) ∨ (r = 3 ∧ s = 2) := by
       interval_cases r <;> interval_cases s <;> omega
     letI : Nontrivial D.Fibre :=
-      Finite.one_lt_card_iff_nontrivial.mp (by simpa only [r] using hr)
+      Finite.one_lt_card_iff_nontrivial.mp (by change 1 < r; omega)
     letI : Finite D.Component :=
       Finite.of_surjective
         (originalBlockFibreAction D.map D.map_equivariant D.base).rangeRestrict
@@ -53,26 +54,26 @@ theorem transitive_degreeSix_ternaryHead_le_one_without_catalogue
     · let c := actualChiefSeries D.Component
       have hc : actualChiefSeriesTernaryWeight c = 0 :=
         permutationChiefWeight_eq_zero_of_card_le_two D.Component c (by
-          simpa only [r] using h23.1.le)
+          simpa only [r] using! h23.1.le)
       have ht := transitive_degreeThree_ternaryHead_le_one T (by
-        simpa only [s] using h23.2)
+        simpa only [s] using! h23.2)
       have h := D.head_bound_nat N c
       have ht' : Module.finrank (ZMod 3)
           (primeRelativeCharacters 3 (originalNormalRange D.topMap N)) ≤ 1 := by
-        simpa only [T] using ht
-      exact h.trans (by simpa only [hc, zero_mul, zero_add] using ht')
+        simpa only [T] using! ht
+      exact h.trans (by simpa only [hc, zero_mul, zero_add] using! ht')
     · let c := actualChiefSeries D.Component
       have hc : actualChiefSeriesTernaryWeight c ≤ 1 :=
         permutationChiefWeight_le_one_of_card_le_five D.Component c (by
-          simpa only [r] using h32.1.le.trans (by decide : 3 ≤ 5))
+          simpa only [r] using! h32.1.le.trans (by decide : 3 ≤ 5))
       have ht := transitive_degreeTwo_ternaryHead_eq_zero T (by
-        simpa only [s] using h32.2)
+        simpa only [s] using! h32.2)
       have h := D.head_bound_nat N c
       have ht' : Module.finrank (ZMod 3)
           (primeRelativeCharacters 3 (originalNormalRange D.topMap N)) = 0 := by
-        simpa only [T] using ht
+        simpa only [T] using! ht
       have hsCard : Nat.card D.Points = 2 := by
-        simpa only [s] using h32.2
+        simpa only [s] using! h32.2
       exact h.trans (by
         rw [ht', hsCard, ternaryIndexWidth_two, mul_one, add_zero]
         exact hc)
@@ -99,10 +100,10 @@ theorem transitive_degreeNine_ternaryHead_le_two_without_catalogue
       Classical.choice (originalMinimalBlock_nonempty ω₀ hp)
     let r := Nat.card D.Fibre
     let s := Nat.card D.Points
-    have hr : 2 ≤ r := by simpa only [r] using D.degrees_ge_two.1
-    have hs : 2 ≤ s := by simpa only [s] using D.degrees_ge_two.2
+    have hr : 2 ≤ r := by simpa only [r] using! D.degrees_ge_two.1
+    have hs : 2 ≤ s := by simpa only [s] using! D.degrees_ge_two.2
     have hrs : r * s = 9 := by
-      simpa only [r, s, hdegree] using D.degree_product
+      simpa only [r, s, hdegree] using! D.degree_product
     have hrle : r ≤ 9 := Nat.le_of_dvd (by decide) ⟨s, hrs.symm⟩
     have hr3 : r = 3 := by
       interval_cases r <;> omega
@@ -110,7 +111,7 @@ theorem transitive_degreeNine_ternaryHead_le_two_without_catalogue
       rw [hr3] at hrs
       omega
     letI : Nontrivial D.Fibre :=
-      Finite.one_lt_card_iff_nontrivial.mp (by simpa only [r] using hr)
+      Finite.one_lt_card_iff_nontrivial.mp (by change 1 < r; omega)
     letI : Finite D.Component :=
       Finite.of_surjective
         (originalBlockFibreAction D.map D.map_equivariant D.base).rangeRestrict
@@ -118,7 +119,7 @@ theorem transitive_degreeNine_ternaryHead_le_two_without_catalogue
     let c := actualChiefSeries D.Component
     have hc : actualChiefSeriesTernaryWeight c ≤ 1 :=
       permutationChiefWeight_le_one_of_card_le_five D.Component c (by
-        simpa only [r, hr3] using (by decide : 3 ≤ 5))
+        simpa only [r, hr3] using! (by decide : 3 ≤ 5))
     letI : MulAction.IsPretransitive D.Top D.Points := D.top_pretransitive
     letI : FaithfulSMul D.Top D.Points := D.top_faithful
     letI : Finite D.Top := D.top_finite
@@ -128,9 +129,9 @@ theorem transitive_degreeNine_ternaryHead_le_two_without_catalogue
     have h := D.head_bound_nat N c
     have ht' : Module.finrank (ZMod 3)
         (primeRelativeCharacters 3 (originalNormalRange D.topMap N)) ≤ 1 := by
-      simpa only [T] using ht
+      simpa only [T] using! ht
     have hsCard : Nat.card D.Points = 3 := by
-      simpa only [s] using hs3
+      simpa only [s] using! hs3
     exact h.trans (by
       rw [hsCard, ternaryIndexWidth_three, mul_one]
       omega)

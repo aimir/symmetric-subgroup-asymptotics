@@ -5,6 +5,9 @@ import Mathlib.GroupTheory.Perm.Cycle.Type
 disjoint support: the actual commutator would have order three inside
 that two-subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGNormalTwoGroupDisjointThreeCycle
@@ -18,7 +21,7 @@ theorem impossible {X : Type*} [Fintype X] [DecidableEq X]
   have hm : c * g⁻¹ * c⁻¹ ∈ P :=
     ((Subgroup.mem_normalizer_iff.mp hcN) g⁻¹).mp (P.inv_mem hg)
   have hcomm : g * c * g⁻¹ * c⁻¹ ∈ P := by
-    simpa only [mul_assoc] using P.mul_mem hg hm
+    simpa only [mul_assoc] using! P.mul_mem hg hm
   let a : P := ⟨g * c * g⁻¹ * c⁻¹, hcomm⟩
   have ha : orderOf a = 3 := by
     rw [Subgroup.orderOf_mk]

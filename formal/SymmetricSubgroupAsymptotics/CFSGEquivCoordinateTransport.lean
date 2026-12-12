@@ -1,9 +1,14 @@
-import Mathlib.Algebra.Group.Equiv.Basic
-import Mathlib.Algebra.Group.Hom.Defs
+module
+
+public import Mathlib.Algebra.Group.Equiv.Basic
+public import Mathlib.Algebra.Group.Hom.Defs
+
+@[expose] public section
 
 /-! Small typed equivalence identities keep concrete quotient coordinate
 proofs abstract while retaining their literal inclusions and actions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGEquivCoordinateTransport
 

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7CompleteSourceRankTailBridge
-import SymmetricSubgroupAsymptotics.Non2PreE7PaddedCertificateNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7CompleteSourceRankTailBridge
+public import SymmetricSubgroupAsymptotics.Non2PreE7PaddedCertificateNumerics
+
+@[expose] public section
 
 /-!
 # Uniform quotient tails as complete pre-E7 sources
@@ -13,13 +17,14 @@ introduced.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
 namespace SymmetricSubgroupAsymptotics
 namespace Non2UnipotentPrefixFiniteMenu
 
-private abbrev NormalAxis {w : ℕ} (U : PreE7NonPairActionClass w) :=
+abbrev NormalAxis {w : ℕ} (U : PreE7NonPairActionClass w) :=
   {N : Subgroup (preE7NonPairAction w U) // N.Normal}
 
 /-- From width four onward, a two-point trivial seed has the padding margin
@@ -114,7 +119,7 @@ noncomputable def certificate :
       broad_source_envelope := by
         intro b J
         rw [completeQuotientWeight_eq_one_of_subsingleton (R := PUnit) J]
-        simpa using D.broad_source_envelope b J }
+        simpa using! D.broad_source_envelope b J }
 
 /-- Every transfer parameter is forced by the standard two-point padding
 and the supplied cold-window inequality. -/
@@ -122,11 +127,11 @@ theorem parameters :
     PreE7CharacterEntryParameters preE7CharacterRho w
       D.certificate.v D.certificate.eta D.certificate.delta
       D.certificate.cutoff D.certificate.alpha D.certificate.theta := by
-  simpa [certificate] using
+  simpa [certificate] using!
     (preE7Padded_entryParameters_withTail
       (w := w) (v0 := 2) (eta := (0 : ℝ)) (theta := D.theta)
       (by norm_num) (by norm_num)
-      (by simpa using preE7_trivialSeed_margin D.width_lower)
+      (by simpa using! preE7_trivialSeed_margin D.width_lower)
       D.theta_window)
 
 /-- The quotient-tail source is a complete numerical earlier-owner source. -/

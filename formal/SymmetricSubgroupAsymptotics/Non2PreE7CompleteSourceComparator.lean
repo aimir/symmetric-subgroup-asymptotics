@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7NumericalEarlierPackage
-import SymmetricSubgroupAsymptotics.SemisimpleOuterFibre
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7NumericalEarlierPackage
+public import SymmetricSubgroupAsymptotics.SemisimpleOuterFibre
+
+@[expose] public section
 
 /-!
 # Direct complete-source comparators for pre-E7 owners
@@ -16,6 +20,7 @@ times one simple-factor product.  That product is now paid once.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -97,7 +102,7 @@ noncomputable def localCertificate
       (preE7NonPairAction w i) P hP C.action C.action_injective
       (C.D b) (C.T b) C.eta C.theta C.delta C.cutoff
       (C.D_nonneg b) (C.T_nonneg b) hsource
-    simpa only [C.alpha_eq, add_zero] using h
+    simpa only [C.alpha_eq, add_zero] using! h
 
 /-- The exceptional scalar of a complete-source comparator is zero. -/
 noncomputable def localPackage
@@ -217,6 +222,8 @@ noncomputable def certificate :
         fusionSurvivingEpiCount_le_groupEpimorphism_card U
           (preE7NoPairNoC3BroadActionPredicate w i b) N J)
     have houter := D.chart.outerSum_le (J := J)
+    rw [show Fintype.ofFinite (Subgroup U) =
+      (inferInstance : Fintype (Subgroup U)) from Subsingleton.elim _ _] at houter
     have hfactor := D.outer_bound b J
     have hweight : 0 ≤ completeQuotientWeight
         (R := U ⧸ D.E) J := completeQuotientWeight_nonneg J
@@ -228,7 +235,7 @@ noncomputable def certificate :
       _ ≤ completeQuotientWeight (R := U ⧸ D.E) J *
             D.chart.outerFactor (Real.logb 2 (Nat.card J)) := by
         simpa only [U, completeQuotientWeight, completeQuotientCount,
-          Nat.cast_sum] using houter
+          Nat.cast_sum] using! houter
       _ ≤ completeQuotientWeight (R := U ⧸ D.E) J *
             (D.coefficient b * (2 : ℝ) ^ (D.eta * b)) :=
         mul_le_mul_of_nonneg_left hfactor hweight
@@ -316,6 +323,8 @@ noncomputable def certificate :
         fusionSurvivingEpiCount_le_groupEpimorphism_card U
           (preE7NoPairNoC3BroadActionPredicate w i b) N J)
     have houter := D.chart.outerSum_le (J := J)
+    rw [show Fintype.ofFinite (Subgroup U) =
+      (inferInstance : Fintype (Subgroup U)) from Subsingleton.elim _ _] at houter
     calc
       fusionCompleteSourceSum U
           (preE7NoPairNoC3BroadActionPredicate w i b) J ≤
@@ -324,7 +333,7 @@ noncomputable def certificate :
       _ ≤ completeQuotientWeight (R := U ⧸ D.E) J *
             D.chart.outerFactor (Real.logb 2 (Nat.card J)) := by
         simpa only [U, completeQuotientWeight, completeQuotientCount,
-          Nat.cast_sum] using houter
+          Nat.cast_sum] using! houter
       _ ≤ D.coefficient b * (2 : ℝ) ^ (D.eta * b) :=
         D.combined_bound b J
       _ = (D.coefficient b * (2 : ℝ) ^ (D.eta * b)) * 1 +

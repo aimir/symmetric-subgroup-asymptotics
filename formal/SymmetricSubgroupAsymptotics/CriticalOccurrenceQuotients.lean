@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CriticalProductTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CriticalProductTransport
+
+@[expose] public section
 
 /-! Binary quotients of every original occurrence, including unsplit V4 blocks. -/
 

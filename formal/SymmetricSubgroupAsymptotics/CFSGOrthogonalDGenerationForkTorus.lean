@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSLDouble
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryElements
-import SymmetricSubgroupAsymptotics.CFSGTypeARootTorus
-import Mathlib.LinearAlgebra.Matrix.Reindex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSLDouble
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryElements
+public import SymmetricSubgroupAsymptotics.CFSGTypeARootTorus
+public import Mathlib.LinearAlgebra.Matrix.Reindex
+
+@[expose] public section
 
 /-! The actual D fork torus has the expected four diagonal weights.
 The proof reindexes a literal chain-root word by an ambient algebra

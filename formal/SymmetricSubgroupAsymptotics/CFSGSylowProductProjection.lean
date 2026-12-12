@@ -4,6 +4,9 @@ import Mathlib.GroupTheory.Sylow
 pure coordinate projections of each of its elements. Its underlying
 subgroup is exactly the product of its two actual projection images. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGSylowProductProjection
@@ -29,7 +32,7 @@ theorem coe_eq_prod_maps (P : Sylow p (A × B)) :
   have hle : (P : Subgroup (A × B)) ≤ H.prod K := by
     intro g hg
     exact ⟨⟨g, hg, rfl⟩, ⟨g, hg, rfl⟩⟩
-  exact (P.3 hHK hle).symm
+  exact P.maximal_isPGroup.eq_of_le hHK hle
 
 theorem fst_pure_mem (P : Sylow p (A × B)) {g : A × B} (hg : g ∈ P) :
     (g.1, 1) ∈ P := by

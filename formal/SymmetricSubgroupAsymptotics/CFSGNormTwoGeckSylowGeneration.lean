@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPositivePGroup
-import SymmetricSubgroupAsymptotics.CFSGTwoPSubgroupsSylowGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPositivePGroup
+public import SymmetricSubgroupAsymptotics.CFSGTwoPSubgroupsSylowGeneration
+
+@[expose] public section
 
 /-! Actual two-conjugate-Sylow generation of the canonical finite Geck
 matrix group. The positive/negative groups need not be Sylow, and the

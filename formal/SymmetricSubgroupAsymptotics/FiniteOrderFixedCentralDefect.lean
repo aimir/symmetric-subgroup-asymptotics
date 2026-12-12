@@ -1,14 +1,19 @@
-import Mathlib.Algebra.Group.End
-import Mathlib.Algebra.Group.Subgroup.Ker
-import Mathlib.Algebra.Group.TypeTags.Basic
-import Mathlib.Algebra.Field.Defs
-import Mathlib.Tactic.Group
+module
+
+public import Mathlib.Algebra.Group.End
+public import Mathlib.Algebra.Group.Subgroup.Ker
+public import Mathlib.Algebra.Group.TypeTags.Basic
+public import Mathlib.Algebra.Field.Defs
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! A fixed additive-field defect cannot survive an automorphism whose
 order is invertible in that field. This proves actual fixedness of a
 given lift; no canonical section, quotient-fixed lifting assumption or
 centrality hypothesis is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteOrderFixedCentralDefect
@@ -43,10 +48,10 @@ theorem fixed_of_field_defect {G K : Type*} [Group G] [Field K]
     group
   apply fixed_of_fixed_defect T n hT x (z a) hd (hfix a)
   intro hp
-  have hap : a^n=1 := hz (by simpa only [map_pow,map_one] using hp)
+  have hap : a^n=1 := hz (by simpa only [map_pow,map_one] using! hp)
   have hzero : (n : K)*a.toAdd=0 := by
     have h := congrArg Multiplicative.toAdd hap
-    simpa only [toAdd_pow,toAdd_one,nsmul_eq_mul] using h
+    simpa only [toAdd_pow,toAdd_one,nsmul_eq_mul] using! h
   have ha0 : a.toAdd=0 := (mul_eq_zero.mp hzero).resolve_left hn
   have ha1 : a=1 := congrArg Multiplicative.ofAdd ha0
   rw [ha1,map_one]

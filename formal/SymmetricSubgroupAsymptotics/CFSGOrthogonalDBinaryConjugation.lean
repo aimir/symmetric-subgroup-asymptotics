@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryCoxeterMatrix
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryStarArrays
-import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialRootAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryCoxeterMatrix
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryStarArrays
+public import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialRootAction
+
+@[expose] public section
 
 /-! Sparse root-array transport by the actual binary D Coxeter word.
 The paired coordinate is retained in every conjugation formula. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryConjugation
@@ -37,7 +42,7 @@ theorem conjugation_single (s : ℕ) (a b : Index (s + 2)) :
       ((coxeterWeyl K (s + 1)).val : Mat K (s + 2)) * Matrix.single a b 1 *
         (↑((coxeterWeyl K (s + 1)).val⁻¹) : Mat K (s + 2)) =
       1 + Matrix.single (cyclePerm s a) (cyclePerm s b) 1 := by
-    simpa only [mul_add, add_mul, mul_one, one_mul, mul_assoc, Units.mul_inv] using hc
+    simpa only [mul_add, add_mul, mul_one, one_mul, mul_assoc, Units.mul_inv] using! hc
   exact add_left_cancel hh
 
 theorem conjugation_rootArray (s : ℕ) (a b : Index (s + 2)) :
@@ -57,6 +62,6 @@ theorem inverse_conjugation_rootArray (s : ℕ) (a b : Index (s + 2)) :
     (↑((coxeterWeyl K (s + 1)).val⁻¹) : Mat K (s + 2)) * A *
       ((coxeterWeyl K (s + 1)).val : Mat K (s + 2))) hh
   simpa only [mul_assoc, Units.inv_mul_cancel_left, Units.inv_mul, Units.mul_inv,
-    one_mul, mul_one] using hc.symm
+    one_mul, mul_one] using! hc.symm
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryConjugation

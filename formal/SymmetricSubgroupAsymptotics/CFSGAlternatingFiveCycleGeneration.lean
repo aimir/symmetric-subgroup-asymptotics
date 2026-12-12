@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.CFSGAlternatingCyclicDoubleSwap
 The third translate shares one transposition with the original double
 swap, so that factor cancels and leaves an adjacent three-cycle. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -51,7 +54,7 @@ theorem alternating_le_of_five_rotation_doubleSwap
         Set (Equiv.Perm (Cycle 1))) = alternatingGroup (Cycle 1) := by
     apply evenPairClosure_eq_alternating (by norm_num [Nat.card_eq_fintype_card, ZMod.card])
       (rotation 1) (Equiv.swap (3 : Cycle 1) 4) _ (Equiv.swap_inv _ _)
-    · simpa only [show rotation 1 (3 : Cycle 1) = 4 by decide] using
+    · simpa only [show rotation 1 (3 : Cycle 1) = 4 by decide] using!
         Equiv.Perm.closure_cycle_adjacent_swap (rotation_isCycle 1 (by decide))
           (rotation_support 1 (by decide)) (3 : Cycle 1)
     · exact Equiv.Perm.mem_alternatingGroup.mpr (rotation_even 1)

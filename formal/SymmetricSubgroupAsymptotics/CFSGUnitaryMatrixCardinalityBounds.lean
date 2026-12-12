@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitarySpecialIsometryEquiv
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveCover
-import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearCardComparison
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitarySpecialIsometryEquiv
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveCover
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearCardComparison
+
+@[expose] public section
 
 /-! Uniform same-matrix unitary cardinal comparisons. The special
 isometries are the actual natural fixed group, and its projective kernel
 embeds in the already counted original SL centre. These are count inputs
 for geometric automorphism reconstruction, not a claimed Outer bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
@@ -19,7 +24,7 @@ theorem signedReversal_hermitian (q : CFSG.PrimePower) (r : ℕ) :
         (signedReversalUnit (q.Extension 2) r : Mat (q.Extension 2) r).transpose := by
   have hh := signedMiddle_hermitian (q.Extension 2) (definingFieldAutomorphism q 2).toRingHom r
   rw [Matrix.map_neg _ (map_neg _) _] at hh
-  simpa only [Matrix.transpose_neg, smul_neg, neg_inj] using hh
+  simpa only [Matrix.transpose_neg, smul_neg, neg_inj] using! hh
 
 theorem unitary_linearSimilitudes_card_le (q : CFSG.PrimePower) (r : ℕ) :
     Nat.card (similitudes (definingFieldAutomorphism q 2) (signedReversalUnit (q.Extension 2) r)) ≤
@@ -56,7 +61,7 @@ theorem unitaryProjectiveCover_kernel_card_le (q : CFSG.PrimePower) (s : ℕ) :
     (unitaryCoverKernelToSLCenter_injective q s)
   have hc := CFSGProjectiveLinearCardComparison.specialLinear_center_card_le_dimension
     (F := q.Extension 2) (n := Fin (s + 3 + 1))
-  exact hh.trans (by simpa only [Fintype.card_fin] using hc)
+  exact hh.trans (by simpa only [Fintype.card_fin] using! hc)
 
 theorem unitary_naturalFixed_card_le_projective_mul_dimension (q : CFSG.PrimePower) (s : ℕ) :
     Nat.card (naturalFixed (s + 3) q) ≤

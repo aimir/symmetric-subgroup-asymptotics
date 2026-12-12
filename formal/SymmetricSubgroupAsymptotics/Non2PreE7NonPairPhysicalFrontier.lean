@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7ResidualPairPartition
-import SymmetricSubgroupAsymptotics.Non2PreE7PhysicalFrontier
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7ResidualPairPartition
+public import SymmetricSubgroupAsymptotics.Non2PreE7PhysicalFrontier
+
+@[expose] public section
 
 /-!
 # The exact non-pair pre-E7 physical frontier
@@ -12,6 +16,7 @@ classification premise.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -85,8 +90,7 @@ theorem mem_preE7ResidualPairPhysical_of_frame
   let j : PreE7PairMenuIndex PreE7ResidualPairCountLabel.pairCount :=
     ⟨d, p⟩
   refine ⟨j, hwn, ?_⟩
-  simpa only [j, p, preE7PairMenuHalfWidth, preE7PairMenuAction,
-    preE7PairAction] using hfamily
+  exact hfamily
 
 /-- Transporting a residual pair frame back to the selected violating orbit
 would place the original subgroup in the paid pair sector. -/
@@ -107,8 +111,7 @@ theorem isPreE7NonPairActionClass_of_violation
     ⟨i, isPreE7ActionClass_of_violation H o hbad i eO himage⟩
   have hfamily : H ∈ FusionWidthCanonicalFamily (preE7Action w a) hwn
       (preE7Predicate w a (n - w)) := by
-    simpa only [a, preE7Action, preE7Predicate] using
-      (FusionOrbitProfileChart.mem_widthCanonicalFamily_non2Growing
+    exact (FusionOrbitProfileChart.mem_widthCanonicalFamily_non2Growing
         H hordinary o hw hwn i eO himage)
   intro d hd hframe
   exact hnonpair
@@ -144,8 +147,7 @@ theorem preE7NonPairResidual_physical_cover (n : ℕ)
   let a : PreE7ActionClass w := ⟨i, hpre⟩
   have hfamily : H ∈ FusionWidthCanonicalFamily (preE7Action w a) hwn
       (preE7Predicate w a (n - w)) := by
-    simpa only [a, preE7Action, preE7Predicate] using
-      (FusionOrbitProfileChart.mem_widthCanonicalFamily_non2Growing
+    exact (FusionOrbitProfileChart.mem_widthCanonicalFamily_non2Growing
         H hH.1.1.1 o hw hwn i eO himage)
   have hfree : IsPreE7NonPairActionClass w a :=
     isPreE7NonPairActionClass_of_violation H hH.1.1.1 hH.2 o
@@ -157,7 +159,7 @@ theorem preE7NonPairResidual_physical_cover (n : ℕ)
       (ι := fun d => PreE7NonPairActionClass d) 3 n :=
     ⟨⟨w, hmem⟩, a'⟩
   refine ⟨j, ?_⟩
-  simpa only [j, a', preE7NonPairAction, preE7NonPairPredicate] using hfamily
+  exact hfamily
 
 /-- Fixed first-owner label paired with the genuinely non-pair pre-`E7`
 action class. -/
@@ -230,10 +232,7 @@ theorem preE7NonPair_ownerOrResidual_physical_cover {r : ℕ}
       (ι := fun d => PreE7NonPairFirstOwnerIndex (r + 1) d) 3 n :=
     ⟨⟨w, hmem⟩, (owner, a')⟩
   refine ⟨j, ?_⟩
-  simpa only [j, a', a, preE7NonPairFirstOwnerAction,
-    preE7NonPairAction, preE7Action, preE7NonPairFirstOwnerPredicate,
-    non2FirstOwnerAction, non2FirstOwnerPredicate] using
-    (FusionOrbitProfileChart.mem_widthCanonicalFamily_non2FirstOwner
+  exact (FusionOrbitProfileChart.mem_widthCanonicalFamily_non2FirstOwner
       (ownerOrResidualEligible Earlier)
       (ownerOrResidualEligible_natural Earlier hEarlier)
       H hH.1.1.1 owner howner o hw hwn i eO himage)

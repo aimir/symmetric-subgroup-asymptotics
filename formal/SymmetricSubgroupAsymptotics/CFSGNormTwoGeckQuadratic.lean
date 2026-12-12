@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckColumns
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckColumns
+
+@[expose] public section
 
 /-! The actual second divided-power coefficient of a norm-two Geck root.
 It is the integral single-entry map v_-i -> v_i. -/

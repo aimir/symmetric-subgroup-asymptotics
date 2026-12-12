@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.RepeatedOddMarkerKernelChart
-import SymmetricSubgroupAsymptotics.OriginalKernelQuotientChart
-import SymmetricSubgroupAsymptotics.ImageKernelSubgroupFibres
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedOddMarkerKernelChart
+public import SymmetricSubgroupAsymptotics.OriginalKernelQuotientChart
+public import SymmetricSubgroupAsymptotics.ImageKernelSubgroupFibres
+
+@[expose] public section
 
 /-!
 # Exact repeated-marker fibres with the original image and kernel
@@ -18,6 +22,7 @@ weight, relabelling invariance, or numerical count is assumed.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.RepeatedOddMarkerFibreCount
@@ -43,7 +48,7 @@ variable (hK : ∀ b v, v ∈ K →
   DiagonalIsotypeProjection.diagonalOperator
     (TernaryDiagonalQuotientCocycles.scalar (RepeatedOddMarkerKernelChart.signCharacter B)) b v ∈ K)
 
-private def stable : ∀ b, K ≤ K.comap ((RepeatedOddMarkerKernelChart.moduleRep B).ρ b) :=
+def stable : ∀ b, K ≤ K.comap ((RepeatedOddMarkerKernelChart.moduleRep B).ρ b) :=
   fun b _ hv => hK b _ hv
 
 include hK in

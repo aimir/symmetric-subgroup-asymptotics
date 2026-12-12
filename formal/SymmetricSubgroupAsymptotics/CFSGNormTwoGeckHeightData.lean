@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegerHeightSign
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckColumns
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBase
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegerHeightSign
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckColumns
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBase
+
+@[expose] public section
 
 /-! Every sign condition needed by the actual Geck Gram matrix is derived
 from the coordinate height of the same original norm-two integer roots. -/

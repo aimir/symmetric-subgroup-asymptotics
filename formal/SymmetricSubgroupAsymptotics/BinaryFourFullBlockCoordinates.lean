@@ -5,6 +5,7 @@ augmentation chart. The last two coordinates are the actual block sum.
 The three linear maps below are the pure block actions in the same gauge. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

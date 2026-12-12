@@ -8,6 +8,7 @@ or source-realization premise occurs. -/
 set_option autoImplicit false
 noncomputable section
 open scoped BigOperators
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIntrinsicRootOperatorParity
 open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDIntrinsicIntegralLattice
 open CFSGOrthogonalDCartanParityLattice
@@ -32,6 +33,7 @@ theorem root_commutator_trace (neg : Bool) (i : Fin r) (X : Mat ℤ r) :
             X (.inl (previous r i)) (.inr i)
         else X (.inr i) (.inl (previous r i))-
             X (.inr (previous r i)) (.inl i) := by
+  change (∑ k : Fin r, ⁅rootMatrix ℤ r neg i,X⁆ (.inl k) (.inl k)) = _
   by_cases hi : i.val+1 < r
   · have hne : i≠(⟨i.val+1,hi⟩ : Fin r) := by
       intro h
@@ -56,6 +58,7 @@ theorem root_commutator_trace (neg : Bool) (i : Fin r) (X : Mat ℤ r) :
 include hr in
 theorem root_sandwich_trace (neg : Bool) (i : Fin r) (X : Mat ℤ r) :
     upperTrace r (rootMatrix ℤ r neg i*X*rootMatrix ℤ r neg i)=0 := by
+  change (∑ k : Fin r, (rootMatrix ℤ r neg i*X*rootMatrix ℤ r neg i) (.inl k) (.inl k)) = 0
   by_cases hi : i.val+1 < r
   · have hne : i≠(⟨i.val+1,hi⟩ : Fin r) := by
       intro h
@@ -78,6 +81,7 @@ theorem root_operator_mem (neg : Bool) (i : Fin r) (k : ℕ) (X : Mat ℤ r)
     (hX : X∈lattice r) : CFSGIntegralSquareZeroOperators.operator ℤ
       (rootMatrix ℤ r neg i) k X∈lattice r := by
   obtain ⟨horth,hpar⟩:=hX
+  change diagonal r X∈evenSum r at hpar
   have hE : rootMatrix ℤ r neg i∈skewAdjointMatricesLieSubalgebra (gram ℤ r) := by
     cases neg
     · exact positive_mem_orthogonal ℤ r i

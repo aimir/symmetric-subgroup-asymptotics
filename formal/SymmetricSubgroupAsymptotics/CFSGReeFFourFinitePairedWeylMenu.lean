@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPairedModelWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPairedModelWords
+
+@[expose] public section
 
 /-! Sixteen literal paired-word lattice actions cover every paired word.
 Only the two left-generator transitions on the sixteen 6-by-6 integral
 matrices are checked finitely. No equality of original group words is
 inferred from this lattice-action statement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -45,7 +50,7 @@ theorem menu_step (b : Bool) (i : MenuIndex) :
       linearAction (expandRelative (expandPaired (menuPairedWord i))) =
     linearAction (expandRelative (expandPaired (menuPairedWord (nextIndex b i)))) := by
   have h := linear_eq_of_lattice_eq _ _ (lattice_step b i)
-  simpa only [expandPaired,expandRelative_append,linearAction_append] using h
+  simpa only [expandPaired,expandRelative_append,linearAction_append] using! h
 
 theorem exists_paired_menu_action (s : List Bool) :
     ∃ i : MenuIndex, linearAction (expandRelative (expandPaired s)) =

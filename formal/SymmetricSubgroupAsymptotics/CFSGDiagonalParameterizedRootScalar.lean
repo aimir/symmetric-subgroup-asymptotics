@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGDiagonalUnitRootAction
-import Mathlib.Data.Matrix.Diagonal
-import Mathlib.LinearAlgebra.Matrix.IsDiag
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGDiagonalUnitRootAction
+public import Mathlib.Data.Matrix.Diagonal
+public import Mathlib.LinearAlgebra.Matrix.IsDiag
+public import Mathlib.Tactic.Group
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! A diagonal unit normalizing an actual parameterized matrix root
 group acts by one nonzero field scalar whenever one original entry reads
@@ -20,7 +24,7 @@ theorem diagonal_entry_ne_zero (d : (Matrix I I K)ˣ)
     (hd : (d : Matrix I I K).IsDiag) (i : I) : (d : Matrix I I K) i i≠0 := by
   have hh := congrArg (fun M : Matrix I I K=>M i i) d.val_inv
   have hh' : ((d : Matrix I I K)*(↑(d⁻¹) : Matrix I I K)) i i=1 := by
-    simpa only [Matrix.one_apply_eq] using hh
+    simpa only [Matrix.one_apply_eq] using! hh
   rw [←hd.diagonal_diag,Matrix.diagonal_mul] at hh'
   exact left_ne_zero_of_mul_eq_one hh'
 

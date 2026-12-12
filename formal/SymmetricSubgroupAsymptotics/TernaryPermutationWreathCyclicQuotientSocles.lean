@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.TernarySignedCyclicCoprimeQuotientSocles
 wreath with full coprime cyclic block image. Signs, translations and their
 correlations are retained through the injective affine chart. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

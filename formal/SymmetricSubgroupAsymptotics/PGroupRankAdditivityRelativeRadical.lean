@@ -8,6 +8,9 @@ Every further original derived denominator preserves the actual kernel's
 full relative head. These are the equality mechanisms of RDT5.6(ii),
 without a split extension or an independently chosen image. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
@@ -28,7 +31,7 @@ theorem pGroup_relativeRadical_eq_inf_commutator_of_rank_additivity
     obtain ⟨h,rfl⟩ := QuotientGroup.mk'_surjective (commutator H) a
     obtain ⟨g,rfl⟩ := hf h
     have he := congrArg (Abelianization.map f) (hexp (Abelianization.of g))
-    simpa only [map_pow,map_one,Abelianization.map_of] using he
+    simpa only [map_pow,map_one,Abelianization.map_of] using! he
   apply pGroup_relativeRadical_eq_inf_commutator_of_abelianization_saturation
     p hG f hf hpow
   rw [pGroup_abelianization_card_eq_pow_genRank p hG hexp,

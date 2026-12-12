@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinarySubdirectInflation
-import SymmetricSubgroupAsymptotics.PrimeSubdirectRadicalCapacity
+module
+
+public import SymmetricSubgroupAsymptotics.BinarySubdirectInflation
+public import SymmetricSubgroupAsymptotics.PrimeSubdirectRadicalCapacity
+
+@[expose] public section
 
 /-! The three numerical transitions for the same original full subdirect
 core. The H² invariant is the actual terminal inflation kernel; the radical
 is the annihilator of all whole-factor invariant characters of its axis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -58,7 +63,6 @@ theorem binarySubdirect_joint_transition :
   obtain ⟨hmono,hδ,hε,hjoint⟩ := primeSubdirect_joint_constraints 2 K hA hB
   have hτ := binarySubdirect_inflation_le_relativeRadical K hA hB
   refine ⟨hmono,hδ,hε,hjoint,?_⟩
-  dsimp only
   omega
 
 end SymmetricSubgroupAsymptotics

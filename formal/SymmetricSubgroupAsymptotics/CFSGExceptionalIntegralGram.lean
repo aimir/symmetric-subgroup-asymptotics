@@ -1,5 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGExceptionalCartanPositiveDefinite
-import SymmetricSubgroupAsymptotics.CFSGIntegralGramFinite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalCartanPositiveDefinite
+public import SymmetricSubgroupAsymptotics.CFSGIntegralGramFinite
+
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+@[expose] public section
 
 /-! A denominator-cleared actual E₈ Gram embedding. Its integer norm-two
 vectors form a finite type by an output-box argument, without enumerating
@@ -32,7 +37,7 @@ open CFSGExceptionalCartanPositiveDefinite
     (4:ℤ) • CartanMatrix.E₈ := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    norm_num [integerColumns,integerRows,CartanMatrix.E₈,Matrix.mul_apply,Fin.sum_univ_succ]
+    norm_num [integerColumns,integerRows,CartanMatrix.E₈,CartanMatrix.E,Matrix.mul_apply,Fin.sum_univ_succ]
 
  theorem integerColumns_injective : Function.Injective integerColumns.mulVec := by
   intro x y h

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.TransitiveTernaryHeadBound
-import SymmetricSubgroupAsymptotics.DegreeTwentySevenClosure
-import SymmetricSubgroupAsymptotics.DegreeTwelveCoherentTernaryCoordinates
-import SymmetricSubgroupAsymptotics.OriginalKernelArbitraryNormalQuotient
+module
+
+public import SymmetricSubgroupAsymptotics.TransitiveTernaryHeadBound
+public import SymmetricSubgroupAsymptotics.DegreeTwentySevenClosure
+public import SymmetricSubgroupAsymptotics.DegreeTwelveCoherentTernaryCoordinates
+public import SymmetricSubgroupAsymptotics.OriginalKernelArbitraryNormalQuotient
+
+@[expose] public section
 
 /-!
 # The literal ternary block-kernel module
@@ -14,6 +18,7 @@ as an original-kernel module chart over the actual top action.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -94,7 +99,7 @@ theorem stabilizer_sign_eq_one (hA : IsPGroup 3 A) (x : X)
   rw [hsign]
   exact hs
 
-private def transporter (x₀ x : X) : A :=
+def transporter (x₀ x : X) : A :=
   Classical.choose (MulAction.exists_smul_eq A x₀ x)
 
 private theorem transporter_spec (x₀ x : X) :

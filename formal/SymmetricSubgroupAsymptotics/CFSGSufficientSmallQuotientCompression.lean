@@ -30,7 +30,7 @@ private theorem quotient_le_seven_of_order
   have hpow : 2^Nat.card (G⧸finiteGroupSocle G)≤512 := by
     have hp := quotientOrder_twoPow_le_cube_of_log (by omega) hlog
     have he8 : ell≤8 := by omega
-    exact hp.trans (by simpa using Nat.pow_le_pow_left he8 3)
+    exact hp.trans (by simpa using! Nat.pow_le_pow_left he8 3)
   have hq9 : Nat.card (G⧸finiteGroupSocle G)≤9 := by
     by_contra h
     have hh : 1024≤512 := calc
@@ -41,7 +41,7 @@ private theorem quotient_le_seven_of_order
     omega
   letI : MulAction.IsPretransitive (finiteGroupSocle G) X := D.socle_transitive
   have hd : 8∣Nat.card (finiteGroupSocle G) := by
-    simpa only [hX] using degree_dvd_card_of_transitive_normal
+    simpa only [hX] using! degree_dvd_card_of_transitive_normal
       (X := X) (finiteGroupSocle G)
   have hm := (Subgroup.card_eq_card_quotient_mul_card_subgroup (finiteGroupSocle G)).symm
   by_contra hn
@@ -129,7 +129,7 @@ theorem NonaffineData.degreeNine_quotient_card_le_eight_of_sufficient
   have hk := D.factorCount_one_of_sufficient_degree_lt_twentyFive hindex (by simp)
   obtain ⟨ell,_,hf,he,hlog⟩ := D.oneFactor_sharp_log_of_sufficient_degree_lt_twentySeven hk hindex (by first | omega | simp)
   have hpow := quotientOrder_twoPow_le_cube_of_log (by omega) hlog
-  have he' : ell ≤ 9 := by simpa only [Nat.card_fin] using he
+  have he' : ell ≤ 9 := by simpa only [Nat.card_fin] using! he
   have hcube : 2 ^ Nat.card (G ⧸ finiteGroupSocle G) ≤ 729 :=
     hpow.trans (Nat.pow_le_pow_left he' 3)
   have hten : Nat.card (G ⧸ finiteGroupSocle G) < 10 := by
@@ -219,7 +219,7 @@ theorem NonaffineData.degreeEleven_quotient_card_le_ten_of_sufficient [MulAction
   have hk := D.factorCount_one_of_sufficient_degree_lt_twentyFive hindex (by simp)
   obtain ⟨ell,_,hf,he,hlog⟩ := D.oneFactor_sharp_log_of_sufficient_degree_lt_twentySeven hk hindex (by first | omega | simp)
   have hpow := quotientOrder_twoPow_le_cube_of_log (by omega) hlog
-  have he' : ell ≤ 11 := by simpa only [Nat.card_fin] using he
+  have he' : ell ≤ 11 := by simpa only [Nat.card_fin] using! he
   have hcube : 2 ^ Nat.card (G ⧸ finiteGroupSocle G) ≤ 1331 :=
     hpow.trans (Nat.pow_le_pow_left he' 3)
   by_contra h

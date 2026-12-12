@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalStringWeights
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalStringWeights
+
+@[expose] public section
 
 /-! Opposite simple-generator actions on all six original G2 positive
 root vectors. These are literal Jacobi/Serre computations over Q, for
@@ -30,7 +34,7 @@ theorem opposite_short_string_one (neg : Bool) :
 theorem opposite_short_string_two (neg : Bool) :
     ⁅oppositeVector neg 0,stringVector neg 2⁆=(2:ℚ) • stringVector neg 1 := by
   have he := congrArg (fun v:L=>⁅oppositeVector neg 0,v⁆) (short_string_one neg)
-  dsimp only at he
+  try dsimp only at he
   rw [leibniz_lie,short_same,neg_lie,coroot_string neg 0 1,
     opposite_short_string_one,lie_smul,←string_one,lie_smul] at he
   norm_num [CartanMatrix.G₂] at he
@@ -40,7 +44,7 @@ theorem opposite_short_string_two (neg : Bool) :
 theorem opposite_short_string_three (neg : Bool) :
     ⁅oppositeVector neg 0,stringVector neg 3⁆=stringVector neg 2 := by
   have he := congrArg (fun v:L=>⁅oppositeVector neg 0,v⁆) (short_string_two neg)
-  dsimp only at he
+  try dsimp only at he
   rw [leibniz_lie,short_same,neg_lie,coroot_string neg 0 2,
     opposite_short_string_two,lie_smul,short_string_one,lie_smul] at he
   norm_num [CartanMatrix.G₂] at he
@@ -59,7 +63,7 @@ theorem opposite_long_string_one (neg : Bool) :
 
 theorem opposite_long_string_two (neg : Bool) : ⁅oppositeVector neg 1,stringVector neg 2⁆=0 := by
   have he := congrArg (fun v:L=>⁅oppositeVector neg 1,v⁆) (short_string_one neg)
-  dsimp only at he
+  try dsimp only at he
   rw [leibniz_lie,long_short,zero_lie,opposite_long_string_one,lie_neg,lie_self,neg_zero,
     zero_add,lie_smul] at he
   apply smul_right_injective L (by norm_num : (2:ℚ)≠0)
@@ -67,7 +71,7 @@ theorem opposite_long_string_two (neg : Bool) : ⁅oppositeVector neg 1,stringVe
 
 theorem opposite_long_string_three (neg : Bool) : ⁅oppositeVector neg 1,stringVector neg 3⁆=0 := by
   have he := congrArg (fun v:L=>⁅oppositeVector neg 1,v⁆) (short_string_two neg)
-  dsimp only at he
+  try dsimp only at he
   rw [leibniz_lie,long_short,zero_lie,opposite_long_string_two,lie_zero,zero_add,lie_smul] at he
   apply smul_right_injective L (by norm_num : (3:ℚ)≠0)
   simpa only [smul_zero] using he.symm

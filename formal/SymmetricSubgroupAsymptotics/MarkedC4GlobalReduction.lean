@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.MarkedC4SolubleReduction
-import SymmetricSubgroupAsymptotics.MarkedC4AsymptoticTransfer
-import SymmetricSubgroupAsymptotics.FusionHot
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4SolubleReduction
+public import SymmetricSubgroupAsymptotics.MarkedC4AsymptoticTransfer
+public import SymmetricSubgroupAsymptotics.FusionHot
+
+@[expose] public section
 
 /-!
 # From the soluble marked moment to the global marked moment
@@ -16,6 +20,7 @@ fully discharged.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical

@@ -1,15 +1,20 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryProjectiveSimilitudeCardinality
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMaximalSubspaceAction
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralPointFaithful
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsParameters
-import SymmetricSubgroupAsymptotics.CFSGProjectiveFieldAction
-import SymmetricSubgroupAsymptotics.CFSGOuterCardinalityCancellation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryProjectiveSimilitudeCardinality
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMaximalSubspaceAction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralPointFaithful
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsParameters
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveFieldAction
+public import SymmetricSubgroupAsymptotics.CFSGOuterCardinalityCancellation
+
+@[expose] public section
 
 /-! Counting after actual unitary geometric reconstruction. The
 geometric factorization is an explicit premise of this intermediate
 consumer, not an asserted reconstruction theorem or a new T1 endpoint.
 Only the field factor and projective similitude IMAGE are charged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

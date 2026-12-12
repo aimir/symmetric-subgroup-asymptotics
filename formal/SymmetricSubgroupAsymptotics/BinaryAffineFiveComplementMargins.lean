@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.ExactChoosePrimaryRateBounds
+module
+
+public import SymmetricSubgroupAsymptotics.ExactChoosePrimaryRateBounds
+
+@[expose] public section
 
 /-! Uniform margins for the complementary power five. The narrow
 dimension-two margin is an exact rational inequality, and all larger
 dimensions follow by a polynomial doubling induction. No dominant
 exponent table or action census is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryAffineFiveComplementMargins
 

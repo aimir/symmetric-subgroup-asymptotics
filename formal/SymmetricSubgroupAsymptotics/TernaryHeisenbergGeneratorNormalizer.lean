@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.TernaryHeisenbergGeneratorExt
-import SymmetricSubgroupAsymptotics.QuaternaryPauliFourierPhaseNormalization
-import SymmetricSubgroupAsymptotics.TernaryHeisenbergCompatibleNormalizerIndex
+module
+
+public import SymmetricSubgroupAsymptotics.TernaryHeisenbergGeneratorExt
+public import SymmetricSubgroupAsymptotics.QuaternaryPauliFourierPhaseNormalization
+public import SymmetricSubgroupAsymptotics.TernaryHeisenbergCompatibleNormalizerIndex
+
+@[expose] public section
 
 /-! Explicit generator conjugations extend to all Heisenberg coordinates.
 The central Fourier relation is algebraic, and a lower transvection is
 obtained from the already available upper transvection. No normalization
 or capacity is introduced as an unproved model input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TernaryHeisenbergGeneratorNormalizer
@@ -99,17 +104,17 @@ theorem rotation_normalizes (f : H →* G) (u : G)
     (hx : u*f first*u⁻¹=f second) (hy : u*f second*u⁻¹=(f first)⁻¹)
     (hz : u*f third*u⁻¹=f third) : ∀ h, u*f h*u⁻¹=f (rotation h) := by
   apply conjugation_from_generators f u rotation
-  · simpa only [rotation_first] using hx
-  · simpa only [rotation_second,map_inv] using hy
-  · simpa only [rotation_third] using hz
+  · simpa only [rotation_first] using! hx
+  · simpa only [rotation_second,map_inv] using! hy
+  · simpa only [rotation_third] using! hz
 
 theorem shear_normalizes (f : H →* G) (v : G)
     (hx : v*f first*v⁻¹=f first*f second) (hy : v*f second*v⁻¹=f second)
     (hz : v*f third*v⁻¹=f third) : ∀ h, v*f h*v⁻¹=f (shear h) := by
   apply conjugation_from_generators f v shear
-  · simpa only [shear_first,map_mul] using hx
-  · simpa only [shear_second] using hy
-  · simpa only [shear_third] using hz
+  · simpa only [shear_first,map_mul] using! hx
+  · simpa only [shear_second] using! hy
+  · simpa only [shear_third] using! hz
 
 theorem proper_index_ge_twentySeven [Finite G] [IsSimpleGroup G]
     (f : H →* G) (hf : Function.Injective f) (u v : G)

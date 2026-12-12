@@ -1,12 +1,17 @@
-import Mathlib.Algebra.Field.Subfield.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.Field.Subfield.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Quadratic descent coordinates from a genuine nonfixed element.
 The difference quotient works in characteristic two as well; no trace
 division or supplied quadratic-field basis is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGQuadraticFixedCoefficients

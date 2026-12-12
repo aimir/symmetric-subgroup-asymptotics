@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.FusionOrbitRepresentativeCharts
-import SymmetricSubgroupAsymptotics.FusionWidthPhysical
-import SymmetricSubgroupAsymptotics.OrbitProfileFromOrbits
-import Mathlib.Data.Quot
+module
+
+public import SymmetricSubgroupAsymptotics.FusionOrbitRepresentativeCharts
+public import SymmetricSubgroupAsymptotics.FusionWidthPhysical
+public import SymmetricSubgroupAsymptotics.OrbitProfileFromOrbits
+public import Mathlib.Data.Quot
+
+@[expose] public section
 
 /-!
 # Complete original non-2 transitive action representatives
@@ -14,6 +18,7 @@ entire complementary action is retained.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Pointwise
 

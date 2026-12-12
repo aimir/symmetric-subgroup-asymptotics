@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalMiddleParameterHoms
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleCentrality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalMiddleParameterHoms
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleCentrality
+
+@[expose] public section
 
 /-! Bounded middle B2 collection in the literal original Ree defining
 field. The two higher factors are central relative to the middle axes;
 their involutions follow from additive parameters in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement

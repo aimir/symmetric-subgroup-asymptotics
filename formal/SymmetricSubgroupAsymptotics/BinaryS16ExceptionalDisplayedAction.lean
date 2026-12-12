@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryS16RouteActionNaturality
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryS16RouteActionNaturality
+
+@[expose] public section
 
 /-!
 # Faithful displayed actions of the fixed exceptional S16 slots
@@ -11,6 +15,7 @@ final cross-key source reflection.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -141,7 +146,7 @@ theorem degreeEightRoute_proper_action
   | t16 i g hg source axis =>
       have he' : e = .t16 := by
         simpa [BinaryCarrierS16TaggedPositiveRoutes.DegreeEightRoute.tag,
-          degreeEightProperKind] using he.symm
+          degreeEightProperKind] using! he.symm
       subst e
       rw [show hslot = rfl from Subsingleton.elim _ _]
       let y : Fin 8 := Equiv.uniqueSigma (fun _ : Fin 1 => Fin 8) z
@@ -150,11 +155,11 @@ theorem degreeEightRoute_proper_action
             Equiv.Perm (Fin 8)) y) =
         (u : Equiv.Perm (Fin 8)) (g.symm y)
       have h := actionConjugacyEquiv_apply_point g hg u (g.symm y)
-      simpa using congrArg g.symm h
+      simpa using! congrArg g.symm h
   | t20 i g hg source axis =>
       have he' : e = .t20 := by
         simpa [BinaryCarrierS16TaggedPositiveRoutes.DegreeEightRoute.tag,
-          degreeEightProperKind] using he.symm
+          degreeEightProperKind] using! he.symm
       subst e
       rw [show hslot = rfl from Subsingleton.elim _ _]
       let y : Fin 8 := Equiv.uniqueSigma (fun _ : Fin 1 => Fin 8) z
@@ -163,11 +168,11 @@ theorem degreeEightRoute_proper_action
             Equiv.Perm (Fin 8)) y) =
         (u : Equiv.Perm (Fin 8)) (g.symm y)
       have h := actionConjugacyEquiv_apply_point g hg u (g.symm y)
-      simpa using congrArg g.symm h
+      simpa using! congrArg g.symm h
   | t21 i g hg source axis =>
       have he' : e = .t21 := by
         simpa [BinaryCarrierS16TaggedPositiveRoutes.DegreeEightRoute.tag,
-          degreeEightProperKind] using he.symm
+          degreeEightProperKind] using! he.symm
       subst e
       rw [show hslot = rfl from Subsingleton.elim _ _]
       let y : Fin 8 := Equiv.uniqueSigma (fun _ : Fin 1 => Fin 8) z
@@ -176,7 +181,7 @@ theorem degreeEightRoute_proper_action
             Equiv.Perm (Fin 8)) y) =
         (u : Equiv.Perm (Fin 8)) (g.symm y)
       have h := actionConjugacyEquiv_apply_point g hg u (g.symm y)
-      simpa using congrArg g.symm h
+      simpa using! congrArg g.symm h
 
 /-- Degree-sixteen analogue, including the four-cell nonabelian 16T1086
 carrier. -/
@@ -199,7 +204,7 @@ theorem degreeSixteenRoute_proper_action
   | t1086 g hg owner physical =>
       have he' : e = .t1086 := by
         simpa [BinaryCarrierS16TaggedPositiveRoutes.DegreeSixteenRoute.tag,
-          degreeSixteenProperKind] using he.symm
+          degreeSixteenProperKind] using! he.symm
       subst e
       rw [show hslot = rfl from Subsingleton.elim _ _]
       let y : Fin 16 :=
@@ -232,7 +237,7 @@ theorem degreeSixteenRoute_proper_action
                   Equiv.Perm (Fin 16)) y) =
             (u : Equiv.Perm (Fin 16)) (g.symm y)
           have h := actionConjugacyEquiv_apply_point g hg u (g.symm y)
-          simpa using congrArg g.symm h
+          simpa using! congrArg g.symm h
   | t1332 g hg row physical =>
       simp [BinaryCarrierS16TaggedPositiveRoutes.DegreeSixteenRoute.tag,
         degreeSixteenProperKind] at he
@@ -327,11 +332,11 @@ theorem axisRouting_proper_action
         (u : Equiv.Perm _) (BinaryS16FusionNaturalPointChart.slotChart H hH q z) := by
   have he' : certificateProperKind
       (BinaryS16DirectCertifiedOrbitProfile.profile H hH q.1) = some e := by
-    simpa only [properKindAt_eq_certificateProperKind] using he
+    simpa only [properKindAt_eq_certificateProperKind] using! he
   simpa only [BinaryS16JointAxisRouting.axisRouting,
     BinaryS16FusionNaturalPointChart.certificateSlotChartExact_selected,
     BinaryS16JointOrbitData.localModel,
-    BinaryS16JointOrbitData.action] using
+    BinaryS16JointOrbitData.action] using!
       routeCertificate_proper_action H hH q
         (BinaryS16DirectCertifiedOrbitProfile.profile H hH q.1)
         rfl e he' hslot

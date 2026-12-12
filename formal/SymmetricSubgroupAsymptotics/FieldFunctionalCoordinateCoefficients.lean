@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.FieldFunctionalMultiplicationDuality
-import Mathlib.LinearAlgebra.Pi
+module
+
+public import SymmetricSubgroupAsymptotics.FieldFunctionalMultiplicationDuality
+public import Mathlib.LinearAlgebra.Pi
+
+@[expose] public section
 
 /-! Every base-field linear functional on finitely many extension-field
 coordinates has genuine multiplication coefficients relative to any
 chosen nonzero base-field functional on the extension. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -54,6 +59,6 @@ theorem coefficient_eq_one_of_single_eq (f : Module.Dual F K) (hf : f ≠ 0)
   apply LinearMap.ext
   intro x
   change f (coefficient f hf ℓ i * x) = f (1 * x)
-  simpa only [one_mul] using (single_apply_eq f hf ℓ i x).symm.trans (hi x)
+  simpa only [one_mul] using! (single_apply_eq f hf ℓ i x).symm.trans (hi x)
 
 end SymmetricSubgroupAsymptotics.FieldFunctionalCoordinateCoefficients

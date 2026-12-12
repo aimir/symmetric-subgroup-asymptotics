@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.FusionOrbitRepresentativeCharts
-import SymmetricSubgroupAsymptotics.BinaryConjugacyTransport
-import SymmetricSubgroupAsymptotics.OrbitProfileFromOrbits
+module
+
+public import SymmetricSubgroupAsymptotics.FusionOrbitRepresentativeCharts
+public import SymmetricSubgroupAsymptotics.BinaryConjugacyTransport
+public import SymmetricSubgroupAsymptotics.OrbitProfileFromOrbits
+
+@[expose] public section
 
 /-!
 # Goursat axes under a change of labels on one actual orbit
@@ -17,6 +21,7 @@ pulled back to the axis determined by a canonical local orbit chart.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Pointwise
 
@@ -163,7 +168,7 @@ private theorem pairSubtypeEmbedding_injective
   apply Prod.ext
   · apply Subtype.ext
     exact congrArg Prod.fst h
-  · simpa using congrArg Prod.snd h
+  · simpa using! congrArg Prod.snd h
 
 @[simp] theorem actualPairHom_coe (g : H) :
     (((actualPairHom H x hw g).1 : Equiv.Perm (Fin w)),
@@ -262,7 +267,7 @@ private theorem goursatFst_map_prod_equiv (K : Subgroup (A × G))
     exact ⟨a,Subgroup.mem_goursatFst.mpr hag,ha⟩
   · rintro ⟨a,ha,heq⟩
     exact ⟨(a,1),Subgroup.mem_goursatFst.mp ha,
-      by simpa using Prod.ext heq f.map_one⟩
+      by simpa using! Prod.ext heq f.map_one⟩
 
 end GoursatTransport
 
@@ -285,7 +290,7 @@ theorem representativeDeletedAxis_map_symm_eq (c : Equiv.Perm (Fin w)) :
         (representativeActionEquiv H x hw c).symm.toMonoidHom =
       (actualDeletedModel H x hw).goursatFst := by
   rw [representativeDeletedAxis_eq_map,Subgroup.map_map]
-  simpa using Subgroup.map_id (actualDeletedModel H x hw).goursatFst
+  simpa using! Subgroup.map_id (actualDeletedModel H x hw).goursatFst
 
 /-- In any exact local point chart, the selected physical axis is the witness
 axis transported by the induced action equivalence.  Combined with
@@ -302,7 +307,7 @@ theorem localDeletedAxis_eq_map
         (localActionEquiv H x hw e U himage).toMonoidHom := by
   have hU := representativeAction_eq_of_image H x hw e U himage
   subst U
-  simpa [localDeletedModel,localActionEquiv] using
+  simpa [localDeletedModel,localActionEquiv] using!
     representativeDeletedAxis_eq_map H x hw (chartConjugator H x hw e)
 
 /-- Pullback-ready local-chart form.  A witness `AxisSlot` can be pulled back
@@ -317,7 +322,7 @@ theorem localDeletedAxis_map_symm_eq
         (localActionEquiv H x hw e U himage).symm.toMonoidHom =
       (actualDeletedModel H x hw).goursatFst := by
   rw [localDeletedAxis_eq_map H x hw e U himage,Subgroup.map_map]
-  simpa using Subgroup.map_id (actualDeletedModel H x hw).goursatFst
+  simpa using! Subgroup.map_id (actualDeletedModel H x hw).goursatFst
 
 end SymmetricSubgroupAsymptotics.FusionOrbitRepresentativeAxis
 

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorusParameters
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeProductTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorusParameters
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeProductTorus
+
+@[expose] public section
 
 /-! Actual inner words realize the restricted E6 Cartan map on every
 positive original paired and singleton simple parameter. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -35,7 +40,7 @@ theorem original_product_torus_paired (q : CFSG.PrimePower)
   change originalProductTorus q x*pairedOriginalHom q false j (Multiplicative.ofAdd a)*
     (originalProductTorus q x)⁻¹=pairedOriginalHom q false j
       (Multiplicative.ofAdd (a*(pairedScaleHom _ _ (relativePowerHom _ _ x) j : q.Extension 2))) at hp
-  simpa only [mul_comm] using hp
+  simpa only [mul_comm] using! hp
 
 theorem original_product_torus_singleton (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.TwistedE6 q)]
@@ -58,6 +63,6 @@ theorem original_product_torus_singleton (q : CFSG.PrimePower)
   change originalProductTorus q x*singletonOriginalHom q false j (Multiplicative.ofAdd a)*
     (originalProductTorus q x)⁻¹=singletonOriginalHom q false j
       (Multiplicative.ofAdd (a*(singletonScaleHom _ _ (relativePowerHom _ _ x) j : Coefficient q))) at hp
-  simpa only [mul_comm] using hp
+  simpa only [mul_comm] using! hp
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalProductTorusAction

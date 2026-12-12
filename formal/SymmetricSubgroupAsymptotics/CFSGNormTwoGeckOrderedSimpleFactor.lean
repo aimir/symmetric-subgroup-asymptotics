@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPositiveFirstLayer
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixOrderedFirstLayer
-import Mathlib.Algebra.Group.Submonoid.BigOperators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPositiveFirstLayer
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixOrderedFirstLayer
+public import Mathlib.Algebra.Group.Submonoid.BigOperators
+
+@[expose] public section
 
 /-! An actual positive-group element admits its ordered SIMPLE-root
 leading factor, with a height-at-least-two remainder still in the same U.

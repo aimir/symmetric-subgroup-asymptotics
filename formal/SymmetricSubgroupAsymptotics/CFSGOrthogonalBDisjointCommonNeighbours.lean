@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwoPlaneIntersectionCoordinates
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootPlaneAdjacency
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularPlaneAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwoPlaneIntersectionCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootPlaneAdjacency
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularPlaneAction
+
+@[expose] public section
 
 /-! All disjoint original B singular planes have at most (q+1)^2
 common Gamma01 neighbours. No R02/R12 classification or full group
 recognition is used; the two actual intersection points determine R. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneFamilyAction

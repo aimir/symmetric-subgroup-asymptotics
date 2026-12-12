@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterizedWeyl
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterRootSteps
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterizedWeyl
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterRootSteps
+
+@[expose] public section
 
 /-! The actual parameterized Weyl word on every two-root string and
 every pairing-zero root. These are identities of the original integral

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryFamilies
-import SymmetricSubgroupAsymptotics.EvenCriticalLiteral
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryFamilies
+public import SymmetricSubgroupAsymptotics.EvenCriticalLiteral
+
+@[expose] public section
 
 /-!
 # The even binary error inside the ordinary remainder
@@ -10,6 +14,7 @@ the even zero-defect ownership statement used by the ordinary recurrence.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.NoncriticalBinaryOrdinary

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.MarkedC4QuotientProfiles
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4QuotientProfiles
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
 
 /-!
 # The complete abelian Hall count

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.FusionPhysicalFilters
+module
+
+public import SymmetricSubgroupAsymptotics.FusionPhysicalFilters
+
+@[expose] public section
 
 /-! An arbitrary actual orbit/complement chart enters the canonical physical
 family. The original subgroup is reconstructed literally; changing the chart
@@ -42,8 +46,9 @@ theorem fusionCanonicalFamily_of_chart {h n : ℕ}
   have hm := fusionDeletedModel_mem_family U (relabelSubgroup e.symm H)
     hblock hprojection P hP
   have hr := fusionRelabelledFamily_of_chart
-    (FusionOrbitModel U (FusionAcceptedOrbitPredicate U P))
+    (· ∈ FusionOrbitModel U (FusionAcceptedOrbitPredicate U P))
     e (fusionMenuPointEquiv h n hn) (relabelSubgroup e.symm H) hm
-  simpa only [relabelSubgroup_trans, Equiv.symm_trans_self, relabelSubgroup_refl] using hr
+  simp only [relabelSubgroup_trans, Equiv.symm_trans_self, relabelSubgroup_refl] at hr
+  exact hr
 
 end SymmetricSubgroupAsymptotics

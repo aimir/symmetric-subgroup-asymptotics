@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryPairExtraction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryPairExtraction
+
+@[expose] public section
 
 /-! Both signs of the last-coordinate star are propagated along the
 actual signed Coxeter cycle. Two adjacent recovered stars supply the
 initial pair; no rank-parity exception occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryStarCoverage

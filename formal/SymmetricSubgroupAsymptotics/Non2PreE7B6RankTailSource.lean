@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7CharacterCertificateTemplate
-import SymmetricSubgroupAsymptotics.BinaryTargetOrderEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7CharacterCertificateTemplate
+public import SymmetricSubgroupAsymptotics.BinaryTargetOrderEnvelope
+
+@[expose] public section
 
 /-!
 # B6: the cold and full-fibre package for one six-pair-block action
@@ -36,6 +40,7 @@ Lean data here; the certificate below is generic in its A/B/C partition.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

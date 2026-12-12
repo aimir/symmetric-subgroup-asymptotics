@@ -10,6 +10,7 @@ chain over `ZMod 4`. Outside it, an explicit inverse of `r - 1` forces
 the entire translation kernel. No group or normal-subgroup census is used. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -105,14 +106,14 @@ theorem kernel_cover (N : Subgroup Model) (hN : N.Normal)
   let t : Model := inl (Multiplicative.ofAdd v)
   have hc : g * t * g⁻¹ * t⁻¹ ∈ N := by
     have h := hN.conj_mem g⁻¹ (N.inv_mem hgN) t
-    simpa only [mul_assoc] using N.mul_mem hgN h
+    simpa only [mul_assoc] using! N.mul_mem hgN h
   have hcomm : g * t * g⁻¹ * t⁻¹ = e := by
     dsimp only [t]
     rw [conjugate_translation, ← map_inv, ← map_mul]
     apply SemidirectProduct.ext
     · apply Multiplicative.toAdd.injective
       change (action g.right (Multiplicative.ofAdd v)).toAdd + -v = e.left.toAdd
-      simpa only [sub_eq_add_neg] using action_difference_inverse g.right hgr e.left.toAdd
+      simpa only [sub_eq_add_neg] using! action_difference_inverse g.right hgr e.left.toAdd
     · exact (show e.right = 1 from he).symm
   exact hcomm ▸ hc
 

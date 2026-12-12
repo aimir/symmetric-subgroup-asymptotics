@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryElements
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryElements
+
+@[expose] public section
 
 /-! Scalar extension of the independently defined literal D matrix-root
 group. Every parameter is mapped by the specified field homomorphism;

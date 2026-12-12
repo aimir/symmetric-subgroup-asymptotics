@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateIntrinsicLeadingAxes
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalLeadingAutomorphism
-import SymmetricSubgroupAsymptotics.CFSGInvariantSubgroupCoordinateImage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateIntrinsicLeadingAxes
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalLeadingAutomorphism
+public import SymmetricSubgroupAsymptotics.CFSGInvariantSubgroupCoordinateImage
+
+@[expose] public section
 
 /-! Actual ambient automorphisms preserving the ORIGINAL positive Sylow
 send its intrinsic simple axes to simple axes in the abelianization.

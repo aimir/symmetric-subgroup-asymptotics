@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalDiagonalTorus
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalProductTorusInjective
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedBruhatCover
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalDiagonalTorus
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalProductTorusInjective
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedBruhatCover
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorus
+
+@[expose] public section
 
 /-! Actual exceptional fixedness of the original product torus forces
 its two opposite coordinate pairs. Combined with proved original diagonal
 realization, every retained fixed diagonal factor is the constructed
 two-unit fixed torus word. No ordinary F4 simplicity is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -40,7 +45,7 @@ theorem ree_modelProductTorus (m : ℕ) (x : Fin 4→(Field m)ˣ) :
   have hW := (parameterTorus_commute (Field m) 2 0 (unitPower m 1 (x 1))
     (unitPower m 3 (x 3))).mul_right
       (parameterTorus_commute (Field m) 2 1 (unitPower m 1 (x 1)) (unitPower m 2 (x 2)))
-  simpa only [mul_assoc] using (hZ.mul_left hW).eq
+  simpa only [mul_assoc] using! (hZ.mul_left hW).eq
 
 theorem fixed_product_torus_tuple (m : ℕ) (x : Fin 4→(Field m)ˣ)
     (hfix : reeAutomorphism m (modelProductTorusHom (Field m) x)=

@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.NoncommutativeTwoFibreGenerators
 The raw matrix powers below are genuine required certificate inputs;
 selected vector or row periods do not discharge them. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

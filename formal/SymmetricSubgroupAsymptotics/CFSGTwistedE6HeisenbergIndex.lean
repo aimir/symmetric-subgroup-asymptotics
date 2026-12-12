@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedHeisenbergEmbedding
-import SymmetricSubgroupAsymptotics.CFSGHeisenbergFiniteFieldIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedHeisenbergEmbedding
+public import SymmetricSubgroupAsymptotics.CFSGHeisenbergFiniteFieldIndex
+
+@[expose] public section
 
 /-! Every proper subgroup of the SAME original twisted-E6 model has
 index at least p*q^10.  The actual nonzero central root coordinate moves
 a coset by inherited simplicity; the Heisenberg isotropy bound uses
 only prime-field annihilators of the actual stabilizer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -38,7 +43,7 @@ theorem prime_mul_order_ten_le_proper_index (q : CFSG.PrimePower)
   letI : MulAction (Element (fixedField q) 10) (CFSG.Models.TwistedE6 q ⧸ H) :=
     MulAction.compHom _ f
   have hb := degree_le_of_central_motion (K := fixedField q) (m := 10) q.prime x c hx
-  simpa only [fixedField_card, Subgroup.index_eq_card] using hb
+  simpa only [fixedField_card, Subgroup.index_eq_card] using! hb
 
 theorem proper_index_ge_2048 (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.TwistedE6 q)]

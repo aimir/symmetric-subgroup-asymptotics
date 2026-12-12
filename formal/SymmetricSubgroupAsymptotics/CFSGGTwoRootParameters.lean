@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoImageRealization
-import SymmetricSubgroupAsymptotics.CFSGQuadraticRootAdditive
-import Mathlib.LinearAlgebra.Matrix.Notation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoImageRealization
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticRootAdditive
+public import Mathlib.LinearAlgebra.Matrix.Notation
+
+@[expose] public section
 
 /-! Actual additive and injective simple-root parameters in the folded G2
 matrix group. The coefficient-one entry works in characteristics two and
 three, including the quadratic short-root direction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -54,7 +59,7 @@ theorem rootTransvection_injective (K : Type) [Field K] (negRoot : Bool) (i : Fi
   intro t u h
   have he := congrArg (fun g : (Mat K)ˣ =>
     (g : Mat K) (parameterRow negRoot i) (parameterColumn negRoot i)) h
-  simpa only [rootTransvection_parameter_entry] using he
+  simpa only [rootTransvection_parameter_entry] using! he
 
 theorem rootTransvection_zero (K : Type) [Field K] (negRoot : Bool) (i : Fin 2) :
     rootTransvection K negRoot i 0 = 1 := by

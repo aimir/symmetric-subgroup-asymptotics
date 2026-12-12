@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.OrbitProfileProductSum
-import SymmetricSubgroupAsymptotics.BinaryCarrierCriticalOccurrence
-import SymmetricSubgroupAsymptotics.BinaryCarrierWordProductEnergy
-import SymmetricSubgroupAsymptotics.OrbitProfileUpperWeights
+module
+
+public import SymmetricSubgroupAsymptotics.OrbitProfileProductSum
+public import SymmetricSubgroupAsymptotics.BinaryCarrierCriticalOccurrence
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWordProductEnergy
+public import SymmetricSubgroupAsymptotics.OrbitProfileUpperWeights
+
+@[expose] public section
 
 /-! Reusable original-action transport for any finite binary carrier menu.
 The numerical inputs certify the exact occurrence word and bound its
@@ -10,6 +14,7 @@ and carrier coordinate fullness and arbitrary original survival predicates
 are preserved before the fixed-word terminal theorem is applied once.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

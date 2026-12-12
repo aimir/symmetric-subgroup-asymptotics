@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.CFSGPrimePowerSmallOrders
 The infinite ranges and the ten bounded parameters exhaust all ranks
 and field orders; all branches retain the same projective model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGUnitaryCompleteScaledClassPacket

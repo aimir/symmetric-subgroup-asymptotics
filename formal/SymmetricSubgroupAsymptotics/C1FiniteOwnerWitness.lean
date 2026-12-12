@@ -1,4 +1,8 @@
-import Mathlib.GroupTheory.PGroup
+module
+
+public import Mathlib.GroupTheory.PGroup
+
+@[expose] public section
 
 /-!
 # Intrinsic witnesses for the bounded c=1 earlier owners
@@ -10,6 +14,7 @@ is therefore not an owner witness.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

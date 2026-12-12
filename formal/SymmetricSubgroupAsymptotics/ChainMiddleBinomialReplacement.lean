@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.SymmetricUnimodalLayerCake
+module
+
+public import SymmetricSubgroupAsymptotics.SymmetricUnimodalLayerCake
+
+@[expose] public section
 
 /-! Exact one-chain replacement in normalized middle-layer counting.
 The two central ranks are paired to handle both parities uniformly. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics
@@ -48,9 +53,9 @@ theorem middle_pair_binomial_replacement {C : Type} [Fintype C]
   have hmass (a : ℕ) :
       2^m*(∑ _i∈CentralBinomialPeakedness.centralSlice m a, (1 : ℕ))≤
         (m+1)*(∑ i∈CentralBinomialPeakedness.centralSlice m a,m.choose i.val) := by
-    simpa only [Finset.sum_const,smul_eq_mul,mul_one,Nat.mul_comm] using
+    simpa only [Finset.sum_const,smul_eq_mul,mul_one,Nat.mul_comm] using!
       CentralBinomialPeakedness.centralSlice_mass m a
-  simpa only [mul_one] using hw.weighted_mass_le
+  simpa only [mul_one] using! hw.weighted_mass_le
     (fun _ : Fin (m+1) => 1) (fun i : Fin (m+1) => m.choose i.val) (2^m) (m+1) hmass
 
 end SymmetricSubgroupAsymptotics

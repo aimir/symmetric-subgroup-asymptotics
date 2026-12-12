@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierKernelNaturalizedReflection
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierKernelNaturalizedReflection
+
+@[expose] public section
 
 /-!
 # Kernel-first carrier reflection across an index equivalence
@@ -11,6 +15,7 @@ dependent quotient groups are compared.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -80,9 +85,9 @@ theorem carrierAxis_map_indexedProductEquiv
     have hk := congrFun hzeq (eI k)
     by_cases hki : k = i
     · subst k
-      simpa [x] using hk.symm
+      simpa [x] using! hk.symm
     · have hne : eI k ≠ eI i := fun h => hki (eI.injective h)
-      simpa [hne,hki] using hk.symm
+      simpa [hne,hki] using! hk.symm
 
 /-- Product quotient maps commute with indexed coordinate transport. -/
 theorem carrierProductMap_indexed_natural
@@ -100,7 +105,7 @@ theorem carrierProductMap_indexed_natural
   funext j
   obtain ⟨i,rfl⟩ := eI.surjective j
   simpa only [indexedProductEquiv_apply,carrierProductMap,
-    MonoidHom.coe_mk,OneHom.coe_mk] using
+    MonoidHom.coe_mk,OneHom.coe_mk] using!
     DFunLike.congr_fun (halpha i) (x i)
 
 /-- Carrier transport is natural across an index equivalence. -/

@@ -5,6 +5,7 @@ submodule, the literal bottom plane vanishes. The target need not split
 from its source; the map and its kernel are the original ones. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryFourBlockAugmentation
@@ -63,7 +64,7 @@ theorem klein_trivial_map_kills_diagonal
   have ha : diagonal a ∈ E := hxa ▸ x.2
   refine ⟨ha, ?_⟩
   have heq : x = (⟨diagonal a, ha⟩ : E) := Subtype.ext hxa
-  simpa only [← heq] using hx
+  simpa only [← heq] using! hx
 
 end SymmetricSubgroupAsymptotics.BinaryFourBlockAugmentation
 

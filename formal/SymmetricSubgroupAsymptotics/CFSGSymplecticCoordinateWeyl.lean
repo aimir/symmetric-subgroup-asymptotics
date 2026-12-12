@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCoordinateLongRoots
-import SymmetricSubgroupAsymptotics.CFSGMatrixPairRotationMonomial
-import SymmetricSubgroupAsymptotics.CFSGMonomialUnitCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCoordinateLongRoots
+public import SymmetricSubgroupAsymptotics.CFSGMatrixPairRotationMonomial
+public import SymmetricSubgroupAsymptotics.CFSGMonomialUnitCoordinates
+
+@[expose] public section
 
 /-! The actual quarter-turn in any natural symplectic coordinate pair. -/
 set_option autoImplicit false

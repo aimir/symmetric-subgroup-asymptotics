@@ -8,6 +8,9 @@ import SymmetricSubgroupAsymptotics.OddCubicSubgroupLift
 through the actual binary translation kernel. Its original point action
 has at most eight orbits, without independent local cubic lifts. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ProductBlockFrame
 open BinaryPlanePermutationAffineEquiv BinaryPlaneWreathActualOddKernel
@@ -53,9 +56,9 @@ theorem zeroOdd_exists_odd_subgroup_eight_orbits
   let O : Subgroup (B C) := Subgroup.zpowers a
   have hocard : Nat.card O = 3 := by
     rw [Nat.card_zpowers, orderOf_eq_prime hap han]
-  have ho : IsPGroup 3 O := IsPGroup.of_card (n := 1) (by simpa using hocard)
+  have ho : IsPGroup 3 O := IsPGroup.of_card (n := 1) (by simpa using! hocard)
   have hocubic (o : O) : o ^ 3 = 1 := by
-    simpa only [hocard] using (pow_card_eq_one' (x := o))
+    simpa only [hocard] using! (pow_card_eq_one' (x := o))
   obtain ⟨P,hP,_hle,hmap,_hcubic⟩ := OddCubicSubgroupLift.exists_lift
     (pi C) (pi_surjective C) ((E C).kernel_isPGroup_two (pi C) (A C)) O ho hocubic
   have haP : a ∈ P.map (pi C) := by

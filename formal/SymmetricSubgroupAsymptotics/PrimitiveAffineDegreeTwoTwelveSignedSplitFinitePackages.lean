@@ -12,6 +12,7 @@ retraction families. The natural fields use already proved subaction
 embeddings; the socle fields cover every original normal quotient. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

@@ -5,6 +5,9 @@ most two has only two possible proper original normal denominators. This
 reduces all nonabelian quotient-centre bounds to the original group and
 its one central-derived quotient, rather than a full normal census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.DerivedFourNormalDenominators
@@ -19,7 +22,7 @@ private theorem aut_fixes_of_card_le_two
     intro h
     apply hx
     apply f.injective
-    simpa only [map_one] using h
+    simpa only [map_one] using! h
   letI : Fintype A := Fintype.ofFinite A
   have hthree : 3 ≤ Nat.card A := by
     rw [Nat.card_eq_fintype_card]
@@ -40,7 +43,7 @@ theorem normal_card_le_two_le_center
   have hh := congrArg (fun z : H => z.val) he
   change g * x * g⁻¹ = x at hh
   have ht := congrArg (fun z : G => z * g) hh
-  simpa only [mul_assoc, inv_mul_cancel, mul_one] using ht
+  simpa only [mul_assoc, inv_mul_cancel, mul_one] using! ht
 
 theorem intersection_cases
     {G : Type} [Group G] [Finite G]

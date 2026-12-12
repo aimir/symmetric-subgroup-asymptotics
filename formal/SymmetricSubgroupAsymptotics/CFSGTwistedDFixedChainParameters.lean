@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDImageCommutators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDImageCommutators
+
+@[expose] public section
 
 /-! Full field-fixed parameters at untouched natural D-chain nodes.
 The source membership is in the actual original Fixed image; the natural
 matrices retain precisely the original SL-chain parameter. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDFixedChainParameters

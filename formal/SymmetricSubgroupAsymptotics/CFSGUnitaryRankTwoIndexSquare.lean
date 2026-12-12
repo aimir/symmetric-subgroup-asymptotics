@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoIndexUpper
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoOrderLower
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoIndexUpper
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoOrderLower
+
+@[expose] public section
 
 /-! The remaining admissible rank-two unitary index square.  A coarse
 polynomial orbit bound and the literal flag/torus order count suffice;
 neither exact unitary order nor an isotropic-point census is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

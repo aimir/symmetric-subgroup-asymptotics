@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.SingletonExtension
-import SymmetricSubgroupAsymptotics.OrbitProfileFromOrbits
+module
+
+public import SymmetricSubgroupAsymptotics.SingletonExtension
+public import SymmetricSubgroupAsymptotics.OrbitProfileFromOrbits
+
+@[expose] public section
 
 /-!
 # Literal moving orbits under a singleton extension
@@ -10,6 +14,7 @@ the actual point chart, so they can be used before any profile assembly.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

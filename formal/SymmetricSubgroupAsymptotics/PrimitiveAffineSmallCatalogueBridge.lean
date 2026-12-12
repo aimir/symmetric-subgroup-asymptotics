@@ -14,6 +14,7 @@ the uniform `GL(2,5)`/`PGL(2,5)` argument rather than by the finite catalogue.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -24,13 +25,13 @@ namespace PrimitiveAffineSmallCatalogueBridge
 
 private theorem isSolvable_target_of_mulEquiv
     {G R : Type} [Group G] [Group R]
-    (e : G ≃* R) (hG : IsSolvable G) : IsSolvable R := by
-  letI : IsSolvable G := hG
+    (e : G ≃* R) (hG : Group.IsSolvable G) : Group.IsSolvable R := by
+  letI : Group.IsSolvable G := hG
   exact solvable_of_surjective (f := e.toMonoidHom) e.surjective
 
 private theorem not_isSolvable_target_of_mulEquiv
     {G R : Type} [Group G] [Group R]
-    (e : G ≃* R) (hG : ¬ IsSolvable G) : ¬ IsSolvable R := by
+    (e : G ≃* R) (hG : ¬ Group.IsSolvable G) : ¬ Group.IsSolvable R := by
   intro hR
   exact hG (isSolvable_target_of_mulEquiv e.symm hR)
 
@@ -38,7 +39,7 @@ private theorem representative_is_soluble_row
     (L : PublishedSmallAffineCatalogueLocator)
     (C : SmallAffineCatalogueReceipt L)
     (r : SmallAffineCatalogueRow)
-    (h : IsSolvable (L.representative r).Carrier) :
+    (h : Group.IsSolvable (L.representative r).Carrier) :
     r.nonsoluble = false :=
   (C r).solvable_iff.mp h
 
@@ -46,7 +47,7 @@ private theorem representative_is_nonsoluble_row
     (L : PublishedSmallAffineCatalogueLocator)
     (C : SmallAffineCatalogueReceipt L)
     (r : SmallAffineCatalogueRow)
-    (h : ¬ IsSolvable (L.representative r).Carrier) :
+    (h : ¬ Group.IsSolvable (L.representative r).Carrier) :
     r.nonsoluble = true := by
   cases hr : r.nonsoluble with
   | false => exact (h ((C r).solvable_iff.mpr hr)).elim
@@ -64,17 +65,17 @@ theorem degreeTwentySeven_card_le
     (hprimitive : MulAction.IsPreprimitive
       (preE7NonPairAction 27 U) (Fin 27))
     (P : PrimitiveAffineProfile (preE7NonPairAction 27 U) (Fin 27))
-    (x : Fin 27) (hsolvable : IsSolvable (P.complement x)) :
+    (x : Fin 27) (hsolvable : Group.IsSolvable (P.complement x)) :
     Nat.card (P.complement x) ≤ 78 := by
   obtain ⟨r, hrDegree, ⟨e⟩⟩ := L.locate hprimitive P x
     (Or.inr (Or.inr (by norm_num)))
-  have hrepSolvable : IsSolvable (L.representative r).Carrier :=
+  have hrepSolvable : Group.IsSolvable (L.representative r).Carrier :=
     isSolvable_target_of_mulEquiv e hsolvable
   have hrSoluble : r.nonsoluble = false :=
     representative_is_soluble_row L C r hrepSolvable
   rw [Nat.card_congr e.toEquiv, (C r).card_eq]
   exact SmallAffineCatalogueRow.degreeTwentySeven_order_le_of_solubleFlag
-    r (by simpa only [Nat.card_fin] using hrDegree) hrSoluble
+    r (by simpa only [Nat.card_fin] using! hrDegree) hrSoluble
 
 /-- Locate a soluble literal point stabilizer in the published small-affine
 table, retaining both its exact order and the soluble row flag. -/
@@ -87,12 +88,12 @@ theorem locate_soluble
     (P : PrimitiveAffineProfile G Ω)
     (x : Ω)
     (hdegree : Nat.card Ω = 8 ∨ Nat.card Ω = 16 ∨ Nat.card Ω = 27)
-    (hsolvable : IsSolvable (P.complement x)) :
+    (hsolvable : Group.IsSolvable (P.complement x)) :
     ∃ r : SmallAffineCatalogueRow,
       r.degree = Nat.card Ω ∧ r.nonsoluble = false ∧
       Nat.card (P.complement x) = r.complementOrder := by
   obtain ⟨r, hrDegree, ⟨e⟩⟩ := L.locate hprimitive P x hdegree
-  have hrepSolvable : IsSolvable (L.representative r).Carrier :=
+  have hrepSolvable : Group.IsSolvable (L.representative r).Carrier :=
     isSolvable_target_of_mulEquiv e hsolvable
   exact ⟨r, hrDegree, representative_is_soluble_row L C r hrepSolvable,
     (Nat.card_congr e.toEquiv).trans (C r).card_eq⟩
@@ -107,11 +108,11 @@ theorem degreeEight_soluble_card_dvd_twentyOne
     (hprimitive : MulAction.IsPreprimitive G Ω)
     (P : PrimitiveAffineProfile G Ω)
     (x : Ω) (hdegree : Nat.card Ω = 8)
-    (hsolvable : IsSolvable (P.complement x)) :
+    (hsolvable : Group.IsSolvable (P.complement x)) :
     Nat.card (P.complement x) ∣ 21 := by
   obtain ⟨r, hrDegree, ⟨e⟩⟩ := L.locate hprimitive P x
     (Or.inl hdegree)
-  have hrepSolvable : IsSolvable (L.representative r).Carrier :=
+  have hrepSolvable : Group.IsSolvable (L.representative r).Carrier :=
     isSolvable_target_of_mulEquiv e hsolvable
   have hrSoluble : r.nonsoluble = false :=
     representative_is_soluble_row L C r hrepSolvable
@@ -129,11 +130,11 @@ theorem degreeSixteen_soluble_card_dvd_threeSixty
     (hprimitive : MulAction.IsPreprimitive G Ω)
     (P : PrimitiveAffineProfile G Ω)
     (x : Ω) (hdegree : Nat.card Ω = 16)
-    (hsolvable : IsSolvable (P.complement x)) :
+    (hsolvable : Group.IsSolvable (P.complement x)) :
     Nat.card (P.complement x) ∣ 360 := by
   obtain ⟨r, hrDegree, ⟨e⟩⟩ := L.locate hprimitive P x
     (Or.inr (Or.inl hdegree))
-  have hrepSolvable : IsSolvable (L.representative r).Carrier :=
+  have hrepSolvable : Group.IsSolvable (L.representative r).Carrier :=
     isSolvable_target_of_mulEquiv e hsolvable
   have hrSoluble : r.nonsoluble = false :=
     representative_is_soluble_row L C r hrepSolvable
@@ -152,14 +153,14 @@ theorem chief_abelianLength_le_rowCap
     (hprimitive : MulAction.IsPreprimitive G Ω)
     (P : PrimitiveAffineProfile G Ω)
     (x : Ω) (s : ActualChiefSeries (P.complement x))
-    (hnonsolvable : ¬ IsSolvable (P.complement x))
+    (hnonsolvable : ¬ Group.IsSolvable (P.complement x))
     (hdegree : Nat.card Ω = 8 ∨ Nat.card Ω = 16 ∨ Nat.card Ω = 27) :
     ∃ r : SmallAffineCatalogueRow,
       r.degree = Nat.card Ω ∧
       r.nonsoluble = true ∧
       actualChiefSeriesAbelianLength s ≤ r.nonsolubleAbelianCap := by
   obtain ⟨r, hrDegree, ⟨e⟩⟩ := L.locate hprimitive P x hdegree
-  have hrepNonsolvable : ¬ IsSolvable (L.representative r).Carrier :=
+  have hrepNonsolvable : ¬ Group.IsSolvable (L.representative r).Carrier :=
     not_isSolvable_target_of_mulEquiv e hnonsolvable
   have hrNonsoluble : r.nonsoluble = true :=
     representative_is_nonsoluble_row L C r hrepNonsolvable
@@ -178,7 +179,7 @@ theorem trace_abelianLength_le_rowCap
     (hprimitive : MulAction.IsPreprimitive G Ω)
     (P : PrimitiveAffineProfile G Ω)
     (x : Ω) (T : FixedTargetCompositionTrace (P.complement x))
-    (hnonsolvable : ¬ IsSolvable (P.complement x))
+    (hnonsolvable : ¬ Group.IsSolvable (P.complement x))
     (hdegree : Nat.card Ω = 8 ∨ Nat.card Ω = 16 ∨ Nat.card Ω = 27) :
     ∃ r : SmallAffineCatalogueRow,
       r.degree = Nat.card Ω ∧
@@ -198,14 +199,14 @@ theorem degreeEight_abelianLength_eq_zero
       (preE7NonPairAction 8 U) (Fin 8))
     (P : PrimitiveAffineProfile (preE7NonPairAction 8 U) (Fin 8))
     (x : Fin 8) (T : FixedTargetCompositionTrace (P.complement x))
-    (hnonsolvable : ¬ IsSolvable (P.complement x)) :
+    (hnonsolvable : ¬ Group.IsSolvable (P.complement x)) :
     T.envelope.abelianLength = 0 := by
   obtain ⟨r, hrDegree, hrNonsoluble, hcap⟩ :=
     trace_abelianLength_le_rowCap L C hprimitive P x T hnonsolvable
       (Or.inl (by norm_num))
   have hzero : r.nonsolubleAbelianCap ≤ 0 :=
     SmallAffineCatalogueRow.degreeEight_cap_le r
-      (by simpa only [Nat.card_fin] using hrDegree) hrNonsoluble
+      (by simpa only [Nat.card_fin] using! hrDegree) hrNonsoluble
   omega
 
 /-- A nonsoluble primitive affine complement of degree `16` has at most two
@@ -218,14 +219,14 @@ theorem degreeSixteen_abelianLength_le_two
       (preE7NonPairAction 16 U) (Fin 16))
     (P : PrimitiveAffineProfile (preE7NonPairAction 16 U) (Fin 16))
     (x : Fin 16) (T : FixedTargetCompositionTrace (P.complement x))
-    (hnonsolvable : ¬ IsSolvable (P.complement x)) :
+    (hnonsolvable : ¬ Group.IsSolvable (P.complement x)) :
     T.envelope.abelianLength ≤ 2 := by
   obtain ⟨r, hrDegree, hrNonsoluble, hcap⟩ :=
     trace_abelianLength_le_rowCap L C hprimitive P x T hnonsolvable
       (Or.inr (Or.inl (by norm_num)))
   exact hcap.trans
     (SmallAffineCatalogueRow.degreeSixteen_cap_le r
-      (by simpa only [Nat.card_fin] using hrDegree) hrNonsoluble)
+      (by simpa only [Nat.card_fin] using! hrDegree) hrNonsoluble)
 
 /-- A nonsoluble primitive affine complement of degree `27` has at most one
 abelian composition factor. -/
@@ -237,14 +238,14 @@ theorem degreeTwentySeven_abelianLength_le_one
       (preE7NonPairAction 27 U) (Fin 27))
     (P : PrimitiveAffineProfile (preE7NonPairAction 27 U) (Fin 27))
     (x : Fin 27) (T : FixedTargetCompositionTrace (P.complement x))
-    (hnonsolvable : ¬ IsSolvable (P.complement x)) :
+    (hnonsolvable : ¬ Group.IsSolvable (P.complement x)) :
     T.envelope.abelianLength ≤ 1 := by
   obtain ⟨r, hrDegree, hrNonsoluble, hcap⟩ :=
     trace_abelianLength_le_rowCap L C hprimitive P x T hnonsolvable
       (Or.inr (Or.inr (by norm_num)))
   exact hcap.trans
     (SmallAffineCatalogueRow.degreeTwentySeven_cap_le r
-      (by simpa only [Nat.card_fin] using hrDegree) hrNonsoluble)
+      (by simpa only [Nat.card_fin] using! hrDegree) hrNonsoluble)
 
 end PrimitiveAffineSmallCatalogueBridge
 

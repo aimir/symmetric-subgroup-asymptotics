@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryMatrices
-import Mathlib.GroupTheory.NoncommPiCoprod
-import Mathlib.Algebra.Group.Equiv.TypeTags
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryMatrices
+public import Mathlib.GroupTheory.NoncommPiCoprod
+public import Mathlib.Algebra.Group.Equiv.TypeTags
+
+@[expose] public section
 
 /-! Conjugation identities for a finite additive parameter space can be
 proved on the literal one-coordinate elements. This universal-property
 step retains the actual ambient conjugator and every parameter relation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGAdditiveParameterConjugation
 variable {J K G : Type*} [Fintype J] [DecidableEq J] [AddCommGroup K] [Group G]
@@ -35,7 +40,7 @@ theorem hom_ext (f g : Multiplicative (J→K)→*G)
   apply MonoidHom.ext
   intro v
   have hv := DFunLike.congr_fun he (e v)
-  simpa only [MonoidHom.comp_apply,MulEquiv.coe_toMonoidHom,MulEquiv.symm_apply_apply] using hv
+  simpa only [MonoidHom.comp_apply,MulEquiv.coe_toMonoidHom,MulEquiv.symm_apply_apply] using! hv
 
 theorem conjugation_of_single (psi : Multiplicative (J→K)→*G)
     (e : (J→K)≃+(J→K)) (g:G)

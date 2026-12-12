@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryGraphCentralLayers
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryGraphCentralLayers
+
+@[expose] public section
 
 /-! The actual graph's central chart is reordered into the standard
 quadratic point coordinates. Both its covariance and its kernel in the
 actual eight-dimensional vector quotient are proved literally. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourBinaryGraphPointLayers
@@ -19,7 +24,7 @@ private theorem equiv_center {R S : Type} [Group R] [Group S]
   rw [Subgroup.mem_center_iff]
   intro n
   obtain ⟨r,rfl⟩ := e.surjective n
-  simpa only [map_mul] using congrArg e (hc r)
+  simpa only [map_mul] using! congrArg e (hc r)
 
 private theorem transport_exact {R S Z T V : Type}
     [Group R] [Group S] [Group Z] [Group T] [Group V]

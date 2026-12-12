@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexAllRankShears
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexVectorCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexAllRankShears
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexVectorCoordinates
+
+@[expose] public section
 
 /-! An explicit SAME-group lower alternating shear clears the negative
 coordinates after the original positive vector is e0. The actual split-Q
 equation supplies its paired negative entry zero, with no division by two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -48,7 +53,7 @@ theorem clearNegativeElement_action (s : ℕ) (v : Index (s + 2) → K)
   cases x with
   | inl i =>
     simpa [Matrix.fromBlocks_mulVec, Function.comp_def, positivePart, Pi.single_apply,
-      eq_comm] using congrFun hp i
+      eq_comm] using! congrFun hp i
   | inr i =>
     simp only [Matrix.fromBlocks_mulVec, Matrix.one_mulVec, Sum.elim_inr]
     change (alternating (clearNegativeParameters K s y) *ᵥ positivePart K (s + 2) v) i + y i = 0

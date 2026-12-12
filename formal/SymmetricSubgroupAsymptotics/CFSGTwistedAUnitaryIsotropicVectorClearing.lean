@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRootAxisPairing
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalColumnClearing
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRootAxisPairing
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalColumnClearing
+
+@[expose] public section
 
 /-! The checked literal radical clears every signed-isotropic vector
 with nonzero last coordinate, not only a column of an existing matrix.
 This supplies actual point coverage without a full-unitary premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

@@ -8,6 +8,8 @@ original dimension. In prime dimension the restriction is irreducible,
 unless it has a one-dimensional constituent. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra DirectSum
 
@@ -68,6 +70,6 @@ theorem restriction_irreducible_or_one_dimensional
       exact Submodule.eq_top_of_finrank_eq hd
     apply Or.inl
     apply isSimpleOrder_iff_isAtom_top.mpr
-    simpa only [htop] using (Subrepresentation.irreducible_iff_isAtom W).mp hW
+    simpa only [htop] using! (Subrepresentation.irreducible_iff_isAtom W).mp hW
 
 end SymmetricSubgroupAsymptotics.CFSGCliffordConstituentDimension

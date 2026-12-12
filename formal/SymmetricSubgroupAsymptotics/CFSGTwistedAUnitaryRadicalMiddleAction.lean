@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalKernel
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryDerivedTransfer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalKernel
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryDerivedTransfer
+
+@[expose] public section
 
 /-! Genuine middle commutator witnesses on the actual defining-fixed
 radical. The actual vector quotient has checked full difference span,

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryRadicalCentralLayers
-import SymmetricSubgroupAsymptotics.CFSGFFourE6HeisenbergLeviRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryRadicalCentralLayers
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6HeisenbergLeviRoots
+
+@[expose] public section
 
 /-! The seven central coordinate axes are the literal central root and
 three paired X/Y root words. This connects the actual central chart to
 selected Levi root calculations without choosing a new parametrization. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -22,12 +27,12 @@ local notation "hd" => CartanMatrix.E₆_diag
 local notation "hs" => CartanMatrix.E₆_transpose
 local notation "hp" => E6_positive_definite
 local notation "ho" => CartanMatrix.E₆_off_diag_nonpos
-private abbrev U (K : Type) [CommRing K] := (Matrix Index Index K)ˣ
-private abbrev px (K : Type) [CommRing K] (i : Fin 10) (t : K) : U K :=
+abbrev U (K : Type) [CommRing K] := (Matrix Index Index K)ˣ
+abbrev px (K : Type) [CommRing K] (i : Fin 10) (t : K) : U K :=
   xHom A hd hs hp ho configuration K i (Multiplicative.ofAdd t)
-private abbrev py (K : Type) [CommRing K] (i : Fin 10) (t : K) : U K :=
+abbrev py (K : Type) [CommRing K] (i : Fin 10) (t : K) : U K :=
   yNegative A hd hs hp ho configuration K i (Multiplicative.ofAdd t)
-private abbrev pz (K : Type) [CommRing K] (t : K) : U K :=
+abbrev pz (K : Type) [CommRing K] (t : K) : U K :=
   zHom A hd hs hp ho configuration K (Multiplicative.ofAdd t)
 
 private abbrev allX (K : Type) [CommRing K] (v : Fin 10 → K) : U K :=

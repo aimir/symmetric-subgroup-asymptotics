@@ -10,6 +10,7 @@ one GL2 conjugacy fibre, which has at most two SL2 classes. The scalar
 classes are coded by the two roots of a^2=1. No subgroup/class table or
 classification of semisimple/unipotent elements is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -50,12 +51,12 @@ theorem scalar_class_card_le_two [Finite K] : Nat.card (ScalarClasses K)≤2 := 
       rw [ha]
       exact (representative K c.val).property
     have ha2 : a^2=1 := by
-      simpa [Matrix.scalar_apply, Matrix.det_fin_two, pow_two] using hd
+      simpa [Matrix.scalar_apply, Matrix.det_fin_two, pow_two] using! hd
     rcases sq_eq_one_iff.mp ha2 with h | h
     · left
-      simpa only [h, map_one] using ha.symm
+      simpa only [h, map_one] using! ha.symm
     · right
-      simpa only [h] using ha.symm
+      simpa only [h] using! ha.symm
   let code : ScalarClasses K → Bool := fun c => decide ((representative K c.val).val=1)
   have hinj : Function.Injective code := by
     intro c d he
@@ -70,7 +71,7 @@ theorem scalar_class_card_le_two [Finite K] : Nat.card (ScalarClasses K)≤2 := 
     · exact hc.trans (hi.mp hc).symm
     · have hd : (representative K d.val).val≠1 := fun h => hc (hi.mpr h)
       exact ((hcase c).resolve_left hc).trans ((hcase d).resolve_left hd).symm
-  simpa only [Nat.card_eq_fintype_card, Fintype.card_bool] using Nat.card_le_card_of_injective code hinj
+  simpa only [Nat.card_eq_fintype_card, Fintype.card_bool] using! Nat.card_le_card_of_injective code hinj
 
 theorem nonscalar_trace_fibre_card_le_two [Finite K] (t : K) :
     Nat.card {c : NonscalarClasses K // classTrace K c.val=t}≤2 := by

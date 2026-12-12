@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.ScalarFourHeadCount
+module
+
+public import SymmetricSubgroupAsymptotics.ScalarFourHeadCount
+
+@[expose] public section
 
 /-! Joint counting of invariant and nontrivial C3 characters.  The trace
 projection recovers the invariant component from one retained binary
@@ -7,11 +11,12 @@ Consequently one invariant coordinate and one twisted coordinate jointly
 cost only d2(F), rather than the sum of two independent maxima. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
 
-private abbrev BinaryScalar := Multiplicative (ZMod 2)
+abbrev BinaryScalar := Multiplicative (ZMod 2)
 
 private theorem binary_cancel :
     ∀ a b c : BinaryScalar, a*b=a*c → b=c := by decide +kernel
@@ -44,7 +49,7 @@ theorem trace_encode (D : ScalarFourInvariantTwistedPair F alpha) (x : F) :
     D.encode x * D.encode (alpha x) * D.encode (alpha (alpha x)) =
       D.invariant x := by
   simpa only [encode, MonoidHom.mul_apply, MonoidHom.comp_apply,
-    D.invariant_fixed, D.twisted_action] using
+    D.invariant_fixed, D.twisted_action] using!
     scalarFour_binary_trace (D.invariant x) (D.twisted x)
 
 theorem encode_injective : Function.Injective
@@ -80,7 +85,7 @@ theorem card_le [Finite F] :
   have h := Nat.card_le_card_of_injective encode
     (encode_injective (F := F) (alpha := alpha))
   rw [binaryAbelianizationGroupHom_card] at h
-  simpa only [Module.finrank_self, mul_one] using h
+  simpa only [Module.finrank_self, mul_one] using! h
 
 /-- Two coordinates of each type, counted jointly. This covers central
 binary rank at most two together with two scalar-F4 coordinates. -/

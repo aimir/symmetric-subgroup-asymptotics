@@ -10,6 +10,7 @@ adapter retains that distinction and then reuses the checked orbit importer.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

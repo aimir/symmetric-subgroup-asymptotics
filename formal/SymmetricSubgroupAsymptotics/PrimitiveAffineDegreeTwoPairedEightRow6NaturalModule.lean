@@ -50,9 +50,9 @@ theorem topAmbient_full :
   | mem x hx =>
       obtain ⟨i, rfl⟩ := hx
       exact Subgroup.subset_closure ⟨i, rfl⟩
-  | one => simpa only [map_one] using Subgroup.one_mem (Subgroup.closure (Set.range topAmbient))
-  | mul x y _ _ hx hy => simpa only [map_mul] using Subgroup.mul_mem _ hx hy
-  | inv x _ hx => simpa only [map_inv] using Subgroup.inv_mem _ hx
+  | one => simpa only [map_one] using! Subgroup.one_mem (Subgroup.closure (Set.range topAmbient))
+  | mul x y _ _ hx hy => simpa only [map_mul] using! Subgroup.mul_mem _ hx hy
+  | inv x _ hx => simpa only [map_inv] using! Subgroup.inv_mem _ hx
 
 def representation : Representation (ZMod 2) Top ModelModule :=
   permutationFunctionRepresentation (ZMod 2) Top (Fin 8)

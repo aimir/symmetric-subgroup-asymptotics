@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryPairCoordinateSubgroups
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairCoordinateSubgroups
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! Original source order and actual top order identify the complete
 correlated kernel space after its proposed basis is proved to occur on
 the same original points. No source-row enumeration or independent flip
 product replaces the original action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 variable {X : Type} {w d : ℕ} {U : Subgroup (Equiv.Perm X)}

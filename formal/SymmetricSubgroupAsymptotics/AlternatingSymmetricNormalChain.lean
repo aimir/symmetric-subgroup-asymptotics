@@ -7,6 +7,7 @@ groups of degree at least five. These may be transported through actual
 surjective representation maps; no order-based identification is used. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -17,7 +18,8 @@ theorem alternating_normal_total {X : Type} [Fintype X] [DecidableEq X]
     (hX : 5 ≤ Nat.card X) (A B : Subgroup (alternatingGroup X))
     (hA : A.Normal) (_hB : B.Normal) : A ≤ B ∨ B ≤ A := by
   letI := alternatingGroup.isSimpleGroup (α := X) hX
-  rcases IsSimpleGroup.eq_bot_or_eq_top_of_normal A hA with h | h
+  letI : A.Normal := hA
+  rcases IsSimpleGroup.eq_bot_or_eq_top_of_normal A with h | h
   · exact Or.inl (h ▸ bot_le)
   · exact Or.inr (h ▸ le_top)
 

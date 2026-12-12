@@ -118,7 +118,7 @@ def NonaffineData.smallNonNineRoundingCompression_of_sufficient
         labelledActionHom_injective e (Equiv.Perm.ext hab) }
     let D' : NonaffineData G (Fin 7) := D.transportPoints e
       (fun g x => (labelledActionHom_apply e g x).symm)
-    simpa only [h7] using D'.degreeSeven_roundingCompression
+    simpa only [h7] using! D'.degreeSeven_roundingCompression
   by_cases h8 : Nat.card X=8
   · apply regularCompression D (by omega)
     have hq := D.degreeEight_quotient_card_le_seven_of_sufficient hindex published8 h8
@@ -130,7 +130,7 @@ def NonaffineData.smallNonNineRoundingCompression_of_sufficient
     obtain ⟨ell,_,he5,hell,hlog⟩ := D.oneFactor_sharp_log_of_sufficient_degree_lt_twentySeven hk hindex (by omega)
     have hpow : 2^Nat.card (G⧸finiteGroupSocle G)≤1000 :=
       (quotientOrder_twoPow_le_cube_of_log (by omega) hlog).trans
-        (by simpa using Nat.pow_le_pow_left (by omega : ell≤10) 3)
+        (by simpa using! Nat.pow_le_pow_left (by omega : ell≤10) 3)
     have hq : Nat.card (G⧸finiteGroupSocle G)≤9 := by
       by_contra h
       have hh : 1024≤1000 := calc
@@ -146,7 +146,7 @@ def NonaffineData.smallNonNineRoundingCompression_of_sufficient
     letI : MulAction G (Fin 11) := MulAction.compHom (Fin 11) (labelledActionHom e)
     let D' : NonaffineData G (Fin 11) := D.transportPoints e
       (fun g x => (labelledActionHom_apply e g x).symm)
-    simpa only [h11] using D'.degreeEleven_roundingCompression_of_sufficient hindex
+    simpa only [h11] using! D'.degreeEleven_roundingCompression_of_sufficient hindex
   exact D.sufficientRoundingCompression_twelveToTwentySix hindex (by omega) (by omega)
 
 end SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticNeighborPlane
-import Mathlib.Order.Minimal
-import Mathlib.Logic.Relation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticNeighborPlane
+public import Mathlib.Order.Minimal
+public import Mathlib.Logic.Relation
+
+@[expose] public section
 
 /-! Inclusion-maximal Q-singular spaces have a connected gallery whose
 steps lose at most one intersection dimension. The proof uses actual
 Q-singularity throughout and requires no split dimension identity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGQuadraticMaximalSingularGallery
@@ -25,7 +30,7 @@ theorem finrank_inf_ker_add_one_ge (S : Submodule K V) (phi : V →ₗ[K] K) :
     Module.finrank K S ≤ Module.finrank K (S ⊓ phi.ker : Submodule K V) + 1 := by
   let f : S →ₗ[K] K := phi.comp S.subtype
   have hr : Module.finrank K f.range ≤ 1 := by
-    simpa using (Submodule.finrank_le (R := K) f.range)
+    simpa using! (Submodule.finrank_le (R := K) f.range)
   have hn := LinearMap.finrank_range_add_finrank_ker (K := K) (V := S) (V₂ := K) f
   have he : f.ker.map S.subtype = S ⊓ phi.ker := by
     ext x

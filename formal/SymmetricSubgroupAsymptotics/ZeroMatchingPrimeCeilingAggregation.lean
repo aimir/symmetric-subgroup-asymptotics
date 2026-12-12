@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.ZeroMatchingPrimeEnvelopeNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.ZeroMatchingPrimeEnvelopeNumerics
+
+@[expose] public section
 
 /-! The zero-matching scalar envelope normalized with the actual natural
 ceiling. The divisor M<=t pays its additive error one, and both logarithm
 comparisons retain the original integer degree. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ZeroMatchingPrimeCeilingAggregation
 
@@ -41,12 +46,12 @@ theorem aggregate_le (d t M : ℕ) (hd1 : 1 ≤ d) (hd6 : d ≤ 6)
         (div_le_div_of_nonneg_left hd0 hA0 hlower))
     rw [hratio]
     apply (add_le_add hfirst hratio_le).trans
-    simpa only [A,add_assoc] using
+    simpa only [A,add_assoc] using!
       ZeroMatchingPrimeEnvelopeNumerics.envelope_le M d hM hd1 hd6 C v hC hv0 hvM
   have hceil : (⌈(t : ℝ)/Real.sqrt L⌉₊ : ℝ) ≤ (t : ℝ)/Real.sqrt L+1 :=
     (Nat.ceil_lt_add_one (div_nonneg ht0.le (Real.sqrt_nonneg _))).le
   have hunit : (1 : ℝ) ≤ (t : ℝ)/(M : ℝ) :=
-    (le_div_iff₀ hM0).mpr (by simpa using hMtR)
+    (le_div_iff₀ hM0).mpr (by simpa using! hMtR)
   have hg : g ≤ (t : ℝ)*C/(M : ℝ)+(t : ℝ)/Real.sqrt L+(t : ℝ)/(M : ℝ) := by
     change g ≤ (t : ℝ)*C/(M : ℝ)+(⌈(t : ℝ)/Real.sqrt L⌉₊ : ℝ) at hcost
     linarith only [hcost,hceil,hunit]

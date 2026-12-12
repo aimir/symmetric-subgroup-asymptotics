@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoFourPairsClassificat
 retains every original quotient under the match's point relabelling and
 conjugator. The only extra argument is the existing explicit Zmud theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FourPairY1CanonicalRow
 open Non2UnipotentPrefixFiniteMenu

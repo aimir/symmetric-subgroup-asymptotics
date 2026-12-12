@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryAffineComplementaryLargeIntervalEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryAffineComplementaryLargeIntervalEnvelope
+
+@[expose] public section
 
 /-! Actual top-ceiling normalization for the whole complementary-divisor
 interval [16,M]. The true ceiling error is paid with M<=t, while the
 literal factorization entropy and actual GL coefficient alternatives
 supply the checked envelope. No fitted scalar hypothesis is accepted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ComplementaryLargeIntervalCeilingAggregation
 
@@ -29,7 +34,7 @@ theorem aggregate_le (M d t : ℕ) (hM : 64 ≤ M)
   have hMtR : (M : ℝ) ≤ t := by exact_mod_cast hMt
   have hlower : A ≤ L := by
     have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2) hM0 hMtR
-    simpa only [A,L] using hh
+    simpa only [A,L] using! hh
   have hd0 : (0 : ℝ) ≤ d := by positivity
   have hsub : 0 ≤ C-m := sub_nonneg.mpr hmC
   have hB0 : 0 ≤ B+1/(M : ℝ) := by
@@ -56,12 +61,12 @@ theorem aggregate_le (M d t : ℕ) (hM : 64 ≤ M)
     have hh := add_le_add hfirst hratio_le
     rw [heq] at hh ⊢
     apply hh.trans
-    simpa only [A,add_assoc] using
+    simpa only [A,add_assoc] using!
       BinaryAffineComplementaryLargeIntervalEnvelope.envelope_le
         M d hM hd1 hd6 C m v hm0 hmC hC hmA hv hvM hlog
   have hceil : (⌈(t : ℝ)/Real.sqrt L⌉₊ : ℝ) ≤ (t : ℝ)/Real.sqrt L+1 :=
     (Nat.ceil_lt_add_one (div_nonneg ht0.le (Real.sqrt_nonneg _))).le
-  have hunit : (1 : ℝ) ≤ (t : ℝ)/(M : ℝ) := (le_div_iff₀ hM0).mpr (by simpa using hMtR)
+  have hunit : (1 : ℝ) ≤ (t : ℝ)/(M : ℝ) := (le_div_iff₀ hM0).mpr (by simpa using! hMtR)
   have hg : g ≤ (t : ℝ)*B+(t : ℝ)/Real.sqrt L+(t : ℝ)/(M : ℝ) := by
     change g ≤ (t : ℝ)*B+(⌈(t : ℝ)/Real.sqrt L⌉₊ : ℝ) at hcost
     linarith only [hcost,hceil,hunit]

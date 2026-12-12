@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.TernaryThreeGroupEpiRecurrence
-import SymmetricSubgroupAsymptotics.C1OwnerAggregate
+module
+
+public import SymmetricSubgroupAsymptotics.TernaryThreeGroupEpiRecurrence
+public import SymmetricSubgroupAsymptotics.C1OwnerAggregate
+
+@[expose] public section
 
 /-!
 # Physical owners for bounded ternary actions
@@ -11,6 +15,7 @@ applied to an enlarged canonical cell without a separate source bridge.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

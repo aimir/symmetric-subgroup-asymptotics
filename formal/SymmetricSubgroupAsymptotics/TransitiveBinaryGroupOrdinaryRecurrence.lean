@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.BinaryBlockCentralBinomialOrdinaryStep
-import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
-import SymmetricSubgroupAsymptotics.FiniteGroupBinaryOrderGenerators
-import Mathlib.Data.Finite.Perm
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryBlockCentralBinomialOrdinaryStep
+public import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
+public import SymmetricSubgroupAsymptotics.FiniteGroupBinaryOrderGenerators
+public import Mathlib.Data.Finite.Perm
+
+@[expose] public section
 
 /-! An independent ordinary generator bound for actual transitive finite
 2-groups. Every binary step is constructed from the SAME original point
@@ -9,6 +13,7 @@ stabilizer lattice; its top is the actual inherited quotient-action range.
 The prime-group property descends to that range. No Tracey/MN input,
 catalogue, supplied chain, or rank certificate is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TransitiveBinaryGroupOrdinaryRecurrence
 open BinaryChainCentralBinomialBudget
@@ -25,10 +30,10 @@ theorem genRank_le_cumulative (k : ℕ) :
     have horder : Nat.card J ≤ 1 := by
       have hh := Nat.card_le_card_of_injective
         (Subtype.val : J → Equiv.Perm X) Subtype.val_injective
-      simpa only [Nat.card_perm, hcard, pow_zero, Nat.factorial_one] using hh
+      simpa only [Nat.card_perm, hcard, pow_zero, Nat.factorial_one] using! hh
     have hr := FiniteGroupBinaryOrderGenerators.genRank_le_of_card_le_two_pow J 0
-      (by simpa only [pow_zero] using horder)
-    simpa only [cumulative, Finset.range_zero, Finset.sum_empty] using hr
+      (by simpa only [pow_zero] using! horder)
+    simpa only [cumulative, Finset.range_zero, Finset.sum_empty] using! hr
   | succ k ih =>
     intro X _ J ht hJ hcard
     letI : MulAction.IsPretransitive J X := ht
@@ -66,7 +71,7 @@ theorem genRank_le_traceyCeiling (k : ℕ)
   by_cases hk : k = 0
   · have hz : MarkedC4.genRank J = 0 := by
       have hr := genRank_le_cumulative k X J ht hJ hcard
-      simpa only [hk, cumulative, Finset.range_zero, Finset.sum_empty, Nat.le_zero] using hr
+      simpa only [hk, cumulative, Finset.range_zero, Finset.sum_empty, Nat.le_zero] using! hr
     rw [hz]
     exact Nat.zero_le _
   · have hr := genRank_le_div_sqrt k (by omega) X J ht hJ hcard
@@ -76,7 +81,7 @@ theorem genRank_le_traceyCeiling (k : ℕ)
     have hc : (MarkedC4.genRank J : ℝ) ≤
         (traceyPermutationGeneratorCeiling (Nat.card X) : ℕ) := by
       simpa only [traceyPermutationGeneratorCeiling, hcard, Nat.cast_pow,
-        Nat.cast_ofNat, hl] using hh
+        Nat.cast_ofNat, hl] using! hh
     exact_mod_cast hc
 
 /-- Actual finite generators in the original permutation subgroup. -/
@@ -100,7 +105,7 @@ theorem exists_generating_finset_of_two_group
   let x : X := Classical.arbitrary X
   obtain ⟨k, hk⟩ := hJ.card_orbit x
   have hcard : Nat.card X = 2^k := by
-    simpa only [MulAction.orbit_eq_univ J x, Nat.card_univ] using hk
+    simpa only [MulAction.orbit_eq_univ J x, Nat.card_univ] using! hk
   exact exists_generating_finset k X J ht hJ hcard
 
 /-- Literal degree-n interface for the independent pure binary branch of
@@ -111,6 +116,6 @@ theorem subgroup_exists_generating_finset (n : ℕ) (hn : 2 ≤ n)
     ∃ S : Finset J, Subgroup.closure (S : Set J) = ⊤ ∧
       S.card ≤ traceyPermutationGeneratorCeiling n := by
   letI : NeZero n := ⟨by omega⟩
-  simpa only [Nat.card_fin] using exists_generating_finset_of_two_group (Fin n) J ht hJ
+  simpa only [Nat.card_fin] using! exists_generating_finset_of_two_group (Fin n) J ht hJ
 
 end SymmetricSubgroupAsymptotics.TransitiveBinaryGroupOrdinaryRecurrence

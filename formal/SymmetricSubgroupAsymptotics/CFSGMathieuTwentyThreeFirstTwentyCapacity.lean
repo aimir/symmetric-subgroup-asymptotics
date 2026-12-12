@@ -5,6 +5,9 @@ checks960 tuples independently. Selector bytes and variable whitelists
 are literal certificate data, not assumed capacities. No other first
 prefix or aggregate20 theorem is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyThreeFirstTwentyCapacity
 open scoped BigOperators

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.RepresentationGeneratorExtension
-import Mathlib.RepresentationTheory.Maschke
+module
+
+public import SymmetricSubgroupAsymptotics.RepresentationGeneratorExtension
+public import Mathlib.RepresentationTheory.Maschke
+
+@[expose] public section
 
 /-!
 # Generator bounds from a restricted semisimple action

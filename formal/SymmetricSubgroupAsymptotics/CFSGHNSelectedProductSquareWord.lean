@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.HN
 /-! Exact positive original HN word (AB)^2. This file binds only the
 literal word and its vector action; it asserts no period or group order. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGHNSelectedProductSquareWord

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularSubspaceAction
-import SymmetricSubgroupAsymptotics.CFSGPolarSubspaceCardinality
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailLinearExtension
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularSubspaceAction
+public import SymmetricSubgroupAsymptotics.CFSGPolarSubspaceCardinality
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailLinearExtension
+
+@[expose] public section
 
 /-! An original singular subspace containing the first singular axis
 has a SAME-form tail of dimension one less. The kernel is proved to be
 the actual first line, not supplied as a Witt-decomposition premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularSubspaceTail
 open CFSGOrthogonalBSerreMatrices CFSGOrthogonalBTailCoordinates
@@ -16,7 +21,7 @@ omit [Finite K] in
 theorem first_nonzero (n : ℕ) : (Pi.single (pos (n+1) 0) 1 : Index (n+1) → K)≠0 := by
   intro h
   have he := congrFun h (pos (n+1) 0)
-  exact one_ne_zero (by simpa only [Pi.single_eq_same,Pi.zero_apply] using he)
+  exact one_ne_zero (by simpa only [Pi.single_eq_same,Pi.zero_apply] using! he)
 
 omit [Finite K] in
 theorem tail_first_zero (n : ℕ) :

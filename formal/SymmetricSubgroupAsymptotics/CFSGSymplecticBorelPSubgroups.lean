@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent
-import Mathlib.Algebra.CharP.Reduced
-import Mathlib.GroupTheory.PGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent
+public import Mathlib.Algebra.CharP.Reduced
+public import Mathlib.GroupTheory.PGroup
+
+@[expose] public section
 
 /-! An actual defining-characteristic p-subgroup of the C-Borel has
 diagonal one. This retains the original subgroup and its original
 matrix representation throughout the Frobenius argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent
 open CFSGSymplecticSerreMatrices
@@ -31,9 +36,9 @@ theorem pSubgroup_le_unipotent {K : Type} [Field K] {p n : ℕ}
   have hp : (g.val : Mat K n) ^ (p ^ k) = 1 :=
     congrArg (fun x : P => (x.val.val : Mat K n)) hk
   have he := congrArg (fun A : Mat K n => A i i) hp
-  dsimp only at he
+  dsimp -failIfUnchanged only at he
   rw [flag_upper_diag_pow (flagEquiv n) htri, Matrix.one_apply_eq] at he
   apply iterateFrobenius_inj K p k
-  simpa only [iterateFrobenius_def, one_pow] using he
+  simpa only [iterateFrobenius_def, one_pow] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent

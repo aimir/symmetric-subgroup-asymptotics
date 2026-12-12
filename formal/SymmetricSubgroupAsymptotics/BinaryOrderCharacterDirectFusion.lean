@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryOrderCharacterFusion
-import SymmetricSubgroupAsymptotics.FusionDirectPhysicalUnion
-import SymmetricSubgroupAsymptotics.FusionDirectDecay
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryOrderCharacterFusion
+public import SymmetricSubgroupAsymptotics.FusionDirectPhysicalUnion
+public import SymmetricSubgroupAsymptotics.FusionDirectDecay
+
+@[expose] public section
 
 /-!
 # Direct contractive fusion for complete order/character selections
@@ -13,6 +17,7 @@ counting theorem. No global physical cover is manufactured here.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical

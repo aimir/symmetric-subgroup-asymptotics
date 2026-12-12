@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryCheckedTransport
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCheckedTransport
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+@[expose] public section
 
 /-! A literal carrier entry acts on the original source subgroup. The source
 identification fixes each physical permutation, the kernel is the specified
 original normal, and every exterior coordinate and correlation is retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CheckedPermutationCarrier
 

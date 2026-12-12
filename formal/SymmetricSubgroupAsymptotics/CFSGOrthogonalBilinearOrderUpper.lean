@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.MatrixUnitBilinearIsometryOrderBound
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDOriginalOrderUpper
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveSpace
-import SymmetricSubgroupAsymptotics.CFSGTwistedDOriginalOrderUpper
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.MatrixUnitBilinearIsometryOrderBound
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDOriginalOrderUpper
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveSpace
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDOriginalOrderUpper
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Improved actual D and twisted-D order bounds. The ordinary group
 preserves the literal split quadratic form; the twisted group acts
@@ -10,6 +14,7 @@ faithfully on its actual fixed-field space and preserves its literal
 quadratic form. Both polar forms are already nondegenerate in every
 characteristic. Central quotients are charged by actual surjections. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -37,7 +42,7 @@ theorem elementaryProjective_card_le_bilinear_power (K : Type) [Field K] [Finite
     symm
     apply Nat.eq_div_of_mul_eq_right (by decide : (2:ℕ)≠0)
     ring
-  simpa only [hI, he] using hb
+  simpa only [hI, he] using! hb
 
 theorem typeD_order_le_bilinear_power (r : ℕ) (hr : 4≤r) (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.D r q)] :
@@ -45,7 +50,7 @@ theorem typeD_order_le_bilinear_power (r : ℕ) (hr : 4≤r) (q : CFSG.PrimePowe
   obtain ⟨s,rfl⟩ : ∃s : ℕ,r=s+4 := ⟨r-4,by omega⟩
   let e := serreProjectiveEquivElementaryProjective q.Field s
   rw [Nat.card_congr e.toEquiv]
-  simpa only [q.card_field] using elementaryProjective_card_le_bilinear_power q.Field s
+  simpa only [q.card_field] using! elementaryProjective_card_le_bilinear_power q.Field s
 
 open CFSGTwistedDFixedQuadraticSpace CFSGTwistedDFixedQuadraticAction
 open CFSGTwistedDFixedQuadraticNondegenerate CFSGTwistedDRelativeElementaryGroup
@@ -70,7 +75,7 @@ theorem relative_card_le_bilinear_power (n : ℕ) (q : CFSG.PrimePower) :
     symm
     apply Nat.eq_div_of_mul_eq_right (by decide : (2:ℕ)≠0)
     ring
-  simpa only [he] using hb
+  simpa only [he] using! hb
 
 theorem typeTwistedD_order_le_bilinear_power (r : ℕ) (hr : 4≤r)
     (q : CFSG.PrimePower) [IsSimpleGroup (CFSG.Models.TwistedD r q)] :
@@ -84,6 +89,6 @@ theorem typeTwistedD_order_le_bilinear_power (r : ℕ) (hr : 4≤r)
       Nat.card_le_card_of_surjective (QuotientGroup.mk' (Subgroup.center _))
         (QuotientGroup.mk'_surjective _)
     _ ≤ q.order^(2*(s+4)^2+(s+4)) := by
-      simpa only [Nat.add_assoc, Nat.reduceAdd] using relative_card_le_bilinear_power (s+2) q
+      simpa only [Nat.add_assoc, Nat.reduceAdd] using! relative_card_le_bilinear_power (s+2) q
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBilinearOrderUpper

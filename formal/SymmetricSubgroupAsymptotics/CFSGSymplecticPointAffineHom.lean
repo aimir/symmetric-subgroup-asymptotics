@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.LinearSemidirectCommutingFibres
 affine group on the smaller symplectic space. Tail restriction and the
 partner column are literal original matrix coordinates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

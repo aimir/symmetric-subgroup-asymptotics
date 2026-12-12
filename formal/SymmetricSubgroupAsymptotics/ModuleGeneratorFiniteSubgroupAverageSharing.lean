@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.ModuleGeneratorProjectionSharing
-import Mathlib.RepresentationTheory.Invariants
+module
+
+public import SymmetricSubgroupAsymptotics.ModuleGeneratorProjectionSharing
+public import Mathlib.RepresentationTheory.Invariants
+
+@[expose] public section
 
 /-! Finite subgroup averaging separates fixed and moving generator rows.
 The original acting group and its module are retained throughout. -/

@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.CFSGOddConjugateSubgroupExtraction
 supported alternating group on the cycle. The argument retains the literal
 original sum carrier and actual subgroup inclusions throughout. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -49,7 +52,7 @@ theorem rotation_mem_rawJoin (k r : ℕ) (P : Sylow 2 (Alt k r))
       change extensionHom (Cycle k) r (reflection k) ^ 2 = 1
       rw [← map_pow, reflection_square, map_one]
     · apply Subtype.ext
-      simpa only [map_mul, map_inv] using
+      simpa only [map_mul, map_inv] using!
         congrArg (extensionHom (Cycle k) r) (reflection_inverts k)
     · apply Subtype.ext
       change extensionHom (Cycle k) r (rotation k) ^ (2 * (2 * k) + 1) = 1
@@ -78,7 +81,7 @@ theorem join_eq_top_of_pretransitive (k r : ℕ) (hk : 2 ≤ k) (hr : r < 4 * k 
   have hfull : alternatingGroup (X k r) ≤ rawJoin k r P := by
     apply alternating_le_of_transitive_extension (Cycle k) r (rawJoin k r P)
     · rw [ZMod.card]; omega
-    · simpa only [ZMod.card] using hr
+    · simpa only [ZMod.card] using! hr
     · exact supported_alternating_mem_rawJoin k r hk P hp ha
   apply (Subgroup.eq_top_iff' (join k r P)).mpr
   intro x

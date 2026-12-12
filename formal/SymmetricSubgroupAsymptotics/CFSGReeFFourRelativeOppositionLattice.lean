@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLatticeWord
-import SymmetricSubgroupAsymptotics.CFSGExceptionalNormTwoBases
-import SymmetricSubgroupAsymptotics.CFSGSerreConcreteDiagrams
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLatticeWord
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalNormTwoBases
+public import SymmetricSubgroupAsymptotics.CFSGSerreConcreteDiagrams
+
+@[expose] public section
 
 /-! A bounded opposition certificate for the two ReeF4 relative words.
 The nine-letter block is evaluated once in six integer coordinates;
 its fourth power is negative E6 diagram reversal. No word census or
 recognition of the whole exceptional-fixed positive group is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDModelImageCovariance
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedA2
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDModelImageCovariance
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedA2
+
+@[expose] public section
 
 /-! Every element of the ORIGINAL graph-fixed group, and of its actual
 derived subgroup, has image commuting with the actual semilinear natural
 image twist. This is an unconditional original-carrier statement; it
 does not assert a fixed literal natural matrix lift. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDFixedImageTwist

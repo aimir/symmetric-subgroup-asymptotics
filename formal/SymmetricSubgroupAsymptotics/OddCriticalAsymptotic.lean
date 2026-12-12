@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.EvenCriticalAsymptotic
-import SymmetricSubgroupAsymptotics.OddCriticalProfiles
-import SymmetricSubgroupAsymptotics.OddProfileAssembly
+module
+
+public import SymmetricSubgroupAsymptotics.EvenCriticalAsymptotic
+public import SymmetricSubgroupAsymptotics.OddCriticalProfiles
+public import SymmetricSubgroupAsymptotics.OddProfileAssembly
+
+@[expose] public section
 
 /-!
 # Exponentially accurate odd critical-family count

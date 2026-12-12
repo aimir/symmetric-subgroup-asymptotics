@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.FiniteGroupPrimeMultiplicityGenerators
-import Mathlib.NumberTheory.Divisors
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteGroupPrimeMultiplicityGenerators
+public import Mathlib.NumberTheory.Divisors
+
+@[expose] public section
 
 /-! Small scalar certificates for divisors of the genuine GL4(F2) order.
 These are statements about integer divisors, not a subgroup catalogue. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.BinaryFourSubgroupArithmetic
 

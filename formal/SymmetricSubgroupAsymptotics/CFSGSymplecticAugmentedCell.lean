@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSymmetricShearMembership
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBorelCellMiddle
-import SymmetricSubgroupAsymptotics.CFSGSymmetricMatrixCardinality
-import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryProjectiveCenter
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSymmetricShearMembership
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBorelCellMiddle
+public import SymmetricSubgroupAsymptotics.CFSGSymmetricMatrixCardinality
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryProjectiveCenter
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! A single literal opposite cell inside the original elementary C
 group: two arbitrary symmetric shears and a two-coordinate SL Borel.
 Its parameters are recovered by the same block-cell injection. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
 open CFSGSymmetricMatrixCardinality CFSGMatrixShearUnits

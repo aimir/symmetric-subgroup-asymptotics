@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPointOrthogonality
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldFrobeniusEmbedding
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldSemilinearDimension
-import Mathlib.Algebra.Algebra.ZMod
-import Mathlib.Algebra.CharP.Algebra
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPointOrthogonality
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldFrobeniusEmbedding
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldSemilinearDimension
+public import Mathlib.Algebra.Algebra.ZMod
+public import Mathlib.Algebra.CharP.Algebra
+
+@[expose] public section
 
 /-! Every actual fixed-field automorphism extends by a literal prime-
 Frobenius power to the original quadratic extension. Coordinate action
 commutes with the defining twist and preserves the SAME fixed quadratic
 form semilinearly, including its anisotropic norm plane. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDFieldGeometry
@@ -43,7 +48,7 @@ theorem extensionAut_fixed (q : CFSG.PrimePower) (sigma : fixedField q ≃+* fix
     (extensionExponent q sigma) a
   have hk := Classical.choose_spec (exists_primeFrobenius_pow (fixedField q) q.prime sigma)
   change primeFrobenius (fixedField q) q.prime ^ extensionExponent q sigma = sigma at hk
-  simpa only [hk] using he
+  simpa only [hk] using! he
 
 theorem extensionAut_symm_fixed (q : CFSG.PrimePower)
     (sigma : fixedField q ≃+* fixedField q) (a : fixedField q) :

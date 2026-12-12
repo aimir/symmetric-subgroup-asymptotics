@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCompressionDimension
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryResidualRayAvoidance
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPlaneMaximality
-import SymmetricSubgroupAsymptotics.CFSGHermitianResidueOppositePlane
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCompressionDimension
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryResidualRayAvoidance
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPlaneMaximality
+public import SymmetricSubgroupAsymptotics.CFSGHermitianResidueOppositePlane
+
+@[expose] public section
 
 /-! A literal common-opposite witness for any two isotropic planes
 containing the first axis in natural dimensions4/5. Their compressed
 residues are lines; a third actual singular ray supplies the last-axis
 plane. No common-opposite or thickness hypothesis is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -46,11 +51,11 @@ theorem exists_unitary_head_planes_common_opposite (q : CFSG.PrimePower) (s : �
   have hzA : ∀ x ∈ A, x (.inr (.inr ())) = 0 := by
     rintro x ⟨y, hy, rfl⟩
     change y (Fin.last (s + 3)) = 0
-    simpa only [unitaryNaturalPair_first] using hS _ heS y hy
+    simpa only [unitaryNaturalPair_first] using! hS _ heS y hy
   have hzB : ∀ x ∈ B, x (.inr (.inr ())) = 0 := by
     rintro x ⟨y, hy, rfl⟩
     change y (Fin.last (s + 3)) = 0
-    simpa only [unitaryNaturalPair_first] using hT _ heT y hy
+    simpa only [unitaryNaturalPair_first] using! hT _ heT y hy
   let C := residueOppositePlane v
   have hCnorm : hermitianPair (definingFieldAutomorphism q 2) (middleForm q (s + 1)) v v = 0 := by
     change dotProduct _ (Matrix.mulVec (-(signedReversalUnit (q.Extension 2) (s + 1) : Mat (q.Extension 2) (s + 1))) v) = 0

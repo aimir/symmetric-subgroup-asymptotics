@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.ImprimitiveMinimumRateScaling
-import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
-import SymmetricSubgroupAsymptotics.TraceyCoarseCeilingMonotonicity
+module
+
+public import SymmetricSubgroupAsymptotics.ImprimitiveMinimumRateScaling
+public import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+public import SymmetricSubgroupAsymptotics.TraceyCoarseCeilingMonotonicity
+
+@[expose] public section
 
 /-! Uniform small ordinary-head bands, retaining actual quotient rate
 and actual coarse top ceiling. The only top split singles out degree2,
 where rounding is exact; there is no list of group actions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.NonaffineSmallUnitaryHeadOrdinaryAggregate
 open ActualWreathChiefUnitMinimumRate
@@ -55,8 +60,8 @@ theorem four_generator_cost_le (r t : ℕ) (hr : 9 ≤ r) (hsmall : r < 16) (ht 
       (r : ℝ)*(t : ℝ)/Real.sqrt (Real.logb 2 ((r : ℝ)*(t : ℝ))) := by
   have hLU : Real.logb 2 (r : ℝ) ≤ 4 := by
     have hh := IntegerLogSquareRootCeilingCertificate.log_upper r 1 4 (by omega) (by decide)
-      (by simpa only [pow_one] using (show r ≤ 2^4 by omega))
-    simpa only [Nat.cast_one,div_one] using hh
+      (by simpa only [pow_one] using! (show r ≤ 2^4 by omega))
+    simpa only [Nat.cast_one,div_one] using! hh
   exact cost_of_constants r t 9 (by omega) ht hr H b 4 4 1 (9/4) (17/6)
     hH0 hb0 hH hb hLU (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
@@ -66,8 +71,8 @@ theorem seven_generator_cost_le (r t : ℕ) (hr : 16 ≤ r) (hsmall : r < 32) (h
       (r : ℝ)*(t : ℝ)/Real.sqrt (Real.logb 2 ((r : ℝ)*(t : ℝ))) := by
   have hLU : Real.logb 2 (r : ℝ) ≤ 5 := by
     have hh := IntegerLogSquareRootCeilingCertificate.log_upper r 1 5 (by omega) (by decide)
-      (by simpa only [pow_one] using (show r ≤ 2^5 by omega))
-    simpa only [Nat.cast_one,div_one] using hh
+      (by simpa only [pow_one] using! (show r ≤ 2^5 by omega))
+    simpa only [Nat.cast_one,div_one] using! hh
   exact cost_of_constants r t 16 (by omega) ht hr H b 5 7 2 (5/2) 3
     hH0 hb0 hH hb hLU (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
@@ -133,8 +138,8 @@ theorem eleven_generator_cost_le (r t : ℕ) (hr : 16 ≤ r) (hsmall : r < 32) (
   have hw : 0 < w := Real.sqrt_pos.mpr (add_pos_of_nonneg_of_pos hL he)
   have hLU : L ≤ 5 := by
     have hh := IntegerLogSquareRootCeilingCertificate.log_upper r 1 5 (by omega) (by decide)
-      (by simpa only [pow_one] using (show r ≤ 2^5 by omega))
-    simpa only [Nat.cast_one,div_one] using hh
+      (by simpa only [pow_one] using! (show r ≤ 2^5 by omega))
+    simpa only [Nat.cast_one,div_one] using! hh
   have hroot2 : Real.sqrt (L+2) ≤ 8/3 :=
     Real.sqrt_le_iff.mpr ⟨by norm_num,by linarith only [hLU]⟩
   have hroot4 : Real.sqrt (L+4) ≤ 3 :=

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGCoThreeSelectedTraceAction
-import SymmetricSubgroupAsymptotics.NoncommutativeTwoFibreGenerators
-import SymmetricSubgroupAsymptotics.LinearActionSelectedPointPeriod
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCoThreeSelectedTraceAction
+public import SymmetricSubgroupAsymptotics.NoncommutativeTwoFibreGenerators
+public import SymmetricSubgroupAsymptotics.LinearActionSelectedPointPeriod
+
+@[expose] public section
 
 /-! Noncommutativity supplies genuine units in the two pinned Co3 matrix
 fibres. Their SAME positive product has the checked point period14.
@@ -8,6 +12,7 @@ Thus its actual element order is divisible by14; every faithful action
 of this model has at least9points. No matrix invertibility, whole-matrix
 power or ambient group-order certificate is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGCoThreeSelectedWordOrder

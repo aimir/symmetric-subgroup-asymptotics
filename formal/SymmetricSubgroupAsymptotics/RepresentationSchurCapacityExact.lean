@@ -101,7 +101,7 @@ theorem representationSchurCapacity_le_kernel_add_target
   have ht := schurSocleMultiplicity_le_nat_mul_end_finrank_of_capacity_le
     tau b htarget (X := S)
   have hsplit := representationSchurMultiplicity_le_kernel_add_target rho tau q hq (X := S)
-  exact hsplit.trans (by simpa only [Nat.add_mul] using Nat.add_le_add hk ht)
+  exact hsplit.trans (by simpa only [Nat.add_mul] using! Nat.add_le_add hk ht)
 
 end SymmetricSubgroupAsymptotics
 

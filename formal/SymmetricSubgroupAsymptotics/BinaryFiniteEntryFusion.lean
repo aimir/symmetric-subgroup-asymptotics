@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.BinaryNormalFiniteEntry
-import SymmetricSubgroupAsymptotics.BinaryCarrierOriginal
-import SymmetricSubgroupAsymptotics.BinaryCharacterFusion
-import SymmetricSubgroupAsymptotics.FusionFiniteMenu
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryNormalFiniteEntry
+public import SymmetricSubgroupAsymptotics.BinaryCarrierOriginal
+public import SymmetricSubgroupAsymptotics.BinaryCharacterFusion
+public import SymmetricSubgroupAsymptotics.FusionFiniteMenu
+
+@[expose] public section
 
 /-! Exact binary finite entries feed the existing original-normalizer fusion
 sum. The pair capacity gap and the character counting envelope are derived
 from their checked theorems. Pair/carrier counting estimates, character
 majorants and same-source moments remain explicit analytic inputs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 namespace SymmetricSubgroupAsymptotics
@@ -85,7 +90,13 @@ theorem binaryFiniteEntry_finite_menu
         (b.factorial * (Nat.card (Subgroup.normalizer (U : Set (Equiv.Perm (Fin w)))) : ℝ)) *
       ∑ N : {N : Subgroup U // N.Normal},
         (D N/(t N)^(q N-1)*M N+(subgroupCount b : ℝ)*D N*t N) := by
-  apply fusionPhysical_finite_menu_degree U b P hP Φ D t M q hD ht hΦ
+  have h := fusionPhysical_finite_menu_degree U b P hP Φ D t M q hD ht hΦ
+  have hfU : Fintype.ofFinite (Subgroup U) =
+      (inferInstance : Fintype (Subgroup U)) := Subsingleton.elim _ _
+  have hfJ : Fintype.ofFinite (Subgroup (Equiv.Perm (Fin b))) =
+      (inferInstance : Fintype (Subgroup (Equiv.Perm (Fin b)))) := Subsingleton.elim _ _
+  rw [hfU, hfJ] at h
+  apply h
   · intro N J
     exact binaryFiniteEntry_axis_envelope carriers U hU P Φ D hMaroti
       hpair hcharacter hcarrier N (hentries N) J

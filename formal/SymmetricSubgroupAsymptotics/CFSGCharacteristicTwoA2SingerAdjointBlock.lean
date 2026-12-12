@@ -1,14 +1,19 @@
-import Mathlib.Algebra.Module.LinearMap.End
-import Mathlib.Algebra.CharP.Two
-import Mathlib.Data.Fintype.Fin
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Algebra.Module.LinearMap.End
+public import Mathlib.Algebra.CharP.Two
+public import Mathlib.Data.Fintype.Fin
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! The literal eight A2-adjoint Singer columns in characteristic two.
 This selected coefficient calculation is independent of any claim that
 an arbitrary root space has the required block decomposition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGCharacteristicTwoA2SingerAdjointBlock
 variable {K M : Type*} [CommRing K] [CharP K 2] [AddCommGroup M] [Module K M]

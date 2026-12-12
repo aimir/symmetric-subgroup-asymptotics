@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierCellProfile
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierCellProfile
+
+@[expose] public section
 
 /-!
 # Whole-word closure for simultaneous original-action carriers
@@ -15,6 +19,7 @@ target pays no carrier, chart, quotient, axis, or occurrence marking.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

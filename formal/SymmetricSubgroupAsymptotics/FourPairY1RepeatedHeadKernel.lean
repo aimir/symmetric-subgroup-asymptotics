@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.ScalarFourRepeatedHeadKernelChart
 96-state source. Only pointwise finite predicates are reduced. This does
 not enumerate original normals or assert the final all-normal source. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FourPairY1RepeatedHeadKernel
@@ -101,7 +102,7 @@ theorem kernel_central (z : sourceMap.ker) (g : Source) : (z : Source)*g=g*(z : 
   · rw [h]
     apply originalEquiv.injective
     apply Subtype.ext
-    simpa only [map_mul] using Equiv.ext (central_commutes_checked g.index)
+    simpa only [map_mul] using! Equiv.ext (central_commutes_checked g.index)
 
 theorem sourceMap_surjective : Function.Surjective sourceMap := by
   have htarget : Nat.card ScalarFourRepeatedHeadModel.G=48 := by
@@ -119,10 +120,10 @@ theorem sourceMap_surjective : Function.Surjective sourceMap := by
       exact (Nat.card_congr e).trans (by norm_num [CyclicThree,Nat.card_eq_fintype_card])
     calc
       Nat.card ScalarFourRepeatedHeadModel.G=Nat.card t.ker*Nat.card t.range := by
-        simpa only [Subgroup.index_ker] using t.ker.card_mul_index.symm
+        simpa only [Subgroup.index_ker] using! t.ker.card_mul_index.symm
       _=48 := by rw [hk,hr]
   have hmul : Nat.card Source=Nat.card sourceMap.ker*Nat.card sourceMap.range := by
-    simpa only [Subgroup.index_ker] using sourceMap.ker.card_mul_index.symm
+    simpa only [Subgroup.index_ker] using! sourceMap.ker.card_mul_index.symm
   rw [source_card,kernel_card] at hmul
   have hrange : Nat.card sourceMap.range=Nat.card ScalarFourRepeatedHeadModel.G := by omega
   exact MonoidHom.range_eq_top.mp (sourceMap.range.eq_top_of_card_eq hrange)

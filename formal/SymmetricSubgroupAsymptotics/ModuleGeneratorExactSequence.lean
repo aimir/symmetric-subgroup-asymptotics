@@ -1,10 +1,15 @@
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.Data.Fin.Basic
+module
+
+public import Mathlib.LinearAlgebra.Span.Basic
+public import Mathlib.Data.Fin.Basic
+
+@[expose] public section
 
 /-! Generator positions lift additively through an actual exact sequence
 of modules. The proof uses literal spans, actual kernel equality and
 chosen preimages; no group-generation analogue is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.ModuleGeneratorExactSequence
@@ -49,6 +54,6 @@ theorem span_tuple_of_exact (i : U →ₗ[A] V) (q : V →ₗ[A] W)
     change q (v-p) = 0
     rw [map_sub,he,sub_self]
   have hmem := P.add_mem (hk hd) hp
-  simpa only [sub_add_cancel] using hmem
+  simpa only [sub_add_cancel] using! hmem
 
 end SymmetricSubgroupAsymptotics.ModuleGeneratorExactSequence

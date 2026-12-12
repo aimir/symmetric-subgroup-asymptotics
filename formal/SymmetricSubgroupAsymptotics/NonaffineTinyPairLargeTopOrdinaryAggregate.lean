@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.NonaffineOnePairSmallDegreeOrdinaryAggregate
-import SymmetricSubgroupAsymptotics.BinaryAffineDominantPrimeSwitchNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.NonaffineOnePairSmallDegreeOrdinaryAggregate
+public import SymmetricSubgroupAsymptotics.BinaryAffineDominantPrimeSwitchNumerics
+
+@[expose] public section
 
 /-! Uniform large-top bounds for the two genuinely tiny pair bands.
 The logarithmic quotient rate, actual ceiling error and fixed pair head
 are treated jointly; no action rows or endpoint fit clauses are inputs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.NonaffineTinyPairLargeTopOrdinaryAggregate
 open ActualWreathChiefUnitMinimumRate
@@ -24,8 +29,8 @@ private theorem cost_bound (r t : ℕ) (hr : 1 ≤ r) (ht : 16 ≤ t)
   have hL0 : 0 ≤ L := Real.logb_nonneg (by norm_num) (by exact_mod_cast hr)
   have he4 : 4 ≤ e := by
     have hh := IntegerLogSquareRootCeilingCertificate.log_lower t 1 4 (by omega) (by decide)
-      (by simpa only [pow_one] using ht)
-    simpa only [Nat.cast_one,div_one] using hh
+      (by simpa only [pow_one] using! ht)
+    simpa only [Nat.cast_one,div_one] using! hh
   have he : 0 < e := by linarith only [he4]
   have hv : 0 < v := Real.sqrt_pos.mpr he
   have hw : 0 < w := Real.sqrt_pos.mpr (add_pos_of_nonneg_of_pos hL0 he)
@@ -57,7 +62,7 @@ private theorem cost_bound (r t : ℕ) (hr : 1 ≤ r) (ht : 16 ≤ t)
     have hh' := mul_le_mul_of_nonneg_left hrate (show 0 ≤ c-1 by linarith only [hc])
     have hfinal : 2+b*rate t+traceyPermutationGeneratorCeiling t ≤ c*((t : ℝ)/v)+3 := by
       nlinarith only [htop,hh,hh']
-    simpa only [mul_div_assoc] using hfinal
+    simpa only [mul_div_assoc] using! hfinal
   have hscaled : (2+b*rate t+traceyPermutationGeneratorCeiling t)*w ≤ (r : ℝ)*(t : ℝ) := by
     calc
       (2+b*rate t+traceyPermutationGeneratorCeiling t)*w ≤ (c*(t : ℝ)/v+3)*w :=
@@ -77,8 +82,8 @@ theorem five_six_cost_le (r t : ℕ) (hr : 5 ≤ r) (hr6 : r ≤ 6) (ht : 16 ≤
       (r : ℝ)*(t : ℝ)/Real.sqrt (Real.logb 2 ((r : ℝ)*(t : ℝ))) := by
   have hL : Real.logb 2 (r : ℝ) ≤ 3 := by
     have hh := IntegerLogSquareRootCeilingCertificate.log_upper r 1 3 (by omega) (by decide)
-      (by simpa only [pow_one] using (show r ≤ 2^3 by omega))
-    simpa only [Nat.cast_one,div_one] using hh
+      (by simpa only [pow_one] using! (show r ≤ 2^3 by omega))
+    simpa only [Nat.cast_one,div_one] using! hh
   exact cost_bound r t (by omega) ht b 3 4 3 (by linarith only [hb]) (by norm_num)
     (by norm_num) (by norm_num) hL (by norm_num) (by exact_mod_cast hr)
 
@@ -88,8 +93,8 @@ theorem seven_nine_cost_le (r t : ℕ) (hr : 7 ≤ r) (hr9 : r ≤ 9) (ht : 16 �
       (r : ℝ)*(t : ℝ)/Real.sqrt (Real.logb 2 ((r : ℝ)*(t : ℝ))) := by
   have hL : Real.logb 2 (r : ℝ) ≤ 4 := by
     have hh := IntegerLogSquareRootCeilingCertificate.log_upper r 1 4 (by omega) (by decide)
-      (by simpa only [pow_one] using (show r ≤ 2^4 by omega))
-    simpa only [Nat.cast_one,div_one] using hh
+      (by simpa only [pow_one] using! (show r ≤ 2^4 by omega))
+    simpa only [Nat.cast_one,div_one] using! hh
   exact cost_bound r t (by omega) ht b 4 6 4 (by linarith only [hb]) (by norm_num)
     (by norm_num) (by norm_num) hL (by norm_num) (by exact_mod_cast hr)
 

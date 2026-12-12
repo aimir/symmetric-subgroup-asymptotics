@@ -1,10 +1,15 @@
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Pi
+module
+
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Pi
+
+@[expose] public section
 
 /-! Actual semilinear equivalences preserve subspace dimension over a
 finite field, by their literal cardinal bijection. No scalar restriction
 or dimension-identification hypothesis is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFiniteFieldSemilinearDimension
 variable {K V : Type*} [Field K] [Finite K]

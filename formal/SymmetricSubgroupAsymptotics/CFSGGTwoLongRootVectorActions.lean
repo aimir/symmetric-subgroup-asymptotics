@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoRootUnits
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoRootUnits
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Sparse coordinates of the actual long simple-root unit. -/
 set_option autoImplicit false

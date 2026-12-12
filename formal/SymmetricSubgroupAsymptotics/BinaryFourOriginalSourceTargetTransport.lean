@@ -7,6 +7,7 @@ source. The normal binary core supplies Klein-triviality internally to
 original consumers; only ordinary equivariance is transported here. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryFourBlockAugmentation

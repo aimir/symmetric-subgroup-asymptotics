@@ -5,6 +5,7 @@ import Mathlib.Data.Fintype.Perm
 The resulting homomorphism is normal in the actual linear image, without
 assuming an affine splitting or a trivial kernel before proving it. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneFaithfulTopRegularLift
@@ -31,7 +32,7 @@ theorem exists_lift (C : Subgroup Frame) (hinj : Function.Injective (top C))
   choose f hf using hex
   let l : R →* C := {
     toFun := f
-    map_one' := hinj (by simpa only [map_one] using hf (1 : R))
+    map_one' := hinj (by simpa only [map_one] using! hf (1 : R))
     map_mul' := fun r s => hinj (by
       calc
         top C (f (r*s)) = regular (r*s) := hf _

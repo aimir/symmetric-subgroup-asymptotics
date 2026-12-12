@@ -12,6 +12,7 @@ small affine cells.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
@@ -38,7 +39,7 @@ theorem localQuotient_eq_one_of_component_card_eq_translation
   have hcomplement : Nat.card (P.complement (origin block)) = 1 := by
     rw [hcard] at hfactor
     apply Nat.eq_of_mul_eq_mul_left hVpos
-    simpa using hfactor
+    simpa using! hfactor
   letI : Subsingleton (P.complement (origin block)) :=
     (Nat.card_eq_one_iff_unique.mp hcomplement).1
   intro q
@@ -58,7 +59,7 @@ theorem E_le_topMap_ker : E block P ≤ block.topMap.ker := by
     MonoidHom.mem_ker.mp ha
   have hright := congrArg PermutationalWreathProduct.right hcompressed
   simpa only [PermutationalWreathProduct.mapBase_right,
-    PermutationalWreathProduct.one_right] using congrArg Subtype.val hright
+    PermutationalWreathProduct.one_right] using! congrArg Subtype.val hright
 
 /-- If the displayed local complement quotient is trivial, the global
 translation intersection is precisely the kernel of the original block-top
@@ -172,18 +173,18 @@ noncomputable def topTranslationLayerSource
     have hp0 : (0 : ℝ) ≤ (elementaryChart block P).p := by positivity
     simpa only [T, topTranslationLayerEnvelope,
       RelativeCompleteSourceEnvelope.elementaryStep,
-      RelativeCompleteSourceEnvelope.identity, add_zero] using
+      RelativeCompleteSourceEnvelope.identity, add_zero] using!
       mul_nonneg (div_nonneg hlog hp0) H.capacity_nonneg
   · simpa only [T, topTranslationLayerEnvelope,
       RelativeCompleteSourceEnvelope.elementaryStep,
-      RelativeCompleteSourceEnvelope.identity] using hv
+      RelativeCompleteSourceEnvelope.identity] using! hv
   · simpa only [T, topTranslationLayerEnvelope,
       RelativeCompleteSourceEnvelope.elementaryStep,
-      RelativeCompleteSourceEnvelope.identity, add_zero] using hm
+      RelativeCompleteSourceEnvelope.identity, add_zero] using! hm
   · intro b
     simpa only [T, topTranslationLayerEnvelope,
       RelativeCompleteSourceEnvelope.elementaryStep,
-      RelativeCompleteSourceEnvelope.identity, mul_one] using hD b
+      RelativeCompleteSourceEnvelope.identity, mul_one] using! hD b
 
 end PrimitiveAffineImprimitiveBlockTransfer
 end Non2UnipotentPrefixFiniteMenu

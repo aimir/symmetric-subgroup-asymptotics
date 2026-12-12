@@ -1,16 +1,21 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorLinearSylowTail
-import SymmetricSubgroupAsymptotics.PGroupCardPowerDivisibility
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalGoodSylow
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPositiveSylow
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalOrderLower
-import SymmetricSubgroupAsymptotics.CFSGReeFFourCompleteOuterBudget
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorLinearSylowTail
+public import SymmetricSubgroupAsymptotics.PGroupCardPowerDivisibility
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalGoodSylow
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPositiveSylow
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalOrderLower
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourCompleteOuterBudget
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+
+@[expose] public section
 
 /-! The original Ree F4 model for m>0 in the ordinary one-factor tail.
 The selected positive Sylow is the actual image of the derived fixed
 source's positive Sylow of cardinal q^12. The full central quotient is
 retained. This file makes no assertion for the Tits parameter m=0. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleReeFFourOneFactorOrdinaryTail
 open PrimitiveSocleRawStructure CFSGReeFFourFixedModelEquivalence
@@ -34,7 +39,7 @@ theorem genRank_le_ceiling (hk : D.factorCount = 1) (m : ℕ) (hm : 0 < m)
   obtain ⟨ell, hell⟩ := exists_leastProperIndex D.Simple
   have hellM := CFSGReduction.leastProperIndex_of_mulEquiv e ell hell
   have hfield : q.order ^ 1 ≤ ell := by
-    simpa only [pow_one] using
+    simpa only [pow_one] using!
       CFSGReeFFourPermutationDegree.order_le_leastProperIndex m hm ell hellM
   let P := reePositiveSylow m hm
   let Q := derivedPositiveSylow m hm
@@ -48,7 +53,7 @@ theorem genRank_le_ceiling (hk : D.factorCount = 1) (m : ℕ) (hm : 0 < m)
     exact hPQ.trans_eq (CFSGReeFFourOriginalOrderLower.derivedPositiveSylow_card m hm)
   have hP : Nat.card P ∣ q.prime ^ (q.exponent * 12) := by
     apply PGroupCardPowerDivisibility.card_dvd_prime_pow_of_le P.isPGroup'
-    simpa only [pow_mul] using hcard
+    simpa only [pow_mul] using! hcard
   have houter : SufficientOuterOrderBudget ell (Nat.card (Outer D.Simple)) := by
     rw [CFSGReduction.outer_card_congr e]
     exact CFSGReeFFourCompleteOuterBudget.reeFFour_sufficient_outer_budget m hm ell hellM

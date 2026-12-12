@@ -12,6 +12,7 @@ Only twelve-vector recurrences and their inverse matrices are certified;
 no list of group elements or invariant subspaces enters the proof. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped MonoidAlgebra BigOperators
 

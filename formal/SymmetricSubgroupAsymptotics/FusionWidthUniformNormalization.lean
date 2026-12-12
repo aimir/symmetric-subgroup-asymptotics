@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FusionArbitraryWidth
-import SymmetricSubgroupAsymptotics.FusionHotBenchmark
+module
+
+public import SymmetricSubgroupAsymptotics.FusionArbitraryWidth
+public import SymmetricSubgroupAsymptotics.FusionHotBenchmark
+
+@[expose] public section
 
 /-!
 # Uniform arbitrary-width benchmark normalization

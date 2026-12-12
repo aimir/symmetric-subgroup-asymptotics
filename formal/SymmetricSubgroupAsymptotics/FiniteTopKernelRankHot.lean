@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.BinaryRankHotDefinition
 the SAME hot kernel and finitely many original permutations. This includes
 index-six S3 kernels without choosing an index-three surrogate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics

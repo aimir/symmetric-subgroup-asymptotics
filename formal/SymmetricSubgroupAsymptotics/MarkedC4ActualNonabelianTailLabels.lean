@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualAbelianAwareNormalBudget
 The actual whole-tail surjection and exact degree partition survive; the
 abelian block is not presented as one artificially bounded RDT factor. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualNonabelianTailLabels

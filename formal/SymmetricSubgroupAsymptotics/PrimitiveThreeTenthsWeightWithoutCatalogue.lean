@@ -10,6 +10,7 @@ retained composition-length tail and ordinary simple-index bound. The
 bounded part is elementary affine linear counting or actual semisimple
 socle projection, with no bounded primitive catalogue premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 open PrimitiveSocleRawStructure

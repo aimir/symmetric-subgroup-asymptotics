@@ -44,9 +44,9 @@ theorem range_eq : (action R hR).range = Subgroup.closure (Set.range target) := 
         exact Subgroup.subset_closure (Set.mem_range_self 1)
       · rw [hsecond]
         exact Subgroup.subset_closure (Set.mem_range_self 2)
-    | one => simpa only [map_one] using H.one_mem
-    | mul sigma tau _ _ hs ht => simpa only [map_mul] using H.mul_mem hs ht
-    | inv sigma _ hs => simpa only [map_inv] using H.inv_mem hs
+    | one => simpa only [map_one] using! H.one_mem
+    | mul sigma tau _ _ hs ht => simpa only [map_mul] using! H.mul_mem hs ht
+    | inv sigma _ hs => simpa only [map_inv] using! H.inv_mem hs
   have hlinear (r : R) : TernaryFourAugmentationAffineImage.blockPerm
       (TernaryFourAugmentationAffineImage.blockMap R hR r) ∈ H := by
     obtain ⟨sigma,hsigma,hsigmar⟩ := hgenerated r.2

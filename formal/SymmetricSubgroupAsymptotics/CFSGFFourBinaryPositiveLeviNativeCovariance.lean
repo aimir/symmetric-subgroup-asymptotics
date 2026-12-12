@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryNativeCentralAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryNativeCentralAction
+
+@[expose] public section
 
 /-! Actual positive F4 Levi parameters lift the displayed native positive
 C3 actions on the SAME central chart. No lift of arbitrary native
 symplectic elements is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourBinaryPositiveLeviNativeCovariance

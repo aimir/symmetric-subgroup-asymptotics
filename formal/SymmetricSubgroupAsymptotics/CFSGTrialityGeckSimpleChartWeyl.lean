@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSimpleOrbitFlags
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortParameterWeyl
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSelfRootConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSimpleOrbitFlags
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortParameterWeyl
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSelfRootConjugation
+
+@[expose] public section
 
 /-! Actual simple relative Weyl words exchange the full short and long
 parameter charts with their opposite charts. The outer calculation
@@ -78,7 +82,7 @@ theorem short_word_conjugates (K : Type) [Field K] (sigma : K≃+*K) (t : K) :
     canonicalWord rawData K (orbitWord false)*shortOrbit K sigma false t*
       (canonicalWord rawData K (orbitWord false))⁻¹=shortOrbit K sigma true (-t) := by
   change CFSGTrialityGeckFixedRootWords.shortWeyl K*shortOrbit K sigma false t*(CFSGTrialityGeckFixedRootWords.shortWeyl K)⁻¹=_
-  simpa only [shortOrbit,map_neg] using outer_word_conjugates_product K t (sigma t) (sigma (sigma t))
+  simpa only [shortOrbit,map_neg] using! outer_word_conjugates_product K t (sigma t) (sigma (sigma t))
 
 theorem middle_word_conjugates (K : Type) [Field K] (t : K) :
     canonicalWord rawData K (orbitWord true)*canonicalRoot rawData K false 1 t*

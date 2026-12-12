@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NaturalCliqueTypes
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4PlaneConnectivity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NaturalCliqueTypes
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4PlaneConnectivity
+
+@[expose] public section
 
 /-! Literal elementary D4 transport acts reversibly on original
 planes and their global maximal cliques. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace
@@ -16,7 +21,7 @@ def naturalPlaneEquiv (g : elementaryRootGroup K 4) : Equiv.Perm (SingularPlanes
   toFun := naturalPlaneImage K g
   invFun := naturalPlaneImage K g⁻¹
   left_inv := naturalPlaneImage_inv_cancel K g
-  right_inv P := by simpa only [inv_inv] using naturalPlaneImage_inv_cancel K g⁻¹ P
+  right_inv P := by simpa only [inv_inv] using! naturalPlaneImage_inv_cancel K g⁻¹ P
 
 theorem naturalPlaneImage_adjacent_iff (g : elementaryRootGroup K 4)
     (P Q : SingularPlanes K 0) :

@@ -2,6 +2,9 @@ import SymmetricSubgroupAsymptotics.LargeOrbitGeneratorConsequencesWeighted
 
 /-! A literal integer power-of-two cutoff for the proved orbit weight. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -17,7 +20,7 @@ theorem exists_orbitWeight_cutoff (rate : ℝ) (hrate : 0 < rate) :
   let C := 2 ^ k
   have hC : 2 ≤ C := by
     have h := Nat.pow_le_pow_right (by decide : 0 < (2 : ℕ)) hkN
-    simpa only [pow_one, C] using h
+    simpa only [pow_one, C] using! h
   refine ⟨C, hC, ?_⟩
   intro n hn
   have hCn : (C : ℝ) ≤ n := by exact_mod_cast hn
@@ -36,7 +39,7 @@ theorem exists_orbitWeight_cutoff (rate : ℝ) (hrate : 0 < rate) :
   have hroot : 128 / rate ≤ Real.sqrt (Real.logb 2 n) :=
     Real.le_sqrt_of_sq_le (hksq.trans hklog)
   have hRate : 128 ≤ rate * Real.sqrt (Real.logb 2 n) := by
-    simpa only [mul_comm] using (div_le_iff₀ hrate).mp hroot
+    simpa only [mul_comm] using! (div_le_iff₀ hrate).mp hroot
   unfold orbitWeight
   rw [← mul_div_assoc]
   apply (div_le_iff₀ hsqrt).mpr

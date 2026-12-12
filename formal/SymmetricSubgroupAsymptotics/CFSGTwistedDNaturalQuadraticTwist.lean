@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalFieldTwist
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
-import SymmetricSubgroupAsymptotics.CFSGTwistedAPairedFixedRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalFieldTwist
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAPairedFixedRoots
+
+@[expose] public section
 
 /-! The actual semilinear natural fork twist preserves the SAME split
 quadratic form up to the coefficient automorphism. Its fixed last plane
 has the explicit norm contribution t*sigma(t), including characteristic
 two; no polar-zero replacement or fixed-group recognition is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalQuadraticTwist

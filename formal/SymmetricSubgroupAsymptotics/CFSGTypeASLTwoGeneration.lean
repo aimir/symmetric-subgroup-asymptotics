@@ -1,15 +1,20 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeASLTwoWeyl
-import SymmetricSubgroupAsymptotics.CFSGTypeAPrimitiveUnitSquare
-import SymmetricSubgroupAsymptotics.CFSGRootSubgroupExtraction
-import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryGeneration
-import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
-import Mathlib.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeASLTwoWeyl
+public import SymmetricSubgroupAsymptotics.CFSGTypeAPrimitiveUnitSquare
+public import SymmetricSubgroupAsymptotics.CFSGRootSubgroupExtraction
+public import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryGeneration
+public import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
+public import Mathlib.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup
+
+@[expose] public section
 
 /-! Actual two-generation of SL₂ and PSL₂ over every finite field of
 cardinality at least four. Both generators are displayed words in literal
 matrices. The proof extracts a nonzero upper root by a double commutator,
 then uses the primitive diagonal torus to obtain every scalar parameter. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -58,7 +63,7 @@ theorem eq_top_of_torus_twisted_weyl (hcard : 4≤Nat.card F) (g : Fˣ)
     all_parameters_of_torus H hij g hg hT m hm hM
   have hW : weyl∈H := by
     have hm' := H.mul_mem (H.inv_mem (hUpper 1)) hS
-    simpa only [←mul_assoc,inv_mul_cancel,one_mul] using hm'
+    simpa only [←mul_assoc,inv_mul_cancel,one_mul] using! hm'
   have hLower : ∀ a : F,lower a∈H := by
     intro a
     have hm' := H.mul_mem (H.mul_mem hW (hUpper (-a))) (H.inv_mem hW)
@@ -87,7 +92,7 @@ theorem genRank_le_two (hcard : 4≤Nat.card F) :
     MarkedC4.genRank (SL2 (F:=F))≤2 := by
   obtain ⟨x,y,hxy⟩ := exists_generating_pair hcard
   have hc : Subgroup.closure (({x,y} : Finset (SL2 (F:=F))) : Set (SL2 (F:=F)))=⊤ := by
-    simpa only [Finset.coe_insert,Finset.coe_singleton] using hxy
+    simpa only [Finset.coe_insert,Finset.coe_singleton] using! hxy
   exact (MarkedC4.genRank_le hc).trans Finset.card_le_two
 
 /-- The same two matrices, mapped through the actual central quotient,
@@ -100,14 +105,14 @@ theorem psl_exists_generating_pair (hcard : 4≤Nat.card F) :
   refine ⟨q x,q y,?_⟩
   have he := congrArg (Subgroup.map q) hxy
   simpa only [MonoidHom.map_closure,Set.image_insert_eq,Set.image_singleton,
-    Subgroup.map_top_of_surjective q (QuotientGroup.mk'_surjective _)] using he
+    Subgroup.map_top_of_surjective q (QuotientGroup.mk'_surjective _)] using! he
 
 theorem psl_genRank_le_two (hcard : 4≤Nat.card F) :
     MarkedC4.genRank (Matrix.ProjectiveSpecialLinearGroup (Fin 2) F)≤2 := by
   obtain ⟨x,y,hxy⟩ := psl_exists_generating_pair hcard
   have hc : Subgroup.closure
       (({x,y} : Finset (Matrix.ProjectiveSpecialLinearGroup (Fin 2) F)) : Set (Matrix.ProjectiveSpecialLinearGroup (Fin 2) F))=⊤ := by
-    simpa only [Finset.coe_insert,Finset.coe_singleton] using hxy
+    simpa only [Finset.coe_insert,Finset.coe_singleton] using! hxy
   exact (MarkedC4.genRank_le hc).trans Finset.card_le_two
 
 end SymmetricSubgroupAsymptotics.CFSGTypeASLTwoGeneration

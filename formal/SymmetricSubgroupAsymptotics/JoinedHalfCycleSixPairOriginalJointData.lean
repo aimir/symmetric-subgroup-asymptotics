@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveJoinedHalfCycl
 Their actual generator images and six reference words are checked below;
 no quotient bound is transported through an overgroup inclusion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.JoinedHalfCycleSixPairOriginalJointData
 open Non2UnipotentPrefixFiniteMenu

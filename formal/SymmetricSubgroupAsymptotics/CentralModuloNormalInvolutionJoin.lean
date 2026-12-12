@@ -1,15 +1,20 @@
-import Mathlib.GroupTheory.Index
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.Algebra.Group.Subgroup.Pointwise
-import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
-import Mathlib.Tactic.Group
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.GroupTheory.Index
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+public import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
+public import Mathlib.Tactic.Group
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! An actual central-modulo-normal involution doubles the index of a
 preserving join when it is missing. The subgroup and its invariant sets
 are retained literally; no complement or quotient splitting is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Pointwise commutatorElement
@@ -47,7 +52,7 @@ theorem index_double_of_normalizes [Finite G] (L : Subgroup G) (t : G)
     have he : Nat.card U=Nat.card Z := by omega
     apply hUproper
     exact Subgroup.eq_of_le_of_card_ge le_top
-      (by simpa only [Subgroup.card_top] using he.ge)
+      (by simpa only [Subgroup.card_top] using! he.ge)
   have hcU : Nat.card U=1 := by have hp := Nat.card_pos (α := U); omega
   have hi : U.index=2 := by
     have he := U.index_mul_card

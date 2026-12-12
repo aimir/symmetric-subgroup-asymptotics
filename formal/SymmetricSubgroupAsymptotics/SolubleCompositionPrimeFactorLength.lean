@@ -5,12 +5,15 @@ import Mathlib.GroupTheory.Solvable
 /-! For a finite soluble group the total prime-factor length of its order
 is at most the length of every literal composition series. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics
 
 theorem soluble_cardFactors_le_compositionLength
-    {G : Type} [Group G] [Finite G] [IsSolvable G]
+    {G : Type} [Group G] [Finite G] [Group.IsSolvable G]
     (t : SubnormalCompositionSeries G) :
     ArithmeticFunction.cardFactors (Nat.card G) ≤ t.chain.length := by
   have h := subgroupSeries_cardFactors_le_length t.chain.length
@@ -28,6 +31,6 @@ theorem soluble_cardFactors_le_compositionLength
   have h0 : (t.chain 0).val=⊥ := t.head
   have hl : (t.chain (Fin.last t.chain.length)).val=⊤ := t.last
   have htop : Nat.card (⊤ : Subgroup G)=Nat.card G := Nat.card_congr Subgroup.topEquiv.toEquiv
-  simpa only [h0,hl,Subgroup.relIndex_bot_left,htop] using h
+  simpa only [h0,hl,Subgroup.relIndex_bot_left,htop] using! h
 
 end SymmetricSubgroupAsymptotics

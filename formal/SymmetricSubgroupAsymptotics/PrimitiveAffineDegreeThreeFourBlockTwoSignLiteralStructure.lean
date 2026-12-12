@@ -21,12 +21,13 @@ two coordinate characters of the original physical pair frame.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
 namespace SymmetricSubgroupAsymptotics
 
-private abbrev C2 := Multiplicative (ZMod 2)
+private abbrev C2Local := Multiplicative (ZMod 2)
 
 /-! ## Two independent binary characters -/
 
@@ -37,7 +38,7 @@ groups so the proof does not smuggle in an elementary-abelian model for the
 source. -/
 theorem c2_character_prod_surjective_of_ne_one_of_ne
     {G : Type*} [Group G]
-    (chi psi : G →* C2)
+    (chi psi : G →* C2Local)
     (hchi : chi ≠ 1) (hpsi : psi ≠ 1) (hne : chi ≠ psi) :
     Function.Surjective (chi.prod psi) := by
   have hchiWitness : ∃ x : G, chi x ≠ 1 := by
@@ -45,13 +46,13 @@ theorem c2_character_prod_surjective_of_ne_one_of_ne
     push Not at h
     apply hchi
     ext x
-    simpa using h x
+    simpa using! h x
   have hpsiWitness : ∃ x : G, psi x ≠ 1 := by
     by_contra h
     push Not at h
     apply hpsi
     ext x
-    simpa using h x
+    simpa using! h x
   have hdiff : ∃ x : G, chi x ≠ psi x := by
     by_contra h
     push Not at h
@@ -103,7 +104,7 @@ variable {X : Type} {G : Subgroup (Equiv.Perm X)}
 /-- The literal coordinate bit, regarded as a multiplicative binary
 character of the complete pair kernel. -/
 def fourCoordinateSignHom
-    (F : BinaryPairFrame G (Fin 4)) (i : Fin 4) : F.top.ker →* C2 where
+    (F : BinaryPairFrame G (Fin 4)) (i : Fin 4) : F.top.ker →* C2Local where
   toFun k := Multiplicative.ofAdd (F.bits k i)
   map_one' := by
     change Multiplicative.ofAdd ((F.bitsHom 1).toAdd i) = 1
@@ -134,14 +135,14 @@ theorem fourCoordinateSignFunction_ne_zero_of_count_eq_two
     intro j
     obtain ⟨t, ht⟩ := MulAction.exists_smul_eq F.top.range i j
     obtain ⟨u, rfl⟩ := F.top.rangeRestrict_surjective t
-    have htop : F.top u i = j := by simpa using ht
+    have htop : F.top u i = j := by simpa using! ht
     rw [← htop]
     apply Subtype.ext
     funext k
     change F.bits k (F.top u i) = F.bits k i
     have hleft : F.bits k (F.top u i) = 0 := by
       have hconj := F.bits_conjNormal u⁻¹ k i
-      simpa only [map_inv, inv_inv] using hconj.symm.trans
+      simpa only [map_inv, inv_inv] using! hconj.symm.trans
         (congrFun hi (MulAut.conjNormal u⁻¹ k))
     exact hleft.trans (congrFun hi k).symm
   have hone : Nat.card (FourCoordinateSign F) = 1 := by
@@ -189,7 +190,7 @@ noncomputable def twoSignCoordinate
 def twoSignKernelHom
     (F : BinaryPairFrame G (Fin 4))
     (htwo : Nat.card (FourCoordinateSign F) = 2) :
-    F.top.ker →* C2 × C2 :=
+    F.top.ker →* C2Local × C2Local :=
   (fourCoordinateSignHom F (twoSignCoordinate F htwo 0)).prod
     (fourCoordinateSignHom F (twoSignCoordinate F htwo 1))
 
@@ -207,11 +208,11 @@ private theorem fourCoordinateSign_eq_first_or_second
   · left
     apply e.injective
     simpa only [e, fourCoordinateSign_twoSignCoordinate, Equiv.apply_symm_apply]
-      using Fin.ext hzero
+      using! Fin.ext hzero
   · right
     apply e.injective
     simpa only [e, fourCoordinateSign_twoSignCoordinate, Equiv.apply_symm_apply]
-      using Fin.ext hone
+      using! Fin.ext hone
 
 /-- The two literal coordinate characters jointly separate the complete
 pair kernel.  This uses `bitsHom_injective`, so every correlation present
@@ -270,7 +271,7 @@ theorem twoSignKernelHom_surjective
     have he := congrArg (Finite.equivFinOfCardEq htwo) hsign
     have h01 : (0 : Fin 2) = 1 := by
       simpa only [i0, i1, fourCoordinateSign_twoSignCoordinate,
-        Equiv.apply_symm_apply] using he
+        Equiv.apply_symm_apply] using! he
     exact Fin.zero_ne_one h01
   exact c2_character_prod_surjective_of_ne_one_of_ne
     (fourCoordinateSignHom F i0) (fourCoordinateSignHom F i1)
@@ -281,7 +282,7 @@ def twoSignKernelEquiv
     (F : BinaryPairFrame G (Fin 4))
     (htrans : MulAction.IsPretransitive G X)
     (htwo : Nat.card (FourCoordinateSign F) = 2) :
-    F.top.ker ≃* C2 × C2 :=
+    F.top.ker ≃* C2Local × C2Local :=
   MulEquiv.ofBijective (twoSignKernelHom F htwo)
     ⟨twoSignKernelHom_injective F htwo,
       twoSignKernelHom_surjective F htrans htwo⟩
@@ -293,11 +294,11 @@ theorem twoSignKernel_card
     (htwo : Nat.card (FourCoordinateSign F) = 2) :
     Nat.card F.top.ker = 4 := by
   calc
-    Nat.card F.top.ker = Nat.card (C2 × C2) :=
+    Nat.card F.top.ker = Nat.card (C2Local × C2Local) :=
       Nat.card_congr (twoSignKernelEquiv F htrans htwo).toEquiv
     _ = 4 := by
       rw [Nat.card_prod]
-      norm_num [C2, Nat.card_zmod]
+      norm_num [C2Local, Nat.card_zmod]
 
 end BinaryPairFrame
 
@@ -317,12 +318,12 @@ def degreeThreeFourBlockTwoSign_pairKernelEquiv
     (htwo : (degreeThreeFourBlockSignedIsotypeProfile
       block P hr hs hcomponent).isotypeCount = 2) :
     let C := degreeThreeFourBlockPairChart block P hr hs hcomponent
-    C.frame.top.ker ≃* C2 × C2 := by
+    C.frame.top.ker ≃* C2Local × C2Local := by
   let C := degreeThreeFourBlockPairChart block P hr hs hcomponent
   have htwo' : Nat.card (BinaryPairFrame.FourCoordinateSign C.frame) = 2 := by
     simpa only [degreeThreeFourBlockSignedIsotypeProfile,
       BinaryPairFrame.fourCoordinateSignedIsotypeProfile,
-      DegreeThreeFourBlockSignedIsotypeProfile.isotypeCount, C] using htwo
+      DegreeThreeFourBlockSignedIsotypeProfile.isotypeCount, C] using! htwo
   exact BinaryPairFrame.twoSignKernelEquiv C.frame C.pretransitive htwo'
 
 /-- Exact order of the actual pair-top kernel. -/
@@ -338,7 +339,7 @@ theorem degreeThreeFourBlockTwoSign_pairKernel_card
   have htwo' : Nat.card (BinaryPairFrame.FourCoordinateSign C.frame) = 2 := by
     simpa only [degreeThreeFourBlockSignedIsotypeProfile,
       BinaryPairFrame.fourCoordinateSignedIsotypeProfile,
-      DegreeThreeFourBlockSignedIsotypeProfile.isotypeCount, C] using htwo
+      DegreeThreeFourBlockSignedIsotypeProfile.isotypeCount, C] using! htwo
   exact BinaryPairFrame.twoSignKernel_card C.frame C.pretransitive htwo'
 
 /-- The actual four-point top preserves the two sign classes. -/
@@ -375,12 +376,12 @@ theorem degreeThreeFourBlockTwoSign_top_card_cases
   have hdvd : Nat.card C.frame.top.range ∣ 24 := by
     have h := Subgroup.card_dvd_of_injective C.frame.top.range.subtype
       Subtype.val_injective
-    simpa only [Nat.card_perm, Nat.card_fin, Nat.factorial] using h
+    simpa only [Nat.card_perm, Nat.card_fin, Nat.factorial] using! h
   have hle : Nat.card C.frame.top.range ≤ 24 :=
     Nat.le_of_dvd (by norm_num) hdvd
   have hindex :
       (MulAction.stabilizer C.frame.top.range (0 : Fin 4)).index = 4 := by
-    simpa only [Nat.card_fin] using
+    simpa only [Nat.card_fin] using!
       MulAction.index_stabilizer_of_transitive C.frame.top.range (0 : Fin 4)
   have hmul :=
     (MulAction.stabilizer C.frame.top.range (0 : Fin 4)).card_mul_index

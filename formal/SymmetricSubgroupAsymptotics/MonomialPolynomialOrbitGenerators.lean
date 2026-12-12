@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.TransitivePermutationModuleGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.TransitivePermutationModuleGenerators
+
+@[expose] public section
 
 /-! Arbitrary destination-dependent monomial scalars do not increase
 cyclic polynomial generator counts. Every invariant subspace of a
@@ -41,9 +45,9 @@ theorem polynomial_span_orbitCover (g : G) {n : ℕ} (representative : Fin n→X
     rw [hu,hm,map_smul] at hpow
     have hscaled := P.smul_of_tower_mem (↑(u⁻¹):k) hpow
     have hinv : (↑(u⁻¹):k)*(u:k)=1 := by
-      simpa only [Units.val_mul,Units.val_one] using
+      simpa only [Units.val_mul,Units.val_one] using!
         congrArg (fun v:kˣ=>(v:k)) (inv_mul_cancel u)
-    simpa only [smul_smul,hinv,one_smul] using hscaled
+    simpa only [smul_smul,hinv,one_smul] using! hscaled
   have hall (v:X→k) : polyEquiv v∈P := by
     have hsum : (∑i,v i • (Pi.single i 1:X→k))=v := by
       calc
@@ -56,11 +60,11 @@ theorem polynomial_span_orbitCover (g : G) {n : ℕ} (representative : Fin n→X
     have hmem : (∑i,v i • polyEquiv (Pi.single i 1))∈P :=
       P.sum_mem fun i _=>P.smul_of_tower_mem (v i) (hpoint i)
     have he : (∑i,v i • polyEquiv (Pi.single i 1))=polyEquiv v := by
-      simpa only [map_sum,map_smul] using congrArg polyEquiv hsum
+      simpa only [map_sum,map_smul] using! congrArg polyEquiv hsum
     exact he ▸ hmem
   apply top_unique
   intro x _
-  simpa only [LinearEquiv.apply_symm_apply] using hall (polyEquiv.symm x)
+  simpa only [LinearEquiv.apply_symm_apply] using! hall (polyEquiv.symm x)
 
 theorem uniform_of_derangement [Finite G] [Nonempty X]
     (g:G) (hfree:MulAction.fixedBy X g=∅) :

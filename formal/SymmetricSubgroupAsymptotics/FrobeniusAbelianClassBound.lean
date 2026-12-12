@@ -7,6 +7,7 @@ import Lean.Elab.Tactic.Omega
 orbit give k(N semidirect H)<=|N|. Neither an orbit-size nor a class bound
 is supplied by the caller. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FrobeniusAbelianClassBound
 

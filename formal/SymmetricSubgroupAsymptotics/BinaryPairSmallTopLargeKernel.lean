@@ -9,6 +9,8 @@ A seven-dimensional surviving section then has zero original denominator,
 and the faithful large kernel has only the original constant central line. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 
@@ -60,14 +62,14 @@ theorem original_center_le_two_of_large_kernel
     Representation.IntertwiningMap.id _
   have hinj : Function.Injective M.toRepresentation :=
     permutationSection_injective_of_half_lt (F.top_isPGroup hU) (0 : Fin 8)
-      M.toRepresentation M q (fun v => ⟨v, rfl⟩) (by simpa using (show 8 < 2 * Module.finrank (ZMod 2) F.kernelSpace by omega))
+      M.toRepresentation M q (fun v => ⟨v, rfl⟩) (by simpa using! (show 8 < 2 * Module.finrank (ZMod 2) F.kernelSpace by omega))
   have hc := Nat.card_congr ((F.actualOriginalKernelChart).invariantsCenterEquiv
     F.top.rangeRestrict_surjective hinj)
   have hdim := PermutationBinaryFourSection.subrepresentation_invariants_le_one (0 : Fin 8) M
   calc
     Nat.card (Subgroup.center U) = Nat.card M.toRepresentation.invariants := hc.symm
     _ = 2 ^ Module.finrank (ZMod 2) M.toRepresentation.invariants := by
-      simpa only [Nat.card_zmod] using
+      simpa only [Nat.card_zmod] using!
         (Module.natCard_eq_pow_finrank (K := ZMod 2) (V := M.toRepresentation.invariants))
     _ ≤ 2 ^ 1 := Nat.pow_le_pow_right (by decide : 0 < (2 : ℕ)) hdim
     _ = 2 := by decide
@@ -86,7 +88,7 @@ theorem normal_eq_bot_of_section_seven
   let k : F.top.ker := ⟨n, hN hn⟩
   have hv : (F.kernelSpaceHom k).toAdd ∈ F.normalSpace N :=
     ⟨Additive.ofMul (⟨k, hn⟩ : N.subgroupOf F.top.ker), rfl⟩
-  have hv0 : (F.kernelSpaceHom k).toAdd = 0 := by simpa only [hbot, Submodule.mem_bot] using hv
+  have hv0 : (F.kernelSpaceHom k).toAdd = 0 := by simpa only [hbot, Submodule.mem_bot] using! hv
   have he : F.kernelSpaceHom k = F.kernelSpaceHom 1 := by
     rw [map_one]
     exact congrArg Multiplicative.ofAdd hv0

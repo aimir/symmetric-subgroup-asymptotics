@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.BinaryTranslationMoments
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.FieldTheory.Finiteness
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryTranslationMoments
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.FieldTheory.Finiteness
+
+@[expose] public section
 
 /-! Four-point translation moments in an exact original point chart. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

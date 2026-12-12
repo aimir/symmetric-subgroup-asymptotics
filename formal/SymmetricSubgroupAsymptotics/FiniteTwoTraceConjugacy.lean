@@ -7,6 +7,7 @@ linear group to its trace/determinant companion. Consequently two
 nonscalar determinant-one matrices of the same trace are GL2-conjugate,
 over every field including characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteTwoTraceConjugacy
@@ -47,7 +48,7 @@ theorem exists_special_companion_conjugator (A : Matrix.SpecialLinearGroup (Fin 
         (specialCompanion A.val.trace).val := by
   obtain ⟨P,hP⟩ := exists_companion_conjugator A.val hA
   refine ⟨P, ?_⟩
-  simpa only [A.property, specialCompanion_val] using hP
+  simpa only [A.property, specialCompanion_val] using! hP
 
 theorem isConj_toGL_of_trace_eq
     (A B : Matrix.SpecialLinearGroup (Fin 2) K)
@@ -64,7 +65,7 @@ theorem isConj_toGL_of_trace_eq
     apply Units.ext
     change (↑(P⁻¹) : Matrix (Fin 2) (Fin 2) K)*X.val*
       (↑((P⁻¹)⁻¹) : Matrix (Fin 2) (Fin 2) K)=(specialCompanion X.val.trace).val
-    simpa only [inv_inv] using hP
+    simpa only [inv_inv] using! hP
   have hAC := hC A hA
   rw [ht] at hAC
   exact hAC.trans (hC B hB).symm

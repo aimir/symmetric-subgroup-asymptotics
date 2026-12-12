@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2TriangularSimilitude
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentArrays
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2TriangularSimilitude
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentArrays
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! Unitriangular signed-form similitudes in dimension three are exactly
 the literal norm-constrained arrays. This entry calculation is valid in

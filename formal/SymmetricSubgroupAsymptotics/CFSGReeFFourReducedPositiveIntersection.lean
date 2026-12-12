@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourReducedSuffixSigns
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPositiveWordIntersection
-import SymmetricSubgroupAsymptotics.CFSGReeFFourShortMenuPeeling
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourReducedSuffixSigns
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPositiveWordIntersection
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourShortMenuPeeling
+
+@[expose] public section
 
 /-! Exact full-intersection cardinality for every retained short relative
 word. The literal terminal suffix signs, not a one-way cover, prove the
 reverse inclusion into the counted recursive residual. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -35,7 +40,7 @@ private theorem fullSuffix_eq_inversePrefix {G : Type*} [Group G]
   | succ n ih => rw [inverseSuffix, ih, wordPrefix, mul_inv_rev]
 
 private theorem shortLength_le_eight (i : Fin 16) : shortLength i ≤ 8 := by
-  simpa only [shortWord, List.length_map, List.length_range] using shortWord_length_le i
+  simpa only [shortWord, List.length_map, List.length_range] using! shortWord_length_le i
 
 def shortPositiveIntersection (m : ℕ) (i : Fin 16) : Subgroup (originalModelFixed m) :=
   fixedPositive m ⊓ (fixedPositive m).comap (MulAut.conj (shortModelWord m i)).toMonoidHom
@@ -47,7 +52,7 @@ theorem shortPositiveIntersection_eq_residual (m : ℕ) (i : Fin 16) :
     rw [fullSuffix_eq_inversePrefix, short_prefix_eq_inverse, inv_inv]
   have h := positiveWordIntersection_eq_residual m (shortHead i) (shortLength i)
     (shortLength_le_eight i)
-  simpa only [positiveWordIntersection, he, shortPositiveIntersection, shortResidual] using h
+  simpa only [positiveWordIntersection, he, shortPositiveIntersection, shortResidual] using! h
 
 theorem shortPositiveIntersection_card_factorization (m : ℕ) (i : Fin 16) :
     Nat.card (fixedPositive m) = Nat.card (shortPositiveIntersection m i) *
@@ -64,7 +69,7 @@ theorem shortPositiveIntersection_zero_card_le (i : Fin 16) (hi : 4 ≤ inversio
     (by decide : 16 = (2:ℕ)^4).le.trans (Nat.pow_le_pow_right (by decide) hi)
   have hm := Nat.mul_le_mul_left (Nat.card (shortPositiveIntersection 0 i)) hp
   rw [← h] at hm
-  norm_num at hm
+  change Nat.card (shortPositiveIntersection 0 i) * 16 ≤ 4096 at hm
   omega
 
 end SymmetricSubgroupAsymptotics.CFSGReeFFourReducedPositiveIntersection

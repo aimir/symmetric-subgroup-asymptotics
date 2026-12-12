@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNormalizedHyperbolicBridge
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRootPlaneImage
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDQuadraticPairTail
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNormalizedHyperbolicBridge
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRootPlaneImage
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDQuadraticPairTail
+
+@[expose] public section
 
 /-! Any actual hyperbolic pair and a third nonzero singular vector
 orthogonal to at least one member admit a singular vector nonorthogonal
 to all three. Literal relative words normalize the hyperbolic pair;
 the final norm plane supplies the shell, including over F2. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicTripleBridge
@@ -52,7 +57,7 @@ theorem exists_fixed_hyperbolic_frame (n : ℕ) (q : CFSG.PrimePower)
   have hvK := congrArg (fun a : fixedField q => (a : q.Extension 2)) hvQ
   have hwK := congrArg (fun a : fixedField q => (a : q.Extension 2)) hwQ
   have hBK := congrArg (fun a : fixedField q => (a : q.Extension 2)) hB
-  dsimp only at hvK hwK hBK
+  dsimp -failIfUnchanged only at hvK hwK hBK
   rw [fixedQuadraticForm_apply] at hvK hwK
   rw [fixedQuadraticForm_polar, splitQuadraticForm_polar] at hBK
   obtain ⟨g, hgv, hgw⟩ := CFSGTwistedDAllRankHyperbolicPairs.exists_normalize_pair

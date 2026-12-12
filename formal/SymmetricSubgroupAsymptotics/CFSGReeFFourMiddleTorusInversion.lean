@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleTorusExponentCertificate
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeWeylRawWords
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOppositeGenerationAssembly
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleTorusExponentCertificate
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeWeylRawWords
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOppositeGenerationAssembly
+
+@[expose] public section
 
 /-! Actual middle Weyl inversion of the genuine fixed torus. The six
 ambient torus coordinates are retained; literal Weyl conjugation and the
 bounded cocharacter certificate prove the action. No middle generation,
 ordinary F4 simplicity, or desired torus-action premise is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix

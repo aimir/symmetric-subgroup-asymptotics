@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.TwoTripleProperUpperModelCovers
 /-! A literal two-triple action has its actual affine subgroup chart.
 No subgroup census, pure complement, or full translation kernel is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.TwoTripleLiteralAffineSubgroupChart

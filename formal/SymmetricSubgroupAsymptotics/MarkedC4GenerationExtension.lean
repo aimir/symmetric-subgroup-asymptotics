@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.MarkedC4AbelianColumns
-import Mathlib.Data.Real.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4AbelianColumns
+public import Mathlib.Data.Real.Basic
+
+@[expose] public section
 
 /-!
 # Extending marked characters across relative generators
@@ -12,6 +16,7 @@ the generation step used in the Roney-Dougal--Tracey reductions.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -61,7 +66,7 @@ theorem card_hom_cyclicFour_le_restriction_mul_four_pow {G : Type*} [Group G]
     (hgen : Subgroup.closure ((S : Set G) ∪ K) = ⊤) :
     Nat.card (G →* Multiplicative (ZMod 4)) ≤
       Nat.card (K →* Multiplicative (ZMod 4)) * 4 ^ S.card := by
-  simpa using
+  simpa using!
     (card_hom_le_card_restriction_mul_pow
       (H := Multiplicative (ZMod 4)) K S hgen)
 

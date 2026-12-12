@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitarySubspaceCompression
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRootOrthogonality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitarySubspaceCompression
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRootOrthogonality
+
+@[expose] public section
 
 /-! The actual natural fixed group acts linearly on its literal
 subspaces. Middle words fix the first axis and intertwine the literal
 middle embedding. This is the action used in recursive isotropic-space
 normalization, without an ambient isometry-extension hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix BigOperators
@@ -15,7 +20,7 @@ open CFSGTwistedANaturalMatrices CFSGTwistedAUpperUnipotent
 open CFSGTwistedAUnitaryUpperArrays CFSGHermitianHyperbolicCompression
 open CFSGTwistedAUnitaryParameters CFSGSerreOrdinaryTwists
 
-private def matrixUnitLinearEquiv {K I : Type*} [Field K] [Fintype I]
+def matrixUnitLinearEquiv {K I : Type*} [Field K] [Fintype I]
     [DecidableEq I] (g : (Matrix I I K)ˣ) : (I → K) ≃ₗ[K] (I → K) where
   toFun x := (g : Matrix I I K) *ᵥ x
   invFun x := ((g⁻¹ : (Matrix I I K)ˣ) : Matrix I I K) *ᵥ x

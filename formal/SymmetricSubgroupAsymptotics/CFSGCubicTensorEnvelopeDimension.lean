@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.LinearAlgebra.Dimension.Constructions
+module
+
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+
+@[expose] public section
 
 /-! A scalar-aware envelope for cubic Frobenius tensor coordinates.
 Slots 0 and 7 belong to a one-dimensional base-field subspace. The
@@ -7,6 +11,7 @@ triples (1,2,4) and (3,6,5) are determined by their first coordinates.
 The envelope has base dimension at most eight, not twenty-four. No
 identification with a group radical or actual diagram action is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGCubicTensorEnvelopeDimension

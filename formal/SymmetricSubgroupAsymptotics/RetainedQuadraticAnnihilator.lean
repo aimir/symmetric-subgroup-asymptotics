@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.QuadraticSubspaceIncidence
-import SymmetricSubgroupAsymptotics.AllLifts
+module
+
+public import SymmetricSubgroupAsymptotics.QuadraticSubspaceIncidence
+public import SymmetricSubgroupAsymptotics.AllLifts
+
+@[expose] public section
 
 /-!
 # Original square annihilators in quadratic coordinates
@@ -10,6 +14,7 @@ identification is proved from a pointwise equality of original squares.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -62,7 +67,8 @@ theorem mem_quadraticCoordinateAnnihilator {R : ℕ}
   · rintro ⟨f, hf, rfl⟩ u
     have h := (Submodule.mem_dualAnnihilator f).mp hf
       (fun i ↦ q i ((e u.1).2 i)) (Submodule.subset_span (Set.mem_range_self u))
-    simpa only [binaryDualCoordinates_eval] using h
+    rw [binaryDualCoordinates_eval] at h
+    exact h
   · intro h
     refine ⟨binaryDualCoordinates.symm b, ?_, binaryDualCoordinates.apply_symm_apply b⟩
     apply (Submodule.mem_dualAnnihilator _).mpr
@@ -113,8 +119,9 @@ theorem binaryImageSquareObstruction_eq_quadraticValueSpan
   · apply Submodule.span_le.mpr
     rintro _ ⟨u, rfl⟩
     obtain ⟨g, hg⟩ := hπ (Multiplicative.ofAdd u.1)
-    have hm : (π g).toAdd ∈ U := by simpa only [hg] using u.2
+    have hm : (π g).toAdd ∈ U := by rw [hg]; exact u.2
     have hmem := (binaryImageSquareObstruction_le_iff π κ U _).mp le_rfl g hm
-    simpa only [hsq, hg] using hmem
+    rw [hsq, hg] at hmem
+    exact hmem
 
 end SymmetricSubgroupAsymptotics

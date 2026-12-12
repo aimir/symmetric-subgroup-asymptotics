@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreSignedRootWeights
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreSignedRootWeights
+
+@[expose] public section
 
 /-! Weight transport and coefficient orthogonality over the rational
 source. Exact zero coordinates can subsequently be reflected to integers

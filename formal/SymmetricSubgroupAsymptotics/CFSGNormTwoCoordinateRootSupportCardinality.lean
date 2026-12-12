@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveNormalWordMembership
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveNormalWordMembership
+
+@[expose] public section
 
 /-! Independent supported root parameters give genuine subgroup-cardinality
 lower bounds inside actual U. The subgroup need only contain the specified

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.OriginalMinimalBlock
-import Mathlib.Data.Finite.Card
-import Mathlib.Data.Finset.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalMinimalBlock
+public import Mathlib.SetTheory.Cardinal.NatCard
+public import Mathlib.Data.Finset.Basic
+
+@[expose] public section
 
 /-! Degree induction on actual faithful transitive actions. The primitive
 head and chosen-chief-weight bounds, and the scalar compatibility, remain
@@ -10,6 +14,7 @@ image. A finite set of degrees can instead use an explicit bound for all
 original actions at those degrees. No unrestricted all-action bound or
 classification is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.ON
 shared source-column binding in twenty fixed blocks of at most8 columns.
 No other A row, full-matrix order or group-generation claim. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 open scoped Matrix BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGONFirstSquareRowZeroPilot

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentBorel
-import SymmetricSubgroupAsymptotics.CFSGSuzukiTorusElements
-import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentBorel
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiTorusElements
+public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+
+@[expose] public section
 
 /-! The exact original Suzuki generator partition into its actual Borel
 envelope and the actual displayed Weyl element. No Bruhat identity is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotent

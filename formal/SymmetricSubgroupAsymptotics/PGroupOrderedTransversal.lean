@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.PGroupPrimeIndexChain
+module
+
+public import SymmetricSubgroupAsymptotics.PGroupPrimeIndexChain
+
+@[expose] public section
 
 /-! Iterate the actual cyclic subgroup steps to obtain a triangular
 right transversal for an arbitrary subgroup of the original p-group.
@@ -64,7 +68,9 @@ instance primeCosetGridFintype (p n : ℕ) : Fintype (PrimeCosetGrid p n) := by
 
 theorem primeCosetGrid_card (p n : ℕ) : Fintype.card (PrimeCosetGrid p n) = p ^ n := by
   induction n with
-  | zero => simp [PrimeCosetGrid]
+  | zero =>
+    change Fintype.card Unit = 1
+    exact Fintype.card_unique
   | succ n ih =>
     change Fintype.card (Fin p × PrimeCosetGrid p n) = p ^ (n + 1)
     rw [Fintype.card_prod, Fintype.card_fin, ih, pow_succ, mul_comm]

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalMiddleCollecting
-import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleFactorInjective
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalMiddleCollecting
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleFactorInjective
+
+@[expose] public section
 
 /-! The two actual middle-factor witnesses lie in the literal fixed U.
 Injectivity of the ORIGINAL positive restriction therefore transports
 matrix leading-coordinate uniqueness to the original two-factor word.
 No injectivity of the whole source projection is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -90,7 +95,7 @@ theorem original_middleFactor_snd_eq (q : CFSG.PrimePower)
   have hproj : generatedToOriginal q x.val=generatedToOriginal q y.val := by
     change generatedToOriginal q (middleLongInGenerated q r*middleShortInGenerated q a)=
       generatedToOriginal q (middleLongInGenerated q r'*middleShortInGenerated q a')
-    simpa only [map_mul,middleLongInGenerated_original,middleShortInGenerated_original] using he
+    simpa only [map_mul,middleLongInGenerated_original,middleShortInGenerated_original] using! he
   have hxy : x=y := rootPart_positive_original_injective q hproj
   have hraw := congrArg (fun z : U=>z.val.val) hxy
   change (middleLongInGenerated q r).val*(middleShortInGenerated q a).val=

@@ -8,6 +8,8 @@ while every nonabelian minimal normal embeds and remains minimal normal
 and nonabelian in that quotient. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -97,7 +99,7 @@ theorem exists_envelope :
       intro hb
       apply hnot
       have hle := (Subgroup.map_eq_bot_iff (H := N)).mp hb
-      simpa only [q, QuotientGroup.ker_mk'] using hle
+      simpa only [q, QuotientGroup.ker_mk'] using! hle
     have hmapmin := MarkedC4.SocleSurjectiveImage.minimalNormal_map
       q (QuotientGroup.mk'_surjective A) N hN hmapne
     have hmapnoncomm : ¬ IsMulCommutative (N.map q) := by
@@ -113,6 +115,6 @@ theorem exists_envelope :
     obtain ⟨x, hx, he⟩ := n.2
     have hfix := hv ⟨x, hx⟩
     change r.action (q x) v = v at hfix
-    simpa only [he] using hfix
+    simpa only [he] using! hfix
 
 end SymmetricSubgroupAsymptotics.ZmudNonabelianSocleQuotient

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeMiddleCoordinates
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleTorusInversion
-import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentScaledFieldActions
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeMiddleCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleTorusInversion
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentScaledFieldActions
+
+@[expose] public section
 
 /-! The actual one-parameter middle torus has the inverse character on
 the intrinsic negative block. Only its checked original Weyl inversion
 and the genuine positive/negative coordinate embeddings are used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeMiddleTorusAction
@@ -66,7 +71,7 @@ theorem original_negative_middle_torus_action (m : ℕ) (hm : 0<m) (b : (Field m
   have hR (y : CFSGSuzukiUnipotent.unipotentSubgroup m) :
       originalMiddleEmbedding m hm (CFSGSuzukiUnipotent.torusAutHom m s y)=
         d⁻¹*originalMiddleEmbedding m hm y*(d⁻¹)⁻¹ := by
-    simpa only [inv_inv] using inverse_coordinate_action (originalMiddleEmbedding m hm) d
+    simpa only [inv_inv] using! inverse_coordinate_action (originalMiddleEmbedding m hm) d
       (CFSGSuzukiUnipotent.torusAutHom m s⁻¹) (CFSGSuzukiUnipotent.torusAutHom m s)
       hcancel (original_fixed_torus_middle_action m hm 1 b) y
   have he := transported_action (originalMiddleEmbedding m hm) (originalNegativeMiddleEmbedding m hm)

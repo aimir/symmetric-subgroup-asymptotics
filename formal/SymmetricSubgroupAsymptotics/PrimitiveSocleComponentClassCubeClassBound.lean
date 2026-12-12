@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleComponentOrderCubeClassBound
-import SymmetricSubgroupAsymptotics.PrimitiveSocleSubnormalClassBound
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleComponentOrderCubeClassBound
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleSubnormalClassBound
+
+@[expose] public section
 
 /-! An actual component CLASS cube pays every socle factor for an
 original subnormal subgroup. The intersection with the full socle is
 handled through whole simple coordinates, so no class monotonicity for
 arbitrary simple subgroups is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure
 variable {G X : Type} [Group G] [Finite G] [Finite X] [MulAction G X]

@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairElementaryOriginalGraphRigidity
 for the same original normal intersection, using the actual original zero
 frame and the checked pointwise-product layer rigidity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame

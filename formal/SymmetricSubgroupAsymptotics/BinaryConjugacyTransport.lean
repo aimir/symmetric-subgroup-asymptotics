@@ -1,7 +1,12 @@
-import SymmetricSubgroupAsymptotics.BinarySylowCoverage
+module
+
+public import SymmetricSubgroupAsymptotics.BinarySylowCoverage
+
+@[expose] public section
 
 /-! Literal action conjugacy transports normal axes, quotients and weights. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics

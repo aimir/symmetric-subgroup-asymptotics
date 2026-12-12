@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoSubgroupCoordinateLayers
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoPermutationDegree
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCentralQuotient
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoSubgroupCoordinateLayers
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoPermutationDegree
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveCentralQuotient
+
+@[expose] public section
 
 /-! The same literal positive Ree group acts on the original coset space.
 A moved central element forces a centre-proper stabilizer. Its three
 actual additive layers give degree at least three times the field order,
 without any extra torus-invariance or scalar-surjectivity premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -33,6 +38,7 @@ theorem degree_le_of_central_motion (m : ℕ) {X : Type*} [Finite X]
     _ = (MulAction.orbit (fixedPositiveGroup m) x).ncard := MulAction.index_stabilizer _ _
     _ ≤ Nat.card X := Set.ncard_le_card _
 
+set_option synthInstance.maxHeartbeats 200000 in
 theorem three_field_card_le_proper_index (m : ℕ) (hm : 1 ≤ m)
     [IsSimpleGroup (CFSG.Models.ReeG2 m)] (H : Subgroup (CFSG.Models.ReeG2 m))
     (hH : H ≠ ⊤) : 3 * 3 ^ (2 * m + 1) ≤ H.index := by
@@ -52,7 +58,7 @@ theorem three_field_card_le_proper_index (m : ℕ) (hm : 1 ≤ m)
     MulAction.compHom _ (reePositiveHom m hm)
   have hdeg : 3 * Nat.card (Field m) ≤ Nat.card (CFSG.Models.ReeG2 m ⧸ H) :=
     degree_le_of_central_motion m x (Multiplicative.ofAdd 1) hx
-  simpa only [field_card] using hdeg
+  simpa only [field_card] using! hdeg
 
 theorem three_field_card_le_leastProperIndex (m : ℕ) (hm : 1 ≤ m)
     [IsSimpleGroup (CFSG.Models.ReeG2 m)] (ell : ℕ)

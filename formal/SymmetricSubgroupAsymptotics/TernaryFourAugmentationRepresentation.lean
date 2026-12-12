@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.TernaryA4InvariantSubmodules
-import SymmetricSubgroupAsymptotics.AffineIrreducibleNormalGenerators
-import SymmetricSubgroupAsymptotics.NaturalFourNormalChains
+module
+
+public import SymmetricSubgroupAsymptotics.TernaryA4InvariantSubmodules
+public import SymmetricSubgroupAsymptotics.AffineIrreducibleNormalGenerators
+public import SymmetricSubgroupAsymptotics.NaturalFourNormalChains
+
+@[expose] public section
 
 /-! The actual ternary augmentation representation on four labels.
 The original coordinate sum is zero, with chart
@@ -35,7 +39,7 @@ theorem decode_encode (v : Vector) : decode (encode v) = v := by
 
 theorem encode_decode (v : V) (hv : ∑ i, v i = 0) : encode (decode v) = v := by
   have hsum : v 0 + v 1 + v 2 + v 3 = 0 := by
-    simpa only [Fin.sum_univ_succ,Fin.sum_univ_zero,add_zero,add_assoc] using hv
+    simpa only [Fin.sum_univ_succ,Fin.sum_univ_zero,add_zero,add_assoc] using! hv
   funext i
   fin_cases i
   · rfl

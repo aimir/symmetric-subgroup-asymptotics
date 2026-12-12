@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryS16JointAxisRouting
-import SymmetricSubgroupAsymptotics.BinaryS16CanonicalMixedBlockTable
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryS16JointAxisRouting
+public import SymmetricSubgroupAsymptotics.BinaryS16CanonicalMixedBlockTable
+
+@[expose] public section
 
 /-!
 # The four fixed proper-carrier skeletons in the S16 word
@@ -17,6 +21,7 @@ cross-variable reconstruction theorem.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 noncomputable section
 open scoped Classical
@@ -98,17 +103,17 @@ theorem degreeEightRoute_slot_eq_exceptional
       simp [DegreeEightRoute.tag,degreeEightProperKind] at he
   | t16 i g hg source axis =>
       have : e = .t16 := by
-        simpa [DegreeEightRoute.tag,degreeEightProperKind] using he.symm
+        simpa [DegreeEightRoute.tag,degreeEightProperKind] using! he.symm
       subst e
       rfl
   | t20 i g hg source axis =>
       have : e = .t20 := by
-        simpa [DegreeEightRoute.tag,degreeEightProperKind] using he.symm
+        simpa [DegreeEightRoute.tag,degreeEightProperKind] using! he.symm
       subst e
       rfl
   | t21 i g hg source axis =>
       have : e = .t21 := by
-        simpa [DegreeEightRoute.tag,degreeEightProperKind] using he.symm
+        simpa [DegreeEightRoute.tag,degreeEightProperKind] using! he.symm
       subst e
       rfl
 
@@ -124,7 +129,7 @@ theorem degreeSixteenRoute_slot_eq_exceptional
   cases R with
   | t1086 g hg owner physical =>
       have : e = .t1086 := by
-        simpa [DegreeSixteenRoute.tag,degreeSixteenProperKind] using he.symm
+        simpa [DegreeSixteenRoute.tag,degreeSixteenProperKind] using! he.symm
       subst e
       rfl
   | t1332 g hg row physical =>
@@ -483,7 +488,7 @@ theorem axisRouting_proper_or_noProper
       left
       refine ⟨e,rfl,?_⟩
       unfold BinaryS16JointAxisRouting.axisRouting
-      simpa only [hp] using
+      simpa only [hp] using!
         routeCertificate_slot_eq_exceptional H hH q cert hp e hkind
 
 /-- Every canonical occurrence has exactly the route shape needed by the
@@ -507,13 +512,13 @@ theorem axisRouting_proper_or_identity
       left
       refine ⟨e,rfl,?_⟩
       unfold BinaryS16JointAxisRouting.axisRouting
-      simpa only [hp] using
+      simpa only [hp] using!
         routeCertificate_slot_eq_exceptional H hH q cert hp e hkind
   | none =>
       right
       refine ⟨?_⟩
       unfold BinaryS16JointAxisRouting.axisRouting
-      simpa only [hp] using
+      simpa only [hp] using!
         routeCertificate_identityPresentation H hH q cert hp hkind
 
 /-- Direct accessor for the identity half of the route dichotomy. -/

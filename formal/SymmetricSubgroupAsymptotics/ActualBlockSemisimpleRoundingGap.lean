@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.SemisimpleCompressionRoundingGap
 The literal semisimple kernel and quotient embedding are unchanged; a
 bounded local degree pays the same fixed global padding margin. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -87,7 +88,7 @@ noncomputable def toSemisimpleMarginData :
     have h := PreE7SemisimpleMarginData.margin_of_local_rounding_gap
       C.blockSize_bound
       (Fintype.card_pos_iff.mpr (inferInstance : Nonempty I)) C.localDegree_gap
-    simpa only [C.width_eq,quotientDegree,Nat.cast_mul] using h
+    simpa only [C.width_eq,quotientDegree,Nat.cast_mul] using! h
 
 end PreE7AbstractBlockWreathRoundingData
 
@@ -123,7 +124,7 @@ noncomputable def toAbstractBlockWreathData :
   localDegree := C.localDegree
   localDegree_pos := C.localDegree_pos
   width_eq := by
-    simpa using C.block.degree_product.symm
+    simpa using! C.block.degree_product.symm
   localQuotient := C.localQuotient
   localMap := C.localMap
   localChart := C.localChart

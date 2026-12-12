@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckNormalizerEnvelope
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckBruhatBlockUniqueness
-import Mathlib.GroupTheory.Subgroup.Center
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckNormalizerEnvelope
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckBruhatBlockUniqueness
+public import Mathlib.GroupTheory.Subgroup.Center
+
+@[expose] public section
 
 /-! The enlarged normalizer envelope is triangular for the SAME
 separating root blocks. Central elementary-group elements belong to its
 diagonal factor; no scalar-centre or torus-centre recognition is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

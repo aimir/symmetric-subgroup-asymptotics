@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2HighestFixedRoots
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentDerived
-import Mathlib.LinearAlgebra.Matrix.Notation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2HighestFixedRoots
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentDerived
+public import Mathlib.LinearAlgebra.Matrix.Notation
+
+@[expose] public section
 
 /-! An actual original fixed-source Weyl word from the highest and
 opposite root elements, with its literal natural three-dimensional matrix. -/

@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.FourPairXgMinimalLines
 centralizer proof uses two point images and sixteen kernel translations,
 not an enumeration of the group or of Sym(8). -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped IsMulCommutative
 namespace SymmetricSubgroupAsymptotics
@@ -16,7 +17,7 @@ private theorem basis_comm_checked : ∀ i j : Fin 4,
 
 instance kernel_commutative : IsMulCommutative kernel := by
   apply Subgroup.isMulCommutative_closure
-  rintro x ⟨i, rfl⟩ y ⟨j, rfl⟩
+  rintro x ⟨i, rfl⟩ y ⟨j, rfl⟩ _
   exact basis_comm_checked i j
 
 def translation (i j : Fin 4) : Source :=
@@ -57,12 +58,12 @@ theorem kernel_selfCentralizing : Subgroup.centralizer (kernel : Set Source) ≤
     apply first_half_checked
     have h := congrArg (fun z : Source => (z : Equiv.Perm (Fin 8)) 0) (hc _ (hb 2))
     simpa only [Subgroup.coe_mul, Equiv.Perm.mul_apply, sourceBasis,
-      sourceGenerators, closureGenerators, generators, basis] using h
+      sourceGenerators, closureGenerators, generators, basis] using! h
   have hsecond : 4 ≤ ((g : Equiv.Perm (Fin 8)) 4).val := by
     apply second_half_checked
     have h := congrArg (fun z : Source => (z : Equiv.Perm (Fin 8)) 4) (hc _ (hb 0))
     simpa only [Subgroup.coe_mul, Equiv.Perm.mul_apply, sourceBasis,
-      sourceGenerators, closureGenerators, generators, basis] using h
+      sourceGenerators, closureGenerators, generators, basis] using! h
   let i : Fin 4 := ⟨((g : Equiv.Perm (Fin 8)) 0).val, hfirst⟩
   let j : Fin 4 := ⟨((g : Equiv.Perm (Fin 8)) 4).val - 4, by omega⟩
   let h := translation i j

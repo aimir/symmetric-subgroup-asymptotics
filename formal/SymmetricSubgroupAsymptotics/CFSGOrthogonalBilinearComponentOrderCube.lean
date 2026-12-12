@@ -1,19 +1,24 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawChart
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBilinearOrderUpper
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBBilinearOrderUpper
-import SymmetricSubgroupAsymptotics.OrthogonalBilinearOrderCubeNumerics
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBProperIndexOrderBudget
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDProperIndexOrderBudget
-import SymmetricSubgroupAsymptotics.CFSGTwistedDProperIndexOrderBudget
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSimpleIndexBounds
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSquare
-import SymmetricSubgroupAsymptotics.CFSGTwistedDIndexSquare
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawChart
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBilinearOrderUpper
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBBilinearOrderUpper
+public import SymmetricSubgroupAsymptotics.OrthogonalBilinearOrderCubeNumerics
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBProperIndexOrderBudget
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDProperIndexOrderBudget
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDProperIndexOrderBudget
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSimpleIndexBounds
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSquare
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDIndexSquare
+
+@[expose] public section
 
 /-! Improved component cubes for the SAME original B/D/twisted-D
 models, with unchanged proper-index stars and already proved outer
 bounds. The actual squared least-index bounds also give the order
 threshold needed by the raw socle power form. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBilinearComponentOrderCube
@@ -106,7 +111,7 @@ private theorem order_ge_1024_of_index_square {S : Type} [Group S]
     (hsquare : ∀ ell, LeastProperIndex S ell → ell^2<Nat.card S) : 1024≤Nat.card S := by
   obtain ⟨ell,hell⟩ := exists_leastProperIndex S
   obtain ⟨K,hK,hi⟩ := hell.1
-  have hlo : 32≤ell := hb.trans (by simpa only [hi] using hindex K hK)
+  have hlo : 32≤ell := hb.trans (by simpa only [hi] using! hindex K hK)
   have hp := Nat.pow_le_pow_left hlo 2
   norm_num only [Nat.reducePow] at hp
   have hs := hsquare ell hell

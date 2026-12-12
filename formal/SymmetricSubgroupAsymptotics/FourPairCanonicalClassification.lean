@@ -27,6 +27,7 @@ literal actions are ruled out by original point-stabilizer word witnesses;
 the other ten receive proved actual models. No certificate-valued catalogue
 callback, normal census or numerical source premise is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.FourPairCanonicalClassification

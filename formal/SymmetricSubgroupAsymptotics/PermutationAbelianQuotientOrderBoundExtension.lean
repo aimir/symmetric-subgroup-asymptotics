@@ -107,7 +107,7 @@ theorem abelianization_card_elementary_kernel
     intro x
     obtain ⟨k, rfl⟩ := normalChainMap_surjective D K x
     exact ⟨QuotientGroup.mk' _ k, rfl⟩
-  simpa only [primeRelativeRadical_quotient_card] using Nat.card_le_card_of_surjective u hu
+  simpa only [primeRelativeRadical_quotient_card] using! Nat.card_le_card_of_surjective u hu
 
 end SymmetricSubgroupAsymptotics.PermutationAbelianQuotientOrderBound
 

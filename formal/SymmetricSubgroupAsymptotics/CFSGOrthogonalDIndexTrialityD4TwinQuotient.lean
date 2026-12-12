@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NeighborTwins
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NeighborTwins
+
+@[expose] public section
 
 /-! The intrinsic true-twin quotient of the original D4 neighbour
 graph is the full three-factor Hamming residue. Its equivalence is
 proved from actual surjectivity and true-twin recognition, without a
 building identification or global choice of triality direction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

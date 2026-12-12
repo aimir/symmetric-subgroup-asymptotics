@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterThreeWord
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterThreeWord
+
+@[expose] public section
 
 /-! The exact original fixed-group outer Weyl involution, proved with
 its field parameter kept abstract. Concrete consumers use these opaque
 semantic facts rather than repeatedly expanding a subtype/root word. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourFixedOuterWeylInvolution

@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairFrameKernelTransport
 in the same original kernel's relative radical. Only pair labels change;
 the ambient source and every original normal subgroup remain unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

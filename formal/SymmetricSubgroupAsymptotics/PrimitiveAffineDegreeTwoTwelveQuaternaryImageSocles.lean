@@ -6,6 +6,7 @@ retained kappa one. All range inclusions are witnessed by original
 generator words and explicit source lifts, rather than subgroup containment. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

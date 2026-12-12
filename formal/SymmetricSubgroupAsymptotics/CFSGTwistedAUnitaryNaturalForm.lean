@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadical
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitIsometry
-import Mathlib.LinearAlgebra.Matrix.Reindex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadical
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitIsometry
+public import Mathlib.LinearAlgebra.Matrix.Reindex
+
+@[expose] public section
 
 /-! Actual signed-form and coordinate transport for the natural radical.
 The middle form is literally minus the existing signed reversal. The

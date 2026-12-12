@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckNegativeParabolicRootIntersection
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedPreimageCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalUpperNormalizer
-import SymmetricSubgroupAsymptotics.CFSGKernelControlledIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckNegativeParabolicRootIntersection
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedPreimageCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalUpperNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGKernelControlledIntersection
+
+@[expose] public section
 
 /-! Negative simple relative root groups of the SAME original triality
 model are intersections of originalNegative with the two actual minimal
@@ -36,7 +40,7 @@ theorem original_negative_inf_simpleParabolic (q : CFSG.PrimePower)
   have hh := congrArg (fun S : Subgroup
       (fixedRootGenerated (q.Extension 3) (definingFieldAutomorphism q 3))=>
         S.map (generatedToOriginal q)) (negative_rootPart_inf_parabolicGenerated q a)
-  dsimp only at hh
+  dsimp -failIfUnchanged only at hh
   rw [map_inf_eq_of_kernel_le_right (generatedToOriginal q) _ _
     (original_kernel_le_parabolicGenerated q a),rootPart_negative_original_image] at hh
   exact hh

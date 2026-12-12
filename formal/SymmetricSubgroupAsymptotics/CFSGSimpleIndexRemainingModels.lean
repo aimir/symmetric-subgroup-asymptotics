@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
-import SymmetricSubgroupAsymptotics.CFSGAlternatingOuterBound
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingOuterBound
+
+@[expose] public section
 
 /-! The alternating family is discharged from the concrete simple-index
 reduction. The remaining hypothesis below refers only to other literal
 models; it is an explicit open reduction, not a CFSG-only endpoint. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

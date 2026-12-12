@@ -11,6 +11,7 @@ in the regular Klein-four argument for the twelve-point C₃ core.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

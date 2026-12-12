@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianFieldNormalization
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryGlobalFieldComponent
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryLowRankGlobalField
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianFieldNormalization
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryGlobalFieldComponent
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryLowRankGlobalField
+
+@[expose] public section
 
 /-! Removing the actual common field component uniformly on every
 original unitary model of rank at least three. The defining Frobenius
 commutes with EVERY field automorphism; the same signed form matrix is
 fixed. Thus all normalized maximal-space pieces are genuinely linear. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

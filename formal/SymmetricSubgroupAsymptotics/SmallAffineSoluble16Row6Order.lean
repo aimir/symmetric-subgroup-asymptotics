@@ -6,6 +6,7 @@ import Mathlib.Data.Fin.VecNotation
 the point-1-fixing generators of the pinned primitive row. Only a small
 right-generator transition certificate is used, with no normal census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace SmallAffineSoluble16Row6Order
@@ -240,7 +241,7 @@ theorem card : Nat.card R = 30 := certificate.card_closure elements_injective
 theorem conjugates : g0*g1*g0⁻¹=g1^4 ∧ g0⁻¹*g1*g0=g1^4 := by
   constructor <;> apply Equiv.ext <;> intro x <;> revert x <;> decide +kernel
 
-theorem soluble : IsSolvable R := by
+theorem soluble : Group.IsSolvable R := by
   have hrange : Set.range generators = ({g1,g0} : Set (Equiv.Perm (Fin 16))) := by
     ext x
     simp only [Set.mem_range, Set.mem_insert_iff, Set.mem_singleton_iff]
@@ -250,7 +251,7 @@ theorem soluble : IsSolvable R := by
     · rintro (h | h)
       · exact ⟨1, h.symm⟩
       · exact ⟨0, h.symm⟩
-  change IsSolvable (Subgroup.closure (Set.range generators))
+  change Group.IsSolvable (Subgroup.closure (Set.range generators))
   rw [hrange]
   exact isSolvable_closure_of_conjugate_powers g1 g0 4 4 conjugates.1 conjugates.2
 

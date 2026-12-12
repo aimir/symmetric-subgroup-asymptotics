@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinarySplitAffineFunctionCoordinates
 point-function module. Every row used below is an element of the original
 source, obtained from a proved equality with its full zero model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 

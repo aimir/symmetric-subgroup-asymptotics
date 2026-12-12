@@ -6,6 +6,9 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 /-! Finite double counting with equal right fibres. No transitivity of
 an automorphism action on an ambient permutation domain is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckDiagonalSimpleScalars
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNegativeParameterEntry
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNegativeSimpleRootLine
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckDiagonalSimpleScalars
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNegativeParameterEntry
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNegativeSimpleRootLine
+
+@[expose] public section
 
 /-! The actual simultaneous ambient E6 normalizer acts by a nonzero
 scalar on every negative simple parameter as well. Root-line preservation
 and the coefficient-one negative Cartan entry prove this over every field,
 without torus recognition or an ordinary group simplicity hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.PGroupNormalIndexP
+module
+
+public import SymmetricSubgroupAsymptotics.PGroupNormalIndexP
+
+@[expose] public section
 
 /-! Bounded-index counts of actual ambient-normal subgroups. A uniform
 bound for the original ambient relative heads gives the sharp cumulative
@@ -6,6 +10,7 @@ bound p^(a*d). The counted subgroups, their indices, and all conjugations
 remain in the original group. This is not a bound by absolute subgroup
 rank and does not use monotonicity of generator numbers. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -104,10 +109,11 @@ theorem pGroup_normal_subgroup_count_le (hG : IsPGroup p G)
     letI : Subsingleton (NormalSubgroupsAtMostIndex M (p ^ 0)) :=
       ⟨fun H K => Subtype.ext ((he H).trans (he K).symm)⟩
     have hunit : Nat.card Unit = 1 := by simp [Nat.card_eq_fintype_card]
-    simpa only [Nat.zero_mul,pow_zero,hunit] using
-      (Nat.card_le_card_of_injective
-        (fun _ : NormalSubgroupsAtMostIndex M (p ^ 0) => ())
-        (fun _ _ _ => Subsingleton.elim _ _))
+    have h := Nat.card_le_card_of_injective
+      (fun _ : NormalSubgroupsAtMostIndex M (p ^ 0) => ())
+      (fun _ _ _ => Subsingleton.elim _ _)
+    simp only [Nat.zero_mul,pow_zero,hunit] at h ⊢
+    exact h
   | succ a ih =>
     calc
       _ ≤ Nat.card (NormalSubgroupsAtMostIndex M (p ^ a)) * p ^ d :=

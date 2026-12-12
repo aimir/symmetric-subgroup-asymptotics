@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGMatrixPairRotation
-import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialMatrices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMatrixPairRotation
+public import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialMatrices
+
+@[expose] public section
 
 /-! A sparse coordinate rotation is a literal signed monomial matrix. -/
 set_option autoImplicit false

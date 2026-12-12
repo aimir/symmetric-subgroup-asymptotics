@@ -4,6 +4,9 @@ import Mathlib.Algebra.Ring.Parity
 /-! An even involution in degree4*k+3 has at least three fixed points.
 The proof uses its actual cycle type, not a finite permutation census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

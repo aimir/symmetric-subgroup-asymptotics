@@ -8,6 +8,7 @@ at least six original points. This uses the actual block map and subgroup
 orbits, without assuming that the block kernel is a full direct product. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -47,7 +48,7 @@ theorem six_le_orbit (b : X → I)
       rw [hn, hnzero, pow_zero] at hgt
       omega
     rw [hn]
-    simpa only [pow_one] using Nat.pow_le_pow_right (by decide : 0 < 3) hnpos
+    simpa only [pow_one] using! Nat.pow_le_pow_right (by decide : 0 < 3) hnpos
   letI : Nontrivial (MulAction.orbit A (b x)) := ⟨⟨
     ⟨g • b x, MulAction.mem_orbit (b x) g⟩,
     ⟨b x, MulAction.mem_orbit_self (b x)⟩,

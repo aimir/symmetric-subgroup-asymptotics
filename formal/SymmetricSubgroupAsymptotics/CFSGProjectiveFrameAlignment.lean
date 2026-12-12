@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGProjectiveFrameImageCoordinates
-import SymmetricSubgroupAsymptotics.CFSGProjectiveFrameNormalization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveFrameImageCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveFrameNormalization
+
+@[expose] public section
 
 /-! Every original collineation sends the coordinate frame to the frame
 of an actual invertible linear map. The map is constructed from its
 literal image basis and the proved nonzero final coordinates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical LinearAlgebra.Projectivization
 namespace SymmetricSubgroupAsymptotics.CFSGProjectiveFrameAlignment
@@ -26,7 +31,7 @@ theorem exists_frame_alignment (f : collineationGroup (F := F) (n := n)) (b : n)
       (image_final_coordinate_ne_zero f b i), ?_⟩
     change ((imageBasis f).repr (f.val (sumPoint b)).rep i) •
       (f.val (basisPoint i)).rep = a (Pi.single i 1)
-    simpa only [imageBasis_apply] using (ha i).symm
+    simpa only [imageBasis_apply] using! (ha i).symm
   · change a • Projectivization.mk F (fun _ : n => (1 : F)) _ = f.val (sumPoint b)
     rw [Projectivization.smul_mk]
     change Projectivization.mk F (a (fun _ : n => (1 : F))) _ = f.val (sumPoint b)

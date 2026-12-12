@@ -6,6 +6,7 @@ import Mathlib.Data.Fintype.Perm
 /-! Elementary binary permutation-order budget and its actual quotient
 consequences. This uses Lagrange and Legendre, not a new literature input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualBinaryPhysicalOrderBudget
 

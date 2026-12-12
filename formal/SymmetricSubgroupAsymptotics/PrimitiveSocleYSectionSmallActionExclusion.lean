@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGYE6ActualNormalizerIndex
-import SymmetricSubgroupAsymptotics.PrimitiveSocleYSectionOrdinaryTail
-import SymmetricSubgroupAsymptotics.PrimitiveSocleLeastIndexDegreeComparison
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGYE6ActualNormalizerIndex
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleYSectionOrdinaryTail
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleLeastIndexDegreeComparison
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+
+@[expose] public section
 
 /-! Actual original nonaffine Y sections have degree at least27. The
 same simple group and actual isomorphism are retained throughout; no
 model-order, generation, numerical or small-action callback is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleYSectionSmallActionExclusion

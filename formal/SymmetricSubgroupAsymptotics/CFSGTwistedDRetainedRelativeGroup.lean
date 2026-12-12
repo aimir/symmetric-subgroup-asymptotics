@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeElementaryGroup
-import SymmetricSubgroupAsymptotics.CFSGTwistedDDerivedChainParameters
-import SymmetricSubgroupAsymptotics.CFSGTwistedDDerivedNegativePairedRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeElementaryGroup
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDDerivedChainParameters
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDDerivedNegativePairedRoots
+
+@[expose] public section
 
 /-! The independently defined natural relative-root subgroup maps into
 the SAME original Derived action preimage, generator by generator. This
 is the useful direction for frame elimination; its converse remains a
 separate generation theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDRetainedRelativeGroup

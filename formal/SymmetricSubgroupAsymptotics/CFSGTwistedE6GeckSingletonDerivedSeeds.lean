@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSourceWordAction
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6DerivedRootImages
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterizedCollecting
-import SymmetricSubgroupAsymptotics.CFSGHomDerivedRange
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSourceWordAction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6DerivedRootImages
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterizedCollecting
+public import SymmetricSubgroupAsymptotics.CFSGHomDerivedRange
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! The fixed E6 singleton nodes 1 and 3 form an actual A2 edge. Every
 positive singleton seed acts as a member of the ORIGINAL derived fixed
 subgroup, with no restriction on the defining characteristic or q. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical commutatorElement
@@ -51,7 +56,7 @@ theorem matrixSingleton_commutator (q : CFSG.PrimePower) (i j : Fin 2) (hij : i�
       canonicalWeyl rawData (q.Extension 2) (node i)*
         canonicalRoot rawData (q.Extension 2) false (node j) t*
           (canonicalWeyl rawData (q.Extension 2) (node i))⁻¹
-  simpa only [one_mul] using adjacent_word CartanMatrix.E₆ CartanMatrix.E₆_transpose
+  simpa only [one_mul] using! adjacent_word CartanMatrix.E₆ CartanMatrix.E₆_transpose
     E6_positive_definite E6Base E6Index (q.Extension 2) (node i) (node j) hcartan t 1
 
 theorem singleton_positive_action_mem_derived (q : CFSG.PrimePower) (j : Fin 2)

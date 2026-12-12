@@ -8,6 +8,8 @@ dimension at least twelve has the same upper chart33 and full lower layer.
 Only a scalar comparison of the already certified71 layer pairs is added. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxHeartbeats 2000000
 noncomputable section
@@ -44,7 +46,7 @@ theorem high_dimension_three_head_forces_layers (S L : Subrepresentation rho)
   have hnum : (charts (denominatorIndex p)).1+3≤
       headCeiling (sourceIndex p)+(charts (targetIndex p)).1 := by omega
   have hsize : 12≤(charts (sourceIndex p)).1+(charts (targetIndex p)).1 := by
-    simpa only [states_space,BinaryCoordinateSpace.finrank] using hlarge
+    simpa only [states_space,BinaryCoordinateSpace.finrank] using! hlarge
   obtain ⟨hs,hl⟩ := high_dimension_three_indices p hsize hnum
   exact ⟨congrArg states hs,congrArg states hl⟩
 end SymmetricSubgroupAsymptotics.BinaryHeisenbergFourteenHighLayers
@@ -68,7 +70,7 @@ theorem heisenberg14_large_head_three_original_layers
       S.toSubmodule≤L.toSubmodule := by
     have hp := E.actual_kernel_pairSum_product_le_constantLayer W
     rw [hJ] at hp
-    simpa only [S,L,E.literalPairLayer_space] using hp
+    simpa only [S,L,E.literalPairLayer_space] using! hp
   have hb := hhead.trans (E.pairModuleHead_le_literalLayers _ hH W)
   rw [hJ] at hb
   have hsize : 12≤Module.finrank (ZMod 2) S.toSubmodule+Module.finrank (ZMod 2) L.toSubmodule := by
@@ -88,10 +90,10 @@ theorem heisenberg14_large_head_three_original_layers
     exact hlarge
   obtain ⟨hs,hl⟩ := BinaryHeisenbergFourteenHighLayers.high_dimension_three_head_forces_layers S L hp hsize hb
   constructor
-  · simpa only [S,E.literalPairLayer_space,BinaryHeisenbergEightNaturalHeads.states_space] using
+  · simpa only [S,E.literalPairLayer_space,BinaryHeisenbergEightNaturalHeads.states_space] using!
       congrArg Subrepresentation.toSubmodule hs
   · have hspace : (E.pairConstantModuleLayer W).toSubmodule=BinaryRegularEightNaturalRegistry.chart1.space := by
-      simpa only [L,E.literalPairLayer_space,BinaryHeisenbergEightNaturalHeads.states_space] using
+      simpa only [L,E.literalPairLayer_space,BinaryHeisenbergEightNaturalHeads.states_space] using!
         congrArg Subrepresentation.toSubmodule hl
     rw [hspace]
     apply Submodule.eq_top_of_finrank_eq

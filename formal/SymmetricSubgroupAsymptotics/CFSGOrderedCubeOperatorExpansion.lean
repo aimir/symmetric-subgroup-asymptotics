@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGCubicNormMonomialSeparation
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.Tactic.Module
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCubicNormMonomialSeparation
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.Tactic.Module
+
+@[expose] public section
 
 /-! Ordered three-factor linear expansion with the exact cubic norm
 monomials. Operator commutation, sign coherence, and identification
 with a group action are not assumptions of this expansion. The word
 of binary index i is N2^bit2 N1^bit1 N0^bit0 v, in that order. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrderedCubeOperatorExpansion
@@ -45,7 +50,7 @@ theorem orderedAction_expansion (N0 N1 N2 : V →ₗ[K] V) (v : V) (a b c : K) :
       ∑ i : Fin 8, cubeParameters a b c i • tensorWord N0 N1 N2 v i := by
   simp only [orderedAction, LinearMap.add_apply, LinearMap.id_apply,
     LinearMap.smul_apply, map_add, map_smul, smul_add, smul_smul,
-    Fin.sum_univ_succ, Fin.sum_univ_zero, Fin.val_succ,
+    Fin.sum_univ_succ, Fin.sum_univ_zero, Fin.val_succ, Fin.val_zero,
     cubeParameters, tensorWord, one_smul]
   module
 

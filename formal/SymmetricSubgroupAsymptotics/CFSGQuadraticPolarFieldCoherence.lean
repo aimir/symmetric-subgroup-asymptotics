@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspacePoints
-import SymmetricSubgroupAsymptotics.CFSGSemilinearEmbeddingFieldUniqueness
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspacePoints
+public import SymmetricSubgroupAsymptotics.CFSGSemilinearEmbeddingFieldUniqueness
+
+@[expose] public section
 
 /-! Two semilinear representatives of the SAME quadratic singular-point map have
 the same field component whenever their original Q-singular domains share
 a two-dimensional subspace. The common plane and its images are literal
 submodules; no global field-coherence hypothesis is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspacePoints
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
@@ -49,6 +54,6 @@ theorem fields_eq_of_common_plane (q : QuadraticForm K V) (f : Points q≃Points
   have he : Submodule.span K {F.map (a x)}=Submodule.span K {G.map (b x)} := hF.trans hG.symm
   obtain ⟨c,hc⟩ := Submodule.span_singleton_eq_span_singleton.mp he.symm
   refine ⟨(c : K),Units.ne_zero c,?_⟩
-  simpa only [LinearMap.comp_apply,Units.smul_def] using hc.symm
+  simpa only [LinearMap.comp_apply,Units.smul_def] using! hc.symm
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspacePoints

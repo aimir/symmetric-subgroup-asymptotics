@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.NormalChainSocleGenerators
 Surviving scalar rows use the existing headed count with weight2; if all
 scalar rows vanish the actual top is an isomorphism with C3. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PureCubicKernelY1Certificate
@@ -48,7 +49,7 @@ def cyclicCertificate (hZmud : ZmudFaithfulCharacterTupleInput)
       ZmudFaithfulCharacterTupleInput.generalTuple_linearCount,
       ZmudFaithfulCharacterTupleInput.generalTuple_generalCount,
       CharacterQuotientMode.generalSlope,Nat.cast_zero,Nat.cast_one,
-      zero_mul,zero_add,one_mul] using known_slope)
+      zero_mul,zero_add,one_mul] using! known_slope)
 
 variable {Q : Type} [Group Q] [Finite Q]
   (top : Q →* CyclicThree) (htop : Function.Surjective top)

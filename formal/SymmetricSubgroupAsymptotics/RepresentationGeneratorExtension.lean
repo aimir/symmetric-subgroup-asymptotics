@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryInvariantCyclicGeneratorBound
-import SymmetricSubgroupAsymptotics.RepresentationDualSubquotientGenerators
-import SymmetricSubgroupAsymptotics.SurjectiveRepresentationGeneratorTransport
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryInvariantCyclicGeneratorBound
+public import SymmetricSubgroupAsymptotics.RepresentationDualSubquotientGenerators
+public import SymmetricSubgroupAsymptotics.SurjectiveRepresentationGeneratorTransport
+
+@[expose] public section
 
 /-!
 # Generators across a short exact sequence of representations
@@ -143,7 +147,7 @@ theorem of_exact
   have hsum : (x - y) + y ∈ P := by
     rw [← hz]
     exact P.add_mem hzP hyP
-  simpa only [sub_add_cancel] using hsum
+  simpa only [sub_add_cancel] using! hsum
 
 end RepresentationGeneratedBy
 

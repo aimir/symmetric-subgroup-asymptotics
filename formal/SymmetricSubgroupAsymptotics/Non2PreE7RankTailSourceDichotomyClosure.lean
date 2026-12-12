@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7RankTailOwnerOrJointTopClosure
-import SymmetricSubgroupAsymptotics.Non2PreE7OrdinaryNumericalInstances
-import SymmetricSubgroupAsymptotics.MarkedC4RDTAssembly
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7RankTailOwnerOrJointTopClosure
+public import SymmetricSubgroupAsymptotics.Non2PreE7OrdinaryNumericalInstances
+public import SymmetricSubgroupAsymptotics.MarkedC4RDTAssembly
+
+@[expose] public section
 
 /-!
 # Source-level rank-tail dichotomy for T1
@@ -13,6 +17,7 @@ mathematical certificates rather than historical labels.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -42,25 +47,25 @@ noncomputable def PreE7RankTailOwnerSourceData.toActionOwner
   | ordinary family source =>
       refine ⟨preE7NoPairNoC3EarlierOwnerEquiv.symm family, ?_⟩
       simpa only [preE7NoPairNoC3EarlierNumericalRankTailFamilyAction,
-        preE7NoPairNoC3EarlierOwnerEquiv.apply_symm_apply] using
+        preE7NoPairNoC3EarlierOwnerEquiv.apply_symm_apply] using!
         (Or.inl (preE7OrdinaryNumericalFamilyAction lit hgen source) :
           preE7NoPairNoC3EarlierNumericalRankTailFamilyAction family w U)
   | b6 source =>
       refine ⟨preE7NoPairNoC3EarlierOwnerEquiv.symm .b6, ?_⟩
       simpa only [preE7NoPairNoC3EarlierNumericalRankTailFamilyAction,
-        preE7NoPairNoC3EarlierOwnerEquiv.apply_symm_apply] using
+        preE7NoPairNoC3EarlierOwnerEquiv.apply_symm_apply] using!
         (Or.inr (Or.inl ⟨rfl, ⟨source⟩⟩) :
           preE7NoPairNoC3EarlierNumericalRankTailFamilyAction .b6 w U)
   | y1 source =>
       refine ⟨preE7NoPairNoC3EarlierOwnerEquiv.symm .y1, ?_⟩
       simpa only [preE7NoPairNoC3EarlierNumericalRankTailFamilyAction,
-        preE7NoPairNoC3EarlierOwnerEquiv.apply_symm_apply] using
+        preE7NoPairNoC3EarlierOwnerEquiv.apply_symm_apply] using!
         (Or.inr (Or.inr (Or.inl ⟨rfl, ⟨source⟩⟩)) :
           preE7NoPairNoC3EarlierNumericalRankTailFamilyAction .y1 w U)
   | sns2 source =>
       refine ⟨preE7NoPairNoC3EarlierOwnerEquiv.symm .sns2, ?_⟩
       simpa only [preE7NoPairNoC3EarlierNumericalRankTailFamilyAction,
-        preE7NoPairNoC3EarlierOwnerEquiv.apply_symm_apply] using
+        preE7NoPairNoC3EarlierOwnerEquiv.apply_symm_apply] using!
         (Or.inr (Or.inr (Or.inr ⟨rfl, ⟨source⟩⟩)) :
           preE7NoPairNoC3EarlierNumericalRankTailFamilyAction .sns2 w U)
   | f20 source =>

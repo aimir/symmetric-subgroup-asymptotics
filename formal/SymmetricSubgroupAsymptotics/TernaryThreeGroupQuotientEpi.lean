@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.TernaryThreeBlockKernelChart
-import SymmetricSubgroupAsymptotics.PermutationPGroupSection
-import SymmetricSubgroupAsymptotics.BinaryPairResidualTop
-import SymmetricSubgroupAsymptotics.FusionEpimorphismLifts
+module
+
+public import SymmetricSubgroupAsymptotics.TernaryThreeBlockKernelChart
+public import SymmetricSubgroupAsymptotics.PermutationPGroupSection
+public import SymmetricSubgroupAsymptotics.BinaryPairResidualTop
+public import SymmetricSubgroupAsymptotics.FusionEpimorphismLifts
+
+@[expose] public section
 
 /-!
 # Arbitrary-normal ternary block-kernel sections
@@ -14,6 +18,7 @@ has dimension at most one third of the number of blocks.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

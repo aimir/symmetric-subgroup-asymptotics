@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineOrdinaryGeneratorRank
-import SymmetricSubgroupAsymptotics.PrimitiveProductOrdinaryRealTail
-import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineOrdinaryGeneratorRank
+public import SymmetricSubgroupAsymptotics.PrimitiveProductOrdinaryRealTail
+public import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
+
+@[expose] public section
 
 /-! The coarse primitive-affine tail from the actual complement's linear
 order. No smaller-degree induction, soluble-complement restriction or
 global permutation-generator bound is a premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -30,9 +35,9 @@ theorem genRank_le_log_square_add_one
     have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
       (by norm_num : (0 : ℝ) < 2)
       (show (2 : ℝ) ≤ Nat.card X by exact_mod_cast hn)
-    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using hh
+    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using! hh
   have hdegree : Nat.card X = P.p ^ C.d := by
-    simpa only [PrimitiveAffineProfile.ElementaryChart.d] using
+    simpa only [PrimitiveAffineProfile.ElementaryChart.d] using!
       P.degree_eq_prime_pow_finrank C.equiv x
   have hd : (C.d : ℝ) ≤ L := by
     have hh : (2 : ℕ) ^ C.d ≤ Nat.card X := by
@@ -42,7 +47,7 @@ theorem genRank_le_log_square_add_one
       (pow_pos (by norm_num : (0 : ℝ) < 2) C.d)
       (show (2 : ℝ) ^ C.d ≤ Nat.card X by exact_mod_cast hh)
     simpa only [Real.logb_pow,
-      Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2), mul_one] using hlog
+      Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2), mul_one] using! hlog
   have hcard : (2 : ℕ) ^ MarkedC4.genRank (P.complement x) ≤
       Nat.card X ^ C.d :=
     (FiniteGroupBinaryOrderGenerators.two_pow_genRank_le_card (P.complement x)).trans
@@ -53,7 +58,7 @@ theorem genRank_le_log_square_add_one
       (Nat.card X : ℝ) ^ C.d by exact_mod_cast hcard)
   have hcomp : (MarkedC4.genRank (P.complement x) : ℝ) ≤ (C.d : ℝ) * L := by
     simpa only [Real.logb_pow,
-      Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2), mul_one] using hlog
+      Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2), mul_one] using! hlog
   have hrank : (MarkedC4.genRank G : ℝ) ≤
       (MarkedC4.genRank (P.complement x) : ℝ) + 1 := by
     exact_mod_cast P.genRank_le_complement_add_one hprimitive x
@@ -67,7 +72,7 @@ theorem genRank_le_ceiling
     have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
       (by norm_num : (0 : ℝ) < 2)
       (show (2 : ℝ) ≤ Nat.card X by exact_mod_cast (show 2 ≤ Nat.card X by omega))
-    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using hh
+    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using! hh
   have hcost := genRank_le_log_square_add_one P hprimitive
   have htail := PrimitiveProductOrdinaryRealTail.aggregate_le (Nat.card X) hn
   have hreal : (MarkedC4.genRank G : ℝ) ≤

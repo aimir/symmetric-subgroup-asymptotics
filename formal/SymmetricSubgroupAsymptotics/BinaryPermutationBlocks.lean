@@ -1,5 +1,10 @@
-import SymmetricSubgroupAsymptotics.FiniteGroupCertificates
-import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteGroupCertificates
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
+@[expose] public section
 
 /-!
 # Exact permutation restrictions from generator intertwiners
@@ -10,6 +15,7 @@ catalogue name or declared group order is used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -96,7 +102,8 @@ theorem hom_graph (x : Subgroup.closure (Set.range s)) :
   have hx := (C.firstEquiv.symm x).property
   have hfirst : (C.firstEquiv.symm x : Equiv.Perm X × Equiv.Perm Y).1 = x :=
     congrArg Subtype.val (C.firstEquiv.apply_symm_apply x)
-  simpa only [← hfirst] using hx
+  rw [← hfirst]
+  exact hx
 
 /-- The homomorphism agrees with the original physical permutation. -/
 theorem hom_intertwine (x : Subgroup.closure (Set.range s)) (y : Y) :

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveRootLift
-import SymmetricSubgroupAsymptotics.CFSGProjectivizationLinearEquiv
-import SymmetricSubgroupAsymptotics.CFSGProjectiveIncidenceCollineation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveRootLift
+public import SymmetricSubgroupAsymptotics.CFSGProjectivizationLinearEquiv
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveIncidenceCollineation
+
+@[expose] public section
 
 /-! The literal alternating pairing identifies natural vectors with
 dual vectors. Thus every orthogonality-preserving point permutation
 preserves ALL projective lines, by the already-proved incidence theorem.
 This supplies concrete geometry without an abstract recognition premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped LinearAlgebra.Projectivization
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticPolarity
@@ -48,7 +53,7 @@ variable (K : Type) [Field K]
     intro hz
     apply p.rep_nonzero
     apply (vectorDualEquiv K n).injective
-    simpa only [map_zero] using hz
+    simpa only [map_zero] using! hz
   have he : polarity K n p = Projectivization.mk K (pairingDual n p.rep) hf := by
     conv_lhs => rw [← Projectivization.mk_rep p]
     exact CFSGProjectivizationLinearEquiv.map_mk (vectorDualEquiv K n) p.rep p.rep_nonzero

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.FusionGoursatCount
+module
+
+public import SymmetricSubgroupAsymptotics.FusionGoursatCount
+
+@[expose] public section
 
 /-!
 # Complete quotient moments over one literal source
@@ -11,8 +15,11 @@ coordinates use different normal axes or isomorphic quotient groups.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
+
+attribute [local instance] Fintype.ofFinite
 
 namespace SymmetricSubgroupAsymptotics
 

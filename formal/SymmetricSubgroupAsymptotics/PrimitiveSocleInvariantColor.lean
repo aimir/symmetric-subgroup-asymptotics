@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleProjectionClosure
-import SymmetricSubgroupAsymptotics.ZmudFaithfulCharacterInput
-import Mathlib.GroupTheory.GroupAction.ConjAct
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleProjectionClosure
+public import SymmetricSubgroupAsymptotics.ZmudFaithfulCharacterInput
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+
+@[expose] public section
 
 /-! A coordinate coloring invariant under the original point stabilizer
 is constant on a homogeneous minimal normal subgroup. The proof constructs
 an actual ambient normal support subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleONanScottHelpers
@@ -29,7 +34,7 @@ theorem transitive_sup_stabilizer_eq_top
     rw [mul_smul,←hu,inv_smul_smul]
   have hm := (E⊔MulAction.stabilizer G x).mul_mem
     (Subgroup.mem_sup_left u.property) (Subgroup.mem_sup_right hp)
-  simpa only [mul_inv_cancel_left] using hm
+  simpa only [mul_inv_cancel_left] using! hm
 
 def coordinateSupport
     {I T C : Type} [Group T] (c : I → C) (v : C) : Subgroup (I → T) where
@@ -95,7 +100,7 @@ theorem minimalNormal_invariant_color_constant
     rw [hm,Subgroup.mem_bot] at hmem
     have he : e.symm (Pi.mulSingle i t)=(1 : E) := Subtype.ext hmem
     have hf := congrFun (congrArg e he) i
-    exact ht (by simpa only [MulEquiv.apply_symm_apply,Pi.mulSingle_eq_same,map_one,Pi.one_apply] using hf)
+    exact ht (by simpa only [MulEquiv.apply_symm_apply,Pi.mulSingle_eq_same,map_one,Pi.one_apply] using! hf)
   have hMEq : M=E := hE.2.2 M hMnormal hMne hME
   by_contra hij
   have hmem : ((e.symm (Pi.mulSingle j t) : E) : G)∈M := by

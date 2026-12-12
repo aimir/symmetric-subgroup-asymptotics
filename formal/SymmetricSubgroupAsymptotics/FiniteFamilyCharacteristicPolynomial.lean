@@ -7,6 +7,7 @@ product of endomorphisms is the product of their characteristic
 polynomials. Head-tail splitting proves the formula without an
 assumed block decomposition or conjugacy classification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators

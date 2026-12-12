@@ -8,6 +8,9 @@ internal extended-model parity in the actual AG consumer. No new public T1
 input is introduced. Whole powers and actual generator recovery are retained.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OddOrderSolvabilityBinaryGenerators
 open CFSG.Models CFSGReduction CFSGOddRotationBinaryFrames

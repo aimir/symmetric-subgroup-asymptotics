@@ -8,6 +8,7 @@ certificates. A physical two-orbit cover controls every correlated normal
 subkernel. Actual commutator words control the whole kernel coinvariants;
 the normal-image dichotomy keeps the top sign in the same two slots. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TwelvePointRemainingStructural
 local instance schreierSocles_binaryPrimeFact : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩

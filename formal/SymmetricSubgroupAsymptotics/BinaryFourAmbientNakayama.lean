@@ -6,6 +6,7 @@ stable under the actual Klein differences and mapping onto that top is
 already the whole original induced module. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryFourBlockAugmentation

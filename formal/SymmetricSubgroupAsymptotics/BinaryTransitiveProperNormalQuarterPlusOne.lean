@@ -7,6 +7,8 @@ supplement, and proper-top normals retain their proper actual image.
 No finite permutation-group census enters this induction. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -91,7 +93,7 @@ theorem twoGroup_transitive_proper_normalGen_le_quarter_add_one
             (MulAction.stabilizer U D.base) ⊤ le_top
           have hcard : Nat.card D.Points = 2 ^ s.length := by
             simpa only [Subgroup.relIndex_top_right,
-              MulAction.index_stabilizer_of_transitive U D.base] using s.relIndex
+              MulAction.index_stabilizer_of_transitive U D.base] using! s.relIndex
           by_cases hwide : 5 ≤ s.length
           · have hb := D.frame.normalGen_le_half_label_degree_of_elementary_top
               hact hU hel D.base s.length hwide hcard N
@@ -119,7 +121,7 @@ theorem twoGroup_degree_eight_proper_normalGen_le_three
     (U : Subgroup (Equiv.Perm (Fin 8))) [MulAction.IsPretransitive U (Fin 8)]
     (hU : IsPGroup 2 U) (N : Subgroup U) [N.Normal] (hproper : N ≠ ⊤) :
     MarkedC4.normalGen N ≤ 3 := by
-  simpa only [Nat.card_fin] using
+  simpa only [Nat.card_fin] using!
     twoGroup_transitive_proper_normalGen_le_quarter_add_one U hU N hproper
 
 end SymmetricSubgroupAsymptotics

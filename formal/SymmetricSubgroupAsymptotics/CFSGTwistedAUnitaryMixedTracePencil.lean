@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPairReciprocity
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedLocalFields
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPairReciprocity
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedLocalFields
+
+@[expose] public section
 
 /-! In the four-dimensional coordinate half-sum of the natural rank-four
 space, every separating mixed pencil has two distinct finite orthogonal
 mixed members. The actual signed-trace equation supplies them also at
 q=2; together with the point at infinity these are three fixed rays. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -16,7 +21,7 @@ theorem unitaryRankFour_pair_reciprocal (q : CFSG.PrimePower)
     (v w : Fin 5 → q.Extension 2) :
     unitaryNaturalPair q 4 v w = definingFieldAutomorphism q 2 (unitaryNaturalPair q 4 w v) := by
   have he : (-1 : q.Extension 2)^4 = 1 := by ring
-  simpa only [he, one_mul] using unitaryNaturalPair_signed_reciprocal q 4 v w
+  simpa only [he, one_mul] using! unitaryNaturalPair_signed_reciprocal q 4 v w
 
 private theorem pair_add_left (q : CFSG.PrimePower) (v w a : Fin 5 → q.Extension 2) :
     unitaryNaturalPair q 4 (v + w) a = unitaryNaturalPair q 4 v a + unitaryNaturalPair q 4 w a :=
@@ -72,9 +77,9 @@ theorem exists_unitaryRankFour_two_mixed_pencil_parameters (q : CFSG.PrimePower)
   refine ⟨t, t', ?_, ?_, ?_⟩
   · intro he
     have hh := congrArg (fun a : q.Extension 2 => a * d) he
-    dsimp only at hh
+    dsimp -failIfUnchanged only at hh
     rw [htd, ht'd] at hh
-    have h01 : (0 : q.Extension 2) = 1 := add_left_cancel (by simpa only [add_zero] using hh)
+    have h01 : (0 : q.Extension 2) = 1 := add_left_cancel (by simpa only [add_zero] using! hh)
     exact zero_ne_one h01
   · rw [hformula, htd]
     change c + b - definingFieldAutomorphism q 2 b = 0

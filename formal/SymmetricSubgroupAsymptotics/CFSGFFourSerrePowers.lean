@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourRootNonzero
-import SymmetricSubgroupAsymptotics.CFSGFiniteSlTwoSerre
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourRootNonzero
+public import SymmetricSubgroupAsymptotics.CFSGFiniteSlTwoSerre
+
+@[expose] public section
 
 /-! The final two actual F4 Serre relations follow from the proved sl2
 triples in the finite-dimensional original E6 Geck representation. -/
 set_option autoImplicit false
 set_option Elab.async false
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourSerreMatrices
 local instance fFourPowersDecEq : DecidableEq

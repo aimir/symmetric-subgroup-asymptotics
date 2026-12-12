@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveRootLift
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveRootFamily
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveRootLift
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveRootFamily
+
+@[expose] public section
 
 /-! Equal actual projective root subgroups have exactly the same
 original natural two-plane label. The proof uses uniqueness of actual
 rank-two root representatives; no lift of an abstract automorphism is
 assumed and no rank-four triality statement is built into the label. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectivePlaneLabel

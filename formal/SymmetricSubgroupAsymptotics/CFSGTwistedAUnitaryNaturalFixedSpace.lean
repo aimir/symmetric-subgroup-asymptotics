@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalFixedSpace
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalFixedSpace
+
+@[expose] public section
 
 /-! The actual defining-fixed upper subgroup has common fixed space the
 first natural coordinate line. Both directions use literal group entries:
@@ -16,7 +20,8 @@ theorem reindex_mulVec_apply {K I J : Type*} [Field K] [Fintype I] [Fintype J]
     (Matrix.reindex e e A *ᵥ x) (e i) = (A *ᵥ (x ∘ e)) i := by
   have h := Matrix.submatrix_mulVec_equiv A x e.symm e.symm
   have hh := congrArg (fun v : J → K => v (e i)) h
-  simpa only [Matrix.reindex, Function.comp_apply, Equiv.symm_symm,
+  change (A.submatrix e.symm e.symm *ᵥ x) (e i) = (A *ᵥ (x ∘ e)) i
+  simpa only [Function.comp_apply, Equiv.symm_symm,
     Equiv.symm_apply_apply] using hh
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
@@ -39,7 +44,6 @@ theorem naturalUnipotent_fixed_iff (q : CFSG.PrimePower) (s : ℕ)
       rw [radicalElement_matrix] at hg
       funext i
       have hi := congrArg (fun z : Fin (s + 3) → q.Extension 2 => z (splitEquiv s i)) hg
-      dsimp only at hi
       rw [reindex_mulVec_apply] at hi
       exact hi
     exact (radicalArrays_fixed_iff q s (x ∘ splitEquiv s)).mp hr
@@ -55,7 +59,8 @@ theorem naturalUnipotent_fixed_iff (q : CFSG.PrimePower) (s : ℕ)
           have hv := congrArg (fun a : Fin (s + 3) => a.val) he
           change j.val + 1 = 0 at hv
           omega
-        simpa [Pi.single_apply, hne, Ne.symm hne] using hm j
+        have hmj : x (splitEquiv s (.inr (.inl j))) = 0 := hm j
+        simpa [Pi.single_apply, hne, Ne.symm hne] using hmj
       · cases u
         have hne : (Fin.last (s + 2) : Fin (s + 3)) ≠ 0 := by
           intro he

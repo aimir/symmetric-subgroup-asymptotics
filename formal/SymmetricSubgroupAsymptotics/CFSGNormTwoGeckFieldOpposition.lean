@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralRealization
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralRealization
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRoots
+
+@[expose] public section
 
 /-! Integral Geck opposition swaps both signs of the actual quadratic
 root unit over every coefficient ring, including characteristic two. -/

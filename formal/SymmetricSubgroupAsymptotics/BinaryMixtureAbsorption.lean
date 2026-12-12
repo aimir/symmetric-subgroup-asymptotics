@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.BinaryMixtureNumerics
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryMixtureNumerics
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Uniform numerical absorption for the two complete-mixture regimes.
 The Hall exponent retains the actual terminal correction 7, and the
@@ -12,6 +16,7 @@ cutoff. No subgroup count, profile coverage, or physical weight is assumed
 or asserted by these scalar statements.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 open Filter
 
 namespace SymmetricSubgroupAsymptotics.BinaryMixtureNumerics

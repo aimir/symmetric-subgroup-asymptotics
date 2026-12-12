@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleSourceRadical
-import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleCentralCoordinates
-import SymmetricSubgroupAsymptotics.CharacteristicKernelAutomorphismAction
-import Mathlib.GroupTheory.GroupAction.ConjAct
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleSourceRadical
+public import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleCentralCoordinates
+public import SymmetricSubgroupAsymptotics.CharacteristicKernelAutomorphismAction
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+
+@[expose] public section
 
 /-! The actual source acts on its literal two-coordinate quotient. The
 kernel is the proved whole centre, so characteristic-kernel descent has
 no ambient linear-group or recognition premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleEndpointAction
@@ -17,7 +22,7 @@ open CFSGGTwoCharacteristicThreeMiddleSource
 open CFSGGTwoCharacteristicThreeMiddleSourceRadical
 variable (K : Type) [Field K] [Finite K] [CharP K 3]
 
-private theorem kernel_characteristic : (endpointHom K).ker.Characteristic := by
+theorem kernel_characteristic : (endpointHom K).ker.Characteristic := by
   rw [←center_eq_endpointKer]
   infer_instance
 

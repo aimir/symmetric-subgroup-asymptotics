@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualExcessHistorySelection
 priorities. Thus an occupied history's selected-order inequalities hold
 for every subgroup in its fibre, including enlarged suffix source fibres. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualHistoryPriority

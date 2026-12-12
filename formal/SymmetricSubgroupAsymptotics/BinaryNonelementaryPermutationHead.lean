@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.BinarySquareActionStructure
-import SymmetricSubgroupAsymptotics.SemiregularFourPermutationHead
-import SymmetricSubgroupAsymptotics.PermutationOrbitHeadSection
-import SymmetricSubgroupAsymptotics.BinaryHalfPointBlocks
+module
+
+public import SymmetricSubgroupAsymptotics.BinarySquareActionStructure
+public import SymmetricSubgroupAsymptotics.SemiregularFourPermutationHead
+public import SymmetricSubgroupAsymptotics.PermutationOrbitHeadSection
+public import SymmetricSubgroupAsymptotics.BinaryHalfPointBlocks
+
+@[expose] public section
 
 /-! The natural-module quarter bound for every nonelementary original
 transitive binary action. The smaller actions are the actual orbits of an
@@ -49,7 +53,7 @@ theorem twoGroup_permutationSubrepresentationHead_le_quarter_of_not_elementary
       (MulAction.stabilizer G x₀) ⊤ le_top
     have hdegree : Nat.card X = 2 ^ s.length := by
       simpa only [Subgroup.relIndex_top_right,
-        MulAction.index_stabilizer_of_transitive G x₀] using s.relIndex
+        MulAction.index_stabilizer_of_transitive G x₀] using! s.relIndex
     have hs : 0 < s.length := by
       by_contra he
       have hz : s.length = 0 := by omega
@@ -107,7 +111,7 @@ theorem twoGroup_permutationSubrepresentationHead_le_quarter_of_not_elementary
         1 4 (fun o : MulAction.orbitRel.Quotient K X => Nat.card o.orbit / 4)
         hcap (fun o => by
           change 4 * (Nat.card o.orbit / 4) ≤ 1 * Nat.card o.orbit
-          simpa only [one_mul, mul_comm] using Nat.div_mul_le_self (Nat.card o.orbit) 4)
+          simpa only [one_mul, mul_comm] using! Nat.div_mul_le_self (Nat.card o.orbit) 4)
         MK q hq htrivial
       rw [← representationHead_finrank_eq_coinvariants] at hb
       omega

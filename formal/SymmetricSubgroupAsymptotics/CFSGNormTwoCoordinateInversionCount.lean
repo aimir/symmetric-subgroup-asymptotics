@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFiniteSignedInversionCount
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateReflectionSigns
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylLatticeLinear
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFiniteSignedInversionCount
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateReflectionSigns
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylLatticeLinear
+
+@[expose] public section
 
 /-! The actual finite norm-two root permutation of a literal Weyl word
 has a strictly decreasing inversion count at every negative simple

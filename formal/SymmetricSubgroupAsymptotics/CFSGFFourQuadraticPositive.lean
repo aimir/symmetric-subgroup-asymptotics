@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOrthogonalRoots
-import SymmetricSubgroupAsymptotics.CFSGFFourSerreMatrices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOrthogonalRoots
+public import SymmetricSubgroupAsymptotics.CFSGFFourSerreMatrices
+
+@[expose] public section
 
 /-! Actual quadratic coefficients for folded F4 positive roots.
 For each orthogonal pair the coefficient is d_i+d_j+E_i E_j;

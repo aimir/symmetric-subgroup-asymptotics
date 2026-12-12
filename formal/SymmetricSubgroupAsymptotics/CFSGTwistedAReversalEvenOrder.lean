@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveCover
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedRadicalKernel
-import SymmetricSubgroupAsymptotics.CFSGInvolutionOrder
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveCover
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedRadicalKernel
+public import SymmetricSubgroupAsymptotics.CFSGInvolutionOrder
+
+@[expose] public section
 
 /-! Actual signed reversal gives parity in EVERY original twisted-A tag.
 In rank>=3, its square is scalar and the proved full-centre cover kills
@@ -9,6 +13,7 @@ Rank2 uses its proved actual inverse identity and projective flag escape.
 No named-unitary recognition, known order, finite/simple/hn premise or
 new central-kernel assumption occurs. The rank2 small guard is retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -30,7 +35,7 @@ theorem signedReversal_square_scalar (K : Type*) [Field K] (r : ℕ) :
     simp only [neg_one_mul,neg_neg,one_pow]
   have h := congrArg (fun M : Mat K r => ((-1 : K)^r) • M)
     (signedReversalUnit_orthogonal K r)
-  dsimp only at h
+  dsimp -failIfUnchanged only at h
   rw [signedReversalUnit_transpose,smul_mul_assoc,smul_smul,he,one_smul] at h
   exact h
 
@@ -46,7 +51,7 @@ theorem signedReversal_not_scalar (K : Type*) [Field K] (r : ℕ) (hr : 1≤r) :
   have hz : (1 : K)=0 := by
     simpa only [signedReversalUnit_apply,Fin.rev_zero,if_true,signWeight,
       Fin.val_zero,pow_zero,Matrix.smul_apply,Matrix.one_apply,
-      if_neg (Ne.symm hlast),smul_zero] using h
+      if_neg (Ne.symm hlast),smul_zero] using! h
   exact one_ne_zero hz
 
 def shiftedWitness (q : CFSG.PrimePower) (s : ℕ) : CFSG.Models.TwistedA (s+3) q :=

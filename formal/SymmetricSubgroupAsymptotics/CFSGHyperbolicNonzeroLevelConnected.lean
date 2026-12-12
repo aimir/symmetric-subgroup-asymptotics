@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTwoFunctionalPrescription
-import SymmetricSubgroupAsymptotics.CFSGParabolicQuadricCount
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Logic.Relation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwoFunctionalPrescription
+public import SymmetricSubgroupAsymptotics.CFSGParabolicQuadricCount
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Logic.Relation
+
+@[expose] public section
 
 /-! Every nonzero level of a split hyperbolic quadratic form is
 connected by steps whose differences are singular. Independent positive
@@ -9,6 +13,7 @@ projections give a two-step path by two linear prescriptions. Proportional
 projections are joined through a third positive direction. Characteristic
 two and the binary field are included. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHyperbolicNonzeroLevelConnected
@@ -21,7 +26,7 @@ theorem dotDual_ne_zero {x : I → K} (hx : x ≠ 0) : dotDual x ≠ 0 := by
   funext i
   have hv := LinearMap.congr_fun he (Pi.single i 1)
   change dotProduct x (Pi.single i 1) = 0 at hv
-  simpa only [dotProduct_single, mul_one] using hv
+  simpa only [dotProduct_single, mul_one] using! hv
 
 theorem dotDual_not_smul {x u : I → K} (hu : u ∉ Submodule.span K {x}) :
     ∀ c : K, dotDual u ≠ c • dotDual x := by
@@ -32,7 +37,7 @@ theorem dotDual_not_smul {x u : I → K} (hu : u ∉ Submodule.span K {x}) :
   funext i
   have hv := LinearMap.congr_fun he (Pi.single i 1)
   change dotProduct u (Pi.single i 1) = c * dotProduct x (Pi.single i 1) at hv
-  simpa only [dotProduct_single, mul_one, Pi.smul_apply, smul_eq_mul] using hv.symm
+  simpa only [dotProduct_single, mul_one, Pi.smul_apply, smul_eq_mul] using! hv.symm
 
 def norm (h : (I → K) × (I → K)) : K := dotProduct h.1 h.2
 
@@ -68,7 +73,7 @@ theorem not_mem_span_reverse {x z : I → K} (hx : x ≠ 0)
   obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp hm
   have ha0 : a ≠ 0 := by
     intro h
-    exact hx (by simpa only [h, zero_smul] using ha.symm)
+    exact hx (by simpa only [h, zero_smul] using! ha.symm)
   apply hz
   apply Submodule.mem_span_singleton.mpr
   refine ⟨a⁻¹, ?_⟩
@@ -87,10 +92,10 @@ theorem exists_direction_outside (hI : 2 ≤ Fintype.card I) (x : I → K) (hx :
   obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp hm
   have hv := congrFun ha i
   change a * x i = (Pi.single j (1 : K) : I → K) i at hv
-  have hai : a * x i = 0 := by simpa [Pi.single_apply, hj, Ne.symm hj] using hv
+  have hai : a * x i = 0 := by simpa [Pi.single_apply, hj, Ne.symm hj] using! hv
   have ha0 : a = 0 := (mul_eq_zero.mp hai).resolve_right hi
   have he := congrFun ha j
-  have hbad : (0 : K) = 1 := by simpa only [ha0, zero_smul, Pi.zero_apply, Pi.single_eq_same] using he
+  have hbad : (0 : K) = 1 := by simpa only [ha0, zero_smul, Pi.zero_apply, Pi.single_eq_same] using! he
   exact zero_ne_one hbad
 
 theorem connected (hI : 2 ≤ Fintype.card I) (c : K) (hc : c ≠ 0)
@@ -118,7 +123,7 @@ theorem connected (hI : 2 ≤ Fintype.card I) (c : K) (hc : c ≠ 0)
       obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp hux'
       have ha0 : a ≠ 0 := by
         intro hzero
-        exact hu (by simpa only [hzero, zero_smul] using ha.symm)
+        exact hu (by simpa only [hzero, zero_smul] using! ha.symm)
       apply hxz
       have hv := (Submodule.span K {z.1}).smul_mem a⁻¹ hm
       rw [← ha, smul_smul, inv_mul_cancel₀ ha0, one_smul] at hv

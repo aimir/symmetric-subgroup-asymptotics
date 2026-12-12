@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedCentralParameters
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedScalarPairing
-import SymmetricSubgroupAsymptotics.CFSGTrialityMiddleFixedTensorCardinality
-import SymmetricSubgroupAsymptotics.CentralExtensionScalarPairingIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedCentralParameters
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedScalarPairing
+public import SymmetricSubgroupAsymptotics.CFSGTrialityMiddleFixedTensorCardinality
+public import SymmetricSubgroupAsymptotics.CentralExtensionScalarPairingIndex
+
+@[expose] public section
 
 /-! The literal fixed middle radical satisfies the central-extension data
 with its actual highest-root homomorphism and its actual commutator.
 This packages proved identities rather than a recognition assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.RegularKernelHomBound
-import SymmetricSubgroupAsymptotics.FusionEpimorphismLifts
-import SymmetricSubgroupAsymptotics.OriginalKernelArbitraryNormalQuotient
-import SymmetricSubgroupAsymptotics.C1OwnerAggregate
+module
+
+public import SymmetricSubgroupAsymptotics.RegularKernelHomBound
+public import SymmetricSubgroupAsymptotics.FusionEpimorphismLifts
+public import SymmetricSubgroupAsymptotics.OriginalKernelArbitraryNormalQuotient
+public import SymmetricSubgroupAsymptotics.C1OwnerAggregate
+
+@[expose] public section
 
 /-!
 # Fixed-source original-normal sums for regular kernel sections
@@ -18,6 +22,7 @@ In particular it does not prove the missing A4 or degree-nine top estimates.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -76,6 +81,7 @@ theorem regularTopCharacterMass_le_of_rank (r : ℕ)
 end Extension
 
 section OriginalNormal
+attribute [local instance] Fintype.ofFinite
 
 variable {G B : Type} [Group G] [Group B] [Finite G]
 variable (π : G →* B) (M : Rep (ZMod p) B) [Finite M]
@@ -188,6 +194,9 @@ theorem c1EarlierPhysical_regular_owner_bound
     (fun N β => P (fusionFullGoursatEncode N J β).1) C
     (((b : ℝ) + 1) * (2 : ℝ) ^ (c1EarlierExponent r * b))
     (fun N => by simpa only [mul_assoc] using hmass J N)
+  have hf : Fintype.ofFinite (Subgroup U) =
+      (inferInstance : Fintype (Subgroup U)) := Subsingleton.elim _ _
+  rw [hf] at h
   simpa only [fusionSurvivingEpiCount, mul_assoc] using h
 
 /-- A source-restricted version for owners whose numerical top estimate
@@ -228,6 +237,9 @@ theorem c1EarlierPhysical_regular_owner_bound_of_source
       (fun N β => P (fusionFullGoursatEncode N J β).1) C
       (((b : ℝ) + 1) * (2 : ℝ) ^ (c1EarlierExponent r * b))
       (fun N => by simpa only [mul_assoc] using hmass J hJ N)
+    have hf : Fintype.ofFinite (Subgroup U) =
+        (inferInstance : Fintype (Subgroup U)) := Subsingleton.elim _ _
+    rw [hf] at h
     simpa only [fusionSurvivingEpiCount, mul_assoc] using h
   · have hz (N : {N : Subgroup U // N.Normal}) :
         fusionSurvivingEpiCount U P N J = 0 := by

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedBorelCardinality
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalEnvelopeFactors
-import SymmetricSubgroupAsymptotics.CFSGOpposedSubgroupPeeling
-import SymmetricSubgroupAsymptotics.CFSGUniqueBruhatDiagonalNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedBorelCardinality
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalEnvelopeFactors
+public import SymmetricSubgroupAsymptotics.CFSGOpposedSubgroupPeeling
+public import SymmetricSubgroupAsymptotics.CFSGUniqueBruhatDiagonalNormalizer
+
+@[expose] public section
 
 /-! The actual fixed Bruhat cover retains its inversion constraint,
 and its U-D-word-inversion coordinates are injective. The two assertions
 are transported from the same original Model, not from a word-action census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

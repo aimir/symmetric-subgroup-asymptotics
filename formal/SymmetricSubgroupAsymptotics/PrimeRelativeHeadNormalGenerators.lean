@@ -5,6 +5,7 @@ original relative character head. The mapped character kernel is normal
 in the full original group, which is essential for this direction. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -23,7 +24,8 @@ theorem primeRelativeHead_le_normal_generating_tuple {t : ℕ}
     map_add' := fun _ _ => rfl
     map_smul' := fun _ _ => rfl }
   have hev : Function.Injective ev := by
-    apply LinearMap.ker_eq_bot.mp
+    apply (LinearMap.ker_eq_bot (R := ZMod p) (R₂ := ZMod p)
+      (M := primeRelativeCharacters p N) (M₂ := Fin t → ZMod p) (f := ev)).mp
     apply le_antisymm _ bot_le
     intro χ hχ
     have hz : ev χ = 0 := hχ
@@ -39,7 +41,7 @@ theorem primeRelativeHead_le_normal_generating_tuple {t : ℕ}
     exact (coe_mem_primeRelativeCharacterKernel_iff p N χ a).mp (hN a.2)
   have h := ev.finrank_le_finrank_of_injective hev
   simpa only [Module.finrank_pi, Module.finrank_self, Finset.sum_const,
-    Finset.card_univ, Fintype.card_fin, Nat.nsmul_eq_mul, mul_one] using h
+    Finset.card_univ, Fintype.card_fin, Nat.nsmul_eq_mul, mul_one] using! h
 
 end SymmetricSubgroupAsymptotics
 

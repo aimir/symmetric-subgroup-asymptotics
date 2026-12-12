@@ -19,6 +19,8 @@ import Mathlib.Tactic.Ring
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 
 /-!
 The analytic part of the sharp subgroup-interval bound.  In particular, the
@@ -76,7 +78,7 @@ private lemma eulerCorrection_nonneg {p : ℝ} (hp : 2 ≤ p) (n : ℕ) :
     calc
       p⁻¹ ^ (n + 1) ≤ p⁻¹ ^ 1 :=
         pow_le_pow_of_le_one hq0 (hq_half.trans (by norm_num)) (by omega)
-      _ ≤ (2 : ℝ)⁻¹ := by simpa using hq_half
+      _ ≤ (2 : ℝ)⁻¹ := by simpa using! hq_half
   exact div_nonneg ht0 (by linarith)
 
 private lemma eulerCorrection_le {p : ℝ} (hp : 2 ≤ p) (n : ℕ) :
@@ -89,7 +91,7 @@ private lemma eulerCorrection_le {p : ℝ} (hp : 2 ≤ p) (n : ℕ) :
     calc
       p⁻¹ ^ (n + 1) ≤ p⁻¹ ^ 1 :=
         pow_le_pow_of_le_one hq0 (hq_half.trans (by norm_num)) (by omega)
-      _ ≤ (2 : ℝ)⁻¹ := by simpa using hq_half
+      _ ≤ (2 : ℝ)⁻¹ := by simpa using! hq_half
   rw [eulerCorrection, div_le_iff₀ (by linarith : 0 < 1 - p⁻¹ ^ (n + 1))]
   nlinarith [mul_nonneg ht0 (sub_nonneg.mpr (by linarith : 2 * p⁻¹ ^ (n + 1) ≤ 1))]
 
@@ -99,7 +101,7 @@ lemma summable_eulerCorrection {p : ℝ} (hp : 2 ≤ p) :
   have hq0 : 0 ≤ p⁻¹ := (inv_pos.mpr hp0).le
   have hq1 : p⁻¹ < 1 := inv_lt_one_of_one_lt₀ (by linarith)
   have hgeom : Summable (fun n : ℕ ↦ p⁻¹ ^ (n + 1)) := by
-    simpa using (summable_nat_add_iff 1).mpr (summable_geometric_of_lt_one hq0 hq1)
+    simpa using! (summable_nat_add_iff 1).mpr (summable_geometric_of_lt_one hq0 hq1)
   exact (hgeom.mul_left 2).of_nonneg_of_le
     (fun n ↦ eulerCorrection_nonneg hp n) (fun n ↦ eulerCorrection_le hp n)
 
@@ -110,7 +112,7 @@ lemma multipliable_euler_factors {p : ℝ} (hp : 2 ≤ p) :
     abs_of_nonneg (eulerCorrection_nonneg hp n)
   have hm : Multipliable (fun n : ℕ ↦ 1 + eulerCorrection p n) :=
     multipliable_one_add_of_summable (by
-      simpa only [Real.norm_eq_abs, habs] using hs)
+      simpa only [Real.norm_eq_abs, habs] using! hs)
   refine hm.congr ?_
   intro n
   symm
@@ -156,7 +158,7 @@ lemma eulerC_pos {p : ℝ} (hp : 2 ≤ p) : 0 < eulerC p := by
   have hle := hmono.ge_of_tendsto hlim 1
   have hzero : (1 : ℝ) < ∏ n ∈ Finset.range 1,
       (1 - p⁻¹ ^ (n + 1))⁻¹ := by
-    simpa using (euler_partial_strictMono hp (Nat.zero_lt_one))
+    simpa using! (euler_partial_strictMono hp (Nat.zero_lt_one))
   linarith
 
 /-- Every finite inverse Euler factor is strictly below the infinite product. -/
@@ -175,7 +177,7 @@ lemma summable_int_gaussian {A : ℝ} (hA : 0 < A) :
     Summable (fun z : ℤ ↦ Real.exp (-A * (z : ℝ) ^ 2)) := by
   have hT : 0 < A / Real.pi := div_pos hA Real.pi_pos
   have h := summable_pow_mul_jacobiTheta₂_term_bound 0 hT 0
-  simpa only [pow_zero, Int.cast_one, one_mul, mul_zero, sub_zero] using h.congr
+  simpa only [pow_zero, Int.cast_one, one_mul, mul_zero, sub_zero] using! h.congr
     (fun z ↦ by
       congr 1
       field_simp [Real.pi_ne_zero]
@@ -213,7 +215,7 @@ lemma shiftedTheta_summable {p x : ℝ} (hp : 1 < p) :
 lemma gaussianTheta_pos {p : ℝ} (hp : 1 < p) : 0 < gaussianTheta p := by
   unfold gaussianTheta
   apply (gaussianTheta_summable hp).tsum_pos (fun z ↦ (Real.exp_pos _).le) 0
-  simpa using Real.exp_pos (0 : ℝ)
+  simpa using! Real.exp_pos (0 : ℝ)
 
 lemma sharpConstant_pos {p : ℝ} (hp2 : 2 ≤ p) : 0 < sharpConstant p := by
   exact mul_pos (eulerC_pos hp2) (gaussianTheta_pos (by linarith))
@@ -229,7 +231,7 @@ private lemma shifted_gaussian_fourier {A : ℝ} (hA : 0 < A) (x : ℝ) :
   let b : ℝ := a * x
   have ha : 0 < a := div_pos hA Real.pi_pos
   have hP := Complex.tsum_exp_neg_quadratic
-    (a := (a : ℂ)) (by simpa using ha) (b : ℂ)
+    (a := (a : ℂ)) (by simpa using! ha) (b : ℂ)
   let c : ℂ := Complex.exp (-(A : ℂ) * (x : ℂ) ^ 2)
   have hleft :
       (∑' z : ℤ, Complex.exp (-(A : ℂ) * ((z : ℂ) - (x : ℂ)) ^ 2)) =
@@ -275,7 +277,7 @@ private lemma shifted_gaussian_fourier {A : ℝ} (hA : 0 < A) (x : ℝ) :
     rw [hleft, hP, hright]
   have hprimalR : Summable (fun z : ℤ ↦
       Real.exp (-A * ((z : ℝ) - x) ^ 2)) := by
-    simpa only [Real.log_exp] using shiftedTheta_summable
+    simpa only [Real.log_exp] using! shiftedTheta_summable
       (p := Real.exp A) (x := x) (Real.one_lt_exp_iff.mpr hA)
   have hprimalTerm (z : ℤ) :
       Complex.exp (-(A : ℂ) * ((z : ℂ) - (x : ℂ)) ^ 2) =
@@ -322,7 +324,7 @@ private lemma shifted_gaussian_fourier {A : ℝ} (hA : 0 < A) (x : ℝ) :
   have hre := congrArg Complex.re hcomplex
   rw [Complex.re_tsum hprimalC, Complex.mul_re, Complex.re_tsum hdual] at hre
   simpa only [hprimalTerm, Complex.ofReal_re, Complex.ofReal_im, hdualRe,
-    zero_mul, sub_zero, a] using hre
+    zero_mul, sub_zero, a] using! hre
 
 /-- The translated theta series is maximized at an integral translate. -/
 lemma shiftedTheta_le {p x : ℝ} (hp : 1 < p) :
@@ -331,7 +333,7 @@ lemma shiftedTheta_le {p x : ℝ} (hp : 1 < p) :
   have hzero : (∑' z : ℤ, Real.exp (-Real.log p * (z : ℝ) ^ 2)) =
       1 / (Real.log p / Real.pi) ^ (1 / 2 : ℝ) *
         ∑' k : ℤ, Real.exp (-(Real.pi ^ 2 / Real.log p) * (k : ℝ) ^ 2) := by
-    simpa using shifted_gaussian_fourier hA 0
+    simpa using! shifted_gaussian_fourier hA 0
   rw [shiftedTheta, gaussianTheta, shifted_gaussian_fourier hA x, hzero]
   have hweight : Summable (fun k : ℤ ↦
       Real.exp (-(Real.pi ^ 2 / Real.log p) * (k : ℝ) ^ 2)) :=
@@ -341,19 +343,19 @@ lemma shiftedTheta_le {p x : ℝ} (hp : 1 < p) :
         Real.cos (2 * Real.pi * (k : ℝ) * x)) := by
     exact hweight.of_norm_bounded (fun k ↦ by
       rw [norm_mul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
-      simpa using mul_le_of_le_one_right (Real.exp_nonneg _)
+      simpa using! mul_le_of_le_one_right (Real.exp_nonneg _)
         (Real.abs_cos_le_one (2 * Real.pi * (k : ℝ) * x)))
   have hpoint : ∀ k : ℤ,
       Real.exp (-(Real.pi ^ 2 / Real.log p) * (k : ℝ) ^ 2) *
           Real.cos (2 * Real.pi * (k : ℝ) * x) ≤
         Real.exp (-(Real.pi ^ 2 / Real.log p) * (k : ℝ) ^ 2) := by
     intro k
-    simpa only [mul_one] using mul_le_mul_of_nonneg_left
+    simpa only [mul_one] using! mul_le_mul_of_nonneg_left
       (Real.cos_le_one (2 * Real.pi * (k : ℝ) * x))
       (Real.exp_nonneg ((-(Real.pi ^ 2 / Real.log p)) * (k : ℝ) ^ 2))
   have hsum := hcos.tsum_le_tsum hpoint hweight
   have hpref : 0 ≤ 1 / (Real.log p / Real.pi) ^ (1 / 2 : ℝ) := by positivity
-  simpa using mul_le_mul_of_nonneg_left hsum hpref
+  simpa using! mul_le_mul_of_nonneg_left hsum hpref
 
 private lemma cos_two_pi_lt_one_of_not_integer {x : ℝ}
     (hx : ¬ ∃ z : ℤ, (z : ℝ) = x) :
@@ -367,7 +369,7 @@ private lemma cos_two_pi_lt_one_of_not_integer {x : ℝ}
   apply mul_left_cancel₀ htwoPi
   calc
     2 * Real.pi * (z : ℝ) = (z : ℝ) * (2 * Real.pi) := by ring
-    _ = 2 * Real.pi * x := by simpa [mul_assoc] using hz
+    _ = 2 * Real.pi * x := by simpa [mul_assoc] using! hz
 
 lemma shiftedTheta_lt_of_not_integer {p x : ℝ} (hp : 1 < p)
     (hx : ¬ ∃ z : ℤ, (z : ℝ) = x) :
@@ -376,7 +378,7 @@ lemma shiftedTheta_lt_of_not_integer {p x : ℝ} (hp : 1 < p)
   have hzero : (∑' z : ℤ, Real.exp (-Real.log p * (z : ℝ) ^ 2)) =
       1 / (Real.log p / Real.pi) ^ (1 / 2 : ℝ) *
         ∑' k : ℤ, Real.exp (-(Real.pi ^ 2 / Real.log p) * (k : ℝ) ^ 2) := by
-    simpa using shifted_gaussian_fourier hA 0
+    simpa using! shifted_gaussian_fourier hA 0
   rw [shiftedTheta, gaussianTheta, shifted_gaussian_fourier hA x, hzero]
   let w : ℤ → ℝ := fun k ↦
     Real.exp (-(Real.pi ^ 2 / Real.log p) * (k : ℝ) ^ 2)
@@ -385,23 +387,23 @@ lemma shiftedTheta_lt_of_not_integer {p x : ℝ} (hp : 1 < p)
       w k * Real.cos (2 * Real.pi * (k : ℝ) * x)) := by
     exact hw.of_norm_bounded (fun k ↦ by
       rw [norm_mul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
-      simpa [w] using mul_le_of_le_one_right (Real.exp_nonneg _)
+      simpa [w] using! mul_le_of_le_one_right (Real.exp_nonneg _)
         (Real.abs_cos_le_one (2 * Real.pi * (k : ℝ) * x)))
   have hpoint : ∀ k : ℤ,
       w k * Real.cos (2 * Real.pi * (k : ℝ) * x) ≤ w k := fun k ↦
     by
       dsimp only [w]
-      simpa only [mul_one] using mul_le_mul_of_nonneg_left
+      simpa only [mul_one] using! mul_le_mul_of_nonneg_left
         (Real.cos_le_one (2 * Real.pi * (k : ℝ) * x))
         (Real.exp_nonneg ((-(Real.pi ^ 2 / Real.log p)) * (k : ℝ) ^ 2))
   have hstrict : w 1 * Real.cos (2 * Real.pi * ((1 : ℤ) : ℝ) * x) < w 1 := by
     have hc := cos_two_pi_lt_one_of_not_integer hx
     have := mul_lt_mul_of_pos_left hc (Real.exp_pos
       (-(Real.pi ^ 2 / Real.log p) * ((1 : ℤ) : ℝ) ^ 2))
-    simpa [w, mul_assoc] using this
+    simpa [w, mul_assoc] using! this
   have hsum := hwcos.tsum_lt_tsum hpoint hstrict hw
   have hpref : 0 < 1 / (Real.log p / Real.pi) ^ (1 / 2 : ℝ) := by positivity
-  simpa [w] using mul_lt_mul_of_pos_left hsum hpref
+  simpa [w] using! mul_lt_mul_of_pos_left hsum hpref
 
 lemma shiftedTheta_eq_of_integer {p x : ℝ} (hp : 1 < p)
     (hx : ∃ z : ℤ, (z : ℝ) = x) :
@@ -411,7 +413,7 @@ lemma shiftedTheta_eq_of_integer {p x : ℝ} (hp : 1 < p)
   have hzero : (∑' y : ℤ, Real.exp (-Real.log p * (y : ℝ) ^ 2)) =
       1 / (Real.log p / Real.pi) ^ (1 / 2 : ℝ) *
         ∑' k : ℤ, Real.exp (-(Real.pi ^ 2 / Real.log p) * (k : ℝ) ^ 2) := by
-    simpa using shifted_gaussian_fourier hA 0
+    simpa using! shifted_gaussian_fourier hA 0
   rw [shiftedTheta, gaussianTheta, shifted_gaussian_fourier hA (z : ℝ), hzero]
   apply congrArg (fun t : ℝ ↦
     1 / (Real.log p / Real.pi) ^ (1 / 2 : ℝ) * t)
@@ -481,7 +483,7 @@ lemma finiteThetaSum_lt {p L : ℝ} (hp : 2 ≤ p) (hL : 0 ≤ L) :
     rw [hs]
     exact hg.sum_le_tsum s (fun z hz ↦ (Real.exp_pos _).le)
   have htheta : (∑' z : ℤ, g z) ≤ gaussianTheta p := by
-    simpa [g, center, shiftedTheta] using shiftedTheta_le (p := p) (x := center) hp1
+    simpa [g, center, shiftedTheta] using! shiftedTheta_le (p := p) (x := center) hp1
   calc
     finiteThetaSum p L
         < eulerC p * ∑ r ∈ Finset.range N,

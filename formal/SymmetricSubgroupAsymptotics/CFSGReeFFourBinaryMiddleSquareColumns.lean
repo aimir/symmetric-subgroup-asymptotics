@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourDerivedPositiveFourProbes
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedPrefixMatrices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourDerivedPositiveFourProbes
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedPrefixMatrices
+
+@[expose] public section
 
 /-! Only selected rows/columns of the already checked middle matrix
 squared. These bind the literal actual y² probe and allow reuse of the
 proved columns e2 and e4. There is no full table or recognition premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryMiddleSquareColumns
@@ -50,23 +55,23 @@ private theorem selected_row_apply (A : Mat) (i : Fin 26) (S : Finset (Fin 26))
 
 theorem middle_square_apply_one (v : Fin 26 → ZMod 2) :
     (middleSquareMatrix.mulVec v) 1=v 1+v 12 := by
-  simpa [add_assoc] using selected_row_apply middleSquareMatrix 1 {1,12} row_one v
+  simpa [add_assoc] using! selected_row_apply middleSquareMatrix 1 {1,12} row_one v
 
 theorem middle_square_apply_five (v : Fin 26 → ZMod 2) :
     (middleSquareMatrix.mulVec v) 5=v 3+v 5 := by
-  simpa [add_assoc] using selected_row_apply middleSquareMatrix 5 {3,5} row_five v
+  simpa [add_assoc] using! selected_row_apply middleSquareMatrix 5 {3,5} row_five v
 
 theorem middle_square_apply_six (v : Fin 26 → ZMod 2) :
     (middleSquareMatrix.mulVec v) 6=v 3+v 4+v 6 := by
-  simpa [add_assoc] using selected_row_apply middleSquareMatrix 6 {3,4,6} row_six v
+  simpa [add_assoc] using! selected_row_apply middleSquareMatrix 6 {3,4,6} row_six v
 
 theorem middle_square_apply_nine (v : Fin 26 → ZMod 2) :
     (middleSquareMatrix.mulVec v) 9=v 7+v 9 := by
-  simpa [add_assoc] using selected_row_apply middleSquareMatrix 9 {7,9} row_nine v
+  simpa [add_assoc] using! selected_row_apply middleSquareMatrix 9 {7,9} row_nine v
 
 theorem middle_square_apply_twentyThree (v : Fin 26 → ZMod 2) :
     (middleSquareMatrix.mulVec v) 23=v 21+v 23 := by
-  simpa [add_assoc] using selected_row_apply middleSquareMatrix 23 {21,23} row_twentyThree v
+  simpa [add_assoc] using! selected_row_apply middleSquareMatrix 23 {21,23} row_twentyThree v
 
 private theorem column_two : ∀i : Fin 26,
     middleSquareMatrix i 2=if i=2 then 1 else 0 := by
@@ -80,12 +85,12 @@ theorem middle_square_fix_two :
     middleSquareMatrix.mulVec (Pi.single 2 1)=Pi.single 2 1 := by
   funext i
   simpa only [Matrix.mulVec_single_one,Matrix.col_apply,Pi.single_apply,eq_comm]
-    using column_two i
+    using! column_two i
 
 theorem middle_square_apply_four :
     middleSquareMatrix.mulVec (Pi.single 4 1)=Pi.single 4 1+Pi.single 6 1 := by
   funext i
   simpa only [Matrix.mulVec_single_one,Matrix.col_apply,Pi.add_apply,Pi.single_apply,eq_comm]
-    using column_four i
+    using! column_four i
 
 end SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryMiddleSquareColumns

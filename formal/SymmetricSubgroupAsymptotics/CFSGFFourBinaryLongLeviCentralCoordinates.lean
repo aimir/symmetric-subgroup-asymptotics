@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryCentralCoordinateWords
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryLongLeviCentralPair
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryCentralCoordinateWords
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryLongLeviCentralPair
+
+@[expose] public section
 
 /-! A first actual Levi covariance identity on the literal seven central
 coordinates. The quadratic correction is obtained from the checked root
 word calculation, with no proposed module action used as a premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -37,7 +42,7 @@ theorem long_positive_central_first (K : Type) [Field K] [CharP K 2] (a t : K) :
         (a*t^2,(Pi.single (2 : Fin 3) t,Pi.single (2 : Fin 3) (a*t)))) := by
   rw [central_first_word,central_parts,central_first_word,central_second_word,
     central_scalar_word]
-  simpa [pairPick,partner,mul_assoc] using
+  simpa [pairPick,partner,mul_assoc] using!
     CFSGFFourBinaryLongLeviCentralPair.long_positive_conjugate_pair K a t
 
 end SymmetricSubgroupAsymptotics.CFSGFFourBinaryLongLeviCentralCoordinates

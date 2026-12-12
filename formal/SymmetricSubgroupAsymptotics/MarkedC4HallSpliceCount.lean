@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.MarkedC4CaseISplice
-import SymmetricSubgroupAsymptotics.MarkedC4HallCount
-import SymmetricSubgroupAsymptotics.AbelianProductGraphClassification
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4CaseISplice
+public import SymmetricSubgroupAsymptotics.MarkedC4HallCount
+public import SymmetricSubgroupAsymptotics.AbelianProductGraphClassification
+
+@[expose] public section
 
 /-!
 # Exact Hall fibres with literal cyclic-four coordinates
@@ -12,6 +16,7 @@ count and the proved columns of `A × C₄^r`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

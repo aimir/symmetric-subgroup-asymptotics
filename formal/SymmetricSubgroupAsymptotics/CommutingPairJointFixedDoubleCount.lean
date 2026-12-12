@@ -6,6 +6,7 @@ stabilizers. A transitive orbit contributes exactly |G| times the class
 count of one stabilizer. No character theory or orbit representatives
 are assumed; the statement applies to arbitrary finite group actions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.CommutingPairJointFixedDoubleCount
@@ -50,7 +51,7 @@ theorem joint_fixed_card_eq_of_pretransitive [IsPretransitive G X] (x₀ : X) :
       Nat.card G * Nat.card (ConjClasses (stabilizer G x₀)) := by
   letI : Fintype X := Fintype.ofFinite _
   have hsize : Nat.card X * Nat.card (stabilizer G x₀) = Nat.card G := by
-    simpa only [Nat.card_prod,orbit_eq_univ,Nat.card_univ] using
+    simpa only [Nat.card_prod,orbit_eq_univ,Nat.card_univ] using!
       Nat.card_congr (orbitProdStabilizerEquivGroup G x₀)
   rw [joint_fixed_card]
   calc

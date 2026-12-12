@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFiniteHermitianNondegenerateComplement
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFiniteHermitianNondegenerateComplement
+
+@[expose] public section
 
 /-! Nondegenerate Hermitian lines are isometric when every nonzero fixed
 scalar is a norm. The line maps and their scaling are constructed here;
 the norm-surjectivity input will be supplied by the actual quadratic
 finite-field extension. No Witt extension theorem is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -26,7 +31,7 @@ theorem norm_ne_zero (C : Submodule K (I → K)) (hd : Module.finrank K C = 1)
   change a • x.val = y at he
   rw [← he]
   have hh := hermitianPair_smul sigma H 1 a x.val x.val
-  simpa only [one_smul,map_one,one_mul,hn,mul_zero] using hh
+  simpa only [one_smul,map_one,one_mul,hn,mul_zero] using! hh
 
 theorem exists_isometry (C D : Submodule K (I → K))
     (hC : Module.finrank K C = 1) (hD : Module.finrank K D = 1)

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPairReciprocity
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedLocalFields
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPairReciprocity
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedLocalFields
+
+@[expose] public section
 
 /-! In every odd-dimensional signed unitary coordinate space, every separating mixed pencil has two distinct finite orthogonal
 mixed members. The actual signed-trace equation supplies them also at
 q=2; together with the point at infinity these are three fixed rays. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -15,7 +20,7 @@ theorem unitary_oddSpace_pair_reciprocal (q : CFSG.PrimePower) (r : ℕ) (hr : E
     (v w : Fin (r+1) → q.Extension 2) :
     unitaryNaturalPair q r v w = definingFieldAutomorphism q 2 (unitaryNaturalPair q r w v) := by
   have he : (-1 : q.Extension 2)^r = 1 := hr.neg_one_pow
-  simpa only [he, one_mul] using unitaryNaturalPair_signed_reciprocal q r v w
+  simpa only [he, one_mul] using! unitaryNaturalPair_signed_reciprocal q r v w
 
 private theorem pair_add_left (q : CFSG.PrimePower) (r : ℕ) (v w a : Fin (r+1) → q.Extension 2) :
     unitaryNaturalPair q r (v + w) a = unitaryNaturalPair q r v a + unitaryNaturalPair q r w a :=
@@ -71,9 +76,9 @@ theorem exists_unitary_two_mixed_pencil_parameters (q : CFSG.PrimePower) (r : �
   refine ⟨t, t', ?_, ?_, ?_⟩
   · intro he
     have hh := congrArg (fun a : q.Extension 2 => a * d) he
-    dsimp only at hh
+    dsimp -failIfUnchanged only at hh
     rw [htd, ht'd] at hh
-    have h01 : (0 : q.Extension 2) = 1 := add_left_cancel (by simpa only [add_zero] using hh)
+    have h01 : (0 : q.Extension 2) = 1 := add_left_cancel (by simpa only [add_zero] using! hh)
     exact zero_ne_one h01
   · rw [hformula, htd]
     change c + b - definingFieldAutomorphism q 2 b = 0

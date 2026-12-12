@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreRepresentation
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryGroup
-import SymmetricSubgroupAsymptotics.CFSGSerreSquareZeroMatrixOperators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreRepresentation
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryGroup
+public import SymmetricSubgroupAsymptotics.CFSGSerreSquareZeroMatrixOperators
+
+@[expose] public section
 
 /-! The original D rational representation installs the shared integral,
 divided-power and tensor-realization construction with proved fields. -/

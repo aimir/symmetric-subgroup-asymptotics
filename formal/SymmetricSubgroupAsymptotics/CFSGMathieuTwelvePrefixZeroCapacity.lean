@@ -6,6 +6,7 @@ claim required. Sparse selector data from primary receipt SHA409f72d0f8595c3a15a
 are untrusted until all finite kernel checks and semantic bridges pass.
 No resource cap is raised and no other first-prefix assertion is made. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwelvePrefixZeroCapacity
@@ -1043,7 +1044,7 @@ theorem acceptedElements_card_le_one : acceptedElements.card ≤ 1 := by
 theorem accepts_coordinates_eq (t : Tail) (h : Accepts (decode (code 0 t))) :
     coordinates t = (2,(2,(5,10))) := by
   have hw := accepts_coordinates_mem 0 failure whitelist batches t h
-  simpa only [whitelist,List.mem_cons,List.not_mem_nil,or_false] using hw
+  simpa only [whitelist,List.mem_cons,List.not_mem_nil,or_false] using! hw
 
 theorem fixed_first_image_mem (f : MulAut M12) (hf : f firstElement = firstElement)
     (c : Code) (hc : decode c = f secondElement) (hfirst : c.1.1 = 0) :

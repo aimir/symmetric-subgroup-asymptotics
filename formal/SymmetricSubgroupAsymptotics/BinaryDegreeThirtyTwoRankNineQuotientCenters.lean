@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairRankNineRankSixTopIntegralNormals
 source has center order at most256. Elementary and nonelementary actual
 tops are dispatched internally; no extra structural case is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace BinaryPairFrame

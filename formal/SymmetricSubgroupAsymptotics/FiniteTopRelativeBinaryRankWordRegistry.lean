@@ -12,6 +12,7 @@ the same semantic bound as the point-indexed finite-frame registry.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalOuterTorusCovariance
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalTorusScalarFaithful
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalOuterTorusCovariance
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalTorusScalarFaithful
+
+@[expose] public section
 
 /-! The two actual normalized positive fields coincide. The coupling
 comes from the proved original outer Weyl coset and its genuine torus
 reflection, rather than an assumed mixed-root or rank-one formula. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalCommonPositiveField

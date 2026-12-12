@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.C3PhysicalOwnerAlignedContinuation
+module
+
+public import SymmetricSubgroupAsymptotics.C3PhysicalOwnerAlignedContinuation
+
+@[expose] public section
 
 /-!
 # Intrinsic numerical owners on aligned high-C3 cells
@@ -11,6 +15,7 @@ the remaining local counting theorems attach.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

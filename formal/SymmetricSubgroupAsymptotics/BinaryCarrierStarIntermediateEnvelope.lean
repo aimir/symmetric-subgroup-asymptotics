@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierStarEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierStarEnvelope
+
+@[expose] public section
 
 /-! A scalar certificate for the remaining star intermediate row
 (3,5,3,1,4,1). It uses the actual joint-capacity support and checks all
@@ -6,6 +10,7 @@ import SymmetricSubgroupAsymptotics.BinaryCarrierStarEnvelope
 The physical mass is 8 and the color is 5 (zero indexed). No assertion
 about which original normal subgroups realize a displayed row is made. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierStarIntermediateEnvelope

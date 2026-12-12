@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveCenter
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDerivedLongLine
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveCenter
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDerivedLongLine
+
+@[expose] public section
 
 /-! Literal fixed-field parameters of the full intrinsic fixed-U centre.
 The actual highest-section parameterization is bijective; this does not

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2OriginalRelations
-import SymmetricSubgroupAsymptotics.CFSGSerreGeneratedInvariantSpan
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2OriginalRelations
+public import SymmetricSubgroupAsymptotics.CFSGSerreGeneratedInvariantSpan
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+
+@[expose] public section
 
 /-! The original rational A2 quotient is spanned by its literal eight
 Chevalley vectors. The proof uses defining source relations and Lie

@@ -6,6 +6,8 @@ original permutation. This is the full-permutation-module case of the
 checked large-section faithfulness theorem. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 attribute [local instance] Fintype.ofFinite

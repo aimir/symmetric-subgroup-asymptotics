@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.CFSGReeGTwoGoodSylowReduction
 Five published inputs, pinned CFSG and two explicit residual callbacks remain.
 The surviving ReeG2 payload asks only for its outer-order budget. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu

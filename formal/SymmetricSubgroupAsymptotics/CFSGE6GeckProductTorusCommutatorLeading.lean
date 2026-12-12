@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorusLeading
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorusLeading
+
+@[expose] public section
 
 /-! Positive commutators with the actual E6 torus have the expected
 leading coordinates. The calculation takes place in the same U subtype. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -41,7 +46,6 @@ theorem product_torus_commutator_leading (K : Type) [Field K] (x : Fin 6→Kˣ)
       (L w).toAdd=leadingCoordinates A hd hs hp ho K w.val := rfl
   have he : L (v*u⁻¹)=L v*(L u)⁻¹ := by rw [map_mul,map_inv]
   have hc := congrArg (fun z : Multiplicative (Fin 6→K)=>z.toAdd) he
-  dsimp only at hc
   simp only [_root_.toAdd_mul,_root_.toAdd_inv,hL] at hc
   have hi := congrArg (fun z : Fin 6→K=>z i) hc
   dsimp only [Pi.add_apply,Pi.neg_apply] at hi

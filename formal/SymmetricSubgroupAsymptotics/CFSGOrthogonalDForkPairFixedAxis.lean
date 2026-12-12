@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDForkPairAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDForkPairAction
+
+@[expose] public section
 
 /-! The actual positive terminal pair fixes its singular positive axis
 and preserves the dual coordinate. These are exact natural actions in
 every characteristic, independent of a fixed-group presentation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

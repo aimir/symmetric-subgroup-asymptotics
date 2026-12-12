@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDBasePoleCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPairTailIsometry
-import SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDBasePoleCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPairTailIsometry
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicCoordinates
+
+@[expose] public section
 
 /-! A literal anisotropic-plane linear map extends by the identity on
 all hyperbolic coordinates. Its action commutes with taking the SAME
 fixed tail, providing the exact residual map for frame induction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDNormPlaneLift
@@ -33,7 +38,7 @@ theorem quadratic (n : ℕ) (q : CFSG.PrimePower)
     (hT : ∀ a, normForm q (T a) = normForm q a) (v : fixedSpace n q) :
     fixedQuadraticForm n q (lift n q T v) = fixedQuadraticForm n q v := by
   have hN (a) : Algebra.norm (fixedField q) (T a) = Algebra.norm (fixedField q) a := by
-    simpa only [normForm_apply] using hT a
+    simpa only [normForm_apply] using! hT a
   have hQ (x : fixedSpace n q) := quadratic_parameters n q (linearParameters n q x)
   simp only [LinearEquiv.symm_apply_apply] at hQ
   rw [hQ, hQ, coordinates, hN]

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PGroupNormalSubgroupCount
-import SymmetricSubgroupAsymptotics.PrimeSubdirectNormalRank
+module
+
+public import SymmetricSubgroupAsymptotics.PGroupNormalSubgroupCount
+public import SymmetricSubgroupAsymptotics.PrimeSubdirectNormalRank
+
+@[expose] public section
 
 /-! Install the bounded-index normal-subgroup count with the actual
 finite maximum of ambient relative heads. The derived-normal endpoint
 uses the original containment M ≤ G', with no supplied numerical bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

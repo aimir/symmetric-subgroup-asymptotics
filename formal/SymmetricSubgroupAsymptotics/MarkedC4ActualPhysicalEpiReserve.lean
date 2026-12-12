@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualMarkedEpimorphismReserve
 literal fully projecting tail. The R/P regrouping and all transports are
 constructed, rather than supplied as a geometry/count callback. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualPhysicalEpiReserve

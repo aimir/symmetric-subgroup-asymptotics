@@ -90,7 +90,7 @@ theorem space_invariant
     (TernaryMonomialSemidirect.linearAction (blocks b) (scalars (H := H)) (h,1) v)) :
     Model b) = inr (h,1)*inl (Multiplicative.ofAdd v)*inr (h,1)⁻¹ at hi
   rw [hi]
-  simpa only [map_inv] using hc
+  simpa only [map_inv] using! hc
 
 theorem augmentationMap_kernel_membership (g : Model b) :
     g ∈ (augmentationMap b).ker ↔

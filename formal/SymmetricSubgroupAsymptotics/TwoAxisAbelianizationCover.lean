@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.DerivedGeneratorWords
 the original abelianization. Generator membership is an exact original
 quotient relation, not a numerical head premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.TwoAxisAbelianizationCover

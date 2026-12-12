@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointPairing
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointProjection
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleCentralExtensionData
-import SymmetricSubgroupAsymptotics.CFSGScalarPlanePairing
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointPairing
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointProjection
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleCentralExtensionData
+public import SymmetricSubgroupAsymptotics.CFSGScalarPlanePairing
+
+@[expose] public section
 
 /-! In characteristic three the entire endpoint kernel is the centre of
 this same actual fixed radical. Its other two middle coordinates are
 retained; the injected highest-root line is only one line in this centre. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointCentralKernel

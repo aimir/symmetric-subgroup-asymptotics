@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryExactPositiveNormalizer
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySylowNormalizerSolvable
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryExactPositiveNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySylowNormalizerSolvable
+
+@[expose] public section
 
 /-! The exact normalizer descends to the SAME actual derived positive
 subgroup and through the FULL central quotient defining Tits. The Sylow
 normalizer is lifted through the actual surjection, not through a lifted
 automorphism or a chosen model recognition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTitsPositiveSelfNormalizer
@@ -54,7 +59,7 @@ theorem titsPositiveSylow_normalizer_eq :
         (positiveSylow 0 : Subgroup D).map (derivedReeHom 0) := rfl
     have hx' : x∈Subgroup.normalizer
         ((positiveSylow 0 : Subgroup D).map (derivedReeHom 0) : Set CFSG.Models.Tits) := by
-      simpa only [hmap] using hx
+      simpa only [hmap] using! hx
     obtain ⟨y,hy,he⟩ := SylowActualNormalizerLift.exists_lift
       (derivedReeHom 0) (derivedReeHom_surjective 0) (positiveSylow 0) x hx'
     rw [positiveSylow_normalizer_eq] at hy

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGA2SingerDerivedRoot
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.GroupTheory.Subgroup.Center
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGA2SingerDerivedRoot
+public import Mathlib.GroupTheory.Commutator.Basic
+public import Mathlib.GroupTheory.Subgroup.Center
+
+@[expose] public section
 
 /-! Actual selected four-root words and opposition give derived elements
 in their generated subgroup, then in any actual source action image. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -52,7 +57,7 @@ theorem roots_mem_selected_commutator (root : Bool→Fin 2→G) (omega : G)
       ⟨root false 0,hpos,rfl⟩
     rw [Subgroup.map_commutator] at hh
     have hout := (Subgroup.commutator_mono hL hL) hh
-    simpa only [hc] using hout
+    simpa only [hc] using! hout
 
 theorem exists_original_derived_preimage {S : Type*} [Group S] (f : S→*G)
     (root : Bool→Fin 2→G) (omega : G)
@@ -70,7 +75,7 @@ theorem exists_original_derived_preimage {S : Type*} [Group S] (f : S→*G)
     exact hsource p.1 p.2
   have hh := roots_mem_selected_commutator root omega hsquare hthree hseven hopposition neg
   have hm := (Subgroup.commutator_mono hL hL) hh
-  rw [←map_commutator_eq S f] at hm
+  rw [←map_commutator_eq f] at hm
   rcases hm with ⟨x,hx,he⟩
   exact ⟨⟨x,hx⟩,he⟩
 

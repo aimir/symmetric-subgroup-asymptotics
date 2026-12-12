@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleSmallDegreeOuterMultiplicity
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleSmallDegreeOuterMultiplicity
+
+@[expose] public section
 
 /-! Actual degree geometry forces ONE socle factor below degree 25.
 The sufficient packet at that same factor's least index bounds its
 outer prime multiplicity by three. No ordinary generation claim is
 assumed, and the conclusion is also available for the smaller degrees. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleDegreeBelowTwentyFiveOuterMultiplicity
 open PrimitiveSocleRawStructure

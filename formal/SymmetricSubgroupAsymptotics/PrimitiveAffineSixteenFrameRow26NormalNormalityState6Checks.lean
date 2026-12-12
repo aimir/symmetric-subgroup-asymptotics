@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineSixteenFrameRow26NormalCore
 
 /-! Normality checks for state 6.  Generated from a selected certificate; Lean rechecks all words. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 noncomputable section
@@ -68,7 +69,7 @@ private theorem positiveWords_checked : ∀ (j : Fin 4) (k : Fin 8),
       (PrimitiveAffineSixteenFrameRow26NormalCore.topAmbient j)⁻¹)
   simpa only [PrimitiveAffineSixteenFrameRow26NormalCore.stateGenerators_eq_used, PrimitiveAffineSixteenFrameRow26NormalCore.topAmbient_eq_used,
     PrimitiveAffineSixteenFrameRow26NormalCore.sourceCode_encode_used, PrimitiveAffineSixteenFrameRow26NormalCore.sourceCode.encode_mul,
-    PrimitiveAffineSixteenFrameRow26NormalCore.sourceCode.encode_inv] using
+    PrimitiveAffineSixteenFrameRow26NormalCore.sourceCode.encode_inv] using!
       ((FiniteGeneratorWord.evalCodeOps_eq_evalCode PrimitiveAffineSixteenFrameRow26NormalCore.sourceCode
         (fun q ↦ PrimitiveAffineSixteenFrameRow26NormalCore.usedCode (PrimitiveAffineSixteenFrameRow26NormalCore.stateUsed 6 q))
         (positiveWords j k)).symm.trans (positive_code_checked j k))
@@ -84,7 +85,7 @@ private theorem negativeWords_checked : ∀ (j : Fin 4) (k : Fin 8),
       PrimitiveAffineSixteenFrameRow26NormalCore.topAmbient j)
   simpa only [PrimitiveAffineSixteenFrameRow26NormalCore.stateGenerators_eq_used, PrimitiveAffineSixteenFrameRow26NormalCore.topAmbient_eq_used,
     PrimitiveAffineSixteenFrameRow26NormalCore.sourceCode_encode_used, PrimitiveAffineSixteenFrameRow26NormalCore.sourceCode.encode_mul,
-    PrimitiveAffineSixteenFrameRow26NormalCore.sourceCode.encode_inv] using
+    PrimitiveAffineSixteenFrameRow26NormalCore.sourceCode.encode_inv] using!
       ((FiniteGeneratorWord.evalCodeOps_eq_evalCode PrimitiveAffineSixteenFrameRow26NormalCore.sourceCode
         (fun q ↦ PrimitiveAffineSixteenFrameRow26NormalCore.usedCode (PrimitiveAffineSixteenFrameRow26NormalCore.stateUsed 6 q))
         (negativeWords j k)).symm.trans (negative_code_checked j k))

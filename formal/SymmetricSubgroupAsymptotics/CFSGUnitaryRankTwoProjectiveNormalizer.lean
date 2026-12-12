@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoNaturalSylow
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoKernelCentral
-import SymmetricSubgroupAsymptotics.CFSGKernelFlagProductCard
-import SymmetricSubgroupAsymptotics.CFSGQuotientNormalizerIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoNaturalSylow
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoKernelCentral
+public import SymmetricSubgroupAsymptotics.CFSGKernelFlagProductCard
+public import SymmetricSubgroupAsymptotics.CFSGQuotientNormalizerIntersection
+
+@[expose] public section
 
 /-! Full natural upper normalizers map onto the full upper normalizers
 in the same original projective model. The actual central-kernel and
 Sylow separation hypotheses are proved, not supplied by recognition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -35,7 +40,7 @@ theorem rankTwoProjectiveUpper_injective (q : CFSG.PrimePower) (hq : 3 ≤ q.ord
   have hxone : x.val = 1 := by
     apply (MulAut.conj w).injective
     change w * x.val * w⁻¹ = w * 1 * w⁻¹
-    simpa only [mul_one, mul_inv_cancel] using hone
+    simpa only [mul_one, mul_inv_cancel] using! hone
   exact Subtype.ext hxone
 
 theorem rankTwo_projective_normalizer_map (q : CFSG.PrimePower) (hq : 3 ≤ q.order) :

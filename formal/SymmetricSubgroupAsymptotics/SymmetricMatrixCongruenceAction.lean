@@ -7,6 +7,7 @@ action. An upper-triangle projection is linear in every characteristic;
 it never divides by two. It will be used to reconstruct genuine
 prime-field functionals without assuming coefficient-field linearity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

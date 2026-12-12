@@ -6,6 +6,7 @@ The quotient action is constructed from the supplied actual automorphism
 homomorphism and its proved coordinate formula. Both index factors still
 come from the SAME subgroup; no field-linearity of its image is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHeisenbergSLTwoTransitiveActionIndex
@@ -92,7 +93,7 @@ theorem prime_mul_field_square_le_index [Finite K]
       ((sectionElement w).a,(sectionElement w).b)
     apply coordinates_eq_of_coordinateVector_eq
     rw [hφ,hA,hB]
-  simpa only [Nat.mul_one] using
+  simpa only [Nat.mul_one] using!
     CFSGHeisenbergTransitiveActionIndex.prime_mul_field_power_le_index φ p hzero ht
       (act_coordinates φ hφ) M hcentre
 

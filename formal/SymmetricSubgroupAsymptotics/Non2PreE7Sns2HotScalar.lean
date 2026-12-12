@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7Sns2ColdForward
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7Sns2ColdForward
+
+@[expose] public section
 
 /-!
 # The all-width SNS2 hot scalar
@@ -12,6 +16,7 @@ kept inside the exponent until the final aggregation.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -63,7 +68,7 @@ private theorem sns2_tilt_le_ambient {n w : ℕ} (hw : w ≤ n)
   unfold sns2RankTailTilt
   exact max_le (hlw.trans hw) (htilt.trans (Nat.sub_le _ _))
 
-private theorem sns2_hot_entry_le
+theorem sns2_hot_entry_le
     (hcoarse : FusionCoarseEstimate (fun n => (subgroupCount n : ℝ))) :
     ∃ K : ℝ, 0 < K ∧ ∀ᶠ n : ℕ in atTop, ∀ w,
       w ∈ Finset.Ico 5 (n + 1) → ∀ i : PreE7Sns2MenuIndex w,
@@ -143,13 +148,13 @@ private theorem sns2_hot_entry_le
         dsimp [M]
         rw [hqeq]
         push_cast
-        simpa only [l] using hsquare
+        simpa only [l] using! hsquare
       have hgap' :
           -((n : ℝ) ^ 2) / 16 + (b : ℝ) ^ 2 / 16 -
               (b : ℝ) ^ 2 / 40000 + (l : ℝ) * (51 / 200) * b +
               (l : ℝ) ^ 2 / 4 ≤ -((n : ℝ) ^ 2) / 40000 := by
         rw [hbn] at hgap
-        simpa only [l] using hgap
+        simpa only [l] using! hgap
       dsimp [epsilon] at heps ⊢
       nlinarith
     · have hregime' : rankTail51Tilt b < l := by omega
@@ -173,7 +178,7 @@ private theorem sns2_hot_entry_le
         dsimp [M]
         rw [hqeq]
         push_cast
-        simpa only [l] using hgap
+        simpa only [l] using! hgap
       rw [hqeq]
       dsimp [epsilon] at heps ⊢
       nlinarith
@@ -210,7 +215,7 @@ private theorem sns2_hot_entry_le
             (-(((sns2RankTailTilt (n - w) C.quotientRank : ℝ) -
                 C.quotientRank) * (51 / 200) * ((n - w : ℕ) : ℝ))) *
           (K * (2 : ℝ) ^ ((1 / 16 + epsilon) * (M : ℝ) ^ 2)) := by
-    simpa only [C, M, q, l, b] using
+    simpa only [C, M, q, l, b] using!
       (mul_le_mul_of_nonneg_left hcoarseBound (by positivity))
   have hsource :
       (preE7Sns2NormalizedCoefficient i (n - w) *
@@ -238,7 +243,7 @@ private theorem sns2_hot_entry_le
               (-(((sns2RankTailTilt (n - w) C.quotientRank : ℝ) -
                   C.quotientRank) * (51 / 200) * ((n - w : ℕ) : ℝ))) *
             (K * (2 : ℝ) ^ ((1 / 16 + epsilon) * (M : ℝ) ^ 2)))) := by
-      exact mul_le_mul_of_nonneg_left (by simpa [mul_assoc] using hsource)
+      exact mul_le_mul_of_nonneg_left (by simpa [mul_assoc] using! hsource)
         hpoint_nonneg
     _ ≤ ((eulerProduct⁻¹ * (((n + 1 : ℕ) : ℝ) ^ n) *
           (2 : ℝ) ^ (-((n : ℝ) ^ 2) / 16 +

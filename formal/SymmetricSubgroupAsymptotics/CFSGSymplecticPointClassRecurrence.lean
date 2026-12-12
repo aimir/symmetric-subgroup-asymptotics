@@ -7,6 +7,7 @@ transitivity premises of the two-orbit inertia theorem. Combined with
 the actual affine quotient, this proves a uniform point-stabilizer
 class recurrence over every finite field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

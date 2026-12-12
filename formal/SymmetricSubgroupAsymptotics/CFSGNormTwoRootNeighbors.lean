@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoRootStrings
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoRootStrings
+
+@[expose] public section
 
 /-! Exact root-neighbor existence in the same integer norm-two lattice.
 The short strings follow by constructing the actual sum/difference root,

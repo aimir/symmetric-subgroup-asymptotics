@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierWordClosure
-import SymmetricSubgroupAsymptotics.BinaryExceptionalCarriers
-import SymmetricSubgroupAsymptotics.BinaryExceptionalBlocks
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWordClosure
+public import SymmetricSubgroupAsymptotics.BinaryExceptionalCarriers
+public import SymmetricSubgroupAsymptotics.BinaryExceptionalBlocks
+
+@[expose] public section
 
 /-!
 # The three exceptional degree-eight carriers as original profile cells
@@ -12,6 +16,7 @@ by `BinaryCarrierWordClosure`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

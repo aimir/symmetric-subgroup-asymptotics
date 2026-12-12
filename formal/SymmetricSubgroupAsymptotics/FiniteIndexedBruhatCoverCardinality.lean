@@ -1,15 +1,20 @@
-import Mathlib.GroupTheory.Index
-import Mathlib.GroupTheory.Coset.Basic
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Tactic.Group
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import Mathlib.GroupTheory.Index
+public import Mathlib.GroupTheory.Coset.Basic
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Tactic.Group
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+
+@[expose] public section
 
 /-! An indexed four-factor cover with its actual residual subgroups.
 The right factor is charged by cosets of a subgroup whose conjugate
 can be absorbed into the left factor. Residual containment suffices;
 no exact intersection formula or unique Bruhat coordinates are required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.FiniteIndexedBruhatCoverCardinality
@@ -49,7 +54,7 @@ theorem card_le_of_indexed_cover
   have hb := Nat.card_le_card_of_surjective encode hs
   calc
     Nat.card G ≤ ∑ i, Nat.card U*Nat.card D*(R i).index := by
-      simpa only [Nat.card_sigma,Nat.card_prod,hQ,Nat.mul_assoc] using hb
+      simpa only [Nat.card_sigma,Nat.card_prod,hQ,Nat.mul_assoc] using! hb
     _ ≤ ∑ i, Nat.card U*Nat.card D*c i :=
       Finset.sum_le_sum fun i _ => Nat.mul_le_mul_left _ (hindex i)
     _ = Nat.card U*Nat.card D*∑ i, c i := (Finset.mul_sum _ _ _).symm

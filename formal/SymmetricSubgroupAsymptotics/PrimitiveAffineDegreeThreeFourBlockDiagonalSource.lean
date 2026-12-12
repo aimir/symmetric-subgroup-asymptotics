@@ -18,6 +18,7 @@ abelian-Yoneda tower on each normal axis.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -59,7 +60,7 @@ noncomputable def degreeThreeFourBlockDiagonalQuotientEnvelope
   coefficient_nonneg := fun _ ↦ Nat.cast_nonneg _
   bound := by
     intro b J
-    simpa only [zero_mul, Real.rpow_zero, mul_one] using
+    simpa only [zero_mul, Real.rpow_zero, mul_one] using!
       (M.toComparator.complete_bound J)
 
 /-- The diagonal central-product coefficient and the literal ternary
@@ -84,7 +85,7 @@ theorem degreeThreeFourBlock_diagonalCoefficient_menu
   let H := translationLayerJointCapacity block P hTraceyHalf hTraceyLog
     hTraceyRefined hTraceyPerm
   have hw : w = 12 := by
-    simpa only [hr, hs] using width_eq block
+    simpa only [hr, hs] using! width_eq block
   have hH := degreeThreeFourBlock_translationCoefficient_le_two_rpow
     block P hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm hr hs
   have hMnat : M.coefficient ≤ 2 ^ 72 := M.coefficient_le horder
@@ -129,10 +130,10 @@ noncomputable def degreeThreeFourBlock_diagonalExceptionalSource
   let Q := degreeThreeFourBlockDiagonalQuotientEnvelope block P M
   let T := translationLayerEnvelopeOver block P H Q
   have hw : w = 12 := by
-    simpa only [hr, hs] using width_eq block
+    simpa only [hr, hs] using! width_eq block
   have hpd := degreeThree_translation_prime_dim block P hr
   have hp : (elementaryChart block P).p = 3 := by
-    simpa only [elementaryChart, localTranslationChart] using hpd.1
+    simpa only [elementaryChart, localTranslationChart] using! hpd.1
   have hcap := degreeThree_translation_capacity_fourBlocks block P
     hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm hr hs
   have hgamma0 : 0 ≤ Real.logb 2 3 / 3 :=
@@ -178,7 +179,7 @@ noncomputable def degreeThreeFourBlock_diagonalExceptionalSource
       translationLayerEnvelopeOver_eta,
       translationLayerEnvelopeOver_coefficient,
       degreeThreeFourBlockDiagonalQuotientEnvelope, hp, zero_add, zero_mul,
-      Real.rpow_zero, mul_one, add_zero] using h
+      Real.rpow_zero, mul_one, add_zero] using! h
   · intro b
     exact degreeThreeFourBlock_diagonalCoefficient_menu block P
       hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm

@@ -8,6 +8,7 @@ The checked row159 pilot is reused; three further natural bounds are
 supplied by their existing exact original-action proofs. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6Generators
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalColumns
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckTruncation
-import SymmetricSubgroupAsymptotics.CFSGQuadraticOrthogonalSum
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6Generators
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalColumns
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckTruncation
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticOrthogonalSum
+
+@[expose] public section
 
 /-! The two nonsingleton E6 diagram orbits are pairs of actual commuting
 root operators with zero mixed second columns. -/
@@ -21,7 +25,7 @@ theorem e6_commute_of_cartan_zero (i j : Fin 6) (hc : CartanMatrix.E₆ i j=0) :
   have hh := CFSGGeckSerreRepresentation.serreE E6Base E6Index i j
   rw [E6_cartan,hc] at hh
   have hz : ⁅e6E i,e6E j⁆=0 := by
-    simpa only [neg_zero,Int.toNat_zero,pow_zero,Module.End.one_apply] using hh
+    simpa only [e6E,neg_zero,Int.toNat_zero,pow_zero,Module.End.one_apply] using hh
   exact sub_eq_zero.mp (by simpa only [Ring.lie_def] using hz)
 
 theorem e6_mul_other_second (i j : Fin 6) (hc : CartanMatrix.E₆ j i=0) :
@@ -29,7 +33,9 @@ theorem e6_mul_other_second (i j : Fin 6) (hc : CartanMatrix.E₆ j i=0) :
   apply CFSGNormTwoGeckOrthogonalColumns.E_mul_second_of_pairing_zero
     CartanMatrix.E₆ CartanMatrix.E₆_transpose E6_positive_definite E6Base
       (E6Index i) (E6Index j)
-  rw [CFSGNormTwoGeckOrthogonalColumns.integerPairing_eq_cartan]
+  refine (CFSGNormTwoGeckOrthogonalColumns.integerPairing_eq_cartan
+    CartanMatrix.E₆ CartanMatrix.E₆_transpose E6_positive_definite E6Base
+      (E6Index i) (E6Index j)).trans ?_
   have hh := congrFun (congrFun E6_cartan j) i
   change E6Base.cartanMatrix (E6Index i) (E6Index j)=CartanMatrix.E₆ j i at hh
   exact hh.trans hc

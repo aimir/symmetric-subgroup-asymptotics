@@ -5,6 +5,7 @@ import Mathlib.Data.Nat.Factorization.Basic
 local modules. Only block counts2 and4 are excluded; those are precisely
 the two fixed actual cold-rank cells. No affine subgroup census occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -19,7 +20,7 @@ theorem refined_binary_four_capacity_strict_gap
   by_cases ho : ordCompl[2] s=1
   · let e := s.factorization 2
     have hseq : s=2^e := by
-      simpa only [e,ho,mul_one] using (Nat.ordProj_mul_ordCompl_eq_self s 2).symm
+      simpa only [e,ho,mul_one] using! (Nat.ordProj_mul_ordCompl_eq_self s 2).symm
     have he : 3 ≤ e := by
       by_contra hn
       have he2 : e ≤ 2 := by omega
@@ -38,7 +39,7 @@ theorem refined_binary_four_capacity_strict_gap
       · apply (div_le_iff₀ hpos).mpr
         nlinarith
     have hh' : H ≤ 4*(s : ℝ)*Real.sqrt (2/(3*(e : ℝ))) := by
-      simpa only [Nat.cast_ofNat,show (2 : ℝ)-1=1 by norm_num,mul_one] using hh
+      simpa only [Nat.cast_ofNat,show (2 : ℝ)-1=1 by norm_num,mul_one] using! hh
     exact hh'.trans ((mul_le_mul_of_nonneg_left hroot (by positivity)).trans_eq (by ring))
   · obtain ⟨q,hq,hdiv⟩ := Nat.exists_prime_and_dvd ho
     have hq2 : q ≠ 2 := by
@@ -49,7 +50,7 @@ theorem refined_binary_four_capacity_strict_gap
     have hqR : (0 : ℝ)<q := by exact_mod_cast hq.pos
     have hq3R : (3 : ℝ) ≤ q := by exact_mod_cast hq3
     have hh := hb.primeTo q 1 hq hq2 (by decide)
-      (by simpa only [pow_one] using hdiv.trans (Nat.ordCompl_dvd s 2))
+      (by simpa only [pow_one] using! hdiv.trans (Nat.ordCompl_dvd s 2))
     simp only [pow_one,Nat.cast_ofNat] at hh
     apply hh.trans
     apply (div_le_iff₀ hqR).mpr

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.JointCapacityHistory
-import SymmetricSubgroupAsymptotics.BinaryCarrierConeBounds
+module
+
+public import SymmetricSubgroupAsymptotics.JointCapacityHistory
+public import SymmetricSubgroupAsymptotics.BinaryCarrierConeBounds
+
+@[expose] public section
 
 /-! From separately certified numerical rows to the six-colour energy.
 The row capacities, colour assignments and masses remain explicit data.
 No actual group row, physical profile, or catalogue completeness is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

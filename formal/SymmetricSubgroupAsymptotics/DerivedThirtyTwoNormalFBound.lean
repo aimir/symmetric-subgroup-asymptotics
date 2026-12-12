@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.NormalFPacketOfActualProduct
 all nonabelian quotient packets. The same original intersection pays the
 quotient-derived order and the quotient-centre order simultaneously. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
@@ -63,8 +66,8 @@ theorem derived_thirty_two_normalF_packet
   have hp := normalF_fiveQuarter_packet_of_actual_product_bound
     (⊤ : Subgroup (G ⧸ N)) 16 8 (by
       simpa only [targetCommutator,commutator_def,targetCentralizer,
-        Subgroup.coe_top,Subgroup.centralizer_univ] using hb.1) (by
-      simpa only [targetCentralizer,Subgroup.coe_top,Subgroup.centralizer_univ] using hb.2)
+        Subgroup.coe_top,Subgroup.centralizer_univ] using! hb.1) (by
+      simpa only [targetCentralizer,Subgroup.coe_top,Subgroup.centralizer_univ] using! hb.2)
   exact ⟨⊤,inferInstance,hp⟩
 
 end SymmetricSubgroupAsymptotics

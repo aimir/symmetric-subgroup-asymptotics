@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4CentralWordStabilizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4CentralWordStabilizer
+
+@[expose] public section
 
 /-! Cancellation and diagram commutation for literal inverse Weyl words,
 derived from their actual integral linear equivalences. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

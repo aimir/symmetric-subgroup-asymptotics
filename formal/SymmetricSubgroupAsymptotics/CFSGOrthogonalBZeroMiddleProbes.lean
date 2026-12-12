@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBOpposedGraphShear
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBParabolicColumn
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootProductOrthogonality
-import Mathlib.Tactic.Push
-import Lean.Elab.Tactic.Omega
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBOpposedGraphShear
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBParabolicColumn
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootProductOrthogonality
+public import Mathlib.Tactic.Push
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Literal mixed zero-middle singular planes detect BOTH paired
 components of every vector whose positive and negative projections are
 nonzero. The same-coordinate support exception is handled explicitly. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBZeroMiddleProbes

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FusionQuotientComparator
-import SymmetricSubgroupAsymptotics.Non2OwnerAxisFrontier
+module
+
+public import SymmetricSubgroupAsymptotics.FusionQuotientComparator
+public import SymmetricSubgroupAsymptotics.Non2OwnerAxisFrontier
+
+@[expose] public section
 
 /-!
 # Exact owner-or-capacity envelopes on literal normal axes
@@ -12,6 +16,7 @@ the common exponential lift is extracted.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical

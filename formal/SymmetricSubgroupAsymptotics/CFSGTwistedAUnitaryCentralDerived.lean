@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalRadical
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalCommutator
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalRadical
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalCommutator
+
+@[expose] public section
 
 /-! Every highest central radical parameter is an actual commutator in
 THE ORIGINAL fixed source, all prime powers including2. This is only the

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.SixPairNonbinaryQuotientCubic
-import SymmetricSubgroupAsymptotics.SixPairB6CubicActualCoordinates
-import SymmetricSubgroupAsymptotics.MinimalNormalCompositionCharts
+module
+
+public import SymmetricSubgroupAsymptotics.SixPairNonbinaryQuotientCubic
+public import SymmetricSubgroupAsymptotics.SixPairB6CubicActualCoordinates
+public import SymmetricSubgroupAsymptotics.MinimalNormalCompositionCharts
+
+@[expose] public section
 
 /-! Every actual elementary binary normal kernel has its literal conjugation
 module on the supplied original top. No splitting or module census is
@@ -17,9 +21,9 @@ variable {G T : Type} [Group G] [Group T]
     (hsquare : ∀ k : top.ker, k^2 = 1)
 
 include hsquare in
-private theorem kernel_commutative (x y : top.ker) : x*y = y*x := by
+theorem kernel_commutative (x y : top.ker) : x*y = y*x := by
   have hinv : ∀ a : top.ker, a⁻¹ = a := fun a =>
-    inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using hsquare a)
+    inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using! hsquare a)
   calc
     x*y = (x*y)⁻¹ := (hinv _).symm
     _ = y⁻¹*x⁻¹ := mul_inv_rev _ _

@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.FixedTargetCompositionTrace
 nonabelian interval. This is a genuine order bound, not a composition-length
 assumption, and retains the whole chosen series. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGChiefPrimeFactorBudget
@@ -34,7 +37,7 @@ theorem original_chief_charge_le_cardFactors (c : ActualChiefSeries G) :
       (c.subgroup i.castSucc).relIndex (c.subgroup i.succ) := by
     have h := Subgroup.relIndex_ker (c.subgroup i.succ)
       (QuotientGroup.mk' (c.subgroup i.castSucc))
-    simpa only [QuotientGroup.ker_mk',normalChainQuotient] using h.symm
+    simpa only [QuotientGroup.ker_mk',normalChainQuotient] using! h.symm
   unfold actualChiefSeriesAbelianLength actualChiefSeriesNonabelianCount
   rw [← Finset.sum_add_distrib]
   calc
@@ -59,7 +62,7 @@ theorem trace_charge_le_cardFactors (T : FixedTargetCompositionTrace G) :
   exact original_chief_charge_le_cardFactors T.chief
 
 theorem trace_nonsoluble_saving (T : FixedTargetCompositionTrace G)
-    (hn : ¬ IsSolvable G) : T.envelope.abelianLength+1 ≤
+    (hn : ¬ Group.IsSolvable G) : T.envelope.abelianLength+1 ≤
       ArithmeticFunction.cardFactors (Nat.card G) := by
   have h := trace_charge_le_cardFactors T
   have hp := T.one_le_nonabelianCount_of_not_solvable hn

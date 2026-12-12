@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.HyperbolicNormLevelSliceCardinality
 slice with nonzero positive block. The actual original coordinate
 equivalence retains its factor four; no field-size census is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -78,7 +79,7 @@ theorem norm_slice_le_vectorOrbit [Finite K] (h2 : (2 : K) ≠ 0) (s : ℕ)
     have hs : s + 2 - 1 = s + 1 := by omega
     calc
       Nat.card S = (Nat.card K ^ (s + 2) - 1) * Nat.card K * Nat.card K ^ (s + 1) := by
-        simpa only [Fintype.card_fin, hs] using h
+        simpa only [Fintype.card_fin, hs] using! h
       _ = (Nat.card K ^ (s + 2) - 1) * (Nat.card K ^ (s + 1) * Nat.card K) := by ac_rfl
       _ = _ := by rw [← pow_succ]
   rw [← hc]

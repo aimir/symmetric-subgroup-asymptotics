@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalIntegralCoordinateLeftInverse
-import SymmetricSubgroupAsymptotics.SplitLinearTensorInjectivity
-import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixTensorEquiv
-import SymmetricSubgroupAsymptotics.CFSGSerreFaithfulImageRepresentation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalIntegralCoordinateLeftInverse
+public import SymmetricSubgroupAsymptotics.SplitLinearTensorInjectivity
+public import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixTensorEquiv
+public import SymmetricSubgroupAsymptotics.CFSGSerreFaithfulImageRepresentation
+
+@[expose] public section
 
 /-! The actual original F4 integral coordinate left inverse survives
 arbitrary scalar extension. The literal integer-matrix tensor map is an

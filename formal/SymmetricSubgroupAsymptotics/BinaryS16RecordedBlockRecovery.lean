@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryS16CanonicalMixedBlockTable
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryS16CanonicalMixedBlockTable
+
+@[expose] public section
 
 /-!
 # Recovering recorded S16 source blocks from the canonical mixed table
@@ -16,6 +20,7 @@ is deliberately left to the subsequent decoder module.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 noncomputable section
 open scoped Classical
@@ -173,7 +178,7 @@ theorem representedPointSet_of_recordOfCertificate_eq_some
           changedDegreeEight_representedPointSet B
         _ = o.orbit := by
           rw [show B.orbit.1 = o by
-            simpa [B] using degreeEight_changedBlock_orbit H W hpoint R]
+            simpa [B] using! degreeEight_changedBlock_orbit H W hpoint R]
   | carrier16 W hpoint R =>
       let B := R.changedBlock W hpoint
       have hrecord : r = .degree16 B.toRecord := by
@@ -186,7 +191,7 @@ theorem representedPointSet_of_recordOfCertificate_eq_some
           changedDegreeSixteen_representedPointSet B
         _ = o.orbit := by
           rw [show B.orbit.1 = o by
-            simpa [B] using degreeSixteen_changedBlock_orbit H W hpoint R]
+            simpa [B] using! degreeSixteen_changedBlock_orbit H W hpoint R]
 
 /-- The optional record at a literal orbit, when present, contains precisely
 that orbit's ambient point set. -/

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPairedAxisAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPairedAxisAction
+
+@[expose] public section
 
 /-! Actual endpoint-paired Weyl words supply an arbitrary nonzero
 scalar on the first axis. In particular the construction does not demand

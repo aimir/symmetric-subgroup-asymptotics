@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationTerminalWeyl
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBVectorCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationTerminalWeyl
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBVectorCoordinates
+
+@[expose] public section
 
 /-! The original terminal B Weyl word creates a positive pivot from
 a nonzero terminal negative coordinate, with its actual minus sign. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

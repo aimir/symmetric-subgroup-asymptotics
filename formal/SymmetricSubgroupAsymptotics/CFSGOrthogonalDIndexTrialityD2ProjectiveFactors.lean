@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2OuterRanges
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2Rulings
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2OuterRanges
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2Rulings
+
+@[expose] public section
 
 /-! The two projective factors of a residual rank-one matrix are
 intrinsically unique. Equality of the actual matrix rays forces equality
 of both factors via actual range and transpose-range, not an order match. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix LinearAlgebra.Projectivization

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryEvenPointRealization
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOddNormalizedRealization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryEvenPointRealization
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOddNormalizedRealization
+
+@[expose] public section
 
 /-! Full point realization in EVERY original unitary natural dimension
 at least four. Both parity engines are proved on the original signed
 coordinates; the global statement has no geometric callback. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

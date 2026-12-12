@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualBinaryWordSkeletons
 permutation letters. Its cardinal is polynomial times a cutoff-constant
 power of the physical degree; no subgroup image is counted in this menu. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualBinarySkeletonMenu
@@ -18,7 +19,7 @@ theorem letter_card_le (C : ℕ) (d : Fin C) :
     SetLike.coe_injective
   simp only [Fintype.card_set,Fintype.card_perm,Fintype.card_fin] at hh
   exact (show Nat.card (Subgroup (Equiv.Perm (Fin d.val)))≤2^d.val.factorial by
-    simpa only [Nat.card_eq_fintype_card] using hh).trans
+    simpa only [Nat.card_eq_fintype_card] using! hh).trans
     (pow_le_pow_right₀ (by norm_num : 1≤(2 : ℕ)) (Nat.factorial_le d.isLt.le))
 
 theorem local_card_le {C b : ℕ} (S : Shape C b) :

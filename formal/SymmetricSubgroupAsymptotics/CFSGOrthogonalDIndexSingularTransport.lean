@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularParity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularParity
+
+@[expose] public section
 
 /-! Actual linear isometries transport the singular spaces and their
 intersection dimensions. These facts will make the proved intersection

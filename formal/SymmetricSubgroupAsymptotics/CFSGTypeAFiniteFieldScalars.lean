@@ -1,5 +1,9 @@
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Algebra.Ring.Subring.Basic
+module
+
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.Algebra.Ring.Subring.Basic
+
+@[expose] public section
 
 /-! A finite field is generated as a subring by one actual unit. This
 uses cyclicity of the unit group and includes all prime-field constants. -/

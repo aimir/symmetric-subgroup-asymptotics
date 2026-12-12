@@ -7,6 +7,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticPositiveComparison
+attribute [local instance 100] LieRing.ofAssociativeRing
 open CFSGSymplecticSerreMatrices CFSGSymplecticOriginalRootCandidates
 open CFSGSymplecticUniformRootCoordinates CFSGSymplecticUniformRootGrading
 open CFSGSymplecticUniformPositiveProfile CFSGSymplecticUniformPositiveTables

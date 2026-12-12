@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientNegativeCovariance
-import SymmetricSubgroupAsymptotics.CFSGGeneratedActionRange
-import Mathlib.FieldTheory.Finite.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientNegativeCovariance
+public import SymmetricSubgroupAsymptotics.CFSGGeneratedActionRange
+public import Mathlib.FieldTheory.Finite.Basic
+
+@[expose] public section
 
 /-! The two actual 26-dimensional actions have the same image after the
 checked coordinate identification. Only the reverse inclusion needs a
 finite field, through surjectivity of squaring in characteristic two.
 This statement concerns the literal folded matrix group, without an
 ordinary F4 simplicity or original-model correspondence premise. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
@@ -99,14 +104,14 @@ theorem action_ranges_eq (K:Type) [Field K] [Finite K] [CharP K 2] :
     · refine ⟨foldedRoot K neg 2 t,?_⟩
       exact quotientOnNorm_root K neg 2 t
     · obtain ⟨s,hs⟩:=square_surjective K t
-      dsimp only at hs
+      dsimp (config := {failIfUnchanged := false}) only at hs
       refine ⟨foldedRoot K neg 1 s,?_⟩
       have he:=quotientOnNorm_root K neg 1 s
       change quotientOnNorm K (foldedRoot K neg 1 s)=normAction K (foldedRoot K neg 2 (s^2)) at he
       rw [hs] at he
       exact he
     · obtain ⟨s,hs⟩:=square_surjective K t
-      dsimp only at hs
+      dsimp (config := {failIfUnchanged := false}) only at hs
       refine ⟨foldedRoot K neg 0 s,?_⟩
       have he:=quotientOnNorm_root K neg 0 s
       change quotientOnNorm K (foldedRoot K neg 0 s)=normAction K (foldedRoot K neg 3 (s^2)) at he

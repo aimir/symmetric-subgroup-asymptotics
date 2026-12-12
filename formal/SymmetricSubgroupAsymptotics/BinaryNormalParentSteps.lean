@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryNormalGeneratorChecks
-import SymmetricSubgroupAsymptotics.BinaryGeneratorWords
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryNormalGeneratorChecks
+public import SymmetricSubgroupAsymptotics.BinaryGeneratorWords
+
+@[expose] public section
 
 /-!
 # Quotient-sized normal registry installation

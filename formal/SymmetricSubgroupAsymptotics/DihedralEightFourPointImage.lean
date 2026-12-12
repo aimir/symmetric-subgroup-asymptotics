@@ -5,6 +5,9 @@ import Mathlib.Data.Fintype.EquivFin
 /-! The checked faithful D8 block action, as an actual subgroup of S4.
 This is the canonical target for structural Sylow conjugacy. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.DihedralEightFourPointImage

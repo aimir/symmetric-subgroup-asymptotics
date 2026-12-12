@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexMiddlePlane
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveSpace
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPrefixDimension
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexMiddlePlane
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveSpace
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPrefixDimension
+
+@[expose] public section
 
 /-! If an actual U-normalizer element has nonzero lower entry in the
 last plane, its positive-space intersection is exactly the actual
 prefix of dimension r-1. Thus the final-pair swap has odd component
 distance; no name or classical-group identification excludes it. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

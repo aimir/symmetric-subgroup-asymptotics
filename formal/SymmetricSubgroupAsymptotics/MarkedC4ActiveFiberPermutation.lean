@@ -4,6 +4,7 @@ import Mathlib.Algebra.Group.Action.End
 /-! Compress actual permutation fibers by deleting singleton fibers.
 Every action and its kernel are constructed from the original fibers. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActiveFiberPermutation
@@ -36,7 +37,7 @@ theorem fixes_iff (g : G) :
     · have hz := h ⟨i,⟨x,hi⟩⟩
       change (⟨i,⟨g • x,hi⟩⟩ : Support F)=⟨i,⟨x,hi⟩⟩ at hz
       have hx : (⟨g • x,hi⟩ : {x : F i // Nat.card (F i)≠1})=⟨x,hi⟩ := by
-        simpa only [Sigma.mk.inj_iff,heq_eq_eq,true_and] using hz
+        simpa only [Sigma.mk.inj_iff,heq_eq_eq,true_and] using! hz
       exact congrArg Subtype.val hx
   · intro h z
     rcases z with ⟨i,x,hx⟩

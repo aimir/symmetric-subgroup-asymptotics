@@ -6,6 +6,7 @@ its four occupied positions in the seven-dimensional common envelope.
 Equivariance checks only six basis vectors of the original radical. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryFourBlockAugmentation

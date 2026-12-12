@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGYE6FourierFirstConjugationBraidCertificate
-import SymmetricSubgroupAsymptotics.CFSGYE6RotationSecondConjugationBraidCertificate
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGYE6FourierFirstConjugationBraidCertificate
+public import SymmetricSubgroupAsymptotics.CFSGYE6RotationSecondConjugationBraidCertificate
+
+@[expose] public section
 
 /-! ONE actual Fourier conjugation from explicit braid moves only. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGYE6FourierSecondConjugationBraidCertificate
@@ -342,7 +347,7 @@ theorem actual_conjugation (arms : Arms) :
     value_reverse (generator arms) (generator_square arms) fourierWord] at h
   have hh : (eval arms fourierWord * eval arms rotationWord *
       (eval arms fourierWord)⁻¹) * eval arms differenceWord = 1 := by
-    simpa only [eval,mul_assoc] using h
+    simpa only [eval,mul_assoc] using! h
   exact mul_eq_one_iff_eq_inv.mp hh
 
 end SymmetricSubgroupAsymptotics.CFSGYE6FourierSecondConjugationBraidCertificate

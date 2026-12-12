@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryPairE8Profile
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairE8Profile
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # Fixed-profile four-pair/E8 incidence with original weights
@@ -12,6 +16,7 @@ ordering factor is introduced.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 attribute [local instance] Fintype.ofFinite

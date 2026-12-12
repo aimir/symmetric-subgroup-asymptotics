@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryRadicalCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6HeisenbergCoordinateTwist
-import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedPositiveProjection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryRadicalCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6HeisenbergCoordinateTwist
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedPositiveProjection
+
+@[expose] public section
 
 /-! The full characteristic-two diagram-fixed radical is realized from
 literal Heisenberg4 times six additive coordinates. Its actual root
@@ -8,6 +12,7 @@ products are fixed and positive, so they inject into the original F4
 model through the existing fixed-positive projection. No Levi action or
 quadratic-refinement orbit is supplied as a hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

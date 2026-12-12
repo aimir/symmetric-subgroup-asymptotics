@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryShortLeviCancellingRootActions
-import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergCharTwoRootRange
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryCentralCoordinateWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryShortLeviCancellingRootActions
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergCharTwoRootRange
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryCentralCoordinateWords
+
+@[expose] public section
 
 /-! The duplicate actual raised factors cancel by the characteristic-two
 root-parameter law. Hence the extra paired central axes are fixed by the
 short positive Levi generators, with no omitted central correction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -27,8 +32,8 @@ private abbrev param (K : Type) [CommRing K] (k : Roots A) (t : K) : U K :=
   selectedRootElement A hd hs hp ho K k t
 private abbrev py (K : Type) [CommRing K] (i : Fin 10) (t : K) : U K :=
   yNegative A hd hs hp ho configuration K i (Multiplicative.ofAdd t)
-private def node : Fin 2 → Fin 4 := ![0,1]
-private def extraAxis : Fin 2 → Fin 3 := ![2,0]
+def node : Fin 2 → Fin 4 := ![0,1]
+def extraAxis : Fin 2 → Fin 3 := ![2,0]
 
 private theorem result_pairing (second : Bool) (n : Fin 2) :
     integerPairing A (resultRoot second n).val.val (sourceRoot second n 1).val.val=1 := by

@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.TwoBlockProjectionIrreducibility
 linear wreath. The actual complement subgroup is retained throughout. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -67,17 +68,17 @@ theorem action_injective [Nontrivial V] (hφ : Function.Injective φ) :
       apply MulEquiv.ext
       intro v
       have he := congrArg (fun f : MulAut (V × V) ↦ (f (v, 1)).1) h
-      simpa only [action_inl, MulAut.one_apply] using he
+      simpa only [action_inl, MulAut.one_apply] using! he
     have hb : φ b = 1 := by
       apply MulEquiv.ext
       intro v
       have he := congrArg (fun f : MulAut (V × V) ↦ (f (1, v)).2) h
-      simpa only [action_inl, MulAut.one_apply] using he
+      simpa only [action_inl, MulAut.one_apply] using! he
     exact SemidirectProduct.ext
       (Prod.ext (hφ (ha.trans φ.map_one.symm)) (hφ (hb.trans φ.map_one.symm))) rfl
   · obtain ⟨v, hv⟩ := exists_ne (1 : V)
     have he := congrArg (fun f : MulAut (V × V) ↦ (f (v, 1)).1) h
-    have hv1 : 1 = v := by simpa only [action_swap, map_one, MulAut.one_apply] using he
+    have hv1 : 1 = v := by simpa only [action_swap, map_one, MulAut.one_apply] using! he
     exact (hv hv1.symm).elim
 
 variable (C : Subgroup (C2Wreath.W A))

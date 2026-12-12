@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.SmallFourPointOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.TernaryBlockTopOrdinaryGeneratorStep
-import SymmetricSubgroupAsymptotics.FourPointBlockOrdinaryGeneratorInduction
+module
+
+public import SymmetricSubgroupAsymptotics.SmallFourPointOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.TernaryBlockTopOrdinaryGeneratorStep
+public import SymmetricSubgroupAsymptotics.FourPointBlockOrdinaryGeneratorInduction
+
+@[expose] public section
 
 /-! Four actual points per block and four actual block labels cost eight
 ordinary generators without a smaller-degree generator hypothesis. The
@@ -8,6 +12,7 @@ linear quotient's sign action is allowed to be intransitive. All three
 actual odd-kernel states are retained, with their proved correlated
 translation-kernel bounds. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite

@@ -6,6 +6,7 @@ import Mathlib.GroupTheory.QuotientGroup.Defs
 group and its actual central quotient. Its projective injection uses the
 literal normalized opposite pole, not an assumed unipotent model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -25,7 +26,7 @@ private theorem element_ext (s : ℕ) (g h : elementaryRootGroup K (s + 3))
   apply Matrix.ext
   intro i j
   have hh := congrFun (he (Pi.single j 1)) i
-  simpa only [Matrix.mulVec_single_one, Matrix.col_apply] using hh
+  simpa only [Matrix.mulVec_single_one, Matrix.col_apply] using! hh
 
 def radicalElement (h2 : (2 : K) ≠ 0) (s : ℕ)
     (z : Index (s + 2) → K) : elementaryRootGroup K (s + 3) :=
@@ -79,7 +80,7 @@ theorem parameter_zero_of_central (h2 : (2 : K) ≠ 0) (s : ℕ)
   rw [LinearEquiv.apply_symm_apply] at hh
   have ht := congrArg (fun x : K × ((Index (s + 2) → K) × K) => x.2.1) hh
   change (0 : Index (s + 2) → K) + (1 : K) • z.toAdd = c • (0 : Index (s + 2) → K) at ht
-  simpa only [zero_add, one_smul, smul_zero] using ht
+  simpa only [zero_add, one_smul, smul_zero] using! ht
 
 def projectiveRadicalHom (h2 : (2 : K) ≠ 0) (s : ℕ) :
     Multiplicative (Index (s + 2) → K) →* elementaryProjective K (s + 3) :=

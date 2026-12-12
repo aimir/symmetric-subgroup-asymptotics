@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailVectorAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPolarForm
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailVectorAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPolarForm
+
+@[expose] public section
 
 /-! Original first-pair/tail quadratic coordinates, with no division
 by two. Thus the normalization step remains valid in characteristic two. -/

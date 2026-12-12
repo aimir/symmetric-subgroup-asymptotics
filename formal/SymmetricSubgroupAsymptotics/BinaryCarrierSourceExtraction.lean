@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierMenuSlots
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierMenuSlots
+
+@[expose] public section
 
 /-!
 # Extracting exact normal axes from a full original-action word
@@ -10,6 +14,7 @@ source-side bridge for original factors that remain unchanged.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

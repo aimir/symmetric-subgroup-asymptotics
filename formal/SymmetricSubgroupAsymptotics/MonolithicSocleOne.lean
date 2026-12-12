@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.SeparatedNormalAxesQuotientSocles
 /-! An actual common nontrivial normal axis is the entire socle and needs
 one normal generator. The statement uses every original normal subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.MonolithicSocleOne
 variable {G : Type} [Group G]
 

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2FirstOwnerPhysicalFrontier
+module
+
+public import SymmetricSubgroupAsymptotics.Non2FirstOwnerPhysicalFrontier
+
+@[expose] public section
 
 /-!
 # Earlier owners plus one residual capacity branch
@@ -11,6 +15,7 @@ unowned residual family, while every earlier branch keeps its own certificate.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped Classical
@@ -115,7 +120,6 @@ theorem non2FirstOwnerPredicate_ownerOrResidual_castSucc_iff
   unfold non2FirstOwnerPredicate ordinaryFirstOwnerLocalPredicate
   simp only [non2FirstOwnerAction]
   rw [firstOwned_ownerOrResidual_castSucc_iff]
-  rfl
 
 /-- On the last branch the local predicate states the exact unowned residual
 condition on the reconstructed complete physical subgroup. -/
@@ -134,7 +138,6 @@ theorem non2FirstOwnerPredicate_ownerOrResidual_last_iff
   unfold non2FirstOwnerPredicate ordinaryFirstOwnerLocalPredicate
   simp only [non2FirstOwnerAction]
   rw [firstOwned_ownerOrResidual_last_iff]
-  rfl
 
 namespace RepeatedMarkerOwnerBound
 

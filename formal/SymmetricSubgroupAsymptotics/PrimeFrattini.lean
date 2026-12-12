@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimeAbelianization
-import SymmetricSubgroupAsymptotics.BinaryCoverage
-import Mathlib.GroupTheory.Frattini
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeAbelianization
+public import SymmetricSubgroupAsymptotics.BinaryCoverage
+public import Mathlib.GroupTheory.Frattini
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+
+@[expose] public section
 
 /-! The prime-character quotient is the actual Frattini quotient of a finite p-group. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -80,6 +85,7 @@ theorem primeFrattini_quotient_card [Finite G] (hG : IsPGroup p G) :
     Nat.card (G ⧸ frattini G) =
       p ^ Module.finrank (ZMod p) (PrimeAbelianization p G) := by
   rw [Nat.card_congr (primeFrattiniQuotientEquiv p G hG).toEquiv]
+  rw [Nat.card_congr (Multiplicative.toAdd (α := PrimeAbelianization p G))]
   simpa using Module.natCard_eq_pow_finrank (K := ZMod p) (V := PrimeAbelianization p G)
 
 /-- A separately proved bound for the actual abelian quotient gives the

@@ -1,15 +1,20 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBVectorCoordinates
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationShortMembership
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTerminalVectorAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularVectorCount
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBVectorCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationShortMembership
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTerminalVectorAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularVectorCount
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! Original rank-one short-root words normalize every nonzero
 singular vector up to a nonzero scalar. This is projective transitivity,
 not the false assertion of transitivity on all singular vectors in B1. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -34,7 +39,7 @@ theorem exists_scalar_normalize (h2 : (2 : K) ≠ 0) (v : Index 1 → K) (hv : v
   have hn : 4 * x * y + z ^ 2 = 0 := (rank_one_norm K v).symm.trans hs
   by_cases hx : x = 0
   · have hz : z = 0 := by
-      have hh : z ^ 2 = 0 := by simpa only [hx, mul_zero, zero_mul, zero_add] using hn
+      have hh : z ^ 2 = 0 := by simpa only [hx, mul_zero, zero_mul, zero_add] using! hn
       exact eq_zero_of_pow_eq_zero hh
     have hy : y ≠ 0 := by
       intro hy
@@ -78,8 +83,8 @@ theorem exists_scalar_normalize (h2 : (2 : K) ≠ 0) (v : Index 1 → K) (hv : v
     · fin_cases i
       simp [paired, pos, neg, middle, Pi.single_apply, x]
     · fin_cases i
-      simpa [paired, pos, neg, middle, Pi.single_apply, x, y, z] using hneg
+      simpa [paired, pos, neg, middle, Pi.single_apply, x, y, z] using! hneg
     · cases i
-      simpa [paired, pos, neg, middle, Pi.single_apply, x, y, z] using hmid
+      simpa [paired, pos, neg, middle, Pi.single_apply, x, y, z] using! hmid
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBIsometryIndexRankOneOrbit

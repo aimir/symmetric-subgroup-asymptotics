@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticHyperbolicPairCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticHyperbolicPairCardinality
+
+@[expose] public section
 
 /-! At rank one, an ordered hyperbolic pair is exactly the two columns
 of a determinant-one matrix. This supplies the elementary base order
 without a separate published special-linear order formula. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticStabilizerCoordinates
@@ -18,7 +23,7 @@ variable (K : Type) [Field K]
   rw [← Matrix.det_reindex_self e, Matrix.det_fin_two]
   change p.val.1 (Sum.inl 0) * p.val.2 (Sum.inr 0) -
     p.val.2 (Sum.inl 0) * p.val.1 (Sum.inr 0) = 1
-  simpa only [pairing, Fin.sum_univ_one, mul_comm] using p.property
+  simpa only [pairing, Fin.sum_univ_one, mul_comm] using! p.property
 
  def rankOnePairsEquiv : elementaryRootGroup K 1 ≃ HyperbolicPairs K 1 where
   toFun g := g • standardHyperbolicPair K 0

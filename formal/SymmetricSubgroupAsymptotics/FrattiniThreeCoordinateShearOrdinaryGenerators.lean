@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.FrattiniShearCoordinateOrdinaryGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.FrattiniShearCoordinateOrdinaryGenerators
+
+@[expose] public section
 
 /-! An actual middle subgroup and one literal three-coordinate shear
 save a whole prime-field axis in ordinary radical generation. The
 parameter kernel is Frattini in the SAME ambient group; all middle
 generators and the actual range factorization are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FrattiniThreeCoordinateShearOrdinaryGenerators
 

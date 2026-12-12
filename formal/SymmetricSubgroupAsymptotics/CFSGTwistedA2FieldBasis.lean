@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2IntegralBasis
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2IntegralBasis
+
+@[expose] public section
 
 /-! The eight-vector basis after the ORIGINAL tensor base change.
 This proves injectivity of the actual natural map in every characteristic

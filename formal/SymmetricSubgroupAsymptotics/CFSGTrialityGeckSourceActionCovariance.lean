@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMatrixActionCovariance
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalFixedSections
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMatrixActionCovariance
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalFixedSections
+
+@[expose] public section
 
 /-! The entire ORIGINAL D4 model action intertwines the actual
 diagram-field image twist.  In particular genuine elements of the
 pinned original fixed subgroup have twist-fixed actions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

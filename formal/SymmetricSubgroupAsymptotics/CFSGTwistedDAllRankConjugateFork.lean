@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankWeylCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRetainedForkRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankWeylCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRetainedForkRoots
+
+@[expose] public section
 
 /-! The actual paired Weyl word transports every disjoint chain root
 into its smaller fork root, including the rank-three-to-rank-two block. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankConjugateFork
@@ -26,7 +31,7 @@ theorem conjugation_positive (n : ℕ) (q : CFSG.PrimePower)
     (pairedWeights_ne_zero _ _ _) (pairedWeights_ne_zero _ _ _)
   simpa only [permutation_symm_eq, permutation_positive, permutation_negative,
     hp, hl, if_false, if_true, weights_positive, weights_negative,
-    one_mul, neg_one_mul, div_one, div_neg, neg_neg] using h
+    one_mul, neg_one_mul, div_one, div_neg, neg_neg] using! h
 
 theorem conjugation_negative (n : ℕ) (q : CFSG.PrimePower)
     (i : Fin (n + 2)) (hp : i ≠ pen n) (hl : i ≠ last n)
@@ -43,6 +48,6 @@ theorem conjugation_negative (n : ℕ) (q : CFSG.PrimePower)
     (pairedWeights_ne_zero _ _ _) (pairedWeights_ne_zero _ _ _)
   simpa only [permutation_symm_eq, permutation_positive, permutation_negative,
     hp, hl, if_false, if_true, weights_positive, weights_negative,
-    one_mul, neg_one_mul, div_one, div_neg, neg_neg] using h
+    one_mul, neg_one_mul, div_one, div_neg, neg_neg] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankConjugateFork

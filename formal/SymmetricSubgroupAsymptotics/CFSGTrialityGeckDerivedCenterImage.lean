@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckPositiveDerivedEquiv
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedCenterParameters
-import SymmetricSubgroupAsymptotics.CFSGInjectiveCenterImage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckPositiveDerivedEquiv
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedCenterParameters
+public import SymmetricSubgroupAsymptotics.CFSGInjectiveCenterImage
+
+@[expose] public section
 
 /-! The intrinsic centre of the actual positive Sylow, viewed in the
 SAME original derived image, is precisely the previously counted

@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.LinearMapPositiveCyclicDecomposition
 cyclic polynomial coordinates. The proof uses surjectivity of X on the
 literal quotient, without a Jordan-form assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Polynomial
 namespace SymmetricSubgroupAsymptotics.LinearMapCyclicConstantCoefficient
@@ -33,7 +34,7 @@ theorem constantCoeff_ne_zero {V : Type*} [AddCommGroup V] [Module K V]
     obtain ⟨w, hw⟩ := hA ((Module.AEval'.of A).symm v)
     refine ⟨Module.AEval'.of A w, ?_⟩
     apply (Module.AEval'.of A).symm.injective
-    simpa only [Module.AEval.of_symm_X_smul, LinearEquiv.symm_apply_apply] using hw
+    simpa only [Module.AEval.of_symm_X_smul, LinearEquiv.symm_apply_apply] using! hw
   have hq : Function.Surjective (fun v : K[X] ⧸ Submodule.span K[X] ({C.polynomial i} : Set K[X]) =>
       (X : K[X]) • v) := by
     intro v
@@ -42,7 +43,7 @@ theorem constantCoeff_ne_zero {V : Type*} [AddCommGroup V] [Module K V]
     obtain ⟨w, hw⟩ := hs (C.equiv.symm z)
     refine ⟨C.equiv w i, ?_⟩
     have h := congrFun (congrArg C.equiv hw) i
-    simpa only [map_smul, LinearEquiv.apply_symm_apply, z, Pi.single_eq_same] using h
+    simpa only [map_smul, LinearEquiv.apply_symm_apply, z, Pi.single_eq_same] using! h
   exact constantCoeff_ne_zero_of_X_smul_surjective (C.polynomial i) hq
 
 end SymmetricSubgroupAsymptotics.LinearMapCyclicConstantCoefficient

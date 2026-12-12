@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGIntravariantFrattini
-import Mathlib.GroupTheory.Sylow
-import Mathlib.GroupTheory.Solvable
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntravariantFrattini
+public import Mathlib.GroupTheory.Sylow
+public import Mathlib.GroupTheory.Solvable
+
+@[expose] public section
 
 /-! The elementary Sylow-normalizer part of soluble generation. The
 classification-dependent simple-group task is isolated as actual generation
@@ -26,8 +30,12 @@ theorem sylow_intravariant {G : Type*} [Group G] {p : ℕ} [Fact p.Prime]
   obtain ⟨g, hg⟩ := MulAction.exists_smul_eq G P (a • P)
   refine ⟨g, ?_⟩
   have h := congrArg (fun Q : Sylow p G => (Q : Subgroup G)) hg
+  have hm (b : MulAut G) :
+      MulDistribMulAction.toMonoidEnd (MulAut G) G b = b.toMonoidHom := by
+    ext x
+    rfl
   simpa only [Sylow.smul_def, Sylow.pointwise_smul_def,
-    Subgroup.pointwise_smul_def] using h.symm
+    Subgroup.pointwise_smul_def, hm] using h.symm
 
 theorem sylow_normalizer_intravariant {G : Type*} [Group G] {p : ℕ}
     [Fact p.Prime] [Finite (Sylow p G)] (P : Sylow p G) :
@@ -60,10 +68,10 @@ theorem one_extra_generator_of_two_conjugates {G : Type*} [Group G]
 to the SAME actual Sylow subgroup. No simple-group classification is used. -/
 theorem soluble_generation_from_two_sylows {G : Type*} [Group G]
     {p : ℕ} [Fact p.Prime] [Finite (Sylow p G)]
-    (P : Sylow p G) (g : G) (hsol : IsSolvable (Subgroup.normalizer (P : Set G)))
+    (P : Sylow p G) (g : G) (hsol : Group.IsSolvable (Subgroup.normalizer (P : Set G)))
     (hgen : Subgroup.closure ((P : Set G) ∪
       (P : Subgroup G).map (MulAut.conj g).toMonoidHom) = ⊤) :
-    ∃ H : Subgroup G, IsSolvable H ∧ Intravariant H ∧ Subgroup.normalizer (H : Set G) = H ∧
+    ∃ H : Subgroup G, Group.IsSolvable H ∧ Intravariant H ∧ Subgroup.normalizer (H : Set G) = H ∧
       Subgroup.closure (({g} : Set G) ∪ H) = ⊤ := by
   refine ⟨Subgroup.normalizer (P : Set G), hsol, sylow_normalizer_intravariant P,
     sylow_normalizer_self_normalizing P, ?_⟩

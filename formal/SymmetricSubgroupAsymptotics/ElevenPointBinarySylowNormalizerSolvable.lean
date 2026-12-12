@@ -12,6 +12,7 @@ centralizer and automorphism divisors then force its normalizer order
 to divide144 when the original group order divides7920. Burnside's
 proved two-prime theorem gives solvability. No M11 model is identified. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -24,7 +25,7 @@ private theorem two_prime_divisor_receipt :
       ∃ a : Fin 5, ∃ b : Fin 3, n.val = 2 ^ a.val * 3 ^ b.val := by decide +kernel
 
 theorem isSolvable_of_card_dvd_144 {K : Type*} [Group K] [Finite K]
-    (hcard : Nat.card K ∣ 144) : IsSolvable K := by
+    (hcard : Nat.card K ∣ 144) : Group.IsSolvable K := by
   have hle := Nat.le_of_dvd (by decide : 0 < 144) hcard
   obtain ⟨a,b,he⟩ := two_prime_divisor_receipt ⟨Nat.card K,by omega⟩ hcard
   letI : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
@@ -42,7 +43,7 @@ theorem centralizer_card_dvd_192 (P : Subgroup G) (y : G) (hy : y ∈ P)
     toFun := fun x => ⟨rho x.val,by
       apply Subgroup.mem_centralizer_singleton_iff.mpr
       have hh := Subgroup.mem_centralizer_iff.mp x.property y hy
-      simpa only [← map_mul] using (congrArg rho hh).symm⟩
+      simpa only [← map_mul] using! (congrArg rho hh).symm⟩
     map_one' := Subtype.ext rho.map_one
     map_mul' x z := Subtype.ext (rho.map_mul x.val z.val) }
   have hf : Function.Injective f := by
@@ -86,12 +87,12 @@ theorem normalizer_card_dvd_144 (P : Sylow 2 G) (hcard : Nat.card G ∣ 7920)
     hc.coprime_dvd_left hd
   apply hNcop.dvd_mul_right.mp
   have hN := (Subgroup.normalizer (P : Set G)).card_subgroup_dvd_card.trans hcard
-  simpa only [show (144 : ℕ) * 55 = 7920 by decide] using hN
+  simpa only [show (144 : ℕ) * 55 = 7920 by decide] using! hN
 
 theorem normalizer_isSolvable (P : Sylow 2 G) (hcard : Nat.card G ∣ 7920)
     (y : G) (hy : y ∈ P) (horder : orderOf y = 4)
     (htype : (MulAction.toPermHom G (Fin 11) y).cycleType = Multiset.replicate 2 4) :
-    IsSolvable (Subgroup.normalizer (P : Set G)) :=
+    Group.IsSolvable (Subgroup.normalizer (P : Set G)) :=
   isSolvable_of_card_dvd_144 (normalizer_card_dvd_144 P hcard y hy horder htype)
 
 theorem goodSylowPrime_of_two_p_subgroups (U : Subgroup G) (hU : IsPGroup 2 U)

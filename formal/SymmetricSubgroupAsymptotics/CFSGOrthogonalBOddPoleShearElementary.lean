@@ -7,6 +7,7 @@ Singular parameters are literal long-root elements; the genuine additive
 parameter hom and singular spanning extend membership to every parameter.
 No linear-subspace property of the matrix subgroup is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -66,7 +67,7 @@ theorem singular_poleShear_has_element (h2 : (2 : K) ≠ 0) (s : ℕ)
     change (0, (z, 0)) = c • coordinates K (s + 2) (Pi.single (pos (s + 3) 0) 1) at hh
     rw [coordinates_first] at hh
     have ht := congrArg (fun x : K × ((Index (s + 2) → K) × K) => x.2.1) hh
-    exact hz0 (by simpa using ht)
+    exact hz0 (by simpa using! ht)
   obtain ⟨g, _, hg, _, _⟩ := exists_longRoot_with_pairOperator h2 s e w he hee hww hew hnot (-1)
   refine ⟨g, ?_⟩
   apply LinearEquiv.ext

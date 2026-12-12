@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDA2MatrixWitness
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDA2MatrixWitness
+
+@[expose] public section
 
 /-! Two literal double-commutator identities in the natural D chain.
 They express either edge of a three-coordinate path without division or
 any restriction on the field characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimeToSmallComplementEntropy
-import SymmetricSubgroupAsymptotics.BinaryAffineDominantPrimeSwitchNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeToSmallComplementEntropy
+public import SymmetricSubgroupAsymptotics.BinaryAffineDominantPrimeSwitchNumerics
+
+@[expose] public section
 
 /-! One uniform odd-dominant small-complement envelope. Its actual GL
 coefficient is at most d-1, and the primary product is at least six.
 All dimensions are paid by a quadratic induction; there is no prime,
 exponent or group-row enumeration and no fitted scalar premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryAffineOddSmallComplementEnvelope
 open BinaryAffineDominantPrimeSwitchNumerics
@@ -61,11 +66,11 @@ theorem envelope_le (q a d : ℕ) (hq : 3 ≤ q) (ha : 1 ≤ a)
       rw [show (64 : ℝ) = 2^6 by norm_num,Real.logb_pow,
         Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),mul_one]
       norm_num
-    simpa only [heq,hlogM] using hh
+    simpa only [heq,hlogM] using! hh
   have hprod := PrimeToSmallComplementEntropy.primary_product_ge_six q a hq ha hM
   have hprodR : (6 : ℝ) ≤ ((q : ℝ)-1)*a := by
     have hh : (6 : ℝ) ≤ (((q-1)*a : ℕ) : ℝ) := by exact_mod_cast hprod
-    simpa only [Nat.cast_mul,Nat.cast_sub (by omega : 1 ≤ q),Nat.cast_one] using hh
+    simpa only [Nat.cast_mul,Nat.cast_sub (by omega : 1 ≤ q),Nat.cast_one] using! hh
   have hden : 0 < 3*((q : ℝ)-1)*a := by nlinarith only [hprodR]
   have hu0 : 0 ≤ rate q a := Real.sqrt_nonneg _
   have hu2 : (rate q a)^2 = 2/(3*((q : ℝ)-1)*a) :=

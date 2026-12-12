@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryPlaneScalarFourKernel
 /-! The actual local binary linear group is S3, with the same displayed
 cubic used by the scalar central-repeat coordinate constructor. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneLinearSymmetricEquiv
 open BinaryPlanePermutationAffineEquiv BinaryPlaneWreathNormalGenerators

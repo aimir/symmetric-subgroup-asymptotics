@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineSmallSharedSteps
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineSmallSharedSteps
+
+@[expose] public section
 
 /-! Actual binary affine defining-primary induction, now with only four
 explicit pairs left unpaid. Three of the numerical seven-pair failures
@@ -6,6 +10,7 @@ are removed by proved group structure. No stronger smaller-MN premise
 is inserted: the sole generator hypothesis is the SAME actual smaller
 top ceiling. In particular d=2,e=2 remains an explicit residual. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineFourResidualSteps
 open OriginalAffineBlockCharacteristicHead
@@ -43,13 +48,13 @@ theorem genRank_le_ceiling_outside_four (hp : P.p = 2) (e : ℕ) (he : 1 ≤ e)
     have hcases : (d = 2 ∧ e = 1) ∨ (d = 3 ∧ (e = 1 ∨ e = 2)) := by
       have hb : ((d = 2 ∨ d = 3 ∨ d = 4) ∧ (e = 1 ∨ e = 2)) ∨
           (d = 5 ∧ e = 1) := by
-        simpa [BinaryAffineJointBoundedWindows.unpaid, or_assoc] using hbad
+        simpa [BinaryAffineJointBoundedWindows.unpaid, or_assoc] using! hbad
       have hp' : ¬((d = 2 ∧ e = 2) ∨ (d = 4 ∧ (e = 1 ∨ e = 2)) ∨
           (d = 5 ∧ e = 1)) := by
-        simpa [unpaidFour, d, and_assoc, or_assoc] using hpaid
+        simpa [unpaidFour, d, and_assoc, or_assoc] using! hpaid
       omega
     rcases hcases with ⟨hd, heq⟩ | ⟨hd, hesmall⟩
-    · have ht2 : Fintype.card block.Points = 2 := by simpa only [heq, pow_one] using ht
+    · have ht2 : Fintype.card block.Points = 2 := by simpa only [heq, pow_one] using! ht
       exact OriginalBinaryAffineSmallSharedSteps.two_dim_two_blocks J block P hp hd ht2 i
     · have hf := fibre_card_eq_prime_pow_dimension J block P
       change Nat.card block.Fibre = P.p^d at hf

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterStarOriginalMiddle
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalGeneratedEquivalence
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeRootGenerated
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterStarOriginalMiddle
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalGeneratedEquivalence
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeRootGenerated
+
+@[expose] public section
 
 /-! The literal diagram mate of the selected node-0 y/r conjugation
 identity. The ACTUAL folded F4 image is identity-field diagram-fixed;
 no automorphism of the derived group is lifted to the ambient group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix
@@ -69,7 +74,7 @@ private theorem fixed_conjugation_transport {G : Type*} [Group G]
     (tau : G→*G) (g r a b : G) (hg : tau g=g) (hr : tau r=r)
     (hab : tau a=b) (h : g*a*g⁻¹=r*a*r⁻¹) : g*b*g⁻¹=r*b*r⁻¹ := by
   have hh := congrArg tau h
-  simpa only [map_mul,map_inv,hg,hr,hab] using hh
+  simpa only [map_mul,map_inv,hg,hr,hab] using! hh
 
 theorem node_five_relation (m : ℕ) :
     fixedRawHom m (fourCycle m)*canonicalRoot rawData (Field m) false 5 1*

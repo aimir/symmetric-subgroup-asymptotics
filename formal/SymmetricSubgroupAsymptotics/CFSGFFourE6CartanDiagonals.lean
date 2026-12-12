@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6FoldedWeights
-import SymmetricSubgroupAsymptotics.CFSGFFourGradedCartanAction
-import SymmetricSubgroupAsymptotics.CFSGFFourFullRootAction
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLatticeDegree
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6FoldedWeights
+public import SymmetricSubgroupAsymptotics.CFSGFFourGradedCartanAction
+public import SymmetricSubgroupAsymptotics.CFSGFFourFullRootAction
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLatticeDegree
+
+@[expose] public section
 
 /-! The actual integral F4 Cartans are the four displayed lattice-weight
 diagonals. A kernel element of the SAME original-image action commutes
 with these Cartans, by evaluating its action on the actual tensor-lattice
 H generators. No faithfulness is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical TensorProduct
@@ -84,6 +89,6 @@ theorem image_kernel_commutes_cartan (K : Type) [Field K]
     (↑(g.val⁻¹) : Matrix Index Index K) = y.val at hh
   rw [hy] at hh
   have hm := congrArg (fun M : Matrix Index Index K=>M * (g.val : Matrix Index Index K)) hh
-  simpa only [mul_assoc,Units.inv_mul,mul_one] using hm
+  simpa only [mul_assoc,Units.inv_mul,mul_one] using! hm
 
 end SymmetricSubgroupAsymptotics.CFSGFFourE6CartanDiagonals

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleSmallDegreeTripleOrdinary
-import SymmetricSubgroupAsymptotics.TraceyOrdinarySporadicSmallRankResidual
-import SymmetricSubgroupAsymptotics.CFSGJ4TwentyThreeDivisor
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleSmallDegreeTripleOrdinary
+public import SymmetricSubgroupAsymptotics.TraceyOrdinarySporadicSmallRankResidual
+public import SymmetricSubgroupAsymptotics.CFSGJ4TwentyThreeDivisor
+
+@[expose] public section
 
 /-! The literal order23 witness excludes small actual J4 socle actions.
 The sharper finite-band outer estimate and existing tail therefore pay
@@ -8,6 +12,7 @@ every actual one-factor primitive J4 coarse-generator branch. The SAME
 numerical callback is retained; small imprimitive J4 components are not
 claimed closed here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleJFourCompleteOrdinary
 open PrimitiveSocleRawStructure CFSGReduction

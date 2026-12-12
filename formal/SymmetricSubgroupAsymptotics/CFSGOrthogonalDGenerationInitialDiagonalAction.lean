@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationInitialRootMatrices
-import SymmetricSubgroupAsymptotics.CFSGDiagonalUnitRootAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationInitialRootMatrices
+public import SymmetricSubgroupAsymptotics.CFSGDiagonalUnitRootAction
+
+@[expose] public section
 
 /-! Exact diagonal weights on the two initial D root lines. The torus
 fixes e1-e0 and scales e1+e_last by its primitive field parameter, not its
 square. In particular this step does not discard the three-element field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationInitialDiagonalAction
@@ -56,7 +61,7 @@ theorem initialStar_diagonal_conjugation (s : ℕ)
   apply Subtype.ext
   exact sparse_root_conjugation K T.val (fun b => (initialStarRoot K s false b).val)
     d hT _ _ _ _ (fun b => by
-      simpa only [Bool.false_eq_true, if_false] using (initialStarRoot_coe K s false b)) c a hp hn
+      simpa only [Bool.false_eq_true, if_false] using! (initialStarRoot_coe K s false b)) c a hp hn
 
 theorem torusPermutation_zero (s : ℕ) : torusPermutation s 0 = pen (s + 2) := by
   simp [torusPermutation, Equiv.Perm.mul_apply, Equiv.swap_apply_def,
@@ -88,7 +93,7 @@ theorem initialTorus_short_conjugation (s : ℕ) (g : Kˣ) (a : K) :
     (initialTorusDiagonal K s g) (initialTorus_coe K s g) 1 a
     (by rw [hv.1, hv.2.1, one_mul])
     (by rw [hv.2.2.1, hv.2.2.2.1, one_mul])
-  simpa only [one_mul] using h
+  simpa only [one_mul] using! h
 
 theorem initialTorus_star_conjugation (s : ℕ) (g : Kˣ) (a : K) :
     initialTorus K s g * initialStarRoot K s false a * (initialTorus K s g)⁻¹ =

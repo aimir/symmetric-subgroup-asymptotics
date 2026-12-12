@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalOppositeAlignment
-import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupHomInjective
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalOppositeAlignment
+public import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupHomInjective
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+
+@[expose] public section
 
 /-! Both literal diagram-fixed signed E6 upper groups inject into the
 ORIGINAL F4 model. Negative injectivity follows from the actual folded

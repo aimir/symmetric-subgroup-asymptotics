@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckNormalizedNegativeOne
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckNormalizedNegativeOne
+
+@[expose] public section
 
 /-! A unital positive field action determines the opposite sign through
 literal rank-one Weyl words. Every central-quotient rigidity premise is
@@ -22,7 +26,7 @@ theorem original_weyl_root_conjugation (a : Bool) (t : K) :
     originalWeylElement K a*originalSimpleHom K false a (Multiplicative.ofAdd t)*
       (originalWeylElement K a)⁻¹ = originalSimpleHom K true a (Multiplicative.ofAdd (-t)) := by
   simpa only [map_mul,map_inv,originalSimpleHom,MonoidHom.comp_apply,originalWeylElement,
-    generatedWeylElement] using congrArg (generatedToOriginal K) (generated_weyl_root_conjugation K a t)
+    generatedWeylElement] using! congrArg (generatedToOriginal K) (generated_weyl_root_conjugation K a t)
 
 private theorem opposite_action {L G : Type*} [Field L] [Group G]
     (X Y : Multiplicative L →* G) (w : G)
@@ -34,7 +38,7 @@ private theorem opposite_action {L G : Type*} [Field L] [Group G]
   have he := congrArg f (hw (-t))
   simp only [neg_neg,map_mul,map_inv,hfw,hX,map_neg] at he
   rw [hw] at he
-  simpa only [neg_neg] using he.symm
+  simpa only [neg_neg] using! he.symm
 
 theorem signed_parameter_action (p : ℕ) [Fact p.Prime] [CharP K p]
     (f : MulAut (Projective CartanMatrix.G₂ K)) (a : Bool) (tau : RingAut K)
@@ -44,7 +48,7 @@ theorem signed_parameter_action (p : ℕ) [Fact p.Prime] [CharP K p]
     ∀(neg:Bool) (t:K),f (originalSimpleHom K neg a (Multiplicative.ofAdd t))=
       originalSimpleHom K neg a (Multiplicative.ofAdd (tau t)) := by
   have h1 : f (originalSimpleHom K false a (Multiplicative.ofAdd 1))=
-      originalSimpleHom K false a (Multiplicative.ofAdd 1) := by simpa only [map_one] using hX 1
+      originalSimpleHom K false a (Multiplicative.ofAdd 1) := by simpa only [map_one] using! hX 1
   have hy1 := CFSGGTwoD4GeckNormalizedNegativeOne.negative_one_fixed K p f a hrange h1
   have hw : f (originalWeylElement K a)=originalWeylElement K a := by
     simp only [originalWeylElement,map_mul,h1,hy1]

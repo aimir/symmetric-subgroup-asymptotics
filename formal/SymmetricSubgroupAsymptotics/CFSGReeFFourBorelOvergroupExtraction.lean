@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourSimpleOvergroupExtraction
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBorelIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourSimpleOvergroupExtraction
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBorelIntersection
+
+@[expose] public section
 
 /-! Every strict overgroup of the actual positive normalizer contains
 one of the two literal relative Weyl elements. Actual fixed Bruhat
 factors are stripped inside the overgroup; a lattice-identity word is
 retained in the already-proved diagonal subgroup, not declared trivial. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBorelOvergroupExtraction
@@ -36,7 +41,7 @@ theorem exists_simple_relative_weyl_mem_of_borel_lt (m : ℕ)
       have hh := equal_action_model_residual_mem (Field m) (expandPaired s) [] hi
       change CFSGReeFFourOriginalWeylWords.modelWeylWord (Field m) (expandPaired s)∈
         modelDiagonalPart (Field m)
-      simpa only [modelWeylWord,inv_one,mul_one] using hh
+      simpa only [modelWeylWord,inv_one,mul_one] using! hh
     apply hgB
     rw [he]
     exact (fixedBorel m).mul_mem

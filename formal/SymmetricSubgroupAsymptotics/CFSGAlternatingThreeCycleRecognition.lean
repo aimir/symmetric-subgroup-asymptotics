@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGAlternatingStarAutomorphismExt
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingStarAutomorphismExt
+
+@[expose] public section
 
 /-! Actual point recognition of automorphisms preserving single
 3-cycles. The argument applies in degrees five and six as well. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -46,11 +51,11 @@ theorem exists_permutation_conjugation (a b c d : α) (hfour : [a,b,c,d].Nodup)
       exact product_square a b i j hij
     constructor
     · have hm := congrArg (fun x : alternatingGroup α => (f x).val) hp
-      simpa only [map_pow,map_mul,map_one,F] using hm
+      simpa only [map_pow,map_mul,map_one,F] using! hm
     · intro he
       have hm : f (s i*s j)=f 1 := by
         apply Subtype.ext
-        simpa only [map_mul,map_one,F] using he
+        simpa only [map_mul,map_one,F] using! he
       have hm' := congrArg (fun x : alternatingGroup α => x.val) (f.injective hm)
       change (s i).val*(s j).val=1 at hm'
       rw [hs i hia hib,hs j hja hjb] at hm'
@@ -91,6 +96,6 @@ theorem exists_permutation_conjugation (a b c d : α) (hfour : [a,b,c,d].Nodup)
   have he : s i=⟨cycle a b i,
     (cycle_isThreeCycle a b i hab (Ne.symm hia) (Ne.symm hib)).mem_alternatingGroup⟩ :=
     Subtype.ext (hs i hia hib)
-  simpa only [F,he] using hσ i hia hib
+  simpa only [F,he] using! hσ i hia hib
 
 end SymmetricSubgroupAsymptotics.CFSGAlternatingThreeCycleRecognition

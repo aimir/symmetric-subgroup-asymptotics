@@ -9,6 +9,7 @@ OWN projected group. That reducible projected action has at most five
 classes; the actual kernel has order at most four, giving twenty classes.
 No full-field closure or splitness of the original subgroup is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -53,11 +54,11 @@ theorem class_card_le_twenty (hp : p = 2) (hN : Nat.card N = 8)
     BinaryReducibleLinearClassBound.class_card_le_five hK hA ρ hρ W hWbot hWtop hstable
   have hKcard : Nat.card K ≤ 4 :=
     BinarySmallElementSemidirectClassBound.proper_subgroup_card_le 3
-      (by simpa using hN) K htop
+      (by simpa using! hN) K htop
   have hker : Nat.card (ConjClasses π.ker) ≤ 4 :=
     (Nat.card_le_card_of_surjective (@ConjClasses.mk π.ker _) ConjClasses.mk_surjective).trans
       ((AbelianSemidirectSubgroupCentralizerBound.kernel_card_le_intersection φ L).trans hKcard)
   exact (conjugacyClass_card_le_kernel_mul_range π).trans
-    (by simpa using Nat.mul_le_mul hker hclasses)
+    (by simpa using! Nat.mul_le_mul hker hclasses)
 
 end SymmetricSubgroupAsymptotics.BinaryProperIntersectionSemidirectClassBound

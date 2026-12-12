@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.SmallPrimaryLargeComplementMargins
+module
+
+public import SymmetricSubgroupAsymptotics.SmallPrimaryLargeComplementMargins
+
+@[expose] public section
 
 /-! A universal small-complement odd-primary margin. The matching and
 remaining costs belong to the SAME order and are optimized together.
 The exact small GL coefficients can supply C<=d^2-2 and m<=d-2; the
 scalar theorem itself uses polynomial doubling in every d>=4. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TinyComplementOddMargins
 
@@ -14,7 +19,7 @@ theorem joint_rate_le (M N m C A B u : ℝ) (hN : 2 ≤ N) (hM : N ≤ M)
   have hN0 : 0 < N := by linarith only [hN]
   have hrest0 : 0 ≤ C-m+1 := by linarith only [hmC]
   have hfirst : m*u ≤ m/2 := by
-    simpa only [div_eq_mul_inv,one_mul] using mul_le_mul_of_nonneg_left hu hm0
+    simpa only [div_eq_mul_inv,one_mul] using! mul_le_mul_of_nonneg_left hu hm0
   have hrest := div_le_div_of_nonneg_left hrest0 hN0 hM
   have hslope0 : 0 ≤ (1/2 : ℝ)-1/N :=
     sub_nonneg.mpr (one_div_le_one_div_of_le (by norm_num) hN)

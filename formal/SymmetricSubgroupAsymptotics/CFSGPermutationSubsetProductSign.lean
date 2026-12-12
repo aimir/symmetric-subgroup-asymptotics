@@ -3,6 +3,9 @@ import Mathlib.GroupTheory.SpecificGroups.Alternating
 
 /-! Parity of the literal sum-complement split embedding. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -15,6 +18,5 @@ theorem sign_splitEmbedding (a : Perm s) (b : Perm (sᶜ : Set X)) :
   change sign ((Equiv.sumCompl (fun x => x ∈ s)).permCongr (Equiv.sumCongr a b)) = _
   rw [sign_permCongr, sign_sumCongr]
   congr 1
-  exact sign_eq_sign_of_equiv _ _ (Equiv.refl _) (fun _ => rfl)
 
 end SymmetricSubgroupAsymptotics.CFSGPermutationSubsetProduct

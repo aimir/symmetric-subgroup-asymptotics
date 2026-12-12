@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PrimeDerivedCommutatorPairing
-import Mathlib.Algebra.Module.TransferInstance
-import Mathlib.LinearAlgebra.BilinearMap
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeDerivedCommutatorPairing
+public import Mathlib.Algebra.Module.TransferInstance
+public import Mathlib.LinearAlgebra.BilinearMap
+
+@[expose] public section
 
 /-! Transport the original derived-character pairing to the canonical
 prime evaluation space when its actual kernel is G'. The coordinate
@@ -8,6 +12,7 @@ vectors are evaluations of the original elements. No chosen finite model,
 independence assertion, or group-order premise is needed for this transport.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 

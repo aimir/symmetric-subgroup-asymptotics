@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOuterCardinalityAlignment
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOuterCardinalityAlignment
+
+@[expose] public section
 
 /-! Inner alignment bounds Out by an aligned subgroup index. Counting
 an inner subgroup in a two-step stabilizer tower needs no injectivity of
 its original group parameters and no normality of the counted subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOuterAlignedIndex
 open PrimitiveSocleRawStructure

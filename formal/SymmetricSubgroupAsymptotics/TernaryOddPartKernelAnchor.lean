@@ -15,6 +15,7 @@ of target or replacement of its kernel by an isomorphic group.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -30,7 +31,7 @@ theorem ternaryOddPart_isPGroup_two_of_three_dvd_quotient_card
   have hmul : 3 * Nat.card N ∣ 3 * 2 ^ a := by
     have h := mul_dvd_mul_right hthree (Nat.card N)
     rw [← Subgroup.card_eq_card_quotient_mul_card_subgroup N, hcard] at h
-    simpa only [Nat.mul_comm] using h
+    simpa only [Nat.mul_comm] using! h
   have hdiv : Nat.card N ∣ 2 ^ a :=
     Nat.dvd_of_mul_dvd_mul_left (by decide : 0 < 3) hmul
   obtain ⟨b, _, hb⟩ := (Nat.dvd_prime_pow Nat.prime_two).mp hdiv
@@ -49,7 +50,7 @@ theorem ternaryOddPart_isPGroup_two_or_le
   · right
     have hbot : P.map (QuotientGroup.mk' N) = ⊥ :=
       (P.map (QuotientGroup.mk' N)).eq_bot_of_card_eq hone
-    simpa only [QuotientGroup.ker_mk'] using
+    simpa only [QuotientGroup.ker_mk'] using!
       (P.map_eq_bot_iff.mp hbot)
   · left
     exact ternaryOddPart_isPGroup_two_of_three_dvd_quotient_card hcard N
@@ -104,7 +105,7 @@ theorem ternaryOddPart_exists_isPGroup_two_ker
   intro g hg
   apply Subgroup.mem_bot.mpr
   apply hfaithful g
-  simpa only [Subgroup.mem_iInf, MonoidHom.mem_ker] using hg
+  simpa only [Subgroup.mem_iInf, MonoidHom.mem_ker] using! hg
 
 end SymmetricSubgroupAsymptotics
 

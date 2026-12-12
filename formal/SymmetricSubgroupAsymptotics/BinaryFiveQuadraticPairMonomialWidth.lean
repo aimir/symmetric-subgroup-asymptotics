@@ -4,6 +4,9 @@ import Mathlib.Tactic.FinCases
 /-! Seven chains after retaining five of the six quadratic shears.
 The certificate ranges only over the six missing monomials and 32 labels. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.BinaryFiveQuadraticPairMonomialWidth
 

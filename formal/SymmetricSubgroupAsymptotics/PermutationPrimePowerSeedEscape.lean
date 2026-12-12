@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.BinarySylowCoverage
 is a conjugacy-invariant upward escape witness. No coverage or classification
 assertion is part of this definition or its transport proofs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.PermutationPrimePowerSeedEscape

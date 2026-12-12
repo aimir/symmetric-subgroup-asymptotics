@@ -1,10 +1,15 @@
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.Matrix.ToLin
+module
+
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+@[expose] public section
 
 /-! Literal unit matrices act on actual submodules by their natural
 linear maps. Invariance passes to the inverse without quotienting or
 replacing the submodule. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMatrixSubspaceUnitAction
 variable {K I : Type*} [Field K] [Fintype I] [DecidableEq I]

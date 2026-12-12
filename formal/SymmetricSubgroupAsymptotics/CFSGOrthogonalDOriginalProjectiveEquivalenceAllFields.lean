@@ -13,6 +13,7 @@ natural image action. Original/natural range equality supplies surjectivity.
 No source/matrix faithfulness, old simplicity or recognition premise occurs. -/
 set_option autoImplicit false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDOriginalProjectiveEquivalenceAllFields
 open CFSG.Models.Chevalley CFSGOrthogonalDSerreMatrices
 variable (K : Type) [Field K] (r : ℕ) (hr : 4 ≤ r)

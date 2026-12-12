@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.TraceyPrimePowerInput
-import Mathlib.FieldTheory.Finiteness
+module
+
+public import SymmetricSubgroupAsymptotics.TraceyPrimePowerInput
+public import Mathlib.FieldTheory.Finiteness
+
+@[expose] public section
 
 /-!
 # Counting invariant subspaces from uniform module generators
@@ -79,7 +83,7 @@ private theorem asSubmodule_eq_span_code
       refine ⟨⟨rho.asModuleEquiv v, hv⟩, ?_⟩
       exact rho.asModuleEquiv.symm_apply_apply v
   rw [hrange] at hmap
-  simpa only [f, code, Function.comp_def] using hmap.symm
+  exact hmap.symm
 
 private theorem code_injective : Function.Injective (code hgen) := by
   intro M N hMN

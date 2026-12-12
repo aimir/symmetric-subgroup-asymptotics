@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FusionCarrierYonedaTopFamily
-import SymmetricSubgroupAsymptotics.Non2PreE7ComparatorAbelianTowerTemplate
+module
+
+public import SymmetricSubgroupAsymptotics.FusionCarrierYonedaTopFamily
+public import SymmetricSubgroupAsymptotics.Non2PreE7ComparatorAbelianTowerTemplate
+
+@[expose] public section
 
 /-!
 # Refined-capacity earlier-owner template
@@ -16,6 +20,7 @@ needed by the full affine-wreath family.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 
@@ -124,7 +129,7 @@ noncomputable def
   tail_nonneg := fun _ _ => le_rfl
   broad_axis_envelope := by
     intro b N J
-    simpa only [zero_mul, add_zero] using D.broad_axis_envelope b N J
+    simpa only [zero_mul, add_zero] using! D.broad_axis_envelope b N J
 
 /-- Refined-capacity source data with a separate source-independent additive
 tail.  Only the main branch is transported through the reversible carrier;

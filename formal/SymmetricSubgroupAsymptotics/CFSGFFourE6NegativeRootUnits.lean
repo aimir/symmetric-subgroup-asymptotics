@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveRootUnits
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldOpposition
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveRootUnits
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldOpposition
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Actual integral Geck opposition transports the folded positive-root
 product to the negative roots. No faithfulness or recognition is used. -/
@@ -59,7 +63,8 @@ theorem folded_opposition (K : Type*) [CommRing K] (i : Fin 4) (t : K) :
       fieldOmega CartanMatrix.E₆ CartanMatrix.E₆_transpose E6_positive_definite E6Base K=
         1+t • fieldRoot realizationData K true i+t^2 • fieldSecond realizationData K true i
   simp only [mul_add,add_mul,mul_one,smul_mul_assoc,mul_smul_comm,
-    fieldOmega_square,hroot,hsecond]
+    fieldOmega_square CartanMatrix.E₆ CartanMatrix.E₆_transpose E6_positive_definite E6Base K,
+    hroot,hsecond]
 
 theorem folded_negative_root (K : Type*) [CommRing K] (i : Fin 4) (t : K) :
     canonicalRoot realizationData K true i t=

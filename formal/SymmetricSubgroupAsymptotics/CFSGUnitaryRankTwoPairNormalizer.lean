@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoOppositeNormalizerTorus
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoFlagNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoOppositeNormalizerTorus
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoFlagNormalizer
+
+@[expose] public section
 
 /-! The actual full upper/opposite Sylow normalizer intersection equals
 its literal projective torus. Both inclusions are proved on the original
 matrix cover; no abstract automorphism recognition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedDiagonalTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedDiagonalTorus
+
+@[expose] public section
 
 /-! Exact order of the actual retained Ree fixed diagonal subgroup.
 The count uses the proved original torus realization and injectivity,
 including at m=0, without simplicity or two-conjugate generation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourFixedDiagonalCardinality

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryFourPairE8MergeModel
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryFourPairE8MergeModel
+
+@[expose] public section
 
 /-!
 # The original pair/E8 profile chart
@@ -10,6 +14,7 @@ profile having one fewer block of four pairs and one more E8 occurrence.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite
@@ -159,7 +164,7 @@ def sourceCoverEquiv (n e : ℕ) :
       BinaryFourPairE8MergeModel.CoverFamily
         (D := BaseExterior Ω m U) n e (OrbitProfileProductFull m U) :=
   (coverChart Ω m U n e).mapSubgroup.toEquiv.subtypeEquiv (fun K => by
-    simpa only [MulEquiv.coe_mapSubgroup] using
+    exact
       (coverChart_family_iff Ω m U n e K).symm)
 
 abbrev TargetSignFamily (n e : ℕ) :=
@@ -268,7 +273,7 @@ def targetSignEquivMerged (n e : ℕ) :
       BinaryFourPairE8MergeModel.MergedFamily
         (D := BaseExterior Ω m U) n e (OrbitProfileProductFull m U) :=
   (targetChart Ω m U n (e+1)).mapSubgroup.toEquiv.subtypeEquiv (fun K => by
-    simpa only [MulEquiv.coe_mapSubgroup] using
+    exact
       (targetChart_family_iff Ω m U n (e+1) K).symm)
 
 /-- Complete coordinate-level comparison used by the profile weight: every

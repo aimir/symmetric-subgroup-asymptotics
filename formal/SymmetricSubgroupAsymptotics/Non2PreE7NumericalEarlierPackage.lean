@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7ExceptionalCatalogue
-import SymmetricSubgroupAsymptotics.Non2PreE7CharacterCertificateTemplate
-import SymmetricSubgroupAsymptotics.AffineComponentWidthCost
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7ExceptionalCatalogue
+public import SymmetricSubgroupAsymptotics.Non2PreE7CharacterCertificateTemplate
+public import SymmetricSubgroupAsymptotics.AffineComponentWidthCost
+
+@[expose] public section
 
 /-!
 # Numerically complete earlier-owner packages
@@ -12,6 +16,7 @@ bridge from a family template to the all-width catalogue aggregation.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

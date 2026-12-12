@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailMatrixEmbedding
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailMatrixEmbedding
+
+@[expose] public section
 
 /-! A literal matrix fixing both first coordinate axes and retaining
 both first coordinate functionals is exactly its tail extension. The
 same entry calculation extracts an actual inverse tail matrix unit. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -18,13 +23,13 @@ theorem matrix_eq_tail (n : ℕ) (A : Mat K (n + 1))
     (hrn : ∀ v : Index (n + 1) → K, (A *ᵥ v) (Sum.inr 0) = v (Sum.inr 0)) :
     tailMatrixHom K n (A.submatrix (tailIndex n) (tailIndex n)) = A := by
   have hpc (x : Index (n + 1)) : A x (Sum.inl 0) = (Pi.single (Sum.inl (0 : Fin (n + 1))) (1 : K) : Index (n + 1) → K) x := by
-    simpa only [Matrix.mulVec_single_one, Matrix.col, Matrix.transpose_apply] using congrFun hp x
+    simpa only [Matrix.mulVec_single_one, Matrix.col, Matrix.transpose_apply] using! congrFun hp x
   have hnc (x : Index (n + 1)) : A x (Sum.inr 0) = (Pi.single (Sum.inr (0 : Fin (n + 1))) (1 : K) : Index (n + 1) → K) x := by
-    simpa only [Matrix.mulVec_single_one, Matrix.col, Matrix.transpose_apply] using congrFun hn x
+    simpa only [Matrix.mulVec_single_one, Matrix.col, Matrix.transpose_apply] using! congrFun hn x
   have hpr (x : Index (n + 1)) : A (Sum.inl 0) x = (Pi.single x (1 : K) : Index (n + 1) → K) (Sum.inl 0) := by
-    simpa only [Matrix.mulVec_single_one, Matrix.col, Matrix.transpose_apply] using hrp (Pi.single x 1)
+    simpa only [Matrix.mulVec_single_one, Matrix.col, Matrix.transpose_apply] using! hrp (Pi.single x 1)
   have hnr (x : Index (n + 1)) : A (Sum.inr 0) x = (Pi.single x (1 : K) : Index (n + 1) → K) (Sum.inr 0) := by
-    simpa only [Matrix.mulVec_single_one, Matrix.col, Matrix.transpose_apply] using hrn (Pi.single x 1)
+    simpa only [Matrix.mulVec_single_one, Matrix.col, Matrix.transpose_apply] using! hrn (Pi.single x 1)
   ext i j
   obtain ⟨i, rfl⟩ := (tailEquiv n).surjective i
   obtain ⟨j, rfl⟩ := (tailEquiv n).surjective j
@@ -64,13 +69,13 @@ theorem exists_tail_unit (n : ℕ) (u : (Mat K (n + 1))ˣ)
   have hpi : (↑(u⁻¹) : Mat K (n + 1)) *ᵥ Pi.single (Sum.inl 0) 1 = Pi.single (Sum.inl 0) 1 := by
     have h := congrArg (fun v : Index (n + 1) → K =>
       (↑(u⁻¹) : Mat K (n + 1)) *ᵥ v) hp
-    dsimp only at h
+    dsimp -failIfUnchanged only at h
     rw [Matrix.mulVec_mulVec, Units.inv_mul, Matrix.one_mulVec] at h
     exact h.symm
   have hni : (↑(u⁻¹) : Mat K (n + 1)) *ᵥ Pi.single (Sum.inr 0) 1 = Pi.single (Sum.inr 0) 1 := by
     have h := congrArg (fun v : Index (n + 1) → K =>
       (↑(u⁻¹) : Mat K (n + 1)) *ᵥ v) hn
-    dsimp only at h
+    dsimp -failIfUnchanged only at h
     rw [Matrix.mulVec_mulVec, Units.inv_mul, Matrix.one_mulVec] at h
     exact h.symm
   have hrpi (v : Index (n + 1) → K) :

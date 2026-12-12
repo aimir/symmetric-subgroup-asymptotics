@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.ActualWreathCompressionTowerExistence
-import SymmetricSubgroupAsymptotics.AffineJointElementaryCapacity
-import SymmetricSubgroupAsymptotics.ChiefOrbitEvaluation
-import SymmetricSubgroupAsymptotics.InducedSubquotientGenerators
-import SymmetricSubgroupAsymptotics.DualGeneratorSchurCapacity
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathCompressionTowerExistence
+public import SymmetricSubgroupAsymptotics.AffineJointElementaryCapacity
+public import SymmetricSubgroupAsymptotics.ChiefOrbitEvaluation
+public import SymmetricSubgroupAsymptotics.InducedSubquotientGenerators
+public import SymmetricSubgroupAsymptotics.DualGeneratorSchurCapacity
+
+@[expose] public section
 
 /-!
 # Affine capacity for every actual wreath-compression state
@@ -253,7 +257,7 @@ theorem inducedIntertwiner_injective (i₀ : I) :
     have hraw : PermutationalWreathProduct.Compression.kernelCoordinate
         S.rho phi i₀ (MulAut.conjNormal a n) = 1 := by
       apply C.equiv.injective
-      simpa only [map_one] using hlocal
+      simpa only [map_one] using! hlocal
     have hleft := congrArg Subtype.val hraw
     have hnright : (S.rho n.1).right = 1 :=
       ((PermutationalWreathProduct.mem_mapBase_ker_iff
@@ -282,7 +286,7 @@ theorem inducedIntertwiner_injective (i₀ : I) :
     apply PermutationalWreathProduct.Compression.kernelCoordinate_joint_injective
       S.rho phi S.rho_injective
     funext i
-    simpa only [map_one] using hcoord i
+    simpa only [map_one] using! hcoord i
   have hvw0 : v - w = 0 := by
     rw [← hnval, hn1, map_one]
     rfl
@@ -335,12 +339,12 @@ noncomputable def refinedCapacityData
   have hH' : TraceyRefinedInducedCapacityBounds C.p
       (Module.finrank (ZMod C.p) C.V) (Fintype.card I)
         ((Classical.choose hp : ℕ) : ℝ) := by
-    simpa only [S.topPointStabilizer_index] using
+    simpa only [S.topPointStabilizer_index] using!
       (Classical.choose_spec hp).1
   have hK' : TraceyRefinedInducedCapacityBounds C.p
       (Module.finrank (ZMod C.p) C.V) (Fintype.card I)
         ((Classical.choose hd : ℕ) : ℝ) := by
-    simpa only [S.topPointStabilizer_index] using
+    simpa only [S.topPointStabilizer_index] using!
       (Classical.choose_spec hd).1
   have hprimal : UniformSubrepresentationGeneratorBound
       (inducedRepresentation S phi C i) (Classical.choose hp) :=
@@ -351,7 +355,7 @@ noncomputable def refinedCapacityData
   refine
     { H := max (Classical.choose hp) (Classical.choose hd)
       bounds := by
-        simpa only [Nat.cast_max] using hH'.max hK'
+        simpa only [Nat.cast_max] using! hH'.max hK'
       primal := uniformSubrepresentationGeneratorBound_mono _ hprimal
         (le_max_left (Classical.choose hp) (Classical.choose hd))
       dual := uniformSubrepresentationGeneratorBound_mono _ hdual
@@ -419,10 +423,10 @@ theorem invariant_count_le
     rcases le_total Hhalf Hlog with h | h
     · simpa only [inducedRepresentation, H, Hhalf, Hlog,
         inducedCapacityCeiling, S.topPointStabilizer_index i₀,
-        min_eq_left h] using huniformHalf
+        min_eq_left h] using! huniformHalf
     · simpa only [inducedRepresentation, H, Hhalf, Hlog,
         inducedCapacityCeiling, S.topPointStabilizer_index i₀,
-        min_eq_right h] using huniformLog
+        min_eq_right h] using! huniformLog
   have hambient : UniformSubrepresentationGeneratorBound
       (ambientRepresentation S phi C)
       H := by
@@ -567,10 +571,10 @@ theorem sharpSectionCapacity_le
     rcases le_total Hhalf Hlog with h | h
     · simpa only [inducedRepresentation, H, Hhalf, Hlog,
         inducedCapacityCeiling, S.topPointStabilizer_index i₀,
-        min_eq_left h] using hhalf
+        min_eq_left h] using! hhalf
     · simpa only [inducedRepresentation, H, Hhalf, Hlog,
         inducedCapacityCeiling, S.topPointStabilizer_index i₀,
-        min_eq_right h] using hlog
+        min_eq_right h] using! hlog
   have hgen : RepresentationGeneratedBy
       (inflatedSectionRepresentation S phi C N).dual H :=
     representationDual_generated_of_subquotient
@@ -826,9 +830,9 @@ noncomputable def elementaryCapacityInput
   refine ⟨(jointCapacityInputRefined S phi C i₀ D).toJointCapacity
     (hpi := QuotientGroup.mk'_surjective (K S phi)), ?_, ?_, ?_, ?_, ?_⟩
   · simpa only [AffineJointElementaryCapacityInput.toJointCapacity,
-      jointCapacityInputRefined] using D.bounds.half
+      jointCapacityInputRefined] using! D.bounds.half
   · simpa only [AffineJointElementaryCapacityInput.toJointCapacity,
-      jointCapacityInputRefined] using D.bounds.logarithmic
+      jointCapacityInputRefined] using! D.bounds.logarithmic
   · exact D.bounds
   · exact ⟨D.H, rfl⟩
   · exact jointCapacityRefined_coefficient_le S phi C i₀ D

@@ -238,9 +238,9 @@ def nativeFrame : TernaryHeisenbergSingerGeneratorFrame.Frame Image where
   y_cube := (power044 unitA unitB).trans equation_y_cube
   z_cube := (power049 unitA unitB).trans equation_z_cube
   commute_xz := by
-    simpa only [node044,node043] using equation_x_commutes_z
+    simpa only [Commute, SemiconjBy, node044,node043] using equation_x_commutes_z
   commute_yz := by
-    simpa only [node046,node045] using equation_y_commutes_z
+    simpa only [Commute, SemiconjBy, node046,node045] using equation_y_commutes_z
   collect := by
     simpa only [node049,node048,node047] using equation_canonical_collect
   central_ne_one := by

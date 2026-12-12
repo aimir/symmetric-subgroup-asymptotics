@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryDegreeSixteenJointWidthRankModels
 /-! Joint rank/width saturation yields zero affine frames on the SAME
 original degree-sixteen source, retaining the exact actual kernel radical. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 
@@ -58,7 +61,7 @@ theorem exists_joint_zero_frame
     have hgen : Subgroup.closure (Set.range fun i => E.top (u i)) = E.top.range := by
       rw [show (fun i => E.top (u i)) = BinaryMenuCayley8T3.generators from funext hu,← hH]
     refine ⟨E.reorient a,E.eq_reoriented_split_of_generated_conjugate u hgen a hconj,Or.inl ?_⟩
-    simpa only [reorient_top,reorient_kernelSpace,reorient_ambientAxis] using
+    simpa only [reorient_top,reorient_kernelSpace,reorient_ambientAxis] using!
       (show E.top.range = Subgroup.closure (Set.range BinaryMenuCayley8T3.generators) ∧
         E.kernelSpace = BinaryRegularEightSquareCarry.K46 ∧
         E.ambientAxis (primeRelativeRadical 2 E.top.ker) = BinaryRegularEightSquareCarry.R46 from
@@ -69,7 +72,7 @@ theorem exists_joint_zero_frame
       rw [show (fun i => E.top (u i)) = BinaryHeisenbergEightSquareCarry.originalSelected from funext hu,
         BinaryHeisenbergEightSquareCarry.selected_closure_eq_original,← hH]
     refine ⟨E.reorient a,E.eq_reoriented_split_of_generated_conjugate u hgen a hconj,Or.inr ?_⟩
-    simpa only [reorient_top,reorient_kernelSpace,reorient_ambientAxis] using
+    simpa only [reorient_top,reorient_kernelSpace,reorient_ambientAxis] using!
       (show E.top.range = Subgroup.closure (Set.range BinaryMenuCayley8T22.generators) ∧
         E.kernelSpace = BinaryHeisenbergEightSquareCarry.K14 ∧
         E.ambientAxis (primeRelativeRadical 2 E.top.ker) = BinaryHeisenbergEightSquareCarry.R14 from

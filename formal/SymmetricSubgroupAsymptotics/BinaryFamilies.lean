@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CriticalFamilyAsymptotic
-import Mathlib.GroupTheory.PGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CriticalFamilyAsymptotic
+public import Mathlib.GroupTheory.PGroup
+
+@[expose] public section
 
 /-!
 # Complete fixed-point-free binary families

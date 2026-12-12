@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarPointFunctionals
-import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarFieldCoherence
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarPointFunctionals
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarFieldCoherence
+
+@[expose] public section
 
 /-! Actual representatives of two quadratic-singular pieces retain the
 same polar zero locus as their source vectors. Their images are genuinely
 Q-zero; no assertion is inferred just from a characteristic-two polar form. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspacePoints
 open CFSGSingularPlaneTriangle

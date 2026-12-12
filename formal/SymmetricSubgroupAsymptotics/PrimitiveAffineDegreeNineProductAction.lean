@@ -11,6 +11,7 @@ each Lean check within the workspace memory ceiling.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

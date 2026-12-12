@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootOrbitTransitive
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePGroup
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootGenerators
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateElementaryRootParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootOrbitTransitive
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePGroup
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootGenerators
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateElementaryRootParameters
+
+@[expose] public section
 
 /-! Every lattice-labelled actual root subgroup is a defining-prime
 group, by a literal word conjugating an original positive simple root.

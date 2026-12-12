@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSimpleRootOrbit
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWeylAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSimpleRootOrbit
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWeylAction
+
+@[expose] public section
 
 /-! Every pair of ORIGINAL norm-two lattice roots is joined by an
 actual simple-reflection word. Consequently their actual matrix root

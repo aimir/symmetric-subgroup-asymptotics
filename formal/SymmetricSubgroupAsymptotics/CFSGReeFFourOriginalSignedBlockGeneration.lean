@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourSignedBlockGeneration
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalSignedRootAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourSignedBlockGeneration
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalSignedRootAction
+
+@[expose] public section
 
 /-! Signed-simple-block generation and pointwise faithfulness in the
 SAME original Ree quotient. A subgroup is pulled back through the proved
 surjection; no automorphism is pulled back. The result applies to actual
 homomorphisms and hence to original quotient automorphisms. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalSignedBlockGeneration

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotentNormalizer
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBBorelPSubgroups
-import SymmetricSubgroupAsymptotics.CFSGSylowNormalizerMaximality
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBBorelSoluble
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotentNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBBorelPSubgroups
+public import SymmetricSubgroupAsymptotics.CFSGSylowNormalizerMaximality
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBBorelSoluble
+
+@[expose] public section
 
 /-! The literal odd-characteristic B-unipotent group is a Sylow subgroup over every finite
 field of its defining characteristic. Its actual normalizer is soluble;
 no group-order formula or abstract recognition hypothesis is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotent
 open CFSGOrthogonalBSerreMatrices
@@ -25,9 +30,9 @@ def unipotentSylow (K : Type) [Field K] [Finite K] (p r : ℕ)
       unipotent K (r + 1) := rfl
 
 theorem normalizer_unipotent_soluble (K : Type) [Field K] (r : ℕ) (h2 : (2 : K) ≠ 0) :
-    IsSolvable (Subgroup.normalizer
+    Group.IsSolvable (Subgroup.normalizer
       (unipotent K (r + 1) : Set (elementaryRootGroup K (r + 1)))) := by
-  letI : IsSolvable (borel K (r + 1)) := borel_soluble K (r + 1)
+  letI : Group.IsSolvable (borel K (r + 1)) := borel_soluble K (r + 1)
   exact solvable_of_solvable_injective
     (f := Subgroup.inclusion (normalizer_unipotent_le_borel K h2 r))
     (Subgroup.inclusion_injective _)

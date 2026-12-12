@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.C3PhysicalOwnerAlignedContinuation
-import SymmetricSubgroupAsymptotics.TernaryThreeGroupRankBudgetOwner
+module
+
+public import SymmetricSubgroupAsymptotics.C3PhysicalOwnerAlignedContinuation
+public import SymmetricSubgroupAsymptotics.TernaryThreeGroupRankBudgetOwner
+
+@[expose] public section
 
 /-!
 # Ternary p-group rows on aligned high-C3 cells
@@ -12,6 +16,7 @@ not assigned a numerical row here.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

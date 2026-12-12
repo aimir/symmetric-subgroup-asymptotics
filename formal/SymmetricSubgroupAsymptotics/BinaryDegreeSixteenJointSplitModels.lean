@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.PGroupGeneratorAbelianizationOrder
 models. Kernel-radical saturation is proved from the full original
 abelianization order, not assumed as an additional structure input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame

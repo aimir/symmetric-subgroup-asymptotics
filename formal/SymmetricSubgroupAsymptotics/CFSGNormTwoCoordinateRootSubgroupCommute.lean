@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootPairCommute
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCanonicalSimpleRootLine
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWeylAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootPairCommute
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCanonicalSimpleRootLine
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWeylAction
+
+@[expose] public section
 
 /-! Pairing zero or one makes the two actual root subgroups commute.
 The Weyl-word membership statement retains the same lattice root label;
 there is no choice of a new root parametrization in its conclusion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootSubgroupCommute

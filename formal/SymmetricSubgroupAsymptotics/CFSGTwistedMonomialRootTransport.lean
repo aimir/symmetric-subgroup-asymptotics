@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGMonomialUnitRootAction
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMonomialUnitRootAction
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! A full root line can be propagated by A*W even when W itself is
 not yet in the generating subgroup. The actual factor A must commute
 with the output root line. This retains the original subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedMonomialRootTransport
 open CFSGTypeAMonomialMatrices CFSGMonomialUnitRootAction

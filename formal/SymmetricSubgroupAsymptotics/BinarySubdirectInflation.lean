@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryTransgressionExact
-import SymmetricSubgroupAsymptotics.PrimeFrattiniSurjection
-import SymmetricSubgroupAsymptotics.PrimeSubdirectNormalHead
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryTransgressionExact
+public import SymmetricSubgroupAsymptotics.PrimeFrattiniSurjection
+public import SymmetricSubgroupAsymptotics.PrimeSubdirectNormalHead
+
+@[expose] public section
 
 /-! The actual H² inflation defect in an original full subdirect product.
 Its increment is bounded by the relative head of the literal first axis
 inside the complete evaluation kernel. No proxy dimension replaces H². -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

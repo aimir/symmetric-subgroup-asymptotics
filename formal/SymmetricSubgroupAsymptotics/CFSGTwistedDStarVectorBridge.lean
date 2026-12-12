@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedTailOrthogonality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedTailOrthogonality
+
+@[expose] public section
 
 /-! An actual singular axis and three companions admit a singular
 bridge perpendicular to the axis and nonorthogonal to all companions.
 The exact not-both-R11 condition is retained; no three-hyperplane
 avoidance inference is made over F2. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDStarVectorBridge
@@ -34,7 +39,7 @@ theorem exists_star_vector (s : ℕ) (q : CFSG.PrimePower)
   let A := fixedQuadraticForm (s + 2) q
   let B := A.polarBilin
   have hraw := congrArg (fun a : fixedField q => (a : q.Extension 2)) hQu
-  dsimp only at hraw
+  dsimp -failIfUnchanged only at hraw
   rw [fixedQuadraticForm_apply] at hraw
   obtain ⟨g, hg⟩ := CFSGTwistedDAllRankSingularOrbit.exists_normalize_all (s + 2) q
     u.val u.property hraw (fun he => hu (Subtype.ext he))

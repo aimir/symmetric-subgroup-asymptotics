@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6RegularPositive
-import SymmetricSubgroupAsymptotics.CFSGFFourE6RootSubgroups
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveSylow
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalizerSoluble
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRegularPositiveUniqueness
-import SymmetricSubgroupAsymptotics.CFSGExceptionalNormalizerWordIdentity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6RegularPositive
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6RootSubgroups
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveSylow
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalizerSoluble
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRegularPositiveUniqueness
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalNormalizerWordIdentity
+
+@[expose] public section
 
 /-! The ambient E6 Sylow and its soluble normalizer, together with the
 actual folded regular element. Every ambient conjugate Sylow containing
 this element is the displayed positive Sylow. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
@@ -42,11 +47,11 @@ theorem ambientSylow_coe (K : Type) [Field K] [Finite K]
     (ambientSylow K p : Subgroup (AmbientGroup K))=AmbientPositive K := rfl
 
 theorem ambient_normalizer_soluble (K : Type) [Field K] :
-    IsSolvable (Subgroup.normalizer (AmbientPositive K : Set (AmbientGroup K))) := by
+    Group.IsSolvable (Subgroup.normalizer (AmbientPositive K : Set (AmbientGroup K))) := by
   let N : Subgroup ((Matrix Index Index K)ˣ) :=
     Subgroup.normalizer (E6Positive K : Set _)⊓AmbientGroup K
-  letI : IsSolvable (diagramGroup CartanMatrix.E₆) := E6_diagram_soluble
-  letI : IsSolvable N := normalizer_inter_model_soluble CartanMatrix.E₆ CartanMatrix.E₆_diag
+  letI : Group.IsSolvable (diagramGroup CartanMatrix.E₆) := E6_diagram_soluble
+  letI : Group.IsSolvable N := normalizer_inter_model_soluble CartanMatrix.E₆ CartanMatrix.E₆_diag
     CartanMatrix.E₆_transpose E6_positive_definite CartanMatrix.E₆_off_diag_nonpos
     K E6Signs E6_signs_square E6_signs_cartan
   have hm : (AmbientPositive K).map (AmbientGroup K).subtype=E6Positive K := by
@@ -62,7 +67,7 @@ theorem ambient_normalizer_soluble (K : Type) [Field K] :
     { toFun := fun x=>⟨x.val.val,hn ⟨x.val,x.property,rfl⟩⟩
       map_one' := rfl
       map_mul' := fun _ _=>rfl }
-  apply solvable_of_solvable_injective (f:=f)
+  apply Group.isSolvable_of_isSolvable_injective (f:=f)
   intro x y h
   apply Subtype.ext
   apply Subtype.ext

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexAllRankRootLines
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexShears
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexAllRankRootLines
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexShears
+
+@[expose] public section
 
 /-! The original alternating shear membership theorem extended to the
 actual rank-two and rank-three D tails using proved all-rank root lines.
 No low-rank matrix/model correspondence is inserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators Matrix

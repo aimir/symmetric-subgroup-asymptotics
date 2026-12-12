@@ -1,7 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGSignedCartanReflections
-import SymmetricSubgroupAsymptotics.CFSGCartanDiagramLinearAction
-import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixColumnTransport
-import Mathlib.Data.ZMod.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSignedCartanReflections
+public import SymmetricSubgroupAsymptotics.CFSGCartanDiagramLinearAction
+public import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixColumnTransport
+public import Mathlib.Data.ZMod.Basic
+
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+@[expose] public section
 
 /-! A literal mod-three discriminant vector excludes the nontrivial E6
 Cartan-diagram permutation from an actual root-lattice Weyl word. This is

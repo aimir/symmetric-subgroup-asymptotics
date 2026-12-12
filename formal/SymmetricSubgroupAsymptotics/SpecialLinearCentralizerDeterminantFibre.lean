@@ -6,6 +6,7 @@ inside its actual GL class. The same witness property transports through
 actual GL conjugators. This is structural input for the existing normal
 forms, not a supplied class capacity or a conjugacy classification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SpecialLinearCentralizerDeterminantFibre
@@ -71,7 +72,7 @@ theorem class_fibre_card_le_one [Finite K] (A : Matrix.SpecialLinearGroup I K)
       ConjClasses.map E.symm.toMonoidHom (ConjClasses.map E.toMonoidHom d.val) at hh
     rw [←hg,←hh'] at hh ⊢
     change ConjClasses.mk (E.symm (E g))=ConjClasses.mk (E.symm (E h)) at hh
-    simpa only [E.symm_apply_apply] using hh
+    simpa only [E.symm_apply_apply] using! hh
   have hb := NormalSubgroupConjugacyFibre.fibre_card_le_join_centralizer_index
     (specialLinearKernel K I) (E A)
   exact (Nat.card_le_card_of_injective embed hinj).trans

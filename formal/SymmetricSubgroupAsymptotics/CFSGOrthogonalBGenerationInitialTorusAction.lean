@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationDiagonalAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationInitialDiagonalValues
-import SymmetricSubgroupAsymptotics.CFSGMonomialUnitRootAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationDiagonalAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationInitialDiagonalValues
+public import SymmetricSubgroupAsymptotics.CFSGMonomialUnitRootAction
+
+@[expose] public section
 
 /-! The two exact torus actions required by the odd B root filter.
 The first torus fixes alpha and scales beta by g, while its actual
 Coxeter conjugate scales both by g. The two tori commute as literal
 diagonal matrices, independently of the Coxeter's retained signs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationInitialTorusAction
@@ -41,7 +46,7 @@ theorem initialTorus_alpha (h2 : (2 : K) ≠ 0) (s : ℕ) (g : Kˣ) (a : K) :
     (initialDiagonal K s g) (initialTorus_val K h2 s g) 1 a
     (by rw [hv.1, hv.2.1, one_mul])
     (by rw [hv.2.2.1, hv.2.2.2.1, one_mul])
-  simpa only [one_mul] using hh
+  simpa only [one_mul] using! hh
 
 theorem initialTorus_beta (h2 : (2 : K) ≠ 0) (s : ℕ) (g : Kˣ) (a : K) :
     (initialTorus K h2 s g).val * betaUnit K s a * (initialTorus K h2 s g).val⁻¹ =

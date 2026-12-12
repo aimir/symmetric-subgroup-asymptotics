@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryPlaneSingleKernelCubic
-import SymmetricSubgroupAsymptotics.BinaryPlaneCubicScalarChart
-import SymmetricSubgroupAsymptotics.BinaryCubicScalarLinearRepresentation
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPlaneSingleKernelCubic
+public import SymmetricSubgroupAsymptotics.BinaryPlaneCubicScalarChart
+public import SymmetricSubgroupAsymptotics.BinaryCubicScalarLinearRepresentation
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! Honest scalar coordinates for the centralizer of the actual common
 cubic subgroup. The larger original group is not asserted scalar-linear. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneSingleKernelScalarAction

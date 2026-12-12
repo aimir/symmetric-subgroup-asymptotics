@@ -11,12 +11,15 @@ module on the transitive point set. This is a specialization of the
 published theorem, not a verbatim quotation. We retain both defining
 integer inequalities for `E_sol`; no fractional capacity is imported. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
 /-- The exact published `E_sol` formula and its uniform generator meaning. -/
 def TraceySolublePermutationFormulaRawInput : Prop :=
-  ∀ (G X : Type) [Group G] [Finite G] [IsSolvable G]
+  ∀ (G X : Type) [Group G] [Finite G] [Group.IsSolvable G]
     [Finite X] [MulAction G X] [MulAction.IsPretransitive G X],
     ∃ d : ℕ, TraceyBinarySolubleFormulaBounds (Nat.card X) d ∧
       UniformSubrepresentationGeneratorBound
@@ -25,7 +28,7 @@ def TraceySolublePermutationFormulaRawInput : Prop :=
 /-- Derive invariant-head arithmetic from the module generator statement. -/
 theorem traceySolublePermutation_head_formula
     (h : TraceySolublePermutationFormulaRawInput)
-    (G X : Type) [Group G] [Finite G] [IsSolvable G]
+    (G X : Type) [Group G] [Finite G] [Group.IsSolvable G]
     [Finite X] [MulAction G X] [MulAction.IsPretransitive G X]
     (M : Subrepresentation (permutationFunctionRepresentation (ZMod 2) G X)) :
     TraceyBinarySolubleFormulaBounds (Nat.card X)

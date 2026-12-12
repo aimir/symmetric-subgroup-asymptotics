@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.C3PhysicalOwnerAlignedContinuation
-import SymmetricSubgroupAsymptotics.FusionAcceptedOrbitChartAt
+module
+
+public import SymmetricSubgroupAsymptotics.C3PhysicalOwnerAlignedContinuation
+public import SymmetricSubgroupAsymptotics.FusionAcceptedOrbitChartAt
+
+@[expose] public section
 
 /-!
 # The natural-A4 branch on aligned high-C3 cells is empty
@@ -14,6 +18,7 @@ coefficient is zero.  No numerical packet estimate is used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

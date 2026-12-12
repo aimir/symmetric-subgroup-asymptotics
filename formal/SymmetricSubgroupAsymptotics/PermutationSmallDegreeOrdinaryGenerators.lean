@@ -7,6 +7,7 @@ import Mathlib.Tactic.IntervalCases
 permutation-generator induction. The full S3 exception is retained.
 Only actual group orders and a proper-subgroup index are used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PermutationSmallDegreeOrdinaryGenerators
 open FiniteGroupBinaryOrderGenerators
@@ -15,7 +16,7 @@ theorem proper_three_card_le_three (J : Subgroup (Equiv.Perm (Fin 3))) (hJ : J�
     Nat.card J≤3 := by
   have hi : 2≤J.index := J.one_lt_index_of_ne_top hJ
   have hprod : J.index*Nat.card J=6 := by
-    simpa only [Nat.card_perm,Nat.card_fin] using J.index_mul_card
+    simpa only [Nat.card_perm,Nat.card_fin] using! J.index_mul_card
   have hh : 2*Nat.card J≤6 := (Nat.mul_le_mul_right (Nat.card J) hi).trans_eq hprod
   omega
 
@@ -32,13 +33,13 @@ theorem two_mul_genRank_le_degree (n : ℕ) (J : Subgroup (Equiv.Perm (Fin n)))
   have hcard : Nat.card J≤n.factorial := by
     have hh := Nat.card_le_card_of_injective
       (Subtype.val : J→Equiv.Perm (Fin n)) Subtype.val_injective
-    simpa only [Nat.card_perm,Nat.card_fin] using hh
+    simpa only [Nat.card_perm,Nat.card_fin] using! hh
   interval_cases n
-  · have h := genRank_le_of_card_le_two_pow J 0 (by simpa using hcard)
+  · have h := genRank_le_of_card_le_two_pow J 0 (by simpa using! hcard)
     omega
-  · have h := genRank_le_of_card_le_two_pow J 0 (by simpa using hcard)
+  · have h := genRank_le_of_card_le_two_pow J 0 (by simpa using! hcard)
     omega
-  · have h := genRank_le_of_card_le_two_pow J 1 (by simpa using hcard)
+  · have h := genRank_le_of_card_le_two_pow J 1 (by simpa using! hcard)
     omega
   · have h := rank_le_one_of_card_le_three J (proper_three_card_le_three J (h3 rfl))
     omega

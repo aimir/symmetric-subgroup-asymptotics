@@ -8,6 +8,9 @@ generate a dihedral group with rotation exponent dividing four, and the
 third commutes with both. This supplies a uniform Sylow seed for the
 alternating reflection/cross-swap construction without finite tables. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGDihedralTwoGroupWords
@@ -40,16 +43,16 @@ theorem closure_three_involutions_isPGroup (p q a : G)
     (hp : p ^ 2 = 1) (hq : q ^ 2 = 1) (ha : a ^ 2 = 1)
     (hr : (p * q) ^ 4 = 1) (hap : Commute a p) (haq : Commute a q) :
     IsPGroup 2 (Subgroup.closure ({p, q, a} : Set G)) := by
-  have hpp : p * p = 1 := by simpa only [pow_two] using hp
-  have hqq : q * q = 1 := by simpa only [pow_two] using hq
+  have hpp : p * p = 1 := by simpa only [pow_two] using! hp
+  have hqq : q * q = 1 := by simpa only [pow_two] using! hq
   have hpi : p⁻¹ = p := inv_eq_of_mul_eq_one_right hpp
   have hqi : q⁻¹ = q := inv_eq_of_mul_eq_one_right hqq
   let R := Subgroup.zpowers (p * q)
   let D := Subgroup.zpowers p ⊔ R
   have hp2 : IsPGroup 2 (Subgroup.zpowers p) :=
-    zpowers_isPGroup_of_pow p 1 (by simpa using hp)
+    zpowers_isPGroup_of_pow p 1 (by simpa using! hp)
   have hr2 : IsPGroup 2 R :=
-    zpowers_isPGroup_of_pow (p * q) 2 (by simpa using hr)
+    zpowers_isPGroup_of_pow (p * q) 2 (by simpa using! hr)
   have hpN : Subgroup.zpowers p ≤ Subgroup.normalizer (R : Set G) := by
     apply Subgroup.zpowers_le.mpr
     apply normalizes_zpowers_of_inverts
@@ -62,7 +65,7 @@ theorem closure_three_involutions_isPGroup (p q a : G)
     (Subgroup.mem_zpowers p)
   have hrD : p * q ∈ D := (show R ≤ D from le_sup_right) (Subgroup.mem_zpowers (p * q))
   have hqD : q ∈ D := by
-    simpa only [inv_mul_cancel_left] using D.mul_mem (D.inv_mem hpD) hrD
+    simpa only [inv_mul_cancel_left] using! D.mul_mem (D.inv_mem hpD) hrD
   have har : Commute a (p * q) := by
     change a * (p * q) = (p * q) * a
     calc
@@ -79,7 +82,7 @@ theorem closure_three_involutions_isPGroup (p q a : G)
   have haN : Subgroup.zpowers a ≤ Subgroup.normalizer (D : Set G) :=
     Subgroup.zpowers_le.mpr (Subgroup.centralizer_le_normalizer (D : Set G) haC)
   have ha2 : IsPGroup 2 (Subgroup.zpowers a) :=
-    zpowers_isPGroup_of_pow a 1 (by simpa using ha)
+    zpowers_isPGroup_of_pow a 1 (by simpa using! ha)
   have hW : IsPGroup 2 (Subgroup.zpowers a ⊔ D : Subgroup G) :=
     ha2.to_sup_of_normal_right' hD haN
   apply hW.to_le

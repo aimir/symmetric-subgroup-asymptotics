@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.DegreeTwentySevenClosure
-import SymmetricSubgroupAsymptotics.FaithfulFiniteActionImage
-import SymmetricSubgroupAsymptotics.OutsideOrbitDegreeThree
-import SymmetricSubgroupAsymptotics.TernaryHighImprimitiveDegrees
+module
+
+public import SymmetricSubgroupAsymptotics.DegreeTwentySevenClosure
+public import SymmetricSubgroupAsymptotics.FaithfulFiniteActionImage
+public import SymmetricSubgroupAsymptotics.OutsideOrbitDegreeThree
+public import SymmetricSubgroupAsymptotics.TernaryHighImprimitiveDegrees
+
+@[expose] public section
 
 /-!
 # Structural closure of the degree-nine ternary endpoint
@@ -15,6 +19,7 @@ then puts every degree-nine rank-two pair in the existing 3-group owner.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -146,7 +151,7 @@ theorem degreeNine_minimalBlock_data
     have hrs' : 3 * s = 9 := by simpa only [hr3] using hrs
     omega
   letI : Nontrivial D.Fibre :=
-    Finite.one_lt_card_iff_nontrivial.mp (by simpa only [r] using hr)
+    Finite.one_lt_card_iff_nontrivial.mp (by change 1 < r; omega)
   letI : Finite D.Component :=
     Finite.of_surjective
       (originalBlockFibreAction D.map D.map_equivariant D.base).rangeRestrict
@@ -211,8 +216,10 @@ theorem degreeNine_rankTwo_isPGroup
       apply MonoidHom.ext
       intro k
       funext x
-      simpa only [DegreeThreeBlockInversionHead.coordinateSigns,
-        MonoidHom.one_apply] using DFunLike.congr_fun (h x) k
+      have hx := DFunLike.congr_fun (h x) k
+      simp only [DegreeThreeBlockInversionHead.coordinateSigns,
+        MonoidHom.one_apply] at hx ⊢
+      exact hx
     obtain ⟨x₀, hx₀⟩ := hexists
     have hle :=
       DegreeThreeBlockInversionHead.originalNormal_primeRelativeHead_le_top

@@ -6,6 +6,7 @@ same chart as the checked augmentation module. Conjugation is tested only
 on the eight displayed basis translations and extended as a homomorphism. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

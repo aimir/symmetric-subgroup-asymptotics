@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.LinearSemidirectSubgroupSocles
+module
+
+public import SymmetricSubgroupAsymptotics.LinearSemidirectSubgroupSocles
+
+@[expose] public section
 
 /-! Convenience form for an arbitrary affine subgroup whose actual
 projection is onto the displayed complement. Surjectivity does not
 assert that the subgroup contains a pure complement. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

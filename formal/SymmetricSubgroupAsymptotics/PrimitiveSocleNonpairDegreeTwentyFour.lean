@@ -10,6 +10,7 @@ in that whole degree range. Classification leaves only actual paired-model
 or Tits/sporadic factor witnesses. No generator theorem, model-order table,
 new torus argument or bounded action catalogue occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleNonpairDegreeTwentyFour
 open PrimitiveSocleRawStructure PrimitiveSocleLargeOneFactorOrdinaryCFSGReduction

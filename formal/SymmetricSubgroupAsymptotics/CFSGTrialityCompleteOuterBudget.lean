@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalOuterBound
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckPermutationDegree
-import SymmetricSubgroupAsymptotics.CFSGExceptionalFieldOuterNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalOuterBound
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckPermutationDegree
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalFieldOuterNumerics
+
+@[expose] public section
 
 /-! Complete outer-order budget for the ORIGINAL triality model. Its
 proved 3f outer bound and q^3 <= 2 ell degree estimate discharge every
 logarithmic and small-index clause without an automorphism hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityCompleteOuterBudget

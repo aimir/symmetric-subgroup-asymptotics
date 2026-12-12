@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.SchurMultiplicity
-import SymmetricSubgroupAsymptotics.SchurRestriction
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.FieldTheory.Finiteness
-import Mathlib.RepresentationTheory.Intertwining
+module
+
+public import SymmetricSubgroupAsymptotics.SchurMultiplicity
+public import SymmetricSubgroupAsymptotics.SchurRestriction
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.FieldTheory.Finiteness
+public import Mathlib.RepresentationTheory.Intertwining
+
+@[expose] public section
 
 /-!
 # Fractional Schur bounds for original group actions
@@ -19,6 +23,17 @@ namespace SymmetricSubgroupAsymptotics
 universe u
 variable {k D B V A : Type u} [Field k] [Group D] [Group B]
     [AddCommGroup V] [Module k V] [AddCommGroup A] [Module k A]
+
+/-- Surjectivity is transported through the coefficient equivalence of the
+bundled monoid algebra. -/
+theorem monoidAlgebra_mapDomainRingHom_surjective
+    (γ : D →* B) (hγ : Function.Surjective γ) :
+    Function.Surjective (MonoidAlgebra.mapDomainRingHom k γ) := by
+  intro x
+  obtain ⟨y, hy⟩ := Finsupp.mapDomain_surjective hγ x.coeff
+  refine ⟨MonoidAlgebra.ofCoeff y, ?_⟩
+  apply MonoidAlgebra.coeff_injective
+  exact hy
 
 /-- Intrinsic Schur capacity of the actual target group representation. -/
 def representationSchurCapacity (σ : Representation k B A) : ℝ :=
@@ -84,7 +99,7 @@ noncomputable def representationInflatedSubmodule
       representation_comp_monoidAlgebra_smul γ σ r a
   exact (schurSubmoduleOrderIso
     (MonoidAlgebra.mapDomainRingHom k γ)
-    (Finsupp.mapDomain_surjective hγ) ha).symm S
+    (monoidAlgebra_mapDomainRingHom_surjective γ hγ) ha).symm S
 
 theorem representationInflatedSubmodule_isSimple
     (γ : D →* B) (hγ : Function.Surjective γ)
@@ -103,7 +118,7 @@ theorem representationInflatedSubmodule_isSimple
       representation_comp_monoidAlgebra_smul γ σ r a
   let e := schurSubmoduleOrderIso
     (MonoidAlgebra.mapDomainRingHom k γ)
-    (Finsupp.mapDomain_surjective hγ)
+    (monoidAlgebra_mapDomainRingHom_surjective γ hγ)
     ha
   rw [isSimpleModule_iff_isAtom]
   exact (e.isAtom_iff (representationInflatedSubmodule γ hγ σ S)).mp
@@ -173,7 +188,7 @@ theorem representation_comp_isSimpleModule
     (ρ : Representation k B V) [IsSimpleModule k[B] ρ.asModule] :
     IsSimpleModule k[D] (inflatedRepresentation γ ρ).asModule := by
   let φ := MonoidAlgebra.mapDomainRingHom k γ
-  letI : RingHomSurjective φ := ⟨Finsupp.mapDomain_surjective hγ⟩
+  letI : RingHomSurjective φ := ⟨monoidAlgebra_mapDomainRingHom_surjective γ hγ⟩
   let f : (inflatedRepresentation γ ρ).asModule →ₛₗ[φ] ρ.asModule :=
     { toFun := fun x ↦ x
       map_add' := by intro x y; rfl
@@ -326,7 +341,7 @@ theorem representationSchurCapacity_comp [FiniteDimensional k A]
         (Representation.asModule (inflatedRepresentation γ σ)))
   exact schurCapacity_eq_of_surjective_action
     (k := k) (A := σ.asModule) (MonoidAlgebra.mapDomainRingHom k γ)
-    (Finsupp.mapDomain_surjective hγ)
+    (monoidAlgebra_mapDomainRingHom_surjective γ hγ)
     (representation_comp_monoidAlgebra_smul γ σ)
 
 /-- Fractional Schur bound with the source action left on D and the

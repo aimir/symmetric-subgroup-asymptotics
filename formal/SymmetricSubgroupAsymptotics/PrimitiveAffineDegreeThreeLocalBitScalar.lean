@@ -17,6 +17,7 @@ the ambient four-block action enters.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -137,13 +138,13 @@ theorem degreeThreeLocalScalar_eq_signScalar
       intro hone
       apply hqne
       apply degreeThreeLocalScalar_injective block P hr
-      simpa only [degreeThreeLocalScalar_one] using hone
+      simpa only [degreeThreeLocalScalar_one] using! hone
     have hthree : ∀ z : ZMod 3, z = 0 ∨ z = 1 ∨ z = -1 := by
       decide +kernel
     rcases hthree (e (degreeThreeLocalScalar block P hr q)) with
       hzero | hone | hneg
-    · exact False.elim (hscalar0 (e.injective (by simpa [e] using hzero)))
-    · exact False.elim (hscalar1 (e.injective (by simpa [e] using hone)))
+    · exact False.elim (hscalar0 (e.injective (by simpa [e] using! hzero)))
+    · exact False.elim (hscalar1 (e.injective (by simpa [e] using! hone)))
     · rw [hbit, signScalar_nontrivial]
       exact hneg
 

@@ -11,6 +11,7 @@ three. Every class bound descends along the original SL-to-PSL quotient;
 proper-index and square budgets remain attached to that same model.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeARankTwoClassCube
@@ -28,11 +29,11 @@ theorem class_card_le (q:CFSG.PrimePower) :
       Nat.card (ConjClasses (Matrix.SpecialLinearGroup (Fin 3) q.Field)) :=
     Nat.card_le_card_of_surjective (ConjClasses.map f)
       (ConjClasses.map_surjective (QuotientGroup.mk'_surjective _))
-  exact hc.trans (by simpa only [q.card_field] using SLThreeConjugacyClassBound.class_card_le q.Field)
+  exact hc.trans (by simpa only [q.card_field] using! SLThreeConjugacyClassBound.class_card_le q.Field)
 
 theorem proper_index_lower (q:CFSG.PrimePower) [IsSimpleGroup (CFSG.Models.A 2 q)]
     (K:Subgroup (CFSG.Models.A 2 q)) (hK:K≠⊤) : q.order^2≤K.index := by
-  simpa only [q.card_field] using
+  simpa only [q.card_field] using!
     CFSGTypeAIndexReindex.field_power_le_proper_index (F:=q.Field) 2 (by decide) K hK
 
 theorem field_fourth_le_card (q:CFSG.PrimePower) [IsSimpleGroup (CFSG.Models.A 2 q)] :
@@ -61,9 +62,9 @@ theorem component_class_cube (q:CFSG.PrimePower) (hq:3≤q.order)
         q.exponent_pos.ne' (by decide : (1:ℕ)≠0)
         (show q.prime^q.exponent=3^1 from heq)).2
     have hc':Nat.card (ConjClasses (CFSG.Models.A 2 q))≤15 := by
-      simpa only [heq] using hc
+      simpa only [heq] using! hc
     have ho':Nat.card (Outer (CFSG.Models.A 2 q))≤2 := by
-      simpa only [heq,he] using ho
+      simpa only [heq,he] using! ho
     rw [heq]
     exact (Nat.pow_le_pow_left (Nat.mul_le_mul hc' ho') 3).trans
       (by decide : (15*2)^3≤5^(3^2-1))

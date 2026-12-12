@@ -5,11 +5,12 @@ import SymmetricSubgroupAsymptotics.CubicKernelSingleTopSocleTwo
 Its exact normal image uses the quotient's all-normal bound; the binary
 socle uses the existing rank-six Schur theorem. Both share two slots. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryKernelSchurSocleTwo
 local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
 
-theorem socle_two {G B : Type} [Group G] [Finite G] [IsSolvable G]
+theorem socle_two {G B : Type} [Group G] [Finite G] [Group.IsSolvable G]
     [Group B] [Finite B] (pi : G →* B) (hpi : Function.Surjective pi)
     (hker : IsPGroup 2 pi.ker)
     (hB : ∀ (L : Subgroup B) [L.Normal], MarkedC4.normalGen L≤2)

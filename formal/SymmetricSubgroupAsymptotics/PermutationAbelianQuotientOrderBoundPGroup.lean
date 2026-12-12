@@ -12,6 +12,9 @@ the smaller top and the intransitive kernel retain their complete orders.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.PermutationAbelianQuotientOrderBound
@@ -185,7 +188,7 @@ theorem pGroup_abelianization_card_le
             _ ≤ p ^ (Nat.card ↥(Sᶜ) / p) * p ^ (Nat.card S / p) := Nat.mul_le_mul hK hI
             _ = p ^ (Nat.card ↥(Sᶜ) / p + Nat.card S / p) := (pow_add _ _ _).symm
             _ ≤ p ^ (Nat.card X₀ / p) :=
-              Nat.pow_le_pow_right hp (by simpa only [add_comm] using hsplit)
+              Nat.pow_le_pow_right hp (by simpa only [add_comm] using! hsplit)
   exact hmain (Nat.card X) G X rfl hG
 
 end SymmetricSubgroupAsymptotics.PermutationAbelianQuotientOrderBound

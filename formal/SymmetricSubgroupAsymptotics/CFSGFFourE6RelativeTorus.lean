@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6SimpleGeneratedParameters
-import SymmetricSubgroupAsymptotics.CFSGE6GeckPairedParameterizedWeyl
-import SymmetricSubgroupAsymptotics.CFSGSemilinearRankOneWord
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6SimpleGeneratedParameters
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckPairedParameterizedWeyl
+public import SymmetricSubgroupAsymptotics.CFSGSemilinearRankOneWord
+
+@[expose] public section
 
 /-! Native F4 rank-one torus words inside the actual J source and their
 original semilinear Weyl images. The raw singleton/paired values are the
 already checked E6 rank-one torus matrices at sigma=id. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

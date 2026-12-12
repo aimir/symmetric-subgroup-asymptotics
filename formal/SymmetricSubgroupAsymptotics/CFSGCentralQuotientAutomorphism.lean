@@ -1,11 +1,16 @@
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.GroupTheory.Subgroup.Center
-import Mathlib.Algebra.Group.Action.End
+module
+
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.GroupTheory.Subgroup.Center
+public import Mathlib.Algebra.Group.Action.End
+
+@[expose] public section
 
 /-! Actual automorphisms on an additive quotient whose kernel is the
 intrinsic centre. The map intertwines the original quotient homomorphism;
 no chosen coordinates or automorphism-classification premise is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -49,8 +54,8 @@ theorem quotientAddAut_first (f : MulAut G) (g : G) :
     quotientAddAut pi hpi hker f (pi g).toAdd = (pi (f g)).toAdd :=
   congrArg Multiplicative.toAdd (quotientMulAut_first pi hpi hker f g)
 
-def quotientAddAutHom : MulAut G →* AddAut V where
-  toFun := quotientAddAut pi hpi hker
+def quotientAddAutHom : MulAut G →* Multiplicative (AddAut V) where
+  toFun f := Multiplicative.ofAdd (quotientAddAut pi hpi hker f)
   map_one' := by
     apply AddEquiv.ext
     intro v
@@ -59,7 +64,7 @@ def quotientAddAutHom : MulAut G →* AddAut V where
     have he := quotientAddAut_first pi hpi hker 1 g
     change quotientAddAut pi hpi hker 1 (pi g).toAdd = (pi g).toAdd at he
     change quotientAddAut pi hpi hker 1 v = v
-    simpa only [hv] using he
+    simpa only [hv] using! he
   map_mul' a b := by
     apply AddEquiv.ext
     intro v

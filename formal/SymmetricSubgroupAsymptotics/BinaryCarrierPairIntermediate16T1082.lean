@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimeDerivedPairIntermediate
-import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalProfiles16T1082
-import SymmetricSubgroupAsymptotics.BinaryCarrierFormKernelExact16T1082
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeDerivedPairIntermediate
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalProfiles16T1082
+public import SymmetricSubgroupAsymptotics.BinaryCarrierFormKernelExact16T1082
+
+@[expose] public section
 
 /-! Every original normal strictly between R_D and D in 16T1082
 has one of two exact six-field profiles. The complete vanishing space
 determines the case. No list, count or realization of planes is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierPairIntermediate16T1082
@@ -14,7 +19,7 @@ abbrev Original := BinaryCarrierRadicalProfiles16T1082.Original
 abbrev D := commutator Original
 abbrev R := primeRelativeRadical 2 D
 abbrev profile := BinaryCarrierRadicalProfiles16T1082.profile
-private abbrev hker := BinaryCarrierDerived16T1082.evaluationKernel_eq_commutator
+abbrev hker := BinaryCarrierDerived16T1082.evaluationKernel_eq_commutator
 
 theorem invariants (N : Subgroup Original) [N.Normal] (hRN : R < N) (hND : N < D) :
     PrimeDerivedPairIntermediateInvariants 2 hker N 1 1 1 :=

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexComponentNormalizer
-import SymmetricSubgroupAsymptotics.CFSGSylowNormalizerMaximality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexComponentNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGSylowNormalizerMaximality
+
+@[expose] public section
 
 /-! The SAME literal flag-unipotent subgroup of the actual elementary
 D group is a defining-characteristic Sylow subgroup in all characteristics.
 The characteristic-two component obstruction has been proved through
 maximal-singular triple parity; it is not an added hypothesis here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSylow
@@ -32,10 +37,10 @@ theorem pPower_normalizer_mem_unipotent (s p k : ℕ) [Fact p.Prime] [CharP K p]
   have hpow : (A.val : Mat K (s + 4)) ^ (p ^ k) = 1 :=
     congrArg (fun x : elementaryRootGroup K (s + 4) => (x.val : Mat K (s + 4))) hp
   have he := congrArg (fun M : Mat K (s + 4) => M i i) hpow
-  dsimp only at he
+  dsimp -failIfUnchanged only at he
   rw [flag_upper_diag_pow K (flagEquiv (s + 4)) htri, Matrix.one_apply_eq] at he
   apply iterateFrobenius_inj K p k
-  simpa only [iterateFrobenius_def, one_pow] using he
+  simpa only [iterateFrobenius_def, one_pow] using! he
 
 theorem pSubgroup_normalizer_le_unipotent (s p : ℕ) [Fact p.Prime] [CharP K p]
     (P : Subgroup (elementaryRootGroup K (s + 4))) (hP : IsPGroup p P)

@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualEfficientRowIncidence
 recovering-array multiplicity, are constant on a fixed actual-diagonal
 family. The resulting row inequality permits multiplicity cancellation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualPrefixOrders

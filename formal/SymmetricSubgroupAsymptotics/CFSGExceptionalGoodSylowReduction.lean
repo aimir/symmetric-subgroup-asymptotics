@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.CFSGClassicalGoodSylowReduction
 residual, in addition to A/B/C/D and Suzuki. Every other classifier tag
 is retained literally. This is not a closure of the whole AG input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction
 

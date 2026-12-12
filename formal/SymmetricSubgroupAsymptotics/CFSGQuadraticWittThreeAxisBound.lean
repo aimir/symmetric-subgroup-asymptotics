@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticNeighborPlane
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
-import Mathlib.LinearAlgebra.Dimension.RankNullity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticNeighborPlane
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.LinearAlgebra.Dimension.RankNullity
+
+@[expose] public section
 
 /-! A genuine quadratic Witt-dimension ceiling of three prevents two
 disjoint singular two-planes from being mutually perpendicular. This
 uses Q-singularity, including in characteristic two, and does not infer
 a Witt ceiling from the ambient dimension. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGQuadraticWittThreeAxisBound
 open CFSGOrthogonalDIndexQuadraticCorrection

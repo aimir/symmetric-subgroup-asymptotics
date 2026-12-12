@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PrimeCharacterKernelOrbits
-import SymmetricSubgroupAsymptotics.RepresentationJointDisplacement
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeCharacterKernelOrbits
+public import SymmetricSubgroupAsymptotics.RepresentationJointDisplacement
+
+@[expose] public section
 
 /-! The joint character-kernel budget for an actual section of the
 original binary permutation module. Both the complete displacement slice

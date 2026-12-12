@@ -1,9 +1,14 @@
-import Mathlib.Tactic.Ring
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Tactic.Ring
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! The two-cell order bound pays the point index even when the full
 fixed group has derived index four. This arithmetic uses no group data. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoIndexSquareNumerics
 
 theorem scaled_point_square_lt (q : ℕ) (hq : 9≤q) :

@@ -149,11 +149,11 @@ theorem compositionSeries_abelian_interval_cardFactors
         (t.chain.step q).le hhi
     have hp : ((t.chain q.castSucc).val.relIndex
         (t.chain q.succ).val).Prime := by
-      simpa only [Subgroup.relIndex, Subgroup.index_eq_card] using
+      simpa only [Subgroup.relIndex, Subgroup.index_eq_card] using!
         (IsSimpleGroup.prime_card
           (α := (t.chain q.succ).val ⧸
             (t.chain q.castSucc).val.subgroupOf (t.chain q.succ).val))
-    simpa only [f, e, q] using
+    simpa only [f, e, q] using!
       (ArithmeticFunction.cardFactors_apply_prime hp).le
   have h := subgroupSeries_cardFactors_le_length d f hf hedge
   have he0 : e 0 = i := Fin.ext (Nat.add_zero _)
@@ -161,10 +161,10 @@ theorem compositionSeries_abelian_interval_cardFactors
     apply Fin.ext
     change i.val + (j.val - i.val) = j.val
     omega
-  have h0 : f 0 = B := by simpa only [f, he0] using hB
-  have hl : f (Fin.last d) = L := by simpa only [f, hel] using hL
+  have h0 : f 0 = B := by simpa only [f, he0] using! hB
+  have hl : f (Fin.last d) = L := by simpa only [f, hel] using! hL
   rw [h0, hl, ← normalChainQuotient_card B L] at h
-  simpa only [d] using h
+  simpa only [d] using! h
 
 def actualChiefSeriesAbelianLength (s : ActualChiefSeries R) : ℕ :=
   ∑ i : Fin s.length, chiefAbelianLength

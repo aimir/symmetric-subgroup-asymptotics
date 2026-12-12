@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMixedNormalization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMixedNormalization
+
+@[expose] public section
 
 /-! Exact cancellation and recomposition of CONSTRUCTED similitudes
 on literal unitary singular points. Normalization remains at point-map
 level and does not assert a new automorphism of the original group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

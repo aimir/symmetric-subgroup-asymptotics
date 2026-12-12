@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckTorusStabilizer
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalPairAlignment
-import SymmetricSubgroupAsymptotics.CFSGOuterAlignedIndex
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckTorusStabilizer
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalPairAlignment
+public import SymmetricSubgroupAsymptotics.CFSGOuterAlignedIndex
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsParameters
+
+@[expose] public section
 
 /-! The original G2 Out count uses actual inner opposed-pair alignment,
 the at-most-two signed-label permutation, and the actual inner scalar
 range of index at most the common field-automorphism count. No
 root-length-preservation assertion is made in characteristic three. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalOuterBound
@@ -34,7 +39,7 @@ theorem original_outer_card_le (K : Type) [Field K] [Finite K]
 theorem typeGTwo_outer_card_le_two_exponent (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.G2 q)] :
     Nat.card (Outer (CFSG.Models.G2 q))≤2*q.exponent := by
-  simpa only [CFSGFiniteFieldAutomorphisms.primePower_card_ringAut q] using
+  simpa only [CFSGFiniteFieldAutomorphisms.primePower_card_ringAut q] using!
     original_outer_card_le q.Field q.prime
 
 end SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalOuterBound

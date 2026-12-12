@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourTorusScalarCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourTorusScalarCoordinates
+
+@[expose] public section
 
 /-! The middle scalar on the actual one-dimensional torus slice is
 bijective. Its inverse uses the literal lower Frobenius map, so this
 does not need a whole rank-one identification or an automorphism lift. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

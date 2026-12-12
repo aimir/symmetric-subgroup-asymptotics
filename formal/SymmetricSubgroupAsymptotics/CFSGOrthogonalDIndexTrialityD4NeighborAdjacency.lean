@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NeighborTriangles
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NeighborTriangles
+
+@[expose] public section
 
 /-! The actual D4 neighbour relation is exactly agreement in two of
 the three displayed flag coordinates, with distinct original planes.
 Coincident triples still represent different adjacent planes; no fibre
 has been silently collapsed and no global triality coherence is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

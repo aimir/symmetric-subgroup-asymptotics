@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOppositeSpace
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOppositeSpace
+
+@[expose] public section
 
 /-! The actual signed-unitary coordinate space is the sum of its two
 singular coordinate halves and the possible middle coordinate. In even
 vector dimension the two halves already span the whole space. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexVectorCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexVectorCoordinates
+
+@[expose] public section
 
 /-! Every nonzero original D vector has a positive pivot after an
 actual elementary word. A negative-only vector is normalized by the
 original SL double action and the actual terminal fork Weyl word. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -29,7 +34,7 @@ theorem exists_positive_pivot (s : ℕ) (v : Index (s + 2) → K) (hv : v ≠ 0)
       positivePart K (s + 2) ((g.val : Mat K (s + 2)) *ᵥ v) ≠ 0 := by
   obtain hx | hy := positive_or_negative_nonzero K (s + 2) v hv
   · refine ⟨1, ?_⟩
-    simpa only [Subgroup.coe_one, Units.val_one, Matrix.one_mulVec] using hx
+    simpa only [Subgroup.coe_one, Units.val_one, Matrix.one_mulVec] using! hx
   · have hlast : (Fin.last (s + 1) : Fin (s + 2)) ≠ 0 := by
       intro h
       have he := congrArg Fin.val h
@@ -53,7 +58,7 @@ theorem exists_positive_pivot (s : ℕ) (v : Index (s + 2) → K) (hv : v ≠ 0)
         (d.val : Mat K (s + 2))) *ᵥ v) (Sum.inl (pen s)) = -1
       rw [← Matrix.mulVec_mulVec, fork_positive_penultimate]
       have hh : ((d.val : Mat K (s + 2)) *ᵥ v) (Sum.inr (last s)) = 1 := by
-        simpa only [negativePart, Pi.single_eq_same] using congrFun hd (Fin.last (s + 1))
+        simpa only [negativePart, Pi.single_eq_same] using! congrFun hd (Fin.last (s + 1))
       rw [hh]
     refine ⟨g, ?_⟩
     intro hz

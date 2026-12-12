@@ -7,6 +7,8 @@ and image projector bounds. Its cubic restriction is the subgroup of
 powers of the SAME actual original element. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SelectedBinarySocleCubicRestriction
 open OriginalKernelModuleChart
@@ -35,6 +37,6 @@ theorem normalGen_le_two {Q B H : Type} [Group Q] [Finite Q] [Group B] [Group H]
     E.generatedBy_two_of_cubic_intersection pi f a hgen ha hke hkf hcard hfix
   have hn := normalGen_le_of_elementaryQuotientRepresentation_generated
     (minimalNormalSoclePart Q (fun M => True ∧ IsPGroup 2 M)) C 2 hgenerated
-  simpa only [true_and] using hn
+  simpa only [true_and] using! hn
 
 end SymmetricSubgroupAsymptotics.SelectedBinarySocleCubicRestriction

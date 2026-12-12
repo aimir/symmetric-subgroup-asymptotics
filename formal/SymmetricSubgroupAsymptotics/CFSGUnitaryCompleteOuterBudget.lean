@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitarySemilinearFactorization
-import SymmetricSubgroupAsymptotics.CFSGUnitarySemilinearAutomorphismCardinality
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoOuterBudget
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitarySemilinearFactorization
+public import SymmetricSubgroupAsymptotics.CFSGUnitarySemilinearAutomorphismCardinality
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoOuterBudget
+
+@[expose] public section
 
 /-! Complete outer budget on the ORIGINAL unitary models. Higher ranks
 use the constructed semilinear point factorization and the projective
 image count. Rank two reuses its checked original-model reconstruction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
@@ -32,6 +37,6 @@ theorem twistedA_admissible_sufficient_outer_budget (r : ℕ) (hr : 2 ≤ r)
   · obtain ⟨s,rfl⟩ : ∃ s : ℕ, r=s+3 := ⟨r-3, by omega⟩
     apply twistedA_outer_budget_of_raw (s+3) (by omega) q hsmall ell _ hell
     simpa only [Nat.add_assoc, Nat.reduceAdd, Nat.mul_assoc, Nat.mul_comm,
-      Nat.mul_left_comm] using twistedA_higher_outer_order_le q s hn
+      Nat.mul_left_comm] using! twistedA_higher_outer_order_le q s hn
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

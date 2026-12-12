@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimitiveCompositionLengthInput
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveCompositionLengthInput
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! The entire primitive composition-weight tail. Exact integer powers
 settle degrees45–63; a dyadic induction settles every larger degree.
 There is no numerical approximation of logarithms. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics
 
 private theorem primitive_composition_dyadic (k : ℕ) :

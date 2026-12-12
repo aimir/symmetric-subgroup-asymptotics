@@ -8,13 +8,14 @@ import SymmetricSubgroupAsymptotics.PrimitiveSocleRawONanScottProof
 action. Only proved affine/regular-normal structure is used. The result is
 literal labelled subgroup containment after recording a point permutation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.CFSGSolublePrimitiveContainers
 
 theorem soluble_primitive_profile (G X : Type) [Group G] [Finite G] [Finite X]
     [MulAction G X] [FaithfulSMul G X] [MulAction.IsPreprimitive G X]
-    [Nontrivial X] [IsSolvable G] : Nonempty (PrimitiveAffineProfile G X) := by
+    [Nontrivial X] [Group.IsSolvable G] : Nonempty (PrimitiveAffineProfile G X) := by
   cases Classical.choice (PrimitiveSocleRawStructure.publishedONanScottStructure G X) with
   | inr P => exact ⟨P⟩
   | inl D =>
@@ -25,7 +26,7 @@ theorem soluble_primitive_profile (G X : Type) [Group G] [Finite G] [Finite X]
     have hf : Function.Surjective f := by
       intro s
       exact ⟨D.socleEquiv.symm (fun _ => s), by simp [f]⟩
-    have hs : IsSolvable D.Simple := solvable_of_surjective hf
+    have hs : Group.IsSolvable D.Simple := solvable_of_surjective hf
     exact (D.noncommutative ⟨⟨IsSimpleGroup.comm_iff_isSolvable.mpr hs⟩⟩).elim
 
 theorem profile_translation_parameter {G X : Type} [Group G] [Finite G] [Finite X]
@@ -42,7 +43,7 @@ theorem profile_translation_parameter {G X : Type} [Group G] [Finite G] [Finite 
     hcard.symm.trans (P.degree_eq_prime_pow_finrank C.equiv x)
   have hpbound : P.p ≤ n := by
     rw [hdegree]
-    simpa only [pow_one] using Nat.pow_le_pow_right P.p_prime.pos C.d_pos
+    simpa only [pow_one] using! Nat.pow_le_pow_right P.p_prime.pos C.d_pos
   have hdbound : C.d ≤ Nat.log2 n := by
     rw [Nat.log2_eq_log_two]
     apply Nat.le_log_of_pow_le (by decide : 1 < (2 : ℕ))
@@ -57,13 +58,13 @@ theorem profile_translation_parameter {G X : Type} [Group G] [Finite G] [Finite 
   exact ⟨Q, ⟨C.standardEquiv⟩⟩
 
 theorem primitive_menu_covers (n : ℕ) (U : Subgroup (Equiv.Perm (Fin n)))
-    [Nontrivial (Fin n)] [MulAction.IsPreprimitive U (Fin n)] [IsSolvable U] :
+    [Nontrivial (Fin n)] [MulAction.IsPreprimitive U (Fin n)] [Group.IsSolvable U] :
     ∃ i : PrimitiveIndex n, U ≤ primitiveEnvelope i := by
   obtain ⟨P⟩ := soluble_primitive_profile U (Fin n)
   let x : Fin n := Classical.choice inferInstance
   obtain ⟨Q, ⟨a⟩⟩ := profile_translation_parameter P inferInstance x n (Nat.card_fin n)
   let H := profileComplement P x a
-  have hH : IsSolvable H := profileComplement_soluble P x a
+  have hH : Group.IsSolvable H := profileComplement_soluble P x a
   let label : Equiv.Perm (Fin n) :=
     (standardPoints Q).symm.trans (profilePoints P x a)
   let i : PrimitiveIndex n := ⟨Q, ⟨⟨H, hH⟩, label⟩⟩

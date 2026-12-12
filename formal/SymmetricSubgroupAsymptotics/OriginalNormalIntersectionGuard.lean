@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCoverage
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCoverage
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+@[expose] public section
 
 /-! Recovering the whole original normal subgroup from a center bound.
 
@@ -8,6 +12,7 @@ of G/L lies in the image of K, the actual binary normal-center theorem
 forces that image of N to be trivial. Thus N=L is a conclusion.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -41,7 +46,7 @@ theorem original_normal_eq_intersection_of_quotient_center_le
     have hnK : n∈K := by
       have hcomap : n∈(K.map q).comap q := hz.2
       have hker : q.ker≤K := by
-        simpa only [q,QuotientGroup.ker_mk'] using hLK
+        simpa only [q,QuotientGroup.ker_mk'] using! hLK
       rw [Subgroup.comap_map_eq_self hker] at hcomap
       exact hcomap
     change q n=1
@@ -51,6 +56,6 @@ theorem original_normal_eq_intersection_of_quotient_center_le
       (N.map q) (K.map q) hcenter hdisjoint
   apply le_antisymm ?_ hLN
   have hNker := (Subgroup.map_eq_bot_iff (H := N)).mp himage
-  simpa only [q,QuotientGroup.ker_mk'] using hNker
+  simpa only [q,QuotientGroup.ker_mk'] using! hNker
 
 end SymmetricSubgroupAsymptotics

@@ -1,6 +1,7 @@
 import SymmetricSubgroupAsymptotics.Row62OriginalKernelCertificate
 import SymmetricSubgroupAsymptotics.PrimeSectionalCharacterRank
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Row62OriginalKernelProfile
 open Row62OriginalQuartetFrame
@@ -19,7 +20,7 @@ private def modelEquiv : Model ≃* Row62CyclicFourKernelModel.action.range :=
   apply Subtype.ext
   have he := congrArg modelEquiv h
   have hv := congrArg (fun z : Row62CyclicFourKernelModel.action.range => z.val) he
-  simpa [embedding,rangeMap] using hv
+  simpa [embedding,rangeMap] using! hv
  theorem binary_group : IsPGroup 2 frame.top.ker :=
   CyclicFourAugmentationTranslations.binary_group.of_injective embedding embedding_injective
  theorem commutative : IsMulCommutative frame.top.ker := by

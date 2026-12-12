@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckBorelNegativeIntersection
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylIntersectionFactor
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralWord
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckBorelNegativeIntersection
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylIntersectionFactor
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralWord
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Actual Borel-times-inversion factors in a fixed Weyl cell are unique.
 The inversion subgroup is the literal intersection inside the positive
 group, and its conjugate lies in the same negative group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

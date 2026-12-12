@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckGram
-import Mathlib.Algebra.Lie.SkewAdjoint
-import Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Relations
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckGram
+public import Mathlib.Algebra.Lie.SkewAdjoint
+public import Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Relations
+
+@[expose] public section
 
 /-! The coordinate-base Geck generators preserve their actual height Gram
 form. Both root signs use the same integer lattice, including the negative
@@ -9,6 +13,7 @@ set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoGeckCoordinateForm
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 open CFSGIntegerMatrixPairing CFSGNormTwoRootPairing CFSGNormTwoGeckColumns
 open CFSGNormTwoGeckHeightData CFSGNormTwoGeckStepMatrices CFSGNormTwoGeckGram
 open CFSGIntegerHeightSign

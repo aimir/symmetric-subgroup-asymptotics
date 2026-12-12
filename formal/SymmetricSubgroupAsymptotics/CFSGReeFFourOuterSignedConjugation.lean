@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterAdjointTriple
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterTorusReflection
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSelfRootConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterAdjointTriple
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterTorusReflection
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSelfRootConjugation
+
+@[expose] public section
 
 /-! The genuine original outer Weyl element conjugates every positive
 outer parameter to its signed negative parameter. The proof uses the
 three actual orthogonal E6 factors and their integral self-root identities. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -57,7 +62,7 @@ theorem model_outer_conjugates_parameter (m : ℕ) (a : Field m) :
   simp only [map_mul,map_inv,rawHom_signedOuterWord]
   have hW : rawHom (Field m) (outerRelativeWeyl m)=
       canonicalWeyl R (Field m) 0*canonicalWeyl R (Field m) 5*canonicalWeyl R (Field m) 1 := by
-    simpa only [word_eq_canonicalWord,canonicalWord,mul_one,mul_assoc] using rawHom_outerRelativeWeyl m
+    simpa only [word_eq_canonicalWord,canonicalWord,mul_one,mul_assoc] using! rawHom_outerRelativeWeyl m
   rw [hW]
   exact conjugate_three
     (canonicalWeyl R (Field m) 0) (canonicalWeyl R (Field m) 5) (canonicalWeyl R (Field m) 1)
@@ -65,9 +70,9 @@ theorem model_outer_conjugates_parameter (m : ℕ) (a : Field m) :
     (canonicalRoot R (Field m) false 1 (alpha m a))
     (canonicalRoot R (Field m) true 0 a) (canonicalRoot R (Field m) true 5 a)
     (canonicalRoot R (Field m) true 1 (alpha m a))
-    (by simpa only [CharTwo.neg_eq] using self_root_word A hs hp E6Base E6Index (Field m) 0 a)
-    (by simpa only [CharTwo.neg_eq] using self_root_word A hs hp E6Base E6Index (Field m) 5 a)
-    (by simpa only [CharTwo.neg_eq] using self_root_word A hs hp E6Base E6Index (Field m) 1 (alpha m a))
+    (by simpa only [CharTwo.neg_eq] using! self_root_word A hs hp E6Base E6Index (Field m) 0 a)
+    (by simpa only [CharTwo.neg_eq] using! self_root_word A hs hp E6Base E6Index (Field m) 5 a)
+    (by simpa only [CharTwo.neg_eq] using! self_root_word A hs hp E6Base E6Index (Field m) 1 (alpha m a))
     (orthogonal_weyl_root A hs hp E6Base E6Index (Field m) 5 0 (by rw [E6_cartan];decide) false a)
     (orthogonal_weyl_root A hs hp E6Base E6Index (Field m) 1 0 (by rw [E6_cartan];decide) false a)
     (orthogonal_weyl_root A hs hp E6Base E6Index (Field m) 1 5 (by rw [E6_cartan];decide) false a)

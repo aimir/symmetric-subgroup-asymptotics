@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.RepresentationPolynomialGeneratorBound
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.LinearAlgebra.Basis.Defs
+module
+
+public import SymmetricSubgroupAsymptotics.RepresentationPolynomialGeneratorBound
+public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.LinearAlgebra.Basis.Defs
+
+@[expose] public section
 
 /-! A cyclic orbit of blocks bounds every invariant subspace by the
 dimension of one block. The chosen acting element may carry arbitrary
@@ -34,7 +38,7 @@ theorem polynomial_span :
   have hseed (v : V) : e (Pi.single i₀ v) ∈ P := by
     let seed : V →ₗ[k] (I → V) := LinearMap.single k (fun _ : I => V) i₀
     have hs : (∑ j : Fin d, basis.repr v j • e (seed (basis j))) = e (seed v) := by
-      simpa only [map_sum,map_smul] using
+      simpa only [map_sum,map_smul] using!
         congrArg (fun w : V => e (seed w)) (basis.sum_repr v)
     have hm : (∑ j : Fin d, basis.repr v j • e (seed (basis j))) ∈ P := by
       apply P.sum_mem
@@ -56,12 +60,12 @@ theorem polynomial_span :
     have hm : (∑ i : I, e (Pi.single i (v i))) ∈ P :=
       P.sum_mem fun i _ => hsingle i (v i)
     have hs : (∑ i : I, e (Pi.single i (v i))) = e v := by
-      simpa only [map_sum] using
+      simpa only [map_sum] using!
         congrArg e (LinearMap.sum_single_apply (fun _ : I => V) v)
     exact hs ▸ hm
   apply top_unique
   intro v _
-  simpa only [LinearEquiv.apply_symm_apply] using hall (e.symm v)
+  simpa only [LinearEquiv.apply_symm_apply] using! hall (e.symm v)
 
 include g i₀ basis hblock in
 theorem generatedBy : RepresentationGeneratedBy rho d :=

@@ -10,6 +10,7 @@ Each new row uses the same checked algebra-word certificate theorem. The
 finite recurrence and inverse tables reconstruct every original coordinate;
 no original group closure or invariant-submodule census is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics

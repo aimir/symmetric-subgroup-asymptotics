@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryPairRankThreeResidual
-import SymmetricSubgroupAsymptotics.BinaryPairEightLargeSectionCharacter
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairRankThreeResidual
+public import SymmetricSubgroupAsymptotics.BinaryPairEightLargeSectionCharacter
+
+@[expose] public section
 
 /-! Complete reduction of original eight-pair axes to a strict actual
 cut, actual small source/target orders, the original character criterion,
@@ -11,6 +15,7 @@ bounded by 4t and 2t+2ell. Thus dimension four leaves only (3,1) and
 (2,2), and the actual original-action adapters handle those branches.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -40,7 +45,7 @@ theorem binary_representation_exists_central_cut_min_cost :
       (fixedDisplacementTranspose_injective 2 ρ)).finrank_eq.symm
   obtain ⟨W,hW,hsep⟩ := exists_separator_subspace_le_finrank L
   have hWt : Module.finrank (ZMod 2) W≤Module.finrank (ZMod 2) ρ.invariants := by
-    simpa only [Subspace.dual_finrank_eq] using Submodule.finrank_le W
+    simpa only [Subspace.dual_finrank_eq] using! Submodule.finrank_le W
   rw [hL] at hW
   have hcut := fixedDualCut_finrank_add ρ W
   refine ⟨fixedDualCut ρ W,fixedDualCut_le_invariants ρ W,

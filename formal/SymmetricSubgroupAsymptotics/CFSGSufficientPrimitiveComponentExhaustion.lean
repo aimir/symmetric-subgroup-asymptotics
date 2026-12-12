@@ -11,6 +11,7 @@ The actual quotient has order at most eight. Orders at most seven use
 regular compression; noncyclic abelian order eight uses a six-point action;
 cyclic and nonabelian order eight use their complete source estimates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
@@ -129,21 +130,21 @@ def primitiveComponentExhaustion_of_sufficient
         · let C : PreE7PrimitiveLocalMarginData w U := {
             width_lower := hw
             compression := by
-              simpa only [Nat.card_fin] using D.sufficientLargeCompression hindex
-                (by simpa only [Nat.card_fin] using h30) }
+              simpa only [Nat.card_fin] using! D.sufficientLargeCompression hindex
+                (by simpa only [Nat.card_fin] using! h30) }
           exact .inr (.inl (C.toSemisimpleMarginData.toRankTailOwnerSource hOuter))
         · let C : PreE7PrimitiveLocalRoundingData w U := {
             width_lower := hw
             compression := by
               by_cases h27 : 27 ≤ w
-              · simpa only [Nat.card_fin] using
+              · simpa only [Nat.card_fin] using!
                   D.sufficientRoundingCompression_twentySevenToSixtyThree hindex
-                    (by simpa only [Nat.card_fin] using h27)
-                    (by simpa only [Nat.card_fin] using (show w ≤ 63 by omega))
-              · simpa only [Nat.card_fin] using D.smallNonNineRoundingCompression_of_sufficient
-                  hindex published8 (by simpa only [Nat.card_fin] using hw)
-                  (by simpa only [Nat.card_fin] using (show w < 27 by omega))
-                  (by simpa only [Nat.card_fin] using h9) }
+                    (by simpa only [Nat.card_fin] using! h27)
+                    (by simpa only [Nat.card_fin] using! (show w ≤ 63 by omega))
+              · simpa only [Nat.card_fin] using! D.smallNonNineRoundingCompression_of_sufficient
+                  hindex published8 (by simpa only [Nat.card_fin] using! hw)
+                  (by simpa only [Nat.card_fin] using! (show w < 27 by omega))
+                  (by simpa only [Nat.card_fin] using! h9) }
           exact .inr (.inl (C.toSemisimpleMarginData.toRankTailOwnerSource hOuter))
   imprimitive := by
     intro w U hw basePoint block
@@ -162,7 +163,7 @@ def primitiveComponentExhaustion_of_sufficient
             block := block
             compression := D.degreeNine_strictCompression_of_sufficient h9 hindex
             blockCount_two_le := by
-              simpa only [Nat.card_eq_fintype_card] using block.degrees_ge_two.2 }
+              simpa only [Nat.card_eq_fintype_card] using! block.degrees_ge_two.2 }
           exact .inr (.inl (C.toSemisimpleMarginData.toRankTailOwnerSource hOuter))
         by_cases h30 : 64≤Nat.card block.Fibre
         · let C : PreE7OriginalMinimalBlockLocalMarginData w U := {

@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreSquareZeroMatrixActions
-import SymmetricSubgroupAsymptotics.CFSGMatrixUnipotentScalar
-import SymmetricSubgroupAsymptotics.CFSGUnitConjugation
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreSquareZeroMatrixActions
+public import SymmetricSubgroupAsymptotics.CFSGMatrixUnipotentScalar
+public import SymmetricSubgroupAsymptotics.CFSGUnitConjugation
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Shared centre-free projective quotient of a literal square-zero root
 matrix group with an actually proved scalar centre. No order formula or

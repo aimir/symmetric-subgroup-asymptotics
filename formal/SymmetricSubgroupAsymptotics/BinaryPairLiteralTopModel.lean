@@ -6,6 +6,9 @@ its type. The underlying physical axis and coordinates remain identical.
 This is the bridge from original pair frames to the checked degree-eight
 natural-module registries after point-conjugating the pair labels. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 

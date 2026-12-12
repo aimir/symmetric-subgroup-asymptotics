@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGCommutingQuadraticExponentials
-import Mathlib.Algebra.Algebra.Subalgebra.Lattice
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCommutingQuadraticExponentials
+public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
+
+@[expose] public section
 
 /-! The commuting quadratic-exponential calculation in a genuinely
 noncommutative algebra, by restricting to the ACTUAL subalgebra generated
@@ -17,13 +21,13 @@ theorem product_difference_of_commute (x y : B) (hc : Commute x y)
       1+a • y+(a^2/2) • y^2 := by
   let S := Algebra.adjoin ℚ ({x,y} : Set B)
   letI : IsMulCommutative S := Algebra.isMulCommutative_adjoin ℚ (by
-    intro u hu v hv
+    intro u hu v hv hne
     simp only [Set.mem_insert_iff,Set.mem_singleton_iff] at hu hv
     rcases hu with rfl|rfl <;> rcases hv with rfl|rfl
-    · rfl
-    · exact hc.eq
-    · exact hc.eq.symm
-    · rfl)
+    · exact Commute.refl _
+    · exact hc
+    · exact hc.symm
+    · exact Commute.refl _)
   let X : S := ⟨x,Algebra.subset_adjoin (by simp)⟩
   let Y : S := ⟨y,Algebra.subset_adjoin (by simp)⟩
   have hX : X^3=0 := Subtype.ext hx
@@ -31,6 +35,7 @@ theorem product_difference_of_commute (x y : B) (hc : Commute x y)
   have hsum' : (X+Y)^3=0 := Subtype.ext hsum
   have hh := product_difference X Y hX hY hsum' a
   have hv := congrArg S.val hh
-  simpa only [exponential,map_mul,map_add,map_one,map_smul,map_pow,map_neg] using hv
+  simpa only [exponential,map_mul,map_add,map_one,map_smul,map_pow,map_neg,
+    Subalgebra.val_apply,X,Y] using hv
 
 end SymmetricSubgroupAsymptotics.CFSGPairSubalgebraQuadraticExponentials

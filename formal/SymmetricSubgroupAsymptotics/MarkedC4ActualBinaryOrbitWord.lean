@@ -9,6 +9,7 @@ Each letter is its actual transitive image, on canonical Fin coordinates.
 The original group is identified with its actual subdirect image, so all
 marked Hom weights are retained exactly. No tableau enumeration is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualBinaryOrbitWord
@@ -29,7 +30,7 @@ def pointCoordinates : Fin b ≃ Σ i : Index G,Fin (degree G i) :=
 
 theorem total_degree : ∑ i : Index G,degree G i = b := by
   have h := Fintype.card_congr (pointCoordinates G)
-  simpa only [Fintype.card_fin,Fintype.card_sigma] using h.symm
+  simpa only [Fintype.card_fin,Fintype.card_sigma] using! h.symm
 
 theorem positive_degree (i : Index G) : 0 < degree G i := by
   letI : Nonempty (Fiber G i) := ⟨⟨i.out,MulAction.mem_orbit_self i.out⟩⟩
@@ -37,7 +38,7 @@ theorem positive_degree (i : Index G) : 0 < degree G i := by
 
 theorem degree_lt {C : ℕ} (hG : OrbitCutoffFamilies.OrbitCutoff C G) (i : Index G) :
     degree G i < C := by
-  simpa only [Nat.card_eq_fintype_card] using hG i.out
+  simpa only [Nat.card_eq_fintype_card] using! hG i.out
 
 /-- The original permutation on an orbit, conjugated by its actual coordinate
 bijection. This does not replace it by an abstract isomorphism type. -/
@@ -69,7 +70,7 @@ theorem letter_transitive (i : Index G) (a d : Fin (degree G i)) :
   refine ⟨projection G i g,?_⟩
   have h := congrArg (coordinate G i) hg
   change coordinate G i (g • (coordinate G i).symm a)=d
-  simpa only [Equiv.apply_symm_apply] using h
+  simpa only [Equiv.apply_symm_apply] using! h
 
 /-- The tuple acts separately on the actual canonical orbit coordinates. -/
 def move (w : ∀ i : Index G,Letter G i)

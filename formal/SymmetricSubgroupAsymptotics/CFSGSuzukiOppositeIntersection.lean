@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiBorelPSubgroups
-import SymmetricSubgroupAsymptotics.CFSGSuzukiTorusElements
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiBorelPSubgroups
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiTorusElements
+
+@[expose] public section
 
 /-! The actual opposite Suzuki unipotent has trivial intersection with
 the actual Borel. Two original entries of its first row recover its
 unipotent parameters; no whole-group order argument is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

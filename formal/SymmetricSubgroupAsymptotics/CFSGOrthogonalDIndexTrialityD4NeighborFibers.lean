@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NeighborAdjacency
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4BoundedPencil
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NeighborAdjacency
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4BoundedPencil
+
+@[expose] public section
 
 /-! Every actual D4 neighbour flag has exactly q original planes.
 The equivalence retains the specified original intersection line and
 three-space, and its source deletes precisely the original root plane.
 Thus the fibres really are q-cliques; they have not been collapsed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

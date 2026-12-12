@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortComplementFactor
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortComplementFactor
+
+@[expose] public section
 
 /-! Uniqueness of the actual short-complement / outer-group factors.
 The outer group preserves central degree while the complement strictly
 raises it, so their intersection is the identity in every field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

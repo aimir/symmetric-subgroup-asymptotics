@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourRelativeScalarIndex
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourRelativeScalarIndex
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 /-! A two-coordinate specialization of the literal F4 Cartan power map.
 This identity is valid in every commutative group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

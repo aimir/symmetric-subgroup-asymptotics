@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.DegreeTwelveFourBlockFullness
+module
+
+public import SymmetricSubgroupAsymptotics.DegreeTwelveFourBlockFullness
+
+@[expose] public section
 
 /-!
 # The whole ternary quotient on the nine ambient local translations
@@ -14,6 +18,7 @@ assumed to belong to the possibly correlated original core.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -24,7 +29,7 @@ open DegreeTwelveFourBlockCore DegreeTwelveFourBlockFullness
 
 abbrev LocalTranslation := {v : V4 // v ≠ 1}
 
-private theorem klein_conjugate_mem (g : Equiv.Perm (Fin 4)) (v : V4) :
+theorem klein_conjugate_mem (g : Equiv.Perm (Fin 4)) (v : V4) :
     MulAut.conjNormal g (v : A4) ∈ V4 := by
   have hchar : (alternatingGroup.kleinFour (Fin 4)).Characteristic :=
     alternatingGroup.characteristic_kleinFour (by simp)

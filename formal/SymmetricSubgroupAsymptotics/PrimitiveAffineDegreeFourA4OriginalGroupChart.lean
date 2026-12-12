@@ -62,7 +62,7 @@ def stabilizerEquiv (hr : Nat.card block.Fibre = 4)
     rw [((groupEquiv (block := block) (P := P) (C := C) hr hD)).apply_symm_apply, C.points.apply_symm_apply] at he
     have hh : h.1 • (0 : Fin 4) = 0 := h.2
     rw [hh] at he
-    simpa only [sourcePoint, binaryAffineQuotientTopMap, Equiv.apply_symm_apply] using he⟩
+    simpa only [sourcePoint, binaryAffineQuotientTopMap, Equiv.apply_symm_apply] using! he⟩
   left_inv h := Subtype.ext (((groupEquiv (block := block) (P := P) (C := C) hr hD)).symm_apply_apply h.1)
   right_inv h := Subtype.ext (((groupEquiv (block := block) (P := P) (C := C) hr hD)).apply_symm_apply h.1)
   map_mul' h k := Subtype.ext (((groupEquiv (block := block) (P := P) (C := C) hr hD)).map_mul h.1 k.1)

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierActualDecoratedTransport
-import SymmetricSubgroupAsymptotics.BinaryCarrierWordClosure
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierActualDecoratedTransport
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWordClosure
+
+@[expose] public section
 
 /-!
 # Generic physical producer for actual decorated binary transport
@@ -18,6 +22,7 @@ introduced into the target cardinality.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

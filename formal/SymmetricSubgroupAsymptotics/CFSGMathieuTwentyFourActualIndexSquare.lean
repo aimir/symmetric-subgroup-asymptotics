@@ -6,6 +6,9 @@ generator images do not commute. The faithful24-action with one23-cycle
 then invokes the generic successor-degree transfer argument. No actual
 M24 order, recovery, surjectivity, or extra noncommutativity premise is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

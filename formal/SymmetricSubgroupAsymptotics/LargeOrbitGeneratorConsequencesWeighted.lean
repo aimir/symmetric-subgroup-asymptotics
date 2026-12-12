@@ -4,6 +4,8 @@ import SymmetricSubgroupAsymptotics.LargeOrbitGeneratorNumerics
 /-! Ordinary generation by weighted induction on the actual orbit list. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -24,12 +26,12 @@ theorem weighted_generator_bound
     (hgen : PrimitiveNormalGeneratorInput)
     (hTracey : TraceyRefinedInducedModuleInput)
     (hcomp : PrimitiveCompositionLengthInput)
-    (S : ActionShape) (G : Type) [Group G] [Finite G] [IsSolvable G]
+    (S : ActionShape) (G : Type) [Group G] [Finite G] [Group.IsSolvable G]
     (f : G →* S.Coordinates) (hf : Function.Injective f)
     (hp : ActionShape.TransitiveProfile f) :
     (genRank G : ℝ) ≤ 128 * S.weight orbitWeight := by
   suffices h : ∀ n : ℕ, ∀ (T : ActionShape) (A : Type)
-      [Group A] [Finite A] [IsSolvable A]
+      [Group A] [Finite A] [Group.IsSolvable A]
       (g : A →* T.Coordinates), Function.Injective g →
       ActionShape.TransitiveProfile g → T.degree = n →
       (genRank A : ℝ) ≤ 128 * T.weight orbitWeight by
@@ -42,10 +44,10 @@ theorem weighted_generator_bound
     | nil =>
       letI : Subsingleton A := ActionShape.subsingleton_of_nil g hg
       have hz : genRank A ≤ 0 := by
-        simpa using (genRank_le (s := (∅ : Finset A))
+        simpa using! (genRank_le (s := (∅ : Finset A))
           (Subsingleton.elim _ _))
       have hzR : (genRank A : ℝ) ≤ 0 := by exact_mod_cast hz
-      simpa [ActionShape.weight] using hzR
+      simpa [ActionShape.weight] using! hzR
     | @cons X fintypeX nonemptyX tail =>
       have hpos : 0 < Fintype.card X := Fintype.card_pos
       have htailLt : tail.degree < n := by
@@ -57,7 +59,7 @@ theorem weighted_generator_bound
           (ActionShape.tail_injective_of_subsingleton g hg) hprofile.2 rfl
         have hcard : Fintype.card X = 1 := Fintype.card_eq_one_iff.mpr
           ⟨Classical.choice (inferInstance : Nonempty X), fun y => Subsingleton.elim _ _⟩
-        simpa only [ActionShape.weight, hcard, orbitWeight_one, zero_add] using ht
+        simpa only [ActionShape.weight, hcard, orbitWeight_one, zero_add] using! ht
       · letI : Nontrivial X := not_subsingleton_iff_nontrivial.mp hsmall
         have hr : 2 ≤ Fintype.card X := by
           have h := Fintype.one_lt_card_iff_nontrivial.mpr (inferInstance : Nontrivial X)
@@ -66,7 +68,7 @@ theorem weighted_generator_bound
         by_cases hprim : MulAction.IsPreprimitive A X
         · let q := ActionShape.tail g
           let Q := q.range
-          letI : IsSolvable Q := solvable_of_surjective
+          letI : Group.IsSolvable Q := solvable_of_surjective
             (f := q.rangeRestrict) q.rangeRestrict_surjective
           have hQprofile : ActionShape.TransitiveProfile q.range.subtype := by
             apply ActionShape.profile_of_comp q.range.subtype q.rangeRestrict
@@ -84,7 +86,7 @@ theorem weighted_generator_bound
             128 * (orbitWeight (Fintype.card X) + tail.weight orbitWeight)
           have hcost' : (Nat.log2 (Fintype.card X) : ℝ) + 2 ≤
               128 * orbitWeight (Fintype.card X) := by
-            simpa only [orbitWeight, mul_div_assoc] using hcost
+            simpa only [orbitWeight, mul_div_assoc] using! hcost
           nlinarith
         · obtain ⟨C⟩ := headCompression_nonempty hTracey hcomp g hg hprofile hprim hr
           have hnewLt : (ActionShape.cons C.Y tail).degree < n := by
@@ -107,7 +109,7 @@ theorem weighted_generator_bound
                   ((8 / 3 : ℝ) * Real.logb 2 C.localDegree - 4 / 3) +
                 128 * orbitWeight (Fintype.card C.Y) ≤
                   128 * orbitWeight (Fintype.card X) := by
-            simpa only [orbitWeight, mul_div_assoc] using hcost
+            simpa only [orbitWeight, mul_div_assoc] using! hcost
           nlinarith
 
 end SymmetricSubgroupAsymptotics.LargeOrbitGeneratorConsequences

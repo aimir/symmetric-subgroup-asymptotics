@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.DegreeTwelveCoherentTernaryCoordinates
-import SymmetricSubgroupAsymptotics.TernaryA4SectionRegularEmbedding
+module
+
+public import SymmetricSubgroupAsymptotics.DegreeTwelveCoherentTernaryCoordinates
+public import SymmetricSubgroupAsymptotics.TernaryA4SectionRegularEmbedding
+
+@[expose] public section
 
 /-!
 # A nonsplit prime-base owner with all original normal axes retained
@@ -17,6 +21,7 @@ or physical-weight theorem is asserted in this module.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

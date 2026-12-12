@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticUpperTransvectionSubgroup
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSimpleWeyl
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticUpperTransvectionSubgroup
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSimpleWeyl
+
+@[expose] public section
 
 /-! Positive simple roots and short Weyl words suffice for the isotropic
 transvections used by the binary dual-orbit bound. This proves containment
 inside the displayed subgroup, rather than assuming its full symplectic image. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -64,7 +69,7 @@ private theorem binary_zero_or_one [Finite K] (hK : Nat.card K=2) (a : K) :
     a=0 ∨ a=1 := by
   letI : Fintype K := Fintype.ofFinite K
   have hs : a^2=a := by
-    simpa only [← Nat.card_eq_fintype_card,hK] using FiniteField.pow_card a
+    simpa only [← Nat.card_eq_fintype_card,hK] using! FiniteField.pow_card a
   have hz : a*(a-1)=0 := by rw [mul_sub,mul_one,←pow_two,hs,sub_self]
   rcases mul_eq_zero.mp hz with h | h
   · exact Or.inl h

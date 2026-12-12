@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergRootRelations
-import SymmetricSubgroupAsymptotics.CFSGFiniteCommutingParameterHom
-import SymmetricSubgroupAsymptotics.CFSGCentralProductCollecting
-import SymmetricSubgroupAsymptotics.CFSGHeisenbergNormalFormHom
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergRootRelations
+public import SymmetricSubgroupAsymptotics.CFSGFiniteCommutingParameterHom
+public import SymmetricSubgroupAsymptotics.CFSGCentralProductCollecting
+public import SymmetricSubgroupAsymptotics.CFSGHeisenbergNormalFormHom
+
+@[expose] public section
 
 /-! The actual ordered exceptional root products realize the coordinate
 Heisenberg multiplication. The Y parameters carry a minus sign; this
 retains the literal cocycle +sum b_i*a'_i in characteristic two as well. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergProduct
@@ -19,18 +24,18 @@ variable {r m:ℕ}(A:Matrix (Fin r) (Fin r) ℤ)(hd:∀i,A i i=2)
   [Fintype (Roots A)][DecidableEq (Roots A)]
   [(rootPairing A hs hp).IsReduced][(rootPairing A hs hp).IsIrreducible]
   (C:RootConfig A m)(K:Type)[CommRing K]
-private abbrev UnitsK :=
+abbrev UnitsK :=
   (Matrix ((coordinateBase A hd hs hp ho).support⊕Roots A)
     ((coordinateBase A hd hs hp ho).support⊕Roots A) K)ˣ
 
 def yNegative (i:Fin m) : Multiplicative K→*UnitsK A hd hs hp ho K :=
   (yHom A hd hs hp ho C K i).comp (-AddMonoidHom.id K).toMultiplicative
 
-private theorem x_pairwise : Pairwise (fun i j=>∀a b:Multiplicative K,
+theorem x_pairwise : Pairwise (fun i j=>∀a b:Multiplicative K,
     Commute (xHom A hd hs hp ho C K i a) (xHom A hd hs hp ho C K j b)) := by
   intro i j _ a b
   exact x_commute A hd hs hp ho C K i j a.toAdd b.toAdd
-private theorem y_pairwise : Pairwise (fun i j=>∀a b:Multiplicative K,
+theorem y_pairwise : Pairwise (fun i j=>∀a b:Multiplicative K,
     Commute (yNegative A hd hs hp ho C K i a) (yNegative A hd hs hp ho C K j b)) := by
   intro i j _ a b
   exact y_commute A hd hs hp ho C K i j (-a.toAdd) (-b.toAdd)
@@ -110,7 +115,7 @@ private theorem single_conjugate_X (i:Fin m)(a:Fin m→K)(b:K) :
     rw [←List.ofFn_eq_map]
     exact (parameterHom_apply _ _ a).symm
   rw [hw,←Fin.sum_univ_def] at hh
-  simpa only [Finset.sum_ite_eq',Finset.mem_univ,if_true] using hh
+  simpa only [Finset.sum_ite_eq',Finset.mem_univ,if_true] using! hh
 
 theorem collecting (a b:Fin m→K) :
     Y A hd hs hp ho C K (Multiplicative.ofAdd b)*X A hd hs hp ho C K (Multiplicative.ofAdd a)=

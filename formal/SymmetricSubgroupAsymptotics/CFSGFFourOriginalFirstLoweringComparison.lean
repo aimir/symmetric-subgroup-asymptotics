@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalHeightThreeLowering
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalHeightThreeRaising
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalHeightThreeLowering
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalHeightThreeRaising
+
+@[expose] public section
 
 /-! A first non-defining source root identity at the next height.
 The two original paths E1(v9) and E0(v8) agree because they have the

@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineImprimitiveSmallExhaustionBin
 and finite certificate declarations are imported unchanged. Only the
 changed consumer declarations and their private helper closure are copied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 
@@ -54,7 +55,7 @@ noncomputable def capacityExhaustion
     (fun v : C.V => C.equiv.symm (Multiplicative.ofAdd v))
     C.equiv.symm.injective
   have hdegree : Nat.card block.Fibre = P.p ^ C.d := by
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using!
       P.degree_eq_prime_pow_finrank C.equiv (origin block)
   by_cases h2 : Nat.card block.Fibre = 2
   · exact match degreeTwoExhaustion hTraceyHalf hTraceyLog hTraceyRefined

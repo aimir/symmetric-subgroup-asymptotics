@@ -6,6 +6,7 @@ every proper subgroup of the SAME literal simple symplectic quotient.
 The SAME pulled-back stabilizer yields the uniform binary proper-index
 bound, with no faithful whole-extension or action-recognition premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -38,7 +39,7 @@ private theorem proper_index_of_central_survival
   obtain ⟨x,hx⟩ := CFSGConjugateSubgroupDegree.exists_moved_coset_of_ne_one H hH _ hF
   letI : MulAction (PointParabolic K hcard (s+1)) (G ⧸ H) := MulAction.compHom _ F
   have hb := degree_of_central_motion K hcard s hs x hx
-  simpa only [Subgroup.index_eq_card] using hb
+  simpa only [Subgroup.index_eq_card] using! hb
 
 include hcard in
 theorem binary_point_radical_proper_index (r : ℕ) (hr : 3 ≤ r)
@@ -50,6 +51,6 @@ theorem binary_point_radical_proper_index (r : ℕ) (hr : 3 ≤ r)
     (projectiveExtensionHom K hcard (s+1) (by omega))
     (projectiveExtensionHom_central_ne_one K hcard (s+1) (by omega)) H hH
   have he : s+2-1 = s+1 := by omega
-  simpa only [he] using h
+  simpa only [he] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryPointIndex

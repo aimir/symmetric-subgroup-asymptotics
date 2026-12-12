@@ -1,6 +1,10 @@
-import Mathlib.GroupTheory.PresentedGroup
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.GroupTheory.Commutator.Basic
+module
+
+public import Mathlib.GroupTheory.PresentedGroup
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+public import Mathlib.GroupTheory.Commutator.Basic
+
+@[expose] public section
 
 /-!
 # The Monster from the Y555 presentation of the bimonster

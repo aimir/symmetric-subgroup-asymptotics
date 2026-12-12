@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.PrimeCycleParityNormalizer
 seven-point NONABELIAN SIMPLE source. No assertion that an arbitrary
 original overgroup of this simple source is even is made. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SevenPointSimpleSylowNormalizerExact
 local instance : Fact (Nat.Prime 7) := ⟨by decide⟩

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianSingularSectionFixation
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMixedPencil
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPointCommonRatio
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianSingularSectionFixation
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMixedPencil
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPointCommonRatio
+
+@[expose] public section
 
 /-! Actual odd-dimensional unitary half-sum determination in EVERY
 rank at least three. A constructed finite-field trace pencil and
 rank-free mixed test discharge every singular-section hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

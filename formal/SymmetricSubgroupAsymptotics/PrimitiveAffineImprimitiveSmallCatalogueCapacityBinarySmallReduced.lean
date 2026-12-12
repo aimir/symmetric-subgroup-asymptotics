@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.BinaryAffineSmallCatalogueBridge
 and finite certificate declarations are imported unchanged. Only the
 changed consumer declarations and their private helper closure are copied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 
@@ -31,7 +32,7 @@ theorem affineQuotientTrace_abelianLength_le_rowCap
       (A := preE7NonPairAction w U) basePoint)
     [Nontrivial block.Fibre]
     (P : PrimitiveAffineProfile block.Component block.Fibre)
-    (hnonsolvable : ¬ IsSolvable (P.complement (origin block)))
+    (hnonsolvable : ¬ Group.IsSolvable (P.complement (origin block)))
     (hdegree : Nat.card block.Fibre = 8 ∨ Nat.card block.Fibre = 16) :
     ∃ r : SmallAffineCatalogueRow,
       r.degree = Nat.card block.Fibre ∧
@@ -73,7 +74,7 @@ private theorem degreeEight_translationDimension
     C.equiv.symm.injective
   have hdegree : 8 = P.p ^ C.d := by
     rw [← hr]
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using!
       P.degree_eq_prime_pow_finrank C.equiv (origin block)
   exact (prime_pow_positive_injective (d := C.d) (e := 3)
     P.p_prime Nat.prime_two C.d_pos (by norm_num)
@@ -94,7 +95,7 @@ private theorem degreeSixteen_translationDimension
     C.equiv.symm.injective
   have hdegree : 16 = P.p ^ C.d := by
     rw [← hr]
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using!
       P.degree_eq_prime_pow_finrank C.equiv (origin block)
   exact (prime_pow_positive_injective (d := C.d) (e := 4)
     P.p_prime Nat.prime_two C.d_pos (by norm_num)
@@ -106,7 +107,7 @@ theorem locate_soluble_component_order
       (A := preE7NonPairAction w U) basePoint)
     (P : PrimitiveAffineProfile block.Component block.Fibre)
     (hdegree : Nat.card block.Fibre = 8 ∨ Nat.card block.Fibre = 16)
-    (hsolvable : IsSolvable (P.complement (origin block))) :
+    (hsolvable : Group.IsSolvable (P.complement (origin block))) :
     ∃ r : SmallAffineCatalogueRow,
       r.degree = Nat.card block.Fibre ∧ r.nonsoluble = false ∧
       Nat.card block.Component =
@@ -126,7 +127,7 @@ theorem component_card_dvd_168_of_degreeEight_soluble
       (A := preE7NonPairAction w U) basePoint)
     (P : PrimitiveAffineProfile block.Component block.Fibre)
     (hr : Nat.card block.Fibre = 8)
-    (hsolvable : IsSolvable (P.complement (origin block))) :
+    (hsolvable : Group.IsSolvable (P.complement (origin block))) :
     Nat.card block.Component ∣ 168 := by
   have hcomp :=
     BinaryAffineSmallCatalogueBridge.degreeEight_soluble_card_dvd_twentyOne
@@ -135,7 +136,7 @@ theorem component_card_dvd_168_of_degreeEight_soluble
   have hfactor := (P.isComplement'_complement (origin block)).card_mul
   have hV : Nat.card P.V = Nat.card block.Fibre := P.card_eq (origin block)
   rw [hfactor.symm, hV, hr]
-  simpa using Nat.mul_dvd_mul_left 8 hcomp
+  simpa using! Nat.mul_dvd_mul_left 8 hcomp
 
 theorem component_card_dvd_5760_of_degreeSixteen_soluble
     (D : BinaryAffineSmallCatalogueData)
@@ -143,7 +144,7 @@ theorem component_card_dvd_5760_of_degreeSixteen_soluble
       (A := preE7NonPairAction w U) basePoint)
     (P : PrimitiveAffineProfile block.Component block.Fibre)
     (hr : Nat.card block.Fibre = 16)
-    (hsolvable : IsSolvable (P.complement (origin block))) :
+    (hsolvable : Group.IsSolvable (P.complement (origin block))) :
     Nat.card block.Component ∣ 5760 := by
   have hcomp :=
     BinaryAffineSmallCatalogueBridge.degreeSixteen_soluble_card_dvd_threeSixty
@@ -152,7 +153,7 @@ theorem component_card_dvd_5760_of_degreeSixteen_soluble
   have hfactor := (P.isComplement'_complement (origin block)).card_mul
   have hV : Nat.card P.V = Nat.card block.Fibre := P.card_eq (origin block)
   rw [hfactor.symm, hV, hr]
-  simpa using Nat.mul_dvd_mul_left 16 hcomp
+  simpa using! Nat.mul_dvd_mul_left 16 hcomp
 
 namespace ComponentSource
 
@@ -170,7 +171,7 @@ variable
 noncomputable def of_degreeEight_nonsoluble
     (D : BinaryAffineSmallCatalogueData)
     (hr : Nat.card block.Fibre = 8)
-    (hnonsolvable : ¬ IsSolvable (P.complement (origin block))) :
+    (hnonsolvable : ¬ Group.IsSolvable (P.complement (origin block))) :
     ComponentSource hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P := by
   letI : Nontrivial block.Fibre :=
     Finite.one_lt_card_iff_nontrivial.mp block.degrees_ge_two.1
@@ -189,13 +190,13 @@ noncomputable def of_degreeEight_nonsoluble
       degreeEight_translationDimension block P hr]
     omega
   have hv : T.envelope.v = Nat.card block.Points := by
-    simpa only [T, tower, Fintype.card_eq_nat_card] using
+    simpa only [T, tower, Fintype.card_eq_nat_card] using!
       ActualWreathCompressionTower.envelope_v T
   change preE7CharacterRho * (w : ℝ) ≤
     ((evenWidth w : ℝ) - (T.envelope.v : ℝ)) / 8 - T.envelope.eta
   rw [hv]
   apply smallAffine_budget_margin 8 (Nat.card block.Points) w
-    block.degrees_ge_two.2 (by simpa only [hr] using width_eq block)
+    block.degrees_ge_two.2 (by simpa only [hr] using! width_eq block)
     ((3 / 2 : ℝ) * fixedTargetCompositionGamma) T.envelope.eta
   · have hgamma := fixedTargetCompositionGamma_lt_seventeen_thirtyTwo.le
     unfold preE7CharacterRho
@@ -210,7 +211,7 @@ noncomputable def of_degreeEight_nonsoluble
     calc
       T.envelope.eta ≤ fixedTargetCompositionGamma *
           ((Nat.card block.Points : ℝ) / 2) * T.abelianLength := by
-        simpa only [Fintype.card_eq_nat_card] using heta
+        simpa only [Fintype.card_eq_nat_card] using! heta
       _ ≤ fixedTargetCompositionGamma *
           ((Nat.card block.Points : ℝ) / 2) * 3 :=
         mul_le_mul_of_nonneg_left (by exact_mod_cast hlen) hfactor
@@ -220,7 +221,7 @@ noncomputable def of_degreeEight_nonsoluble
 noncomputable def of_degreeSixteen_nonsoluble
     (D : BinaryAffineSmallCatalogueData)
     (hr : Nat.card block.Fibre = 16)
-    (hnonsolvable : ¬ IsSolvable (P.complement (origin block))) :
+    (hnonsolvable : ¬ Group.IsSolvable (P.complement (origin block))) :
     ComponentSource hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P := by
   letI : Nontrivial block.Fibre :=
     Finite.one_lt_card_iff_nontrivial.mp block.degrees_ge_two.1
@@ -240,13 +241,13 @@ noncomputable def of_degreeSixteen_nonsoluble
       degreeSixteen_translationDimension block P hr]
     omega
   have hv : T.envelope.v = Nat.card block.Points := by
-    simpa only [T, tower, Fintype.card_eq_nat_card] using
+    simpa only [T, tower, Fintype.card_eq_nat_card] using!
       ActualWreathCompressionTower.envelope_v T
   change preE7CharacterRho * (w : ℝ) ≤
     ((evenWidth w : ℝ) - (T.envelope.v : ℝ)) / 8 - T.envelope.eta
   rw [hv]
   apply smallAffine_budget_margin 16 (Nat.card block.Points) w
-    block.degrees_ge_two.2 (by simpa only [hr] using width_eq block)
+    block.degrees_ge_two.2 (by simpa only [hr] using! width_eq block)
     (3 * fixedTargetCompositionGamma) T.envelope.eta
   · have hgamma := fixedTargetCompositionGamma_lt_seventeen_thirtyTwo.le
     unfold preE7CharacterRho
@@ -261,7 +262,7 @@ noncomputable def of_degreeSixteen_nonsoluble
     calc
       T.envelope.eta ≤ fixedTargetCompositionGamma *
           ((Nat.card block.Points : ℝ) / 2) * T.abelianLength := by
-        simpa only [Fintype.card_eq_nat_card] using heta
+        simpa only [Fintype.card_eq_nat_card] using! heta
       _ ≤ fixedTargetCompositionGamma *
           ((Nat.card block.Points : ℝ) / 2) * 6 :=
         mul_le_mul_of_nonneg_left (by exact_mod_cast hlen) hfactor

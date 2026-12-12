@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
-import Mathlib.GroupTheory.IsPerfect
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+public import Mathlib.GroupTheory.IsPerfect
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! In a perfect group, a central kernel cannot hide a further layer of
 centrality. This transports an actual central-kernel theorem through the

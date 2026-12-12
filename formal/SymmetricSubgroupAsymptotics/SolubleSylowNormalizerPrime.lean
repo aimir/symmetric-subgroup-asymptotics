@@ -37,7 +37,8 @@ theorem map {G H : Type*} [Group G] [Group H] [Finite G]
   · letI : IsSolvable N := hsol
     let a := N.equivMapOfInjective e.toMonoidHom e.injective
     have hm : IsSolvable (N.map e.toMonoidHom) :=
-      solvable_of_solvable_injective (f := a.symm.toMonoidHom) a.symm.injective
+      @Group.isSolvable_of_isSolvable_injective _ _ _ _
+        a.symm.toMonoidHom a.symm.injective hsol
     rw [hN] at hm
     exact hm
   · have hm := two_conjugates_generate_map e N g hgen

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPointOrthogonality
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIntersectionRecognition
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPointOrthogonality
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIntersectionRecognition
+
+@[expose] public section
 
 /-! The exact bridge from the explicit R11 common-neighbour count to
 the actual original projective-group action on singular points. The
 count remains an explicit local argument here; this adapter does not
 claim the count or a semilinear/outer-automorphism bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneFamilyAction
 open CFSGOrthogonalBSerreMatrices CFSGIncidenceStarReconstruction

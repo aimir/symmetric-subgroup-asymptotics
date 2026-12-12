@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.NormalIsotypicCoordinateOrigins
-import SymmetricSubgroupAsymptotics.TwoMinimalNormalIsotypicOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawChart
-import SymmetricSubgroupAsymptotics.PrimitiveSocleMinimalNormalAlternatives
+module
+
+public import SymmetricSubgroupAsymptotics.NormalIsotypicCoordinateOrigins
+public import SymmetricSubgroupAsymptotics.TwoMinimalNormalIsotypicOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawChart
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleMinimalNormalAlternatives
+
+@[expose] public section
 
 /-! Actual primitive full-socle compression with the original common
 simple group retained. The one/two-minimal-normal cover is proved from
@@ -9,6 +13,7 @@ the actual centralizer alternatives before ordinary costs are charged.
 No simple two-generation, CFSG generator hypothesis, or fitted numerical
 aggregate is supplied. The original quotientG/socle(G) remains literal. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleIsotypicOrdinaryCompression
@@ -24,7 +29,7 @@ private theorem noncommutative_of_coordinates {A T I : Type} [Group A] [Group T]
   have hh := congrArg (fun z : A => e z i)
     (isMulCommutative_iff.mp hA
       (e.symm (Pi.mulSingle i x)) (e.symm (Pi.mulSingle i y)))
-  simpa only [map_mul,Pi.mul_apply,MulEquiv.apply_symm_apply,Pi.mulSingle_eq_same] using hh
+  simpa only [map_mul,Pi.mul_apply,MulEquiv.apply_symm_apply,Pi.mulSingle_eq_same] using! hh
 
 variable {G X : Type} [Group G] [Finite G] [Finite X] [MulAction G X]
     [FaithfulSMul G X] [Nontrivial X] [MulAction.IsPreprimitive G X]

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientCoordinateRootActions
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOppositeIntersection
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeight
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientCoordinateRootActions
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOppositeIntersection
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeight
+
+@[expose] public section
 
 /-! The norm26 images of the actual positive and negative folded parts
 are disjoint. Both parts act as identity on associated graded coordinates;
 equality of their restricted actions therefore fixes the entire norm basis.
 No injectivity on either whole unipotent group is assumed. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

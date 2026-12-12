@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.TerminalIncidenceRecords
+module
+
+public import SymmetricSubgroupAsymptotics.TerminalIncidenceRecords
+
+@[expose] public section
 
 /-! Literal pullback extensions and scalar characters of their original kernel. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -19,7 +24,7 @@ def terminalPullbackProjection (π : X →* Y) (f : G →* Y) :
     terminalPullbackGroup π f →* G :=
   (MonoidHom.snd X G).comp (terminalPullbackGroup π f).subtype
 
-private def terminalPullbackKernelHom (π : X →* Y)
+def terminalPullbackKernelHom (π : X →* Y)
     (e : Multiplicative K ≃* π.ker) (f : G →* Y) :
     Multiplicative K →* (terminalPullbackProjection π f).ker where
   toFun z := ⟨⟨(terminalKernelInclusion π e z,1),by
@@ -29,7 +34,7 @@ private def terminalPullbackKernelHom (π : X →* Y)
   map_mul' z w := by apply Subtype.ext; apply Subtype.ext; simp
 
 omit [Module (ZMod 2) K] in
-private theorem terminalPullbackKernelHom_bijective (π : X →* Y)
+theorem terminalPullbackKernelHom_bijective (π : X →* Y)
     (e : Multiplicative K ≃* π.ker) (f : G →* Y) :
     Function.Bijective (terminalPullbackKernelHom π e f) := by
   constructor

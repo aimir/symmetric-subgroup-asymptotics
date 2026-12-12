@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleFixedRadicalCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedLiftSpan
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldPolynomialCurveSpan
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeRootGenerated
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixBlockProjection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleFixedRadicalCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedLiftSpan
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldPolynomialCurveSpan
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeRootGenerated
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixBlockProjection
+
+@[expose] public section
 
 /-! Actual diagram-fixed middle words realizing every scalar multiple
 of the cubic curve (1,t,t^2,t^3). Fixedness is proved from the actual
 short-orbit and middle-root words, including characteristic three. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

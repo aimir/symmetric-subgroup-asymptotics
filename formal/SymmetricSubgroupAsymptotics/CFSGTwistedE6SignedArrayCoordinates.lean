@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6HeisenbergTwistCompatibility
-import SymmetricSubgroupAsymptotics.CFSGQuadraticSignedFixedCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6HeisenbergTwistCompatibility
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticSignedFixedCoordinates
+
+@[expose] public section
 
 /-! Explicit fixed arrays for the actual E6 Heisenberg diagram permutation.
 Its four fixed indices and three two-cycles are retained literally.
@@ -7,6 +11,7 @@ Compatibility of partner weights is an ordinary signed-action condition;
 the actual root weights satisfy it by their checked matrix involution.
 No full-field linearity of an arbitrary subgroup is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

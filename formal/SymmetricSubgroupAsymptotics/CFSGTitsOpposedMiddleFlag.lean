@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicMiddleFlag
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicMiddleFlag
+
+@[expose] public section
 
 /-! The negative intrinsic flag uses the SAME already recovered internal
 reflection. Opposition supplies an actual equivalence between the flags;
 this is not an extension of an arbitrary target automorphism. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTitsOpposedMiddleFlag
@@ -34,7 +39,7 @@ private theorem map_flag {G : Type*} [Group G] (f : MulAut G)
 theorem opposition_commute_centralReflection :
     Commute (oppositionFixed 0) centralReflection := by
   have hw : Commute (oppositionFixed 0) (middleFixedWeyl 0) := by
-    simpa only [simpleWeyl_true] using binary_opposition_commute_simple true
+    simpa only [simpleWeyl_true] using! binary_opposition_commute_simple true
   change Commute (oppositionFixed 0)
     (centralConjugator*middleFixedWeyl 0*centralConjugator⁻¹)
   exact (opposition_commute_centralConjugator.mul_right hw).mul_right

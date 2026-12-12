@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGAlternatingPairComposition
-import SymmetricSubgroupAsymptotics.CFSGAlternatingPairSums
-import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
-import Mathlib.Tactic.Abel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingPairComposition
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingPairSums
+public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! Two actual group elements with shared-vector pair displacements
 multiply to the actual element with their summed pair displacement,
 when the indicated cross composition vanishes. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGLinearPairActionProduct
 open CFSGAlternatingPairOperator

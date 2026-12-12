@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
+module
+
+public import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
+
+@[expose] public section
 
 /-! A scalar basis is also a group-algebra generating tuple.
 This elementary bound is used only on the proper submodules of the
 three-dimensional Jordan-plus-trivial part of the S3 envelope. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped MonoidAlgebra
 

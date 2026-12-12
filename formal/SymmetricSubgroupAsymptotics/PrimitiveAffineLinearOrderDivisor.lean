@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineComplementRepresentationCore
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDimensionOrder
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineComplementRepresentationCore
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineDimensionOrder
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+
+@[expose] public section
 
 /-! Actual faithful affine actions divide the elementary full affine order.
 No subgroup classification or bounded primitive correspondence is used. -/
@@ -50,7 +54,7 @@ theorem exists_prime_dimension_order_divisor
   have hcomp : Nat.card (P.complement x)∣fullLinearOrder P.p C.d :=
     hgl ▸ Subgroup.card_dvd_of_injective phi hphi
   have hfactor : Nat.card G=Nat.card X*Nat.card (P.complement x) := by
-    simpa only [P.card_eq x] using (P.isComplement'_complement x).card_mul.symm
+    simpa only [P.card_eq x] using! (P.isComplement'_complement x).card_mul.symm
   have hdiv : Nat.card G∣fullAffineOrder P.p C.d := by
     rw [hfactor,hdegree]
     exact Nat.mul_dvd_mul_left _ hcomp

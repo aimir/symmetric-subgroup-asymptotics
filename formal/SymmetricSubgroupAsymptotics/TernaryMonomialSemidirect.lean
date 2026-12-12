@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.LinearSemidirectCoprimeQuotientSocles
+module
+
+public import SymmetricSubgroupAsymptotics.LinearSemidirectCoprimeQuotientSocles
+
+@[expose] public section
 
 /-! Actual affine point actions from a permutation of ternary coordinates
 and a scalar character. All maps retain the full original semidirect group. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

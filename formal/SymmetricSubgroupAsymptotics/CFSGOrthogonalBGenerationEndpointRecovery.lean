@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationInitialExtraction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCleanedOrbit
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationInitialExtraction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCleanedOrbit
+
+@[expose] public section
 
 /-! The two purified short endpoints recover the initial long root
 with its actual coefficient two, then recover the pure Coxeter word.
 All subgroup witnesses remain ordinary words in the original pair. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationEndpointRecovery
@@ -31,7 +36,7 @@ theorem endpoint_commutator (h2 : (2 : K) ≠ 0) (s : ℕ) (a : K) :
   have hv : ((betaUnit K s a * shortUnit K (s + 3) (Sum.inr (penIndex s)) (-(2 : K)⁻¹) *
       (betaUnit K s a)⁻¹ * (shortUnit K (s + 3) (Sum.inr (penIndex s)) (-(2 : K)⁻¹))⁻¹ :
         (Mat K (s + 3))ˣ) : Mat K (s + 3)) = 1 + a • alphaArray K s := by
-    simpa only [betaUnit, hc, he] using hh
+    simpa only [betaUnit, hc, he] using! hh
   exact Units.ext (hv.trans (alphaUnit_val K s a).symm)
 
 theorem alpha_line_of_endpoints (h2 : (2 : K) ≠ 0) (s : ℕ)

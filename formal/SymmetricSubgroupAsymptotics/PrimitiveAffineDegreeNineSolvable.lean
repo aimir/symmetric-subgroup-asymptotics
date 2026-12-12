@@ -13,6 +13,7 @@ carried by the finite catalogue is a theorem.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -22,7 +23,7 @@ namespace SymmetricSubgroupAsymptotics
 from a structural affine profile before the representation is transported
 to matrices. -/
 theorem glFinTwoZMod_isSolvable {p : ℕ} (hp : p = 3) :
-    IsSolvable (Matrix.GeneralLinearGroup (Fin 2) (ZMod p)) := by
+    Group.IsSolvable (Matrix.GeneralLinearGroup (Fin 2) (ZMod p)) := by
   subst p
   exact LinearThree.gl3_isSolvable
 
@@ -36,7 +37,7 @@ soluble. -/
 theorem complement_isSolvable_degreeNine
     (P : PrimitiveAffineProfile L (Fin 9))
     (hprimitive : MulAction.IsPreprimitive L (Fin 9)) (x : Fin 9) :
-    IsSolvable (P.complement x) := by
+    Group.IsSolvable (P.complement x) := by
   let C := P.elementaryChart hprimitive
   letI : Fact P.p.Prime := C.primeFact
   letI : AddCommGroup C.V := C.addCommGroup
@@ -50,12 +51,12 @@ theorem complement_isSolvable_degreeNine
     (by norm_num : Nat.Prime 3) (by norm_num) (by norm_num)
   have hp : P.p = 3 := by
     have hdegree : 9 = P.p ^ C.d := by
-      simpa [PrimitiveAffineProfile.ElementaryChart.d] using
+      simpa [PrimitiveAffineProfile.ElementaryChart.d] using!
         P.degree_eq_prime_pow_finrank C.equiv x
     rw [hd] at hdegree
     nlinarith [P.p_prime.two_le]
   have hfin : Module.finrank (ZMod P.p) C.V = 2 := by
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using hd
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using! hd
   let basis : Module.Basis (Fin 2) (ZMod P.p) C.V :=
     Module.finBasisOfFinrankEq (ZMod P.p) C.V hfin
   let rho := (P.complementRepresentation hprimitive C x).ρ
@@ -63,7 +64,7 @@ theorem complement_isSolvable_degreeNine
       Matrix.GeneralLinearGroup (Fin 2) (ZMod P.p) :=
     (Matrix.GeneralLinearGroup.toLin' basis).symm.toMonoidHom.comp
       (Representation.asGroupHom rho)
-  letI : IsSolvable
+  letI : Group.IsSolvable
       (Matrix.GeneralLinearGroup (Fin 2) (ZMod P.p)) :=
     glFinTwoZMod_isSolvable hp
   apply solvable_of_solvable_injective (f := phi)
@@ -72,7 +73,7 @@ theorem complement_isSolvable_degreeNine
   have hab' : Representation.asGroupHom rho a =
       Representation.asGroupHom rho b := by
     exact (Matrix.GeneralLinearGroup.toLin' basis).symm.injective (by
-      simpa [phi] using hab)
+      simpa [phi] using! hab)
   exact congrArg Units.val hab'
 
 /-- The same faithful linear representation gives the sharp order ceiling
@@ -94,12 +95,12 @@ theorem complement_card_le_48_degreeNine
     (by norm_num : Nat.Prime 3) (by norm_num) (by norm_num)
   have hp : P.p = 3 := by
     have hdegree : 9 = P.p ^ C.d := by
-      simpa [PrimitiveAffineProfile.ElementaryChart.d] using
+      simpa [PrimitiveAffineProfile.ElementaryChart.d] using!
         P.degree_eq_prime_pow_finrank C.equiv x
     rw [hd] at hdegree
     nlinarith [P.p_prime.two_le]
   have hfin : Module.finrank (ZMod P.p) C.V = 2 := by
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using hd
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using! hd
   let basis : Module.Basis (Fin 2) (ZMod P.p) C.V :=
     Module.finBasisOfFinrankEq (ZMod P.p) C.V hfin
   let rho := (P.complementRepresentation hprimitive C x).ρ
@@ -113,7 +114,7 @@ theorem complement_card_le_48_degreeNine
     have hab' : Representation.asGroupHom rho a =
         Representation.asGroupHom rho b := by
       exact (Matrix.GeneralLinearGroup.toLin' basis).symm.injective (by
-        simpa [phi] using hab)
+        simpa [phi] using! hab)
     exact congrArg Units.val hab'
   have hcard : Nat.card
       (Matrix.GeneralLinearGroup (Fin 2) (ZMod P.p)) = 48 := by

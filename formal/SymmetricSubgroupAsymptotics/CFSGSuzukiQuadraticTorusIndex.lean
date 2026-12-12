@@ -7,6 +7,7 @@ the quadratic/torus lower index. Inherited simplicity moves an actual
 nonzero central parameter; one pulled-back stabilizer supplies all three
 layers of the preceding proof, in every defining field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSuzukiQuadraticTorusIndex
@@ -33,13 +34,13 @@ theorem suzuki_quadratic_torus_le_proper_index (m : ℕ) (_hm : 1 ≤ m)
     have hn := h ⟨c, rfl⟩
     change SemidirectProduct.inl (centralHom m c) • x = x at hn
     apply hx
-    simpa only [MulAction.compHom_smul_def, extensionHom_central] using hn
+    simpa only [MulAction.compHom_smul_def, extensionHom_central] using! hn
   have hb : (Nat.card (Field m)-1)*2^(m+1) ≤ Nat.card (CFSG.Models.Suzuki m ⧸ H) := by
     calc
       _ ≤ M.index := quadratic_torus_le_index m M hM
       _ = (MulAction.orbit (Borel m) x).ncard := MulAction.index_stabilizer _ _
       _ ≤ Nat.card (CFSG.Models.Suzuki m ⧸ H) := Set.ncard_le_card _
   rw [field_card] at hb
-  simpa only [Subgroup.index_eq_card] using hb
+  simpa only [Subgroup.index_eq_card] using! hb
 
 end SymmetricSubgroupAsymptotics.CFSGSuzukiQuadraticTorusIndex

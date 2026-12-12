@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.WreathTopKernelNormalPTrivial
+module
+
+public import SymmetricSubgroupAsymptotics.WreathTopKernelNormalPTrivial
+
+@[expose] public section
 
 /-! The literal image of a local compression has full coordinates in the
 literal local image. This retains the actual correlated group and avoids
 assuming the original compression is injective or its local map is onto
 an ambient group larger than its range. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.WreathCompressionImageCoordinates
 open PermutationalWreathProduct

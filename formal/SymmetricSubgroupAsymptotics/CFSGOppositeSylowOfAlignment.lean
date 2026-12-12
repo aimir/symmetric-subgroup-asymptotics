@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOppositeSylowPairAlignment
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateDisjoint
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOppositeSylowPairAlignment
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateDisjoint
+
+@[expose] public section
 
 /-! One known disjoint Sylow pair and actual positive-conjugator
 alignment identify its prescribed negative target as a Sylow. This
 avoids assuming in advance that an ambient fixed negative group lies
 in a chosen original preimage. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Pointwise
@@ -51,11 +56,11 @@ theorem exists_inner_fix_pair (P Q : Sylow p G) (V : Subgroup G)
   obtain ⟨g,hgP,hgS⟩ := CFSGOppositeSylowPairAlignment.exists_inner_fix_pair P S hPS (fun a ha=>by
     obtain ⟨b,hb,he⟩ := halign a ha
     refine ⟨b,(P : Subgroup G).le_normalizer hb,?_⟩
-    simpa only [hS] using he) f
+    simpa only [hS] using! he) f
   refine ⟨g,?_,?_⟩
   · exact congrArg (fun R : Sylow p G=>(R : Subgroup G)) hgP
   · have hh := congrArg (fun R : Sylow p G=>(R : Subgroup G)) hgS
     change (S : Subgroup G).map (MulAut.conj g*f).toMonoidHom=(S : Subgroup G) at hh
-    simpa only [hS] using hh
+    simpa only [hS] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGOppositeSylowOfAlignment

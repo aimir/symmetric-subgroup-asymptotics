@@ -48,10 +48,10 @@ theorem quotientSocle {U : Subgroup (Equiv.Perm (Fin 12))}
   have htwo : IsPGroup 2 pi.ker := E.kernel_isPGroup_two pi A
   have hK : IsMulCommutative pi.ker := isMulCommutative_iff.mpr
     (fun x y => E.equiv.symm.injective (by rw [map_mul,map_mul,mul_comm]))
-  letI : IsSolvable Model := TernaryLocalWreathProperRelativeHead.isSolvable
-  letI : IsSolvable F.top.range := solvable_of_surjective (f := e.symm.toMonoidHom) e.symm.surjective
+  letI : Group.IsSolvable Model := TernaryLocalWreathProperRelativeHead.isSolvable
+  letI : Group.IsSolvable F.top.range := solvable_of_surjective (f := e.symm.toMonoidHom) e.symm.surjective
   letI : Group.IsNilpotent pi.ker := htwo.isNilpotent
-  letI : IsSolvable U := solvable_of_ker_le_range pi.ker.subtype pi
+  letI : Group.IsSolvable U := solvable_of_ker_le_range pi.ker.subtype pi
     (by rw [Subgroup.range_subtype])
   have hhead := BinaryKernelProperTopRelativeHeads.relative_head_le_two
     (TernaryLocalWreathSixFaithful.proper_head e)

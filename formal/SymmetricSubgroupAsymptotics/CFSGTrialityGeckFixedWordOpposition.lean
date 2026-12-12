@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedWordSimpleSigns
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeOpposition
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedWordSimpleSigns
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeOpposition
+
+@[expose] public section
 
 /-! Disjoint genuine fixed positive groups force the entire relative
 Weyl conjugate to be the literal fixed negative group. Ambient sign

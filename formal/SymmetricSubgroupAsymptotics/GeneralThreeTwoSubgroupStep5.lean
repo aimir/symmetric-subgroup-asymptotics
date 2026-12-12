@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.GeneralThreeTwoMatrixRows
+module
+
+public import SymmetricSubgroupAsymptotics.GeneralThreeTwoMatrixRows
+
+@[expose] public section
 
 /-! Selected adjunctions from literal subgroup row 5. Ordinary words
 check both inclusions after the displayed actual ambient conjugation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 noncomputable section
 open scoped Pointwise
@@ -31,7 +36,7 @@ private theorem backward_matrix_checked : ∀ i j,
         (matrixRows (generators (target i) j).index) :=
   (Fin.addCases (m := 84) (n := 84) (Fin.addCases (m := 42) (n := 42) (Fin.addCases (m := 21) (n := 21) (Fin.addCases (m := 10) (n := 11) (Fin.addCases (m := 5) (n := 5) (Fin.addCases (m := 2) (n := 3) (by decide +kernel) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel))) (Fin.addCases (m := 2) (n := 3) (by decide +kernel) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel)))) (Fin.addCases (m := 5) (n := 6) (Fin.addCases (m := 2) (n := 3) (by decide +kernel) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel))) (Fin.addCases (m := 3) (n := 3) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel)) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel))))) (Fin.addCases (m := 10) (n := 11) (Fin.addCases (m := 5) (n := 5) (Fin.addCases (m := 2) (n := 3) (by decide +kernel) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel))) (Fin.addCases (m := 2) (n := 3) (by decide +kernel) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel)))) (Fin.addCases (m := 5) (n := 6) (Fin.addCases (m := 2) (n := 3) (by decide +kernel) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel))) (Fin.addCases (m := 3) (n := 3) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel)) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel)))))) (Fin.addCases (m := 21) (n := 21) (Fin.addCases (m := 10) (n := 11) (Fin.addCases (m := 5) (n := 5) (Fin.addCases (m := 2) (n := 3) (by decide +kernel) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel))) (Fin.addCases (m := 2) (n := 3) (by decide +kernel) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel)))) (Fin.addCases (m := 5) (n := 6) (Fin.addCases (m := 2) (n := 3) (by decide +kernel) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel))) (Fin.addCases (m := 3) (n := 3) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel)) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel))))) (Fin.addCases (m := 10) (n := 11) (Fin.addCases (m := 5) (n := 5) (Fin.addCases (m := 2) (n := 3) (by decide +kernel) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel))) (Fin.addCases (m := 2) (n := 3) (by decide +kernel) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel)))) (Fin.addCases (m := 5) (n := 6) (Fin.addCases (m := 2) (n := 3) (by decide +kernel) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel))) (Fin.addCases (m := 3) (n := 3) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel)) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel))))))) (Fin.addCases (m := 42) (n := 42) (Fin.addCases (m := 21) (n := 21) (Fin.addCases (m := 10) (n := 11) (Fin.addCases (m := 5) (n := 5) (Fin.addCases (m := 2) (n := 3) (by decide +kernel) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel))) (Fin.addCases (m := 2) (n := 3) (by decide +kernel) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel)))) (Fin.addCases (m := 5) (n := 6) (Fin.addCases (m := 2) (n := 3) (by decide +kernel) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel))) (Fin.addCases (m := 3) (n := 3) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel)) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel))))) (Fin.addCases (m := 10) (n := 11) (Fin.addCases (m := 5) (n := 5) (Fin.addCases (m := 2) (n := 3) (by decide +kernel) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel))) (Fin.addCases (m := 2) (n := 3) (by decide +kernel) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel)))) (Fin.addCases (m := 5) (n := 6) (Fin.addCases (m := 2) (n := 3) (by decide +kernel) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel))) (Fin.addCases (m := 3) (n := 3) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel)) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel)))))) (Fin.addCases (m := 21) (n := 21) (Fin.addCases (m := 10) (n := 11) (Fin.addCases (m := 5) (n := 5) (Fin.addCases (m := 2) (n := 3) (by decide +kernel) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel))) (Fin.addCases (m := 2) (n := 3) (by decide +kernel) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel)))) (Fin.addCases (m := 5) (n := 6) (Fin.addCases (m := 2) (n := 3) (by decide +kernel) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel))) (Fin.addCases (m := 3) (n := 3) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel)) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel))))) (Fin.addCases (m := 10) (n := 11) (Fin.addCases (m := 5) (n := 5) (Fin.addCases (m := 2) (n := 3) (by decide +kernel) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel))) (Fin.addCases (m := 2) (n := 3) (by decide +kernel) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel)))) (Fin.addCases (m := 5) (n := 6) (Fin.addCases (m := 2) (n := 3) (by decide +kernel) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel))) (Fin.addCases (m := 3) (n := 3) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel)) (Fin.addCases (m := 1) (n := 2) (by decide +kernel) (by decide +kernel))))))))
 
-private theorem forward_checked (i : Fin 168) (j : Fin 4) :
+theorem forward_checked (i : Fin 168) (j : Fin 4) :
     (forwardWord i j).eval (generators (target i)) =
       MulAut.conj (conjugator i) ((Matrix.vecCons (⟨i⟩ : Source) (generators 5)) j) := by
   apply matrixEquiv.injective
@@ -40,9 +45,9 @@ private theorem forward_checked (i : Fin 168) (j : Fin 4) :
       (MulAut.conj (conjugator i) ((Matrix.vecCons (⟨i⟩ : Source) (generators 5)) j))
   rw [FiniteGeneratorWord.map_eval, MulAut.conj_apply, map_mul, map_mul, map_inv]
   simpa only [MulEquiv.coe_toMonoidHom, matrixEquiv_apply,
-    MulAut.conj_apply, map_mul, map_inv] using forward_matrix_checked i j
+    MulAut.conj_apply, map_mul, map_inv] using! forward_matrix_checked i j
 
-private theorem backward_checked (i : Fin 168) (j : Fin 3) :
+theorem backward_checked (i : Fin 168) (j : Fin 3) :
     (backwardWord i j).eval (Matrix.vecCons (⟨i⟩ : Source) (generators 5)) =
       (MulAut.conj (conjugator i)).symm (generators (target i) j) := by
   apply matrixEquiv.injective
@@ -51,7 +56,7 @@ private theorem backward_checked (i : Fin 168) (j : Fin 3) :
     matrixEquiv.toMonoidHom ((MulAut.conj (conjugator i)).symm (generators (target i) j))
   rw [FiniteGeneratorWord.map_eval, MulAut.conj_symm_apply, map_mul, map_mul, map_inv]
   simpa only [MulEquiv.coe_toMonoidHom, matrixEquiv_apply,
-    MulAut.conj_symm_apply, map_mul, map_inv] using backward_matrix_checked i j
+    MulAut.conj_symm_apply, map_mul, map_inv] using! backward_matrix_checked i j
 
 def certificate (i : Fin 168) :
     FiniteGeneratorEquivWordCertificate (MulAut.conj (conjugator i))

@@ -7,6 +7,9 @@ import Mathlib.GroupTheory.Subgroup.Centralizer
 to the factor, and supplemented by its actual centralizer. No decomposition
 or representation chart is a hypothesis of these facts. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGProductFactorCentralizer
@@ -21,7 +24,7 @@ def factor (i : I) : Subgroup (I → S) := (factorHom (S := S) i).range
 theorem factorHom_injective (i : I) : Function.Injective (factorHom (S := S) i) := by
   intro a b hab
   simpa only [factorHom, MonoidHom.mulSingle_apply, Pi.mulSingle_eq_same]
-    using congrFun hab i
+    using! congrFun hab i
 
 def factorEquiv (i : I) : S ≃* factor (S := S) i :=
   MonoidHom.ofInjective (factorHom_injective i)
@@ -61,6 +64,6 @@ theorem factor_sup_centralizer_eq_top (i : I) :
       Subgroup.centralizer (factor (S := S) i : Set (I → S)) :=
     Subgroup.mul_mem _ ((show factor (S := S) i ≤ _ from le_sup_left) ha)
       ((show Subgroup.centralizer (factor (S := S) i : Set (I → S)) ≤ _ from le_sup_right) hc)
-  simpa [c] using hm
+  simpa [c] using! hm
 
 end SymmetricSubgroupAsymptotics.CFSGProductFactorCentralizer

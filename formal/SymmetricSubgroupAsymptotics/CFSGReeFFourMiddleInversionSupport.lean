@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylFunctionalIntersection
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddlePositivePreserving
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOutsideWordPositive
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylFunctionalIntersection
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddlePositivePreserving
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOutsideWordPositive
+
+@[expose] public section
 
 /-! The middle inversion roots have zero outside functional. The actual
 inversion subgroup therefore preserves those lattice blocks, by genuine
 sign-part generation. No count or coordinate coverage is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -31,8 +36,12 @@ def blockWord : List (Fin 6) := [2,4,3,2,4,3]
 theorem middle_negative_zero_outside (k : PositiveRoot A)
     (hk : ¬∀ j,0≤(wordRoot A hs hp b₀ s₀ blockWord k.val).val j) :
     outsideHeight k.val.val=0 := by
+  have heven : ∀ i : Fin 6, Even (CartanMatrix.E 6 i i) := by
+    intro i
+    rw [CartanMatrix.E_diag]
+    exact even_two
   have hn := (norm_two_coordinates_one_sign A hs hp
-    (fun i => by rw [hd i]; exact even_two) ho _
+    heven ho _
     (wordRoot A hs hp b₀ s₀ blockWord k.val).property).resolve_left hk
   have hz (j : Fin 6) (hj : j=0 ∨ j=1 ∨ j=5) : k.val.val j=0 := by
     have hw : ∀ i ∈ blockWord,i≠j := by

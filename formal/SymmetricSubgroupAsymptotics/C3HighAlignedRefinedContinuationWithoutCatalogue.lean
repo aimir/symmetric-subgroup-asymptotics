@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.C3C1PatternAlignedCoverageWithoutCatalogue
 /-! The old-owner refined cover and finite forward assembly retain their
 original actions/types, with actual bounded old-owner facts installed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -74,7 +75,7 @@ theorem c3PhysicalStructuralOwner_refinedAlignedCover_without_catalogue
       (c3PhysicalOwnerKindEquiv owner) hk i.representative eO himage
   let j0 : C3HighFirstOwnerIndex := ⟨d, owner, i⟩
   let j : C3HighAlignedFirstOwnerIndex := ⟨j0, by
-    simpa only [j0, c3HighFirstOwnerAction] using haligned⟩
+    simpa only [j0, c3HighFirstOwnerAction] using! haligned⟩
   have hexcluded : ¬ C3HighAlignedDegreeThreeTernary j := by
     rintro ⟨hwidth, hkind⟩
     have hwidth' : d.width = 3 := hwidth
@@ -101,7 +102,7 @@ theorem c3PhysicalStructuralOwner_refinedAlignedCover_without_catalogue
   simpa only [j, j0, c3HighAlignedFirstOwnerAction,
     c3HighAlignedFirstOwnerWidth, c3HighAlignedFirstOwnerPredicate,
     c3HighFirstOwnerAction, c3HighFirstOwnerWidth,
-    c3HighFirstOwnerPredicate, hphysical] using hmem
+    c3HighFirstOwnerPredicate, hphysical] using! hmem
 
 /-- Pointwise estimates for the refined cells assemble at the literal
 deleted complement degree. -/

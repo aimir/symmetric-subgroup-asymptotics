@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentParameters
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2FieldWitness
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentParameters
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2FieldWitness
+
+@[expose] public section
 
 /-! The literal norm-constrained upper-unipotent arrays fix exactly the
 first natural coordinate line. An actual root-transporting matrix must

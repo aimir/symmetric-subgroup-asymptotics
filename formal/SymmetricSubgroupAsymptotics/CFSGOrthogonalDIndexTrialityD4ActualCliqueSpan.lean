@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4CliqueSpan
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4RootedCliqueGeometry
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4CliqueSpan
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4RootedCliqueGeometry
+
+@[expose] public section
 
 /-! The actual global plane sets recover the containing three-space
 or maximal singular four-space. In particular their natural geometric
 types cannot coincide by a loss of their original q-element fibres. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

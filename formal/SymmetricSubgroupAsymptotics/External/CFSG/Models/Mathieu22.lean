@@ -1,3 +1,5 @@
+module
+
 /-
 Copyright (c) 2026 Kenta. All rights reserved.
 Released under Apache 2.0 license as described in LICENSES/Apache-2.0.txt.
@@ -9,8 +11,10 @@ FiniteSimpleGroups/Sporadic/M22/Permutations.lean, declarations m22a and m22b.
 The source's design/order certificates are NOT imported as axioms or assumed
 verified here. See the semantic audit for the identification obligation.
 -/
-import Mathlib.GroupTheory.Perm.Cycle.Concrete
-import Mathlib.Algebra.Group.Subgroup.Basic
+public import Mathlib.GroupTheory.Perm.Cycle.Concrete
+public import Mathlib.Algebra.Group.Subgroup.Basic
+
+@[expose] public section
 
 namespace CFSG.Models.Mathieu22Construction
 

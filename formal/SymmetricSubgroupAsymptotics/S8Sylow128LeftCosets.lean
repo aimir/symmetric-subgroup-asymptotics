@@ -7,6 +7,7 @@ import Mathlib.Data.Fin.VecNotation
 All edge residues are original128-element Cayley rows, checked by faithful
 permutation codes. No S8 multiplication table or classification premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.S8Sylow128LeftCosets
@@ -69,7 +70,7 @@ def certificate : FiniteLeftCosetCover generators H 315 where
   step_mem := step_mem
   prev := next
   inverse_step_mem i j := by
-    simpa only [generators_inv j] using step_mem i j
+    simpa only [generators_inv j] using! step_mem i j
 
 theorem covers (g : Ambient) : ∃ i : Fin 315, g * (representatives i)⁻¹ ∈ H :=
   certificate.covers generators_full g

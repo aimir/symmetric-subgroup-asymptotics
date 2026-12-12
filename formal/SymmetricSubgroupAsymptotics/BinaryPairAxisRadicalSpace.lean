@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairAxisRelativeRadical
 /-! The intrinsic coinvariant radical of a physical axis is exactly the
 coordinate space of the original whole-ambient relative radical. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 

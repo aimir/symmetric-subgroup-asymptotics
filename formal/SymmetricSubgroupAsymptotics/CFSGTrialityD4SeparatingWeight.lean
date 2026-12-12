@@ -1,15 +1,20 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4PositiveRootIndex
-import SymmetricSubgroupAsymptotics.CFSGNormTwoRootDegreeSeparation
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckColumns
-import SymmetricSubgroupAsymptotics.CFSGIntegralNormTwoSigns
-import Mathlib.Data.Fintype.Option
-import Mathlib.Order.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4PositiveRootIndex
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoRootDegreeSeparation
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckColumns
+public import SymmetricSubgroupAsymptotics.CFSGIntegralNormTwoSigns
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Order.Basic
+
+@[expose] public section
 
 /-! A literal integer functional separates the 24 actual D4 roots and
 zero. The finite verification uses the already proved twelve-positive-root
 cover. Its negative supplies a total order of the Geck root blocks, with
 the four Cartan basis vectors in the single zero block. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityD4SeparatingWeight
@@ -36,7 +41,7 @@ def blockVector : WeightBlock → Fin 4 → ℤ
 
 def blockHeight (a : WeightBlock) : ℤ := -separatingHeight (blockVector a)
 
-private def literalNegative (k : Roots (CartanMatrix.D 4)) : Roots (CartanMatrix.D 4) :=
+def literalNegative (k : Roots (CartanMatrix.D 4)) : Roots (CartanMatrix.D 4) :=
   ⟨-k.val, by
     have hk := (negativeIndex (CartanMatrix.D 4) (CartanMatrix.D_transpose 4)
       D4_positive_definite k).property

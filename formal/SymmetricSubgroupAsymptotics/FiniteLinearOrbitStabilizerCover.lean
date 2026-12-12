@@ -13,6 +13,7 @@ labels.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -91,7 +92,7 @@ theorem orbit_card (i : Fin c) :
       Nat.card {v : V // ∃ g : G, rho g (representative i) = v} *
           Nat.card (MulAction.stabilizer G (representative i)) = Nat.card G := by
     rw [← Nat.card_congr e]
-    simpa only [Nat.card_eq_fintype_card] using
+    simpa only [Nat.card_eq_fintype_card] using!
       MulAction.card_orbit_mul_card_stabilizer_eq_card_group
         G (representative i)
   have hstabilizer :
@@ -112,7 +113,7 @@ cardinalities. -/
 def toCardinalCover : FiniteLinearOrbitCardinalCover rho representative where
   separated := C.separated
   orbit_card_sum := by
-    simpa only [C.orbit_card] using C.orbit_card_sum
+    simpa only [C.orbit_card] using! C.orbit_card_sum
 
 end FiniteLinearOrbitStabilizerCover
 end SymmetricSubgroupAsymptotics

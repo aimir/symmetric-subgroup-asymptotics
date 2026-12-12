@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGUpperUnitriangular
-import SymmetricSubgroupAsymptotics.CFSGStrictUpperNilpotence
-import Mathlib.GroupTheory.PGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUpperUnitriangular
+public import SymmetricSubgroupAsymptotics.CFSGStrictUpperNilpotence
+public import Mathlib.GroupTheory.PGroup
+
+@[expose] public section
 
 /-! Every literal upper-unitriangular subgroup is a p-group in the
 original defining characteristic, uniformly in the dimension. -/

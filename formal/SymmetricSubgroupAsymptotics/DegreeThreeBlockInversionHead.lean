@@ -1,10 +1,14 @@
-import SymmetricSubgroupAsymptotics.BlockKernelSignCoordinates
-import SymmetricSubgroupAsymptotics.OddMarkerTernaryChart
-import SymmetricSubgroupAsymptotics.PrimeLayerVanishing
-import SymmetricSubgroupAsymptotics.RelativeAmbientSubgroup
-import SymmetricSubgroupAsymptotics.RelativeAmbientTransport
-import SymmetricSubgroupAsymptotics.RelativeSecondIsomorphism
-import SymmetricSubgroupAsymptotics.TernaryRelativeSignHead
+module
+
+public import SymmetricSubgroupAsymptotics.BlockKernelSignCoordinates
+public import SymmetricSubgroupAsymptotics.OddMarkerTernaryChart
+public import SymmetricSubgroupAsymptotics.PrimeLayerVanishing
+public import SymmetricSubgroupAsymptotics.RelativeAmbientSubgroup
+public import SymmetricSubgroupAsymptotics.RelativeAmbientTransport
+public import SymmetricSubgroupAsymptotics.RelativeSecondIsomorphism
+public import SymmetricSubgroupAsymptotics.TernaryRelativeSignHead
+
+@[expose] public section
 
 /-!
 # The inversion-image branch for blocks of degree three
@@ -17,6 +21,7 @@ coordinate by the original binary sign.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -317,7 +322,8 @@ theorem evenPrimeCoordinates_injective
       primeAbelianizationLift 3 (evenKernel b hb)
         (evenTernaryAdditiveCoordinate (hb := hb) b e x)
           (primeAbelianizationMap 3 (evenKernel b hb) m) at hx
-    simpa only [primeAbelianizationLift_apply] using hx
+    simp only [primeAbelianizationLift_apply] at hx
+    exact hx
   rw [hlm]
 
 /-- Restrict the actual ternary fibre coordinates to an arbitrary retained
@@ -354,9 +360,10 @@ theorem restrictedTernaryCoordinate_conjugation
       (MulAut.conjNormal k n)).toAdd =
         signScalar (coordinateSign b hb x k) •
           (restrictedTernaryCoordinate (hb := hb) b N hN e x n).toAdd := by
-  simpa only [restrictedTernaryCoordinate, MonoidHom.comp_apply] using
-    evenTernaryCoordinate_conjugation (hb := hb) b e x k
-      (Subgroup.inclusion hN n)
+  have h := evenTernaryCoordinate_conjugation (hb := hb) b e x k
+    (Subgroup.inclusion hN n)
+  simp only [restrictedTernaryCoordinate, MonoidHom.comp_apply]
+  exact h
 
 /-- Additive form of a restricted literal ternary coordinate. -/
 def restrictedTernaryAdditiveCoordinate
@@ -416,7 +423,8 @@ theorem restrictedPrimeCoordinates_injective
       primeAbelianizationLift 3 N
         (restrictedTernaryAdditiveCoordinate (hb := hb) b N hN e x)
           (primeAbelianizationMap 3 N m) at hx
-    simpa only [primeAbelianizationLift_apply] using hx
+    simp only [primeAbelianizationLift_apply] at hx
+    exact hx
   rw [hnm]
 
 /-- Nontrivial fibre inversion annihilates the complete relative ternary
@@ -637,8 +645,9 @@ theorem originalNormal_degreeTwentySeven_closure
       apply MonoidHom.ext
       intro k
       funext x
-      simpa only [coordinateSigns, MonoidHom.one_apply] using
-        DFunLike.congr_fun (h x) k
+      have hx := DFunLike.congr_fun (h x) k
+      simp only [coordinateSigns, MonoidHom.one_apply] at hx ⊢
+      exact hx
     obtain ⟨x₀, hx₀⟩ := hexists
     exact (originalNormal_degreeTwentySeven_inversion_safe
       (hb := hb) b N e x₀ hx₀ htop).2

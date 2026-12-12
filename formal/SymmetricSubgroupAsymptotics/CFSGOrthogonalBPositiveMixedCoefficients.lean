@@ -7,6 +7,7 @@ source action table is assumed or inferred from matrix injectivity. -/
 set_option autoImplicit false
 noncomputable section
 open scoped BigOperators
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBPositiveMixedCoefficients
 open CFSGOrthogonalBSerreMatrices CFSGOrthogonalBOriginalPositiveSourceProfile
 open CFSGOrthogonalBUniformPositiveTables CFSGOrthogonalBUniformCorootWeights

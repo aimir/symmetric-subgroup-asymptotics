@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalComplementAmbient
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOppositionConjugation
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalCartanAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalComplementAmbient
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOppositionConjugation
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalCartanAction
+
+@[expose] public section
 
 /-! Actual original automorphisms preserving V permute the opposite
 coordinate complements and their FULL ambient normalizers. The given
 opposition is used to transfer the intrinsic positive-axis theorem;
 no arbitrary automorphism lift is involved. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOppositeComplementAction

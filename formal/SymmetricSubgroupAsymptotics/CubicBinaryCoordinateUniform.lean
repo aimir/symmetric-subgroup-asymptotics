@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CubicBinaryQuotientCoordinates
-import SymmetricSubgroupAsymptotics.PermutationPolynomialOrbitGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.CubicBinaryQuotientCoordinates
+public import SymmetricSubgroupAsymptotics.PermutationPolynomialOrbitGenerators
+
+@[expose] public section
 
 /-! Two invariant binary coordinates and two twisted scalar coordinates
 embed simultaneously into two regular C3 modules. The actual joint map,

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckDerivedRootSections
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedSourceUpper
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRootCoordinateLifts
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckDerivedRootSections
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedSourceUpper
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRootCoordinateLifts
+
+@[expose] public section
 
 /-! The actual upper preimage of the ORIGINAL Derived action range is
 fixed, and contains every literal fixed singleton or paired orbit section.
 These local memberships are proved from the displayed original sections. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

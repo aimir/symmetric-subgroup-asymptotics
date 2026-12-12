@@ -6,6 +6,7 @@ import Mathlib.Data.Fin.VecNotation
 All ordinary words, power equations, seed nonmembership and permutation
 coordinates are checked by Lean's kernel. No root-order flag is input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.S8Seed9HighChunk7

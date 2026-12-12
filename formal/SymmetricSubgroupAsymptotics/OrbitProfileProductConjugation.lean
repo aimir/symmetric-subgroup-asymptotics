@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.OrbitProfileProduct
+module
+
+public import SymmetricSubgroupAsymptotics.OrbitProfileProduct
+
+@[expose] public section
 
 /-!
 # Internal profile coordinates act on the literal product group
@@ -11,6 +15,7 @@ not be full on every coordinate.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

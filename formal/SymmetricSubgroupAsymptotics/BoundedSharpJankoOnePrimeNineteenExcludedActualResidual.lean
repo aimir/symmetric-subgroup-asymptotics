@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.BoundedSharpCoThreePrimeTwentyThreeExcludedA
 every previous guard; remove actual J1 by its selected prime19 vector
 period and the already proved actual two-generator pair. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BoundedSharpJankoOnePrimeNineteenExcludedActualResidual
@@ -41,8 +42,8 @@ theorem refine_primitive (hCFSG : CFSG.CFSGClassification) (hhi : n ≤ 21)
   by_cases hs : s=.j1
   · subst s
     have hg := PrimitiveSocleJankoOnePrimeNineteenBoundedSharp.genRank_le_sharpFloor_of_jankoOne
-      D hCFSG (by simpa only [Nat.card_fin] using hhi) e
-    exact Or.inl (by simpa only [Nat.card_fin] using hg)
+      D hCFSG (by simpa only [Nat.card_fin] using! hhi) e
+    exact Or.inl (by simpa only [Nat.card_fin] using! hg)
   · exact Or.inr ⟨hp,D,s,⟨e⟩,hglobal,hY,hnew,hlarge,hmonster,hco3,hs⟩
 
 theorem refine_original_nonaffine

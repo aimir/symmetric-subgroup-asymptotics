@@ -10,6 +10,7 @@ codes need no original membership witnesses or commuting-word lower bound.
 The selected y profile has ambient centralizer1944, not the whole group.
 No concrete whitelist or upper class bound is assumed at a global endpoint. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

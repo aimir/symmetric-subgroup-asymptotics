@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.Non2LiftBound
-import Mathlib.RepresentationTheory.Basic
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.Non2LiftBound
+public import Mathlib.RepresentationTheory.Basic
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+@[expose] public section
 
 /-! Quotient an actual original abelian kernel by an actual stable
 submodule. The resulting chart is over the literal quotient homomorphism
@@ -12,6 +16,7 @@ fibres directly. The original image of a stable submodule is also supplied,
 with its exact membership condition and normality proved from the chart.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.OriginalKernelQuotientChart

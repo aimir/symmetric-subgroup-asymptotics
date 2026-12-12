@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTitsOpposedMiddleSquare
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTitsOpposedMiddleSquare
+
+@[expose] public section
 
 /-! Recover the ACTUAL middle Weyl involution from the two intrinsic
 middle-square flags, then the ACTUAL opposition inner automorphism.
 The order-five input is the checked full-centre survival theorem. This
 fixes specific target elements; it does not bound the pair stabilizer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTitsMiddleWeylRecovery
@@ -17,8 +22,13 @@ open CFSGReeFFourMiddleDerivedFiveWord CFSGReeFFourMiddleDerivedFiveSurvival
 open CFSGReeFFourMiddleSquareCommutator CFSGReeFFourFixedDerivedInversionFacts
 open CFSGReeFFourOriginalPositiveSylow CFSGReeFFourAmbientCentralQuotientAction
 open CFSGReeFFourRelativePositiveSubgroups CFSGReeFFourOppositionFixedPositiveNegative
-private abbrev D := commutator (originalModelFixed 0)
-private def wSource : D := ⟨middleFixedWeyl 0,middle_weyl_mem_derived 0⟩
+abbrev D := commutator (originalModelFixed 0)
+local instance fixedMonoid : Monoid (originalModelFixed 0) :=
+  (inferInstance : Group (originalModelFixed 0)).toDivInvMonoid.toMonoid
+local instance derivedMulOne : MulOne D :=
+  (inferInstance : Group D).toDivInvMonoid.toMonoid.toMulOneClass.toMulOne
+
+def wSource : D := ⟨middleFixedWeyl 0,middle_weyl_mem_derived 0⟩
 private def sSource : D := ⟨(fourCycle 0)^2,square_mem_derived 0⟩
 private def rSource : D := ⟨centralReflection,centralReflection_mem_derived⟩
 
@@ -43,7 +53,8 @@ theorem negativeMiddleSquareRoot_eq_conjugate :
       negativeMiddleSquareRoot_original_value
     _=derivedReeHom 0 (wSource*sSource*wSource⁻¹) := congrArg (derivedReeHom 0) hs
     _=middleWeylRoot*middleSquareRoot*middleWeylRoot⁻¹ := by
-      rw [map_mul,map_mul,map_inv,←squareRoot_eq_image]
+      rw [MonoidHom.map_mul (derivedReeHom 0),MonoidHom.map_mul (derivedReeHom 0),
+        MonoidHom.map_inv (derivedReeHom 0),←squareRoot_eq_image]
       rfl
 
 theorem middleWeyl_square_product_order : orderOf (middleWeylRoot*middleSquareRoot)=5 := by
@@ -51,7 +62,7 @@ theorem middleWeyl_square_product_order : orderOf (middleWeylRoot*middleSquareRo
   have he : middleWeylRoot*middleSquareRoot=originalFiveWord 0 := by
     calc
       _=derivedReeHom 0 (wSource*sSource) := by
-        rw [map_mul,←squareRoot_eq_image]
+        rw [MonoidHom.map_mul (derivedReeHom 0),←squareRoot_eq_image]
         rfl
       _=originalFiveWord 0 := congrArg (derivedReeHom 0) hs
   exact (congrArg orderOf he).trans titsFiveWord_order
@@ -65,7 +76,7 @@ theorem middleWeylRoot_recovery :
   have hi : middleWeylRoot⁻¹=middleWeylRoot := inv_eq_of_mul_eq_one_right
     ((pow_two middleWeylRoot).symm.trans middleWeylRoot_square)
   have hn : middleWeylRoot*middleSquareRoot*middleWeylRoot=negativeMiddleSquareRoot := by
-    simpa only [hi] using negativeMiddleSquareRoot_eq_conjugate.symm
+    simpa only [hi] using! negativeMiddleSquareRoot_eq_conjugate.symm
   have hr := OddInvolutionConjugateRecovery.recovery middleWeylRoot middleSquareRoot 2
     middleWeylRoot_square middleSquareRoot_square hp
   rw [hn] at hr
@@ -98,7 +109,7 @@ theorem oppositionRoot_action :
   have hv : (o : originalModelFixed 0)=oppositionFixed 0 := opposition_product
   have hi : derivedReeHom 0 o=oppositionRoot := by
     change derivedReeHom 0 (rSource*wSource)=oppositionRoot
-    rw [map_mul]
+    rw [MonoidHom.map_mul (derivedReeHom 0)]
     rfl
   calc
     _=MulAut.conj (derivedReeHom 0 o) := congrArg MulAut.conj hi.symm

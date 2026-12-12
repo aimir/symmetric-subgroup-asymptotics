@@ -1,10 +1,15 @@
-import Mathlib.LinearAlgebra.Dual.Lemmas
+module
+
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+
+@[expose] public section
 
 /-! A nonzero functional on a finite-dimensional field extension identifies
 multiplication coefficients with all base-field linear functionals.
 This applies to arbitrary prime-field annihilators, without asserting
 linearity over the larger field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -47,7 +52,7 @@ theorem multiplicationFunctional_injective (f : Module.Dual F K) (hf : f ≠ 0) 
   ext z
   have hez := congrArg (fun l : Module.Dual F K => l ((a - b)⁻¹ * z)) hz
   simpa only [multiplicationFunctional_apply, LinearMap.zero_apply, ← mul_assoc,
-    mul_inv_cancel₀ hd, one_mul] using hez
+    mul_inv_cancel₀ hd, one_mul] using! hez
 
 /-- Equal finite dimensions turn separation into an actual coefficient equivalence. -/
 def multiplicationEquiv [Module.Finite F K] (f : Module.Dual F K) (hf : f ≠ 0) :

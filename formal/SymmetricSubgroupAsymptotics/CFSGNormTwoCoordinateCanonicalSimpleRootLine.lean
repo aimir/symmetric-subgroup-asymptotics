@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSimpleRootParametrization
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootElementRange
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalAllRootLines
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSimpleRootParametrization
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootElementRange
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalAllRootLines
+
+@[expose] public section
 
 /-! The literal canonical simple positive parameter subgroup projects
 to the SAME original lattice-labelled simple root line. The sign of

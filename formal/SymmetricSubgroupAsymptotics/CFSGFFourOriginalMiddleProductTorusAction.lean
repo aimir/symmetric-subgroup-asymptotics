@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalProductTorus
-import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleProductTorusAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalProductTorus
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleProductTorusAction
+
+@[expose] public section
 
 /-! The two higher middle words in the SAME original F4 Model have the
 expected product-torus weights. This uses the unconditional faithful
 original-model embedding, not ordinary projective simplicity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourOriginalMiddleProductTorusAction

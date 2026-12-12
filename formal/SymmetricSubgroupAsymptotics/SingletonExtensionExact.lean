@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.SingletonExtension
+module
+
+public import SymmetricSubgroupAsymptotics.SingletonExtension
+
+@[expose] public section
 
 /-!
 # Exact singleton extension counting for fixed-point-free sources
@@ -10,6 +14,7 @@ and the original source subgroup are recovered from the physical extension.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

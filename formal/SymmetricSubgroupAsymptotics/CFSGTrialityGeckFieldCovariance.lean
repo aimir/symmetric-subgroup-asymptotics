@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDiagramCovariance
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticFieldIntertwining
-import SymmetricSubgroupAsymptotics.CFSGSerreOrdinaryTwistModels
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDiagramCovariance
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticFieldIntertwining
+public import SymmetricSubgroupAsymptotics.CFSGSerreOrdinaryTwistModels
+
+@[expose] public section
 
 /-! Combined diagram--field covariance for the literal original D4
 Serre source and its actual Geck integral image. In particular the
 defining cubic-extension Frobenius and triality act compatibly on the
 SAME original tensor module. No fixed/derived group equality is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckFieldCovariance

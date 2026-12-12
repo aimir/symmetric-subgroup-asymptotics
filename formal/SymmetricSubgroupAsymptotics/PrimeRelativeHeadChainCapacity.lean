@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimeRelativeHeadChain
-import SymmetricSubgroupAsymptotics.PrimeCharacterSubgroupCapacity
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeRelativeHeadChain
+public import SymmetricSubgroupAsymptotics.PrimeCharacterSubgroupCapacity
+
+@[expose] public section
 
 /-! Cardinal consequences of the exact original-ambient normal-head chain.
 The existing chain retains its extendible restriction image. These bounds
 use the same actual quotient and its actual evaluation surjection. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

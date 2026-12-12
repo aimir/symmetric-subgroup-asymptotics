@@ -8,6 +8,8 @@ faithful transitive action. The exceptional ternary row is identified by
 its actual degree and nontrivial actual diagonal. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -25,13 +27,13 @@ theorem normalGen_le_degree_div (p : ℕ) [Fact p.Prime] (k : ℕ)
   cases k with
   | zero =>
     have h := normalGen_le_bound p 0 U hU hdegree N
-    simpa only [bound] using h.trans (Nat.zero_le _)
+    simpa only [bound] using! h.trans (Nat.zero_le _)
   | succ k =>
     cases k with
     | zero =>
       have h := normalGen_le_bound p 1 U hU hdegree N
       have hdiv : p/p=1 := Nat.div_self hp.pos
-      simpa only [hdegree,Nat.zero_add,pow_one,hdiv,bound] using h
+      simpa only [hdegree,Nat.zero_add,pow_one,hdiv,bound] using! h
     | succ k =>
       have h := normalGen_le_twice_power p k U hU hdegree N
       have hm : 2*p^k≤p^(k+1) := by
@@ -72,7 +74,7 @@ theorem log_order_le (p : ℕ) [Fact p.Prime]
     have h := Nat.div_mul_le_self (Nat.card X) (p-1)
     have hcast : ((Nat.card X/(p-1) : ℕ) : ℝ)*((p-1 : ℕ) : ℝ)≤Nat.card X := by
       exact_mod_cast h
-    simpa only [Nat.cast_sub (Fact.out : p.Prime).one_lt.le,Nat.cast_one] using hcast
+    simpa only [Nat.cast_sub (Fact.out : p.Prime).one_lt.le,Nat.cast_one] using! hcast
   have hdiv : ((Nat.card X/(p-1) : ℕ) : ℝ)≤(Nat.card X : ℝ)/(p-1) :=
     (le_div_iff₀ hp).mpr hfloor
   apply hlog.trans
@@ -131,10 +133,10 @@ theorem ternary_active_degree_three_card
     by_contra h
     have ha0 : a=0 := by omega
     apply hN
-    exact Subgroup.card_eq_one.mp (by simpa only [ha0,pow_zero] using ha)
+    exact Subgroup.card_eq_one.mp (by simpa only [ha0,pow_zero] using! ha)
   have hlow : 3≤Nat.card N := by
     rw [ha]
-    simpa only [pow_one] using Nat.pow_le_pow_right (by decide : 0<3) hpos
+    simpa only [pow_one] using! Nat.pow_le_pow_right (by decide : 0<3) hpos
   omega
 
 end SymmetricSubgroupAsymptotics.CFSGPrimeOrdinaryFactorProfile

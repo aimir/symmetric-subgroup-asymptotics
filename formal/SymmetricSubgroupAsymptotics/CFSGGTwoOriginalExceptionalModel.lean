@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalExceptionalRepresentation
-import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalSevenFaithfulness
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalNaturalEquivalence
-import SymmetricSubgroupAsymptotics.CFSGGeneratedActionRange
-import Mathlib.FieldTheory.Finite.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalExceptionalRepresentation
+public import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalSevenFaithfulness
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalNaturalEquivalence
+public import SymmetricSubgroupAsymptotics.CFSGGeneratedActionRange
+public import Mathlib.FieldTheory.Finite.Basic
+
+@[expose] public section
 
 /-! An actual exceptional automorphism of the SAME original G2 Model in
 finite characteristic three. Surjectivity comes from the four proved

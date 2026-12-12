@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCentralHeightFactor
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLowestBracketRaise
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateExactHeightWordLeading
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCentralHeightFactor
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLowestBracketRaise
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateExactHeightWordLeading
+
+@[expose] public section
 
 /-! Vanishing simple brackets of the actual lowest part remove every
 non-dominant parameter. Below the dominant height this advances the
 literal height filtration without requiring ambient-U centrality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLowestBracketPeeling
@@ -24,7 +29,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
 local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "s₀" => coordinateIndexEquiv A hd hs hp ho
 local notation "D" => realizationData A hs hp b₀ s₀
-private abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
+abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
 
 theorem parameters_vanish_off_dominant (K : Type) [Field K]
     (θ : Roots A) (hθ : ∀i,0≤θ.val i)

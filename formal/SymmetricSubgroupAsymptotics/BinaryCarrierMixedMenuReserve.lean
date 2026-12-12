@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierMixedMenuWord
-import SymmetricSubgroupAsymptotics.BinaryCarrierWordProductEnergy
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierMixedMenuWord
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWordProductEnergy
+
+@[expose] public section
 
 /-! Reserves for actual words mixing the literal J with the five masters.
 The word itself supplies its physical scale and actual factor-order bound.
 Weighted statements retain all original axis weights; the unweighted product
 count uses the proved normal multiplicity bound and attaches terminals once. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierMixedMenuWord

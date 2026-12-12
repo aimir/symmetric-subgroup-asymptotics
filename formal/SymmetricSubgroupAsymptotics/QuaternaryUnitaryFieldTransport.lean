@@ -6,6 +6,7 @@ import Mathlib.FieldTheory.Finite.GaloisField
 field of an order-two prime power. Squaring agrees with its defining
 field automorphism, so the SAME unitary matrices remain unitary. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.QuaternaryUnitaryFieldTransport
@@ -19,7 +20,7 @@ def fieldEquiv (q : CFSG.PrimePower) (hq : q.order=2) : Scalar ≃+* q.Extension
       rw [extension_two_card,hq]
       rw [Nat.card_eq_fintype_card]
       decide +kernel
-    simpa only [Nat.card_eq_fintype_card] using hc)
+    simpa only [Nat.card_eq_fintype_card] using! hc)
 
 theorem automorphism_compatibility (q : CFSG.PrimePower) (hq : q.order=2) (z : Scalar) :
     definingFieldAutomorphism q 2 (fieldEquiv q hq z)=

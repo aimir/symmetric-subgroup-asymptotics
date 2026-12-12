@@ -6,6 +6,9 @@ import Mathlib.GroupTheory.Nilpotent
 quotienting its invariant line. Every original second-central element
 acts trivially on this SAME section, hence has zero original top image. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -56,7 +59,7 @@ theorem original_second_center_le_kernel_of_large_kernel
   intro u hu
   have huc (v : U) : ⁅u,v⁆∈Subgroup.center U := by
     have hh := Subgroup.mem_upperCentralSeries_succ_iff.mp hu v
-    simpa only [Subgroup.upperCentralSeries_one] using hh
+    simpa only [Subgroup.upperCentralSeries_one] using! hh
   have hact : rho (F.top.rangeRestrict u)=1 := by
     apply LinearMap.ext
     intro a
@@ -85,6 +88,6 @@ theorem original_second_center_le_kernel_of_large_kernel
     change F.coordinateTopAction t d.val=d.val
     rw [hd]
     exact F.coordinateTopAction_bits_eq_of_central c hc t
-  have ht : F.top.rangeRestrict u=1 := hfaith (by simpa only [map_one] using hact)
+  have ht : F.top.rangeRestrict u=1 := hfaith (by simpa only [map_one] using! hact)
   exact congrArg Subtype.val ht
 end SymmetricSubgroupAsymptotics.BinaryPairFrame

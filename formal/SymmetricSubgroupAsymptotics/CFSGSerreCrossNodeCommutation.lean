@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreRootDirection
-import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRelations
-import SymmetricSubgroupAsymptotics.CFSGSerreModelRootGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreRootDirection
+public import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRelations
+public import SymmetricSubgroupAsymptotics.CFSGSerreModelRootGeneration
+
+@[expose] public section
 
 /-! Commutation at distinct orthogonal nodes in the ORIGINAL Serre
 construction. Rational defining relations imply commuting adjoints;
@@ -13,6 +17,7 @@ set_option Elab.async false
 noncomputable section
 open scoped BigOperators TensorProduct
 
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGSerreCrossNodeCommutation
 open CFSG.Models.Chevalley CFSGSerreLocalNilpotence CFSGSerreDividedPowers
 variable {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ)
@@ -67,7 +72,12 @@ theorem baseChangedOperators_commute_of_lie_zero (K : Type) [Field K]
   have h := congrArg (fun F : Module.End ℤ (integralLattice A) =>
       Module.End.baseChangeHom ℤ K (integralLattice A) F)
     (integralOperators_commute_of_lie_zero A e f i j hij k l).eq
-  simpa only [map_mul] using h
+  simp only [map_mul] at h
+  change (integralOperator A e i k).baseChange K *
+      (integralOperator A f j l).baseChange K =
+      (integralOperator A f j l).baseChange K *
+        (integralOperator A e i k).baseChange K at h
+  exact h
 
 theorem rootOperators_commute_of_lie_zero (K : Type) [Field K]
     (e f : Bool) (i j : Fin n) (hij : ⁅rootVector A e i, rootVector A f j⁆ = 0)

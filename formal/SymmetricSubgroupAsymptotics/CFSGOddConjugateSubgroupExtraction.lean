@@ -7,6 +7,9 @@ the subgroup together with its conjugate by that element already contains
 the element. Thus explicit ordinary generation by the element and the
 subgroup becomes generation by two actual conjugate subgroups. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGOddConjugateSubgroupExtraction
@@ -20,7 +23,7 @@ theorem odd_element_mem_two_conjugates {G : Type*} [Group G]
   have hpK : p ∈ K := Subgroup.subset_closure (Or.inl hpP)
   have hconj : g * p * g⁻¹ ∈ K :=
     Subgroup.subset_closure (Or.inr ⟨p, hpP, rfl⟩)
-  have hpi : p⁻¹ = p := inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using hp)
+  have hpi : p⁻¹ = p := inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using! hp)
   have he : p * (g * p * g⁻¹) = (g * g)⁻¹ := by
     calc
       p * (g * p * g⁻¹) = (p * g * p⁻¹) * g⁻¹ := by rw [hpi]; group
@@ -38,6 +41,6 @@ theorem odd_element_mem_two_conjugates {G : Type*} [Group G]
       _ = g := by rw [hg, one_mul]
   have hm := K.pow_mem hs (n + 1)
   change g ∈ K
-  simpa only [hpower] using hm
+  simpa only [hpower] using! hm
 
 end SymmetricSubgroupAsymptotics.CFSGOddConjugateSubgroupExtraction

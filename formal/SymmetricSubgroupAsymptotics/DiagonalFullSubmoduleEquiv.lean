@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.DiagonalInvariantSubmodules
+module
+
+public import SymmetricSubgroupAsymptotics.DiagonalInvariantSubmodules
+
+@[expose] public section
 
 /-! The exact invariant-submodule correspondence restricted to full
 original coordinate projections. Each parameter is one subspace on one
 distinct scalar isotype, retaining every correlation inside that isotype. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.DiagonalFullSubmoduleEquiv

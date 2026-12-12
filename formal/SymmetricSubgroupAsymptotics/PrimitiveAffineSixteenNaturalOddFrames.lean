@@ -79,7 +79,7 @@ theorem original_head_le_four (kind : DegreeTwoSixteenNaturalTop)
     intro z
     obtain ⟨i, m, hm⟩ := point_cover kind z
     exact ⟨i, m.val, hm⟩
-  simpa only [hdim, Nat.reduceMul] using
+  simpa only [hdim, Nat.reduceMul] using!
     CoinducedOddPointOrbitCover.binary_head_le_of_odd_cyclic_cover
       x (element kind) 15 (by decide) (element_pow kind) representatives hc rho B
 

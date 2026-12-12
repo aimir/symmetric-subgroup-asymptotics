@@ -13,6 +13,8 @@ number of nonzero vectors is soluble as soon as it has a nontrivial abelian
 normal subgroup. This includes the literal dimension-five case. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical IsMulCommutative
 
@@ -45,7 +47,7 @@ def commutingSubgroupHom (N D : Subgroup G)
     intro n x
     change rho d (rho n x) = rho n (rho d x)
     have hm := congrArg (fun a : G => rho a x) (hc d n)
-    simpa only [map_mul, Module.End.mul_apply] using hm⟩
+    simpa only [map_mul, Module.End.mul_apply] using! hm⟩
   map_one' := Subtype.ext (map_one (linearHom rho))
   map_mul' d e := Subtype.ext (map_mul (linearHom rho) (d : G) (e : G))
 
@@ -61,7 +63,7 @@ theorem soluble_of_nontrivial_abelian_normal
     (hd : (Module.finrank (ZMod 2) V).Prime)
     {p : ℕ} [Fact p.Prime] (hcard : Nat.card V - 1 = p)
     (N : Subgroup G) [N.Normal] (hN : N ≠ ⊥) [IsMulCommutative N] :
-    IsSolvable G := by
+    Group.IsSolvable G := by
   letI : Representation.IsIrreducible (rho.comp N.subtype) :=
     CFSGCliffordBinaryPrimeDimension.normal_restriction_irreducible rho hrho hf hd N hN
   letI : IsCyclic (CFSGIrreducibleLinearCentralizer.linearCentralizer
@@ -79,12 +81,12 @@ theorem soluble_of_nontrivial_abelian_normal
     have hn := congrArg (fun f : MulAut N => (f n : G)) he
     change (d : G) * n * (d : G)⁻¹ = n at hn
     have hh := congrArg (fun z : G => z * (d : G)) hn
-    simpa only [mul_assoc, inv_mul_cancel, mul_one] using hh
+    simpa only [mul_assoc, inv_mul_cancel, mul_one] using! hh
   letI : IsCyclic theta.ker := isCyclic_of_injective
     (commutingSubgroupHom rho N theta.ker hkcomm)
     (commutingSubgroupHom_injective rho hf N theta.ker hkcomm)
-  letI : IsSolvable theta.ker := isSolvable_of_comm (fun x y => mul_comm x y)
-  letI : IsSolvable (MulAut N) :=
+  letI : Group.IsSolvable theta.ker := Group.isSolvable_of_comm (fun x y => mul_comm x y)
+  letI : Group.IsSolvable (MulAut N) :=
     solvable_of_solvable_injective
       (f := (IsCyclic.mulAutMulEquiv N).toMonoidHom) (IsCyclic.mulAutMulEquiv N).injective
   exact solvable_of_ker_le_range theta.ker.subtype theta
@@ -94,7 +96,7 @@ theorem soluble_of_nontrivial_abelian_normal_dimension_five
     (hrho : Representation.IsIrreducible rho) (hf : Function.Injective rho)
     (hd : Module.finrank (ZMod 2) V = 5)
     (N : Subgroup G) [N.Normal] (hN : N ≠ ⊥) [IsMulCommutative N] :
-    IsSolvable G := by
+    Group.IsSolvable G := by
   letI : Fact (Nat.Prime 31) := ⟨by decide⟩
   have hp : (Module.finrank (ZMod 2) V).Prime := by rw [hd]; decide
   apply soluble_of_nontrivial_abelian_normal rho hrho hf hp

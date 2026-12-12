@@ -4,6 +4,7 @@ import Mathlib.Algebra.Group.Subgroup.Basic
 kernel is the original translation subgroup and P is the actual Sylow 3.
 The injectivity premise concerns only P, never the whole original group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 namespace SymmetricSubgroupAsymptotics.NormalizerKernelCentralizes
 
@@ -26,7 +27,7 @@ theorem normalizing_square_eq_one (f : G →* H) (P : Subgroup G)
     (himage : (f g)^2 = 1) : g^2 = 1 := by
   apply hfixed
   · apply MonoidHom.mem_ker.mpr
-    simpa only [map_pow] using himage
+    simpa only [map_pow] using! himage
   · exact (Subgroup.normalizer (P : Set G)).pow_mem hg 2
 
 end SymmetricSubgroupAsymptotics.NormalizerKernelCentralizes

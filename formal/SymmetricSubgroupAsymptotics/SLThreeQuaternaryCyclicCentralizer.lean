@@ -9,6 +9,7 @@ lemma produces a nontrivial determinant from A+xI; powers cover the
 prime-order unit group. The origin uses its symbolic explicit witness.
 No coefficient, matrix, or action enumeration is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SLThreeQuaternaryCyclicCentralizer
@@ -47,11 +48,11 @@ theorem noncubic_determinant_surjective (hK : Nat.card K=4) (s t : K) (hne : s�
       Commute A P ∧ Matrix.GeneralLinearGroup.det P=u := by
   classical
   letI : Fintype K := Fintype.ofFinite K
-  have hcard : Fintype.card K=4 := by simpa only [Nat.card_eq_fintype_card] using hK
+  have hcard : Fintype.card K=4 := by simpa only [Nat.card_eq_fintype_card] using! hK
   obtain ⟨x,hx0,hx1⟩ := QuaternaryLinearizedPolynomialImage.exists_value_ne_zero_one hK s t hne
   have hx : x≠0 := by intro he; subst x; simp at hx0
   have hx3 : x^3=1 := by
-    simpa only [hcard,Nat.reduceSub] using FiniteField.pow_card_sub_one_eq_one x hx
+    simpa only [hcard,Nat.reduceSub] using! FiniteField.pow_card_sub_one_eq_one x hx
   have hd : (shiftMatrix s t x).det=t*x^2+s*x := by
     rw [shiftMatrix_det,hx3,CharTwo.add_self_eq_zero,zero_add]
   let P : Matrix.GeneralLinearGroup (Fin 3) K :=

@@ -36,7 +36,7 @@ theorem permutationFunctionRepresentation_uniform_of_pointEquiv
         change v (g⁻¹ • e.symm y) = v (e.symm ((f g)⁻¹ • y))
         congr 1
         apply e.injective
-        simpa only [e.apply_symm_apply, map_inv] using he g⁻¹ (e.symm y) }
+        simpa only [e.apply_symm_apply, map_inv] using! he g⁻¹ (e.symm y) }
   have hF : Function.Surjective F := by
     intro v
     refine ⟨fun x ↦ v (e x), ?_⟩
@@ -67,7 +67,7 @@ theorem conjugates_mem : Subgroup.closure (Set.range source) ≤
     intro x
     change C.pointEquiv (source i (C.pointEquiv.symm x)) =
       (C.images i : Equiv.Perm X) x
-    simpa only [C.pointEquiv.apply_symm_apply] using
+    simpa only [C.pointEquiv.apply_symm_apply] using!
       C.point_eq i (C.pointEquiv.symm x)
   change C.pointEquiv.permCongrHom (source i) ∈ T
   rw [heq]

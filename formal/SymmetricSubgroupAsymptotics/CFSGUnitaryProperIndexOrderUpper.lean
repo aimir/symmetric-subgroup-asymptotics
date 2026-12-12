@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryOriginalOrderUpper
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryAdmissibleIndexLower
-import SymmetricSubgroupAsymptotics.FieldRankIndexOrderNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryOriginalOrderUpper
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryAdmissibleIndexLower
+public import SymmetricSubgroupAsymptotics.FieldRankIndexOrderNumerics
+
+@[expose] public section
 
 /-! The actual original unitary model's order is bounded above in terms
 of EVERY proper subgroup's index, uniformly in all admissible fields
 and ranks. The two inputs are proved matrix covers and Heisenberg index
 lower bounds on the same original model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

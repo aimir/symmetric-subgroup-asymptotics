@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckDerivedUpperSections
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedPositiveSourceImage
-import SymmetricSubgroupAsymptotics.CFSGE6GeckHeightSubgroupLifting
-import SymmetricSubgroupAsymptotics.CFSGFiniteFixedFiltration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckDerivedUpperSections
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedPositiveSourceImage
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckHeightSubgroupLifting
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFixedFiltration
+
+@[expose] public section
 
 /-! The ENTIRE actual fixed upper E6 group has ORIGINAL Derived fixed-
 subgroup action witnesses, for every q. The actual signed A2 seed
 witnesses supply every singleton/paired height section; genuine fixed
 class representatives and finite height peeling finish the proof. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

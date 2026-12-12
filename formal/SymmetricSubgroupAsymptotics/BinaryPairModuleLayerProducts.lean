@@ -7,6 +7,9 @@ module state. The actual correlated pair kernel multiplies the upper
 layer into the lower layer, and those products are killed in the head of
 the original state by actual kernel displacements. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame

@@ -1,11 +1,16 @@
-import Mathlib.GroupTheory.NoncommPiCoprod
-import Mathlib.Algebra.Group.Equiv.TypeTags
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import Mathlib.GroupTheory.NoncommPiCoprod
+public import Mathlib.Algebra.Group.Equiv.TypeTags
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 /-! Finite commuting additive root-parameter families, with an explicit
 ordered-word formula. This is a universal-property construction, not a
 root-group identification assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFiniteCommutingParameterHom

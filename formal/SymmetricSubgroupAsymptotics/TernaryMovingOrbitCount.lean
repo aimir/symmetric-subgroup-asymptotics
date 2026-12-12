@@ -7,6 +7,7 @@ The fixed points and the full moving orbits inject disjointly into the
 original action. This gives the sixteen-point bound without a row census. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -82,7 +83,7 @@ theorem three_le_moving_orbit [Finite X] (hP : IsPGroup 3 P)
     rw [hcard, hnzero, pow_zero] at hgt
     omega
   rw [hcard]
-  simpa only [pow_one] using Nat.pow_le_pow_right (by decide : 0 < 3) hnpos
+  simpa only [pow_one] using! Nat.pow_le_pow_right (by decide : 0 < 3) hnpos
 
 /-- The weighted orbit inequality keeps the original fixed-point set. -/
 theorem fixed_add_three_mul_moving_le [Finite X] (hP : IsPGroup 3 P) :

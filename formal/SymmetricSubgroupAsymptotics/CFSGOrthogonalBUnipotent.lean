@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGMatrixFlagSubgroups
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBElementaryGroup
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMatrixFlagSubgroups
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBElementaryGroup
+public import Mathlib.Logic.Equiv.Fin.Basic
+
+@[expose] public section
 
 /-! Literal B unipotent and Borel subgroups of the SAME natural root
 matrix group. The actual complete flag orders positive coordinates,
 then the middle coordinate, then negative coordinates in reverse. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotent

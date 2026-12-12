@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.SubgroupInvariantSetOrbitIndex
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.FieldTheory.Finiteness
+module
+
+public import SymmetricSubgroupAsymptotics.SubgroupInvariantSetOrbitIndex
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.FieldTheory.Finiteness
+
+@[expose] public section
 
 /-! The dual orbit of an actual annihilator vector is bounded by the
 actual quotient size and the index of the same subgroup preserving the
 subspace. No larger-field linearity of an additive stabilizer is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

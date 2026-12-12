@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoShortWeylMatrices
-import SymmetricSubgroupAsymptotics.CFSGMonomialProductCoordinates
-import SymmetricSubgroupAsymptotics.CFSGMatrixPairRotationMonomial
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoShortWeylMatrices
+public import SymmetricSubgroupAsymptotics.CFSGMonomialProductCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGMatrixPairRotationMonomial
+
+@[expose] public section
 
 /-! Both literal G2 simple Weyl words have exact signed-monomial
 coordinates. These are actual matrix-unit words, with all row weights
 retained, for transporting root parameters to all twelve directions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianIsotropicSpaceAction
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMaximalSeparation
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMaximalSubspaceAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianIsotropicSpaceAction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMaximalSeparation
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMaximalSubspaceAction
+
+@[expose] public section
 
 /-! Original unitary automorphisms act on the ENTIRE literal isotropic
 subspace order. The separating-extension condition of the shared theorem
 is discharged by the actual opposite-half dual projection and words. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

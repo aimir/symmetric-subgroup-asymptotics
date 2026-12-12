@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootBracketUnit
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootBracketUnit
+
+@[expose] public section
 
 /-! Integral and arbitrary-characteristic transport of the ACTUAL unit
 coefficient in a simple-root/positive-root bracket. The sign is chosen
@@ -22,7 +26,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
 local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "s₀" => coordinateIndexEquiv A hd hs hp ho
 local notation "D" => realizationData A hs hp b₀ s₀
-private abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
+abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
 local notation "MatZ" => CoordMat A hd hs hp ho ℤ
 local notation "MatQ" => CoordMat A hd hs hp ho ℚ
 
@@ -69,7 +73,12 @@ theorem integer_simple_root_bracket_sign (k : Roots A) (hk : ∀t,0≤k.val t) (
     integerSelectedCoefficient A hd hs hp ho k⁆ a b:ℚ)=
       (ε:ℚ)*(integerSelectedCoefficient A hd hs hp ho
         (raisedRoot A hd hs hp ho k i hpair) a b:ℚ) at he
-  simpa only [Matrix.smul_apply,zsmul_eq_mul,Int.cast_mul] using he
+  simp only [Matrix.smul_apply,zsmul_eq_mul,Int.cast_mul]
+  change (⁅CFSGGeckIntegralMatrices.E b₀ (s₀ i),
+    integerSelectedCoefficient A hd hs hp ho k⁆ a b:ℚ)=
+      (ε:ℚ)*(integerSelectedCoefficient A hd hs hp ho
+        (raisedRoot A hd hs hp ho k i hpair) a b:ℚ)
+  exact he
 
 theorem all_ring_simple_root_bracket_sign (k : Roots A) (hk : ∀t,0≤k.val t) (i : Fin r)
     (hpair : integerPairing A k.val (s₀ i:Roots A).val= -1) :

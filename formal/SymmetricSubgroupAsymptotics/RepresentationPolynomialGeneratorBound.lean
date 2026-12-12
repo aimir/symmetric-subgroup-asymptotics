@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.PidSubmoduleGeneratorBound
-import SymmetricSubgroupAsymptotics.InducedSubrepresentationCount
-import Mathlib.Algebra.Polynomial.Module.AEval
-import Mathlib.Algebra.Polynomial.FieldDivision
+module
+
+public import SymmetricSubgroupAsymptotics.PidSubmoduleGeneratorBound
+public import SymmetricSubgroupAsymptotics.InducedSubrepresentationCount
+public import Mathlib.Algebra.Polynomial.Module.AEval
+public import Mathlib.Algebra.Polynomial.FieldDivision
+
+@[expose] public section
 
 /-!
 # Uniform representation generators from a polynomial action
@@ -65,7 +69,7 @@ theorem representationGeneratedBy_of_polynomial
     rw [hQ]
     exact Submodule.mem_top
   have hm := (mem_representationElementPolynomialSubmodule rho g S _).mp hx
-  simpa only [LinearEquiv.symm_apply_apply] using hm
+  simpa only [LinearEquiv.symm_apply_apply] using! hm
 
 /-- The polynomial ring is a PID, so an ambient `n`-generator polynomial
 module bounds every actual group-invariant subspace by the same `n`. -/

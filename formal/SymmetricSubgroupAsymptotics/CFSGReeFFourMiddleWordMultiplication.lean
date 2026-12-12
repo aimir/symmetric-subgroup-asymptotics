@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFixedClassification
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFixedClassification
+
+@[expose] public section
 
 /-! Multiplication and inverse of the literal original four-coordinate
 middle words. This supplies closure without identifying a full positive
 subgroup or passing through a derived or central quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleWordMultiplication

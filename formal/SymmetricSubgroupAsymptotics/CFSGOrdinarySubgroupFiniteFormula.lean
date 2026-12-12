@@ -6,6 +6,9 @@ unestimated subgroup counts on its right are NILPOTENT groups on the
 smaller small-point degree b-m. Thus this is not the desired all-subgroup
 upper bound repackaged as a hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -16,12 +19,12 @@ open CFSGNilpotentSupportRestriction LargeOrbitOrdinaryGeneration ActualLargeOrb
 /-- The actual large-point degree partitions a fixed-container source
 family, including the empty large set and the whole original point set. -/
 theorem inside_card_le_sum_large_degree (C b : ℕ) (D : Subgroup (PermutationGroup b)) :
-    Nat.card {G : Subgroup (PermutationGroup b) // IsSolvable G ∧ G≤D} ≤
+    Nat.card {G : Subgroup (PermutationGroup b) // Group.IsSolvable G ∧ G≤D} ≤
       ∑ m : Fin (b+1),Nat.card {G : Subgroup (PermutationGroup b) //
-        IsSolvable G ∧ G≤D ∧ Nat.card (largePoints G C)=m.val} := by
-  let A := {G : Subgroup (PermutationGroup b) // IsSolvable G ∧ G≤D}
+        Group.IsSolvable G ∧ G≤D ∧ Nat.card (largePoints G C)=m.val} := by
+  let A := {G : Subgroup (PermutationGroup b) // Group.IsSolvable G ∧ G≤D}
   let B (m : Fin (b+1)) := {G : Subgroup (PermutationGroup b) //
-    IsSolvable G ∧ G≤D ∧ Nat.card (largePoints G C)=m.val}
+    Group.IsSolvable G ∧ G≤D ∧ Nat.card (largePoints G C)=m.val}
   let code : A → Σ m : Fin (b+1),B m := fun G =>
     ⟨⟨Nat.card (largePoints G.val C),by
       have h := ActualLargeOrbitImage.degree_le G.val C
@@ -37,10 +40,10 @@ the nilpotent core retains the actual m fixed original points. -/
 theorem inside_card_le_nilpotent_convolution
     {C b : ℕ} {rate : ℝ} (hC : 2≤C) (D : Subgroup (PermutationGroup b))
     (hD : Nat.card D≤2^(2*b))
-    (htuple : ∀ G : Subgroup (PermutationGroup b),IsSolvable G →
+    (htuple : ∀ G : Subgroup (PermutationGroup b),Group.IsSolvable G →
       ∃ t : Fin (⌈rate*(Nat.card (largePoints G C) : ℝ)⌉₊) → G,
         Subgroup.closure (Set.range t∪(projection G C).ker)=⊤) :
-    Nat.card {G : Subgroup (PermutationGroup b) // IsSolvable G ∧ G≤D} ≤
+    Nat.card {G : Subgroup (PermutationGroup b) // Group.IsSolvable G ∧ G≤D} ≤
       ∑ m : Fin (b+1),2^b*Nat.card (NilpotentSources (b-m.val)) *
         (2^(2*b))^(OrdinaryNilpotentGeneration.nilpotentControlCutoff C*Nat.sqrt (2*b)+
           ⌈rate*(m.val : ℝ)⌉₊) := by
@@ -73,18 +76,18 @@ theorem subgroup_card_le_nilpotent_convolution
   let M := ∑ m : Fin (b+1),2^b*Nat.card (NilpotentSources (b-m.val)) *
     (2^(2*b))^(OrdinaryNilpotentGeneration.nilpotentControlCutoff C*Nat.sqrt (2*b)+
       ⌈rate*(m.val : ℝ)⌉₊)
-  have hcover (J : Subgroup (PermutationGroup b)) (hJ : IsSolvable J) : ∃ i : I,J≤D i := by
-    letI : IsSolvable J := hJ
+  have hcover (J : Subgroup (PermutationGroup b)) (hJ : Group.IsSolvable J) : ∃ i : I,J≤D i := by
+    letI : Group.IsSolvable J := hJ
     exact SolubleContainerOrder.cover (Fin b) J
-  have hc := family_card_le_sum_inside (fun J : Subgroup (PermutationGroup b) => IsSolvable J) D hcover
-  have hi (i : I) : Nat.card {G : Subgroup (PermutationGroup b) // IsSolvable G ∧ G≤D i} ≤ M := by
+  have hc := family_card_le_sum_inside (fun J : Subgroup (PermutationGroup b) => Group.IsSolvable J) D hcover
+  have hi (i : I) : Nat.card {G : Subgroup (PermutationGroup b) // Group.IsSolvable G ∧ G≤D i} ≤ M := by
     apply inside_card_le_nilpotent_convolution hC (D i)
-    · simpa only [Fintype.card_fin] using SolubleContainerOrder.physicalContainer_order (Fin b)
+    · simpa only [Fintype.card_fin] using! SolubleContainerOrder.physicalContainer_order (Fin b)
         ElementaryDixonOrderProof.WithoutCatalogue.dixonOrder_of_primitive_inputs i
     · intro G hG
-      letI : IsSolvable G := hG
+      letI : Group.IsSolvable G := hG
       exact ht b G
-  have hsol : Nat.card {G : Subgroup (PermutationGroup b) // IsSolvable G} ≤ Nat.card I*M := by
+  have hsol : Nat.card {G : Subgroup (PermutationGroup b) // Group.IsSolvable G} ≤ Nat.card I*M := by
     apply hc.trans
     calc
       _ ≤ ∑ _i : I,M := Finset.sum_le_sum (fun i _ => hi i)
@@ -93,6 +96,6 @@ theorem subgroup_card_le_nilpotent_convolution
     simp only [PermutationGroup,Nat.card_eq_fintype_card,Fintype.card_perm,Fintype.card_fin]
   have hall := subgroup_card_le_card_mul_soluble hAG (PermutationGroup b)
   rw [horder] at hall
-  exact hall.trans (by simpa [I,M,Nat.mul_assoc] using Nat.mul_le_mul_left b.factorial hsol)
+  exact hall.trans (by simpa [I,M,Nat.mul_assoc] using! Nat.mul_le_mul_left b.factorial hsol)
 
 end SymmetricSubgroupAsymptotics.CFSGOrdinarySubgroupFiniteFormula

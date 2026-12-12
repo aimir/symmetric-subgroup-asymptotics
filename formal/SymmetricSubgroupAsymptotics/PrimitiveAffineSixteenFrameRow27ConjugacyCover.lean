@@ -13,6 +13,7 @@ No class-separation or centralizer-count theorem is used by this cover.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 set_option maxHeartbeats 800000
 noncomputable section

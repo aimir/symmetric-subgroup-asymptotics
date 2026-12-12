@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryMenuExponentAsymptotics
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryMenuExponentAsymptotics
+
+@[expose] public section
 
 /-!
 # A uniform numerical binary-menu exponent
@@ -10,6 +14,7 @@ No actual group menu or weighted counting estimate is asserted here.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators

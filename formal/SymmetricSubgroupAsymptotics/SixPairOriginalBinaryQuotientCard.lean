@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.SixPairBinaryQuotientCard
-import SymmetricSubgroupAsymptotics.BinaryPairFrameTransport
+module
+
+public import SymmetricSubgroupAsymptotics.SixPairBinaryQuotientCard
+public import SymmetricSubgroupAsymptotics.BinaryPairFrameTransport
+
+@[expose] public section
 
 /-! User-facing endpoints on the original transitive point action.
 Transitivity of its pair-label action is derived from the actual frame. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace BinaryPairFrame

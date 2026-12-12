@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairCanonicalCenterLine
 /-! Cardinalities of the original zero-top-image normal are preserved
 by both actual bits and the same reversible original-coordinate map. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame

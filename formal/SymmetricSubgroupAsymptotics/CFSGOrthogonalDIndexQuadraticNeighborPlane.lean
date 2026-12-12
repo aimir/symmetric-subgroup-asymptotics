@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticCorrection
-import SymmetricSubgroupAsymptotics.CFSGPolarCommonPointPlanes
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticCorrection
+public import SymmetricSubgroupAsymptotics.CFSGPolarCommonPointPlanes
+
+@[expose] public section
 
 /-! Quadratic-form version of the generic common-point plane helper.
 The actual Q-singularity of the sum is retained independently of polar
 self-zero, so this lemma is valid in characteristic two as stated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticNeighborPlane
 open CFSGPolarCommonPointPlanes CFSGOrthogonalDIndexQuadraticCorrection

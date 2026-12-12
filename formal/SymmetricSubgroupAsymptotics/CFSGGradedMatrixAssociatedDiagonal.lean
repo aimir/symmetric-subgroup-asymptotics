@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixTriangularUnits
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixTriangularUnits
+
+@[expose] public section
 
 /-! The literal degree-zero projection is multiplicative on weak
 triangular matrices. Its identity fibre is the strict associated-graded
 kernel, including repeated weights and arbitrary characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGradedMatrixAssociatedDiagonal
@@ -55,7 +60,7 @@ theorem associatedDiagonal_eq_one_iff (w : I → ℤ) (M : Matrix I I K)
   · intro h i j hij
     by_cases he : w i = w j
     · have hv := congrArg (fun A : Matrix I I K => A i j) h
-      simpa only [associatedDiagonal,if_pos he] using hv
+      simpa only [associatedDiagonal,if_pos he] using! hv
     · have hlt : w i < w j := lt_of_le_of_ne hij he
       have hne : i ≠ j := fun h => he (congrArg w h)
       rw [hM (show -w j < -w i by omega),Matrix.one_apply,if_neg hne]

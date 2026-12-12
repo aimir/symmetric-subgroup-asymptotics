@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierOriginalSmallSupport
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierOriginalSmallSupport
+
+@[expose] public section
 
 /-! An explicit normalized fixed-model estimate. The source order bounds
 only the number of original tails; the one-dimension gap in the terminal
 Gaussian weight is the proved gap of those original tails. No asymptotic
 cutoff, supplied subgroup count, or physical denominator is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

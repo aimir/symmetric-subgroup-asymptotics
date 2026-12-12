@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.FusionCarrierOwnerCapacity
+module
+
+public import SymmetricSubgroupAsymptotics.FusionCarrierOwnerCapacity
+
+@[expose] public section
 
 /-!
 # Direct incidence bounds for reversible fusion carriers
@@ -13,6 +17,7 @@ discarded in a structural classification.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

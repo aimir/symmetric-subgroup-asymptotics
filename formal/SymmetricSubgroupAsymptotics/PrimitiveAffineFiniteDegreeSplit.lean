@@ -10,6 +10,7 @@ produce the list of exceptional degrees.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 namespace SymmetricSubgroupAsymptotics
 namespace Non2UnipotentPrefixFiniteMenu
@@ -35,7 +36,7 @@ theorem primePower_lt343_classification
   by_cases hd1 : d = 1
   · right
     left
-    simpa [hdegree, hd1] using hp
+    simpa [hdegree, hd1] using! hp
   have hd2 : 2 ≤ d := by
     have hd0 : d ≠ 0 := by
       intro h

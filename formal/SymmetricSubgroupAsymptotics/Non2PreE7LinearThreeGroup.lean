@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallFactorModel
-import SymmetricSubgroupAsymptotics.Non2PreE7A4WreathC2Group
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.Matrix.Notation
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallFactorModel
+public import SymmetricSubgroupAsymptotics.Non2PreE7A4WreathC2Group
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.LinearAlgebra.Matrix.Notation
+
+@[expose] public section
 
 /-!
 # `GL₂(3)` and `SL₂(3)` on the eight nonzero vectors
@@ -17,6 +21,7 @@ All finite facts are checked by `decide` on the literal matrices.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDSliceTailPairing
-import SymmetricSubgroupAsymptotics.CFSGFinitePairingPreserver
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDSliceTailPairing
+public import SymmetricSubgroupAsymptotics.CFSGFinitePairingPreserver
+
+@[expose] public section
 
 /-! After fixing every actual singular point of the hyperbolic part,
 the remaining point action is induced by an actual linear norm isometry
 on the anisotropic coordinate. The ambient map is formed on the SAME
 fixed quadratic space, with no recognition or lifting premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDZeroHyperbolicKernel
@@ -76,7 +81,7 @@ theorem exists_linear_isometry (n : ℕ) (q : CFSG.PrimePower) (hn : 1 ≤ n)
         rw [map_smul, ha, smul_zero])
       have hLv : L v = v := by
         rw [hgeneral, ha, hzero]
-        simpa only [ha] using hcoord v
+        simpa only [ha] using! hcoord v
       rw [hfixP, hmap, hLv]
       exact hP.symm
     · let h := hyperbolicPart n q v

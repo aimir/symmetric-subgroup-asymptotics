@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalUpperNormalizer
-import SymmetricSubgroupAsymptotics.CFSGSurjectiveMinimalOvergroups
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalUpperNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGSurjectiveMinimalOvergroups
+
+@[expose] public section
 
 /-! The two displayed parabolics are exactly the minimal overgroups of
 the literal positive Sylow normalizer in the ORIGINAL triality D4 group.
@@ -51,7 +55,7 @@ theorem original_minimal_overgroup_eq_simpleParabolic (q : CFSG.PrimePower)
     exact ⟨a,(hminimal _ (upperGenerated_lt_parabolicGenerated
       (q.Extension 3) (definingFieldAutomorphism q 3) a) ha).symm⟩
   · rwa [upperGenerated_map_original]
-  · simpa only [upperGenerated_map_original] using hmin
+  · simpa only [upperGenerated_map_original] using! hmin
 
 theorem originalSimpleParabolic_injective (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.TrialityD4 q)] : Function.Injective (originalSimpleParabolic q) :=

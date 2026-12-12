@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticNormalizerCenterAtoms
-import Mathlib.Algebra.Group.Subgroup.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticNormalizerCenterAtoms
+public import Mathlib.Algebra.Group.Subgroup.Finite
+
+@[expose] public section
 
 /-! The original natural highest root is an intrinsic centre atom
 also over the two-element field. Its actual order two makes any
 nontrivial subgroup already the full root group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent
 open CFSGSymplecticSerreMatrices CFSGSymplecticTransvectionGeometry
@@ -18,7 +23,7 @@ theorem binaryField_naturalRoot_is_normalizerCenterAtom (r : ℕ) (hr : 0 < r)
     intro h
     have he := congrFun h (Sum.inl 0)
     have hzero : (1 : K) = 0 := by
-      simpa only [Pi.single_eq_same, Pi.zero_apply] using he
+      simpa only [Pi.single_eq_same, Pi.zero_apply] using! he
     exact one_ne_zero hzero
   have hcard : Nat.card (longCenterAxis (K := K) r hr) = 2 := by
     rw [longCenterAxis_eq_actualNaturalRootLine, actualNaturalRootLine_card r hr _ hv, hq]

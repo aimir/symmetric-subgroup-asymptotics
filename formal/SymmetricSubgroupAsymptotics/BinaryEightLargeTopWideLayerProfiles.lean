@@ -7,6 +7,8 @@ actions. The unique high-head space excludes29; the two different31
 spaces give total dimension ten. No sixteen-point group census is used. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryCubicDistinctKernelUniform
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCubicDistinctKernelUniform
+
+@[expose] public section
 
 /-! Actual cubic kernel classes may share generator positions. Bounded
 class multiplicity supplies colors injective within each literal kernel
 fibre. Odd subgroup averages then recover individual packed coordinates;
 no independent local group elements or external F4 action are assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators MonoidAlgebra
 attribute [local instance] Fintype.ofFinite

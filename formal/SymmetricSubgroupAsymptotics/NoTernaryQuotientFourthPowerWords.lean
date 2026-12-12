@@ -1,6 +1,7 @@
 import SymmetricSubgroupAsymptotics.DerivedGeneratorWords
 import SymmetricSubgroupAsymptotics.BinaryBySymmetricThree
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.NoTernaryQuotientFourthPowerWords
 
@@ -19,7 +20,7 @@ theorem of_generators {G I : Type} [Group G] [Finite G]
       rw [← map_pow,hw i]
       exact (QuotientGroup.eq_one_iff (N := N) _).mpr (hder ((words i).eval_mem_commutator gs))
     have h3 : q (gs i)^3=1 := by
-      simpa only [hQcard] using (pow_card_eq_one' (x := q (gs i)))
+      simpa only [hQcard] using! (pow_card_eq_one' (x := q (gs i)))
     calc
       q (gs i)=(q (gs i))^4 := by rw [show (4:ℕ)=3+1 from rfl,pow_succ,h3,one_mul]
       _=1 := h4

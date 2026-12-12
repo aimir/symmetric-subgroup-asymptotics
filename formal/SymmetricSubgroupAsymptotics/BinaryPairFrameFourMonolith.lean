@@ -7,6 +7,7 @@ The top is always the original pair-action range. No identification with
 A4/S4, full flip module, or augmentation module is assumed. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 
@@ -39,7 +40,7 @@ theorem kernel_selfCentralizing_of_bits_separate
   apply Equiv.ext
   intro i
   have hh := hinv (F.top g i)
-  simpa only [Equiv.Perm.inv_def, Equiv.symm_apply_apply, Equiv.Perm.one_apply] using hh.symm
+  simpa only [Equiv.Perm.inv_def, Equiv.symm_apply_apply, Equiv.Perm.one_apply] using! hh.symm
 
 /-- Small coordinate inputs imply a cover of every nontrivial original
 normal subgroup by the actual constant-flip element. In particular the

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoPairRestriction
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoPermutationDegree
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldSquareIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoPairRestriction
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoPermutationDegree
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldSquareIndex
+
+@[expose] public section
 
 /-! The literal derived torus contains the actual squared torus and
 has a faithful inner action. Its retained size pays the scalar factor
 in the aligned automorphism count, with a possible factor two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoDerivedTorusCard
@@ -62,7 +67,7 @@ theorem inner_derivedTorus_injective (m : ℕ) (hm : 1≤m) :
       (centralHom m (Multiplicative.ofAdd (1:Field m))).val*(fixedTorusHom m r)⁻¹=
       (centralHom m (Multiplicative.ofAdd (r:Field m))).val := by
     have h := congrArg (fun z:fixedPositiveGroup m=>z.val) (torusAction_centralHom m r 1)
-    dsimp only at h
+    dsimp -failIfUnchanged only at h
     rw [fixedPositiveTorusAut_val,one_mul] at h
     exact h
   have hh := congrArg (fun A:MulAut (Derived m)=>

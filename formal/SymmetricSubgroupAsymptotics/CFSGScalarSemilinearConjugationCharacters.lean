@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSemilinearConjugationCharacters
-import Mathlib.Algebra.Field.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSemilinearConjugationCharacters
+public import Mathlib.Algebra.Field.Basic
+
+@[expose] public section
 
 /-! Scalar-semilinear first coordinates transport conjugation characters
 by the field map: the nonzero scalar coefficient cancels. The coordinate
 object may be a nonabelian unipotent group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGScalarSemilinearConjugationCharacters
 
@@ -27,7 +32,7 @@ theorem character_eq_of_scalar_semilinear_conjugation {G C K : Type*} [Group G] 
       _=i (R' (A x)) := (hR' (A x)).symm
   have hh := congrArg p he
   have hscalar : c*sigma r=r'*c := by
-    simpa only [hA,hpR,hpR',hx,mul_one,map_one] using hh
+    simpa only [hA,hpR,hpR',hx,mul_one,map_one] using! hh
   exact mul_left_cancel₀ hc ((mul_comm c r').trans hscalar.symm)
 
 end SymmetricSubgroupAsymptotics.CFSGScalarSemilinearConjugationCharacters

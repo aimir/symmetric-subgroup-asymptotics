@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperFactorization
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleUpper
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryParabolicFactorization
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperFactorization
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleUpper
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryParabolicFactorization
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-! Exact product counting of the actual unitary upper subgroup.
 The radical and smaller upper factor are recovered from the literal
 middle entries, so their capacities are multiplied without losing a fibre. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.RepeatedMarkerIntrinsicPositive
-import SymmetricSubgroupAsymptotics.FiniteProductPGroup
-import SymmetricSubgroupAsymptotics.NoncriticalBinaryOrdinary
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedMarkerIntrinsicPositive
+public import SymmetricSubgroupAsymptotics.FiniteProductPGroup
+public import SymmetricSubgroupAsymptotics.NoncriticalBinaryOrdinary
+
+@[expose] public section
 
 /-!
 # The intrinsic zero-defect marker branch
@@ -14,6 +18,7 @@ noncritical binary owner without changing its value.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

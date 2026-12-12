@@ -1,9 +1,11 @@
 import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
 import Mathlib.GroupTheory.QuotientGroup.Basic
 
+import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
 /-! Every intermediate subgroup above a cyclic quotient kernel is normal,
 and its actual quotient is cyclic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

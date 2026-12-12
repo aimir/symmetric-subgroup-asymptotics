@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.MarkedC4ErrorCalculus
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4ErrorCalculus
+
+@[expose] public section
 
 /-!
 # Product encodings with an unmarked auxiliary coordinate
@@ -11,6 +15,7 @@ Hom-cardinality comparison.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -84,7 +89,7 @@ theorem homMoment_sum_le
     _ ≤ (1 : ℝ) * 1 *
         ∑ z : B × C,
           (Nat.card (target z.1 →* Multiplicative (ZMod 4)) : ℝ) ^ r := by
-      simpa only [Nat.cast_one] using hsum
+      simpa only [Nat.cast_one] using! hsum
     _ = _ := by rw [one_mul, one_mul, hproduct]
 
 end ProductEncoding

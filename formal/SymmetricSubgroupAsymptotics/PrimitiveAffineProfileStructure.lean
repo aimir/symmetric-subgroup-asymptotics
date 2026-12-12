@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.PrimitiveCatalogueClassificationAssembly
-import SymmetricSubgroupAsymptotics.AbelianMinimalNormal
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelNumerics
-import Mathlib.GroupTheory.GroupAction.Primitive
-import Mathlib.GroupTheory.SemidirectProduct
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveCatalogueClassificationAssembly
+public import SymmetricSubgroupAsymptotics.AbelianMinimalNormal
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelNumerics
+public import Mathlib.GroupTheory.GroupAction.Primitive
+public import Mathlib.GroupTheory.SemidirectProduct
+
+@[expose] public section
 
 /-!
 # Structure forced by a primitive affine profile
@@ -14,6 +18,7 @@ label or finite catalogue row is introduced here.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 
@@ -127,7 +132,7 @@ theorem isMulCommutative [Finite L] [Finite Ω] [Nontrivial Ω]
     obtain ⟨z, hz, hza⟩ := ha
     have hzb : z * b = b * z := ((Subgroup.mem_center_iff.mp hz) b).symm
     apply Subtype.ext
-    simpa [← hza] using congrArg Subtype.val hzb
+    simpa [← hza] using! congrArg Subtype.val hzb
 
 /-- The regular subgroup is elementary abelian at its profile prime.  This
 is the exact vector-space chart needed before constructing affine counting

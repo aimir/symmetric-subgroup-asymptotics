@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreCrossNodeCommutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreCrossNodeCommutation
+
+@[expose] public section
 
 /-! All four sign combinations commute at two actual orthogonal Serre
 nodes. Mixed signs use the literal original EF relation. -/

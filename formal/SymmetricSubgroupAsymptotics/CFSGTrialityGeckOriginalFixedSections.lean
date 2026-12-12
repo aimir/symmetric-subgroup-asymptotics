@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSourceWordAction
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionQuotientCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSourceWordAction
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionQuotientCoordinates
+
+@[expose] public section
 
 /-! Literal ORIGINAL fixed-subgroup witnesses for every displayed natural
 section, with equality of their actions on the same original integral
 image.  Membership in the derived fixed subgroup is not asserted here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

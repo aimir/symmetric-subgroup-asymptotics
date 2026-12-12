@@ -6,6 +6,7 @@ import Lean.Elab.Tactic.Omega
 /-! A quadratic group-order ceiling suffices for the GM cube from
 degree ten onward. The polynomial/exponential comparison is uniform. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.QuadraticOrderClassNumerics
 
 theorem sixth_power_step (n : ℕ) (hn : 10 ≤ n) : (n+1)^6 ≤ 5*n^6 := by

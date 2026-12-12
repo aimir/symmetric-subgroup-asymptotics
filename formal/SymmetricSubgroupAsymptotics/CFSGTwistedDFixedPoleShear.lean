@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPolePolar
-import SymmetricSubgroupAsymptotics.QuadraticHyperbolicRadicalHom
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPolePolar
+public import SymmetricSubgroupAsymptotics.QuadraticHyperbolicRadicalHom
+
+@[expose] public section
 
 /-! Full pole shears on the SAME defining-fixed twisted-D spaces.
 The actual anisotropic tail is retained in every rank, including the
 rank-two tail. Elementary-relative membership is a separate obligation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -61,7 +66,7 @@ theorem parameterHom_injective (n : ℕ) (q : CFSG.PrimePower) :
   intro x
   have he := congrArg (fun A : fixedSpace (n + 1) q ≃ₗ[fixedField q] fixedSpace (n + 1) q =>
     poleEquiv n q (A ((poleEquiv n q).symm x))) h
-  dsimp only at he
+  dsimp -failIfUnchanged only at he
   change poleEquiv n q (poleShear n q z.toAdd ((poleEquiv n q).symm x)) =
     poleEquiv n q (poleShear n q t.toAdd ((poleEquiv n q).symm x)) at he
   rw [poleEquiv_poleShear, poleEquiv_poleShear, LinearEquiv.apply_symm_apply] at he

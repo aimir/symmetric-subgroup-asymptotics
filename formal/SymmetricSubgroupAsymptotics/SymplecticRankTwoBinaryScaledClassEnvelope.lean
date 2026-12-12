@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.QuadraticExponentialPolynomialTail
 rank-two class-equation envelope from field size8. The existing actual
 q^2 index and outer≤q^2 bound suffice; no rounded q^3 index is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.SymplecticRankTwoBinaryScaledClassEnvelope
 
@@ -22,7 +23,7 @@ theorem scaled_class_equation_budget (q : ℕ) (hq : 8 ≤ q) :
     _ ≤ 25*(2*q^10)^3 := Nat.mul_le_mul_left 25 (Nat.pow_le_pow_left hc 3)
     _ = 200*q^30 := by ring
     _ ≤ 3^(q^2) := by
-      simpa only [one_mul] using
+      simpa only [one_mul] using!
         QuadraticExponentialPolynomialTail.polynomial_tail 200 30 3 1 8
           (by decide) (by decide) (by decide +kernel) (by decide +kernel) q hq
 

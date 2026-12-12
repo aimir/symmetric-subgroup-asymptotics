@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoExceptionalCoefficientPilot
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalSevenProjection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoExceptionalCoefficientPilot
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalSevenProjection
+
+@[expose] public section
 
 /-! The constant coefficient certificates are bound to the SAME original
 integral tensor operators. The seven-coordinate column is literally the

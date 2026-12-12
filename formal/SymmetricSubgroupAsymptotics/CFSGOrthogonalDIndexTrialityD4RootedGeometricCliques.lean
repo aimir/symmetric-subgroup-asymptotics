@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4CliqueEquivalence
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NeighborAxisMaximality
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NaturalPlaneAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4CliqueEquivalence
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NeighborAxisMaximality
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NaturalPlaneAction
+
+@[expose] public section
 
 /-! Exact global maximal cliques through the original D4 root plane
 are obtained by adding that plane to one of its three actual geometric
 neighbour-clique families. This does not yet assert global type coherence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

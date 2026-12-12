@@ -9,6 +9,9 @@ The nilpotent targets are actual subgroups on the original points, and
 recovery uses their actual supplement tuples. No asymptotic bound on those
 targets is asserted in this file. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -20,24 +23,24 @@ one original ambient element, for every finite group. -/
 theorem subgroup_card_le_card_mul_soluble
     (hAG : PublishedAschbacherGuralnickSolubleGeneration)
     (G : Type) [Group G] [Finite G] :
-    Nat.card (Subgroup G) ≤ Nat.card G * Nat.card {K : Subgroup G // IsSolvable K} := by
+    Nat.card (Subgroup G) ≤ Nat.card G * Nat.card {K : Subgroup G // Group.IsSolvable K} := by
   choose K x hsol hgen using (fun J : Subgroup G => hAG J)
-  have hcore (J : Subgroup G) : IsSolvable ((K J).map J.subtype) := by
+  have hcore (J : Subgroup G) : Group.IsSolvable ((K J).map J.subtype) := by
     letI := hsol J
     exact solvable_of_solvable_injective
       (f := ((K J).equivMapOfInjective J.subtype Subtype.val_injective).symm.toMonoidHom)
       ((K J).equivMapOfInjective J.subtype Subtype.val_injective).symm.injective
-  let code : Subgroup G → {K : Subgroup G // IsSolvable K} × G :=
+  let code : Subgroup G → {K : Subgroup G // Group.IsSolvable K} × G :=
     fun J => (⟨(K J).map J.subtype,hcore J⟩,(x J : G))
   have hinj : Function.Injective code := by
     intro J L h
     have hc : (K J).map J.subtype=(K L).map L.subtype :=
-      congrArg (fun z : {K : Subgroup G // IsSolvable K} × G => z.1.val) h
+      congrArg (fun z : {K : Subgroup G // Group.IsSolvable K} × G => z.1.val) h
     have hx : (x J : G)=(x L : G) := congrArg Prod.snd h
     rw [←ambient_recovery_of_soluble_generation J (K J) (x J) (hgen J),
       ←ambient_recovery_of_soluble_generation L (K L) (x L) (hgen L),hc,hx]
   calc
-    _ ≤ Nat.card ({K : Subgroup G // IsSolvable K} × G) :=
+    _ ≤ Nat.card ({K : Subgroup G // Group.IsSolvable K} × G) :=
       Nat.card_le_card_of_injective code hinj
     _ = _ := by rw [Nat.card_prod]; exact Nat.mul_comm _ _
 
@@ -69,7 +72,7 @@ abbrev NilpotentSources (b : ℕ) :=
   {J : Subgroup (PermutationGroup b) // Group.IsNilpotent J}
 abbrev BoundedSolubleInside (C b : ℕ) (D : Subgroup (PermutationGroup b)) :=
   {J : Subgroup (PermutationGroup b) //
-    IsSolvable J ∧ OrbitCutoffFamilies.OrbitCutoff C J ∧ J≤D}
+    Group.IsSolvable J ∧ OrbitCutoffFamilies.OrbitCutoff C J ∧ J≤D}
 
 /-- The already proved bounded-chief-section theorem supplies the short
 supplement. In particular there is no unrestricted Theorem7 premise. -/
@@ -81,7 +84,7 @@ theorem bounded_soluble_inside_card_le (C b : ℕ) (D : Subgroup (PermutationGro
     (fun J : BoundedSolubleInside C b D => J.val) Subtype.val_injective
     (fun J => J.property.2.2) (fun J => Group.IsNilpotent J)
   intro J
-  letI : IsSolvable J.val := J.property.1
+  letI : Group.IsSolvable J.val := J.property.1
   obtain ⟨K,S,hK,hS,hgen⟩ := OrdinaryNilpotentGeneration.bounded_orbit_nilpotent_core_generation
     KovacsPraegerAbelianizationProof.kovacsPraegerAbelianizationBound J.val J.property.2.1
   refine ⟨K,S,?_,hS,hgen⟩
@@ -117,18 +120,18 @@ theorem bounded_soluble_card_le_menu_mul_nilpotent
         (2^(2*b))^(OrdinaryNilpotentGeneration.nilpotentControlCutoff C * Nat.sqrt (2*b)) := by
   letI : Fintype (SolubleContainerCount.Index (Fin b)) := Fintype.ofFinite _
   have hcover (J : Subgroup (PermutationGroup b))
-      (hJ : IsSolvable J ∧ OrbitCutoffFamilies.OrbitCutoff C J) :
+      (hJ : Group.IsSolvable J ∧ OrbitCutoffFamilies.OrbitCutoff C J) :
       ∃ i : SolubleContainerCount.Index (Fin b),
         J≤SolubleContainerOrder.physicalContainer (Fin b) i := by
-    letI : IsSolvable J := hJ.1
+    letI : Group.IsSolvable J := hJ.1
     exact SolubleContainerOrder.cover (Fin b) J
   have hu := family_card_le_sum_inside
-    (fun J : Subgroup (PermutationGroup b) => IsSolvable J ∧ OrbitCutoffFamilies.OrbitCutoff C J)
+    (fun J : Subgroup (PermutationGroup b) => Group.IsSolvable J ∧ OrbitCutoffFamilies.OrbitCutoff C J)
     (SolubleContainerOrder.physicalContainer (Fin b)) hcover
   calc
     _ ≤ ∑ i : SolubleContainerCount.Index (Fin b),
         Nat.card (BoundedSolubleInside C b (SolubleContainerOrder.physicalContainer (Fin b) i)) := by
-      simpa only [BoundedSolubleInside,and_assoc] using hu
+      simpa only [BoundedSolubleInside,and_assoc] using! hu
     _ ≤ ∑ _i : SolubleContainerCount.Index (Fin b),
         Nat.card (NilpotentSources b) *
           (2^(2*b))^(OrdinaryNilpotentGeneration.nilpotentControlCutoff C * Nat.sqrt (2*b)) := by
@@ -137,7 +140,7 @@ theorem bounded_soluble_card_le_menu_mul_nilpotent
       apply (bounded_soluble_inside_card_le C b _).trans
       apply Nat.mul_le_mul_left
       apply Nat.pow_le_pow_left
-      simpa only [Fintype.card_fin] using SolubleContainerOrder.physicalContainer_order (Fin b) hDixon i
+      simpa only [Fintype.card_fin] using! SolubleContainerOrder.physicalContainer_order (Fin b) hDixon i
     _ = _ := by simp [Nat.card_eq_fintype_card,mul_assoc,mul_left_comm,mul_comm]
 
 end SymmetricSubgroupAsymptotics.CFSGOrdinarySubgroupUpperReduction

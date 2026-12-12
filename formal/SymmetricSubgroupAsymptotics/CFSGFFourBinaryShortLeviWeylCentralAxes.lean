@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryShortLeviWeylRoots
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryCentralCoordinateWords
-import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergCharTwoRootRange
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootPairCommute
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryShortLeviWeylRoots
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryCentralCoordinateWords
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergCharTwoRootRange
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootPairCommute
+
+@[expose] public section
 
 /-! The literal short Weyl matrices swap the paired central coordinate
 axes, with no extra central term. Internal reversal of the remaining
 orthogonal pair is paid by actual root commutation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

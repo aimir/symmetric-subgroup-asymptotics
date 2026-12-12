@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticTransvectionLines
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticTransvectionLines
+
+@[expose] public section
 
 /-! For the actual natural isometries, root-line normalizers are
 exactly projective-point stabilizers. Centralizing a nonidentity root
@@ -6,6 +10,7 @@ element fixes its vector up to a scalar whose square is one. This is
 concrete recognition inside the natural action; no assertion about
 arbitrary abstract automorphisms is substituted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticTransvectionGeometry
 open CFSGSymplecticSerreMatrices
@@ -70,7 +75,7 @@ theorem natural_transvection_centralizer_iff (r : ℕ)
     have ht : transvection r (A v) 1 = transvection r v 1 :=
       (natural_transvection_conjugation r A hA v 1).symm.trans hj
     obtain ⟨c, hc, hcv, hp⟩ := (transvection_eq_iff r (A v) v 1 1 hAv hv one_ne_zero).mp ht
-    exact ⟨c, hc, hcv, by simpa only [one_mul] using hp.symm⟩
+    exact ⟨c, hc, hcv, by simpa only [one_mul] using! hp.symm⟩
   · rintro ⟨c, _, hcv, hp⟩
     have hj : A * transvection r v 1 * A⁻¹ = transvection r v 1 := by
       rw [natural_transvection_conjugation r A hA v 1, hcv, transvection_smul, hp, mul_one]

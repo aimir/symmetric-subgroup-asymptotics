@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalA2FieldRecognition
-import SymmetricSubgroupAsymptotics.CFSGCommutatorParameterRange
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalA2FieldRecognition
+public import SymmetricSubgroupAsymptotics.CFSGCommutatorParameterRange
+
+@[expose] public section
 
 /-! Stabilizing two actual original adjacent positive root groups forces
 stability of their sum-root group and a common field automorphism. The

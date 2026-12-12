@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ProductColumns
 subgroups are allowed, including vertical marking subgroups. The additional
 ordinary rank is at most r; it is not multiplied by the physical factor count. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualGlobalMarkGeneratorRank
@@ -27,7 +28,7 @@ theorem marks_binary (r : ℕ) : IsPGroup 2 (Marks r) := by
 theorem subgroup_mark_rank_le (r : ℕ) (V : Subgroup (Marks r)) : genRank V≤r := by
   have h := (genRank_le_col_zero ((marks_binary r).to_subgroup V)).trans
     (col_zero_subgroup_le V)
-  simpa [Marks,col_cyclicFourCoordinates] using h
+  simpa [Marks,col_cyclicFourCoordinates] using! h
 
 variable {B : Type} [Group B] [Finite B] (r : ℕ) (A : Subgroup (B × Marks r))
 

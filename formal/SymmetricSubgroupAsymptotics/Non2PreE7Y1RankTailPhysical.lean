@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FusionPhysicalSummedSource
-import SymmetricSubgroupAsymptotics.Non2PreE7Y1RankTailInstance
+module
+
+public import SymmetricSubgroupAsymptotics.FusionPhysicalSummedSource
+public import SymmetricSubgroupAsymptotics.Non2PreE7Y1RankTailInstance
+
+@[expose] public section
 
 /-!
 # Physical Y1 row with the index-three binary rank tail retained
@@ -10,6 +14,7 @@ width-eight action and its normalizer exactly once.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -93,7 +98,7 @@ theorem fusionPhysical_growingQuotient_additiveTail_summedExceptional_kernel_bou
             (subgroupCount b : ℝ) *
               (D * (2 : ℝ) ^ (eta * b)) *
                 growingQuotientThreshold c b := by
-      simpa only [subgroupCount] using hsplit
+      simpa only [subgroupCount] using! hsplit
     have htail :
         (∑ _J : Subgroup (Equiv.Perm (Fin b)),
           T * (2 : ℝ) ^ (theta * b)) =
@@ -121,7 +126,7 @@ theorem fusionPhysical_growingQuotient_additiveTail_summedExceptional_kernel_bou
           (subgroupCount b : ℝ) * D * (2 : ℝ) ^ (eta * b) *
               growingQuotientThreshold c b +
           (subgroupCount b : ℝ) * T * (2 : ℝ) ^ (theta * b)) + E) := by
-      simpa only [point] using hphysical
+      simpa only [point] using! hphysical
     _ = point *
           (D * (2 : ℝ) ^ (eta * b) /
               growingQuotientThreshold c b ^ (q - 1) *
@@ -139,7 +144,7 @@ theorem fusionPhysical_growingQuotient_additiveTail_summedExceptional_kernel_bou
               (subgroupCount (b + q * v) : ℝ)) =
             growingQuotientHotKernel (fun n => (subgroupCount n : ℝ))
               b w v D A eta delta c by
-        simpa only [point, q, growingQuotientGraphDegree] using
+        simpa only [point, q, growingQuotientGraphDegree] using!
           growingQuotient_hot_identity
             (fun n => (subgroupCount n : ℝ))
             b w v D A eta delta c]
@@ -148,7 +153,7 @@ theorem fusionPhysical_growingQuotient_additiveTail_summedExceptional_kernel_bou
               growingQuotientThreshold c b) =
             fusionWidthColdKernel b w D A (eta + c) *
               ((subgroupCount b : ℝ) / exactBenchmark b) by
-        simpa only [point] using
+        simpa only [point] using!
           (growingQuotient_cold_identity (subgroupCount b : ℝ)
             b w D A eta c)]
       rw [show point *
@@ -156,7 +161,7 @@ theorem fusionPhysical_growingQuotient_additiveTail_summedExceptional_kernel_bou
             fusionWidthColdKernel b w T A theta *
               ((subgroupCount b : ℝ) / exactBenchmark b) by
         simpa only [point, growingQuotientThreshold, zero_mul, Real.rpow_zero,
-          mul_one, add_zero] using
+          mul_one, add_zero] using!
           (growingQuotient_cold_identity (subgroupCount b : ℝ)
             b w T A theta 0)]
 

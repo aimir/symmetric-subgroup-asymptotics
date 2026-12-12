@@ -7,6 +7,7 @@ The literal pair-sum exact sequence supplies the original twelve-point
 bound. No independent-flip hypothesis is needed for these five rows. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

@@ -8,6 +8,7 @@ sixteen-cell bijection. The original derived/full-centre quotient order
 only needs to divide this cardinality; no trivial-centre assertion is
 used to obtain the q8 prime11 exclusion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators

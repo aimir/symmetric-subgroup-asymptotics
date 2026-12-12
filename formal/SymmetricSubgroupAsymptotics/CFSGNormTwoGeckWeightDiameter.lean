@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLatticeDegree
-import SymmetricSubgroupAsymptotics.CFSGNormTwoPairingBounds
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLatticeDegree
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoPairingBounds
+
+@[expose] public section
 
 /-! The literal Cartan/root coordinate weights of the norm-two Geck
 module have squared diameter at most eight. Consequently an ambient

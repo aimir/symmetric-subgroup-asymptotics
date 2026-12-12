@@ -10,6 +10,7 @@ structural words: a paired ternary shift followed by a local pair swap,
 or an odd kernel flip followed by the listed six-pair cycle. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveOddPairCycleWordNaturalFamily

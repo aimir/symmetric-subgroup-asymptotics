@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalCenter16T1332
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalCenter16T1332
+
+@[expose] public section
 
 /-! Every original normal subgroup inside the four-element relative
 radical of16T1332 is1, its central order-two subgroup, or the radical
 itself. Exact same-subgroup capacity profiles follow without normal
 subgroup enumeration. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 

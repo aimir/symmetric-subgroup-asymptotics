@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalSimpleParameters
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSimpleSignedGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalSimpleParameters
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSimpleSignedGeneration
+
+@[expose] public section
 
 /-! The actual four signed charts determine homomorphisms on the SAME
 original triality model. This uses proved literal generation of J and

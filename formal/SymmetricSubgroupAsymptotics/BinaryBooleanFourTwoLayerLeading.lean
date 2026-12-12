@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.TwoLayerLeadingTerms
 The lower-error map E is arbitrary. It records the offset of a genuine
 lift of a top translation, rather than imposing a zero-offset lift. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryBooleanFourPolynomialCoordinates
 

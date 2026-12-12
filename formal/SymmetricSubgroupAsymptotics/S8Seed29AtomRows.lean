@@ -10,6 +10,7 @@ import Mathlib.Data.Fintype.Powerset
 Three ordinary-word join equations identify all its literal models.
 Join closure follows from finite-set union; no64-case table is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed29AtomRows
@@ -39,10 +40,10 @@ theorem joined_union (s t : Finset (Fin 3)) : joined s ⊔ joined t = joined (s 
 theorem join4_5 : rows 4 ⊔ rows 5 = rows 6 := by
   have h := congrArg (fun W : Subgroup Ambient =>
     MulAut.conj S8Seed29NormalizerRoots.normalizer • W) S8Seed29LowJoin5_7.exact_eq
-  dsimp only at h
+  dsimp -failIfUnchanged only at h
   rw [Subgroup.smul_sup, S8Seed29LowNormalizer5.exact_eq,
     S8Seed29LowConjugacy.conjugates_row7, S8Seed29LowConjugacy.conjugates_row1] at h
-  simpa only [sup_comm] using h
+  simpa only [sup_comm] using! h
 
 theorem joined_pair01 : joined {0, 1} = rows 6 := by
   have h := joined_union {0} {1}

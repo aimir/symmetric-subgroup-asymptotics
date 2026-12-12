@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.NormalSubgroupSaturationCommutators
-import SymmetricSubgroupAsymptotics.PrimeSubdirectNormalRank
+module
+
+public import SymmetricSubgroupAsymptotics.NormalSubgroupSaturationCommutators
+public import SymmetricSubgroupAsymptotics.PrimeSubdirectNormalRank
+
+@[expose] public section
 
 /-! A common actual relative radical makes original invariant heads
 monotone by positive-cardinality cancellation. Nonempty saturation words
@@ -7,6 +11,7 @@ install that common radical outside R_D, so the maximum over every
 original normal inside B is exactly max(m(R_D),d_G(B)). No monotonicity of
 arbitrary subgroup generator rank or independent normal menu is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

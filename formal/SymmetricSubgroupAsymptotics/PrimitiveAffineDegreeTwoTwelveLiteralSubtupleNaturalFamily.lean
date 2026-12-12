@@ -11,6 +11,7 @@ are preserved: two for row62, one for rows220,271,280,282. No quotient-socle
 claim is transported through these acting-group inclusions. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

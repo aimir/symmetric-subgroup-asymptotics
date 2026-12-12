@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalOppositeAlignment
-import SymmetricSubgroupAsymptotics.CFSGOppositeSylowOfAlignment
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalOppositeAlignment
+public import SymmetricSubgroupAsymptotics.CFSGOppositeSylowOfAlignment
+
+@[expose] public section
 
 /-! Inner adjustment of an arbitrary automorphism of the SAME original
 simple F4 model preserves the actual positive and negative images. Both
 the disjoint Sylow pair and the alignment are conclusions of literal
 matrix/source constructions; no automorphism lift is an assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

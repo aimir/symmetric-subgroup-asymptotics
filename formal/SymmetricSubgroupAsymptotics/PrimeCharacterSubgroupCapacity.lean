@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PrimeAbelianization
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.GroupTheory.Coset.Card
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeAbelianization
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.GroupTheory.Coset.Card
+
+@[expose] public section
 
 /-! Character dimensions and a subgroup annihilated by the same characters
 share one original group-order budget. Evaluation on the retained character

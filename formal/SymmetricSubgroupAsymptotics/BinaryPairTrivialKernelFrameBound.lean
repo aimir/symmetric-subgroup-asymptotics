@@ -8,6 +8,7 @@ transported together with ambient conjugation; no subgroup monotonicity is
 used. The moving-orbit theorem supplies the original frame head bound8. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame

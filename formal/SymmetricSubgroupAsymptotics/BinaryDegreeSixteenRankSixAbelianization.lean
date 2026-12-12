@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryTransitiveAbelianizationQuarterPlusTwo
 /-! The full abelianization of an actual sixteen-point binary source of
 rank at least six has order 64. This does not assert exponent two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

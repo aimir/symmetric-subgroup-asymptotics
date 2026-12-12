@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneRootLineLabel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneRootLineLabel
+
+@[expose] public section
 
 /-! A nonidentity actual long root belongs to the original root subgroup
 labelled by its SAME natural displacement range. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBIntrinsicLongRoots
@@ -17,7 +22,7 @@ theorem mem_conjugateRootLine_iff_exists (h2 : (2 : K) ≠ 0) (s : ℕ)
     obtain ⟨a, ha⟩ := (mem_highestRootLine_iff h2 s y).mp hy
     refine ⟨a, ?_⟩
     change g * y * g⁻¹ = x at he
-    simpa only [ha] using he.symm
+    simpa only [ha] using! he.symm
   · rintro ⟨a, rfl⟩
     exact ⟨highestRoot s a, (mem_highestRootLine_iff h2 s _).mpr ⟨a, rfl⟩, rfl⟩
 

@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.BurnsideTwoPrimeSolvability
 semisimple compression. The exceptional orders below are proved soluble,
 so they cannot be the actual nonabelian simple socle. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -13,7 +14,7 @@ abbrev TwoThirdsSolubleSimpleOrder (n : ℕ) : Prop :=
 
 theorem solvable_of_twoThirdsSolubleSimpleOrder
     (T : Type) [Group T] [Finite T]
-    (h : TwoThirdsSolubleSimpleOrder (Nat.card T)) : IsSolvable T := by
+    (h : TwoThirdsSolubleSimpleOrder (Nat.card T)) : Group.IsSolvable T := by
   rcases h with h|h|h|h|h|h|h
   · exact burnsideTwoPrimeSolvability.solvable T 5 5 1 0 (by decide) (by decide) (by norm_num [h])
   · exact burnsideTwoPrimeSolvability.solvable T 7 7 1 0 (by decide) (by decide) (by norm_num [h])

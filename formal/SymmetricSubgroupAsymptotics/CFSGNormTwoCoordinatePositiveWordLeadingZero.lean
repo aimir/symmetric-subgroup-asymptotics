@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylRootMembership
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingHom
-import SymmetricSubgroupAsymptotics.CFSGGradedQuadraticFirstLayer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylRootMembership
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingHom
+public import SymmetricSubgroupAsymptotics.CFSGGradedQuadraticFirstLayer
+
+@[expose] public section
 
 /-! A positive Weyl-conjugated simple parameter of integer height greater
 than one has trivial actual simple leading coordinates, in every field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveWordLeadingZero

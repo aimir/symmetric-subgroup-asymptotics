@@ -6,6 +6,7 @@ its middle layer. The displayed coordinate projection is an intertwiner
 on every actual invariant submodule of the radical. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryFourBlockAugmentation

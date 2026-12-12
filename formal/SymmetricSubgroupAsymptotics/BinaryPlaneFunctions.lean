@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryHeisenberg
-import Mathlib.GroupTheory.SpecificGroups.KleinFour
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryHeisenberg
+public import Mathlib.GroupTheory.SpecificGroups.KleinFour
+
+@[expose] public section
 
 /-! Affine permutations and affine derivatives on the binary plane. -/
 
@@ -35,6 +39,7 @@ theorem binaryPlane_permutation_affine (σ : Equiv.Perm (Fin 2 → ZMod 2))
       rw [add_assoc, binaryVector_add_self, add_zero]
     _ = _ := congrArg (fun v => v + σ 0) hadd
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Any affine binary-valued function has its literal dot-product
 coordinates; no selected basis or quotient dimension substitutes for it. -/
 theorem binary_affine_function_coordinates {m : ℕ} (f : (Fin m → ZMod 2) → ZMod 2)

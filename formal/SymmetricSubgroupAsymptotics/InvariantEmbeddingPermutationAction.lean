@@ -7,6 +7,7 @@ The liftable elements form a subgroup, so invariance need only be checked
 on generators. No enumeration or cardinality of the acting group is used. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -39,7 +40,7 @@ def lift : G →* Equiv.Perm I where
     apply Equiv.ext
     intro i
     apply hf
-    simpa only [map_one, Equiv.Perm.one_apply] using
+    simpa only [map_one, Equiv.Perm.one_apply] using!
       (Classical.choose_spec (h 1) i).symm
   map_mul' g k := by
     apply Equiv.ext

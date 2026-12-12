@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2RadicalTorusAction
-import SymmetricSubgroupAsymptotics.CFSGGeneratedScalarNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2RadicalTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGGeneratedScalarNormalizer
+
+@[expose] public section
 
 /-! Actual rank-two torus-normalizing radical automorphisms induce
 field-semilinear maps on the SAME intrinsic quotient. The field-generation
 input is discharged by the literal first-weight subgroup, every q >= 3. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -37,7 +42,7 @@ theorem rankTwoFirstLayer_torus (q : CFSG.PrimePower) (z : (q.Extension 2)ˣ) :
   rw [rankTwoRadicalTorusAut_first] at he
   change rankTwoFirstLayerAutHom q (rankTwoRadicalTorusAutHom q z) x =
     (rankTwoFirstWeightHom q (rankTwoSigmaUnits q z) : q.Extension 2) * x
-  simpa only [hx, rankTwoFirstWeight_sigma] using he
+  simpa only [hx, rankTwoFirstWeight_sigma] using! he
 
 theorem rankTwoFirstLayer_map_torus (q : CFSG.PrimePower) :
     (rankTwoRadicalTorusAutHom q).range.map (rankTwoFirstLayerAutHom q) =
@@ -56,7 +61,7 @@ theorem rankTwoFirstLayer_mem_scalar_normalizer (q : CFSG.PrimePower) (hq : 3 �
     (f : MulAut (fixedRadical q 0))
     (hf : f ∈ Subgroup.normalizer ((rankTwoRadicalTorusAutHom q).range : Set (MulAut (fixedRadical q 0)))) :
     rankTwoFirstLayerAutHom q f ∈
-      Subgroup.normalizer (scalarSubgroup (q.Extension 2) : Set (AddAut (q.Extension 2))) := by
+      Subgroup.normalizer (scalarSubgroup (q.Extension 2) : Set (Multiplicative (AddAut (q.Extension 2)))) := by
   have he := Subgroup.le_normalizer_map (H := (rankTwoRadicalTorusAutHom q).range)
     (rankTwoFirstLayerAutHom q)
     (show rankTwoFirstLayerAutHom q f ∈

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.TraceyElementarySharperLogBudget
+module
+
+public import SymmetricSubgroupAsymptotics.TraceyElementarySharperLogBudget
+
+@[expose] public section
 
 /-! A uniform PRIMARY-SWITCH estimate in small affine dimensions. The
 literal exponent threshold is proved arithmetically, not used as an
 assumed frontier. Other endpoint, coefficient and actual top-ceiling
 charges are deliberately not declared paid by this separate estimate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryAffineDominantPrimeSwitchNumerics
 
@@ -18,7 +23,7 @@ theorem logb_nat_le_sub_one (q : ℕ) (hq : 2 ≤ q) :
   have hl := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
     (by exact_mod_cast (show 0 < q by omega)) hpow
   rw [Real.logb_pow,Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),mul_one] at hl
-  simpa only [Nat.cast_sub (by omega : 1 ≤ q),Nat.cast_one] using hl
+  simpa only [Nat.cast_sub (by omega : 1 ≤ q),Nat.cast_one] using! hl
 
 theorem primary_switch_le (q a : ℕ) (hq : 2 ≤ q) (ha : 512 ≤ a)
     (d : ℝ) (hd0 : 0 ≤ d) (hd6 : d ≤ 6) :
@@ -29,7 +34,7 @@ theorem primary_switch_le (q a : ℕ) (hq : 2 ≤ q) (ha : 512 ≤ a)
   have hprod : (512 : ℝ) ≤ ((q : ℝ)-1)*a := by
     have hh := mul_le_mul (by linarith : (1 : ℝ) ≤ (q : ℝ)-1) haR
       (by norm_num : (0 : ℝ) ≤ 512) (by linarith : (0 : ℝ) ≤ (q : ℝ)-1)
-    simpa only [one_mul] using hh
+    simpa only [one_mul] using! hh
   have hden : 0 < 3*((q : ℝ)-1)*a :=
     mul_pos (mul_pos (by norm_num) (by linarith)) ha0
   have hden_large : (1536 : ℝ) ≤ 3*((q : ℝ)-1)*a := by nlinarith only [hprod]

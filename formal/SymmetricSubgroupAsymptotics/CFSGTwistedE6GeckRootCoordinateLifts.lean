@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSectionParameterTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSectionParameterTwist
+
+@[expose] public section
 
 /-! Actual singleton and paired intrinsic root-line coordinates admit
 literal ORIGINAL fixed-subgroup witnesses with the same matrix action.
 For singleton coordinates the needed subfield parameter is recovered
 from actual fixedness and chart injectivity, not supplied as a premise.
 No source faithfulness or derived membership is asserted. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.PrimeRelativeCharacters
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeRelativeCharacters
+
+@[expose] public section
 
 /-! Exact invariant-character restriction in an arbitrary compatible
 equivariant extension. The actual extendible restriction image is retained;
@@ -93,7 +97,9 @@ theorem primeActionCharacterRank_extension_eq [Finite G] [Finite H]
     Module.finrank (ZMod p) (primeActionCharacters p ρ)=
       Module.finrank (ZMod p) (primeActionCharacters p σ) +
         Module.finrank (ZMod p) (primeActionExtendibleCharacters p π ρ σ heq) := by
-  have h := (primeActionRestriction p π ρ σ heq).finrank_range_add_finrank_ker
+  have h := LinearMap.finrank_range_add_finrank_ker (K := ZMod p)
+    (V := primeActionCharacters p ρ) (V₂ := primeActionKernelCharacters p π ρ σ heq)
+    (primeActionRestriction p π ρ σ heq)
   rw [primeActionRestriction_ker p π ρ σ heq hπ,
     LinearMap.finrank_range_of_inj (primeActionInflation_injective p π ρ σ heq hπ)] at h
   exact h.symm.trans (Nat.add_comm _ _)

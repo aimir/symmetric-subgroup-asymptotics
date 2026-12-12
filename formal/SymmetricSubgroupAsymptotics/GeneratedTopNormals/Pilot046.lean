@@ -1,24 +1,29 @@
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_000
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_001
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_002
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_003
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_004
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_005
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_006
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_007
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_008
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_009
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_010
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_011
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_012
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_013
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_014
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_015
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_016
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_017
-import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_018
+module
+
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_000
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_001
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_002
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_003
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_004
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_005
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_006
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_007
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_008
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_009
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_010
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_011
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_012
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_013
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_014
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_015
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_016
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_017
+public import SymmetricSubgroupAsymptotics.GeneratedTopNormals.PilotEdges046_018
+
+@[expose] public section
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 set_option linter.unusedVariables false
@@ -26,7 +31,7 @@ noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryTopRegistry046
 local instance pilotAggregateGroup : Group Source := BinaryTopSource046.group
 
-private def child (i : Fin 19) : Source → Fin 19 :=
+def child (i : Fin 19) : Source → Fin 19 :=
   (if i.val < 9 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then child0 else child1) else (if i.val < 3 then child2 else child3)) else (if i.val < 6 then (if i.val < 5 then child4 else child5) else (if i.val < 7 then child6 else (if i.val < 8 then child7 else child8)))) else (if i.val < 14 then (if i.val < 11 then (if i.val < 10 then child9 else child10) else (if i.val < 12 then child11 else (if i.val < 13 then child12 else child13))) else (if i.val < 16 then (if i.val < 15 then child14 else child15) else (if i.val < 17 then child16 else (if i.val < 18 then child17 else child18)))))
 
 def registry : BinaryTopNormalRegistry generators states where

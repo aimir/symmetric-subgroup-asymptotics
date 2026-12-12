@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryS16DirectPhysicalTarget
-import SymmetricSubgroupAsymptotics.BinaryS16RecordedBlockRecovery
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryS16DirectPhysicalTarget
+public import SymmetricSubgroupAsymptotics.BinaryS16RecordedBlockRecovery
+
+@[expose] public section
 
 /-!
 # Recorded-block matching on one fixed S16 support fibre
@@ -13,6 +17,7 @@ records, and their literal ambient point sets.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -146,7 +151,7 @@ theorem matching_recordedOrbit_of_blocks_eq
     (BinaryS16DirectPhysicalTarget.residualSector C K)
     (fixedRecordedOrbitCount C H)
     (fixedRecordedOrbitCount C K)
-  simpa only [fixedTable] using hfixed
+  simpa only [fixedTable] using! hfixed
 
 end SymmetricSubgroupAsymptotics.BinaryS16FixedTableMatching
 

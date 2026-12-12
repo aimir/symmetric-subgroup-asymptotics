@@ -33,6 +33,7 @@ actual low atoms, or contains an actual point-conjugate of original8T35.
 Root bindings and escape inclusions are ordinary-word certificates;
 the low-family join closure is the finite-set union identity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed29OvergroupCoverage
@@ -82,7 +83,7 @@ theorem edge_property (j : Fin 6) (W : Subgroup Ambient) (hW : LowOrLarger W) :
       change (MulAut.conj d • LargerSeed).map (MulAut.conj c).toMonoidHom ≤
         W.map (MulAut.conj c).toMonoidHom
       exact Subgroup.map_mono hd
-    simpa only [map_mul, mul_smul] using hmap
+    simpa only [map_mul, mul_smul] using! hmap
 
 theorem root_property (k : Fin 32) : LowOrLarger
     (H ⊔ Subgroup.closure {representatives (S8Seed29NormalizerRoots.roots k)}) := by
@@ -149,7 +150,7 @@ theorem complete (U : Subgroup Ambient) (hHU : H ≤ U) :
         U.map (MulAut.conj c⁻¹).toMonoidHom
       exact Subgroup.map_mono hc
     have hlarge : LargerSeed ≤ MulAut.conj c⁻¹ • U := by
-      simpa only [map_inv, inv_smul_smul] using hmap
+      simpa only [map_inv, inv_smul_smul] using! hmap
     obtain ⟨i, d, hd⟩ := S8Sylow128OvergroupCoverage.complete _ hlarge
     refine ⟨i, d * c⁻¹, ?_⟩
     rw [map_mul, mul_smul, hd]

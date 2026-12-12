@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryCenter
-import SymmetricSubgroupAsymptotics.CFSGSymplecticRootIntertwining
-import SymmetricSubgroupAsymptotics.CFSGInvariantSubmoduleAction
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryCenter
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticRootIntertwining
+public import SymmetricSubgroupAsymptotics.CFSGInvariantSubmoduleAction
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+@[expose] public section
 
 /-! The literal elementary root group acts on the SAME actual integral
 Serre image. Its actual action kernel equals its actual centre, giving
@@ -39,7 +43,7 @@ theorem elementaryRootGroup_le_imageStabilizer (K : Type) [Field K] (r : ℕ) :
         ((rootTransvection K r neg i t)⁻¹) y ∈ (symplecticBaseChange K r).range := by
       rw [rootTransvection_inv]
       exact rootTransvection_preserves_image K r neg i (-t) y hy
-    simpa only [map_inv] using hh
+    simpa only [map_inv, LinearEquiv.coe_inv] using hh
 
 def elementaryToImageStabilizer (K : Type) [Field K] (r : ℕ) :
     elementaryRootGroup K r →* stabilizer (symplecticBaseChange K r).range where

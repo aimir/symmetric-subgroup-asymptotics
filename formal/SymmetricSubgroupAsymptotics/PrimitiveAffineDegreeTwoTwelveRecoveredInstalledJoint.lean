@@ -10,6 +10,7 @@ its own proved capacities. Its residual assembler requests only actions
 outside the union with the previously installed catalogue. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -87,7 +88,7 @@ noncomputable def previous (D : RemainingData) :
     by_cases hadd : j ∈ additionalIndices
     · exact additionalPackage j hadd
     · exact D.row j (by simpa only [installedIndices, Finset.mem_union,
-        not_or] using And.intro hold hadd) hbranch
+        not_or] using! And.intro hold hadd) hbranch
 
 noncomputable def resolution (D : RemainingData)
     (hZmud : ZmudFaithfulCharacterTupleInput) (lit : PreE7CharacterLiterature) :

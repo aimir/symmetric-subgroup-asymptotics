@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationShiftedTorusAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSecondEndpoint
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationScalarFilter
-import SymmetricSubgroupAsymptotics.CFSGRootSubgroupExtraction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationShiftedTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSecondEndpoint
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationScalarFilter
+public import SymmetricSubgroupAsymptotics.CFSGRootSubgroupExtraction
+
+@[expose] public section
 
 /-! Actual one-root extraction after the second endpoint. The star
 torus is constructed from the two recovered lines; its inverse primitive
 scalar action recovers every shifted short-root parameter, hence W and
 the original short-root line. All subgroup memberships remain literal. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSecondExtraction
@@ -52,9 +57,9 @@ theorem star_data_extract_short (s : ℕ) (hcard : 3 ≤ Nat.card K)
     exact hWA
   have hgInv : ∀ u : Kˣ, u ∈ Subgroup.zpowers g⁻¹ := by
     intro u
-    simpa only [Subgroup.zpowers_inv] using hg u
+    simpa only [Subgroup.zpowers_inv] using! hg u
   have hgi : (g : K)⁻¹ ≠ 1 := by
-    simpa only [Units.val_inv_eq_inv_val] using primitive_ne_one hcard g⁻¹ hgInv
+    simpa only [Units.val_inv_eq_inv_val] using! primitive_ne_one hcard g⁻¹ hgInv
   have hm : (1 - (g : K)) * (1 - (g : K)⁻¹) ≠ 0 :=
     mul_ne_zero (sub_ne_zero.mpr (Ne.symm (primitive_ne_one hcard g hg)))
       (sub_ne_zero.mpr (Ne.symm hgi))
@@ -62,10 +67,10 @@ theorem star_data_extract_short (s : ℕ) (hcard : 3 ≤ Nat.card K)
     (starTorus K s g).val (coxeterWeyl K (s + 3)).val (g : K)⁻¹ (g : K)
     hScale hScale' hComm H hT hy
   have hR := all_parameters_of_primitive_scaling R hZero hAdd H (starTorus K s g).val hT
-    g⁻¹ hgInv (by simpa only [Units.val_inv_eq_inv_val] using hScale) _ hm hM
+    g⁻¹ hgInv (by simpa only [Units.val_inv_eq_inv_val] using! hScale) _ hm hM
   have hW : (coxeterWeyl K (s + 3)).val ∈ H := by
     have hh := H.mul_mem (H.inv_mem (hR 1)) hy
-    simpa only [inv_mul_cancel_left] using hh
+    simpa only [inv_mul_cancel_left] using! hh
   refine ⟨?_, hW⟩
   intro a
   have hh := H.mul_mem (H.mul_mem (H.inv_mem hW) (hR a)) hW

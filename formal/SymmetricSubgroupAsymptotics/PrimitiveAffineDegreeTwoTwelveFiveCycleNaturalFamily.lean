@@ -11,6 +11,7 @@ vectors. Row180 has the displayed two-orbit cover at its stored cap two.
 Every theorem keeps the original literal top and its original points. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

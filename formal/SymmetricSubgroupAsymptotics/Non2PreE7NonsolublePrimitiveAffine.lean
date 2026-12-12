@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7SemisimpleTemplate
-import SymmetricSubgroupAsymptotics.TrivialQuotientComparator
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7SemisimpleTemplate
+public import SymmetricSubgroupAsymptotics.TrivialQuotientComparator
+
+@[expose] public section
 
 /-!
 # The bounded nonsoluble primitive-affine family
@@ -13,6 +17,7 @@ exceptional degrees has one of these certificates.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -100,6 +105,7 @@ noncomputable def certificate :
     have hsingle :
         (Nat.card (GroupEpimorphism J (U ⧸ N.1)) : ℝ) ≤
           completeQuotientWeight (R := U) J := by
+      letI : Fintype (Subgroup U) := Fintype.ofFinite _
       unfold completeQuotientWeight completeQuotientCount
       rw [Nat.cast_sum]
       exact Finset.single_le_sum

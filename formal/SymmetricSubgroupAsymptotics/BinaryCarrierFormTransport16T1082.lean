@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierCommutatorWords16T1082
-import SymmetricSubgroupAsymptotics.BinaryCarrierCommutatorForms16T1082
-import SymmetricSubgroupAsymptotics.BinaryCarrierDerived16T1082
-import SymmetricSubgroupAsymptotics.PrimeDerivedEvaluationPairing
-import SymmetricSubgroupAsymptotics.PrimeAbelianizationGeneratorCoordinates
-import Mathlib.Algebra.Module.Submodule.Equiv
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierCommutatorWords16T1082
+public import SymmetricSubgroupAsymptotics.BinaryCarrierCommutatorForms16T1082
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDerived16T1082
+public import SymmetricSubgroupAsymptotics.PrimeDerivedEvaluationPairing
+public import SymmetricSubgroupAsymptotics.PrimeAbelianizationGeneratorCoordinates
+public import Mathlib.Algebra.Module.Submodule.Equiv
+
+@[expose] public section
 
 /-! The numerical commutator forms on six coordinates are the forms of
 the same original 16T1082 group. Original generation first makes the
@@ -11,6 +15,7 @@ coordinate map onto. The actual common-radical certificate then makes it
 injective. Thus neither a basis nor an ambient order is assumed when the
 single-form and independent-pair radical bounds are transported. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -22,8 +27,8 @@ abbrev Characters := BinaryCarrierDerivedCharacters16T1082.Characters
 abbrev Input := BinaryCarrierCommutatorForms16T1082.Input
 abbrev V := PrimeAbelianization 2 Original
 
-private abbrev g := closureGenerators BinaryActionData16.node1082Generators
-private abbrev kernelIdentity := BinaryCarrierDerived16T1082.evaluationKernel_eq_commutator
+abbrev g := closureGenerators BinaryActionData16.node1082Generators
+abbrev kernelIdentity := BinaryCarrierDerived16T1082.evaluationKernel_eq_commutator
 
 /-- Coordinates are sent to evaluations of the literal six original generators. -/
 def generatorMap : Input →ₗ[ZMod 2] V :=

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.C1ActualGraphs
-import SymmetricSubgroupAsymptotics.FusionOrbitPointing
-import Mathlib.GroupTheory.IndexNormal
+module
+
+public import SymmetricSubgroupAsymptotics.C1ActualGraphs
+public import SymmetricSubgroupAsymptotics.FusionOrbitPointing
+public import Mathlib.GroupTheory.IndexNormal
+
+@[expose] public section
 
 /-! # First c=1 original-action application
 A literal regular C3 action has its original normalizer of order six.
@@ -9,6 +13,7 @@ Naturality refers to the actual accepted family under coordinate relabelling;
 it does not assume any numerical capacity bound.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 namespace SymmetricSubgroupAsymptotics
@@ -109,6 +114,9 @@ theorem ternaryPhysical_original_weight [Fintype Z]
             P (ternaryActualGraph ⟨K,χ⟩)) : ℝ) := by
   have h := fusionOrbitFamily_card_le ternaryRegularAction (TernaryPhysicalPredicate P) hP
   rw [ternaryRegularAction_normalizer_card,ternaryPhysicalLocal_card P] at h
+  have hf : Fintype.ofFinite (Subgroup (Equiv.Perm Z)) =
+      (inferInstance : Fintype (Subgroup (Equiv.Perm Z))) := Subsingleton.elim _ _
+  rw [hf] at h
   simpa only [TernaryCyclic,Fintype.card_multiplicative,ZMod.card, Nat.cast_sum,Nat.cast_ofNat,
     mul_comm (↑(Fintype.card Z).factorial : ℝ) (6:ℝ)] using h
 

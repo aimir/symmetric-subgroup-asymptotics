@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.PermutationBinaryHead
 intersection head six and actual index-two image head three, together
 with exact head additivity and the original mixed-radical obstruction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical commutatorElement
@@ -39,7 +42,7 @@ theorem elementary_proper_normal_nine_saturation
     have ht := MarkedC4.ActualExcessOneQuotientRank.normalGen_top_le_genRank U
     omega
   have hTopCard : Nat.card F.top.range = 16 := by
-    simpa only [Nat.card_fin] using ElementaryBinaryTransitiveNormalRank.card_eq_degree hel (0 : Fin 16)
+    simpa only [Nat.card_fin] using! ElementaryBinaryTransitiveNormalRank.card_eq_degree hel (0 : Fin 16)
   have hcard := (N.map f).card_mul_index
   rw [hTopCard] at hcard
   have hindexge : 2 ≤ (N.map f).index := (N.map f).one_lt_index_of_ne_top hDproper

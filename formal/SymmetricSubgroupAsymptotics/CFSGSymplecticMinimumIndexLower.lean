@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticShortRootConjugacy
-import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
-import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveRealization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticShortRootConjugacy
+public import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveRealization
+
+@[expose] public section
 
 /-! A classification-free lower bound on the literal least proper
 index of every actual simple C model. The short-root group has order
 q and one nonidentity ambient conjugacy class, hence every proper
 coset action has degree at least q. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
 
@@ -43,6 +48,6 @@ theorem typeC_order_le_leastProperIndex (r : ℕ) (hr : 2 ≤ r) (q : CFSG.Prime
     e.symm.isSimpleGroup
   obtain ⟨H, hH, hi⟩ := (leastProperIndex_of_mulEquiv e ell hell).1
   have hh := projective_field_card_le_proper_index q.Field (s + 1) (by omega) H hH
-  simpa only [q.card_field, hi] using hh
+  simpa only [q.card_field, hi] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGReduction

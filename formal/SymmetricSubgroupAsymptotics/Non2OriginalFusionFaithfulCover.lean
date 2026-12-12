@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryPairResidualTop
-import SymmetricSubgroupAsymptotics.Non2OriginalFusionPayloadSelection
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairResidualTop
+public import SymmetricSubgroupAsymptotics.Non2OriginalFusionPayloadSelection
+
+@[expose] public section
 
 /-!
 # Nonbinary fusion certificates through a faithful cover
@@ -147,9 +151,8 @@ def of_surjective_cover
         OriginalCentralCutFusion.capacity M cut := by
     unfold OriginalCentralCutFusion.capacity
       OriginalCentralCutExtension.quotientModule
-    simpa only [cut] using
-      (representationSchurCapacity_comp σ hσ
-        (centralQuotientRepresentation M.ρ cut.1 cut.2))
+    exact representationSchurCapacity_comp σ hσ
+      (centralQuotientRepresentation M.ρ cut.1 cut.2)
   refine {
     fixed_budget := ?_
     cut := cut

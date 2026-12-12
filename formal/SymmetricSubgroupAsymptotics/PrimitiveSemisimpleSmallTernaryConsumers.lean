@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.SimpleSocleQuotientOrderBudget
 wreath embedding and ordinary simple-index bounds. No small simple-group
 or primitive-group row classification is needed for these weight bounds. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure

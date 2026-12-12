@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSingleDegreeSpan
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixGroupFirstLayer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSingleDegreeSpan
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixGroupFirstLayer
+
+@[expose] public section
 
 /-! A literal degree projection commutes with multiplication by a
 block-preserving matrix. Conjugation therefore acts linearly on the
 first layer, with no logarithm or exponential argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGradedMatrixBlockProjection

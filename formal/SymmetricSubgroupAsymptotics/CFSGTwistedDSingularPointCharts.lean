@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedQuadraticSpace
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorParametrization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedQuadraticSpace
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorParametrization
+
+@[expose] public section
 
 /-! A literal affine chart of normalized singular points in every
 actual defining-fixed space, including the elliptic rank-two base.
 The chart contains q^(2(n+1)) distinct points in natural rank n+2.
 No orthogonal order or singular-point census is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDSingularPointCharts
@@ -14,7 +19,7 @@ open CFSGTwistedDFixedVectorParametrization CFSGTwistedDFixedVectorCardinality
 open CFSGTwistedDFixedPoleCharts CFSGTwistedA2FixedField CFSGSerreOrdinaryTwists
 open CFSGOrthogonalDIndexBundledQuadratic CFSGOrthogonalDIndexQuadraticForm
 
-private def normValue (q : CFSG.PrimePower) (a : q.Extension 2) : fixedField q :=
+def normValue (q : CFSG.PrimePower) (a : q.Extension 2) : fixedField q :=
   ⟨a * definingFieldAutomorphism q 2 a, by
     change definingFieldAutomorphism q 2 (a * definingFieldAutomorphism q 2 a) =
       a * definingFieldAutomorphism q 2 a
@@ -60,7 +65,7 @@ theorem chart_singular (n : ℕ) (q : CFSG.PrimePower) (a : Parameters n q) :
 theorem chart_nonzero (n : ℕ) (q : CFSG.PrimePower) (a : Parameters n q) : chart n q a ≠ 0 := by
   intro he
   have hx := congrArg (fun v : fixedSpace n q => v.val (Sum.inr 0)) he
-  dsimp only at hx
+  dsimp -failIfUnchanged only at hx
   rw [chart_normalized] at hx
   exact one_ne_zero hx
 
@@ -84,7 +89,7 @@ theorem chart_span_injective (n : ℕ) (q : CFSG.PrimePower) :
     Function.Injective (fun a : Parameters n q =>
       Submodule.span (fixedField q) {chart n q a}) := by
   intro a b he
-  dsimp only at he
+  dsimp -failIfUnchanged only at he
   have hm : chart n q a ∈ Submodule.span (fixedField q) {chart n q b} := by
     rw [← he]
     exact Submodule.subset_span (Set.mem_singleton _)

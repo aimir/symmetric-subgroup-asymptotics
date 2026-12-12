@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualWholeWordPackets
 menu. The retained source is its actual residual projection, with the SAME
 mark group. The isolated-free fibre is an actual epi family of that source. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualNormalizedWordPeel
@@ -34,9 +35,9 @@ def fibre (J : Family F M) :
     apply Prod.ext
     · funext i
       refine Fin.cases ?_ (fun j => ?_) i
-      · simpa only [Pi.mulSingle_eq_same] using hfirst
+      · simpa only [Pi.mulSingle_eq_same] using! hfirst
       · have hj := congrFun htail j
-        simpa [Pi.mulSingle] using hj
+        simpa [Pi.mulSingle] using! hj
     · exact hmark
   exact J.property 0 g (hzsingle ▸ hz)
 

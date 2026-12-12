@@ -6,6 +6,7 @@ import Mathlib.Tactic.Ring
 normalized odd-B vector at every norm. The paired negative entry retains
 half the actual quadratic norm, with the original factor two explicit. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -46,7 +47,7 @@ theorem clear_negative_retaining_norm (h2 : (2 : K) ≠ 0) (s : ℕ)
   funext x
   rcases x with (i | i) | ⟨⟩
   · simpa [Matrix.fromBlocks_mulVec, pos, Function.comp_def, positivePart,
-      normRepresentative] using congrFun hp i
+      normRepresentative] using! congrFun hp i
   · simp only [Matrix.fromBlocks_mulVec, Matrix.zero_mulVec, Matrix.one_mulVec,
       zero_add, add_zero, Sum.elim_inl, Sum.elim_inr]
     change (alternating (clearNegativeParameters K s z) *ᵥ positivePart K (s + 1) v) i +
@@ -55,7 +56,7 @@ theorem clear_negative_retaining_norm (h2 : (2 : K) ≠ 0) (s : ℕ)
     change -(y i - (Pi.single 0 (y 0) : Fin (s + 1) → K) i) + y i = _
     ring
   · simpa [Matrix.fromBlocks_mulVec, middle, Function.comp_def,
-      normRepresentative] using hm
+      normRepresentative] using! hm
 
 theorem exists_normalize_positive (h2 : (2 : K) ≠ 0) (s : ℕ)
     (v : Index (s + 1) → K) (hp : positivePart K (s + 1) v = Pi.single 0 1) :

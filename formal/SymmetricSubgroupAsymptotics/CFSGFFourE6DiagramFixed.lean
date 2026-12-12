@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6RootSubgroups
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPositiveTwist
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalWeyl
-import SymmetricSubgroupAsymptotics.CFSGCentralTwistedCommutatorLift
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6RootSubgroups
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPositiveTwist
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalWeyl
+public import SymmetricSubgroupAsymptotics.CFSGCentralTwistedCommutatorLift
+
+@[expose] public section
 
 /-! The actual folded F4 matrices are fixed by the literal E6 diagram
 involution with coefficient automorphism IDENTITY. Both signed simple

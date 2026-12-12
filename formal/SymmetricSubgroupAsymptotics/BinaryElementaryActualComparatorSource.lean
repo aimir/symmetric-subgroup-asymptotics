@@ -116,7 +116,7 @@ def data : PreE7DegreeTwoPairSummedSource w U where
       intro J _
       unfold fusionCompleteSourceSum completeQuotientWeight completeQuotientCount
       rw [Nat.cast_sum]
-      exact Finset.sum_le_sum (fun N _ =>
+      convert Finset.sum_le_sum (s := Finset.univ) (fun N _ =>
         fusionSurvivingEpiCount_le_groupEpimorphism_card (preE7NonPairAction w U) P N J)
     exact hphysical.trans ((envelope pi hpi A E hu m t hG hB).summed b)
 

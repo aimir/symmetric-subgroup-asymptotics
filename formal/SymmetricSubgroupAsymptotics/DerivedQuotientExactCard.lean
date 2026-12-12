@@ -5,6 +5,9 @@ import Mathlib.GroupTheory.Index
 /-! Exact derived-quotient order with the SAME original denominator.
 This pays retained axis intersections rather than a separate worst case. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 variable {G : Type*} [Group G] [Finite G]

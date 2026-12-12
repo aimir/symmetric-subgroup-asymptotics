@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PrimitiveBlockFibre
-import SymmetricSubgroupAsymptotics.ImprimitiveChiefHead
-import SymmetricSubgroupAsymptotics.RelativeAmbientTransport
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveBlockFibre
+public import SymmetricSubgroupAsymptotics.ImprimitiveChiefHead
+public import SymmetricSubgroupAsymptotics.RelativeAmbientTransport
+
+@[expose] public section
 
 /-! An actual minimal block choice for an original transitive action.
 The quotient map, local primitive image, exact degree product and original
@@ -8,6 +12,7 @@ normal top image are derived from a cover of the point stabilizer. The
 final natural-number recurrence is ready for degree induction, with no
 primitive numerical bound or finite classification included as evidence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

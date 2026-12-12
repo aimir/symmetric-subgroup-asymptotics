@@ -5,6 +5,7 @@ The construction uses the displayed block generators and conjugation
 identities, without enumerating either permutation group. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -175,7 +176,7 @@ theorem modelPermutation_range_le (full : Bool) (H : Subgroup (Equiv.Perm (Fin 1
         ((x : Coordinates) 5).val ∈ H := by
       cases full
       · have hx : (x : Coordinates) 5 = 0 := x.property rfl
-        simpa only [hx, ZMod.val_zero, pow_zero] using H.one_mem
+        simpa only [hx, ZMod.val_zero, pow_zero] using! H.one_mem
       · exact H.pow_mem (hF rfl) _
     exact H.mul_mem (H.mul_mem (H.mul_mem (H.mul_mem (H.mul_mem
       (H.pow_mem (hB 0) _) (H.pow_mem (hB 1) _)) (H.pow_mem (hB 2) _))

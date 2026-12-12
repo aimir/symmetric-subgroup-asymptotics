@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryCenterCoordinates
-import SymmetricSubgroupAsymptotics.CFSGSymplecticMixedRootWeights
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBorelFirstColumns
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryCenterCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticMixedRootWeights
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBorelFirstColumns
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! The actual C-Borel acts on the two literal characteristic-two
 centre coordinates by the distinct weights λ0² and λ0*λ1. No diagonal
 or Borel decomposition premise is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent

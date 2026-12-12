@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.PermutationBinaryTwoOrbitSplit
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationBinaryTwoOrbitSplit
+
+@[expose] public section
 
 /-! The exact lower denominator in the two-block residual.
 
@@ -10,6 +14,7 @@ that a correlated module splits, that a group extension splits, or that
 the lower kernel equals a larger original normal subgroup.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite
@@ -47,7 +52,7 @@ theorem coinvariantsKer_le_invariants_of_finrank_one (hG : IsPGroup 2 G)
     intro he
     have hm : v∈S.toRepresentation.invariants := hfixed
     rw [he] at hm
-    exact hv (by simpa only [Submodule.mem_bot] using hm)
+    exact hv (by simpa only [Submodule.mem_bot] using! hm)
   have hlo := Submodule.one_le_finrank_iff.mpr hne
   have hhi := Submodule.finrank_le S.toRepresentation.invariants
   have ht : S.toRepresentation.invariants=⊤ := by
@@ -80,9 +85,9 @@ private theorem head_le_four :
   let x₁ : o₁.orbit := ⟨o₁.nonempty_orbit.choose,o₁.nonempty_orbit.choose_spec⟩
   let x₂ : o₂.orbit := ⟨o₂.nonempty_orbit.choose,o₂.nonempty_orbit.choose_spec⟩
   have hb₁ := twoGroup_permutationSubrepresentationHead_le_width hG 2
-    (by simpa using hcard₁) x₁ (firstKernelImage M o₁ o₂)
+    (by simpa using! hcard₁) x₁ (firstKernelImage M o₁ o₂)
   have hb₂ := twoGroup_permutationSubrepresentationHead_le_width hG 2
-    (by simpa using hcard₂) x₂ (secondImage M o₂)
+    (by simpa using! hcard₂) x₂ (secondImage M o₂)
   have hs := head_finrank_le_two_coordinates
     (permutationSubrepresentationOrbitRestriction M o₁)
     (permutationSubrepresentationOrbitRestriction M o₂) (jointInjective M o₁ o₂ hcover)
@@ -104,9 +109,9 @@ private theorem second_coinvariants_fixed
   let x₁ : o₁.orbit := ⟨o₁.nonempty_orbit.choose,o₁.nonempty_orbit.choose_spec⟩
   let x₂ : o₂.orbit := ⟨o₂.nonempty_orbit.choose,o₂.nonempty_orbit.choose_spec⟩
   have hb₁ := twoGroup_permutationSubrepresentationHead_le_width hG 2
-    (by simpa using hcard₁) x₁ (firstKernelImage M o₁ o₂)
+    (by simpa using! hcard₁) x₁ (firstKernelImage M o₁ o₂)
   have hb₂ := twoGroup_permutationSubrepresentationHead_le_width hG 2
-    (by simpa using hcard₂) x₂ (secondImage M o₂)
+    (by simpa using! hcard₂) x₂ (secondImage M o₂)
   have hs := head_finrank_le_two_coordinates
     (permutationSubrepresentationOrbitRestriction M o₁)
     (permutationSubrepresentationOrbitRestriction M o₂) (jointInjective M o₁ o₂ hcover)

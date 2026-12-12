@@ -1,11 +1,16 @@
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! The full-SL-middle skew cell pays the squared ALL-natural-points
 index in odd B rank at least three, once the actual centre is trivial.
 In particular q=3,r=3 is retained rather than paid by a false factor four. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexNumerics
 
 theorem field_square_lt_units_four (q : ℕ) (hq : 3 ≤ q) : q ^ 2 < (q - 1) ^ 4 := by
@@ -14,7 +19,7 @@ theorem field_square_lt_units_four (q : ℕ) (hq : 3 ≤ q) : q ^ 2 < (q - 1) ^ 
     Nat.mul_le_mul_right _ (by omega : 2 ≤ q - 1)
   have hbase : q < (q - 1) ^ 2 := by nlinarith
   have h := Nat.pow_lt_pow_left hbase (by decide : 2 ≠ 0)
-  simpa only [← pow_mul] using h
+  simpa only [← pow_mul] using! h
 
 theorem index_square_lt_of_cell_lower (q r ell G : ℕ) (hq : 3 ≤ q) (hr : 3 ≤ r)
     (hindex : ell * (q - 1) ≤ q ^ (2 * r + 1) - 1)
@@ -45,6 +50,6 @@ theorem index_square_lt_of_cell_lower (q r ell G : ℕ) (hq : 3 ≤ q) (hr : 3 �
         omega
       _ ≤ _ := Nat.mul_le_mul_right _ hcell
   apply Nat.lt_of_mul_lt_mul_right
-  simpa only [mul_pow] using (hupper.trans_lt hstrict).trans_le hlower
+  simpa only [mul_pow] using! (hupper.trans_lt hstrict).trans_le hlower
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexNumerics

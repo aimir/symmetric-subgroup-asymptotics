@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGHermitianSpecialIsometryCardinality
 The witnesses scale one orthonormal basis vector. Exact kernel/image
 counting therefore supplies the norm-one factor in the correct direction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteHermitianSpecialDeterminantSaving

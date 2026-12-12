@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.FiniteSymmetricChainRankCount
-import SymmetricSubgroupAsymptotics.FiniteSymmetricChainPairProduct
-import SymmetricSubgroupAsymptotics.BinaryGridRankCount
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteSymmetricChainRankCount
+public import SymmetricSubgroupAsymptotics.FiniteSymmetricChainPairProduct
+public import SymmetricSubgroupAsymptotics.BinaryGridRankCount
+
+@[expose] public section
 
 /-! Replacing an actual uniform-chain factor by a Boolean grid increases
 normalized middle mass.  Both sides count original product points. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.FiniteSymmetricChains
@@ -62,7 +67,7 @@ theorem middle_card_chain_le_binary (m : ℕ) :
     rw [he] at h
     exact h
   let EB : FiniteSymmetricChains (PrimeCosetGrid 2 m) (primeGridRank 2 m) m := by
-    simpa only [Nat.reduceSub,mul_one] using primeGridSymmetricChains 2 m (by decide)
+    simpa only [Nat.reduceSub,mul_one] using! primeGridSymmetricChains 2 m (by decide)
   let DB := D.pairProduct EB
   letI : Fintype DA.Colour := Fintype.ofFinite _
   letI : Fintype DB.Colour := Fintype.ofFinite _

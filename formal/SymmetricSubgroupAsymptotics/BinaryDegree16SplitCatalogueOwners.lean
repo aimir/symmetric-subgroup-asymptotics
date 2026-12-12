@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.BinaryDegree16CanonicalSplitModels
-import SymmetricSubgroupAsymptotics.BinarySelectedCatalogueModel16T1332
-import SymmetricSubgroupAsymptotics.BinarySelectedPairDirectOwners16
-import SymmetricSubgroupAsymptotics.BinaryExceptional16PhysicalProfile
-import SymmetricSubgroupAsymptotics.BinaryLiteral16T1332PhysicalProfile
-import SymmetricSubgroupAsymptotics.BinaryCarrierMasterEnvelopeCoverage16
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryDegree16CanonicalSplitModels
+public import SymmetricSubgroupAsymptotics.BinarySelectedCatalogueModel16T1332
+public import SymmetricSubgroupAsymptotics.BinarySelectedPairDirectOwners16
+public import SymmetricSubgroupAsymptotics.BinaryExceptional16PhysicalProfile
+public import SymmetricSubgroupAsymptotics.BinaryLiteral16T1332PhysicalProfile
+public import SymmetricSubgroupAsymptotics.BinaryCarrierMasterEnvelopeCoverage16
+
+@[expose] public section
 
 /-!
 # Literal owners for every degree-sixteen split residual
@@ -20,6 +24,7 @@ the finite analytic owners.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 
@@ -118,7 +123,7 @@ theorem residual_catalogue_owner
     have hg' : relabelSubgroup g U=BinaryPairBinding16T1098.Original :=
       compare_relabels e d he hd
     have hg : MulAut.conj g • U=BinaryPairBinding16T1098.Original := by
-      simpa only [relabelSubgroup_eq_conj_smul] using hg'
+      simpa only [relabelSubgroup_eq_conj_smul] using! hg'
     have htarget : IsPGroup 2 BinaryPairBinding16T1098.Original :=
       hU.of_equiv (actionConjugacyEquiv g hg)
     exact .t1098 g hg
@@ -141,7 +146,7 @@ theorem residual_catalogue_owner
     have hg' : relabelSubgroup g U=BinaryPairBinding16T1086.Original :=
       compare_relabels e d he hd
     have hg : MulAut.conj g • U=BinaryPairBinding16T1086.Original := by
-      simpa only [relabelSubgroup_eq_conj_smul] using hg'
+      simpa only [relabelSubgroup_eq_conj_smul] using! hg'
     have htarget : IsPGroup 2 BinaryPairBinding16T1086.Original :=
       hU.of_equiv (actionConjugacyEquiv g hg)
     rcases BinarySelectedPairDirectOwners16.T1086.accepted_entry_or_transport htarget
@@ -166,7 +171,7 @@ theorem residual_catalogue_owner
     have hg' : relabelSubgroup g U=BinarySelectedCatalogue16T1332.Original :=
       compare_relabels e d he hd
     have hg : MulAut.conj g • U=BinarySelectedCatalogue16T1332.Original := by
-      simpa only [relabelSubgroup_eq_conj_smul] using hg'
+      simpa only [relabelSubgroup_eq_conj_smul] using! hg'
     exact .t1332 g hg
       (BinaryCarrierMasterEnvelopeCoverage16T1332.actualRow_effectivelyBoundedBy_envelope
         ⟨actionConjugacyNormal g hg N,

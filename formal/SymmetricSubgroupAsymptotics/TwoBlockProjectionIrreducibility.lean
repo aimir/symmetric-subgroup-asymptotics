@@ -5,6 +5,7 @@ block. Local irreducibility and an actual block swap then imply global
 irreducibility, without an invariant-subgroup classification. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -32,7 +33,7 @@ theorem twoBlock_irreducible_of_projection
   have hfirst (v : V × V) (hv : v ∈ S) : (v.1, 1) ∈ S := by
     have h := S.mul_mem hv (S.inv_mem (hsecond v hv))
     change (v.1 * 1⁻¹, v.2 * v.2⁻¹) ∈ S at h
-    simpa only [inv_one, mul_one, mul_inv_cancel] using h
+    simpa only [inv_one, mul_one, mul_inv_cancel] using! h
   let L : Subgroup V := S.comap (MonoidHom.inl V V)
   have hLinv : ∀ r v, v ∈ L → φ r v ∈ L := by
     intro r v hv
@@ -61,7 +62,7 @@ theorem twoBlock_irreducible_of_projection
     have h' := hSinv swap (v.2, 1) h
     rw [hswap] at h'
     exact h'
-  simpa only [Prod.mk_mul_mk, mul_one, one_mul, Prod.eta] using S.mul_mem hfst hsnd
+  simpa only [Prod.mk_mul_mk, mul_one, one_mul, Prod.eta] using! S.mul_mem hfst hsnd
 
 end SymmetricSubgroupAsymptotics
 

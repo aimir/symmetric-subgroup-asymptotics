@@ -1,5 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTitsSevenOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.CFSGReeFFourWholeOuterMiddleRelation
+module
+
+public import SymmetricSubgroupAsymptotics.ThreeGeneratorSchreierContainment
+public import SymmetricSubgroupAsymptotics.CFSGTitsSevenOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourWholeOuterMiddleRelation
+
+@[expose] public section
 
 /-! Five literal generators of the original derived group and its full
 central quotient.  The whole outer/middle conjugation relation removes
@@ -7,6 +12,7 @@ two redundant Schreier generators.  Equality on these five elements
 determines a homomorphism; equality on the outer root alone is not
 asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -17,7 +23,7 @@ open CFSGReeFFourBinaryDerivedGeneration CFSGReeFFourBinaryOuterSaving
 open CFSGReeFFourMiddleSquareCommutator CFSGReeFFourOriginalPositiveSylow
 open CFSGReeFFourWholeOuterMiddleRelation
 
-private abbrev D := commutator (originalModelFixed 0)
+abbrev D := commutator (originalModelFixed 0)
 
 def derivedGenerators : Fin 5 → D := ![
   ⟨outerInvolution 0, outer_mem_derived 0⟩,
@@ -48,8 +54,8 @@ theorem derivedGenerators_closure :
       calc
         _ = (fourCycle 0 * fiveWord 0 * (fourCycle 0)⁻¹) *
             ((fourCycle 0)^2)⁻¹ := by
-          dsimp only [fiveWord]
-          group
+          exact ThreeGeneratorSchreierContainment.conjugate_square_cancel
+            (fourCycle 0) (middleFixedWeyl 0)
         _ = _ := by rw [fiveWord_conjugate]
     rw [he]
     exact L.mul_mem (L.pow_mem hr 2) (L.inv_mem hs)
@@ -62,20 +68,10 @@ theorem derivedGenerators_closure :
     · exact Subgroup.subset_closure (Or.inl (Or.inr (Or.inl rfl)))
     · exact Subgroup.subset_closure (Or.inl (Or.inr (Or.inr rfl)))
   have hSchreier :
-      DerivedTwoCosetGeneratorContainment.generatedSubgroup S (fourCycle 0) ≤ L := by
-    apply (Subgroup.closure_le _).mpr
-    intro z hz
-    rcases hz with (hz | ⟨s,hz,rfl⟩) | hz
-    · rcases hz with rfl | rfl | rfl
-      · exact hx
-      · exact ho
-      · exact hm
-    · rcases hz with rfl | rfl | rfl
-      · exact hyx
-      · exact hyo
-      · exact hym
-    · have he : z = (fourCycle 0)^2 := hz
-      exact he ▸ hs
+      DerivedTwoCosetGeneratorContainment.generatedSubgroup S (fourCycle 0) ≤ L :=
+    ThreeGeneratorSchreierContainment.three_generator_containment L
+      (outerInvolution 0) (outerFixedWeyl 0) (middleFixedWeyl 0) (fourCycle 0)
+      hx ho hm hyx hyo hym hs
   have hD : D ≤ L :=
     (DerivedTwoCosetGeneratorContainment.commutator_le_generatedSubgroup
       S (fourCycle 0) hgen).trans hSchreier

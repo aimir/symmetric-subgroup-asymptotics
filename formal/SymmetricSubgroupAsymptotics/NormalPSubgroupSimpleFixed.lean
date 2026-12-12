@@ -32,7 +32,7 @@ theorem normal_pSubgroup_simple_representation_fixed
       exact hfixed
     rw [hbot] at hvF
     have hz : rho.asModuleEquiv.symm v = 0 := hvF
-    exact hv (by simpa using congrArg rho.asModuleEquiv hz)
+    exact hv (by simpa using! congrArg rho.asModuleEquiv hz)
   intro g w
   have hw : rho.asModuleEquiv.symm w ∈ F.asSubmodule := by
     rw [htop]

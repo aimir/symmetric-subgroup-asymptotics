@@ -11,6 +11,7 @@ generic conversion to equality of orbit spans.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -33,9 +34,9 @@ theorem binaryOrbitSpan_le_of_mem
       rw [← Module.End.mul_apply, ← map_mul]
       exact Submodule.subset_span ⟨g * h, rfl⟩
   | zero => simp
-  | add x y _ _ hx hy => simpa only [map_add] using
+  | add x y _ _ hx hy => simpa only [map_add] using!
       (binaryOrbitSpan rho v).add_mem hx hy
-  | smul a x _ hx => simpa only [map_smul] using
+  | smul a x _ hx => simpa only [map_smul] using!
       (binaryOrbitSpan rho v).smul_mem a hx
 
 /-- Rebase a cyclic orbit span through a common stable subrepresentation. -/

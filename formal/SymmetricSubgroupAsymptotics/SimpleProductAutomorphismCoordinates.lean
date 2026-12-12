@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.SemisimpleOuterFibre
+module
+
+public import SymmetricSubgroupAsymptotics.SemisimpleOuterFibre
+
+@[expose] public section
 
 /-! Literal coordinate routing of onto maps from a product of copies of
 a finite nonabelian simple group. The source factors, rather than an
 abstract product recognition, are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -34,7 +39,7 @@ theorem surjective_factor (f : (I → T) →* T) (hf : Function.Surjective f) :
     intro t ht
     change t = 1
     have h := hi (Pi.mulSingle i t) ht
-    simpa only [Pi.mulSingle_eq_same] using h
+    simpa only [Pi.mulSingle_eq_same] using! h
   have has : Function.Surjective a := Finite.surjective_of_injective hai
   refine ⟨i, MulEquiv.ofBijective a ⟨hai, has⟩, ?_⟩
   intro x
@@ -96,10 +101,10 @@ theorem automorphism_coordinates (e : MulAut (I → T)) :
       have hi := ha i (Pi.mulSingle j t)
       change e (Pi.mulSingle j t) i =
         a i ((Pi.mulSingle j t : I → T) (r i)) at hi
-      simpa only [Pi.mulSingle_eq_of_ne (hn i), map_one] using hi
+      simpa only [Pi.mulSingle_eq_of_ne (hn i), map_one] using! hi
     have hx : Pi.mulSingle j t = (1 : I → T) :=
       e.injective (he.trans e.map_one.symm)
-    exact ht (by simpa only [Pi.mulSingle_eq_same, Pi.one_apply] using congrFun hx j)
+    exact ht (by simpa only [Pi.mulSingle_eq_same, Pi.one_apply] using! congrFun hx j)
   let q : Equiv.Perm I :=
     (Equiv.ofBijective r ⟨Finite.injective_iff_surjective.mpr hroute, hroute⟩).symm
   exact ⟨q, a, fun x i => ha i x⟩

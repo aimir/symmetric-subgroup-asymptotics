@@ -1,8 +1,13 @@
-import Mathlib.Algebra.Group.Commute.Basic
+module
+
+public import Mathlib.Algebra.Group.Commute.Basic
+
+@[expose] public section
 
 /-! A rank-one Weyl reflection detects noncommutation without a
 characteristic-dependent matrix entry. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGRankOneNoncommutation
 variable {G : Type*} [Group G]

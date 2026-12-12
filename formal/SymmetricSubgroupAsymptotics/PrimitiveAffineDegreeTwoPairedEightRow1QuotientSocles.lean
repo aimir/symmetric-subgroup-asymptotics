@@ -14,6 +14,7 @@ natural-module generator theorem.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 noncomputable section
@@ -150,7 +151,7 @@ private theorem row_carrier_eq_checked : ∀ i : Fin 6,
         ((show (rowState j.1).Normal from inferInstance).conj_mem x hx g)
     · simp
     · intro x y hx hy
-      simpa [mul_assoc] using mul_mem hx hy⟩
+      simpa [mul_assoc] using! mul_mem hx hy⟩
   letI : K.Normal := by
     dsimp [K]
     infer_instance
@@ -227,9 +228,9 @@ noncomputable def rowStateData (i : Fin 6) :
     Subtype.val
     (fun j ↦ (rowRegistry_minimal_iff i j).2 j.property)
     (fun j hj ↦ ⟨⟨j, (rowRegistry_minimal_iff i j).1 hj⟩, rfl⟩)
-    (by simpa only [rowRegistry_state] using row_carrier_eq_checked i)
+    (by simpa only [rowRegistry_state] using! row_carrier_eq_checked i)
     (rowGenerator i)
-    (by simpa only [rowRegistry_state] using row_generated_checked i)
+    (by simpa only [rowRegistry_state] using! row_generated_checked i)
 
 noncomputable def topStateData (i : Fin 6) :
     FiniteRelativeSocleGeneratorData SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.Top (topRegistry.state i) 2 :=

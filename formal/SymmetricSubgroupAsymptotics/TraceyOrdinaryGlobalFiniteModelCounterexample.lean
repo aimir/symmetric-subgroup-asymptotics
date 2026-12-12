@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.TransitiveOrdinaryLieCFSGReduction
-import Mathlib.Data.Nat.Find
+module
+
+public import SymmetricSubgroupAsymptotics.TransitiveOrdinaryLieCFSGReduction
+public import Mathlib.Data.Nat.Find
+
+@[expose] public section
 
 /-! A global ordinary-generator residual without an induction callback.
 Any failed coarse transitive bound has a least-degree ACTUAL transitive
@@ -8,6 +12,7 @@ bound by minimality, and the checked reduction retains literal original
 primitive/block Tits-sporadic data. This disjunction does not assert the
 remaining finite-model bounds or the complete Tracey theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.TraceyOrdinaryGlobalFiniteModelCounterexample

@@ -7,6 +7,7 @@ pinned presentation inherits this bound only through the separately
 proved actual equivalence and its existing simplicity hypothesis. No
 class count, outer order, or model identification is supplied as input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuElevenActualClassCount
@@ -19,7 +20,7 @@ theorem original_representative_cover (g : M11) :
     rw [classOrbit_iUnion_eq_univ]
     trivial
   obtain ⟨i,hi⟩ := Set.mem_iUnion.mp hg
-  exact ⟨i,by simpa only [classOrbit] using ConjAct.mem_orbit_conjAct.mp hi⟩
+  exact ⟨i,by simpa only [classOrbit] using! ConjAct.mem_orbit_conjAct.mp hi⟩
 
 theorem original_class_card_le_ten : Nat.card (ConjClasses M11) ≤ 10 := by
   let f : Fin 10 → ConjClasses M11 := fun i => ConjClasses.mk (representativeM11 i)

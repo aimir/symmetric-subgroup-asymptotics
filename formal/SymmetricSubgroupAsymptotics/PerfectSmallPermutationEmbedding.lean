@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.SimpleLeastIndexCompositionChart
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawChart
-import SymmetricSubgroupAsymptotics.PerfectSubdirect
-import Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
-import Mathlib.Data.Fintype.Perm
+module
+
+public import SymmetricSubgroupAsymptotics.SimpleLeastIndexCompositionChart
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawChart
+public import SymmetricSubgroupAsymptotics.PerfectSubdirect
+public import Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
+public import Mathlib.Data.Fintype.Perm
+
+@[expose] public section
 
 /-! Small faithful permutation embeddings of the actual simple factor.
 The only retained estimate is the ordinary XL simple-index inequality;
 no bounded primitive correspondence is used by these declarations. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics
@@ -36,7 +41,7 @@ theorem simple_card_le_index_factorial
     (H : Subgroup T) (hH : H≠⊤) : Nat.card T≤H.index.factorial := by
   have h := Nat.card_le_card_of_injective _
     (PrimitiveSocleRawStructure.simple_cosetAction_injective H hH)
-  simpa only [Nat.card_perm,←H.index_eq_card] using h
+  simpa only [Nat.card_perm,←H.index_eq_card] using! h
 
 /-- The ordinary simple-index inequality excludes order30 by giving a
 faithful five-point action; perfectness then gives an impossible index-two

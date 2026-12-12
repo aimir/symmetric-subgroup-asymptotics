@@ -1,5 +1,6 @@
 import SymmetricSubgroupAsymptotics.Row246OriginalAffineEmbedding
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Row246OriginalAffineGeneratorCoordinates
 open Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer
@@ -40,7 +41,7 @@ theorem sign_generator (a i : Fin 4) :
   have hp : (frame.wreathEmbedding (closureGenerators row246Generators a)).left i =
       Equiv.ofBijective (fun q : Fin 3 =>
         (points.symm (row246Generators a (points ((tops a)⁻¹ i,q)))).2)
-        (by simpa only [← local_apply] using
+        (by simpa only [← local_apply] using!
           ((frame.wreathEmbedding (closureGenerators row246Generators a)).left i).bijective) := by
     apply Equiv.ext
     intro q

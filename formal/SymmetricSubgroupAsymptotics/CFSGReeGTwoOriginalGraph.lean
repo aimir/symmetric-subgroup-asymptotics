@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalAutomorphism
-import SymmetricSubgroupAsymptotics.CFSGSerreModelHomGraph
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalAutomorphism
+public import SymmetricSubgroupAsymptotics.CFSGSerreModelHomGraph
+
+@[expose] public section
 
 /-! Functionality of the literal ORIGINAL ReeG2 twist graph, and the exact
 fixed-subgroup test on the SAME original Model. All prescribed root images

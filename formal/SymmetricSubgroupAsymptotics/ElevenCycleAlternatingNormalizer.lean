@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.ElevenCycleOddInverter
 an odd permutation. The proof counts the actual conjugation homomorphism
 and transports one explicitly checked odd inverter. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Equiv
 open scoped Classical
@@ -19,7 +20,7 @@ theorem elevenCycle_normalizer_card_le
   have hc : Nat.card (Subgroup.centralizer (Subgroup.zpowers g : Set (Perm (Fin 12))))=11 := by
     rw [Subgroup.zpowers_eq_closure,Subgroup.centralizer_closure,
       ElevenCycleOddInverter.centralizer_card g hg]
-  simpa only [hc] using h
+  simpa only [hc] using! h
 
 /-- The odd witness really belongs to the actual cyclic normalizer. -/
 theorem elevenCycle_normalizer_has_odd

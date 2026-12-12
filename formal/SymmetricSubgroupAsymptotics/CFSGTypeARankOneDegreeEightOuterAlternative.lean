@@ -5,6 +5,7 @@ ORDER is at most three, except for the literal order360 model where its
 order is at most four. No model identification or action catalogue is
 used: field-size/index bounds retain the actual rank-one source. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeARankOneDegreeEightOuterAlternative
 open PrimitiveSocleRawStructure
@@ -24,7 +25,7 @@ theorem outer_le_three_or_order_three_sixty (q : CFSG.PrimePower)
       by_contra h
       have hb := Nat.pow_le_pow_right (by decide : 0 < 2) (by omega : 4 ≤ q.exponent)
       have hq : q.order = 2^q.exponent := by simp only [CFSG.PrimePower.order,hp]
-      have h16 : 16 ≤ q.order := by simpa only [hq] using hb
+      have h16 : 16 ≤ q.order := by simpa only [hq] using! hb
       omega
     exact Or.inl ((CFSGPSLTwoEvenOuterBound.typeA_rank_one_outer_card q hp).trans he)
   · have hi := CFSGPSLTwoGeometry.field_card_le_twice_leastProperIndex
@@ -46,7 +47,7 @@ theorem outer_le_three_or_order_three_sixty (q : CFSG.PrimePower)
         by_contra h
         have hb := Nat.pow_le_pow_left (by omega : 5 ≤ q.prime) 2
         have hqpow : q.order = q.prime^2 := by simp only [CFSG.PrimePower.order,he2]
-        have h25 : 25 ≤ q.order := by simpa only [hqpow] using hb
+        have h25 : 25 ≤ q.order := by simpa only [hqpow] using! hb
         omega
       have hp_eq : q.prime = 3 := by
         have hcases : q.prime = 3 ∨ q.prime = 4 := by omega

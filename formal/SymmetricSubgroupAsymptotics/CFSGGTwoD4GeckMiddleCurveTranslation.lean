@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleCubicCurveWords
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortOrbitCommutator
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckLongRootFamilyCover
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHighestRootCentral
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleCubicCurveWords
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortOrbitCommutator
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckLongRootFamilyCover
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHighestRootCentral
+
+@[expose] public section
 
 /-! Actual short-root conjugation translates the middle cubic words and
 fixes their genuine highest-root commutator parameter. These are word
 identities in the original D4 realization, valid in every characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

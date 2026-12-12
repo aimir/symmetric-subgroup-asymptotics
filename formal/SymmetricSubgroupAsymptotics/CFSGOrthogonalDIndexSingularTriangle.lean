@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexAlternatingRank
-import Mathlib.LinearAlgebra.QuadraticForm.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexAlternatingRank
+public import Mathlib.LinearAlgebra.QuadraticForm.Basic
+
+@[expose] public section
 
 /-! The alternating form of three totally singular subspaces is built
 on their actual sum-kernel. Its even rank will give intersection parity

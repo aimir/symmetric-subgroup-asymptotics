@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Group.Subgroup.Ker
-import Mathlib.GroupTheory.GroupAction.ConjAct
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Ker
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+
+@[expose] public section
 
 /-! Restrict and push forward actual subgroup-conjugation identities
 along the SAME group maps. No injectivity of a quotient map is needed

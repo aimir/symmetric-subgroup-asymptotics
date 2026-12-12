@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleClassicalClassEquationCapacity
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleClassicalClassEquationCapacity
+
+@[expose] public section
 
 /-! Small arithmetic applications of the shared class-equation test.
 Prime field orders force extension degree one from the literal
 prime-power equation; the displayed integer inequalities are checked by
 the kernel. This is not a subgroup or action census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.ClassicalClassEquationCapacity
 
 theorem exponent_eq_one_of_prime_order (q : CFSG.PrimePower)

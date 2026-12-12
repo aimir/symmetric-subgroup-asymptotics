@@ -1,10 +1,14 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7ComparatorAbelianTowerMenu
-import SymmetricSubgroupAsymptotics.Non2PreE7SemisimpleMenu
-import SymmetricSubgroupAsymptotics.Non2PreE7RefinedCapacityMenu
-import SymmetricSubgroupAsymptotics.Non2PreE7CharacterCertificateMenu
-import SymmetricSubgroupAsymptotics.Non2PreE7CompleteSourceComparator
-import SymmetricSubgroupAsymptotics.Non2PreE7SemisimpleCompleteSourceInstances
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7ComparatorAbelianTowerMenu
+public import SymmetricSubgroupAsymptotics.Non2PreE7SemisimpleMenu
+public import SymmetricSubgroupAsymptotics.Non2PreE7RefinedCapacityMenu
+public import SymmetricSubgroupAsymptotics.Non2PreE7CharacterCertificateMenu
+public import SymmetricSubgroupAsymptotics.Non2PreE7CompleteSourceComparator
+public import SymmetricSubgroupAsymptotics.Non2PreE7SemisimpleCompleteSourceInstances
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveNumerics
+
+@[expose] public section
 
 /-!
 # Unified numerical instances for the four ordinary templates
@@ -18,6 +22,7 @@ rank-tail lanes.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

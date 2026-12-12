@@ -6,6 +6,9 @@ All nontrivial cycles have length two, so the action on its cycles is
 onto the full symmetric group. If at most one point is fixed, the kernel
 is a two-group. These facts use Mathlib's actual centralizer maps. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

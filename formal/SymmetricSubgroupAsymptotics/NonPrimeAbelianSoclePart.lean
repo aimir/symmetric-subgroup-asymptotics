@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.MinimalNormalCompositionCharts
-import SymmetricSubgroupAsymptotics.NormalGeneratorTypeSharing
+module
+
+public import SymmetricSubgroupAsymptotics.MinimalNormalCompositionCharts
+public import SymmetricSubgroupAsymptotics.NormalGeneratorTypeSharing
+
+@[expose] public section
 
 /-!
 # Abelian socle factors away from one prime
@@ -15,6 +19,7 @@ redundant factors do not change the selected sum.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -31,7 +36,7 @@ private theorem finset_sup_normal
       letI : M.Normal := hS M (Finset.mem_insert_self M S)
       letI : (S.sup (fun K : Subgroup G => K) : Subgroup G).Normal :=
         ih (fun K hK => hS K (Finset.mem_insert_of_mem hK))
-      simpa only [Finset.sup_insert] using
+      simpa only [Finset.sup_insert] using!
         (inferInstance : (M ⊔ S.sup (fun K : Subgroup G => K)).Normal)
 
 private theorem card_sup_eq_mul_of_minimal_not_le
@@ -84,7 +89,7 @@ theorem abelianMinimalNormal_card_coprime_of_not_isPGroup
     apply hnot
     apply IsPGroup.of_card
       (n := Module.finrank (ZMod C.p) C.V)
-    simpa only [hp] using hcard
+    simpa only [hp] using! hcard
   rw [hcard]
   exact ((Nat.coprime_primes C.p_prime (Fact.out : p.Prime)).2 hne).pow_left _
 
@@ -110,7 +115,7 @@ private theorem finset_sup_abelian_nonprimary_card_coprime
       by_cases hle : M ≤ S.sup (fun K : Subgroup G => K)
       · have heq : M ⊔ S.sup (fun K : Subgroup G => K) =
             S.sup (fun K : Subgroup G => K) := sup_eq_right.mpr hle
-        simpa only [Finset.sup_insert, heq] using ih hrest
+        simpa only [Finset.sup_insert, heq] using! ih hrest
       · rw [Finset.sup_insert,
           card_sup_eq_mul_of_minimal_not_le M
             (S.sup (fun K : Subgroup G => K)) hM.1 hle]
@@ -127,6 +132,7 @@ theorem abelianNonPrimarySoclePart_card_coprime
     Nat.Coprime
       (Nat.card ↥(minimalNormalSoclePart G
         (fun M => ¬ IsPGroup p M ∧ IsMulCommutative M))) p := by
+  letI : Fintype (Subgroup G) := Fintype.ofFinite _
   let S : Finset (Subgroup G) :=
     Finset.univ.filter (fun M : Subgroup G =>
       IsMinimalNormalSubgroup M ∧

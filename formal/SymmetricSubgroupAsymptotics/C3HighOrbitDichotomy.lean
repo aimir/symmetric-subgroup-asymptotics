@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.C3PhysicalFrontier
-import SymmetricSubgroupAsymptotics.PrimePermutationOrbitFiltration
+module
+
+public import SymmetricSubgroupAsymptotics.C3PhysicalFrontier
+public import SymmetricSubgroupAsymptotics.PrimePermutationOrbitFiltration
+
+@[expose] public section
 
 /-!
 # The high trivial-axis C3 branch exposes an actual high orbit pair
@@ -16,6 +20,7 @@ no assumption that the normal pair is abelian or a direct factor.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

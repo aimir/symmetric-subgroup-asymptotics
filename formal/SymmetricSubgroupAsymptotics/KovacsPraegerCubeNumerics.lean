@@ -5,6 +5,9 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 support. Every prime `p` satisfies `p^3 <= 3^p`; the original prime-action
 degree therefore pays the full abelianization cube. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.KovacsPraegerCubeNumerics
@@ -30,7 +33,7 @@ theorem nat_cube_le_three_pow (n : ℕ) (hn : 2 ≤ n) : n ^ 3 ≤ 3 ^ n := by
     norm_num
   · obtain ⟨k, hk⟩ := Nat.exists_eq_add_of_le (show 3 ≤ n by omega)
     rw [hk]
-    simpa only [Nat.add_comm] using hlarge k
+    simpa only [Nat.add_comm] using! hlarge k
 
 theorem pGroup_abelianization_cube_le
     (p : ℕ) [Fact p.Prime]

@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGCentralKernelAutomorphismDescent
-import SymmetricSubgroupAsymptotics.CFSGInvariantSubgroupCoordinateImage
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOppositeNormalizerIntersection
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalCentralKernel
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOppositeAlignment
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCentralKernelAutomorphismDescent
+public import SymmetricSubgroupAsymptotics.CFSGInvariantSubgroupCoordinateImage
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOppositeNormalizerIntersection
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalCentralKernel
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOppositeAlignment
+
+@[expose] public section
 
 /-! The GIVEN canonical opposition normalizes the actual elementary
 group and therefore descends to an involutive automorphism of the SAME
 original projective Serre model. It exchanges its literal U and V.
 There is no lifting claim for arbitrary original automorphisms. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalOppositionAut

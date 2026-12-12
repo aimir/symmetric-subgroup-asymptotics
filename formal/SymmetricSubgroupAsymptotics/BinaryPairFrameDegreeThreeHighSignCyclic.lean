@@ -16,6 +16,7 @@ three, so the same argument applies there as well.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 noncomputable section
 open scoped Classical
@@ -38,10 +39,10 @@ private theorem signFiber_uniform_one_of_card_one_two_three
   rcases hcard with hcard | hcard | hcard
   · apply signFiber_uniformSubrepresentationGeneratorBound_one
       F htrans chi 0
-    simpa using hcard
+    simpa using! hcard
   · apply signFiber_uniformSubrepresentationGeneratorBound_one
       F htrans chi 1
-    simpa using hcard
+    simpa using! hcard
   · exact signFiber_uniformSubrepresentationGeneratorBound_one_of_card_three
       F htrans chi hcard
 
@@ -58,15 +59,15 @@ private theorem signFiber_uniform_one_of_card_one_two_three_four
   rcases hcard with hcard | hcard | hcard | hcard
   · apply signFiber_uniformSubrepresentationGeneratorBound_one
       F htrans chi 0
-    simpa using hcard
+    simpa using! hcard
   · apply signFiber_uniformSubrepresentationGeneratorBound_one
       F htrans chi 1
-    simpa using hcard
+    simpa using! hcard
   · exact signFiber_uniformSubrepresentationGeneratorBound_one_of_card_three
       F htrans chi hcard
   · apply signFiber_uniformSubrepresentationGeneratorBound_one
       F htrans chi 2
-    simpa using hcard
+    simpa using! hcard
 
 /-- Two sign classes at six coordinates make the full signed ternary
 contragredient uniformly cyclic. -/
@@ -88,7 +89,7 @@ theorem ternarySignedRepresentation_dual_uniform_one_of_six_two_signs
   have hcases' : Nat.card {j : I // coordinateSign F j = chi} = 1 ∨
       Nat.card {j : I // coordinateSign F j = chi} = 2 ∨
       Nat.card {j : I // coordinateSign F j = chi} = 3 := by
-    simpa only [heq] using hcases
+    simpa only [heq] using! hcases
   exact signFiber_uniform_one_of_card_one_two_three F htrans chi hcases'
 
 /-- Three sign classes at twelve coordinates make the full signed ternary
@@ -112,7 +113,7 @@ theorem ternarySignedRepresentation_dual_uniform_one_of_twelve_three_signs
       Nat.card {j : I // coordinateSign F j = chi} = 2 ∨
       Nat.card {j : I // coordinateSign F j = chi} = 3 ∨
       Nat.card {j : I // coordinateSign F j = chi} = 4 := by
-    simpa only [heq] using hcases
+    simpa only [heq] using! hcases
   exact signFiber_uniform_one_of_card_one_two_three_four
     F htrans chi hcases'
 
@@ -136,7 +137,7 @@ theorem ternarySignedRepresentation_dual_uniform_one_of_eighteen_six_signs
   have hcases' : Nat.card {j : I // coordinateSign F j = chi} = 1 ∨
       Nat.card {j : I // coordinateSign F j = chi} = 2 ∨
       Nat.card {j : I // coordinateSign F j = chi} = 3 := by
-    simpa only [heq] using hcases
+    simpa only [heq] using! hcases
   exact signFiber_uniform_one_of_card_one_two_three F htrans chi hcases'
 
 /-- Combined high-sign interface used by the degree-three six/twelve

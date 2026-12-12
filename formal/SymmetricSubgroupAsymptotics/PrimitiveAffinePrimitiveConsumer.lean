@@ -25,6 +25,7 @@ estimate is assumed here.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -91,14 +92,14 @@ noncomputable def primitiveOwner
   · have hw6 : 6 ≤ w := by
       rcases hweven with ⟨k, hk⟩
       omega
-    by_cases hsolvable : IsSolvable (P.complement x)
+    by_cases hsolvable : Group.IsSolvable (P.complement x)
     · exact primitiveAffineEvenSoluble_rankTailOwnerSourceData
         U hw6 hw1024' hweven hprimitive P hsolvable
     · by_cases hw128 : 128 ≤ w
       · exact PrimitiveAffineNonsolubleSource.canonicalRankTailOwnerSourceData
           hcomp hw128 (by omega) hprimitive P hsolvable
       · have hp2 : P.p = 2 := P.prime_eq_two_of_even_degree x hweven
-        have htwo : w = 2 ^ d := by simpa [hp2] using hdegree
+        have htwo : w = 2 ^ d := by simpa [hp2] using! hdegree
         have hsmall := twoPower_lt128_classification htwo hw5 (by omega)
         by_cases h8 : w = 8
         · exact PrimitiveAffineNonsolubleExceptionalSource.rankTailOwnerSourceData
@@ -137,7 +138,7 @@ noncomputable def primitiveOwner
       (P.complement_isSolvable_degreeNine hprimitive ⟨0, by norm_num⟩)
   by_cases h25 : w = 25
   · subst w
-    by_cases hsolvable : IsSolvable (P.complement ⟨0, by norm_num⟩)
+    by_cases hsolvable : Group.IsSolvable (P.complement ⟨0, by norm_num⟩)
     · exact primitiveAffineSolubleSmallCentral_rankTailOwnerSourceData
         published.solubleCentral hgen hKP
         U hprimitive P (Or.inr rfl) hsolvable
@@ -146,7 +147,7 @@ noncomputable def primitiveOwner
         U hprimitive P (Or.inr (Or.inr (Or.inl rfl))) hsolvable
   by_cases h27 : w = 27
   · subst w
-    by_cases hsolvable : IsSolvable (P.complement ⟨0, by norm_num⟩)
+    by_cases hsolvable : Group.IsSolvable (P.complement ⟨0, by norm_num⟩)
     · exact PrimitiveAffineSolubleOddExceptionalSource.rankTailOwnerSourceData
         published.solubleOdd hgen
         U hprimitive P (Or.inl rfl) hsolvable
@@ -155,7 +156,7 @@ noncomputable def primitiveOwner
         U hprimitive P (Or.inr (Or.inr (Or.inr rfl))) hsolvable
   by_cases h49 : w = 49
   · subst w
-    by_cases hsolvable : IsSolvable (P.complement ⟨0, by norm_num⟩)
+    by_cases hsolvable : Group.IsSolvable (P.complement ⟨0, by norm_num⟩)
     · exact PrimitiveAffineSolubleOddExceptionalSource.rankTailOwnerSourceData
         published.solubleOdd hgen
         U hprimitive P (Or.inr (Or.inl rfl)) hsolvable
@@ -163,7 +164,7 @@ noncomputable def primitiveOwner
         hcomp U hprimitive P (Or.inr (Or.inl rfl)) hsolvable
   by_cases h81 : w = 81
   · subst w
-    by_cases hsolvable : IsSolvable (P.complement ⟨0, by norm_num⟩)
+    by_cases hsolvable : Group.IsSolvable (P.complement ⟨0, by norm_num⟩)
     · exact PrimitiveAffineSolubleOddExceptionalSource.rankTailOwnerSourceData
         published.solubleOdd hgen
         U hprimitive P (Or.inr (Or.inr rfl)) hsolvable

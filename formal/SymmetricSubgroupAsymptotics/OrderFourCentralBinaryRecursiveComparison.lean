@@ -17,12 +17,13 @@ kernel factors in the four-block two-sign argument.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
 namespace SymmetricSubgroupAsymptotics
 
-private abbrev C2 := Multiplicative (ZMod 2)
+private abbrev C2Local := Multiplicative (ZMod 2)
 
 namespace OrderFourCentralBinaryRecursiveComparison
 
@@ -44,15 +45,15 @@ theorem quotient_card (hA : Nat.card A = 4) :
   change Nat.card A = Nat.card (A ⧸ S.C) * Nat.card S.C at hmul
   rw [hA, S.C_card] at hmul
   apply Nat.mul_right_cancel (m := 2) (by norm_num)
-  simpa using hmul.symm
+  simpa using! hmul.symm
 
 /-- The quotient by the chosen central axis, identified with `C₂`. -/
 noncomputable def quotientEquiv (hA : Nat.card A = 4) :
-    A ⧸ (centralSeries A hA).C ≃* C2 :=
-  mulEquivOfPrimeCardEq (quotient_card A hA) (by norm_num [C2, Nat.card_zmod])
+    A ⧸ (centralSeries A hA).C ≃* C2Local :=
+  mulEquivOfPrimeCardEq (quotient_card A hA) (by norm_num [C2Local, Nat.card_zmod])
 
 /-- The actual central binary projection of an order-four group. -/
-noncomputable def projection (hA : Nat.card A = 4) : A →* C2 :=
+noncomputable def projection (hA : Nat.card A = 4) : A →* C2Local :=
   (quotientEquiv A hA).toMonoidHom.comp
     (QuotientGroup.mk' (centralSeries A hA).C)
 
@@ -71,7 +72,7 @@ theorem projection_ker (hA : Nat.card A = 4) :
   · intro hx
     have hq : QuotientGroup.mk' S.C x = 1 := by
       apply e.injective
-      simpa only [map_one] using hx
+      simpa only [map_one] using! hx
     rw [← QuotientGroup.ker_mk' S.C]
     exact MonoidHom.mem_ker.mpr hq
   · intro hx
@@ -84,7 +85,7 @@ theorem projection_ker (hA : Nat.card A = 4) :
 group. -/
 noncomputable def globalComparison (hA : Nat.card A = 4) :
     CentralBinaryGlobalComparison
-      DegreeThreeFourBlockTwoSignComparator.QStarGroup A C2 := by
+      DegreeThreeFourBlockTwoSignComparator.QStarGroup A C2Local := by
   let S := centralSeries A hA
   refine
     { projection := projection A hA
@@ -109,18 +110,18 @@ noncomputable def globalComparison (hA : Nat.card A = 4) :
 /-- Recursive comparison for an arbitrary group of order four. -/
 noncomputable def comparison (hA : Nat.card A = 4) :
     CentralBinaryRecursiveComparison
-      DegreeThreeFourBlockTwoSignComparator.QStarGroup A C2 :=
+      DegreeThreeFourBlockTwoSignComparator.QStarGroup A C2Local :=
   CentralBinaryRecursiveComparison.ofGlobal (globalComparison A hA)
 
 /-- Recursive comparison after adjoining one binary factor. -/
 noncomputable def productComparison (hA : Nat.card A = 4) :
     CentralBinaryRecursiveComparison
       DegreeThreeFourBlockTwoSignComparator.QStarGroup
-      (A × C2) (C2 × C2) := by
+      (A × C2Local) (C2Local × C2Local) := by
   let D := comparison A hA
   apply D.prodC2 1
   intro b J
-  simpa only [Nat.cast_one, one_mul] using
+  simpa only [Nat.cast_one, one_mul] using!
     completeQuotientWeight_le_of_surjective
       DegreeThreeFourBlockTwoSignComparator.qStarToBinary3
       DegreeThreeFourBlockTwoSignComparator.qStarToBinary3_surjective J
@@ -129,11 +130,11 @@ noncomputable def productComparison (hA : Nat.card A = 4) :
 noncomputable def doubleProductComparison (hA : Nat.card A = 4) :
     CentralBinaryRecursiveComparison
       DegreeThreeFourBlockTwoSignComparator.QStarGroup
-      ((A × C2) × C2) ((C2 × C2) × C2) := by
+      ((A × C2Local) × C2Local) ((C2Local × C2Local) × C2Local) := by
   let D := productComparison A hA
   apply D.prodC2 1
   intro b J
-  simpa only [Nat.cast_one, one_mul] using
+  simpa only [Nat.cast_one, one_mul] using!
     completeQuotientWeight_le_of_surjective
       DegreeThreeFourBlockTwoSignComparator.qStarToBinary4
       DegreeThreeFourBlockTwoSignComparator.qStarToBinary4_surjective J
@@ -145,7 +146,7 @@ theorem comparison_coefficient_le (hA : Nat.card A = 4) :
   apply D.coefficient_le_two_pow 2 2 0
   · rw [hA]
     norm_num
-  · norm_num [C2, Nat.card_zmod]
+  · norm_num [C2Local, Nat.card_zmod]
   · change 1 ≤ 2 ^ 0
     norm_num
   · change 1 ≤ 2 ^ 0
@@ -157,8 +158,8 @@ theorem productComparison_coefficient_le (hA : Nat.card A = 4) :
   let D := productComparison A hA
   apply D.coefficient_le_two_pow 3 4 0
   · rw [Nat.card_prod, hA]
-    norm_num [C2, Nat.card_zmod]
-  · norm_num [C2, Nat.card_zmod]
+    norm_num [C2Local, Nat.card_zmod]
+  · norm_num [C2Local, Nat.card_zmod]
   · change 1 ≤ 2 ^ 0
     norm_num
   · change 1 ≤ 2 ^ 0
@@ -170,8 +171,8 @@ theorem doubleProductComparison_coefficient_le (hA : Nat.card A = 4) :
   let D := doubleProductComparison A hA
   apply D.coefficient_le_two_pow 4 8 0
   · rw [Nat.card_prod, Nat.card_prod, hA]
-    norm_num [C2, Nat.card_zmod]
-  · norm_num [C2, Nat.card_zmod]
+    norm_num [C2Local, Nat.card_zmod]
+  · norm_num [C2Local, Nat.card_zmod]
   · change 1 ≤ 2 ^ 0
     norm_num
   · change 1 ≤ 2 ^ 0

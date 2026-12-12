@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticStabilizerCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticStabilizerCoordinates
+
+@[expose] public section
 
 /-! The literal hyperbolic-pair stabilizer restricts faithfully to the
 remaining coordinates. The restricted matrix has an explicit inverse:

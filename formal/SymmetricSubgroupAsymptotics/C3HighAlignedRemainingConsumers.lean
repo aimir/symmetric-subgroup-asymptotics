@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.C3AlignedOwnerRefinement
-import SymmetricSubgroupAsymptotics.C3NaturalA4AlignedLocal
-import SymmetricSubgroupAsymptotics.C3DegreeSixAlignedLocal
-import SymmetricSubgroupAsymptotics.C3DegreeTwelveAlignedLocal
+module
+
+public import SymmetricSubgroupAsymptotics.C3AlignedOwnerRefinement
+public import SymmetricSubgroupAsymptotics.C3NaturalA4AlignedLocal
+public import SymmetricSubgroupAsymptotics.C3DegreeSixAlignedLocal
+public import SymmetricSubgroupAsymptotics.C3DegreeTwelveAlignedLocal
+
+@[expose] public section
 
 /-!
 # The four remaining aligned numerical consumers
@@ -23,6 +27,7 @@ explicit hypothesis.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped Classical

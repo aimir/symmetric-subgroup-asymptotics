@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.CFSGTwistedDGoodSylowModelReduction
 residual. All other previously discharged and remaining branches are
 preserved literally. No simple-index or outer-order leaf is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

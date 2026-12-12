@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierWordHistory
-import SymmetricSubgroupAsymptotics.BinaryCarrierWordOrder
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWordHistory
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWordOrder
+
+@[expose] public section
 
 /-! Count literal normal axes by their underlying subsets, then bound the
 total mass of a product of original axis weights. The supplied upper bound
@@ -7,6 +11,7 @@ on each physical weight remains explicit; no catalogue count or physical
 normalization is inferred from the order of a carrier.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

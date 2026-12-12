@@ -1,16 +1,21 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryThirdGlobalColumn
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryFirstGlobalEntry
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedMatrixData
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOuterEntryReduction
-import SymmetricSubgroupAsymptotics.MatrixBinaryAffineFactor
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryThirdGlobalColumn
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryFirstGlobalEntry
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedMatrixData
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOuterEntryReduction
+public import SymmetricSubgroupAsymptotics.MatrixBinaryAffineFactor
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! ONE additional universal selected entry through12 actual constant affine factors.
 The proof uses symbolic F2 variables, not4096 parameter evaluations.
 Original fixed-group parameter/action transport is a separate adapter. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryFourthGlobalColumn
 open CFSGReeFFourBinaryOrderedMatrixData MatrixBinaryAffineFactor
@@ -21,7 +26,7 @@ open scoped BigOperators
 private theorem two_zero : (2 : ZMod 2)=0 := by decide +kernel
 private theorem three_one : (3 : ZMod 2)=1 := by decide +kernel
 
-private abbrev Vec := Fin 26 → ZMod 2
+abbrev Vec := Fin 26 → ZMod 2
 
 private def StageRelation (A : Mat) (t : ZMod 2) (v w : Vec) : Prop :=
   (affineFactor t A).mulVec v=w
@@ -679,9 +684,9 @@ theorem fourth_constraint_entry (b : Fin 12 → ZMod 2) :
   rw [Matrix.mulVec_single_one] at h3 h2
   have e3 : CFSGReeFFourBinaryFirstGlobalEntry.chartMatrix b 0 3=
       CFSGReeFFourBinaryThirdGlobalColumn.columnThree b 0 := by
-    simpa only [Matrix.col_apply] using h3
+    simpa only [Matrix.col_apply] using! h3
   have e2 : CFSGReeFFourBinaryFirstGlobalEntry.chartMatrix b 10 2=columnTwo b 10 := by
-    simpa only [Matrix.col_apply] using h2
+    simpa only [Matrix.col_apply] using! h2
   rw [e3,e2]
   simp [CFSGReeFFourBinaryThirdGlobalColumn.columnThree,columnTwo] <;>
     ring_nf <;> simp only [two_zero,three_one,mul_zero,zero_mul,mul_one,add_zero,zero_add]

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLatticeDegree
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSignedRootColumns
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldWeylCartan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLatticeDegree
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSignedRootColumns
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldWeylCartan
+
+@[expose] public section
 
 /-! Actual Weyl conjugation transports every homogeneous lattice degree
 by the original integral reflection. This supplies degree control for

@@ -1,8 +1,12 @@
-import Mathlib.FieldTheory.Finiteness
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.Algebra.Field.ZMod
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.FieldTheory.Finiteness
+public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.Algebra.Field.ZMod
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-!
 # Independent selections from distinct nonzero binary labels
@@ -14,6 +18,7 @@ independent four-selections among q distinct nonzero binary characters.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 attribute [local instance] Fintype.ofFinite

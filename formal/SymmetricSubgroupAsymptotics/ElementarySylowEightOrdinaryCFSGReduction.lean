@@ -10,6 +10,7 @@ sporadic source of rank greater than three. This residual retains the
 SAME original source and Sylow subgroup. It is NOT called a failed
 half-degree action: rank four at degree eight satisfies the half bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.ElementarySylowEightOrdinaryCFSGReduction
@@ -57,7 +58,7 @@ theorem genRank_le_three_or_actual_sporadic (hCFSG : CFSG.CFSGClassification)
   · obtain ⟨block⟩ := originalMinimalBlock_nonempty (A := J) (0 : Fin 8) hprimitive
     letI : Fintype block.Points := Fintype.ofFinite _
     have hprod : Nat.card block.Fibre*Nat.card block.Points = 8 := by
-      simpa only [Nat.card_fin] using block.degree_product
+      simpa only [Nat.card_fin] using! block.degree_product
     obtain ⟨hr,ht⟩ := block.degrees_ge_two
     have hr4 : Nat.card block.Fibre ≤ 4 := by nlinarith only [hprod,ht]
     have hcases : Nat.card block.Fibre = 2 ∨ Nat.card block.Fibre = 4 := by

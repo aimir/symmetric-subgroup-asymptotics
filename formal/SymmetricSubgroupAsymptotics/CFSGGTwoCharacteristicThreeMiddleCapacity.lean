@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleCommutator
-import SymmetricSubgroupAsymptotics.ScalarCentralLineIsotropicCardinality
-import SymmetricSubgroupAsymptotics.CFSGScalarPlanePairing
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleCommutator
+public import SymmetricSubgroupAsymptotics.ScalarCentralLineIsotropicCardinality
+public import SymmetricSubgroupAsymptotics.CFSGScalarPlanePairing
+
+@[expose] public section
 
 /-! Arbitrary diagonal central intersections and endpoint images of ONE
 literal subgroup. The full q^3 centre is kept; only prime-field additive
 linearity is used for the isotropy and proper-centre capacities. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleCapacity
@@ -69,6 +74,6 @@ theorem vector_image_card_le (J : Subgroup (Middle K))
       (CFSGScalarPlanePairing.pairing_full _ (neg_ne_zero.mpr one_ne_zero))
       (by simp only [Module.finrank_fintype_fun_eq_card,Fintype.card_fin])
       (vertical K) C hline W hW
-  simpa only [pow_one] using hw
+  simpa only [pow_one] using! hw
 
 end SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleCapacity

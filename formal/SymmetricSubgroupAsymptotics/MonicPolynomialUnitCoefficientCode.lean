@@ -6,6 +6,7 @@ determined by its constant UNIT and its interior coefficient word.
 Leading coefficients are forced. The statement is uniform in the field
 and contains no matrix or conjugacy assumptions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open Polynomial
@@ -34,7 +35,7 @@ theorem eq_of_code_eq {p q : K[X]} (hp : p.Monic) (hq : q.Monic)
       (fun i : Fin (p.natDegree-1) => q.coeff (i.val+1)) := by
     apply List.ofFn_injective
     have hh := congrArg (fun z : Kˣ × List K => z.2) he
-    simpa only [code,hd] using hh
+    simpa only [code,hd] using! hh
   apply Polynomial.ext
   intro j
   by_cases hj0 : j=0
@@ -46,7 +47,7 @@ theorem eq_of_code_eq {p q : K[X]} (hp : p.Monic) (hq : q.Monic)
   by_cases hj : j<p.natDegree
   · have hi : j-1<p.natDegree-1 := by omega
     have hh := congrFun hf ⟨j-1,hi⟩
-    simpa only [show j-1+1=j by omega] using hh
+    simpa only [show j-1+1=j by omega] using! hh
   · rw [coeff_eq_zero_of_natDegree_lt (by omega),
       coeff_eq_zero_of_natDegree_lt (by omega)]
 

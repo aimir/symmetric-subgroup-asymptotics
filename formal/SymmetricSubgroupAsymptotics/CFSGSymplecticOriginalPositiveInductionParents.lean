@@ -8,6 +8,7 @@ derived by applying the representation, not assumed as a root table. -/
 set_option autoImplicit false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticOriginalPositiveInductionParents
+attribute [local instance 100] LieRing.ofAssociativeRing
 open CFSG.Models.Chevalley CFSGSerreDiagram CFSGSerreSignedRootWeights
 open CFSGSerreLocalNilpotence CFSGSymplecticSerreMatrices
 open CFSGSymplecticOriginalRootCandidates CFSGSymplecticOriginalRootParents

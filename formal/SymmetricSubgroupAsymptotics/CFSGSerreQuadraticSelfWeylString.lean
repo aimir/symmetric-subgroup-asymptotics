@@ -1,11 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticAdjointTriple
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticAdjointWeylString
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticAdjointTriple
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticAdjointWeylString
+public import Mathlib.Algebra.Lie.OfAssociative
+
+@[expose] public section
 
 /-! An actual self-root Weyl flip from its three sl₂ brackets.
 All conjugations are the original canonical quadratic units. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 namespace SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSelfWeylString
 open CFSGSerreQuadraticMatrix CFSGSerreQuadraticAdjointWeylString
 variable {r : ℕ} {A : Matrix (Fin r) (Fin r) ℤ}

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticRootActionRange
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticRootActionRange
+
+@[expose] public section
 
 /-! The literal elementary symplectic root parameters are additive,
 including both root lengths and characteristic two. -/

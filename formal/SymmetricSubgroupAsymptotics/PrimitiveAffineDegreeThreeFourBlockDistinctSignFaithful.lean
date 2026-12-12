@@ -13,6 +13,7 @@ the original quotient element.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -66,7 +67,7 @@ theorem degreeThreeFourBlock_quotientRepresentation_injective
         (QuotientGroup.mk' (E block P) a) x = x := by
     intro x
     have hx := DFunLike.congr_fun hq x
-    simpa only [one_apply] using hx
+    simpa only [one_apply] using! hx
   have hdim : Module.finrank (ZMod P.p) (chart block P).V = 1 := by
     have hdim' := (degreeThree_translation_prime_dim block P hr).2
     change Module.finrank (ZMod P.p) (chart block P).V = 1 at hdim'
@@ -91,7 +92,7 @@ theorem degreeThreeFourBlock_quotientRepresentation_injective
         have h := congrFun hcoordinates (e i)
         rw [degreeThreeFourBlockTranslationCoordinateEquiv_apply,
           e.symm_apply_apply] at h
-        simpa only [y, if_pos rfl] using h
+        simpa only [y, if_pos rfl] using! h
       rw [hvalue]
       exact hz
     have htarget := translationSubmodule_coordinate_ne_zero_of_transport
@@ -121,12 +122,12 @@ theorem degreeThreeFourBlock_quotientRepresentation_injective
       have hvalue := congrFun hcoordinates (e i)
       rw [degreeThreeFourBlockTranslationCoordinateEquiv_apply,
         e.symm_apply_apply] at hvalue
-      simpa only [y, if_pos rfl] using hvalue
+      simpa only [y, if_pos rfl] using! hvalue
     have hcoordinate :=
       translationSubmodule_quotientRepresentation_coordinate
         block P a htop x i
     rw [hfix x, hxi] at hcoordinate
-    simpa only [map_one, one_apply] using hcoordinate.symm
+    simpa only [map_one, one_apply] using! hcoordinate.symm
   apply quotientEmbedding_injective block P
   rw [quotientEmbedding,
     PermutationalWreathProduct.Compression.quotientEmbedding]

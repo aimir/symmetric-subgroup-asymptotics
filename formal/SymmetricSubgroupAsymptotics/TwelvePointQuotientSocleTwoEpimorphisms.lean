@@ -7,6 +7,7 @@ capacity two admit the same slope5/3 envelope used by the primitive branch.
 This is a generic implication on actual quotients, not a classification
 premise. The cyclic-by-cyclic corollary proves its capacity hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.TwelvePointQuotientSocleTwoEpimorphisms

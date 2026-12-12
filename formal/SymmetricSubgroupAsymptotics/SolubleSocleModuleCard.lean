@@ -6,6 +6,8 @@ submodule and its actual ambient subgroup. Bounded chief sections therefore
 bound the actual simple row carriers. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical IsMulCommutative MonoidAlgebra
 namespace SymmetricSubgroupAsymptotics.SolubleSocleConjugationModule

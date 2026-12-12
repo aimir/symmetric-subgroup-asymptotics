@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticFirstPairStabilizer
-import SymmetricSubgroupAsymptotics.CFSGSymplecticHyperbolicPairOrbit
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticFirstPairStabilizer
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticHyperbolicPairOrbit
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Symplectic elimination on the original coordinates. Once all smaller
 form-preserving units are elementary, moving the first hyperbolic pair

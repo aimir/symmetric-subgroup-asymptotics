@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoCompleteOuterBudget
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoIndexSquareSufficientSimpleIndex
-import SymmetricSubgroupAsymptotics.CFSGGTwoCompleteSufficientSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoCompleteOuterBudget
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoIndexSquareSufficientSimpleIndex
+public import SymmetricSubgroupAsymptotics.CFSGGTwoCompleteSufficientSimpleIndex
+
+@[expose] public section
 
 /-! Both numerical obligations of the literal ReeG2 model are proved.
 The remaining simple-index callback therefore excludes that branch. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.TernaryHighEarlierOwnerBoundedMenu
 /-! The unchanged four old owner branches cover the actual old-owner sector,
 using the proved bounded menu rather than a global strict-head premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -49,6 +50,6 @@ theorem c3PhysicalStructuralBranchMenu_cover_without_catalogue
     hChief hWeight hgen hindex published8 h18 hG
   exact ⟨c3PhysicalOwnerKindEquiv.symm k, by
     simpa only [c3PhysicalStructuralBranchMenu,
-      Equiv.apply_symm_apply] using hk⟩
+      Equiv.apply_symm_apply] using! hk⟩
 
 end SymmetricSubgroupAsymptotics

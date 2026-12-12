@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGTwistedA2HeisenbergModelIndex
 every original proper coset space. A surviving central element moves a
 coset, and its SAME pulled-back stabilizer supplies both layer bounds. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -58,6 +59,7 @@ theorem rankTwo_coupled_degree_of_central_motion (q : CFSG.PrimePower)
   · exact Or.inr (Or.inl (h.trans hindex))
   · exact Or.inr (Or.inr (h.trans (Nat.mul_le_mul_left _ hindex)))
 
+set_option synthInstance.maxHeartbeats 200000 in
 theorem twistedA_rankTwo_coupled_proper_index (q : CFSG.PrimePower) (hq : 3 ≤ q.order)
     [IsSimpleGroup (CFSG.Models.TwistedA 2 q)]
     (H : Subgroup (CFSG.Models.TwistedA 2 q)) (hH : H ≠ ⊤) :
@@ -79,6 +81,6 @@ theorem twistedA_rankTwo_coupled_proper_index (q : CFSG.PrimePower) (hq : 3 ≤ 
   letI : MulAction (rankTwoPointParabolic q) (CFSG.Models.TwistedA 2 q ⧸ H) :=
     MulAction.compHom _ (rankTwoProjectiveExtensionHom q hq)
   have hb := rankTwo_coupled_degree_of_central_motion q x a hx
-  simpa only [Subgroup.index_eq_card] using hb
+  simpa only [Subgroup.index_eq_card] using! hb
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

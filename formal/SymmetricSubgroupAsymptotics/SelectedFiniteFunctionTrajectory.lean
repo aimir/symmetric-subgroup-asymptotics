@@ -1,9 +1,14 @@
-import Mathlib.Data.List.OfFn
-import Mathlib.Data.List.Fold
+module
+
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Data.List.Fold
+
+@[expose] public section
 
 /-! A displayed finite trajectory proves the value of the corresponding
 ordered function applications. No injectivity or linearity is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.SelectedFiniteFunctionTrajectory
 

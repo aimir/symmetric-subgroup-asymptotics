@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedRootFramePilot
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6WeylChamber
-import Mathlib.Algebra.BigOperators.Pi
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedRootFramePilot
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6WeylChamber
+public import Mathlib.Algebra.BigOperators.Pi
+
+@[expose] public section
 
 /-! Four fixed roots detect actual E6 Weyl-word actions. Their positive
 weighted sum is a regular dominant vector. An actual Weyl word fixing
 this frame has no negative simple image and is therefore identity.
 This does not assert faithfulness for arbitrary commuting linear maps. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators

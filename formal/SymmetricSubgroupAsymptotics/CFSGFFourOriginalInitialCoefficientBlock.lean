@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalSimpleActionEntries
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalHeightFiveCoefficientBlock
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalSimpleActionEntries
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalHeightFiveCoefficientBlock
+
+@[expose] public section
 
 /-! The low-height sparse integer rows for the actual F4 source-family
 certificate. They record the already established simple and height-two
@@ -11,9 +15,9 @@ set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGFFourOriginalInitialCoefficientBlock
 open CFSGFFourOriginalRootFamilyProfile CFSGIntegralRootActionEntries
 open CFSGFFourOriginalSimpleActionEntries
-private abbrev oldRaise := CFSGFFourOriginalHeightFiveCoefficientBlock.raisingEntry
-private abbrev oldLower := CFSGFFourOriginalHeightFiveCoefficientBlock.loweringEntry
-private abbrev zeroEntry := CFSGFFourOriginalHeightFiveCoefficientBlock.zeroEntry
+abbrev oldRaise := CFSGFFourOriginalHeightFiveCoefficientBlock.raisingEntry
+abbrev oldLower := CFSGFFourOriginalHeightFiveCoefficientBlock.loweringEntry
+abbrev zeroEntry := CFSGFFourOriginalHeightFiveCoefficientBlock.zeroEntry
 
 def raisingEntry (i:Fin 4) : Slot→Slot×ℤ
   | .inr b=>cartanRaise i b

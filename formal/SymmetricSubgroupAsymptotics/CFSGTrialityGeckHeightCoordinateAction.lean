@@ -1,13 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckWordCoordinateTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckWordCoordinateTwist
+
+@[expose] public section
 
 /-! The literal cyclic/field action is the ACTUAL height-image action.
 The proof checks the real root-parameter single-coordinate generators
 and uses the finite product universal property, with no action premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckHeightCoordinateAction
+attribute [local instance] CFSGTrialityGeckHeightQuotientTwist.quotientGroup
 open CFSGTrialityGeckPositiveTwist CFSGTrialityGeckHeightQuotientTwist
 open CFSGTrialityGeckWordHeightCoordinates CFSGTrialityGeckWordCoordinateTwist
 open CFSGTrialityGeckWordRootIndex CFSGNormTwoCoordinateRootHeightFiltration

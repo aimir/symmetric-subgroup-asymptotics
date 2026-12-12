@@ -8,6 +8,9 @@ import SymmetricSubgroupAsymptotics.DegreeFiveAffineClassificationComplete
 /-! The remaining finite primitive outputs are already proved actual
 25/81/5 facts. This construction has no degree16 catalogue parameter. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
 

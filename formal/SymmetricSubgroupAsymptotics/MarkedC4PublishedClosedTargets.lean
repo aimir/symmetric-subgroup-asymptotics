@@ -9,6 +9,9 @@ constructed internally. The degree-twelve input is bare point-conjugacy
 classification, with its action correspondence derived by the locator
 adapter. No exhaustive sixteen-point location premise is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
 open PrimitiveAffineImprimitiveBlockTransfer

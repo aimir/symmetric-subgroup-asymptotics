@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.SixteenPairActualComparatorSource
 at both counts12 and16. The finite pair catalogue datatypes and all older
 stronger locator interfaces remain unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
 open PrimitiveAffineImprimitiveBlockTransfer

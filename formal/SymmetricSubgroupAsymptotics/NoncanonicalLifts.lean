@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.AllLifts
+module
+
+public import SymmetricSubgroupAsymptotics.AllLifts
+
+@[expose] public section
 
 /-!
 # Exact noncanonical fixed-image lift counts
@@ -55,7 +59,7 @@ variable [Finite G] [Finite K]
 
 attribute [local instance] Fintype.ofFinite
 
-private instance : Finite (Module.Dual (ZMod 2) K) :=
+local instance : Finite (Module.Dual (ZMod 2) K) :=
   Finite.of_injective (fun f : Module.Dual (ZMod 2) K ↦ (f : K → ZMod 2))
     DFunLike.coe_injective
 
@@ -120,7 +124,8 @@ def nonzeroSubspaceBelowEquiv {E : Type*} [AddCommGroup E] [Module (ZMod 2) E]
       apply hB
       apply A.mapIic.injective
       apply Subtype.ext
-      simpa only [map_bot] using hzero
+      rw [map_bot]
+      exact hzero
     · intro hB hzero
       apply hB
       simp only [hzero,map_bot]
@@ -134,6 +139,7 @@ theorem nonzeroSubspaceBelowEquiv_finrank {E : Type*} [AddCommGroup E] [Module (
       Module.finrank (ZMod 2) B.val :=
   Submodule.finrank_map_subtype_eq A B.val
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The same exact count with the retained annihilator as a condition on
 actual subspaces of the original dual kernel space. -/
 theorem binary_image_noncanonical_lifts_count_original_annihilator (π : G →* Multiplicative V)
@@ -144,8 +150,10 @@ theorem binary_image_noncanonical_lifts_count_original_annihilator (π : G →* 
         B ≤ (binaryImageSquareObstruction π e U).dualAnnihilator ∧ B ≠ ⊥},
         2 ^ (Module.finrank (ZMod 2) U * Module.finrank (ZMod 2) B.val) := by
   rw [binary_image_noncanonical_lifts_count_annihilator π hπ e hcentral U]
-  exact Fintype.sum_equiv (nonzeroSubspaceBelowEquiv (binaryImageSquareObstruction π e U).dualAnnihilator)
-    _ _ (fun B ↦ by rw [nonzeroSubspaceBelowEquiv_finrank])
+  exact Fintype.sum_equiv (nonzeroSubspaceBelowEquiv (E := Module.Dual (ZMod 2) K)
+    (binaryImageSquareObstruction π e U).dualAnnihilator)
+    _ _ (fun B ↦ by rw [nonzeroSubspaceBelowEquiv_finrank
+      (E := Module.Dual (ZMod 2) K) (binaryImageSquareObstruction π e U).dualAnnihilator B])
 
 /-- Real-valued form ready for the uniform weighted incidence estimate. -/
 theorem binary_image_noncanonical_lifts_count_original_annihilator_real (π : G →* Multiplicative V)

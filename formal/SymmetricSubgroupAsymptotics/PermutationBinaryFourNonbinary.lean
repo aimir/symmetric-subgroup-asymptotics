@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PermutationBinaryFourAugmentation
-import SymmetricSubgroupAsymptotics.RepresentationElementHead
-import Mathlib.GroupTheory.Perm.Cycle.Type
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationBinaryFourAugmentation
+public import SymmetricSubgroupAsymptotics.RepresentationElementHead
+public import Mathlib.GroupTheory.Perm.Cycle.Type
+
+@[expose] public section
 
 /-!
 # The nonbinary four-point endpoint
@@ -12,6 +16,7 @@ closes the unique degree-four exception left by the exact Tracey formula.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 attribute [local instance] Fintype.ofFinite

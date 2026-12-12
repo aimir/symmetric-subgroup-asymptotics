@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.External.CFSG.Parameters
-import Mathlib.Tactic.Ring
-import Lean.Elab.Tactic.Omega
+module
+
+public import SymmetricSubgroupAsymptotics.External.CFSG.Parameters
+public import Mathlib.Tactic.Ring
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Uniform field-exponent bounds from an actual proper-index budget.
 These are arithmetic implications, independent of a model or census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.PrimePowerProperIndexExponentBound
 
 theorem binary_power_le (q : CFSG.PrimePower) (r n : ℕ)

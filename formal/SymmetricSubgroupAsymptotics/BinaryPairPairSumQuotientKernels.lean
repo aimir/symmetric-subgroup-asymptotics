@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryAffineDoubleCommutatorZeroLift
 outer affine quotient. The original pair kernel and all lift offsets remain
 unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -60,5 +63,5 @@ theorem affineQuotient_eq_one_of_pairSum_preimage_kernel
   rw [F.pairSum_outer_difference E]
   change (binaryPermutationRepresentation w) (E.top j) (E.pairSum v)-E.pairSum v∈S
   rw [hj,map_one]
-  simpa only [Module.End.one_apply,sub_self] using S.zero_mem
+  simpa only [Module.End.one_apply,sub_self] using! S.zero_mem
 end SymmetricSubgroupAsymptotics.BinaryPairFrame

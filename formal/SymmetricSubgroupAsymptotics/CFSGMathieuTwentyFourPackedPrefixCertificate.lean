@@ -8,6 +8,9 @@ accepted permutation images. Whitelist length is arbitrary; no capacity
 or automorphism/presentation converse is assumed. Invalid whitelist
 entries add at most one image each. Raw checking contains no Fin/proofs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyFourPackedPrefixCertificate
@@ -154,7 +157,7 @@ theorem acceptedElements_card_le_length (i : First) (j : Second) (whitelist : Li
     (acceptedElements i j whitelist).card ≤ whitelist.length := by
   classical
   change (whitelist.map (fun q => sharedSwapDecode (code i j (realize q)))).toFinset.card ≤ whitelist.length
-  simpa only [List.length_map] using
+  simpa only [List.length_map] using!
     (List.toFinset_card_le (whitelist.map (fun q => sharedSwapDecode (code i j (realize q)))))
 
 /-- The actual set of accepted original permutation images in this prefix. -/
@@ -179,7 +182,7 @@ theorem acceptingImages_card_le_length (i : First) (j : Second)
       (fun q : acceptedElements i j whitelist => q.val) he)
   have hcard := Nat.card_le_card_of_injective embed hinj
   have hsmall : Nat.card (acceptingImages i j) ≤ (acceptedElements i j whitelist).card := by
-    simpa only [Nat.card_eq_fintype_card,Fintype.card_coe] using hcard
+    simpa only [Nat.card_eq_fintype_card,Fintype.card_coe] using! hcard
   exact hsmall.trans (acceptedElements_card_le_length i j whitelist)
 
 theorem swapFibre_image_mem_acceptedElements [IsSimpleGroup CFSG.Models.Presentations.M24.Model] (i : First) (j : Second)

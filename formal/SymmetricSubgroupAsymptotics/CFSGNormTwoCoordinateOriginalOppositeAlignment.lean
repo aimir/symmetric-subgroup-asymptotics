@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateElementaryOppositeAlignment
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalPositiveCenter
-import SymmetricSubgroupAsymptotics.CFSGQuotientOppositeAlignment
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateElementaryOppositeAlignment
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalPositiveCenter
+public import SymmetricSubgroupAsymptotics.CFSGQuotientOppositeAlignment
+
+@[expose] public section
 
 /-! Opposite conjugates in the SAME original projective Serre model are
 aligned by its actual projected Borel. Only group elements are lifted;

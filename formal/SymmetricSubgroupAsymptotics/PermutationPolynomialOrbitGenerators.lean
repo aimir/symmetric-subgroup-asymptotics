@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.RepresentationPolynomialGeneratorBound
-import SymmetricSubgroupAsymptotics.PermutationOrbitCoverGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.RepresentationPolynomialGeneratorBound
+public import SymmetricSubgroupAsymptotics.PermutationOrbitCoverGenerators
+
+@[expose] public section
 
 /-!
 # Cyclic point-orbit covers in arbitrary characteristic
@@ -46,7 +50,7 @@ theorem permutationFunctionRepresentation_polynomial_span_orbitCover
       rw [Module.AEval'.X_pow_smul_of, map_pow]
       rfl
     rw [heq] at hpow
-    simpa only [rho, permutationFunctionRepresentation_single, hm] using hpow
+    simpa only [rho, permutationFunctionRepresentation_single, hm] using! hpow
   have hall : ∀ v : X → k, polyEquiv v ∈ P := by
     intro v
     have hdecomp : (∑ i, v i • (Pi.single i 1 : X → k)) = v := by
@@ -60,11 +64,11 @@ theorem permutationFunctionRepresentation_polynomial_span_orbitCover
     have hp : (∑ i, v i • polyEquiv (Pi.single i 1)) ∈ P :=
       P.sum_mem fun i _ ↦ P.smul_of_tower_mem (v i) (hdelta i)
     have heq : (∑ i, v i • polyEquiv (Pi.single i 1)) = polyEquiv v := by
-      simpa only [map_sum, map_smul] using congrArg polyEquiv hdecomp
+      simpa only [map_sum, map_smul] using! congrArg polyEquiv hdecomp
     exact heq ▸ hp
   apply top_unique
   intro x _
-  simpa only [LinearEquiv.apply_symm_apply] using hall (polyEquiv.symm x)
+  simpa only [LinearEquiv.apply_symm_apply] using! hall (polyEquiv.symm x)
 
 /-- One `n`-place cyclic point-orbit cover gives a uniform `n`-generator
 bound, with no restriction on the characteristic or the element order. -/

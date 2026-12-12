@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FiniteConjugacyCardinalCover
-import Mathlib.Algebra.Group.Subgroup.Pointwise
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteConjugacyCardinalCover
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+
+@[expose] public section
 
 /-!
 # Complete normal registries from conjugacy-class joins
@@ -16,6 +20,7 @@ normal states.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.OrbitProfileProduct
-import SymmetricSubgroupAsymptotics.PGroupTransitiveDegree
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.OrbitProfileProduct
+public import SymmetricSubgroupAsymptotics.PGroupTransitiveDegree
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # Extract all original singleton occurrences with their exact factorial
@@ -14,6 +18,7 @@ the exact divisor f!, without iterating one-point upper bounds.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -137,7 +142,8 @@ theorem action_separated (hsep : OrbitActionTypesSeparated Ω U)
       apply hdegree b
       have h := (Fintype.card_congr e).symm
       cases a
-      simpa only [point_card_singleton] using h
+      simp only [point_card_singleton] at h
+      exact h
   | inr a =>
     cases b with
     | inl b =>
@@ -145,7 +151,8 @@ theorem action_separated (hsep : OrbitActionTypesSeparated Ω U)
       apply hdegree a
       have h := Fintype.card_congr e
       cases b
-      simpa only [point_card_singleton] using h
+      simp only [point_card_singleton] at h
+      exact h
     | inr b => exact congrArg Sum.inr (hsep a b e hab hba)
 
 def remainingDegree : ℕ := ∑ a, m a * Fintype.card (Ω a)

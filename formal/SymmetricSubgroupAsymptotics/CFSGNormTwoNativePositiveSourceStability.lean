@@ -103,6 +103,8 @@ private theorem coordinates_nonzero (z : L) (j : HalfIndex A)
 private theorem source_weight_image (a : Fin r) (j : HalfIndex A) :
     ⁅phi (generator A (.H a)),target A hd hs hp phi j⁆=
       halfWeight A a j • target A hd hs hp phi j := by
+  change ⁅phi (generator A (.H a)),phi (half A hd hs hp false j)⁆=
+    halfWeight A a j • phi (half A hd hs hp false j)
   have h:=congrArg (fun z=>phi z) (half_weight A hd hs hp false a j)
   simpa only [LieHom.map_lie,map_smul,coroot,Bool.false_eq_true,if_false] using h
 
@@ -302,7 +304,9 @@ private theorem lowering_height (i : Fin r) (j : HalfIndex A)
 private theorem embedded_weight (a : Fin r) (j : HalfIndex A) :
     (integerPairing A (Pi.single a 1) (label A (embed A j)):ℚ)=halfWeight A a j := by
   cases j with
-  | inl i => simp only [embed,label,halfWeight,map_zero,Int.cast_zero]
+  | inl i =>
+    change (integerPairing A (Pi.single a 1) (0 : Fin r→ℤ):ℚ)=0
+    rw [map_zero,Int.cast_zero]
   | inr k => rfl
 
 include hdiag in
@@ -376,7 +380,9 @@ theorem positive_source_tables :
       obtain ⟨i,p,hh,_,_,hpath⟩:=source_parent A hd hs hp false k hn
       have hnative : ⁅phi (rootVector A false i),target A hd hs hp phi (.inr p)⁆=
           target A hd hs hp phi (.inr k) := by
-        simpa only [target,LieHom.map_lie] using congrArg (fun z=>phi z) hpath
+        change ⁅phi (rootVector A false i),phi (source A hd hs hp false p).val⁆=
+          phi (source A hd hs hp false k).val
+        simpa only [LieHom.map_lie] using congrArg (fun z=>phi z) hpath
       refine ⟨i,.inr p,1,one_ne_zero,rootHeight_pos A p,hh,?_,?_⟩
       · simpa only [half,one_smul] using hpath
       · change coordinates A b u ⁅phi (rootVector A false i),target A hd hs hp phi (.inr p)⁆=

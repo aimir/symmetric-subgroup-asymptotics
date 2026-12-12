@@ -6,6 +6,7 @@ socle normal-generator bound two. The original normal registries remain
 the owners of the quotient family. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

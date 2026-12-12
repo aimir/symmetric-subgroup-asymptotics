@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootAdjacency
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveRootProducts
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectivePlaneLabel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootAdjacency
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveRootProducts
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectivePlaneLabel
+
+@[expose] public section
 
 /-! The exact original natural root-line incidence test descends to
 the ACTUAL central quotient. Specific root products and commutation lift
 by common fixed vectors, not by lifting an arbitrary automorphism. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveRootAdjacency
@@ -27,10 +32,10 @@ theorem root_eq_one_of_projective_eq_one (s : ℕ)
   have hh : projection K s (g * highestRoot K s a * g⁻¹) =
       projection K s (1 * highestRoot K s 0 * (1 : elementaryRootGroup K (s + 4))⁻¹) := by
     simpa only [CFSGOrthogonalDIndexRootPlaneImage.highestRoot_zero K s,
-      mul_one, one_mul, inv_one, map_one] using he
+      mul_one, one_mul, inv_one, map_one] using! he
   have hu := conjugate_highestRoot_eq_of_projective_eq K s g 1 a 0 hh
   simpa only [CFSGOrthogonalDIndexRootPlaneImage.highestRoot_zero K s,
-    mul_one, one_mul, inv_one] using hu
+    mul_one, one_mul, inv_one] using! hu
 
 theorem projective_root_product_adjacency_iff (s : ℕ)
     (g h : elementaryRootGroup K (s + 4))

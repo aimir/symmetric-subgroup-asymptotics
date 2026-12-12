@@ -1,5 +1,9 @@
-import Mathlib.Data.Matrix.Block
-import Mathlib.Algebra.Group.Hom.Basic
+module
+
+public import Mathlib.Data.Matrix.Block
+public import Mathlib.Algebra.Group.Hom.Basic
+
+@[expose] public section
 
 /-! Extend a literal matrix by an identity block. This is a monoid
 homomorphism, so it retains exact word powers. -/

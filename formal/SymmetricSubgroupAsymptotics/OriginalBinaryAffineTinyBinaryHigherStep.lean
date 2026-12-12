@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineThreeComplementInterval
-import SymmetricSubgroupAsymptotics.BinaryGeneralLinearOddSmallStrictMultiplicities
-import SymmetricSubgroupAsymptotics.TinyComplementHigherEnvelopes
-import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineThreeComplementInterval
+public import SymmetricSubgroupAsymptotics.BinaryGeneralLinearOddSmallStrictMultiplicities
+public import SymmetricSubgroupAsymptotics.TinyComplementHigherEnvelopes
+public import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+
+@[expose] public section
 
 /-! The entire higher-dimensional tiny binary-primary family on the
 original action. Its top degree is three times its actual binary divisor;
 the actual two-divisor cost and exact ceiling rounding are retained.
 Only the genuine smaller-top ceiling is an inductive hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineTinyBinaryHigherStep
 open OriginalAffineBlockCharacteristicHead OriginalBinaryAffineExactChooseDivisorCost
@@ -39,7 +44,7 @@ theorem genRank_le_ceiling_of_three_mul_binary (hp : P.p = 2)
   have hd4' : 4 ≤ d := hd4
   have hd6' : d ≤ 6 := hd6
   have ht : 2 ≤ t := by
-    simpa only [t,Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [t,Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have ht0 : t ≠ 0 := by omega
   have hm0 : 0 ≤ m := by positivity
   have hmC : m ≤ C := by
@@ -55,7 +60,7 @@ theorem genRank_le_ceiling_of_three_mul_binary (hp : P.p = 2)
     have hn := BinaryGeneralLinearOddSmallStrictMultiplicities.total_le_square_sub_two d hd4' hd6'
     have hR : (totalMultiplicity d : ℝ) ≤ ((d^2-2 : ℕ) : ℝ) := by exact_mod_cast hn
     have hdSq : 2 ≤ d^2 := by nlinarith only [Nat.mul_le_mul hd4' hd4']
-    simpa only [C,Nat.cast_sub hdSq,Nat.cast_pow,Nat.cast_ofNat] using hR
+    simpa only [C,Nat.cast_sub hdSq,Nat.cast_pow,Nat.cast_ofNat] using! hR
   have hmA : m ≤ (d : ℝ)*((d : ℝ)+1)/2 := by
     have hh := matchingMultiplicity_le_triangle d 2
     have heven := Nat.two_mul_div_two_of_even (Nat.even_mul_pred_self d)
@@ -111,7 +116,7 @@ theorem genRank_le_ceiling_of_three_mul_binary (hp : P.p = 2)
     linarith only [hh,haR]
   have hM4 : 4 ≤ 2^a := by
     have hh := Nat.pow_le_pow_right (by decide : 0 < 2) ha2
-    simpa only [show (2 : ℕ)^2 = 4 by decide] using hh
+    simpa only [show (2 : ℕ)^2 = 4 by decide] using! hh
   have hscaled := TinyComplementHigherEnvelopes.binary_envelope_le d hd4'
     ((2 : ℝ)^a) m C u L (by exact_mod_cast hM4) hm0 hmA hmC hC
     (min_le_right _ _) hL hLhi
@@ -127,7 +132,7 @@ theorem genRank_le_ceiling_of_three_mul_binary (hp : P.p = 2)
   have htopR : (MarkedC4.genRank block.Top : ℝ) ≤
       (traceyPermutationGeneratorCeiling t : ℝ) := by
     exact_mod_cast (show MarkedC4.genRank block.Top ≤ traceyPermutationGeneratorCeiling t by
-      simpa only [t,Fintype.card_eq_nat_card] using htop)
+      simpa only [t,Fintype.card_eq_nat_card] using! htop)
   change (MarkedC4.genRank block.Top : ℝ) ≤
     (⌈(t : ℝ)/Real.sqrt L⌉₊ : ℝ) at htopR
   have htR : (0 : ℝ) < t := by exact_mod_cast (show 0 < t by omega)
@@ -156,7 +161,7 @@ theorem genRank_le_ceiling_of_three_mul_binary (hp : P.p = 2)
   have hn : n = 2^d*t := by
     calc
       n = Nat.card block.Fibre*Nat.card block.Points := by
-        simpa only [Nat.card_fin] using block.degree_product.symm
+        simpa only [Nat.card_fin] using! block.degree_product.symm
       _ = 2^d*t := by
         rw [fibre_card_eq_prime_pow_dimension J block P,hp]
         simp only [d,t,Fintype.card_eq_nat_card]

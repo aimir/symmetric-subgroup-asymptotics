@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.PGroupNormalGeneratorCharacterEquality
 The SAME original derived denominator is retained in the image/radical
 intersection and the exact relative-head price. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
@@ -22,7 +25,7 @@ theorem subgroup_map_inf_eq_of_kernel_le_right
     rw [map_mul,map_inv,hax,hbx,mul_inv_cancel]
   have haD : a∈D := by
     have hh := D.mul_mem (hker (MonoidHom.mem_ker.mpr hab)) hb
-    simpa only [mul_assoc,inv_mul_cancel,mul_one] using hh
+    simpa only [mul_assoc,inv_mul_cancel,mul_one] using! hh
   exact ⟨a,⟨ha,haD⟩,hax⟩
 
 /-- Only a literal source derived denominator is used in transporting

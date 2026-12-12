@@ -1,8 +1,12 @@
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.LinearAlgebra.Matrix.CharP
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.RingTheory.Nilpotent.Basic
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.LinearAlgebra.Matrix.CharP
+public import Mathlib.Algebra.CharP.Lemmas
+public import Mathlib.RingTheory.Nilpotent.Basic
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Symbolic nilpotence and defining-characteristic order for actual
 upper unitriangular matrices. There is no finite matrix enumeration. -/

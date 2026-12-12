@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCollineationSimilitudes
-import SymmetricSubgroupAsymptotics.CFSGOrbitCoverCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCollineationSimilitudes
+public import SymmetricSubgroupAsymptotics.CFSGOrbitCoverCardinality
+
+@[expose] public section
 
 /-! Counting the actual orthogonality-preserving collineations charges
 PGSp and the field stabilizer, rather than the whole PGL. The scalar
 kernel has already been cancelled in the actual projective image. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped LinearAlgebra.Projectivization
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticCollineationSimilitudes

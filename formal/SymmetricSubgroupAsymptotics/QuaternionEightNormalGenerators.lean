@@ -6,6 +6,7 @@ import Mathlib.GroupTheory.SpecificGroups.Quaternion
 quotient. Every normal subgroup therefore needs two generators, without
 normal enumeration or a split presentation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.QuaternionEightNormalGenerators

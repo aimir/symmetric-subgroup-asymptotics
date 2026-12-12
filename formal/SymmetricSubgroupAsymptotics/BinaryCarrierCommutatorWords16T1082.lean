@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierDerivedCharacters16T1082
-import SymmetricSubgroupAsymptotics.PrimeDerivedCommutatorPairing
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDerivedCharacters16T1082
+public import SymmetricSubgroupAsymptotics.PrimeDerivedCommutatorPairing
+
+@[expose] public section
 
 /-! Exact original-generator commutator coefficients. Every group equation
 is checked on the sixteen original points. The coefficients apply to all
 whole-original-group invariant derived characters through their actual
 three-coordinate equivalence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -17,7 +22,7 @@ open BinaryCarrierDerivedCharacters16T1082
 private abbrev g := BinaryActionData16.node1082Generators
 private abbrev words := BinaryCarrierDerivedOrder16T1082.basisWords
 
-private def commutatorWords (i j : Fin 6) : List (Fin 4) :=
+def commutatorWords (i j : Fin 6) : List (Fin 4) :=
   ![![[],[],[],[0],[1],[]],
     ![[],[],[],[2],[1],[1]],
     ![[],[],[],[0],[0,1,2],[0]],

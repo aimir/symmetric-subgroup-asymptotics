@@ -1,11 +1,16 @@
-import Mathlib.Data.Nat.Choose.Central
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Log.Base
+module
+
+public import Mathlib.Data.Nat.Choose.Central
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+
+@[expose] public section
 
 /-! An elementary squared Wallis estimate with the constant required by
 all primary induced-module consumers. No asymptotic binomial theorem is
 assumed; the central recurrence gives a finite algebraic induction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CentralBinomialSquareRootBound
 
 theorem even_square (m : ℕ) :
@@ -36,7 +41,7 @@ theorem odd_central (m : ℕ) :
   rw [Nat.centralBinom_eq_two_mul_choose,show 2*(m+1)=(2*m+1)+1 by omega,
     Nat.choose_succ_succ]
   have hs : (2*m+1).choose (m+1)=(2*m+1).choose m := by
-    simpa only [show 2*m+1-(m+1)=m by omega] using
+    simpa only [show 2*m+1-(m+1)=m by omega] using!
       (Nat.choose_symm (by omega : m+1≤2*m+1)).symm
   rw [hs]
   omega

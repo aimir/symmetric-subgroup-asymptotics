@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierOccurrenceWord
-import SymmetricSubgroupAsymptotics.BinaryCarrierTerminalFamily
-import SymmetricSubgroupAsymptotics.CriticalProductTransport
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierOccurrenceWord
+public import SymmetricSubgroupAsymptotics.BinaryCarrierTerminalFamily
+public import SymmetricSubgroupAsymptotics.CriticalProductTransport
+
+@[expose] public section
 
 /-! Regroup original critical and carrier occurrences into one terminal
 product. Every original coordinate remains full, including each regular
 C2 and V4 occurrence. The entire critical product need not be full.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierCriticalOccurrence
@@ -112,7 +117,8 @@ def toTerminal (P : Subgroup (OriginalProduct p F m) → Prop)
     (tailFull_map_iff p F m e K.1).mpr K.2.1.2, ?_, hc, ?_⟩
   · intro i
     have h := criticalProfileCoordinateFull_nonabelian p _ hc i
-    simpa only [Subgroup.map_map] using h
+    simp only [Subgroup.map_map] at h ⊢
+    exact h
   · rw [decode_map]
     exact K.2.2
 

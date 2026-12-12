@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGNormalSubgroupSimpleProduct
-import Mathlib.GroupTheory.IsSubnormal
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormalSubgroupSimpleProduct
+public import Mathlib.GroupTheory.IsSubnormal
+
+@[expose] public section
 
 /-! Subnormal subgroups of a finite product of nonabelian simple groups
 are literal coordinate products. Normality is proved along the given
 subnormal chain, not imported as a structural or classification input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSubnormalSimpleProduct
 open CFSGNormalSubgroupSimpleProduct
@@ -30,9 +35,9 @@ theorem normal_of_subnormal (N : Subgroup (∀ i, S i)) (hN : N.IsSubnormal) : N
         · have hgi : g i ∈ K.map (Pi.evalMonoidHom S i) := by rw [ht]; trivial
           obtain ⟨x, hx, hxi⟩ := hgi
           have he : x i = g i := hxi
-          simpa only [k, if_pos ht, he] using
+          simpa only [k, if_pos ht, he] using!
             coordinate_mem_of_normal_simple S K hn ⟨x, hx⟩ i
-        · simpa only [k, if_neg ht, Pi.mulSingle_one] using K.one_mem
+        · simpa only [k, if_neg ht, Pi.mulSingle_one] using! K.one_mem
       rw [← Finset.noncommProd_mulSingle k]
       exact K.noncommProd_mem _ (fun i _ => hi i)
     have he : g * n * g⁻¹ = k * n * k⁻¹ := by

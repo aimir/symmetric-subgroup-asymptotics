@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBCharTwoProjectiveEquiv
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSimpleIndexReduction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBCharTwoProjectiveEquiv
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSimpleIndexReduction
+
+@[expose] public section
 
 /-! Both quantitative simple-index conclusions for the original
 characteristic-two B family, via the proved actual projective C quotient.
 C simplicity is transferred from the original B model, not assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreMatrices

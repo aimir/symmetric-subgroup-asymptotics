@@ -55,7 +55,7 @@ theorem eq_one_of_isConj_rep1A {x : M11}
     rwa [representativeM11_rep1AIndex_eq_one] at hg
   have hgx : g * x = g := by
     rw [mul_inv_eq_iff_eq_mul] at hg1
-    simpa using hg1
+    simpa using! hg1
   exact mul_left_cancel hgx
 
 /-- The identity row has a singleton conjugacy orbit. -/
@@ -74,6 +74,7 @@ theorem rep1AConjOrbit_card :
     rw [hxone, hyone]
   · refine ⟨⟨1, ?_⟩⟩
     rw [ConjAct.mem_orbit_conjAct, representativeM11_rep1AIndex_eq_one]
+    exact IsConj.refl 1
 
 set_option maxHeartbeats 1000000 in
 -- The ten cases unfold the concrete class-size table and the verified orbit certificates.
@@ -118,10 +119,8 @@ theorem classOrbit_ncard (i : Fin 10) :
 /-- The `M11` element order of every representative matches the class-table row. -/
 theorem representativeM11_orderOf_eq (i : Fin 10) :
     orderOf (representativeM11 i) = classElementOrder i := by
-  change orderOf (⟨representativePerm i, Word.eval_mem_M11Subgroup (representativeWord i)⟩ :
-    M11) = classElementOrder i
-  rw [Subgroup.orderOf_mk]
-  exact representativePerm_orderOf_eq i
+  exact (Subgroup.orderOf_coe (representativeM11 i)).symm.trans
+    (representativePerm_orderOf_eq i)
 
 /-- Conjugate group elements have the same order. -/
 theorem orderOf_eq_of_isConj {x y : M11} (hxy : IsConj x y) :
@@ -138,9 +137,9 @@ theorem classOrbit_disjoint_of_order_ne {i j : Fin 10}
   rw [Set.disjoint_left]
   intro x hxi hxj
   have hxi' : IsConj x (representativeM11 i) := by
-    simpa [classOrbit] using (ConjAct.mem_orbit_conjAct.mp hxi)
+    simpa [classOrbit] using! (ConjAct.mem_orbit_conjAct.mp hxi)
   have hxj' : IsConj x (representativeM11 j) := by
-    simpa [classOrbit] using (ConjAct.mem_orbit_conjAct.mp hxj)
+    simpa [classOrbit] using! (ConjAct.mem_orbit_conjAct.mp hxj)
   have hi := orderOf_eq_of_isConj hxi'
   have hj := orderOf_eq_of_isConj hxj'
   exact horder (by

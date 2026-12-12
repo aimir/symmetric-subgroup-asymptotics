@@ -10,6 +10,7 @@ and every original normal quotient. Its historical (2,1) record admits the
 proved alternate profile (3,1). -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

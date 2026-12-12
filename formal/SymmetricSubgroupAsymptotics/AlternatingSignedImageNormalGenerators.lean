@@ -9,6 +9,7 @@ ambient normal-generator bound two. The modular extension is kept
 nonsplit: the actual binary kernel module contributes one and its literal
 top image contributes one. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.AlternatingSignedImageNormalGenerators

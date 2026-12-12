@@ -10,6 +10,7 @@ from the published ternary translation-layer estimate.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -45,13 +46,13 @@ noncomputable def degreeThreeEighteenThreeSignIdentitySource
   let T := translationLayerEnvelopeOver block P H Q
   have hpd := degreeThree_translation_prime_dim block P hr
   have hp : P.p = 3 := by
-    simpa only [localTranslationChart] using hpd.1
+    simpa only [localTranslationChart] using! hpd.1
   have hs2 : 2 ≤ Nat.card block.Points := by omega
   have hv2 : 2 ≤ quotientDegree block := by
     rw [degreeThree_quotientDegree_eq_twice_blocks block hr]
     omega
   have hw : w = 54 := by
-    simpa only [hr, heighteen] using width_eq block
+    simpa only [hr, heighteen] using! width_eq block
   have hcoeff0 := translationLayerJointCapacity_coefficient_le block P
     hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm
   have hcoeff : H.coefficient ≤ (3 : ℝ) ^
@@ -59,7 +60,7 @@ noncomputable def degreeThreeEighteenThreeSignIdentitySource
         (traceyInducedGeneratorCeiling 1 (Nat.card block.Points))
         (traceyPermutationGeneratorCeiling w) w 3 := by
     rw [degreeThreeThreeSignJointCapacity_coefficient_eq]
-    simpa only [hpd.1, hpd.2, hp, Fintype.card_eq_nat_card] using hcoeff0
+    simpa only [hpd.1, hpd.2, hp, Fintype.card_eq_nat_card] using! hcoeff0
   have hD := degreeThreeTranslationCoefficient_bound
     (Nat.card block.Points) w hs2
       (by rw [heighteen, hw])
@@ -79,9 +80,9 @@ noncomputable def degreeThreeEighteenThreeSignIdentitySource
         (mul_nonneg (div_nonneg hlog (by positivity)) H.capacity_nonneg)
         le_rfl
     · simpa only [T, translationLayerEnvelopeOver_v, Q,
-        RelativeCompleteSourceEnvelope.identity] using hv2
+        RelativeCompleteSourceEnvelope.identity] using! hv2
     · have hep : (elementaryChart block P).p = 3 := by
-        simpa only [elementaryChart] using hp
+        simpa only [elementaryChart] using! hp
       have hcap : H.capacity = 3 :=
         degreeThreeThreeSignJointCapacity_capacity block P
           hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm
@@ -95,7 +96,7 @@ noncomputable def degreeThreeEighteenThreeSignIdentitySource
         simp only [Real.logb_pow,
           Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2), mul_one] at h
         exact (le_div_iff₀ (by norm_num : (0 : ℝ) < 5)).2 (by
-          simpa only [mul_comm] using le_of_lt h)
+          simpa only [mul_comm] using! le_of_lt h)
       have hraw : preE7CharacterRho * w ≤
           ((evenWidth w : ℝ) - quotientDegree block) / 8 -
             Real.logb 2 3 / 3 * H.capacity := by
@@ -104,13 +105,13 @@ noncomputable def degreeThreeEighteenThreeSignIdentitySource
         linarith
       simpa only [T, translationLayerEnvelopeOver_v,
         translationLayerEnvelopeOver_eta, Q,
-        RelativeCompleteSourceEnvelope.identity, hep, add_zero] using hraw
+        RelativeCompleteSourceEnvelope.identity, hep, add_zero] using! hraw
     · intro b
       simpa only [T, translationLayerEnvelopeOver_coefficient, Q,
-        RelativeCompleteSourceEnvelope.identity, mul_one] using hD b
+        RelativeCompleteSourceEnvelope.identity, mul_one] using! hD b
   let D : DegreeThreeSignedQuotientSourceData block P H :=
     { quotientEnvelope := Q
-      ambientMargin := by simpa only [T] using hM }
+      ambientMargin := by simpa only [T] using! hM }
   exact DegreeThreeSignedQuotientSourceData.source block P D
 
 end PrimitiveAffineImprimitiveBlockTransfer

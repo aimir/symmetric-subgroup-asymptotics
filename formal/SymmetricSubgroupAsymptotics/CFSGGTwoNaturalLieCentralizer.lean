@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalComponent
-import SymmetricSubgroupAsymptotics.CFSGGTwoInvariantAxis
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalComponent
+public import SymmetricSubgroupAsymptotics.CFSGGTwoInvariantAxis
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! The literal natural group has trivial centralizer of the four
 folded simple Lie matrices. The quadratic form and fixed axis reduce
@@ -40,6 +44,7 @@ theorem natural_eq_one_of_lie_commutation (g : naturalGroup K)
   · have ha : a = 1 := by simpa only [hb, sub_zero] using hdiff
     apply Subtype.ext
     apply Units.ext
+    change (g.val : Mat K) = 1
     simpa only [ha, hb, one_smul, zero_smul, add_zero] using hab
 
 end SymmetricSubgroupAsymptotics.CFSGGTwoNaturalLieCentralizer

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalSimpleRootGeneration
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylLatticeLinear
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalSimpleRootGeneration
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylLatticeLinear
+
+@[expose] public section
 
 /-! Actual simple-reflection words act transitively on the original
 simple-root labels of a connected norm-two coordinate Cartan model.

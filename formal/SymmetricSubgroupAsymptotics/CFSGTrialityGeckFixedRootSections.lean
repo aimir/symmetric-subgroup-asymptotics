@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedRootWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedRootWords
+
+@[expose] public section
 
 /-! Explicit fixed sections for the three short and three long triality
 orbits, transported by the actual fixed relative Weyl words. These are
 genuine fixed matrices; their full height-quotient range is proved later. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

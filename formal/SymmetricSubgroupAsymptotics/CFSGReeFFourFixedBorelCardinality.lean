@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveCardinality
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedDiagonalCardinality
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPositiveNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveCardinality
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedDiagonalCardinality
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPositiveNormalizer
+
+@[expose] public section
 
 /-! Exact U-D coordinates of the actual original fixed upper envelope.
 Both existence and uniqueness come from the checked original source
 factorization, before a derived or central quotient is taken. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

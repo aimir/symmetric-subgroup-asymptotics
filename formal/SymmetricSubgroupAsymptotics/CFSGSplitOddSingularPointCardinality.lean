@@ -1,10 +1,14 @@
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Data.Finite.Sum
-import Mathlib.Data.Finite.Prod
-import Mathlib.Algebra.Field.Defs
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Data.Finite.Sum
+public import Mathlib.Data.Finite.Prod
+public import Mathlib.Algebra.Field.Defs
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! A hyperbolic-pair chart bounds the zero cone without an order
 formula for an orthogonal group. The residual function is arbitrary:

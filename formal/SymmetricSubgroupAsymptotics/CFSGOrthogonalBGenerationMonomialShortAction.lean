@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationShortArrays
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationMonomialAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationShortArrays
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationMonomialAction
+
+@[expose] public section
 
 /-! Exact short-root transport by an actual monomial unit. The two
 linear weights and the quadratic coefficient are checked together; this
 does not replace a quadratic short root by a square-zero transvection. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationMonomialShortAction
@@ -33,7 +38,7 @@ theorem short_conjugation (W : (Mat K r)ˣ) (σ : Equiv.Perm (Index r))
     (hl : d (σ.symm (Sum.inl b)) = l * d (middle r))
     (hr : d (middle r) = l * d (σ.symm (Sum.inl (paired r b)))) :
     W * shortUnit K r b a * W⁻¹ = shortUnit K r c (l * a) := by
-  have hdm' : d (σ.symm (middle r)) ≠ 0 := by simpa only [hm] using hdm
+  have hdm' : d (σ.symm (middle r)) ≠ 0 := by simpa only [hm] using! hdm
   have hleft (x : K) : d (σ.symm (Sum.inl b)) * x / d (σ.symm (middle r)) = l * x := by
     rw [hm, hl]
     field_simp [hdm]

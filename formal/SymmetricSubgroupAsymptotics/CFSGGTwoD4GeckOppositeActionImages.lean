@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckPositiveCartanKernel
-import SymmetricSubgroupAsymptotics.CFSGFFourOppositeCartanActions
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOppositeIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckPositiveCartanKernel
+public import SymmetricSubgroupAsymptotics.CFSGFFourOppositeCartanActions
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOppositeIntersection
+
+@[expose] public section
 
 /-! The two original G2 Cartan tensors separate opposite D4 unipotent
 images in the SAME cubic integral-image action. In particular this is
 an actual disjointness proof, independent of any full-kernel centrality
 or representation-faithfulness assertion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical TensorProduct
@@ -64,7 +69,7 @@ theorem positive_eq_one_of_opposite_action_eq (K : Type) [Field K]
       exact opposite_equal_cartan_action_fixes ambientHeight g.val h.val hp hn
         (fun a : GeckIndex=>(cartanFunctional i (rootWeight a) : K)) hv
     have hm := congrArg (fun M : Matrix GeckIndex GeckIndex K=>M*(g.val : Matrix GeckIndex GeckIndex K)) hd
-    simpa only [mul_assoc,Units.inv_mul,mul_one] using hm
+    simpa only [mul_assoc,Units.inv_mul,mul_one] using! hm
   let u : Positive K := ⟨g.val,hg⟩
   have hu : u=1 := positive_cartan_centralizer_trivial K u hc
   apply Subtype.ext

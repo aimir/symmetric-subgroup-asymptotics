@@ -9,6 +9,7 @@ published primitive-socle/catalogue inputs. Transitivity supplies a mover;
 the universal polynomial supplies the module bound. No stored row, chosen
 word, normal census, or per-action matrix is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.SixPairPrimitiveRepresentativeSource

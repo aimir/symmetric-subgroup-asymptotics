@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.TerminalRecords
-import SymmetricSubgroupAsymptotics.TerminalGraphClassification
+module
+
+public import SymmetricSubgroupAsymptotics.TerminalRecords
+public import SymmetricSubgroupAsymptotics.TerminalGraphClassification
+
+@[expose] public section
 
 /-!
 # Terminal records on the complete original exterior
@@ -10,6 +14,7 @@ graph. Thus arbitrary weights on that image retain the original record divisor.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

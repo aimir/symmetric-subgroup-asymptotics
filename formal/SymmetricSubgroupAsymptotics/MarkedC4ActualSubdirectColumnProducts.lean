@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualLayerImageCard
 source. Both use the SAME «prefix» chain, diagonal groups and lifted sets.
 No independent maximal source types or character-extension assumption occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualSubdirectColumnProducts
@@ -62,9 +63,9 @@ theorem chain_step (m : ℕ) (hm : m<t) :
     apply Subgroup.normalClosure_le_normal
     intro x hx
     apply Subgroup.subset_closure
-    simpa only [Finset.coe_image] using hx
+    simpa only [Finset.coe_image] using! hx
   have hh := hmap.trans (sup_le_sup hc le_rfl)
-  simpa only [chain,sets,dif_pos hm] using hh
+  simpa only [chain,sets,dif_pos hm] using! hh
 
 /-- The cardinal factor is the SAME actual diagonal, proved through the
 actual coordinate factorization rather than a separate worst-case rank. -/
@@ -74,7 +75,7 @@ theorem chain_card_step (m : ℕ) (hm : m<t) :
     (Abelianization.of : H →* Abelian F H) (coordinate F H ⟨m,hm⟩)
     («prefix» F H m) («prefix» F H (m+1)) (prefix_mono F H m)
     (prefix_kernel F H ⟨m,hm⟩)
-  simpa only [chain,layerOrder,dif_pos hm,diagonal] using hh
+  simpa only [chain,layerOrder,dif_pos hm,diagonal] using! hh
 
 /-- BOTH binary column capacities are instances of one concrete cardinal
 filtration, with identical physical groups and identical generator sets. -/

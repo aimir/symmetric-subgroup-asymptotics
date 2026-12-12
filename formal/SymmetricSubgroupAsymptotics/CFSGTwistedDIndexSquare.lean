@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeOrderRecurrence
-import SymmetricSubgroupAsymptotics.CFSGTwistedDIndexPointUpper
-import SymmetricSubgroupAsymptotics.CFSGTwistedDIndexNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeOrderRecurrence
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDIndexPointUpper
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDIndexNumerics
+
+@[expose] public section
 
 /-! The squared least-index inequality for the SAME original twisted-D
 model in every classified rank. Actual fixed-vector orbits and two
 root-word hyperbolic-frame charts supply both quantitative bounds;
 no classical order formula or outer-automorphism bound is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDIndexSquare
@@ -37,7 +42,7 @@ theorem original_leastProperIndex_square_lt_card (s : ℕ) (q : CFSG.PrimePower)
   let e := originalRelativeProjectiveEquiv s q
   have h := relative_leastProperIndex_square_lt_card s q ell
     (CFSGReduction.leastProperIndex_of_mulEquiv e ell hell)
-  simpa only [Nat.card_congr e.toEquiv] using h
+  simpa only [Nat.card_congr e.toEquiv] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedDIndexSquare
 

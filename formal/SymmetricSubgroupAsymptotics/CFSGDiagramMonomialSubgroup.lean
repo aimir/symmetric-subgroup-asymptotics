@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGCartanPowerIndex
-import Mathlib.Algebra.Group.Equiv.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCartanPowerIndex
+public import Mathlib.Algebra.Group.Equiv.Basic
+
+@[expose] public section
 
 /-! A diagram-equivariant monomial endomorphism restricts to the literal
 field-diagram fixed tuples. Its restricted kernel injects into the full
 kernel, so a checked one-factor Smith certificate bounds its image index.
 No surjectivity on fixed points is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGDiagramMonomialSubgroup
@@ -74,7 +79,6 @@ theorem fixedPowerHom_range_index_le (S : OneFactorCertificate A i d) [NeZero d]
       Nat.card_le_card_of_injective
         (fun x => kernelRoot S K (kernelInclusion p sigmaK A hA x))
         ((kernelRoot_injective S K).comp (kernelInclusion_injective p sigmaK A hA))
-    _=Fintype.card (rootsOfUnity d K) := Nat.card_eq_fintype_card
     _≤d := card_rootsOfUnity (R := K) (k := d)
 
 end SymmetricSubgroupAsymptotics.CFSGDiagramMonomialSubgroup

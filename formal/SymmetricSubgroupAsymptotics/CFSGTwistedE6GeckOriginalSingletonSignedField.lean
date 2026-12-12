@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalMixedA2
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalSingletonField
-import SymmetricSubgroupAsymptotics.CFSGA2SemilinearRigidity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalMixedA2
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalSingletonField
+public import SymmetricSubgroupAsymptotics.CFSGA2SemilinearRigidity
+
+@[expose] public section
 
 /-! The SAME field automorphism and reciprocal scalars act on both signs
 of the singleton ORIGINAL A2. Negative parameters follow from actual mixed
 incidence and intrinsic negative-chart preservation, with no Aut lift. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -47,7 +52,7 @@ theorem singleton_negative_of_positive (q : CFSG.PrimePower)
   have hw : ∀b,f (w b)=w ((c*d)*tau b) :=
     third_parameter_semilinear u v w hp f.toMonoidHom tau c d hi hj
   have hneg : (singletonOriginalHom q true i).range.map f.toMonoidHom=(singletonOriginalHom q true i).range := by
-    simpa only [originalSignedRoot_singleton] using
+    simpa only [originalSignedRoot_singleton] using!
       original_pair_stabilizer_fixes_signed_roots q f hU hV true (singletonOrbit i)
   exact opposite_parameter_semilinear v n w
     ((singletonOriginalHom_injective q false j).comp Multiplicative.ofAdd.injective)

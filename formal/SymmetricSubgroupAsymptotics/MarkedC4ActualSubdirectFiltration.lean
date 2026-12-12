@@ -5,6 +5,7 @@ The same diagonal factor subgroups supply actual lifted normal generators.
 This constructs the structural input for simultaneous abelianization columns;
 no generator or column capacity is assumed as a new bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualSubdirectFiltration
@@ -51,7 +52,8 @@ def diagonal (i : Fin t) : Subgroup (F i) :=
 
 variable (hsurj : ∀ i,Function.Surjective (coordinate F H i))
 
-instance diagonalNormal (i : Fin t) : (diagonal F H i).Normal :=
+include hsurj in
+theorem diagonalNormal (i : Fin t) : (diagonal F H i).Normal :=
   Subgroup.Normal.map inferInstance (coordinate F H i) (hsurj i)
 
 /-- The actual previous «prefix» is precisely large enough to contain the

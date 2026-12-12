@@ -5,6 +5,7 @@ import Mathlib.Algebra.Group.Subgroup.Ker
 nonidentity automorphism fixes no nonidentity group element. These are
 structural statements, with no named-group recognition hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimeCardAutomorphismAction

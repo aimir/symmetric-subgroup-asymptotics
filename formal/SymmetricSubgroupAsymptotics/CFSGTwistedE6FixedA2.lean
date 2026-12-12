@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreFixedRootElements
-import SymmetricSubgroupAsymptotics.CFSGSerreOrdinaryTwistModels
-import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalWeyl
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSelectedRootAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreFixedRootElements
+public import SymmetricSubgroupAsymptotics.CFSGSerreOrdinaryTwistModels
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalWeyl
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSelectedRootAction
+
+@[expose] public section
 
 /-! The literal fixed A2 edge of the pinned twisted E6 construction.
 Only fixed-subgroup membership is installed here. Its derived subgroup is

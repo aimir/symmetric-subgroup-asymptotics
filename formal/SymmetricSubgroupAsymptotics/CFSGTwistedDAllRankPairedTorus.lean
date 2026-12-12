@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeElementaryGroup
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDCommutingNodeTori
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDTerminalRootCommutation
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeTorusParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeElementaryGroup
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDCommutingNodeTori
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDTerminalRootCommutation
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeTorusParameters
+
+@[expose] public section
 
 /-! Actual paired-torus words in the literal relative subgroup already
 in ranks two and three. Their two diagonal parameters remain the norm
 and Frobenius quotient of the original extension-field unit. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

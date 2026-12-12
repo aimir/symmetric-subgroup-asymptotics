@@ -9,6 +9,7 @@ The independent eight-point failed-action obstruction is discharged by
 its actual proved CFSG theorem. No local IH is used to pay a different
 global witness. The sole imprimitive factorization of9 is3×3. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.NinePointHalfDegreeCompleteCFSG
 

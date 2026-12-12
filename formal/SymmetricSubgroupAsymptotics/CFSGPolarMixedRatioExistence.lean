@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGPolarMixedLinearRatio
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPolarMixedLinearRatio
+
+@[expose] public section
 
 /-! Maximal-space linearity supplies a concrete mixed-ray ratio. The
 perpendicular hyperplane is nonzero by rank-nullity in dimension at
 least three, and the required mixed space is constructed with its
 original exact dimension. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGPolarSubspacePoints
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
@@ -14,7 +19,7 @@ theorem restrictedKernel_ne_bot_of_three_le (B : LinearMap.BilinForm K V)
     restrictedKernel B P y≠⊥ := by
   let f := restrictedPairing B P y
   have hr : Module.finrank K f.range≤1 := by
-    simpa only [Module.finrank_self] using Submodule.finrank_le f.range
+    simpa only [Module.finrank_self] using! Submodule.finrank_le f.range
   have he := f.finrank_range_add_finrank_ker
   have hm := Submodule.finrank_map_subtype_eq P.val f.ker
   intro hz

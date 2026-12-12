@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.GeneralThreeTwoSurvivingSubnormal
-import SymmetricSubgroupAsymptotics.BinaryTripleSingerIrreducible
+module
+
+public import SymmetricSubgroupAsymptotics.GeneralThreeTwoSurvivingSubnormal
+public import SymmetricSubgroupAsymptotics.BinaryTripleSingerIrreducible
+
+@[expose] public section
 
 /-! The actual three-model image recognition controls both ordinary
 image rank and the inherited action on the same three-bit translation
 chart. The whole action's irreducibility is retained in the two cases
 where the actual nontrivial subnormal image is the whole model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 
@@ -32,7 +37,7 @@ private theorem eq_top_of_map_eq_top {H K : Type} [Group H] [Group K]
   have hm : e h ∈ E.map e.toMonoidHom := by rw [he]; exact Subgroup.mem_top _
   obtain ⟨h',hh',heq⟩ := hm
   have hh : h' = h := e.injective heq
-  simpa only [hh] using hh'
+  simpa only [hh] using! hh'
 
 private theorem model_one_irreducible
     {V H : Type} [CommGroup V] [Group H]

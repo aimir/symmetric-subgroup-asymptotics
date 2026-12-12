@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4LinePencil
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4LinePencil
+
+@[expose] public section
 
 /-! A pencil inside a specified original three-space is counted by
 restriction to that SAME subspace. Both containment equations survive
 the equivalence; no abstract replacement of the ambient space occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4LinePencil
@@ -55,7 +60,7 @@ theorem planeInterval_except_card [Finite K] (U W : Submodule K V) (hUW : U ≤ 
   classical
   have hi : Module.finrank K (U.comap W.subtype) = 1 :=
     (Submodule.comapSubtypeEquivOfLe hUW).finrank_eq.trans hU
-  let eW : W ≃ₗ[K] (Fin 3 → K) := LinearEquiv.ofFinrankEq _ _ (by simpa using hW)
+  let eW : W ≃ₗ[K] (Fin 3 → K) := LinearEquiv.ofFinrankEq _ _ (by simpa using! hW)
   letI : Finite W := Finite.of_injective eW eW.injective
   letI : Finite (W ⧸ U.comap W.subtype) :=
     Finite.of_surjective (U.comap W.subtype).mkQ (U.comap W.subtype).mkQ_surjective

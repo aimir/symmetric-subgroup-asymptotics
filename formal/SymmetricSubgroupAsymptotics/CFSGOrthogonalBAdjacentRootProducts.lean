@@ -1,16 +1,21 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPairRootRealization
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootPlaneMembership
-import SymmetricSubgroupAsymptotics.CFSGTwoDimensionalCompanion
-import SymmetricSubgroupAsymptotics.CFSGAlternatingPairComposition
-import SymmetricSubgroupAsymptotics.CFSGAlternatingPairSums
-import SymmetricSubgroupAsymptotics.CFSGMatrixDisplacement
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularPlaneLabels
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPairRootRealization
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootPlaneMembership
+public import SymmetricSubgroupAsymptotics.CFSGTwoDimensionalCompanion
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingPairComposition
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingPairSums
+public import SymmetricSubgroupAsymptotics.CFSGMatrixDisplacement
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularPlaneLabels
+
+@[expose] public section
 
 /-! Actual adjacent singular root planes supply nonidentity elements
 in their SAME original root subgroups which commute and whose product
 is a long root. The construction uses a common original vector and
 actual pair-root words; no polar adjacency converse is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBIntrinsicLongRoots
@@ -65,11 +70,11 @@ theorem adjacent_planes_have_root_product (h2 : (2 : K) ≠ 0) (s : ℕ)
     (hs u huS u huS) (hs (v + w) hvwS (v + w) hvwS)
     (hs u huS (v + w) hvwS) hnvw 1
   have hx : displacement x.val = pairOperator (gram K (s + 3)).toBilin' u v := by
-    simpa only [one_smul] using hxD
+    simpa only [one_smul] using! hxD
   have hy : displacement y.val = pairOperator (gram K (s + 3)).toBilin' u w := by
-    simpa only [one_smul] using hyD
+    simpa only [one_smul] using! hyD
   have hz : displacement z.val = pairOperator (gram K (s + 3)).toBilin' u (v + w) := by
-    simpa only [one_smul] using hzD
+    simpa only [one_smul] using! hzD
   have hAC : (pairOperator (gram K (s + 3)).toBilin' u v).comp
       (pairOperator (gram K (s + 3)).toBilin' u w) = 0 :=
     pairOperator_comp_eq_zero_of_orthogonal (gram K (s + 3)).toBilin' u v w

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.BinaryMixtureSmallSupportDecay
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryMixtureSmallSupportDecay
+
+@[expose] public section
 
 /-! A fixed polynomial number of physical parameter bins preserves
 exponential negligibility, with an explicit factor-two reduction of the
 decay rate. The statement is scalar and makes no counting assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 open Filter
 
 namespace SymmetricSubgroupAsymptotics.BinaryMixtureNumerics

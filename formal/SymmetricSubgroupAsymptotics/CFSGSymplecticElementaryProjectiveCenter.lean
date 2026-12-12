@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryCenter
-import SymmetricSubgroupAsymptotics.CFSGSymplecticRootDiagonal
-import SymmetricSubgroupAsymptotics.CFSGMatrixUnipotentScalar
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryCenter
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticRootDiagonal
+public import SymmetricSubgroupAsymptotics.CFSGMatrixUnipotentScalar
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! The actual central quotient of the literal elementary symplectic
 root group is centre-free. A projective scalar ambiguity on a unipotent

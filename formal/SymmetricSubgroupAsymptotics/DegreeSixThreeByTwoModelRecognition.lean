@@ -6,6 +6,9 @@ import Mathlib.Tactic.IntervalCases
 /-! Exact axes and full-wreath models, preserving the original subgroup
 through its injective literal action and actual projection image. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite

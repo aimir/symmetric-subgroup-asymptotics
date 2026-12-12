@@ -5,6 +5,9 @@ import Mathlib.Tactic
 /-! Elementary dyadic bounds for the actual primitive relative-three-head
   tail. These estimates do not assert an ordinary generating-rank bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 namespace SymmetricSubgroupAsymptotics.CFSGPrimitiveTernaryTailNumerics
 
 theorem ternary_factorization_le_log2 (m : ℕ) (hm : m ≠ 0) :
@@ -46,7 +49,7 @@ theorem quadratic_log_tail {w : ℕ} (hw : 1024 ≤ w) :
   have ht : 20*((Nat.log2 w + 1)^2 + 2*(Nat.log2 w + 1)) <
       3*2^Nat.log2 w := by
     rw [hk]
-    simpa only [show 10+k+1 = k+11 by omega, show 10+k = k+10 by omega] using
+    simpa only [show 10+k+1 = k+11 by omega, show 10+k = k+10 by omega] using!
       dyadic_quadratic_tail k
   exact ht.trans_le (Nat.mul_le_mul_left 3 hp)
 

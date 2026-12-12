@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FusionEpimorphismLifts
-import SymmetricSubgroupAsymptotics.PrimeAbelianization
+module
+
+public import SymmetricSubgroupAsymptotics.FusionEpimorphismLifts
+public import SymmetricSubgroupAsymptotics.PrimeAbelianization
+
+@[expose] public section
 
 /-!
 # Epimorphisms to an elementary prime target
@@ -11,6 +15,7 @@ actual target equivalence rather than replacing the target by its order.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

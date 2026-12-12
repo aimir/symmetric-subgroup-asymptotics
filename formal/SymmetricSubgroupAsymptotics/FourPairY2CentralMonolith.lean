@@ -8,6 +8,7 @@ All selected facts are point equations on the original eight-point
 permutations. The final catalogue recognition and lower Xc interval are
 separate; this file does not assert the four-pair classification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FourPairY2CentralMonolith
 open FourPairY2GraphPilot

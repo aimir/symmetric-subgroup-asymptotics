@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveDegreeEighteenHeadWithoutCatalogue
 All uses of the sharp outer logarithm are below27; the unchanged quantified
 order-square estimate supplies the actual simple full socle. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure
 
@@ -49,9 +50,9 @@ theorem exists_zero_chiefSeries_of_sufficient
     apply IsMulCommutative.of_comm
     intro a b
     have hh := congrArg e (hs.is_comm.comm (e.symm a) (e.symm b))
-    simpa only [map_mul,e.apply_symm_apply] using hh
+    simpa only [map_mul,e.apply_symm_apply] using! hh
   have hi : S.index≤2 := by
-    simpa only [S,Subgroup.index_eq_card] using socle_quotient_card_le_two_of_sufficient (G := G) hindex
+    simpa only [S,Subgroup.index_eq_card] using! socle_quotient_card_le_two_of_sufficient (G := G) hindex
   have hp : 0<S.index := by rw [S.index_eq_card];exact Nat.card_pos
   by_cases hone : S.index=1
   · have ht : S=⊤ := Subgroup.index_eq_one.mp hone

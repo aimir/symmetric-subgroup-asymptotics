@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOddMiddleDetermination
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedNormalization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOddMiddleDetermination
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedNormalization
+
+@[expose] public section
 
 /-! The uniform normalized odd-dimensional point action is a
 CONSTRUCTED norm-one middle isometry. Fixedness of the whole singular
 half-section is derived; neither that fixedness nor a middle action is
 supplied as an extra input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

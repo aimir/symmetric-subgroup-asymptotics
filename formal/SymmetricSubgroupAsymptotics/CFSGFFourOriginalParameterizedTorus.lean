@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalMiddleWords
-import SymmetricSubgroupAsymptotics.CFSGFFourE6RelativeTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalMiddleWords
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6RelativeTorus
+
+@[expose] public section
 
 /-! Parameterized Weyl and torus words in the same original F4 Model.
 Their literal raw values agree with the existing folded-generated words.

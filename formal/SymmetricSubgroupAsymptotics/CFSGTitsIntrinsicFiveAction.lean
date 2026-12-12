@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicMiddleRadical
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicMiddleRadical
+
+@[expose] public section
 
 /-! The checked order-five middle element acts on the ACTUAL intrinsic
 normal 2-layer. This is an internal conjugation action; faithfulness is
 proved separately with the selected original commutator witness. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicFiveAction
@@ -14,11 +19,11 @@ open CFSGReeFFourMiddleDerivedFiveWord CFSGReeFFourMiddleSquareCommutator
 open CFSGReeFFourFixedDerivedInversionFacts CFSGReeFFourDerivedAmbientHom
 open CFSGReeFFourAllParameterDerivedPositive CFSGReeFFourFixedModelEquivalence
 
-private theorem radical_le_carrier : middleRadical≤middleCarrier :=
+theorem radical_le_carrier : middleRadical≤middleCarrier :=
   inf_le_left.trans le_sup_left
-private instance radicalNormal : (middleRadical.subgroupOf middleCarrier).Normal :=
+instance radicalNormal : (middleRadical.subgroupOf middleCarrier).Normal :=
   middleRadical_normal_in_carrier
-private def radicalEquiv : middleRadical.subgroupOf middleCarrier≃*middleRadical :=
+def radicalEquiv : middleRadical.subgroupOf middleCarrier≃*middleRadical :=
   Subgroup.subgroupOfEquivOfLe radical_le_carrier
 
 def fiveElement : CFSG.Models.Tits := middleWeylRoot*middleSquareRoot
@@ -47,7 +52,7 @@ def carrierConjugation : middleCarrier →* MulAut middleRadical :=
 theorem carrierConjugation_val (g : middleCarrier) (x : middleRadical) :
     (carrierConjugation g x : CFSG.Models.Tits)=g.val*x.val*g.val⁻¹ := rfl
 
-private def fiveInCarrier : middleCarrier := ⟨fiveElement,fiveElement_mem_carrier⟩
+def fiveInCarrier : middleCarrier := ⟨fiveElement,fiveElement_mem_carrier⟩
 
 def fiveAction : MulAut middleRadical := carrierConjugation fiveInCarrier
 

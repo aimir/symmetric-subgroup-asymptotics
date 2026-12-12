@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCleanMixedWeyl
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCleanMixedWeyl
+
+@[expose] public section
 
 /-! The actual first lower long-root line and its torus word. Defining
 it as a Weyl conjugate proves membership in the original elementary

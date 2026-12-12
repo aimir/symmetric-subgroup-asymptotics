@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.OddMarkerPairPhysicalIncidence
-import SymmetricSubgroupAsymptotics.BinaryDuplicatePairProfileUnion
+module
+
+public import SymmetricSubgroupAsymptotics.OddMarkerPairPhysicalIncidence
+public import SymmetricSubgroupAsymptotics.BinaryDuplicatePairProfileUnion
+
+@[expose] public section
 
 /-!
 # Natural-marker incidence on common labels and profile unions
@@ -12,6 +16,7 @@ orbits.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 attribute [local instance] Fintype.ofFinite
@@ -88,6 +93,10 @@ theorem normalized_incidence_fin (m : α → ℕ) (p d : ℕ)
     BinaryDuplicatePairProfileUnion.pointed_sum_on Ω U m (p+1)
       (BinaryDuplicatePairProfileUnion.finChart Ω m (p+1) d hd)]
   have h := normalized_odd_pair_incidence Ω m U p hU htrans hsep hdegree
+  simp_rw [BinaryDuplicatePairProfile.physical_pair_card Ω m U (p+1) _ htrans hdegree]
+    at h ⊢
+  simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
+    ← Nat.card_eq_fintype_card] at h ⊢
   simpa only [hd,show 3 + 2*p + exteriorDegree Ω m = d+1 by omega] using h
 
 abbrev Profile := BinaryDuplicatePairProfileUnion.Profile (α := α)
@@ -147,7 +156,7 @@ private theorem baseAction_isPGroup (hU : ∀ a, IsPGroup 2 (U a)) :
   | inl _ => exact hsign.of_equiv binaryMarkerLocalEquiv
   | inr a => exact hU a
 
-private theorem oddAction_transitive
+theorem oddAction_transitive
     (htrans : ∀ a (x y : Ω a), ∃ u : U a, (u : Equiv.Perm (Ω a)) x = y) :
     ∀ i (x y : OddPoints Ω i), ∃ u : OddAction Ω U i,
       (u : Equiv.Perm (OddPoints Ω i)) x = y :=
@@ -155,7 +164,7 @@ private theorem oddAction_transitive
     (BasePoints Ω) (BaseAction Ω U)
     (RepeatedMarkerMergedProfile.action_transitive Ω U htrans)
 
-private theorem oddAction_separated
+theorem oddAction_separated
     (hU : ∀ a, IsPGroup 2 (U a))
     (htrans : ∀ a (x y : Ω a), ∃ u : U a, (u : Equiv.Perm (Ω a)) x = y)
     (hsep : OrbitActionTypesSeparated Ω U)

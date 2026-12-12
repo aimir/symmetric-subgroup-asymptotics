@@ -15,6 +15,7 @@ changing the completed cases below.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -94,7 +95,7 @@ noncomputable def degreeEightOrSixteenResidualSource
     PreE7RankTailSourceOrYonedaTopData w U := by
   letI : Nontrivial block.Fibre :=
     Finite.one_lt_card_iff_nontrivial.mp block.degrees_ge_two.1
-  by_cases hsoluble : IsSolvable (P.complement (origin block))
+  by_cases hsoluble : Group.IsSolvable (P.complement (origin block))
   · exact binaryAffineExceptionalCharacterIntervalSource_of_capacityException
       block P hZmud lit hgen hClifford hTraceyPerm published
       hexception hbinary hsoluble

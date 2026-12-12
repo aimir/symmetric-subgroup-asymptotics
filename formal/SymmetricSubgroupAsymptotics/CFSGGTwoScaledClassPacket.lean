@@ -8,6 +8,7 @@ remaining fields use the actual prime-times-square or endpoint index.
 Field four is explicitly excluded: its current index48 packet does not
 pay this scaled envelope. No stronger index or class estimate is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoScaledClassPacket
@@ -26,13 +27,13 @@ theorem scaled_class_cube_le_proper_index_except_four
   · have hf : q.exponent=1 :=
       (Nat.Prime.pow_inj' q.prime_isPrime Nat.prime_three q.exponent_pos.ne'
         (by decide : (1:ℕ) ≠ 0)
-        (show q.prime^q.exponent=3^1 by simpa only [pow_one] using hthree)).2
+        (show q.prime^q.exponent=3^1 by simpa only [pow_one] using! hthree)).2
     have horder := CFSGGTwoD4GeckFixedBruhatOrderUpper.typeGTwo_order_le q hn
     rw [hthree,hf] at horder
     have hhalf := NonabelianSimpleClassOrderHalf.twice_class_card_le_order hn
     have hclass : Nat.card (ConjClasses (CFSG.Models.G2 q)) ≤ 12*3^14 := by omega
     have hout : Nat.card (Outer (CFSG.Models.G2 q)) ≤ 2 := by
-      simpa only [hf,mul_one] using
+      simpa only [hf,mul_one] using!
         CFSGGTwoD4GeckOriginalOuterBound.typeGTwo_outer_card_le_two_exponent q
     have hcomponent := (Nat.mul_le_mul hclass hout).trans_eq
       (by ring : (12*3^14)*2=24*3^14)

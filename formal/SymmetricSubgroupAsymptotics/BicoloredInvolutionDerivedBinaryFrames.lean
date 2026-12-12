@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGCommutingBinaryFrameGeneration
-import SymmetricSubgroupAsymptotics.CFSGInvolutionDerivedEvenOrder
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCommutingBinaryFrameGeneration
+public import SymmetricSubgroupAsymptotics.CFSGInvolutionDerivedEvenOrder
+
+@[expose] public section
 
 /-! Two elementary binary subgroups generate the ACTUAL derived group of
 an involution system with two commuting colors and one isolated-edge
 four-node configuration. No ambient node is assumed to lie in the derived
 subgroup. The generators are literal even products in that subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BicoloredInvolutionDerivedBinaryFrames
@@ -56,7 +61,7 @@ theorem exists_binary_generating_subgroups {G : Type*} [Group G] {ι : Type*}
       apply Subtype.ext
       change (g p.val.1*g p.val.2)^(2^1)=1
       have hcomm := hcolor p.val.1 p.val.2 (p.property.1.trans p.property.2.symm)
-      simpa only [pow_one] using
+      simpa only [pow_one] using!
         (show (g p.val.1*g p.val.2)^2=1 by
           rw [hcomm.mul_pow,pow_two,pow_two,hsq,hsq,mul_one])
     · intro p q
@@ -83,7 +88,7 @@ theorem exists_binary_generating_subgroups {G : Type*} [Group G] {ι : Type*}
       exact ⟨seed true p,Subgroup.mem_sup_right
         (Subgroup.subset_closure (Set.mem_range_self p)),rfl⟩
   have hab : g a*g b∈H := edge_product_mem H (g a) (g b) (g c) (g d)
-    (by simpa only [pow_two] using hsq c) (by simpa only [pow_two] using hsq d)
+    (by simpa only [pow_two] using! hsq c) (by simpa only [pow_two] using! hsq d)
     hedge (hcolor a c (ha.trans hc.symm)) (hcolor b d (hb.trans hd.symm))
     hcb hda hcd (hwithin a c (ha.trans hc.symm)) (hwithin b d (hb.trans hd.symm))
   have hcross (i j : ι) (hi : color i=false) (hj : color j=true) : g i*g j∈H := by
@@ -100,7 +105,7 @@ theorem exists_binary_generating_subgroups {G : Type*} [Group G] {ι : Type*}
     · exact hcross i j hi hj
     · have hh := H.inv_mem (hcross j i hj hi)
       simpa only [mul_inv_rev,inv_eq_of_mul_eq_one_right (hsq i),
-        inv_eq_of_mul_eq_one_right (hsq j)] using hh
+        inv_eq_of_mul_eq_one_right (hsq j)] using! hh
     · exact hwithin i j (hi.trans hj.symm)
   have hDH : commutator G≤H := by
     rw [commutator_eq_involution_even_products g base hgen hsq hsame]

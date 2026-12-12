@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineEightFrameTop8NormalCertifica
 /-! # Literal paired-eight top 8, independent of the catalogue dispatcher -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

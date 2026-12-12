@@ -15,6 +15,8 @@ import Mathlib.Tactic.Ring
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 
 namespace SharpIntermediateSubgroupBounds
 
@@ -113,7 +115,7 @@ private lemma dyadic_euler_partial_le (r : ℕ) :
   · have hprefix :
         (∏ n ∈ Finset.range r, (1 - (1 / 2 : ℝ) ^ (n + 1))⁻¹) ≤
           ∏ n ∈ Finset.range 20, (1 - (1 / 2 : ℝ) ^ (n + 1))⁻¹ := by
-      apply Finset.prod_le_prod_of_subset_of_one_le
+      apply Finset.prod_le_prod_of_subset_of_one_le₀
       · exact Finset.range_mono hr
       · intro n hn
         exact zero_le_one.trans (one_le_dyadic_euler_factor n)
@@ -140,14 +142,14 @@ private lemma dyadic_euler_partial_le (r : ℕ) :
           (1 - (1 / 2 : ℝ) ^ 20)⁻¹ := by
       have hinv := (inv_le_inv₀ htailpos hbasepos).2
         (dyadic_euler_tail_product_lower k)
-      simpa only [Finset.prod_inv_distrib] using hinv
+      simpa only [Finset.prod_inv_distrib] using! hinv
     rw [eulerUpper20]
     exact mul_le_mul_of_nonneg_left htail (dyadic_euler_partial_nonneg _)
 
 private lemma eulerC_two_le : eulerC 2 ≤ eulerUpper20 := by
   apply le_of_tendsto (eulerC_partial_tendsto (p := (2 : ℝ)) (by norm_num))
   filter_upwards [] with r
-  simpa [one_div] using dyadic_euler_partial_le r
+  simpa [one_div] using! dyadic_euler_partial_le r
 
 private lemma gaussian_two_nat (n : ℕ) :
     Real.exp (-Real.log 2 * (n : ℝ) ^ 2) =
@@ -172,7 +174,7 @@ private lemma gaussianTheta_two_eq :
         ∑' n : ℕ, (1 / 2 : ℝ) ^ ((n + 1) ^ 2) := by
     apply tsum_congr
     intro n
-    simpa [f] using gaussian_two_nat (n + 1)
+    simpa [f] using! gaussian_two_nat (n + 1)
   have hneg_eq :
       (∑' n : ℕ, f (-(n + 1))) =
         ∑' n : ℕ, (1 / 2 : ℝ) ^ ((n + 1) ^ 2) := by
@@ -192,7 +194,7 @@ private lemma dyadic_theta_summable :
   have hf : Summable f := gaussianTheta_summable (p := (2 : ℝ)) (by norm_num)
   have hpos : Summable (fun n : ℕ ↦ f (n + 1)) :=
     hf.comp_injective (fun a b h ↦ by omega)
-  exact hpos.congr fun n ↦ by simpa [f] using gaussian_two_nat (n + 1)
+  exact hpos.congr fun n ↦ by simpa [f] using! gaussian_two_nat (n + 1)
 
 private lemma dyadic_theta_tail_le :
     (∑' n : ℕ, (1 / 2 : ℝ) ^ ((n + 4 + 1) ^ 2)) ≤
@@ -266,7 +268,7 @@ private noncomputable def thetaUpper6 : ℝ :=
     2 * ((1 / 2 : ℝ) ^ 49 * (1 - (1 / 2 : ℝ) ^ 15)⁻¹)
 
 private lemma eulerLower50_nonneg : 0 ≤ eulerLower50 := by
-  simpa [eulerLower50] using dyadic_euler_partial_nonneg 50
+  simpa [eulerLower50] using! dyadic_euler_partial_nonneg 50
 
 private lemma eulerUpper50_nonneg : 0 ≤ eulerUpper50 := by
   rw [eulerUpper50]
@@ -323,7 +325,7 @@ private lemma dyadic_euler_partial_le50 (r : ℕ) :
         (∏ n ∈ Finset.range r, (1 - (1 / 2 : ℝ) ^ (n + 1))⁻¹) ≤
           eulerLower50 := by
       rw [eulerLower50]
-      apply Finset.prod_le_prod_of_subset_of_one_le
+      apply Finset.prod_le_prod_of_subset_of_one_le₀
       · exact Finset.range_mono hr
       · intro n hn
         exact zero_le_one.trans (one_le_dyadic_euler_factor n)
@@ -350,18 +352,18 @@ private lemma dyadic_euler_partial_le50 (r : ℕ) :
           (1 - (1 / 2 : ℝ) ^ 50)⁻¹ := by
       have hinv := (inv_le_inv₀ htailpos hbasepos).2
         (dyadic_euler_tail_product_lower50 k)
-      simpa only [Finset.prod_inv_distrib] using hinv
+      simpa only [Finset.prod_inv_distrib] using! hinv
     rw [eulerUpper50]
     exact mul_le_mul_of_nonneg_left htail (dyadic_euler_partial_nonneg _)
 
 private lemma eulerLower50_le : eulerLower50 ≤ eulerC 2 := by
   have h := (gammaR_inv_lt_eulerC (p := (2 : ℝ)) (by norm_num) 50).le
-  simpa [eulerLower50, gammaR, one_div, Finset.prod_inv_distrib] using h
+  simpa [eulerLower50, gammaR, one_div, Finset.prod_inv_distrib] using! h
 
 private lemma eulerC_two_le50 : eulerC 2 ≤ eulerUpper50 := by
   apply le_of_tendsto (eulerC_partial_tendsto (p := (2 : ℝ)) (by norm_num))
   filter_upwards [] with r
-  simpa [one_div] using dyadic_euler_partial_le50 r
+  simpa [one_div] using! dyadic_euler_partial_le50 r
 
 private lemma dyadic_theta_tail6_le :
     (∑' n : ℕ, (1 / 2 : ℝ) ^ ((n + 6 + 1) ^ 2)) ≤

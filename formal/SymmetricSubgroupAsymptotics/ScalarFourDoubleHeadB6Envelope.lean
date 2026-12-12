@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.ScalarFourDoubleHeadJointCount
-import SymmetricSubgroupAsymptotics.PermutationThreeGroupRank
-import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailSource
+module
+
+public import SymmetricSubgroupAsymptotics.ScalarFourDoubleHeadJointCount
+public import SymmetricSubgroupAsymptotics.PermutationThreeGroupRank
+public import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailSource
+
+@[expose] public section
 
 /-! The two invariant/twisted coordinate budget gives a full-source B6
 envelope of slope one on every actual permutation source. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics

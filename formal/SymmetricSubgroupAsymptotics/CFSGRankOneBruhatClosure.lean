@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.Tactic.Group
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Basic
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! An abstract rank-one Bruhat closure engine. It converts the literal
 torus-normalization and `wUw` calculation into a two-cell cover of the
@@ -95,6 +99,6 @@ theorem closure_le_two_cells (B U T : Subgroup G) (w : G)
       exact hwD
   intro g hg
   have h := (hle hg).1 1 (Or.inl B.one_mem)
-  simpa only [one_mul] using h
+  simpa only [C, Set.mem_setOf_eq, one_mul] using h
 
 end SymmetricSubgroupAsymptotics.CFSGRankOneBruhat

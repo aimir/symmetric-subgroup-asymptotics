@@ -5,6 +5,7 @@ product is itself the semidirect product with its ACTUAL projected top.
 If its kernel intersection is trivial, the same projection is injective.
 No splitting or subgroup class comparison is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SemidirectSubgroupOverKernel
 
@@ -27,7 +28,7 @@ def overKernelEquiv (L : Subgroup (N ⋊[φ] H))
       · change (x.left*y.left⁻¹)*φ 1 y.left=x.left
         simp only [map_one,MulAut.one_apply,mul_assoc,inv_mul_cancel,mul_one]
       · change 1*y.right=x.right.val
-        simpa only [one_mul] using he
+        simpa only [one_mul] using! he
     rw [heq] at hmul
     exact hmul⟩
   left_inv _x := rfl

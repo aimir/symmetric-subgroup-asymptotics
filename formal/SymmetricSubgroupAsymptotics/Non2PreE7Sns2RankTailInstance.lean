@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7Sns2RankTailSource
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7Sns2RankTailSource
+
+@[expose] public section
 
 /-!
 # SNS2: the summed-source weighted rank-tail certificate
@@ -21,6 +25,7 @@ the sum over sources; it is meant for the summed-source physical transfer.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

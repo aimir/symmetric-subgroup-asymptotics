@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6HeisenbergCoordinateTwist
-import SymmetricSubgroupAsymptotics.CFSGDiagramFieldTwistInvolution
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6HeisenbergCoordinateTwist
+public import SymmetricSubgroupAsymptotics.CFSGDiagramFieldTwistInvolution
+
+@[expose] public section
 
 /-! Compatibility of the literal Heisenberg coordinate twist is derived
 from its actual faithful matrix realization.  In particular the paired
 signs are not additional hypotheses on a fixed-coordinate chart. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -78,7 +83,7 @@ theorem firstWeight_partner_mul (K : Type) [Field K] (i : Fin 10) :
       (coefficientMap (RingEquiv.refl K) partner firstWeight (fun _ => 1))
       (partner (partner i)) = 1 at hh
   rw [coefficient_at_partner, coefficient_at_partner] at hh
-  simpa only [RingEquiv.refl_apply, mul_one] using hh
+  simpa only [RingEquiv.refl_apply, mul_one] using! hh
 
 theorem secondWeight_partner_mul (K : Type) [Field K] (i : Fin 10) :
     (secondWeight (partner i) : K) * (secondWeight i : K) = 1 := by
@@ -89,6 +94,6 @@ theorem secondWeight_partner_mul (K : Type) [Field K] (i : Fin 10) :
       (coefficientMap (RingEquiv.refl K) partner secondWeight (fun _ => 1))
       (partner (partner i)) = 1 at hh
   rw [coefficient_at_partner, coefficient_at_partner] at hh
-  simpa only [RingEquiv.refl_apply, mul_one] using hh
+  simpa only [RingEquiv.refl_apply, mul_one] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedE6HeisenbergTwistCompatibility

@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.CFSGMathieuTwentyFourSwapFibreChart
 /-! Same checked degree22 packed tail, extended by two fixed points and
 framed in the actual degree24 action. No new82-row certificate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyFourSharedSwapChart

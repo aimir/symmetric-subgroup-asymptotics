@@ -6,6 +6,9 @@ All numerical payloads remain explicit, with the checked M12/M22 index
 squares and complete M11 reduction retained. Four published bundles remain
 assumptions; this is not a CFSG-only endpoint. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

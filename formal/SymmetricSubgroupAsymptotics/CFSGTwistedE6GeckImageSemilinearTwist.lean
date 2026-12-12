@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFieldCovariance
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckMatrixTwist
-import SymmetricSubgroupAsymptotics.CFSGMatrixSemilinearImageTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFieldCovariance
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckMatrixTwist
+public import SymmetricSubgroupAsymptotics.CFSGMatrixSemilinearImageTwist
+
+@[expose] public section
 
 /-! The literal E6 diagram--field intertwiner restricts to the SAME
 original tensor image. Bijectivity uses the two actual source equivalences;

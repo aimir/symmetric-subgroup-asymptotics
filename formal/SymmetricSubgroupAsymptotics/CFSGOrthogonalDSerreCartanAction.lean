@@ -1,9 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDCartanWeights
-import SymmetricSubgroupAsymptotics.CFSGDiagonalMatrixLie
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDCartanWeights
+public import SymmetricSubgroupAsymptotics.CFSGDiagonalMatrixLie
+
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+@[expose] public section
 
 /-! Both Cartan-action identities for the literal natural D matrices. -/
 set_option autoImplicit false
 set_option Elab.async false
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreMatrices
 
 theorem cartan_eq_diagonal_weight (r : ℕ) (hr : 4≤r) (i : Fin r) :

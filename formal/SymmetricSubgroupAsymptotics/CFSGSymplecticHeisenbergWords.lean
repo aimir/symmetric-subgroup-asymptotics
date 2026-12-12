@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticHeisenbergOperators
-import SymmetricSubgroupAsymptotics.CFSGSymplecticAllNaturalTransvections
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticHeisenbergOperators
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticAllNaturalTransvections
+
+@[expose] public section
 
 /-! Actual original elementary words realize the uniform Heisenberg
 operators. Equality is proved on natural vectors, where the literal
 matrix action is faithful. No parabolic recognition is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix Classical
@@ -21,7 +26,7 @@ theorem elementary_ext_of_mulVec (n : ℕ) (g h : elementaryRootGroup K n)
   apply Units.ext
   ext i j
   have hcol := congrFun (he (Pi.single j 1)) i
-  simpa only [Matrix.mulVec_single_one, Matrix.col_apply] using hcol
+  simpa only [Matrix.mulVec_single_one, Matrix.col_apply] using! hcol
 
 def naturalElement (r : ℕ) (hr : 0 < r) (v : Index (r + 1) → K) (a : K) :
     elementaryRootGroup K (r + 1) :=
@@ -37,7 +42,7 @@ theorem naturalElement_apply (r : ℕ) (hr : 0 < r)
   · simp only [naturalElement, dif_pos hv, hv, transvection_apply,
       pairing_zero_left, mul_zero, zero_smul, add_zero]
     exact Matrix.one_mulVec x
-  · simpa only [naturalElement, dif_neg hv] using
+  · simpa only [naturalElement, dif_neg hv] using!
       (Classical.choose_spec (exists_elementary_natural_transvection r hr v hv a) x)
 
 def shearElement (r : ℕ) (hr : 0 < r) (e v : Index (r + 1) → K) (z : K) :

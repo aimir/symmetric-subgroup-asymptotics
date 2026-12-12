@@ -13,6 +13,7 @@ import Mathlib.Tactic.FinCases
 The first matrix reuses its already checked row certificates.
 Each new second-row command checks just64 literal coefficients. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSuzSelectedProductPrimeThirteenRows

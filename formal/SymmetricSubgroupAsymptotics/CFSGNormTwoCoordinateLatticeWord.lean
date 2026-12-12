@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSignedCartanReflections
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylLatticeLinear
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSignedCartanReflections
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylLatticeLinear
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartan
+
+@[expose] public section
 
 /-! The literal lattice reflection matrices compute exactly the already
 constructed integral linear action of the original coordinate Weyl words. -/

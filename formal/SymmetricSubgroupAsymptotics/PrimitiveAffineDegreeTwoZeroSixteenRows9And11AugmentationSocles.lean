@@ -7,6 +7,7 @@ All quotient-socle bounds therefore retain the original row and normal
 subgroup, with no order-identification or normal-registry premise. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -77,7 +78,7 @@ theorem common_members (H : Subgroup (Equiv.Perm (Fin 16)))
     exact hg 0
   have hc : cPerm ∈ H := by
     have hh := H.mul_mem (H.inv_mem hcorr) hc0
-    simpa only [inv_mul_cancel_left] using hh
+    simpa only [inv_mul_cancel_left] using! hh
   refine ⟨?_, ?_, ?_, hc⟩
   · intro i
     fin_cases i

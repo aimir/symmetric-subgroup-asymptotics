@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryAffineDominantPrimeSwitchNumerics
-import Mathlib.Data.Nat.Choose.Sum
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryAffineDominantPrimeSwitchNumerics
+public import Mathlib.Data.Nat.Choose.Sum
+
+@[expose] public section
 
 /-! Explicit errors for the dominant-prime endpoint argument. These
 bounds include the top ratio and leave its natural ceiling error as an
 actual other-endpoint coefficient; no error is silently dropped. The
 quadratic margin includes dimension one. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.BinaryAffineDominantPrimeRemainderNumerics

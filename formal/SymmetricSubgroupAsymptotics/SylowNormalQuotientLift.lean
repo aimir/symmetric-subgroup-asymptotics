@@ -5,6 +5,7 @@ original Sylow p-subgroup. The source of the lift is its literal preimage
 inside that Sylow, retaining the original epimorphism and all correlations. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.SylowNormalQuotientLift
@@ -17,7 +18,7 @@ include hD in
 /-- Maximality of a Sylow absorbs every normal p-subgroup. -/
 theorem normal_le_sylow (S : Sylow p Q) : D ≤ (S : Subgroup Q) := by
   have he : D ⊔ (S : Subgroup Q) = (S : Subgroup Q) :=
-    S.3 (hD.to_sup_of_normal_left S.isPGroup') le_sup_right
+    S.maximal_isPGroup.eq_of_ge (hD.to_sup_of_normal_left S.isPGroup') le_sup_right
   exact sup_eq_right.mp he
 
 abbrev preimage : Subgroup P := D.comap (f.comp (P : Subgroup G).subtype)

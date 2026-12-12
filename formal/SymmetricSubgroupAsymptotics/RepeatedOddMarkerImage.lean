@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.RepeatedOddMarkerModule
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedOddMarkerModule
+
+@[expose] public section
 
 /-!
 # The actual binary image of the repeated-marker contraction
@@ -10,6 +14,7 @@ kernel invariance descend through this same surjection.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.RepeatedOddMarkerImage

@@ -9,6 +9,7 @@ dual orbit, so their proper-index bound improves to q^3. At field four
 this gives actual index64, which pays the class-equation scaled packet
 with the already proved original order and outer bounds. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoPuncturedScalarClassPacket
@@ -76,7 +77,7 @@ theorem field_four_scaled_class_cube_le_proper_index
       exact dvd_pow_self _ q.exponent_pos.ne'
     exact Nat.prime_eq_prime_of_dvd_pow q.prime_isPrime Nat.prime_two hd
   have hf : q.exponent=2 := Nat.pow_right_injective (by decide : 2 ≤ (2:ℕ))
-    (by simpa only [CFSG.PrimePower.order,hp] using hq)
+    (by simpa only [CFSG.PrimePower.order,hp] using! hq)
   have hchar : q.prime ≠ 3 := by omega
   have hindex : ∀ K : Subgroup (CFSG.Models.G2 q), K ≠ ⊤ → 64 ≤ K.index := by
     intro K hK
@@ -88,12 +89,12 @@ theorem field_four_scaled_class_cube_le_proper_index
     · exact h
     · exact (hn (Subgroup.center_eq_top_iff.mp h)).elim
   have horder : Nat.card (CFSG.Models.G2 q) ≤ 48*4^14 := by
-    simpa only [hq,hf] using CFSGGTwoD4GeckFixedBruhatOrderUpper.typeGTwo_order_le q hn
+    simpa only [hq,hf] using! CFSGGTwoD4GeckFixedBruhatOrderUpper.typeGTwo_order_le q hn
   have hclass : Nat.card (ConjClasses (CFSG.Models.G2 q)) ≤ 48*4^14/64+1 :=
     (CFSGConjugacyMinimumIndexBound.class_card_le_div_add_one 64 (by decide) hz hindex).trans
       (Nat.add_le_add_right (Nat.div_le_div_right horder) 1)
   have hout : Nat.card (Outer (CFSG.Models.G2 q)) ≤ 4 := by
-    simpa only [hf] using CFSGGTwoD4GeckOriginalOuterBound.typeGTwo_outer_card_le_two_exponent q
+    simpa only [hf] using! CFSGGTwoD4GeckOriginalOuterBound.typeGTwo_outer_card_le_two_exponent q
   exact ((Nat.mul_le_mul_left 25 (Nat.pow_le_pow_left (Nat.mul_le_mul hclass hout) 3)).trans
     (by decide +kernel : 25*((48*(4:ℕ)^14/64+1)*4)^3 ≤ 3^64)).trans
     (Nat.pow_le_pow_right (by decide) (hindex H hH))

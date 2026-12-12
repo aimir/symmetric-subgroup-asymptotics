@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianRankTwoOpposedRatio
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedLocalFields
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPairReciprocity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianRankTwoOpposedRatio
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedLocalFields
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPairReciprocity
+
+@[expose] public section
 
 /-! The opposed-plane scalar comparison on the SAME original unitary
 point action in ranks three and four. All signed form, nondegeneracy,
@@ -8,6 +12,7 @@ dimension, and disjointness inputs are discharged by actual coordinate
 spaces. Fixation and linearity are the explicit normalization conditions
 for the separate ambient gluing step, not a claimed final Out theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalSignedRootAction
-import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyIndex
-import Mathlib.Tactic.NormNum
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalSignedRootAction
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyIndex
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! The actual signed simple-chart stabilizer has index at most two
 inside the actual opposed-Sylow stabilizer. Its definitions assume
 neither field action nor type preservation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalSimpleStabilizer

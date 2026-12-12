@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalRankTwoTorus
-import SymmetricSubgroupAsymptotics.CFSGGTwoShortWeylMatrices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalRankTwoTorus
+public import SymmetricSubgroupAsymptotics.CFSGGTwoShortWeylMatrices
+
+@[expose] public section
 
 /-! The two literal Weyl words normalize the actual faithful rank-two
 torus, with their exact unit-parameter transformations. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

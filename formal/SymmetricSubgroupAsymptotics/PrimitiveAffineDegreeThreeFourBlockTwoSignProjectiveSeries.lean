@@ -17,6 +17,7 @@ normal-subgroup census is needed.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -80,7 +81,7 @@ def degreeThreeFourBlockTwoSign_projectiveKernelEquiv
     apply Subtype.ext
     simpa only [degreeThreeFourBlockTwoSign_projectiveMap,
       MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
-      MulEquiv.apply_symm_apply] using k.2⟩
+      MulEquiv.apply_symm_apply] using! k.2⟩
   left_inv z := by
     apply Subtype.ext
     exact (PairChart block P hr hs hcomponent).sourceEquiv.symm_apply_apply z.1
@@ -221,7 +222,7 @@ theorem degreeThreeFourBlockTwoSign_projectiveMapAfterCentralAxis_central_kernel
   intro z hz x
   have hz' : z ∈ pi.ker.map (QuotientGroup.mk' S.C) := by
     simpa only [degreeThreeFourBlockTwoSign_projectiveMapAfterCentralAxis,
-      pi, S, QuotientGroup.ker_lift] using hz
+      pi, S, QuotientGroup.ker_lift] using! hz
   exact (Subgroup.mem_center_iff.mp (S.quotientKernel_le_center hz') x).symm
 
 /-- The remaining central projective kernel has order at most two. -/

@@ -12,6 +12,7 @@ two classes share one odd and one sign seed; four classes have one
 translation seed. The zero-odd case retains the primitive native top
 injection. No global generator bound or smaller-action input occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.OriginalFourPointSixteenSharpStep
@@ -31,7 +32,7 @@ include P in
 theorem genRank_le_six (hfour : Nat.card block.Fibre = 4) (hn : n = 16) :
     MarkedC4.genRank J ≤ 6 := by
   have hproduct : 4*Nat.card block.Points = n := by
-    simpa only [hfour,Nat.card_fin] using block.degree_product
+    simpa only [hfour,Nat.card_fin] using! block.degree_product
   have ht : Nat.card block.Points = 4 := by omega
   have htF : Fintype.card block.Points = 4 := by rw [Fintype.card_eq_nat_card,ht]
   have htop : MarkedC4.genRank block.Top ≤ 2 :=
@@ -47,7 +48,7 @@ theorem genRank_le_six (hfour : Nat.card block.Fibre = 4) (hn : n = 16) :
     exact dvd_pow_self _ hdpos.ne'
   have hp : P.p = 2 := Nat.prime_eq_prime_of_dvd_pow P.p_prime Nat.prime_two hpdiv
   have hd : translationDimension J block P = 2 := Nat.pow_right_injective (by decide : 2 ≤ 2)
-    (by simpa only [hp] using hpow)
+    (by simpa only [hp] using! hpow)
   have hdiv : 2^2 ∣ Fintype.card block.Points := by rw [htF]; decide
   let C := linearImage block.map block.map_equivariant block.base hfour
   by_cases hO : oddKernel C = ⊥
@@ -106,7 +107,7 @@ theorem genRank_le_sharpFloor (hfour : Nat.card block.Fibre = 4) (hn : n = 16) :
   have hsix : 6 ≤ sharpFloor 16 := TinyPrimeTopSharpFloorNumerics.le_sharpFloor_of_square
     16 6 4 (by decide)
       (TinyPrimeTopSharpFloorNumerics.log_le_of_pow 16 4 (by decide) (by decide)) (by decide)
-  exact (genRank_le_six J block P hfour hn).trans (by simpa only [hn] using hsix)
+  exact (genRank_le_six J block P hfour hn).trans (by simpa only [hn] using! hsix)
 
 include P in
 theorem exists_generating_finset (hfour : Nat.card block.Fibre = 4) (hn : n = 16) :

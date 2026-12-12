@@ -12,6 +12,7 @@ map and does not require the extension to split.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative commutatorElement
 

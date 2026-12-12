@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixAssociatedUnitHom
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleGradedDerivedAction
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixAssociatedUnitHom
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleGradedDerivedAction
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+@[expose] public section
 
 /-! The literal middle-parabolic and derived-parabolic quotients by their
 actual graded kernels are faithful associated-graded matrix images. This
 does not identify either image with an abstract Levi group or assume that
 an associated-graded factor is exceptional-Ree fixed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleAssociatedQuotient
@@ -16,7 +21,7 @@ open CFSGReeFFourMiddleGradedKernel CFSGReeFFourMiddleGradedDerivedAction
 open CFSGReeFFourMiddleParabolicFlag CFSGReeFFourFieldParameters
 open CFSGTwistedE6GeckDiagramCovariance
 private instance : DecidableEq (CFSGNormTwoRootPairing.Roots CartanMatrix.E₆) := Classical.decEq _
-private instance gradedKernelNormal (m : ℕ) : (gradedKernel m).Normal := gradedKernel_normal m
+instance gradedKernelNormal (m : ℕ) : (gradedKernel m).Normal := gradedKernel_normal m
 
 def parabolicToTriangular (m : ℕ) : middleParabolic m →*
     triangularUnits (K := Field m) (fun i => -middleWeight i) :=

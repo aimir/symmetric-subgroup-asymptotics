@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationFirstEndpoint
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSecondExtraction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationFirstEndpoint
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSecondExtraction
+
+@[expose] public section
 
 /-! Both actual endpoint geometries recover the original short line
 and pure Weyl word. The temporary whole-subgroup conjugation in the second
 case is undone on the short line by its own additive commutation law. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationEndpointRecovery
@@ -42,7 +47,7 @@ theorem second_endpoint_recovery (s : ℕ) (hcard : 3 ≤ Nat.card K)
     exact ha
   refine ⟨hA, ?_⟩
   have hw := H.mul_mem (H.inv_mem (hA 1)) hY
-  simpa only [inv_mul_cancel_left] using hw
+  simpa only [inv_mul_cancel_left] using! hw
 
 theorem recover_short_and_weyl (s : ℕ) (hcard : 3 ≤ Nat.card K)
     (g : Kˣ) (hg : ∀ u : Kˣ, u ∈ Subgroup.zpowers g)

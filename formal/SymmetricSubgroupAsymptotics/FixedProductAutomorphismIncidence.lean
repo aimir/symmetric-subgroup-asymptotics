@@ -8,6 +8,9 @@ automorphisms. Their point fibres in a supplied original permutation
 representation are compared by powers of the fixed product. No extension
 of an abstract automorphism to the permutation domain is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

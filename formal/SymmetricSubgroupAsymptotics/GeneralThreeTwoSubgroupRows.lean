@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.GeneralThreeTwoCayley
-import SymmetricSubgroupAsymptotics.FiniteSubgroupAdjunctionWords
+module
+
+public import SymmetricSubgroupAsymptotics.GeneralThreeTwoCayley
+public import SymmetricSubgroupAsymptotics.FiniteSubgroupAdjunctionWords
+
+@[expose] public section
 
 /-! Fifteen literal subgroups in the selected actual GL(3,2) row model.
 Local adjunction equations, proved separately, establish their coverage. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.GeneralThreeTwoSubgroupRows
 open GeneralThreeTwoCayley

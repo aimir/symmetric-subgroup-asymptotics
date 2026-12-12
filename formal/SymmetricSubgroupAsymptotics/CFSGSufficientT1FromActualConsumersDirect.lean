@@ -18,6 +18,9 @@ The older published coefficient-three theorem and public facade are intact. -/
 /-! Actual-consumer adapter without the composition catalogue. The original
 physical families, rank caps, normal axes and numerical kernels are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open Filter
 open scoped BigOperators Classical

@@ -8,6 +8,7 @@ overgroup candidates. The nontrivial bindings use bidirectional ordinary
 words on the actual root adjunctions, not group-order recognition. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryLeviNativePointCoordinates
-import Mathlib.LinearAlgebra.Prod
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryLeviNativePointCoordinates
+public import Mathlib.LinearAlgebra.Prod
+
+@[expose] public section
 
 /-! The faithful native symplectic point-lift action on the literal
 seven central coordinates. This constructs the acting homomorphism;
 its actual F4 lifts are established separately for displayed generators,
 without surjectivity onto the native symplectic group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourBinaryNativeCentralAction
@@ -14,9 +19,9 @@ open CFSGFFourBinaryLeviNativePointCoordinates CFSGFFourBinaryShortLeviCentralAc
 open CFSGFFourBinaryLongLeviCentralAction CFSGSymplecticSerreMatrices
 open CFSGSymplecticBinaryPointTailAction CFSGSymplecticHeisenbergVectorAction
 variable (K : Type) [Field K] [Finite K] [CharP K 2]
-private abbrev Vector := (Fin 3 → K) × (Fin 3 → K)
-private abbrev Raw := K × Vector K
-private def reorder : (Vector K × K) ≃ₗ[K] Raw K := LinearEquiv.prodComm K (Vector K) K
+abbrev Vector := (Fin 3 → K) × (Fin 3 → K)
+abbrev Raw := K × Vector K
+def reorder : (Vector K × K) ≃ₗ[K] Raw K := LinearEquiv.prodComm K (Vector K) K
 
 def nativeCentralAction (hK : Nat.card K=2) : elementaryRootGroup K 3 →* MulAut (CentralCoordinates K) where
   toFun A := AddEquiv.toMultiplicative

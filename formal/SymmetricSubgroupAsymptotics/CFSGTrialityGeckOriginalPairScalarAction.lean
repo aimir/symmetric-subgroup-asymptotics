@@ -1,6 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalPairNormalizer
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckPairNormalizerScalars
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeScalarTorusNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalSignedSemilinear
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalPairNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckPairNormalizerScalars
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeScalarTorusNormalizer
+
+@[expose] public section
 
 /-! Both scalar bounds and every scalar-realizing word are transported
 to the intrinsic pair normalizer in the SAME original model. Only the
@@ -11,6 +16,9 @@ set_option Elab.async false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalPairScalarAction
+attribute [local instance]
+  CFSGTrialityGeckOriginalSignedSemilinear.originalInv
+  CFSGTrialityGeckOriginalSignedSemilinear.originalDivisionMonoid
 open CFSGTrialityD4NormTwo CFSGTrialityGeckDiagramCovariance
 open CFSGTrialityGeckOriginalPairNormalizer CFSGTrialityGeckPairNormalizerScalars
 open CFSGTrialityGeckRelativeScalarTorusNormalizer CFSGTrialityGeckOriginalSimpleParameters
@@ -29,7 +37,7 @@ private theorem map_short_action (q : CFSG.PrimePower)
   intro t
   have hh : g*shortGeneratedHom q false (Multiplicative.ofAdd t)*g⁻¹=
       shortGeneratedHom q false (Multiplicative.ofAdd ((c:q.Extension 3)*t)) := Subtype.ext (hc t)
-  simpa only [map_mul,map_inv,originalShortHom,MonoidHom.comp_apply] using
+  simpa only [map_mul,map_inv,originalShortHom,MonoidHom.comp_apply] using!
     congrArg (generatedToOriginal q) hh
 
 private theorem map_middle_action (q : CFSG.PrimePower)
@@ -42,7 +50,7 @@ private theorem map_middle_action (q : CFSG.PrimePower)
   intro t
   have hh : g*middleGeneratedHom q false (Multiplicative.ofAdd t)*g⁻¹=
       middleGeneratedHom q false (Multiplicative.ofAdd ((a:fixedField q)*t)) := Subtype.ext (ha t)
-  simpa only [map_mul,map_inv,originalMiddleHom,MonoidHom.comp_apply] using
+  simpa only [map_mul,map_inv,originalMiddleHom,MonoidHom.comp_apply] using!
     congrArg (generatedToOriginal q) hh
 
 theorem originalPairNormalizer_positive_scalars (q : CFSG.PrimePower)

@@ -1,13 +1,18 @@
-import Mathlib.Algebra.Field.Subfield.Basic
-import Mathlib.Data.Finite.Card
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Push
+module
+
+public import Mathlib.Algebra.Field.Subfield.Basic
+public import Mathlib.SetTheory.Cardinal.NatCard
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Push
+
+@[expose] public section
 
 /-! A proper subfield has at most the square root of the ambient
 field's size. Hence any sufficiently large actual scalar subgroup
 generates the whole field. The proof uses a literal two-coordinate
 injection and no finite-field classification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -37,7 +42,7 @@ theorem proper_subfield_card_square_le (F : Subfield K) (hF : F ≠ ⊤) :
       rw [hy] at he
       exact Subtype.ext (add_right_cancel he)
     exact Prod.ext hx hy
-  simpa only [Nat.card_prod, pow_two] using Nat.card_le_card_of_injective f hf
+  simpa only [Nat.card_prod, pow_two] using! Nat.card_le_card_of_injective f hf
 
 theorem subfield_eq_top_of_card_square_lt (F : Subfield K)
     (h : Nat.card K < Nat.card F ^ 2) : F = ⊤ := by

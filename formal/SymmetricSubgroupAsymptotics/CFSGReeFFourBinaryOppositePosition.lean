@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryRelativeIntersection
-import SymmetricSubgroupAsymptotics.SubgroupActionIntersectionTransport
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryMiddleGenerators
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedOppositeAlignment
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryRelativeIntersection
+public import SymmetricSubgroupAsymptotics.SubgroupActionIntersectionTransport
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryMiddleGenerators
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedOppositeAlignment
+
+@[expose] public section
 
 /-! Disjoint positive intersections in the binary DERIVED group force
 opposition for the full fixed-group Sylows. The actual Bruhat outside
@@ -9,6 +13,7 @@ factors act by ambient conjugation on D. The aligning positive conjugator
 belongs to the FULL fixed group; it is never silently asserted to lie in D.
 No quotient automorphism is lifted and no Out estimate is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOppositePosition
@@ -19,6 +24,11 @@ open CFSGReeFFourBinaryRelativeIntersection CFSGReeFFourReducedPositiveIntersect
 open CFSGReeFFourBinaryMiddleGenerators CFSGReeFFourFixedBruhatCover
 open CFSGReeFFourFixedOppositeAlignment CFSGReeFFourOppositionFixedPositiveNegative
 open SubgroupActionIntersectionTransport
+local instance fixedMulOneClass : MulOneClass (originalModelFixed 0) :=
+  (inferInstance : Group (originalModelFixed 0)).toDivInvMonoid.toMonoid.toMulOneClass
+local instance derivedMulOneClass : MulOneClass (commutator (originalModelFixed 0)) :=
+  (inferInstance : Group (commutator (originalModelFixed 0))).toDivInvMonoid.toMonoid.toMulOneClass
+
 private instance fixedFinite (m : ℕ) : Finite (originalModelFixed m) :=
   Finite.of_injective (fixedAmbientHom m) (fixedAmbientHom_injective m)
 
@@ -76,7 +86,7 @@ theorem full_intersection_bot_of_derived_bot (g : originalModelFixed 0)
       (le_of_eq fixedDiagonal_zero_eq_bot) d.property
     exact Subgroup.mem_bot.mp hb
   have he' : g = u.val * shortModelWord 0 i * v.val := by
-    simpa only [hd, mul_one] using he
+    simpa only [hd, mul_one] using! he
   have hs : shortDerivedIntersection 0 i = ⊥ :=
     (derived_shortIntersection_eq 0 i).trans
       ((cell_iff_of_eq

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreChainInvariantSpan
-import SymmetricSubgroupAsymptotics.CFSGSerreGeneratedInvariantSpan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreChainInvariantSpan
+public import SymmetricSubgroupAsymptotics.CFSGSerreGeneratedInvariantSpan
+
+@[expose] public section
 
 /-! The original rational type-A quotient is spanned by its literal
 Cartan generators and signed interval brackets. The proof uses only

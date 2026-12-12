@@ -8,6 +8,7 @@ import Mathlib.GroupTheory.GroupAction.MultipleTransitivity
 The point stabilizer's actual complement8 is2-transitive, so the proved
 primitive8 rank3 theorem applies, with no simple-socle recognition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ThreeTransitiveNineOrdinaryGenerators
 
@@ -38,7 +39,7 @@ theorem genRank_le_four {G : Type} [Group G] [Finite G]
     (SubMulAction.ofStabilizer.isMultiplyPretransitive (G := G) (a := x)).mp h3
   have hpH : MulAction.IsPreprimitive H Y := MulAction.isPreprimitive_of_is_two_pretransitive h2
   have hY : Nat.card Y=8 := by
-    simpa only [Nat.card_fin] using SubMulAction.nat_card_ofStabilizer_eq G x
+    simpa only [Nat.card_fin] using! SubMulAction.nat_card_ofStabilizer_eq G x
   letI : FaithfulSMul H Y := PointStabilizerComplementFaithful.faithfulSMul G (Fin 9) x
   have hr := primitive_eight_genRank_le_three hpH hY
   have hcoat : IsCoatom H := (MulAction.isCoatom_stabilizer_iff_preprimitive G x).mpr hp

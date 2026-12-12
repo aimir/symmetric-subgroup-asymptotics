@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimeNormalHeadCentralizer
-import Mathlib.Data.Nat.Log
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeNormalHeadCentralizer
+public import Mathlib.Data.Nat.Log
+
+@[expose] public section
 
 /-! The complete maximum of original ambient-invariant normal heads is
 bounded by the order of the containing subgroup. The subgroup need not
 be normal, and the ambient group need not be a p-group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

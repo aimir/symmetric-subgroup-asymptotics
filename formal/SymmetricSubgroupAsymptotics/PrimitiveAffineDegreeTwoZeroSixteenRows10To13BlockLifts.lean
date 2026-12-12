@@ -6,6 +6,7 @@ Each identity is on the original sixteen points. The nonsplit lifts
 remain elements of their actual constrained subgroups. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -146,7 +147,7 @@ theorem range_le_of_kernel_lifts {G : Type} [Group G]
     exact H.mul_mem (H.mul_mem (H.pow_mem humem _) (H.pow_mem hvmem _))
       (H.pow_mem hcmem _)
   have hm := H.mul_mem (hker (g * w⁻¹) hdiff) hwm
-  simpa only [← map_mul, inv_mul_cancel_right] using hm
+  simpa only [← map_mul, inv_mul_cancel_right] using! hm
 
 theorem augmentation_zero_include (x : FullCoordinates) (hx : augmentation x = 0) :
     includeAugmentation (head x) = x := by
@@ -162,9 +163,9 @@ theorem row10_kernel_original (g : Row10Model) (hg : g ∈ row10Projection.ker) 
       row10OriginalMap g = translations (Multiplicative.ofAdd x) := by
   have hr : g.val.right = 1 := hg
   have haug : augmentation g.val.left.toAdd = 0 := by
-    simpa only [hr] using g.property.1
+    simpa only [hr] using! g.property.1
   have hf : g.val.left.toAdd 5 = 0 := by
-    simpa [hr, quadratic] using g.property.2
+    simpa [hr, quadratic] using! g.property.2
   refine ⟨head g.val.left.toAdd, hf, ?_⟩
   have hgval : g.val = inl (Multiplicative.ofAdd g.val.left.toAdd) :=
     SemidirectProduct.ext rfl hr
@@ -187,7 +188,7 @@ theorem row12_kernel_original (g : Row12Model) (hg : g ∈ row12Projection.ker) 
     have hh : augmentation g.val.left.toAdd = localCycle g.val.right.left.toAdd := g.property
     rw [hr] at hh
     change augmentation g.val.left.toAdd = localCycle (0 : Local) at hh
-    simpa only [map_zero] using hh
+    simpa only [map_zero] using! hh
   refine ⟨head g.val.left.toAdd, ?_⟩
   have hgval : g.val = inl (Multiplicative.ofAdd g.val.left.toAdd) :=
     SemidirectProduct.ext rfl hr

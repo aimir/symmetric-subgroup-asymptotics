@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiSquareIsotropy
-import SymmetricSubgroupAsymptotics.CFSGSuzukiCentralAnnihilatorIndex
-import Mathlib.LinearAlgebra.Quotient.Card
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiSquareIsotropy
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiCentralAnnihilatorIndex
+public import Mathlib.LinearAlgebra.Quotient.Card
+
+@[expose] public section
 
 /-! Exact division-free coupling for the SAME Suzuki semidirect
 stabilizer. The central quotient pays the scalar dual orbit and the
 actual quadratic square relation bounds its actual vector image. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSuzukiQuadraticTorusStabilizerIndex

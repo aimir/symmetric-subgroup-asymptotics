@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIsometryIndexRankOneTorus
-import SymmetricSubgroupAsymptotics.CFSGMatrixDiagonalBlockLift
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexForm
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIsometryIndexRankOneTorus
+public import SymmetricSubgroupAsymptotics.CFSGMatrixDiagonalBlockLift
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexForm
+
+@[expose] public section
 
 /-! The full hyperbolic diagonal parameter in the original rank-one
 natural space. It preserves the literal Gram form and determinant one;
 its squares are actual elementary words by the checked sparse formula. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators

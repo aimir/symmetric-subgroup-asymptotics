@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveSocleElevenPointTitsExclusion
 excludes original faithful degree<=21. No whole matrix order, group order,
 outer bound or replacement action/model is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleCoThreePrimeTwentyThreeExclusion

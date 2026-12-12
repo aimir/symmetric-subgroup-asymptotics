@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.PermutationSubrepresentationHead
-import SymmetricSubgroupAsymptotics.PGroupCoinvariantGenerators
-import Mathlib.Data.ZMod.QuotientGroup
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationSubrepresentationHead
+public import SymmetricSubgroupAsymptotics.PGroupCoinvariantGenerators
+public import Mathlib.Data.ZMod.QuotientGroup
+
+@[expose] public section
 
 /-! A literal element whose fourth power fixes every original point and
 whose square fixes none gives a quarter-degree bound for every natural
 permutation submodule. The witness is checked in the original action; no
 claim that all nonelementary transitive binary groups admit one is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -29,7 +34,7 @@ theorem cyclicOrbit_card_four_of_fourth_fixed_square_free
     · have hp : MulAction.period g x ∣ 2 := by rw [he]; norm_num
       exact False.elim (hsquare x (MulAction.pow_smul_eq_iff_period_dvd.mpr hp))
     · rfl
-  have hperiod : MulAction.period g x = 4 := by simpa [hj2] using he
+  have hperiod : MulAction.period g x = 4 := by simpa [hj2] using! he
   calc
     _ = Nat.card (ZMod (Function.minimalPeriod (g • ·) x)) :=
       Nat.card_congr (MulAction.orbitZPowersEquiv g x)

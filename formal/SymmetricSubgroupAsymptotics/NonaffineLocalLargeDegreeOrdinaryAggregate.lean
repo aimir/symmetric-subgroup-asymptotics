@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.NonaffineLocalDegreeOrdinaryRealTail
-import SymmetricSubgroupAsymptotics.ImprimitiveTopLogarithmicScaling
-import SymmetricSubgroupAsymptotics.ActualWreathChiefUnitMinimumRate
+module
+
+public import SymmetricSubgroupAsymptotics.NonaffineLocalDegreeOrdinaryRealTail
+public import SymmetricSubgroupAsymptotics.ImprimitiveTopLogarithmicScaling
+public import SymmetricSubgroupAsymptotics.ActualWreathChiefUnitMinimumRate
+
+@[expose] public section
 
 /-! Uniform two-variable scalar fitting for actual local-socle costs.
 The hypotheses concern genuine local degree, least index and outer-order
 coefficients; no desired rank/capacity estimate is supplied. Every integer
 top>=2 and its rounded coarse ceiling are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.NonaffineLocalLargeDegreeOrdinaryAggregate
 open ImprimitiveTopLogarithmicScaling ActualWreathChiefUnitMinimumRate
@@ -84,7 +89,7 @@ theorem one_factor_cost_le (r t ell : ℕ) (hr : 1024 ≤ r) (ht : 2 ≤ t)
     have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
       (by positivity : (0 : ℝ) < (2 : ℝ)^10)
       (show (2 : ℝ)^10 ≤ r by exact_mod_cast hr)
-    simpa only [Real.logb_pow,Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),mul_one] using hh
+    simpa only [Real.logb_pow,Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),mul_one] using! hh
   have hL : 0 ≤ L := by linarith only [hL10]
   have he : 0 < e := Real.logb_pos (by norm_num) (by linarith only [htR])
   have hl : 0 < l := Real.logb_pos (by norm_num) (by linarith only [hellR])
@@ -93,7 +98,7 @@ theorem one_factor_cost_le (r t ell : ℕ) (hr : 1024 ≤ r) (ht : 2 ≤ t)
   have hLl : L ≤ 2*l := by
     have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2) hrR
       (show (r : ℝ) ≤ (ell : ℝ)^2 by exact_mod_cast hrpow)
-    simpa only [Real.logb_pow] using hh
+    simpa only [Real.logb_pow] using! hh
   have huv : u ≤ (3/2 : ℝ)*v := by
     apply (sq_le_sq₀ (Real.sqrt_nonneg _) (by positivity)).mp
     dsimp only [u,v]

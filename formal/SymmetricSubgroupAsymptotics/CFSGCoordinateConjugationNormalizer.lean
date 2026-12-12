@@ -1,9 +1,14 @@
-import Mathlib.GroupTheory.GroupAction.ConjAct
+module
+
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+
+@[expose] public section
 
 /-! Coordinate conjugation and a group-valued normalizer criterion.
 The coordinate map need only be an injective function, so the same
 statement applies to additive and nonabelian root-group coordinates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGCoordinateConjugationNormalizer
 

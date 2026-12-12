@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2TorusFirstLayer
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralCommutators
-import SymmetricSubgroupAsymptotics.CFSGCentralExtensionScalarRigidity
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoNormOneWeight
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2TorusFirstLayer
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralCommutators
+public import SymmetricSubgroupAsymptotics.CFSGCentralExtensionScalarRigidity
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoNormOneWeight
+
+@[expose] public section
 
 /-! The intrinsic first-layer action is faithful on the ACTUAL rank-two
 torus normalizer in Aut(R). Its kernel fixes the centre by commutators,
 centralizes the torus, and is killed by one norm-one scalar different
 from one. No unital automorphism theorem or full-SU premise is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix
@@ -44,7 +49,7 @@ theorem rankTwoRadicalTorusAut_eq_one_of_first (q : CFSG.PrimePower)
   have hnorm : (z : q.Extension 2) * definingFieldAutomorphism q 2 z = 1 := by
     rw [← hpow]
     have hc := congrArg (fun u : (q.Extension 2)ˣ => (u : q.Extension 2)) hcube
-    simpa only [Units.val_pow_eq_pow_val, Units.val_one, pow_succ, mul_comm] using hc
+    simpa only [Units.val_pow_eq_pow_val, Units.val_one, pow_succ, mul_comm] using! hc
   have hmid : definingFieldAutomorphism q 2 (z : q.Extension 2) / (z : q.Extension 2) = z := by
     rw [← hpow]
     field_simp [Units.ne_zero z]

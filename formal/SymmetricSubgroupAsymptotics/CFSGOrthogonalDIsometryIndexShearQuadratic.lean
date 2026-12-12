@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexShears
-import SymmetricSubgroupAsymptotics.CFSGAlternatingMatrixParameters
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticForm
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexShears
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingMatrixParameters
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticForm
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryGroup
+
+@[expose] public section
 
 /-! A literal upper shear preserves the actual split QUADRATIC form
 only if its parameter is alternating, with diagonal zero proved
 separately even in characteristic two. Every such actual parameter
 then gives an original elementary D word. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -25,7 +30,7 @@ theorem upper_alternating_of_quadratic (r : ℕ) (C : Matrix (Fin r) (Fin r) K)
       splitQ K (Sum.elim 0 y) at h
     simpa only [Matrix.fromBlocks_mulVec, Function.comp_def, Sum.elim_inl,
       Sum.elim_inr, Matrix.one_mulVec, Matrix.zero_mulVec, Matrix.mulVec_zero,
-      add_zero, zero_add, splitQ, leftPart, rightPart, zero_dotProduct] using h
+      add_zero, zero_add, splitQ, leftPart, rightPart, zero_dotProduct] using! h
   have he (i j : Fin r) :
       (C *ᵥ Pi.single i (1 : K)) ⬝ᵥ Pi.single j (1 : K) = C j i := by
     rw [dotProduct_single, mul_one, Matrix.mulVec_single_one]

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexShears
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexSLCard
-import SymmetricSubgroupAsymptotics.CFSGMatrixBlockCell
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexShears
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexSLCard
+public import SymmetricSubgroupAsymptotics.CFSGMatrixBlockCell
+
+@[expose] public section
 
 /-! A full-SL-middle opposite skew cell lies in the SAME actual odd B
 elementary group. Its cardinal lower bound includes rank three; it is
 not an order formula for a named orthogonal group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexCell
@@ -57,7 +62,7 @@ theorem actualCell_injective (h2 : (2 : K) ≠ 0) (s : ℕ) :
   apply rawCell_injective K (s + 1)
   apply extensionHom_injective K (s + 1)
   have h := congrArg (fun u : elementaryRootGroup K (s + 1) => u.val) hpq
-  simpa only [actualCell_unit] using h
+  simpa only [actualCell_unit] using! h
 
 theorem full_middle_cell_card_lower [Finite K] (h2 : (2 : K) ≠ 0) (s : ℕ) :
     Nat.card (Matrix.SpecialLinearGroup (Fin (s + 1)) K) *
@@ -66,7 +71,7 @@ theorem full_middle_cell_card_lower [Finite K] (h2 : (2 : K) ≠ 0) (s : ℕ) :
   change Nat.card (CellParameters K (s + 1)) ≤ _ at h
   simp only [CellParameters, Nat.card_prod, parameters_card] at h
   rw [← pow_add, ← two_mul, entryIndex_card_twice] at h
-  simpa only [Nat.add_sub_cancel] using h
+  simpa only [Nat.add_sub_cancel] using! h
 
 theorem elementary_card_lower [Finite K] (h2 : (2 : K) ≠ 0) (s : ℕ) :
     Nat.card K ^ (2 * ((s + 1) * s)) * (Nat.card K - 1) ^ s ≤
@@ -77,6 +82,6 @@ theorem elementary_card_lower [Finite K] (h2 : (2 : K) ≠ 0) (s : ℕ) :
   calc
     _ = (Nat.card K ^ ((s + 1) * s) * (Nat.card K - 1) ^ s) *
         Nat.card K ^ ((s + 1) * s) := by rw [two_mul, pow_add]; ring
-    _ ≤ _ := by simpa only [Nat.add_sub_cancel] using h
+    _ ≤ _ := by simpa only [Nat.add_sub_cancel] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexCell

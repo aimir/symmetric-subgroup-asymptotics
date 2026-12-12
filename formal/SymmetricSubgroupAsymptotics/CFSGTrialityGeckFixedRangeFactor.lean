@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedRangePreimage
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckCentralTwistedBruhatCell
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckCentralTwistedCellFactors
-import SymmetricSubgroupAsymptotics.CFSGCommutatorOfCommutativeFactor
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedRangePreimage
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckCentralTwistedBruhatCell
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckCentralTwistedCellFactors
+public import SymmetricSubgroupAsymptotics.CFSGCommutatorOfCommutativeFactor
+
+@[expose] public section
 
 /-! The full preimage of the fixed original action range factors as a
 genuinely fixed-root-generated element times a diagonal element. Its
 entire commutator therefore belongs to the fixed-root-generated part.
 The diagonal coordinate may be centrally twisted; it is not assumed fixed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -33,7 +38,7 @@ theorem fixed_range_preimage_factor (K : Type) [Field K] [Finite K] (sigma : K â
   let W := wordUnit A hs hp Base Index K (expandRelative r)
   have hW : unitTwist K sigma W = W := by
     dsimp only [W]
-    simpa only [word_eq_canonicalWord] using relative_word_fixed K sigma r
+    simpa only [word_eq_canonicalWord] using! relative_word_fixed K sigma r
   have hcell : unitTwist K sigma (b*W*inversionEmbedding K (expandRelative r) v) =
       z.val*(b*W*inversionEmbedding K (expandRelative r) v) := by
     calc

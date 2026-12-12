@@ -8,6 +8,7 @@ import SymmetricSubgroupAsymptotics.CFSGExceptionalCartanNeighbors
 Finite reflection menus bound positive roots and word values; the
 actual positive and torus images give the other Bruhat factors. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGExceptionalOriginalOrderUpper

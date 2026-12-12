@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMovingSpan
-import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMovingSpan
+public import Mathlib.GroupTheory.Abelianization.Defs
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+@[expose] public section
 
 /-! A derived-transfer criterion for an actual vector quotient of a
 radical. Central kernel and commutator-difference witnesses are explicit

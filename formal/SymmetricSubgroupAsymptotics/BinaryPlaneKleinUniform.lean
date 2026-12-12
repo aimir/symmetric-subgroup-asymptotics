@@ -8,6 +8,8 @@ rank-one cubic case; every other actual partition uses kernel averages.
 No common cubic element is assumed in the higher-rank branch. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

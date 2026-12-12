@@ -4,6 +4,7 @@ import Mathlib.Tactic.NormNum
 /-! Small elementary GL-order arithmetic, separated from every action and
 catalogue. The kernel reduces at most45 by6 numerical parameter choices. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -21,7 +22,7 @@ private theorem affine_small_receipt : ∀ p : Fin 45,∀ d : Fin 6,
 theorem prime_power_small_parameter_bounds {p d : ℕ}
     (hp : p.Prime) (hd : 0<d) (hs : p^d<45) : p<45 ∧ d<6 := by
   have hpd : p≤p^d := by
-    simpa only [pow_one] using pow_le_pow_right₀ (hp.one_lt.le : 1≤p) hd
+    simpa only [pow_one] using! pow_le_pow_right₀ (hp.one_lt.le : 1≤p) hd
   have hdim : d<6 := by
     by_contra hn
     have h6 : 6≤d := by omega

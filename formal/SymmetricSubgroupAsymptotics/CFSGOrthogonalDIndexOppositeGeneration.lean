@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexOppositeCoverage
 original Coxeter word generate the original elementary group. Every
 membership transfer uses the actual subtype homomorphism. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexOppositeGeneration

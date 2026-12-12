@@ -1,11 +1,16 @@
-import Mathlib.LinearAlgebra.Transvection.Basic
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import Mathlib.Tactic.Abel
+module
+
+public import Mathlib.LinearAlgebra.Transvection.Basic
+public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! Centre/axis geometry of actual transvections. These are linear-map
 identities, not an assertion that an arbitrary abstract PSL automorphism
 preserves transvections. The latter recognition remains a separate step. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeATransvectionGeometry

@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.FiniteNormalRegistrySocleOfQuotientBounds
 /-! Two ambient normal generators for the literal row5 product and all quotient socles. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

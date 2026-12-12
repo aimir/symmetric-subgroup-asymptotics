@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.FusionShiftedMenu
+module
+
+public import SymmetricSubgroupAsymptotics.FusionShiftedMenu
+
+@[expose] public section
 
 /-! Actual finite-width cold entries form a nonnegative forward row with a
 proved contractive aggregate in the ambient degree. -/

@@ -1,10 +1,15 @@
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.GroupTheory.Subgroup.Center
+module
+
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.GroupTheory.Subgroup.Center
+
+@[expose] public section
 
 /-! A surjective homomorphism with characteristic kernel transports all
 actual source automorphisms to its target. This is descent through the
 proved kernel, not a lift of automorphisms from the quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CharacteristicKernelAutomorphismAction

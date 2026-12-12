@@ -8,6 +8,7 @@ import Mathlib.Tactic.FinCases
 /-! A selected16-row local cover composes with the existing315-row ambient
 cover. No new5040-row ambient transition or inverse table is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.S8Seed3LeftCosets
@@ -113,7 +114,7 @@ theorem covers (g : Ambient) : ∃ i : Fin 5040, g * (representatives i)⁻¹ �
   obtain ⟨jk, hjk⟩ := localCertificate.covers_compose
     ambientRepresentatives ambient_covers g
   refine ⟨finProdFinEquiv jk, ?_⟩
-  simpa only [representatives, Equiv.symm_apply_apply] using hjk
+  simpa only [representatives, Equiv.symm_apply_apply] using! hjk
 
 end SymmetricSubgroupAsymptotics.S8Seed3LeftCosets
 end

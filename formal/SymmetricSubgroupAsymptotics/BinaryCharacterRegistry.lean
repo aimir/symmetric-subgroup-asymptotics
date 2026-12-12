@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryRowCharacters
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryRowCharacters
+
+@[expose] public section
 
 /-!
 # Literal conjugacy edges from binary-character row tables
@@ -10,6 +14,7 @@ by the global Sylow registry theorem.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics

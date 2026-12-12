@@ -6,6 +6,7 @@ proved onto local core coordinate and the original faithful block action;
 no point, group, or module census is used. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -64,7 +65,7 @@ theorem degreeFourSylowCore_exists_fibre_orbit
     have he := ActualBlockWreathEmbedding.productEquiv_equivariant
       block.map block.map_equivariant block.base u (v, i)
     change e ((ambientEmbedding block u) • (v, i)) = u • x at he
-    simpa only [PermutationalWreathProduct.smul_def, htop] using he
+    simpa only [PermutationalWreathProduct.smul_def, htop] using! he
   have hax : a • x ≠ x := by
     intro he
     have he' : e (C • v, i) = e (v, i) := haction.trans he
@@ -84,7 +85,7 @@ theorem degreeFourSylowCore_exists_fibre_orbit
     omega
   refine ⟨x, hx, ?_⟩
   rw [hn]
-  simpa only [pow_one] using Nat.pow_le_pow_right (by decide : 0 < 3) hnpos
+  simpa only [pow_one] using! Nat.pow_le_pow_right (by decide : 0 < 3) hnpos
 
 end Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer
 end SymmetricSubgroupAsymptotics

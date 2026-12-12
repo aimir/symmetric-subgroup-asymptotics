@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPoleCharts
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankHyperbolicPairs
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailQuadratic
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveSpace
-import SymmetricSubgroupAsymptotics.CFSGTwoAxisChartCardinality
-import Mathlib.Algebra.Group.Action.Hom
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPoleCharts
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankHyperbolicPairs
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailQuadratic
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveSpace
+public import SymmetricSubgroupAsymptotics.CFSGTwoAxisChartCardinality
+public import Mathlib.Algebra.Group.Action.Hom
+
+@[expose] public section
 
 /-! Explicit fixed singular-vector and companion charts, together with
 the literal relative tail embedding, give a lower order recurrence.
 Only genuine root-word orbit witnesses are used, in every characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -100,7 +105,7 @@ theorem relative_card_two_steps (s : ℕ) (q : CFSG.PrimePower) :
   have h1 := relative_card_lower_step s q
   have h2 := relative_card_lower_step (s + 1) q
   have h3 : q.order ^ (4 * (s + 2)) ≤ Nat.card (relativeRootGroup (s + 1) q) :=
-    by simpa only [mul_one] using
+    by simpa only [mul_one] using!
       (Nat.mul_le_mul_left (q.order ^ (4 * (s + 2))) h0).trans h1
   have h4 := (Nat.mul_le_mul_left (q.order ^ (4 * (s + 1 + 2))) h3).trans h2
   rw [← pow_add] at h4

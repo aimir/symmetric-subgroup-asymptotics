@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.TransitiveNonabelianCenterBound
 /-! Generic small-order normal-F bounds, without a carrier catalogue.
 The original quotient rank is retained in the abelianization estimate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SmallBinaryNormalFBounds
 open MarkedC4 MarkedC4.ActualNormalFMarkedPeel MarkedC4.RDTNormalFInterface
@@ -25,11 +28,11 @@ theorem nonabelian_center_index_four_le (hnonab : ¬∀ a b : G,a*b=b*a) :
     have hc : Nat.card (G ⧸ Z)=1 ∨ Nat.card (G ⧸ Z)=2 ∨ Nat.card (G ⧸ Z)=3 := by omega
     rcases hc with hc | hc | hc
     · letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-      exact isCyclic_of_card_dvd_prime (p := 2) (by simpa only [hc] using (one_dvd (2 : ℕ)))
+      exact isCyclic_of_card_dvd_prime (p := 2) (by simpa only [hc] using! (one_dvd (2 : ℕ)))
     · letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-      exact isCyclic_of_card_dvd_prime (p := 2) (by simpa only [hc] using (dvd_refl (2 : ℕ)))
+      exact isCyclic_of_card_dvd_prime (p := 2) (by simpa only [hc] using! (dvd_refl (2 : ℕ)))
     · letI : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
-      exact isCyclic_of_card_dvd_prime (p := 3) (by simpa only [hc] using (dvd_refl (3 : ℕ)))
+      exact isCyclic_of_card_dvd_prime (p := 3) (by simpa only [hc] using! (dvd_refl (3 : ℕ)))
   apply hnonab
   exact commutative_of_cyclic_center_quotient (QuotientGroup.mk' Z) (by
     intro x hx
@@ -84,7 +87,7 @@ theorem top_log_bounds_of_card_bounds
   have hcen := hlog _ (Nat.card_pos (α := Subgroup.center G)) hz
   have hc' : commutatorLog (⊤ : Subgroup G)≤2 := hd
   have hz' : centralLog (⊤ : Subgroup G)≤2 := by
-    simpa only [centralLog,targetCentralizer,Subgroup.coe_top,Subgroup.centralizer_univ] using hcen
+    simpa only [centralLog,targetCentralizer,Subgroup.coe_top,Subgroup.centralizer_univ] using! hcen
   exact ⟨by linarith,hz'⟩
 
 theorem quotient_top_log_bounds

@@ -6,6 +6,7 @@ The actual Pauli27 index supplies the former binary rank-three head;
 every other parameter uses the checked point/Siegel packet. The full
 elementary projective quotient remains literal throughout. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticCharTwoCompleteScaledClassPacket

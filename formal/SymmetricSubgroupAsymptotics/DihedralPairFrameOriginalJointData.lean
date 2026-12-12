@@ -9,6 +9,7 @@ import SymmetricSubgroupAsymptotics.FiniteNormalRegistrySocleOfQuotientBounds
 abelianization cover have original quotient-socle bound two. The cover is
 structural group data and can include a cyclic-four coordinate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.DihedralPairFrameOriginalJointData
 open Non2UnipotentPrefixFiniteMenu

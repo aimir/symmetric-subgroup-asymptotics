@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.ActualWreathSixOrderJointLogCost
-import SymmetricSubgroupAsymptotics.PrimeMultiplicityTwoRateBound
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathSixOrderJointLogCost
+public import SymmetricSubgroupAsymptotics.PrimeMultiplicityTwoRateBound
+
+@[expose] public section
 
 /-! A shared SAME-chief bound from a literal local-order divisorN,
 its total prime multiplicityC and its largest prime multiplicitym.
 The data are arithmetic order bounds, not desired generator estimates.
 Every ordinary simple-factor rank remains charged by actual weights>=1. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ActualWreathBoundedMultiplicityJointCost
 open ActualWreathChiefWeightedPrimeBudget ActualWreathChooseDivisorCapacity
@@ -21,7 +26,7 @@ private theorem primary_rate_le_three_eighths (q a : ℕ) (hq : q.Prime)
         norm_num at hp
         rw [hq2] at hM
         omega
-      simpa only [hq2,Nat.reduceSub,mul_one] using ha3
+      simpa only [hq2,Nat.reduceSub,mul_one] using! ha3
     · by_cases hq3 : q = 3
       · have ha2 : 2 ≤ a := by
           by_contra hh
@@ -33,7 +38,7 @@ private theorem primary_rate_le_three_eighths (q a : ℕ) (hq : q.Prime)
         omega
       · have hq4 : 4 ≤ q := by have hh := hq.two_le; omega
         have hh := Nat.mul_le_mul ha (show 3 ≤ q-1 by omega)
-        simpa only [one_mul] using hh
+        simpa only [one_mul] using! hh
   have hh := CentralBinomialNormalizedAntitone.normalized_antitone hn
   norm_num at hh
   exact hh
@@ -80,11 +85,11 @@ theorem exists_cost (i : I) (hI : 2 ≤ Fintype.card I)
   have hwD (p : ℕ) : W p ≤ divisorRate t q a p :=
     (min_le_right _ _).trans (divisorWeight_le_divisorRate t q a p ht0 hq hdiv)
   have hwOther (p : ℕ) (hp : p ≠ q) : W p ≤ (t : ℝ)/(M : ℝ) := by
-    simpa only [divisorRate,if_neg hp,M,Nat.cast_pow] using hwD p
+    simpa only [divisorRate,if_neg hp,M,Nat.cast_pow] using! hwD p
   have hwPrimary : W q ≤ (t : ℝ)*primaryRate q a := by
-    simpa only [divisorRate,if_pos rfl] using hwD q
+    simpa only [divisorRate,if_pos rfl] using! hwD q
   have hrec : (t : ℝ)/(M : ℝ) ≤ (3/5)*V := by
-    simpa only [V,mul_div_assoc] using
+    simpa only [V,mul_div_assoc] using!
       LargestPrimePowerQuadraticEntropy.reciprocal_rate_le_three_fifths t M ht hM1 hmax
   obtain ⟨c,hc⟩ := ActualWreathOrdinaryChiefRecurrence.exists_chiefCost i S
   have hcost := ActualWreathUnitDivisorWeightBudget.cost_le_weightedOrder hc hI q a hq hdiv

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.LinearJointAnnihilator
+module
+
+public import SymmetricSubgroupAsymptotics.LinearJointAnnihilator
+
+@[expose] public section
 
 /-! The full common kernel of a linear family on an actual parameter
 subspace. One parameter dimension retains exactly one nonzero kernel;
 two independent parameters force zero under the pair-kernel hypothesis.
 No list of parameter vectors replaces the original subspace. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

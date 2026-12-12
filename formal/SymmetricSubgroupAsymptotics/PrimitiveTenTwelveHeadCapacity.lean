@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveTenTwelveHighHeadQuotient
 /-! The actual simple-index quotient bound gives relative ternary head at
 most2 in the two remaining degrees, without a primitive correspondence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure
@@ -19,7 +20,7 @@ theorem NonaffineData.ten_twelve_relativeHead_le_two
   obtain ⟨ell,_,hf,he,hlog⟩ := D.oneFactor_quotient_log_bound hk hindex
   have hpow : 2^Nat.card (G⧸finiteGroupSocle G)≤1728 :=
     (quotientOrder_twoPow_le_cube_of_log (by omega) hlog).trans
-      (by simpa using Nat.pow_le_pow_left (by omega : ell≤12) 3)
+      (by simpa using! Nat.pow_le_pow_left (by omega : ell≤12) 3)
   have hq : Nat.card (G⧸finiteGroupSocle G)<11 := by
     by_contra h
     have hb : 2048≤1728 := calc

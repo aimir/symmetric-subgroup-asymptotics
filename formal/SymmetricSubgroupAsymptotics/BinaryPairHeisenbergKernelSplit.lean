@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryHeisenbergEightOffsetGauge
 zero-offset action by a physical point conjugation. Actual derived-word
 values, not a split-extension premise, supply the sparse constraints. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 
@@ -34,6 +37,6 @@ theorem heisenberg14_exists_physical_conjugate_zero_offset_model
   rw [hK]
   have hi := ha i
   rw [unflatten_actualOffsets] at hi
-  simpa only [hp] using hi
+  simpa only [hp] using! hi
 
 end SymmetricSubgroupAsymptotics.BinaryPairFrame

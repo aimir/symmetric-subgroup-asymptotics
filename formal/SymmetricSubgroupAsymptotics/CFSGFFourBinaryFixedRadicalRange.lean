@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryFixedRadicalEmbedding
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryFixedRadicalEmbedding
+
+@[expose] public section
 
 /-! The displayed radical chart covers every actual diagram-fixed
 Heisenberg coordinate. This is a literal ten-coordinate reconstruction;
 no fixed-quotient lifting or dimension-count surjectivity is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourBinaryFixedRadicalRange

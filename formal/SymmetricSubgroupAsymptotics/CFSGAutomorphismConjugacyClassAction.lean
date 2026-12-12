@@ -1,9 +1,14 @@
-import Mathlib.Algebra.Group.Conj
-import Mathlib.Algebra.Group.Equiv.Basic
-import Mathlib.GroupTheory.GroupAction.Quotient
+module
+
+public import Mathlib.Algebra.Group.Conj
+public import Mathlib.Algebra.Group.Equiv.Basic
+public import Mathlib.GroupTheory.GroupAction.Quotient
+
+@[expose] public section
 
 /-! Automorphisms act on the actual conjugacy classes of a group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGAutomorphismConjugacyClassAction

@@ -11,6 +11,7 @@ source: zero odd image has only its dimension-two head, and nonzero odd
 image shares that head in one position above the actual order-six tail.
 No independent worst-case head/tail or new capacity premise is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.OriginalFourPointBoundedSharpStep
@@ -33,7 +34,7 @@ theorem genRank_le_sharpFloor_or_sixteen_or_sporadic_counterexample
   by_cases h16 : n = 16
   · exact Or.inr (Or.inl h16)
   have hproduct : 4*Nat.card block.Points = n := by
-    simpa only [hfour,Nat.card_fin] using block.degree_product
+    simpa only [hfour,Nat.card_fin] using! block.degree_product
   have ht2 := block.degrees_ge_two.2
   have ht5 : Nat.card block.Points ≤ 5 := by omega
   have hcases : Nat.card block.Points = 2 ∨ Nat.card block.Points = 3 ∨ Nat.card block.Points = 5 := by omega
@@ -41,19 +42,19 @@ theorem genRank_le_sharpFloor_or_sixteen_or_sporadic_counterexample
   · have hn : n = 8 := by omega
     rcases EightPointFaithfulActionHalfDegreeReduction.two_mul_genRank_le_card_or_sporadic_counterexample
       hCFSG (G := J) (X := Fin n)
-      (by simpa only [Nat.card_fin,hn] using (show 8 ≤ 8 by decide))
-      (by simpa only [Nat.card_fin,hn] using (show (8 : ℕ) ≠ 3 by decide)) with hpaid | hbad
+      (by simpa only [Nat.card_fin,hn] using! (show 8 ≤ 8 by decide))
+      (by simpa only [Nat.card_fin,hn] using! (show (8 : ℕ) ≠ 3 by decide)) with hpaid | hbad
     · have hg : MarkedC4.genRank J ≤ 4 := by simp only [Nat.card_fin] at hpaid; omega
       have hf8 : 4 ≤ sharpFloor 8 := TinyPrimeTopSharpFloorNumerics.le_sharpFloor_of_square
         8 4 3 (by decide) (TinyPrimeTopSharpFloorNumerics.log_le_of_pow 8 3 (by decide) (by decide)) (by decide)
-      exact Or.inl (hg.trans (by simpa only [hn] using hf8))
+      exact Or.inl (hg.trans (by simpa only [hn] using! hf8))
     · exact Or.inr (Or.inr (EightPointFaithfulActionHalfDegreeReduction.counterexample_mono (by decide : 8 ≤ 10) hbad))
   · have hn : n = 12 := by omega
     have hprime : (Fintype.card block.Points).Prime := by rw [Fintype.card_eq_nat_card,ht]; decide
     have htopcard : Nat.card block.Top ≤ 6 := by
       have hh := Nat.card_le_card_of_injective
         (MulAction.toPermHom block.Top block.Points) MulAction.toPerm_injective
-      simpa only [Nat.card_perm,ht,Nat.factorial_succ,Nat.factorial_zero] using hh
+      simpa only [Nat.card_perm,ht,Nat.factorial_succ,Nat.factorial_zero] using! hh
     have htop : MarkedC4.genRank block.Top ≤ 2 := by
       by_contra hh
       have hg : 3 ≤ MarkedC4.genRank block.Top := by omega
@@ -70,7 +71,7 @@ theorem genRank_le_sharpFloor_or_sixteen_or_sporadic_counterexample
       exact dvd_pow_self _ hdpos.ne'
     have hp : P.p = 2 := Nat.prime_eq_prime_of_dvd_pow P.p_prime Nat.prime_two hpdiv
     have hd : translationDimension J block P = 2 := Nat.pow_right_injective (by decide : 2 ≤ 2)
-      (by simpa only [hp] using hpow)
+      (by simpa only [hp] using! hpow)
     have hg : MarkedC4.genRank J ≤ 5 := by
       by_cases hzero : BinaryPlaneWreathActualOddKernel.oddKernel
           (FourPointBlockAffineCoordinates.linearImage block.map block.map_equivariant block.base hfour) = ⊥
@@ -90,7 +91,7 @@ theorem genRank_le_sharpFloor_or_sixteen_or_sporadic_counterexample
           J block P hfour hp hzero
         norm_num only [ht] at hhead
         omega
-    exact Or.inl (hg.trans (by simpa only [hn] using TinyPrimeTopSharpFloorNumerics.five_le_sharpFloor_twelve))
+    exact Or.inl (hg.trans (by simpa only [hn] using! TinyPrimeTopSharpFloorNumerics.five_le_sharpFloor_twelve))
   · have hn : n = 20 := by omega
     have hdiv : Nat.card block.Component ∣ 24 := by
       letI : Fintype block.Fibre := Fintype.ofFinite _
@@ -98,7 +99,7 @@ theorem genRank_le_sharpFloor_or_sixteen_or_sporadic_counterexample
       have he : Nat.card (Equiv.Perm block.Fibre) = 24 := by
         rw [Nat.card_eq_fintype_card,Fintype.card_perm,Fintype.card_eq_nat_card,hfour]
         norm_num
-      simpa only [he] using hh
+      simpa only [he] using! hh
     have hOmega : ArithmeticFunction.cardFactors (Nat.card block.Component) ≤ 4 :=
       (cardFactors_mono_of_dvd (Nat.card_pos (α := block.Component)).ne'
         (by decide : (24 : ℕ) ≠ 0) hdiv).trans_eq (by decide +kernel)
@@ -110,7 +111,7 @@ theorem genRank_le_sharpFloor_or_sixteen_or_sporadic_counterexample
     rcases EightPointFaithfulActionHalfDegreeReduction.two_mul_genRank_le_card_or_sporadic_counterexample
       hCFSG (G := block.Top) (X := block.Points) (by omega) (by omega) with htop | hbad
     · have hg : MarkedC4.genRank J ≤ 6 := by omega
-      exact Or.inl (hg.trans ((by decide : 6 ≤ 8).trans (by simpa only [hn] using
+      exact Or.inl (hg.trans ((by decide : 6 ≤ 8).trans (by simpa only [hn] using!
         SmallPrimeTopSharpFloorCertificates.eight_le_sharpFloor_twenty)))
     · exact Or.inr (Or.inr (EightPointFaithfulActionHalfDegreeReduction.counterexample_mono (by decide : 8 ≤ 10) hbad))
 

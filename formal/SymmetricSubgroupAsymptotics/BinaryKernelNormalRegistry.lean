@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryPairFiniteRows
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairFiniteRows
+
+@[expose] public section
 
 /-! A complete registry of invariant subgroups inside one retained original
 kernel. Local closure under adjoining the normal orbit of each kernel
 point proves coverage of every original invariant kernel subspace. No
 list of original normal lifts or assumption of their coverage is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

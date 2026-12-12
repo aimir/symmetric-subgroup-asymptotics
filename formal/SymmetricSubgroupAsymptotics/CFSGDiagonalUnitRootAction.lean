@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGMonomialUnitRootAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMonomialUnitRootAction
+
+@[expose] public section
 
 /-! A support calculation for diagonal conjugation of actual matrix
 root lines. The matrix may have several nonzero entries; its original
@@ -37,6 +41,6 @@ theorem root_line_conjugation (W U V : (Matrix I I K)ˣ)
     congr 1
     simp only [Matrix.mul_smul, hDX, Matrix.smul_mul, smul_smul, mul_comm a l]
   have hc := congrArg (fun Y : (Matrix I I K)ˣ => Y * W⁻¹) hm
-  simpa only [mul_assoc, mul_inv_cancel, mul_one] using hc
+  simpa only [mul_assoc, mul_inv_cancel, mul_one] using! hc
 
 end SymmetricSubgroupAsymptotics.CFSGDiagonalUnitRootAction

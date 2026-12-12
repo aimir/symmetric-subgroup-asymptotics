@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveCentralWord
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveCentralWord
+
+@[expose] public section
 
 /-! Realize the decoded original word by the unique nonidentity element
 of the proved two-element centre of the literal derived-positive group.
 This establishes original membership and centrality without a norm-matrix
 faithfulness assumption or a list of exceptional-fixed individual roots. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryCentralWordProperties
@@ -15,7 +20,7 @@ open CFSGReeFFourFixedPositiveFamilies CFSGReeFFourFixedAmbientHom
 private instance fixedFinite : Finite (originalModelFixed 0) :=
   Finite.of_injective (fixedAmbientHom 0) (fixedAmbientHom_injective 0)
 
-private theorem exists_nonidentity :
+theorem exists_nonidentity :
     ∃z : Subgroup.center (derivedPositive 0),z≠1 := by
   letI : Nontrivial (Subgroup.center (derivedPositive 0)) :=
     Finite.one_lt_card_iff_nontrivial.mp

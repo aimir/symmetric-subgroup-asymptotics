@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedNormalization
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMixedNormalizationAllRank
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryEvenPointDetermination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedNormalization
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMixedNormalizationAllRank
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryEvenPointDetermination
+
+@[expose] public section
 
 /-! Full ambient realization in EVERY even original unitary vector
 dimension. Arbitrary opposed target ranges, the common mixed ratio and
 the final pointwise kernel are all discharged by checked constructions.
 There is no residual geometric callback in this theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

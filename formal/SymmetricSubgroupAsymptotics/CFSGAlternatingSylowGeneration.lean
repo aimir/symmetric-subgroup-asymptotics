@@ -9,6 +9,9 @@ import Mathlib.Tactic.IntervalCases
 degrees six through eight. The four residue constructions are transported
 by literal finite point bijections. Normalizer solubility remains separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

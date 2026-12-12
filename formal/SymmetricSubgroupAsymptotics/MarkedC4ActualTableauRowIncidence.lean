@@ -5,6 +5,7 @@ Every row coordinate is restricted to its actual prefix image. In contrast
 to the coarse physical row count, this preserves the off-diagonal entropy
 gain needed by the Case-I splice and retains the same diagonal tuple. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualTableauRowIncidence

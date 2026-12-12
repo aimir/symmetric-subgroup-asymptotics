@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateComplementNormalizer
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSelfRootConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateComplementNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSelfRootConjugation
+
+@[expose] public section
 
 /-! The Weyl extension of the FULL positive normalizer equals its
 extension by the literal negative simple-root subgroup. -/

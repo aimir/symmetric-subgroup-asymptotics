@@ -1,10 +1,15 @@
-import Mathlib.GroupTheory.Perm.Basic
-import Mathlib.Data.Fintype.Basic
+module
+
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.Data.Fintype.Basic
+
+@[expose] public section
 
 /-! Original degree-16 generator tuples at common-family indices
 1312 through 1343. Only literal permutations and
 their finite inverse checks are defined here; no registry claim is made. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 4096
 set_option maxHeartbeats 2000000
 noncomputable section

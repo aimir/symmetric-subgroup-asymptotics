@@ -9,6 +9,7 @@ not a final counting estimate or an assumed capacity theorem.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

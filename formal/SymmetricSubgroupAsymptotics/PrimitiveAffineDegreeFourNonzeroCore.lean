@@ -100,7 +100,7 @@ theorem degreeFourTernaryCore_le_blockKernel :
     MonoidHom.mem_ker.mp hd
   have hright := congrArg PermutationalWreathProduct.right hcompressed
   simpa only [PermutationalWreathProduct.mapBase_right,
-    PermutationalWreathProduct.one_right] using hright
+    PermutationalWreathProduct.one_right] using! hright
 
 /-- One retained `C₃` coordinate of the literal core. -/
 def degreeFourTernaryCoordinate (i : block.Points) :
@@ -224,9 +224,9 @@ private theorem binarySignKernel_finThree_card_of_card_three_or_six
       have hpos : 0 < Nat.card f.range := Nat.card_pos
       omega
     rcases hcases with hrangeOne | hrangeTwo
-    · simpa only [hrangeOne, Nat.mul_one] using hmul
+    · simpa only [hrangeOne, Nat.mul_one] using! hmul
     · have hk : Nat.card f.ker * 2 = 3 := by
-        simpa only [hrangeTwo, hA] using hmul
+        simpa only [hrangeTwo, hA] using! hmul
       omega
   · have hAtop : A = ⊤ := by
       apply A.eq_top_of_card_eq
@@ -254,9 +254,9 @@ private theorem binarySignKernel_finThree_card_of_card_three_or_six
       omega
     have hrangeTwo : Nat.card f.range = 2 := hcases.resolve_left hrange_ne_one
     have hk : Nat.card f.ker * 2 = 6 := by
-      simpa only [hrangeTwo, hA] using hmul
+      simpa only [hrangeTwo, hA] using! hmul
     exact Nat.eq_of_mul_eq_mul_right (by norm_num : 0 < (2 : ℕ))
-      (by simpa only [show 6 = 3 * 2 by norm_num] using hk)
+      (by simpa only [show 6 = 3 * 2 by norm_num] using! hk)
 
 /-- The local even subgroup has order three in both literal possibilities
 `A₄ / V₄ = C₃` and `S₄ / V₄ = S₃`.  The only finite
@@ -273,7 +273,7 @@ theorem degreeFourLocalBinarySign_ker_card
     have hcard : Nat.card (LocalQuotient block P) =
         Nat.card (P.complement (origin block)) :=
       Nat.card_congr (degreeFiveLocalComplementEquiv block P).symm.toEquiv
-    simpa only [hcard] using hcomplement
+    simpa only [hcard] using! hcomplement
   exact binarySignKernel_finThree_card_of_card_three_or_six
     (complementAction block P).range hlocalDegree hlocal
 
@@ -334,7 +334,7 @@ theorem degreeFourLocalTernary_exists_moves
     intro d
     exact hall d
   rw [degreeFourLocalTernary_invariants_eq_bot block P hr] at hvInv
-  exact hv (by simpa only [Submodule.mem_bot] using hvInv)
+  exact hv (by simpa only [Submodule.mem_bot] using! hvInv)
 
 /-- A nonzero normal ternary core projects onto the local `C₃` at every
 block.  Normality, the transitive literal top, and the prime local order are
@@ -352,7 +352,7 @@ theorem degreeFourTernaryCoordinate_surjective
     apply hdne
     apply degreeFourTernaryCoordinate_joint_injective block P
     funext i₀
-    simpa only [map_one] using hnone i₀
+    simpa only [map_one] using! hnone i₀
   obtain ⟨i₀, hi₀⟩ := hsome
   letI : MulAction.IsPretransitive block.Top block.Points :=
     block.top_pretransitive
@@ -423,7 +423,7 @@ theorem degreeFourTernaryCore_global_invariants_eq_bot
     exact htop
   have hgTop : block.topMap g = 1 := by
     simpa only [ambientEmbedding, ActualBlockWreathEmbedding.embedding]
-      using congrArg Subtype.val hgRight
+      using! congrArg Subtype.val hgRight
   obtain ⟨e, he⟩ := C.equiv.surjective (Multiplicative.ofAdd v)
   have heAdd : (C.equiv e).toAdd = v :=
     congrArg Multiplicative.toAdd he
@@ -449,7 +449,7 @@ theorem degreeFourTernaryCore_global_invariants_eq_bot
   rw [hlocal, hcoordinateFix] at hcoordinateAction
   have hecoord : (coordinate block P i e).toAdd = v.1 i := by
     have heval := congrArg (fun x : C.V ↦ x.1 i) heAdd
-    simpa only [C, degreeFive_elementaryChart_equiv_coordinate] using heval
+    simpa only [C, degreeFive_elementaryChart_equiv_coordinate] using! heval
   rw [hecoord] at hcoordinateAction
   exact hdmove hcoordinateAction.symm
 
@@ -508,7 +508,7 @@ theorem degreeFour_no_fixed_vector_mod_normalSubrepresentation
   have hcardDvd : Nat.card D ∣ 3 ^ Nat.card block.Points := by
     have hdiv := Subgroup.card_dvd_of_injective κ hκ
     simpa only [Nat.card_fun,
-      degreeFourLocalBinarySign_ker_card block P hr] using hdiv
+      degreeFourLocalBinarySign_ker_card block P hr] using! hdiv
   have hp : C.p = 2 := by
     change P.p = 2
     let C₀ := chart block P
@@ -517,7 +517,7 @@ theorem degreeFour_no_fixed_vector_mod_normalSubrepresentation
       C₀.equiv.symm.injective
     have hdegree : 4 = P.p ^ C₀.d := by
       rw [← hr]
-      simpa [PrimitiveAffineProfile.ElementaryChart.d] using
+      simpa [PrimitiveAffineProfile.ElementaryChart.d] using!
         P.degree_eq_prime_pow_finrank C₀.equiv (origin block)
     exact (prime_pow_positive_injective (d := C₀.d) (e := 2)
       P.p_prime Nat.prime_two C₀.d_pos (by norm_num)
@@ -549,7 +549,7 @@ theorem degreeFour_no_fixed_vector_mod_normalSubrepresentation
   have hjfixed : j ∈ Representation.invariants ρD := by
     intro d
     have htotal : act d v - v ∈ I := by
-      simpa only [act, ρD, degreeFourTernaryAction, C, D] using hfixedMod d
+      simpa only [act, ρD, degreeFourTernaryAction, C, D] using! hfixedMod d
     have hiDiff : act d i - i ∈ I :=
       I.toSubmodule.sub_mem (I.apply_mem_toSubmodule d hi) hi
     have hjDiffI : act d j - j ∈ I := by
@@ -568,13 +568,13 @@ theorem degreeFour_no_fixed_vector_mod_normalSubrepresentation
     have hbot : act d j - j ∈ (⊥ : Submodule (ZMod C.p) C.V) := by
       rw [hIJ.disjoint.eq_bot] at hInf
       exact hInf
-    exact sub_eq_zero.mp (by simpa only [Submodule.mem_bot] using hbot)
+    exact sub_eq_zero.mp (by simpa only [Submodule.mem_bot] using! hbot)
   have hjzero : j = 0 := by
     have hjbot : j ∈ (⊥ : Submodule (ZMod C.p) C.V) := by
       rw [← degreeFourTernaryCore_global_invariants_eq_bot
         block P hTraceyPerm hr hD]
       exact hjfixed
-    simpa only [Submodule.mem_bot] using hjbot
+    simpa only [Submodule.mem_bot] using! hjbot
   exact hjne hjzero
 
 /-- The ternary core is abelian.  This is proved through its actual jointly
@@ -590,7 +590,7 @@ theorem degreeFourTernaryCore_commute
     IsCyclic.commGroup
   apply degreeFourTernaryCoordinate_joint_injective block P
   funext i
-  simpa only [map_mul] using
+  simpa only [map_mul] using!
     (mul_comm (degreeFourTernaryCoordinate block P i x)
       (degreeFourTernaryCoordinate block P i y))
 
@@ -615,7 +615,7 @@ private theorem centralizes_fullBinarySignKernel_mem_kernel_finThree :
     exact (OddMarkerTernaryChart.chart_conjugate_coe a z).symm.trans hconj
   have hscalar : OddMarkerTernaryChart.signScalar (oddMarkerSign a) = 1 := by
     have hzadd := congrArg Multiplicative.toAdd hz
-    simpa only [z, toAdd_ofAdd, mul_one] using hzadd
+    simpa only [z, toAdd_ofAdd, mul_one] using! hzadd
   have hodd : oddMarkerSign a = 1 :=
     OddMarkerTernaryChart.signScalar_injective
       (hscalar.trans OddMarkerTernaryChart.signScalar_one.symm)
@@ -670,7 +670,7 @@ theorem degreeFourLocal_mem_signKernel_of_centralizes
     have hcard : Nat.card (LocalQuotient block P) =
         Nat.card (P.complement (origin block)) :=
       Nat.card_congr (degreeFiveLocalComplementEquiv block P).symm.toEquiv
-    simpa only [hcard] using hcomplement
+    simpa only [hcard] using! hcomplement
   exact centralizes_binarySignKernel_mem_kernel_finThree
     (complementAction block P).range hlocalDegree hlocal a ha
 
@@ -868,7 +868,7 @@ theorem degreeFourTernaryCore_representationGeneratedBy_half
   let C := degreeFourLocalTernaryChart block P hr
   have hindex : 2 ≤ (S.topPointStabilizer i₀).index := by
     rw [S.topPointStabilizer_index i₀]
-    simpa only [Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have hlocal := hTraceyHalf 3 S.A (S.topPointStabilizer i₀) hindex
     (ZMod 3) (ActualWreathAffineCapacity.localRepresentation S
       (degreeFourLocalBinarySign block P) C i₀)
@@ -879,7 +879,7 @@ theorem degreeFourTernaryCore_representationGeneratedBy_half
       (degreeFourLocalBinarySign block P) C i₀)
   rw [S.topPointStabilizer_index i₀] at hambient
   simpa only [C, degreeFourLocalTernaryChart, Module.finrank_self, one_mul,
-    Fintype.card_eq_nat_card] using hambient
+    Fintype.card_eq_nat_card] using! hambient
 
 /-- The exact vector dimension of `D` is at most the number of blocks. -/
 theorem degreeFourTernaryCoreChart_finrank_le
@@ -997,7 +997,7 @@ theorem degreeFourTranslationImage_ne_bot
   have hle : E block P ≤ (QuotientGroup.mk' N.1).ker :=
     (Subgroup.map_eq_bot_iff
       (H := E block P) (f := QuotientGroup.mk' N.1)).mp hbot
-  simpa only [QuotientGroup.ker_mk'] using hle
+  simpa only [QuotientGroup.ker_mk'] using! hle
 
 /-- The literal local translation space in affine degree four has
 characteristic two and dimension two. -/
@@ -1010,7 +1010,7 @@ theorem degreeFour_translationDimension
     C.equiv.symm.injective
   have hdegree : 4 = P.p ^ C.d := by
     rw [← hr]
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using!
       P.degree_eq_prime_pow_finrank C.equiv (origin block)
   exact prime_pow_positive_injective (d := C.d) (e := 2)
     P.p_prime Nat.prime_two C.d_pos (by norm_num)
@@ -1567,7 +1567,7 @@ theorem degreeFourCoreTrivialSectionPreimage_centralizes_disjoint
           degreeFourTernaryCore block P⁆ ≤
             L ⊓ degreeFourTernaryCore block P :=
       le_inf hcommL hcommD
-    simpa only [hLD] using hle
+    simpa only [hLD] using! hle
   have hcentralLift :
       degreeFourCoreTrivialSectionPreimage block P L A ≤
         Subgroup.centralizer
@@ -1583,7 +1583,7 @@ theorem degreeFourCoreTrivialSectionPreimage_centralizes_disjoint
         degreeFourTernaryCore block P ≤
           L ⊓ degreeFourTernaryCore block P :=
       le_inf hinfL inf_le_right
-    simpa only [hLD] using hle
+    simpa only [hLD] using! hle
   exact ⟨hcentralLift, hinfBot⟩
 
 /-- A core-trivial quotient section embeds in the actual block top.  This is

@@ -1,4 +1,8 @@
-import Mathlib.GroupTheory.GroupAction.ConjAct
+module
+
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+
+@[expose] public section
 
 /-!
 # The Frattini step for soluble-generation reductions

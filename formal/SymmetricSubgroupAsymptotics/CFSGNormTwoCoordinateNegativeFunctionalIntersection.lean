@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateFunctionalFlagIntersection
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOppositeFunctionalFlag
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateFunctionalFlagIntersection
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOppositeFunctionalFlag
+
+@[expose] public section
 
 /-! The negative counterpart of integral zero-root recovery. Actual
 opposition reverses the weak grading flag, so the negative group meets
 the reverse flag in exactly the opposition image of the zero-root
 subgroup. This works for arbitrary supports in every characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNegativeFunctionalIntersection
@@ -55,7 +60,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀ i, A i i = 2)
     [(rootPairing A hs hp).IsReduced] [(rootPairing A hs hp).IsIrreducible]
 local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "s₀" => coordinateIndexEquiv A hd hs hp ho
-private abbrev Mat (K : Type) := Matrix ((b₀).support ⊕ Roots A) ((b₀).support ⊕ Roots A) K
+abbrev Mat (K : Type) := Matrix ((b₀).support ⊕ Roots A) ((b₀).support ⊕ Roots A) K
 
 omit [(rootPairing A hs hp).IsReduced] in
 private theorem opposition_support (K : Type) [Field K] (f : (Fin r → ℤ) →ₗ[ℤ] ℤ) :
@@ -76,7 +81,7 @@ theorem opposition_conjugate_flag (K : Type) [Field K]
     oppositionUnit A hs hp b₀ K * g * (oppositionUnit A hs hp b₀ K)⁻¹ ∈
       triangularUnits (fun j => -f (latticeWeight A hs hp b₀ j)) := by
   apply conjugate_triangular _ _ _ (opposition_support A hd hs hp ho K f) _ hg
-  simpa only [opposition_inverse] using opposition_support A hd hs hp ho K f
+  simpa only [opposition_inverse] using! opposition_support A hd hs hp ho K f
 
 theorem negative_inf_reverse_flag_eq_opposition_zero (K : Type) [Field K]
     (f : (Fin r → ℤ) →ₗ[ℤ] ℤ) (hf : ∀ k : PositiveRoot A, 0 ≤ f k.val.val) :
@@ -91,9 +96,9 @@ theorem negative_inf_reverse_flag_eq_opposition_zero (K : Type) [Field K]
       opposition_conjugate_mem A hs hp b₀ s₀ K true g hg
     have hnegflag : g ∈ triangularUnits
         (fun j => (-f) (latticeWeight A hs hp b₀ j)) := by
-      simpa only [LinearMap.neg_apply] using hflag
+      simpa only [LinearMap.neg_apply] using! hflag
     have hposflag : e g ∈ triangularUnits (fun j => f (latticeWeight A hs hp b₀ j)) := by
-      simpa only [LinearMap.neg_apply, neg_neg] using
+      simpa only [LinearMap.neg_apply, neg_neg] using!
         opposition_conjugate_flag A hd hs hp ho K (-f) g hnegflag
     have hzero : e g ∈ zeroFunctionalGroup A hd hs hp ho K f := by
       rw [← positive_inf_functional_flag_eq_zeroFunctionalGroup A hd hs hp ho K f hf]

@@ -1,6 +1,10 @@
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
-import Mathlib.GroupTheory.Index
-import Mathlib.Data.ZMod.Basic
+module
+
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+public import Mathlib.GroupTheory.Index
+public import Mathlib.Data.ZMod.Basic
+
+@[expose] public section
 
 /-! A cocycle on the actual two-block permutation module.
 
@@ -9,6 +13,7 @@ coboundary. No complement or splitting of the original group is used;
 the chosen outside element may have order four or larger.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -35,7 +40,7 @@ theorem exists_coboundary_of_zero_on_kernel
   have hsum : (z g₀).2+(z g₀).1=0 := congrArg Prod.fst hsquare.symm
   have hdiag : (z g₀).2=(z g₀).1 := by
     have he := eq_neg_of_add_eq_zero_left hsum
-    simpa only [ZMod.neg_eq_self_mod_two] using he
+    simpa only [ZMod.neg_eq_self_mod_two] using! he
   let b : ZMod 2 × ZMod 2 := (0,(z g₀).1)
   have hgvalue : z g₀=σ g₀ b-b := by
     rw [hact,if_neg hg₀]
@@ -48,7 +53,7 @@ theorem exists_coboundary_of_zero_on_kernel
   · rw [hz g hg,hact,if_pos hg,sub_self]
   · have hinv : g₀⁻¹∉H := by
       intro hm
-      exact hg₀ (by simpa only [inv_inv] using H.inv_mem hm)
+      exact hg₀ (by simpa only [inv_inv] using! H.inv_mem hm)
     have hh : g₀⁻¹*g∈H :=
       (H.mul_mem_iff_of_index_two hindex).mpr (iff_of_false hinv hg)
     have he := hmul g₀ (g₀⁻¹*g)

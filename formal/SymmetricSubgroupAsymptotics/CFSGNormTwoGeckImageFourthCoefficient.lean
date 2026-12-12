@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralRealization
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBasedForm
-import SymmetricSubgroupAsymptotics.CFSGGeckSerreImage
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticImageConstraint
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralRealization
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBasedForm
+public import SymmetricSubgroupAsymptotics.CFSGGeckSerreImage
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticImageConstraint
+
+@[expose] public section
 
 /-! Abstract-base staging of the SAME original Serre image constraint.
 The actual coordinate bases discharge the simple-root sign using their

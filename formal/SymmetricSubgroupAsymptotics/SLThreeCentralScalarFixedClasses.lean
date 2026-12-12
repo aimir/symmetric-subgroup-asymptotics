@@ -8,6 +8,7 @@ fixes at most one conjugacy class. The SAME fixed class has trace and
 inverse trace zero, hence lies in the origin GL fibre whose actual
 centralizer determinant is surjective. No class-count premise occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -96,7 +97,7 @@ theorem fixed_class_card_le_one
     apply Units.ext
     change (↑(P⁻¹) : Matrix (Fin 3) (Fin 3) K)*A.val*
       (↑((P⁻¹)⁻¹) : Matrix (Fin 3) (Fin 3) K)=O.val
-    simpa only [inv_inv] using hP⟩
+    simpa only [inv_inv] using! hP⟩
   have hf : Function.Injective f := by
     intro c d he
     apply Subtype.ext

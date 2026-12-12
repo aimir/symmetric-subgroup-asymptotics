@@ -5,6 +5,7 @@ This is the anchored tail c*d, not a class name or root-image assertion.
 Its nontriviality follows from the already proved actual c*e involution:
 if c=d, that same involution has cube1 and hence is trivial. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMonsterSelectedDerivedCube
 open CFSG.Models.MonsterConstruction CFSGMonsterSelectedDerivedInvolution
@@ -43,7 +44,7 @@ open CFSG.Models.MonsterConstruction CFSGMonsterSelectedDerivedInvolution
     exact centralArm_cube 1 2 (by decide)
   have h : CFSGMonsterSelectedDerivedInvolution.selectedInvolution^2*
       CFSGMonsterSelectedDerivedInvolution.selectedInvolution=1 := by
-    simpa only [pow_succ] using h3
+    simpa only [pow_succ] using! h3
   rw [CFSGMonsterSelectedDerivedInvolution.selected_square,one_mul] at h
   exact CFSGMonsterSelectedDerivedInvolution.selected_ne_one hn h
 

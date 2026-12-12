@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSylow
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryCenter
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSylow
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryCenter
+
+@[expose] public section
 
 /-! The original central quotient is injective on the SAME literal D
 unipotent subgroup. Hence its projected defining-characteristic Sylow
 has the original U, including its centre, as an actual group chart.
 No projective automorphism is assumed to lift to the matrix group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveUnipotent

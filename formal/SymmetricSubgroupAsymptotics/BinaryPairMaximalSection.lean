@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.BinaryPairFrameEquivariance
-import SymmetricSubgroupAsymptotics.PermutationSubrepresentationHead
-import SymmetricSubgroupAsymptotics.MaximalTrivialSection
-import Mathlib.Algebra.CharP.Two
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairFrameEquivariance
+public import SymmetricSubgroupAsymptotics.PermutationSubrepresentationHead
+public import SymmetricSubgroupAsymptotics.MaximalTrivialSection
+public import Mathlib.Algebra.CharP.Two
+
+@[expose] public section
 
 /-! Equality in the half-degree trivial-section bound for a literal
 original pair involution. The kernel of its displacement is identified
 with functions on the original pairs, rather than supplied as a dimension
 hypothesis. The ambient correlated subspaces M and L are kept throughout. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 attribute [local instance] Fintype.ofFinite
 
@@ -30,7 +35,7 @@ theorem pairConstant_injective : Function.Injective F.pairConstant := by
   intro a b h
   funext i
   have hi := congrFun h (F.frame (i,0))
-  simpa only [F.pairConstant_frame] using hi
+  simpa only [F.pairConstant_frame] using! hi
 
 /-- Sum along the two points of the same original pair. -/
 def pairSum : (X → ZMod 2) →ₗ[ZMod 2] (I → ZMod 2) where
@@ -75,7 +80,7 @@ theorem pairDelta_ker : F.pairDelta.ker=F.pairConstant.range := by
     rw [F.pairConstant_frame]
     have hzero := congrFun (show F.pairDelta f=0 from hf) (F.frame (i,0))
     have he : f (F.frame (i,0))=f (F.frame (i,1)) :=
-      CharTwo.add_eq_zero.mp (by simpa only [F.pairDelta_frame,Pi.zero_apply] using hzero)
+      CharTwo.add_eq_zero.mp (by simpa only [F.pairDelta_frame,Pi.zero_apply] using! hzero)
     fin_cases b
     · rfl
     · exact he
@@ -108,7 +113,7 @@ theorem kernel_displacement_eq_pairConstant_product
     have h := congrArg Multiplicative.toAdd (F.bitsHom.map_inv k)
     change F.bits k⁻¹ = -F.bits k at h
     funext i
-    simpa only [Pi.neg_apply, CharTwo.neg_eq] using congrFun h i
+    simpa only [Pi.neg_apply, CharTwo.neg_eq] using! congrFun h i
   funext x
   obtain ⟨⟨i, b⟩, rfl⟩ := F.frame.surjective x
   change f ((((k⁻¹ : F.top.ker) : U) : Equiv.Perm X)
@@ -134,7 +139,7 @@ theorem pairDelta_eq_original_displacement (z : F.top.ker)
     have hi := congrArg (fun a : Multiplicative (I → ZMod 2) => a.toAdd i)
       (F.bitsHom.map_inv z)
     change F.bits z⁻¹ i = -F.bits z i at hi
-    simpa only [hz i,CharTwo.neg_eq] using hi
+    simpa only [hz i,CharTwo.neg_eq] using! hi
   apply LinearMap.ext
   intro f
   funext x
@@ -169,7 +174,7 @@ theorem maximal_pair_section [Finite X] [Finite I]
       Module.finrank (ZMod 2) F.pairDelta.ker := by
     rw [F.pairDelta_ker_finrank]
     exact hdim
-  simpa only [F.pairDelta_ker] using
+  simpa only [F.pairDelta_ker] using!
     MaximalTrivialSection.eq_of_maximal_quotient_finrank_of_square_zero
       F.pairDelta M L hLM himage hd F.pairDelta_square_zero
 

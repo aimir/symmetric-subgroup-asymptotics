@@ -1,11 +1,16 @@
-import Mathlib.GroupTheory.GroupAction.ConjAct
-import Mathlib.Algebra.Group.Subgroup.Ker
+module
+
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+public import Mathlib.Algebra.Group.Subgroup.Ker
+
+@[expose] public section
 
 /-! Literal intersection transport under a group action by automorphisms.
 Two subgroup-preserving outside factors can be stripped from a three-factor
 word. The action can be ambient conjugation on a normal subgroup; no acting
 element is thereby asserted to belong to that normal subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SubgroupActionIntersectionTransport

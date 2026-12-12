@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualNonabelianTailLabels
 /-! The uniform polynomial rank envelope is derived from the SAME
 ordinary5.5 source construction; no additional rank literature is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualUniformSourceRank

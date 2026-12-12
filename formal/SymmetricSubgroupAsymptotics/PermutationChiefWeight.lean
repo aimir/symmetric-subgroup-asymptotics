@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.ChiefTernaryOrderBound
-import Mathlib.Data.Finite.Perm
-import Mathlib.GroupTheory.Coset.Card
+module
+
+public import SymmetricSubgroupAsymptotics.ChiefTernaryOrderBound
+public import Mathlib.Data.Finite.Perm
+public import Mathlib.GroupTheory.Coset.Card
+
+@[expose] public section
 
 /-! Bounds on the genuine weight of any chosen chief series of an actual
 permutation subgroup. Lagrange's theorem bounds the original group-order
@@ -10,6 +14,7 @@ Only inequalities are asserted: neither the group-order valuation nor the
 factorial valuation is identified with chief weight or composition length.
 No primitivity, classification, or literature hypothesis is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

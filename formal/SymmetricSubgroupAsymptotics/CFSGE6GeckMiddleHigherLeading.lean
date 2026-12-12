@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleFactorInjective
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveWordLeadingZero
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleFactorInjective
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveWordLeadingZero
+
+@[expose] public section
 
 /-! Both literal higher middle factors have trivial actual simple leading
 coordinates. The heights are the original integers three and two, before
 any reduction to a field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix

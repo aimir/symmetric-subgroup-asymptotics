@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingHom
-import SymmetricSubgroupAsymptotics.CFSGGeneratedAdditiveCoordinateKernel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingHom
+public import SymmetricSubgroupAsymptotics.CFSGGeneratedAdditiveCoordinateKernel
+
+@[expose] public section
 
 /-! The zero-first-layer subgroup is the ACTUAL derived subgroup of U.
 All root coordinates, their additive laws and generation are supplied by
@@ -42,7 +46,7 @@ theorem firstLayer_zero_iff_mem_derived (u : U) :
     funext i
     have hh := congrArg (fun M : Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K=>
       M (Sum.inl (s₀ i)) (Sum.inr (CFSGNormTwoGeckColumns.negativeIndex A hs hp (s₀ i)))) hz
-    dsimp only at hh
+    dsimp (config := { failIfUnchanged := false }) only at hh
     rw [firstLayer_entry] at hh
     exact hh
   · intro hc

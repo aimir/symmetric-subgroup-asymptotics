@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubePairing
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleHighestSecondLayer
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubePairing
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleHighestSecondLayer
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCubeCoordinates
+
+@[expose] public section
 
 /-! The primitive anti-diagonal pairing of the original cube coefficients
 is read from actual group commutators by their degree-two matrix layer.
 No explicit matrix-entry table or characteristic restriction is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -44,7 +49,7 @@ theorem complementary_coefficient_bracket (a : Cube) :
   have h := commutator_secondLayer middleWeight u v hu hv
   have hc : u * v * u⁻¹ * v⁻¹ =
       selectedRootElement A hd hs hp ho K (longRoot 2) (ε : K) := by
-    simpa only [mul_one] using he K 1 1
+    simpa only [mul_one] using! he K 1 1
   let P : Raw K → Mat K := fun z => degreePart middleWeight (2 : ℤ)
     ((z.val : Mat K) - (1 : Mat K))
   have hproj := congrArg P hc

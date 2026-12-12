@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckNegativeOrbitRootGroups
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckNegativeOrbitRootGroups
+
+@[expose] public section
 
 /-! The two identity-twist simple orbit groups have literal K-parameter
 charts. A fixed simple Weyl word carries each whole positive chart to

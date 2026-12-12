@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDHalfFixedReconstruction
-import SymmetricSubgroupAsymptotics.CFSGTwistedDOpposedPieceAlignment
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDHalfFixedReconstruction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDOpposedPieceAlignment
+
+@[expose] public section
 
 /-! Global linear reconstruction on the original nonsplit quadratic
 space. Arbitrary local-piece ranges are aligned by one actual root
@@ -7,6 +11,7 @@ word; their exact extension removes both half actions. The common
 ratio and anisotropic kernel then remove the remaining point action.
 No pointwise-fixation or ambient-realization premise is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDLinearReconstruction
@@ -23,7 +28,7 @@ private theorem undo_linear_map {K V : Type*} [Field K] [AddCommGroup V] [Module
     (L : V ≃ₗ[K] V) (S T : Submodule K V) (h : S.map L.toLinearMap = T) :
     S = T.map L.symm.toLinearMap := by
   have he := congrArg (fun U : Submodule K V => U.map L.symm.toLinearMap) h
-  dsimp only at he
+  dsimp -failIfUnchanged only at he
   rw [← Submodule.map_comp] at he
   have hi : L.symm.toLinearMap.comp L.toLinearMap = LinearMap.id := by
     apply LinearMap.ext

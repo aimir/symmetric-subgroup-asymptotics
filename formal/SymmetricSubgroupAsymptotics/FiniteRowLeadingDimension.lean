@@ -5,6 +5,9 @@ import Mathlib.LinearAlgebra.LinearIndependent.Defs
 /-! Distinct actual nonzero leading coordinates give independent original
 vectors. No leading monomial is substituted for its actual lower terms. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped BigOperators Classical
 namespace SymmetricSubgroupAsymptotics.FiniteRowLeadingWeight
@@ -47,6 +50,6 @@ theorem card_le_finrank_of_actual_leading_vectors [FiniteDimensional k M]
   have hv : ∀ a : s, HasLeading (C (v a)) a.val := fun a =>
     Classical.choose_spec (hactual a.val a.property)
   have hi := linearIndependent_of_distinct_leading s v C hv
-  simpa only [Fintype.card_coe] using hi.fintype_card_le_finrank
+  simpa only [Fintype.card_coe] using! hi.fintype_card_le_finrank
 
 end SymmetricSubgroupAsymptotics.FiniteRowLeadingWeight

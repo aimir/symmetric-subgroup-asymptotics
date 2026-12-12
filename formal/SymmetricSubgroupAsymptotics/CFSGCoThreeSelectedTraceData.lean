@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.Co3
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.Co3
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! Literal selected data from the primary's fixed Co3 a*b/e0 diagnostic.
 No trajectory action is claimed here. The endpoint and selected nonreturn
 coordinates alone are checked; separate sources must prove every actual
 pinned matrix-vector transition. No model order or invertibility is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGCoThreeSelectedTraceData
 
 def a : Matrix (Fin 22) (Fin 22) (ZMod 2) :=

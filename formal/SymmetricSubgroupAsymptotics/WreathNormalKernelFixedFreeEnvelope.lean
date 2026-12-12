@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.PermutationalWreathLinearRepresentation
 under every nontrivial ambient-normal subgroup of the block kernel.
 This is proved from the original action, not supplied as a Clifford input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 open PermutationalWreathProduct WreathNormalBaseCoordinates

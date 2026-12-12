@@ -6,6 +6,7 @@ import Mathlib.FieldTheory.Finite.Basic
 coordinates. Over a field of order two the nonzero fixed vector is
 unique. No irreducibility or group recognition is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryRegularTranslationFixedVectors
@@ -34,7 +35,7 @@ theorem coefficients_of_fixed (v : V)
 private theorem nonzero_eq_one [Finite K] (hK : Nat.card K=2) (a : K) (ha : a≠0) : a=1 := by
   letI : Fintype K := Fintype.ofFinite K
   have hs : a^2=a := by
-    simpa only [←Nat.card_eq_fintype_card,hK] using FiniteField.pow_card a
+    simpa only [←Nat.card_eq_fintype_card,hK] using! FiniteField.pow_card a
   have hz : a*(a-1)=0 := by rw [mul_sub,mul_one,←pow_two,hs,sub_self]
   exact sub_eq_zero.mp ((mul_eq_zero.mp hz).resolve_left ha)
 

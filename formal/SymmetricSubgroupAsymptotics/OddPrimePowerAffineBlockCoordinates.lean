@@ -11,6 +11,7 @@ base component. Its compressed kernel is an actual normal subgroup of
 the original group, embedded as its correlated prime-field subspace.
 Local linear transports retain arbitrary destination-dependent holonomy. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.OddPrimePowerAffineBlockCoordinates

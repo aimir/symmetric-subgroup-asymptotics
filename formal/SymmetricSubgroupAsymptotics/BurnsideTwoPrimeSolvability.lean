@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.External.Burnside.Burnside
-import SymmetricSubgroupAsymptotics.PublishedBurnsideTwoPrimeSolvability
+module
+
+public import SymmetricSubgroupAsymptotics.External.Burnside.Burnside
+public import SymmetricSubgroupAsymptotics.PublishedBurnsideTwoPrimeSolvability
+
+@[expose] public section
 
 /-!
 # Burnside's two-prime solvability theorem, proved
@@ -13,6 +17,7 @@ introduce a new assumption or a finite-catalogue premise.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 namespace SymmetricSubgroupAsymptotics
 

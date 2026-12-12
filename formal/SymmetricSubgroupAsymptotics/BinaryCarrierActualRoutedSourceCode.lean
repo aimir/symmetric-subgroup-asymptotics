@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierActualDecoratedProducer
-import SymmetricSubgroupAsymptotics.BinaryCarrierRoutedWordClosure
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierActualDecoratedProducer
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRoutedWordClosure
+
+@[expose] public section
 
 /-!
 # Routed exact-axis source codes for actual decorated carrier transport
@@ -17,6 +21,7 @@ profile, axis, quotient, or route witness to the counted target.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -102,6 +107,8 @@ theorem sourceCode_card_le_bound_mul_sum
             b.1.1.1 b.1.1.2
             (Fin (2 * wordParameter (cellSlots A N R)))) := by
   letI : Finite E.Decoration := E.decorationFinite
+  letI : Finite (Target (wordParameter (cellSlots A N R)) Cold) :=
+    BinaryCarrierActualDecoratedTransport.targetFinite _ _
   calc
     Nat.card Actual ≤
         Nat.card (E.Decoration ×
@@ -115,7 +122,8 @@ theorem sourceCode_card_le_bound_mul_sum
     _ ≤ (2 * wordParameter (cellSlots A N R) + 2) ^ (K * (2 * Cold)) *
         Nat.card (Target (wordParameter (cellSlots A N R)) Cold) :=
       Nat.mul_le_mul_right _ E.decoration_card_le
-    _ = _ := by rw [Nat.card_sigma]
+    _ = _ := by
+      rw [BinaryCarrierActualDecoratedTransport.Transport.target_card_eq_sum]
 
 /-- On one fixed product/axis/route cell, `routedSource` itself is the whole
 source code.  The decoration is the singleton type. -/
@@ -143,7 +151,7 @@ theorem fixedCell_card_le_sum {Cold : ℕ}
           (wordParameter (cellSlots A N R) - binSupport b.1)
           b.1.1.1 b.1.1.2
           (Fin (2 * wordParameter (cellSlots A N R)))) := by
-  simpa using sourceCode_card_le_bound_mul_sum A N R hnoncritical Q
+  simpa using! sourceCode_card_le_bound_mul_sum A N R hnoncritical Q
     (fixedCellSourceCode A N R Cold)
 
 /-! ## The sole remaining ambient-cell interface -/
@@ -276,7 +284,7 @@ theorem fixedAmbientFamily_card_le_sum
           (wordParameter (cellSlots A N R) - binSupport b.1)
           b.1.1.1 b.1.1.2
           (Fin (2 * wordParameter (cellSlots A N R)))) := by
-  simpa using sourceCode_card_le_bound_mul_sum A N R hnoncritical Q
+  simpa using! sourceCode_card_le_bound_mul_sum A N R hnoncritical Q
     (fixedAmbientSourceCode A N R phi Cold)
 
 end SymmetricSubgroupAsymptotics.BinaryCarrierActualRoutedSourceCode

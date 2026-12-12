@@ -6,6 +6,9 @@ the four Krylov vectors from a plane vector u at block zero are
 (u,0,0,0), (Bu,0,0,u), (Bu,Bu,0,Bu), (u,B²u,u,Bu).
 The displayed inverse uses B²+B+1=0. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.BinaryTwistedQuartetPolynomial

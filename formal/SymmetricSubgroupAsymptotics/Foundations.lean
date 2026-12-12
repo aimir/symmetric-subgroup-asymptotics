@@ -1,4 +1,9 @@
-import SymmetricSubgroupAsymptotics.Statements
+module
+
+public import Mathlib.Data.SetLike.Fintype
+public import SymmetricSubgroupAsymptotics.Statements
+
+@[expose] public section
 
 /-! Finiteness and positivity of the actual counts and exact benchmark. -/
 

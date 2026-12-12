@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGProjectiveAffineDiagonal
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveAffineDiagonal
+
+@[expose] public section
 
 /-! The original affine chart determines a coordinate-point-fixing
 projective collineation, including every point at infinity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical LinearAlgebra.Projectivization
@@ -23,7 +28,7 @@ private theorem infinity_line_submodule_le (v : n→F) (p : Point (F:=F) (n:=n))
   have h0 := congrArg (fun x : Vector (F:=F) (n:=n) => x (Sum.inl ())) he
   have hp0 := (mem_projective_infinity p).mp hp
   have hab : a+b=0 := by
-    simpa only [Pi.add_apply,Pi.smul_apply,smul_eq_mul,vector_zeroCoord,mul_one,hp0] using h0
+    simpa only [Pi.add_apply,Pi.smul_apply,smul_eq_mul,vector_zeroCoord,mul_one,hp0] using! h0
   have ha : a=-b := eq_neg_of_add_eq_zero_left hab
   rw [Projectivization.submodule_eq,Submodule.span_singleton_le_iff_mem]
   apply Submodule.mem_span_singleton.mpr
@@ -45,7 +50,7 @@ private theorem infinity_onLine_unique (v : n→F) (p q : Point (F:=F) (n:=n))
   have hQ := infinity_line_submodule_le v q hq hql
   have hd : vector v-vector (0 : n→F)≠0 := by
     intro he
-    have hb : p.submodule≤⊥ := by simpa only [he,Submodule.span_zero_singleton] using hP
+    have hb : p.submodule≤⊥ := by simpa only [he,Submodule.span_zero_singleton] using! hP
     have hc := Submodule.finrank_mono hb
     rw [Projectivization.finrank_submodule,finrank_bot] at hc
     exact Nat.not_succ_le_zero 0 hc
@@ -94,9 +99,9 @@ theorem collineation_ext_of_affine
     have hf0 : f.val (point (0 : n→F))=point 0 := by rw [point_zero,hf]
     have hg0 : g.val (point (0 : n→F))=point 0 := by rw [point_zero,hg]
     have hfline : OnLine (f.val p) (point (0 : n→F)) (point (affinePermutation f hf v)) := by
-      simpa only [hf0,←point_affinePermutation f hf v] using (f.property _ _ _).mpr hline
+      simpa only [hf0,←point_affinePermutation f hf v] using! (f.property _ _ _).mpr hline
     have hgline : OnLine (g.val p) (point (0 : n→F)) (point (affinePermutation f hf v)) := by
-      simpa only [hg0,←point_affinePermutation g hg v,←haff] using (g.property _ _ _).mpr hline
+      simpa only [hg0,←point_affinePermutation g hg v,←haff] using! (g.property _ _ _).mpr hline
     exact infinity_onLine_unique _ _ _ hfp hgp hfline hgline
   · have he := point_coordinates p hp
     calc

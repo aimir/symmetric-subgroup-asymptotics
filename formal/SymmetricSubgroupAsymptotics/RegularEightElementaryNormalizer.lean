@@ -7,6 +7,7 @@ import Mathlib.Tactic.NormNum
 actual overgroup in its normalizer therefore has one of15 fixed affine
 point actions, without primitiveness or any abstract row correspondence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.RegularEightElementaryNormalizer
@@ -53,7 +54,7 @@ theorem hom_bijective : Function.Bijective hom := by
   apply (Fintype.bijective_iff_injective_and_card hom).mpr
   refine ⟨hom_injective,?_⟩
   have hH : Fintype.card H = 8 := by
-    simpa only [Nat.card_eq_fintype_card] using BinaryMenuCayley8T3.exact_card
+    simpa only [Nat.card_eq_fintype_card] using! BinaryMenuCayley8T3.exact_card
   rw [hH]
   norm_num [Translation,BinaryThreeAffineRowActions.Vector]
 

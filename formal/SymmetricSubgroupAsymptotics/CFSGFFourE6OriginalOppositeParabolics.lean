@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalRootIntersection
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalMinimalParabolics
-import SymmetricSubgroupAsymptotics.CFSGE6GeckOppositionParabolicTransport
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalRootIntersection
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalMinimalParabolics
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckOppositionParabolicTransport
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+
+@[expose] public section
 
 /-! The four actual opposite parabolics are exactly the minimal strict
 overgroups of the negative-Sylow normalizer in ORIGINAL F4. Every
 transport is induced by the literal relative opposition word. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -42,7 +47,7 @@ theorem original_positive_opposition (K : Type) [Field K] [Finite K]
       (originalOppositionAut K).toMonoidHom = originalNegative K := by
   have hh := congrArg (fun S : Subgroup (fixedRootGenerated K (RingEquiv.refl K)) =>
     S.map (generatedToOriginal K)) (rootPart_opposition K)
-  dsimp only at hh
+  dsimp -failIfUnchanged only at hh
   rw [map_conjugate, rootPart_positive_original_image K p,
     rootPart_negative_original_image] at hh
   exact hh
@@ -69,7 +74,7 @@ theorem original_simpleParabolic_opposition_map (K : Type) [Field K] [Finite K]
     (oppositionInGenerated K) (simpleParabolic_opposition_map K (RingEquiv.refl K) a)
   have he := congrArg (fun S : Subgroup (fixedRootGenerated K (RingEquiv.refl K)) =>
     S.map (generatedToOriginal K)) hh
-  dsimp only at he
+  dsimp -failIfUnchanged only at he
   rw [map_conjugate] at he
   exact he
 
@@ -123,6 +128,6 @@ theorem originalOppositeParabolic_injective (K : Type) [Field K] [Finite K]
   apply originalSimpleParabolic_injective K p
   apply Subgroup.map_injective (f := (originalOppositionAut K).toMonoidHom)
     (originalOppositionAut K).injective
-  simpa only [original_simpleParabolic_opposition_map] using he
+  simpa only [original_simpleParabolic_opposition_map] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalOppositeParabolics

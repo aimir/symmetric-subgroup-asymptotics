@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentArrays
-import SymmetricSubgroupAsymptotics.CFSGStrictUpperNilpotence
-import SymmetricSubgroupAsymptotics.CFSGMatrixCubicUnipotentScalar
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentArrays
+public import SymmetricSubgroupAsymptotics.CFSGStrictUpperNilpotence
+public import SymmetricSubgroupAsymptotics.CFSGMatrixCubicUnipotentScalar
+
+@[expose] public section
 
 /-! Projective conjugacy between two actual upper-unipotent arrays has
 scalar one, including characteristic three. Nilpotence, rather than a

@@ -14,6 +14,7 @@ action label or a newly assumed finite classification.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -50,7 +51,7 @@ theorem oddIndexWitness_of_three_by_two_high
       (preE7NonPairAction w U) (Fin w) :=
     Non2TransitiveActionClass.representative_pretransitive U.1.1
   apply block.degreeSix_ternaryBlock_owner N hFibre hPoints
-  simpa using hHigh
+  simpa using! hHigh
 
 /-- In the complementary branch, every literal normal ternary head is
 zero.  This is stronger than merely being outside the strict high range:

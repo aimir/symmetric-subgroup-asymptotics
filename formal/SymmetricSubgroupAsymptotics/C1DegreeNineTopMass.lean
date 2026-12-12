@@ -1,10 +1,14 @@
-import SymmetricSubgroupAsymptotics.C1DegreeNineSourceRank
-import SymmetricSubgroupAsymptotics.C1BinaryNineTopOwner
-import SymmetricSubgroupAsymptotics.C1OriginalNormalEpiSum
-import SymmetricSubgroupAsymptotics.C3EpimorphismCharacters
-import SymmetricSubgroupAsymptotics.CocycleGeneratorBound
-import SymmetricSubgroupAsymptotics.PrimeElementaryEpimorphismBound
-import SymmetricSubgroupAsymptotics.PermutationThreeGroupRank
+module
+
+public import SymmetricSubgroupAsymptotics.C1DegreeNineSourceRank
+public import SymmetricSubgroupAsymptotics.C1BinaryNineTopOwner
+public import SymmetricSubgroupAsymptotics.C1OriginalNormalEpiSum
+public import SymmetricSubgroupAsymptotics.C3EpimorphismCharacters
+public import SymmetricSubgroupAsymptotics.CocycleGeneratorBound
+public import SymmetricSubgroupAsymptotics.PrimeElementaryEpimorphismBound
+public import SymmetricSubgroupAsymptotics.PermutationThreeGroupRank
+
+@[expose] public section
 
 /-!
 # Character mass for the mixed degree-nine top
@@ -21,6 +25,7 @@ module and its first cohomology; it does not change the mixed exponent
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -74,8 +79,8 @@ theorem degreeNineRegularC3_module_card_le
     Nat.card C.action ≤ 27 := by
   calc
     Nat.card C.action ≤ Nat.card (TernaryCyclic →₀ ZMod 3) :=
-      Nat.card_le_card_of_injective C.regularEmbedding
-        C.regularEmbedding_injective
+      Nat.card_le_card_of_injective (fun v => (C.regularEmbedding v).coeff)
+        (MonoidAlgebra.coeff_injective.comp C.regularEmbedding_injective)
     _ = 27 := by
       rw [Nat.card_eq_fintype_card, Fintype.card_finsupp]
       norm_num [TernaryCyclic]
@@ -308,7 +313,8 @@ theorem physical_owner_bound_of_source
           (2 : ℝ) ^ (((25 : ℝ) / 18) * b) := by
     nlinarith [show (0 : ℝ) ≤ b by positivity,
       show 0 < (2 : ℝ) ^ (((25 : ℝ) / 18) * b) by positivity]
-  simpa only [c1EarlierExponent] using hm.trans hinflate
+  simp only [c1EarlierExponent]
+  exact hm.trans hinflate
 
 end C1BinaryNineTopOwnerWitness
 

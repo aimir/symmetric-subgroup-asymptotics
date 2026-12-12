@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryTriangularPointCoordinates
 Boolean labels. Its actual point permutations preserve every lower-bit
 prefix, with original higher-bit displacements still unrestricted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
@@ -29,7 +32,7 @@ theorem triangular_preserves_prefix (p : Equiv.Perm (Fin 16))
   change bitValue i (p x) - bitValue i x = bitValue i (p y) - bitValue i y at hd
   rw [hxy i hi] at hd
   have he := congrArg (fun z : ZMod 2 => z + bitValue i y) hd
-  simpa only [sub_add_cancel] using he
+  simpa only [sub_add_cancel] using! he
 
 theorem prefix_comp_triangular {f : V} {r : ℕ} (hf : DependsOnPrefix f r)
     (p : Equiv.Perm (Fin 16)) (hp : IsTriangularPermutation p) :
@@ -85,7 +88,7 @@ theorem actualBooleanPermutation_triangular (g : G) :
     ← booleanPointLabels_symm_bit T x i, ← booleanPointLabels_symm_bit T y i]
   apply T.displacement g i
   intro j hj
-  simpa only [booleanPointLabels_symm_bit] using hxy j hj
+  simpa only [booleanPointLabels_symm_bit] using! hxy j hj
 
 theorem exists_actualBooleanPermutation_flip (i : Fin 4) :
     ∃ g : G, FixesLowerFlips (T.actualBooleanPermutation g) i := by

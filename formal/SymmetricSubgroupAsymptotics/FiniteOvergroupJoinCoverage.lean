@@ -5,6 +5,7 @@ overgroup coverage. All seed adjunctions are exact equalities of actual
 subgroups; the local join table introduces no abstract group recognition. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 
@@ -23,7 +24,7 @@ theorem steps_of_seed_adjunctions_and_joins (H : Subgroup G)
   obtain ⟨k, hk⟩ := hjoin i j
   have he : rows i ⊔ Subgroup.closure {g} = rows i ⊔ rows j := by
     rw [← hj, ← sup_assoc, sup_eq_left.mpr (hcontain i)]
-  exact ⟨k, 1, by simpa using he.trans hk⟩
+  exact ⟨k, 1, by simpa using! he.trans hk⟩
 
 /-- The supplied row for H, exact seed-adjunction list and exact finite join
 table prove coverage of every actual subgroup above H. -/
@@ -34,7 +35,7 @@ theorem complete_above_of_seed_adjunctions_and_joins (H : Subgroup G)
     (hjoin : ∀ i j, ∃ k, rows i ⊔ rows j = rows k)
     {U : Subgroup G} (hHU : H ≤ U) : Covered rows U := by
   obtain ⟨i, hi⟩ := hbase
-  have hH : Covered rows H := ⟨i, 1, by simpa using hi.symm⟩
+  have hH : Covered rows H := ⟨i, 1, by simpa using! hi.symm⟩
   exact complete_above rows
     (steps_of_seed_adjunctions_and_joins H rows hcontain hadjoin hjoin) hH hHU
 

@@ -1,9 +1,14 @@
-import Mathlib.Algebra.Group.Subgroup.Ker
-import Mathlib.GroupTheory.GroupAction.ConjAct
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Ker
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+
+@[expose] public section
 
 /-! Conjugating an actual ambient automorphism by a given pair-swapping
 automorphism transfers preservation of the second subgroup to the first. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGPairSwappingAutomorphism
 variable {G : Type*} [Group G]
 

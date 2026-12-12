@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallC3PacketNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallC3PacketNumerics
+
+@[expose] public section
 
 /-!
 # Exact removal of the complete degree-three packet
@@ -11,6 +15,7 @@ the benchmark-normalized ratios.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

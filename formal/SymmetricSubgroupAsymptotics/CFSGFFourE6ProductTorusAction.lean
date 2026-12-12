@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6ProductTorus
-import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorusSigned
-import SymmetricSubgroupAsymptotics.CFSGFieldScaledRootHom
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6ProductTorus
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorusSigned
+public import SymmetricSubgroupAsymptotics.CFSGFieldScaledRootHom
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! The actual native product torus realizes the literal F4 relative
 Cartan map on every signed original simple chart, and preserves each
 such full chart range. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -82,7 +87,7 @@ theorem original_product_torus_action (K : Type) [Field K] [Finite K]
       ((if neg then (powerHom (G := Kˣ) relativeCartan x i : K)⁻¹
         else (powerHom (G := Kˣ) relativeCartan x i : K))*a)) := by
   have he := congrArg (generatedToOriginal K) (generated_product_torus_action K x neg i a)
-  simpa only [map_mul,map_inv,simpleInGenerated_original,mul_comm] using he
+  simpa only [map_mul,map_inv,simpleInGenerated_original,mul_comm] using! he
 
 theorem original_product_torus_chart (K : Type) [Field K] [Finite K]
     [IsSimpleGroup (Projective CartanMatrix.F₄ K)] (x : Fin 4→Kˣ) (neg : Bool) (i : Fin 4) :
@@ -97,9 +102,9 @@ theorem original_product_torus_chart (K : Type) [Field K] [Finite K]
     change originalProductTorusHom K x*originalSimpleHom K neg i a*(originalProductTorusHom K x)⁻¹=
       originalSimpleHom K neg i (Multiplicative.ofAdd ((c : K)*a.toAdd))
     cases neg
-    · simpa only [c,Bool.false_eq_true,if_false,ofAdd_toAdd] using
+    · simpa only [c,Bool.false_eq_true,if_false,ofAdd_toAdd] using!
         original_product_torus_action K x false i a.toAdd
-    · simpa only [c,if_true,Units.val_inv_eq_inv_val,ofAdd_toAdd] using
+    · simpa only [c,if_true,Units.val_inv_eq_inv_val,ofAdd_toAdd] using!
         original_product_torus_action K x true i a.toAdd
   rw [he]
   exact scaledHom_range _ _ c.ne_zero

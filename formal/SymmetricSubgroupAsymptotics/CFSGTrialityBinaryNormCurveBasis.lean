@@ -6,6 +6,7 @@ literal fixed tensor envelope when the base field has order two.
 This uses its proved span and exact dimension, not a representation
 recognition or an irreducibility assertion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityBinaryNormCurveBasis

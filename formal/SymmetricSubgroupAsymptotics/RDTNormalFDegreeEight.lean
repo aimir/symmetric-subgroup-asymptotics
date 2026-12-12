@@ -13,6 +13,9 @@ import SymmetricSubgroupAsymptotics.RDTNormalFQuotientsEightThirtyFive
 literal normal denominator follow one actual quotient equivalence; the
 proper-normal choice in the Sylow128 source is preserved. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.RDTNormalFDegreeEight
 open MarkedC4 MarkedC4.RDTExcessStructure MarkedC4.ActualNormalFMarkedPeel
@@ -143,51 +146,51 @@ theorem excess_one_packet
     let eq := e.trans BinaryMenuCayley8T26.originalEquiv.symm
     have h := NormalFEquivalenceTransport.quotient_packet_of_equiv eq 1 4 2
       (fun M _ hm => by
-        simpa only [one_mul] using RDTNormalFQuotientsEight26.quotient_packet M hm)
+        simpa only [one_mul] using! RDTNormalFQuotientsEight26.quotient_packet M hm)
       N hnonab
-    simpa only [one_mul] using h
+    simpa only [one_mul] using! h
   · letI : Group (FiniteGroupRow 64) := BinaryMenuCayley8T27.group
     let eq := e.trans BinaryMenuCayley8T27.originalEquiv.symm
     have h := NormalFEquivalenceTransport.quotient_packet_of_equiv eq 1 4 2
       (fun M _ hm => by
-        simpa only [one_mul] using RDTNormalFQuotientsEight27.quotient_packet M hm)
+        simpa only [one_mul] using! RDTNormalFQuotientsEight27.quotient_packet M hm)
       N hnonab
-    simpa only [one_mul] using h
+    simpa only [one_mul] using! h
   · letI : Group (FiniteGroupRow 64) := BinaryMenuCayley8T28.group
     let eq := e.trans BinaryMenuCayley8T28.originalEquiv.symm
     have h := NormalFEquivalenceTransport.quotient_packet_of_equiv eq 1 4 2
       (fun M _ hm => by
-        simpa only [one_mul] using RDTNormalFQuotientsEight28.quotient_packet M hm)
+        simpa only [one_mul] using! RDTNormalFQuotientsEight28.quotient_packet M hm)
       N hnonab
-    simpa only [one_mul] using h
+    simpa only [one_mul] using! h
   · letI : Group (FiniteGroupRow 64) := BinaryMenuCayley8T29.group
     let eq := e.trans BinaryMenuCayley8T29.originalEquiv.symm
     have h := NormalFEquivalenceTransport.quotient_packet_of_equiv eq 1 4 2
       (fun M _ hm => by
-        simpa only [one_mul] using RDTNormalFQuotientsEight29.quotient_packet M hm)
+        simpa only [one_mul] using! RDTNormalFQuotientsEight29.quotient_packet M hm)
       N hnonab
-    simpa only [one_mul] using h
+    simpa only [one_mul] using! h
   · letI : Group (FiniteGroupRow 64) := BinaryMenuCayley8T30.group
     let eq := e.trans BinaryMenuCayley8T30.originalEquiv.symm
     have h := NormalFEquivalenceTransport.quotient_packet_of_equiv eq 1 4 2
       (fun M _ hm => by
-        simpa only [one_mul] using RDTNormalFQuotientsEight30.quotient_packet M hm)
+        simpa only [one_mul] using! RDTNormalFQuotientsEight30.quotient_packet M hm)
       N hnonab
-    simpa only [one_mul] using h
+    simpa only [one_mul] using! h
   · letI : Group (FiniteGroupRow 64) := BinaryMenuCayley8T31.group
     let eq := e.trans BinaryMenuCayley8T31.originalEquiv.symm
     have h := NormalFEquivalenceTransport.quotient_packet_of_equiv eq 1 4 2
       (fun M _ hm => by
-        simpa only [one_mul] using RDTNormalFQuotientsEight31.quotient_packet M hm)
+        simpa only [one_mul] using! RDTNormalFQuotientsEight31.quotient_packet M hm)
       N hnonab
-    simpa only [one_mul] using h
+    simpa only [one_mul] using! h
   · letI : Group (FiniteGroupRow 128) := BinaryMenuCayley8T35.group
     let eq := e.trans BinaryMenuCayley8T35.originalEquiv.symm
     have h := NormalFEquivalenceTransport.quotient_packet_of_equiv eq 1 4 2
       (fun M _ hm => by
-        simpa only [one_mul] using RDTNormalFQuotientsEightThirtyFive.quotient_packet M hm)
+        simpa only [one_mul] using! RDTNormalFQuotientsEightThirtyFive.quotient_packet M hm)
       N hnonab
-    simpa only [one_mul] using h
+    simpa only [one_mul] using! h
 
 /-- The complete original degree-eight clause, including the exact
 coefficient-three Heisenberg exception. -/

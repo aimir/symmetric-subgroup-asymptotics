@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CanonicalLifts
-import SymmetricSubgroupAsymptotics.ComplementCount
-import SymmetricSubgroupAsymptotics.SquareLiftFibres
+module
+
+public import SymmetricSubgroupAsymptotics.CanonicalLifts
+public import SymmetricSubgroupAsymptotics.ComplementCount
+public import SymmetricSubgroupAsymptotics.SquareLiftFibres
+
+@[expose] public section
 
 /-!
 # Exact lift counts in a central binary extension
@@ -227,7 +231,7 @@ variable [Finite G] [Finite K]
 
 attribute [local instance] Fintype.ofFinite
 
-private instance : Finite (Module.Dual (ZMod 2) K) :=
+local instance : Finite (Module.Dual (ZMod 2) K) :=
   Finite.of_injective (fun f : Module.Dual (ZMod 2) K ↦ (f : K → ZMod 2))
     DFunLike.coe_injective
 
@@ -261,6 +265,7 @@ theorem binary_all_lifts_count_annihilator (π : G →* Multiplicative V)
         2 ^ (Module.finrank (ZMod 2) V * Module.finrank (ZMod 2) B) := by
   rw [binary_all_lifts_count π hπ e hcentral, retainedAnnihilator_weight_sum]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The same actual subgroup count in the explicit Gaussian-polynomial
 form used in the manuscript. -/
 theorem binary_all_lifts_count_gaussian (π : G →* Multiplicative V)
@@ -274,7 +279,8 @@ theorem binary_all_lifts_count_gaussian (π : G →* Multiplicative V)
           2 ^ (Module.finrank (ZMod 2) V * j) := by
   rw [binary_all_lifts_count_annihilator π hπ e hcentral, Nat.cast_sum]
   simp only [Nat.cast_pow, Nat.cast_ofNat]
-  exact binary_subspace_weight_sum _
+  exact binary_subspace_weight_sum
+    (E := (binarySquareObstruction π e).dualAnnihilator) (Module.finrank (ZMod 2) V)
 
 end FiniteCount
 
@@ -382,7 +388,7 @@ variable [Finite G] [Finite K]
 
 attribute [local instance] Fintype.ofFinite
 
-private instance : Finite (Module.Dual (ZMod 2) K) :=
+local instance : Finite (Module.Dual (ZMod 2) K) :=
   Finite.of_injective (fun f : Module.Dual (ZMod 2) K ↦ (f : K → ZMod 2))
     DFunLike.coe_injective
 

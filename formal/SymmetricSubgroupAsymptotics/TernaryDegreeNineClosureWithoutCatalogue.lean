@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.TransitiveTernaryStabilityAwayFromTen
 /-! The original literal degree9 inversion proof with the now-proved
 stability bound installed only at its actual three-point top. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -34,21 +35,21 @@ theorem degreeNine_minimalBlock_data_without_catalogue
   let s := Nat.card D.Points
   let T := originalNormalRange D.topMap N
   let t := Module.finrank (ZMod 3) (primeRelativeCharacters 3 T)
-  have hr : 2 ≤ r := by simpa only [r] using D.degrees_ge_two.1
-  have hs : 2 ≤ s := by simpa only [s] using D.degrees_ge_two.2
+  have hr : 2 ≤ r := by simpa only [r] using! D.degrees_ge_two.1
+  have hs : 2 ≤ s := by simpa only [s] using! D.degrees_ge_two.2
   have hrs : r * s = 9 := by
     have hproduct : r * s = Nat.card Ω := by
-      simpa only [r, s] using D.degree_product
+      simpa only [r, s] using! D.degree_product
     exact hproduct.trans hDegree
   have hr3 : r = 3 := by
     have hrdiv : r ∣ 9 := ⟨s, hrs.symm⟩
     have hrle : r ≤ 9 := Nat.le_of_dvd (by decide) hrdiv
     interval_cases r <;> norm_num at hrs ⊢ <;> omega
   have hs3 : s = 3 := by
-    have hrs' : 3 * s = 9 := by simpa only [hr3] using hrs
+    have hrs' : 3 * s = 9 := by simpa only [hr3] using! hrs
     omega
   letI : Nontrivial D.Fibre :=
-    Finite.one_lt_card_iff_nontrivial.mp (by simpa only [r] using hr)
+    Finite.one_lt_card_iff_nontrivial.mp (by change 1 < r; omega)
   letI : Finite D.Component :=
     Finite.of_surjective
       (originalBlockFibreAction D.map D.map_equivariant D.base).rangeRestrict
@@ -57,8 +58,8 @@ theorem degreeNine_minimalBlock_data_without_catalogue
   obtain ⟨c, hc⟩ := hChief D.Component D.Fibre
   let v := actualChiefSeriesTernaryWeight c
   have hv : v ≤ 1 := by
-    have hv' : v ≤ r / 3 := by simpa only [v, r] using hc
-    simpa only [hr3] using hv'
+    have hv' : v ≤ r / 3 := by simpa only [v, r] using! hc
+    simpa only [hr3] using! hv'
   letI : MulAction.IsPretransitive D.Top D.Points := D.top_pretransitive
   letI : FaithfulSMul D.Top D.Points := D.top_faithful
   letI : Finite D.Top := D.top_finite
@@ -67,15 +68,15 @@ theorem degreeNine_minimalBlock_data_without_catalogue
     have ht' := transitiveTernaryHead_stability_without_catalogue_of_ne_ten
       hChief hgen hindex published8 h18 (A := D.Top) (X := D.Points)
       (by change s≠10; omega) T
-    simpa only [t, s, hs3, ternaryStabilityBound_three] using ht'
+    simpa only [t, s, hs3, ternaryStabilityBound_three] using! ht'
   have hd := D.head_bound_nat N c
   have hd' : 2 ≤ v + t := by
     rw [hRank] at hd
-    simpa only [s, hs3, ternaryIndexWidth_three, mul_one, v, t, T] using hd
+    simpa only [s, hs3, ternaryIndexWidth_three, mul_one, v, t, T] using! hd
   have htExact : t = 1 := by omega
-  exact ⟨by simpa only [r] using hr3,
-    by simpa only [s] using hs3,
-    by simpa only [t, T] using htExact⟩
+  exact ⟨by simpa only [r] using! hr3,
+    by simpa only [s] using! hs3,
+    by simpa only [t, T] using! htExact⟩
 
 include D in
 /-- Every degree-nine rank-two normal pair enters the existing transitive
@@ -102,7 +103,7 @@ theorem degreeNine_rankTwo_isPGroup_without_catalogue
   letI : Nonempty D.Points := ⟨D.base⟩
   let T := originalNormalRange D.topMap N
   have hTopGroup : IsPGroup 3 D.Top :=
-    degreeThree_rankOne_isPGroup hPoints T (by simpa only [T] using hTop)
+    degreeThree_rankOne_isPGroup hPoints T (by simpa only [T] using! hTop)
   let e := D.ternaryFibreCharts hFibre
   by_cases hSigns :
       DegreeThreeBlockInversionHead.coordinateSigns D.map D.map_equivariant = 1
@@ -116,8 +117,10 @@ theorem degreeNine_rankTwo_isPGroup_without_catalogue
       apply MonoidHom.ext
       intro k
       funext x
-      simpa only [DegreeThreeBlockInversionHead.coordinateSigns,
-        MonoidHom.one_apply] using DFunLike.congr_fun (h x) k
+      have hx := DFunLike.congr_fun (h x) k
+      simp only [DegreeThreeBlockInversionHead.coordinateSigns,
+        MonoidHom.one_apply] at hx ⊢
+      exact hx
     obtain ⟨x₀, hx₀⟩ := hexists
     have hle :=
       DegreeThreeBlockInversionHead.originalNormal_primeRelativeHead_le_top

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGSLTwoUpperSylow
-import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryGeneration
-import SymmetricSubgroupAsymptotics.CFSGGoodSylowPrimeSurjective
-import Mathlib.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSLTwoUpperSylow
+public import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryGeneration
+public import SymmetricSubgroupAsymptotics.CFSGGoodSylowPrimeSurjective
+public import Mathlib.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup
+
+@[expose] public section
 
 /-! Actual defining-characteristic good Sylow data for literal PSL₂.
 The two conjugates are the images of opposite root groups, and the

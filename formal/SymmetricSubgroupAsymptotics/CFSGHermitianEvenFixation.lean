@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianMixedTest
-import SymmetricSubgroupAsymptotics.CFSGHermitianFixedProjection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianMixedTest
+public import SymmetricSubgroupAsymptotics.CFSGHermitianFixedProjection
+
+@[expose] public section
 
 /-! In any space spanned by opposed singular spaces of rank at
 least two, fixing their points and every strong mixed ray fixes ALL
 singular points. The test is constructed without a rank-two restriction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -44,12 +49,12 @@ theorem hermitian_even_fixes_all
   · apply hfixZ R
     rw [hRspan]
     apply (Submodule.span_singleton_le_iff_mem _ _).mpr
-    simpa only [hx0, zero_add] using hy
+    simpa only [hx0, zero_add] using! hy
   by_cases hy0 : y = 0
   · apply hfixP R
     rw [hRspan]
     apply (Submodule.span_singleton_le_iff_mem _ _).mpr
-    simpa only [hy0, add_zero] using hx
+    simpa only [hy0, add_zero] using! hx
   by_cases hyx : hermitianPair sigma H y x = 0
   · exact hfixMixed x y hx hx0 hy hy0 hyx R hRspan
   obtain ⟨v', hv', hv'0⟩ := singularPoint_nonzero sigma H (f R)
@@ -61,8 +66,8 @@ theorem hermitian_even_fixes_all
     x y x' y' hx hy hx' hy' hx0 hRmem hsum0 hR'mem hsum'0
   obtain ⟨b, _, hby⟩ := hermitian_fixed_projection_proportional sigma H f hf Z P hNDz hfixP R
     y x y' x' hy hx hy' hx' hy0
-    (by simpa only [add_comm] using hRmem) (by simpa only [add_comm] using hsum0)
-    (by simpa only [add_comm] using hR'mem) (by simpa only [add_comm] using hsum'0)
+    (by simpa only [add_comm] using! hRmem) (by simpa only [add_comm] using! hsum0)
+    (by simpa only [add_comm] using! hR'mem) (by simpa only [add_comm] using! hsum'0)
   have himage : a • x + b • y ∈ (f R).val := by rwa [hax, hby] at hR'mem
   have himage0 : a • x + b • y ≠ 0 := by rwa [hax, hby] at hsum'0
   obtain ⟨u, hu, z, hz, hu0, hz0, hzu, hyu, hxz⟩ :=

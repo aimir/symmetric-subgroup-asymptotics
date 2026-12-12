@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPlaneFamilyAction
-import SymmetricSubgroupAsymptotics.CFSGInnerActionFaithfulness
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankChainLift
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPlaneFamilyAction
+public import SymmetricSubgroupAsymptotics.CFSGInnerActionFaithfulness
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankChainLift
+
+@[expose] public section
 
 /-! The intrinsic two-plane action is faithful under simplicity of
 the SAME relative central quotient. A literal retained chain root
@@ -8,6 +12,7 @@ moves the standard fixed-field two-plane, so the inner action is
 nontrivial. Original-model simplicity is transported by the proved
 actual model equivalence; no ambient-D simplicity is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -95,7 +100,7 @@ theorem singularActionHom_injective (s : ℕ) (q : CFSG.PrimePower)
   have hm := singularAction_inner_plane s q g 1
   rw [he] at hm
   have hp : singularPlane s q 1 = singularPlane s q g := by
-    simpa only [Equiv.Perm.one_apply, mul_one] using hm
+    simpa only [Equiv.Perm.one_apply, mul_one] using! hm
   exact hg hp.symm
 
 def originalSingularActionHom (s : ℕ) (q : CFSG.PrimePower)

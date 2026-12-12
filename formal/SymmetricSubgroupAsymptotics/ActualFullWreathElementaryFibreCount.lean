@@ -9,6 +9,7 @@ family. The original preimage, conjugation module, induced embedding and
 compressed quotient are all constructed; no independent module or lift
 capacity is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ActualFullWreathElementaryFibreCount
 open PermutationalWreathProduct ActualFullWreathFamily ActualFullWreathPreimage
@@ -90,11 +91,11 @@ theorem card_fibre_le (i : I) :
         Nat.card A=Nat.card (Multiplicative A) := Nat.card_congr Multiplicative.ofAdd
         _=Nat.card (Compression.kernel S.rho phi) :=
           Nat.card_congr (ActualWreathAffineCapacity.E S phi C).equiv.symm.toEquiv
-    simpa only [he,Nat.card_fun] using hk
+    simpa only [he,Nat.card_fun] using! hk
   have hp := Nat.pow_le_pow_left hA
     (capacity phi hphi H C i+MarkedC4.genRank (S.A ⧸ layerKernel phi hphi H))
   exact (card_fibre_le_fullImage phi hphi H).trans (hcount.trans
-    (by simpa only [pow_mul] using hp))
+    (by simpa only [pow_mul] using! hp))
 
 omit [Finite R'] in
 theorem capacity_le_root_log (i : I) (hI : 2≤Fintype.card I) :

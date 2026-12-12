@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.JointElementaryLayerEnvelope
-import SymmetricSubgroupAsymptotics.MinimalNormalCompositionCharts
-import SymmetricSubgroupAsymptotics.SemisimpleOuterFibre
+module
+
+public import SymmetricSubgroupAsymptotics.JointElementaryLayerEnvelope
+public import SymmetricSubgroupAsymptotics.MinimalNormalCompositionCharts
+public import SymmetricSubgroupAsymptotics.SemisimpleOuterFibre
+
+@[expose] public section
 
 /-!
 # Relative complete-source envelopes
@@ -16,6 +20,7 @@ normal subgroups.  The same source subgroup `J` remains in every factor.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -114,7 +119,7 @@ noncomputable def elementaryStep
       completeQuotientWeight (R := G) J ≤
           L * (C.p : ℝ) ^ (H.capacity * ((b : ℝ) / C.p)) *
             completeQuotientWeight (R := G ⧸ E) J := by
-              simpa only [L] using hlayer
+              simpa only [L] using! hlayer
       _ ≤ L * (C.p : ℝ) ^ (H.capacity * ((b : ℝ) / C.p)) *
           (Q.coefficient b * (2 : ℝ) ^ (Q.eta * b) *
             completeQuotientWeight (R := Q.R) J) :=
@@ -166,7 +171,7 @@ noncomputable def semisimpleStep
     have hcard : Nat.card J ≤ Nat.factorial b := by
       have h := Nat.card_le_card_of_injective
         (Subtype.val : J → Equiv.Perm (Fin b)) Subtype.val_injective
-      simpa only [Nat.card_perm, Nat.card_fin] using h
+      simpa only [Nat.card_perm, Nat.card_fin] using! h
     have hlog :
         Real.logb 2 (Nat.card J) ≤ Real.logb 2 (Nat.factorial b) :=
       Real.logb_le_logb_of_le (by norm_num)
@@ -175,21 +180,21 @@ noncomputable def semisimpleStep
         C.outerFactor (Real.logb 2 (Nat.card J)) ≤
           C.outerFactor (Real.logb 2 (Nat.factorial b)) := by
       unfold SemisimpleNormalChart.outerFactor
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro i _
         exact add_nonneg zero_le_one
           (C.factorWeight_nonneg
             (Real.logb_nonneg (by norm_num)
               (by exact_mod_cast Nat.card_pos)) i)
       · intro i _
-        simpa only [add_comm] using
+        simpa only [add_comm] using!
           add_le_add_left (C.factorWeight_mono hlog i) 1
     calc
       completeQuotientWeight (R := G) J ≤
           completeQuotientWeight (R := G ⧸ E) J *
             C.outerFactor (Real.logb 2 (Nat.card J)) := by
         simpa only [completeQuotientWeight, completeQuotientCount,
-          Nat.cast_sum] using houter
+          Nat.cast_sum] using! houter
       _ ≤ (Q.coefficient b * (2 : ℝ) ^ (Q.eta * b) *
           completeQuotientWeight (R := Q.R) J) *
             C.outerFactor (Real.logb 2 (Nat.card J)) :=

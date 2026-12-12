@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.Pilot097
-import SymmetricSubgroupAsymptotics.BinaryCoordinateCuts
-import SymmetricSubgroupAsymptotics.BinaryCoordinateFixedFactor
+module
+
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.Pilot097
+public import SymmetricSubgroupAsymptotics.BinaryCoordinateCuts
+public import SymmetricSubgroupAsymptotics.BinaryCoordinateFixedFactor
+
+@[expose] public section
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 set_option linter.unusedVariables false

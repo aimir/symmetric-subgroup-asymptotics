@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedMiddleTorusAction
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedOuterTorusAction
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedMiddleTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedOuterTorusAction
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Both positive relative scalars are realized simultaneously by an
 actual fixed torus word. The explicit inverse uses alpha squared equal
 to squaring; no norm surjectivity or root extraction is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

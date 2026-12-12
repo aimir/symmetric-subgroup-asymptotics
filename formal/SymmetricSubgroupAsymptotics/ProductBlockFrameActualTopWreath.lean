@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.PermutationalWreathTransport
 /-! Corestrict a physical frame's wreath embedding to its actual top range
 before transporting to a canonical block model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ProductBlockFrame
 variable {X I F : Type} {U : Subgroup (Equiv.Perm X)}

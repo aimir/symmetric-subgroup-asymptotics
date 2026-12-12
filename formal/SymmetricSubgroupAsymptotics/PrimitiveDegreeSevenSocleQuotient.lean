@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveSocleRawChart
 subgroup in a faithful seven-point action by six. In particular this
 applies to the actual nonaffine full socle, without a primitive catalogue. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -21,9 +22,9 @@ theorem sevenPoint_normal_transitive_quotient_card_le_six
     have h := Subgroup.card_dvd_of_injective (MulAction.toPermHom S (Fin 7))
       (show Function.Injective (MulAction.toPermHom S (Fin 7)) from
         MulAction.toPerm_injective)
-    simpa only [Nat.card_perm,Nat.card_fin] using h
+    simpa only [Nat.card_perm,Nat.card_fin] using! h
   have hseven : 7 ∣ Nat.card S := by
-    simpa only [Nat.card_fin] using
+    simpa only [Nat.card_fin] using!
       degree_dvd_card_of_transitive_normal (X := Fin 7) S
   have hval : (Nat.card S).factorization 7 = 1 := by
     have hhi := (Nat.factorization_le_iff_dvd Nat.card_pos.ne' (by decide : 5040 ≠ 0)).mpr hd 7

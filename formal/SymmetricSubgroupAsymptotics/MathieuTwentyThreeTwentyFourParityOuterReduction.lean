@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.PrimeCycleParityNormalizer
 literal cyclic subgroups of the checked product generators. No exact
 source order, recovery, finite incidence capacity, or T1 premise occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -44,7 +47,7 @@ theorem exists_sylow_eq_zpowers
       (hP (Subgroup.mem_zpowers a)) ho
       (PrimeDegreeFactorialMultiplicity.source_card_prime_square_not_dvd hn)
   have he : Subgroup.zpowers a=(P : Subgroup G) :=
-    Subgroup.eq_of_le_of_card_ge hP (by simpa only [hc,Nat.card_zpowers,ho] using (Nat.le_refl p))
+    Subgroup.eq_of_le_of_card_ge hP (by simpa only [hc,Nat.card_zpowers,ho] using! (Nat.le_refl p))
   exact ⟨P,hc,he.symm⟩
 
 end SymmetricSubgroupAsymptotics.MathieuPrimeCycleSylowChoice
@@ -68,7 +71,7 @@ theorem action_product_eq :
     MulAction.toPermHom Model (Fin 23) (pinnedX*pinnedY) = m23Cycle := by
   have he : MulAction.toPermHom Model (Fin 23) (pinnedX*pinnedY) =
       permutationRepresentation (pinnedX*pinnedY) := by
-    simpa only [sourceAction] using
+    simpa only [sourceAction] using!
       (MathieuPrimeCycleSylowChoice.toPermHom_compHom_apply
         permutationRepresentation (pinnedX*pinnedY))
   rw [he,map_mul]
@@ -79,7 +82,7 @@ theorem action_product_cycleType :
     (MulAction.toPermHom Model (Fin 23) (pinnedX*pinnedY)).cycleType = {23} := by
   have he : MulAction.toPermHom Model (Fin 23) (pinnedX*pinnedY) =
       permutationRepresentation (pinnedX*pinnedY) := by
-    simpa only [sourceAction] using
+    simpa only [sourceAction] using!
       (MathieuPrimeCycleSylowChoice.toPermHom_compHom_apply
         permutationRepresentation (pinnedX*pinnedY))
   rw [he]
@@ -138,7 +141,7 @@ theorem action_product_eq :
     MulAction.toPermHom Model (Fin 24) (pinnedX*pinnedY) = m24Cycle := by
   have he : MulAction.toPermHom Model (Fin 24) (pinnedX*pinnedY) =
       permutationRepresentation (pinnedX*pinnedY) := by
-    simpa only [sourceAction] using
+    simpa only [sourceAction] using!
       (MathieuPrimeCycleSylowChoice.toPermHom_compHom_apply
         permutationRepresentation (pinnedX*pinnedY))
   rw [he,map_mul]
@@ -149,7 +152,7 @@ theorem action_product_cycleType :
     (MulAction.toPermHom Model (Fin 24) (pinnedX*pinnedY)).cycleType = {23} := by
   have he : MulAction.toPermHom Model (Fin 24) (pinnedX*pinnedY) =
       permutationRepresentation (pinnedX*pinnedY) := by
-    simpa only [sourceAction] using
+    simpa only [sourceAction] using!
       (MathieuPrimeCycleSylowChoice.toPermHom_compHom_apply
         permutationRepresentation (pinnedX*pinnedY))
   rw [he]

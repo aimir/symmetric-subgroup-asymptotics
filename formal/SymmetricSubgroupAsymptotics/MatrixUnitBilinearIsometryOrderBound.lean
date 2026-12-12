@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.FiniteBilinearIsometryOrderBound
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.GroupTheory.QuotientGroup.Defs
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteBilinearIsometryOrderBound
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.GroupTheory.QuotientGroup.Defs
+
+@[expose] public section
 
 /-! The literal matrix-unit action is faithful. A subgroup preserving a
 nondegenerate bilinear form, and its actual central quotient, inherit
 the basis-stabilizer order bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -32,7 +37,7 @@ theorem subgroup_card_le [Finite F] (H : Subgroup (Matrix I I F)ˣ)
     Nat.card H ≤ Nat.card F ^ (Nat.card I * (Nat.card I + 1) / 2) := by
   have hb := FiniteBilinearIsometryOrderBound.card_le_pow_finrank
     (naturalLinearHom F I H) (naturalLinearHom_injective F I H) B hB hpres
-  simpa only [Module.finrank_fintype_fun_eq_card, Nat.card_eq_fintype_card] using hb
+  simpa only [Module.finrank_fintype_fun_eq_card, Nat.card_eq_fintype_card] using! hb
 
 theorem central_quotient_card_le [Finite F] (H : Subgroup (Matrix I I F)ˣ)
     (B : LinearMap.BilinForm F (I → F)) (hB : B.Nondegenerate)

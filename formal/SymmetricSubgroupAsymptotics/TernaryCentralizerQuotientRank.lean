@@ -12,6 +12,7 @@ bound is four, including when the original quotient is nonbinary.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailSingularOrbit
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularRootPlanes
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailSingularOrbit
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularRootPlanes
+
+@[expose] public section
 
 /-! Original D root words normalize an independent mutually polar-
 orthogonal Q-singular pair in every characteristic. No full orthogonal
 group equality or assumed transitivity is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

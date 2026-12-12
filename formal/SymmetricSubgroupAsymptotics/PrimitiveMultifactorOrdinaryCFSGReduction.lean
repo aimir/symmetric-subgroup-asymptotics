@@ -1,15 +1,20 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleSmallMultipleStrictOrdinary
-import SymmetricSubgroupAsymptotics.PrimitiveSoclePairFamiliesCompleteOrdinary
-import SymmetricSubgroupAsymptotics.CFSGExceptionalThirtyTwoProperIndex
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPointRadicalIndex
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryAdmissibleIndexLower
-import SymmetricSubgroupAsymptotics.SimpleModelMinimumIndexDegreeTransport
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleSmallMultipleStrictOrdinary
+public import SymmetricSubgroupAsymptotics.PrimitiveSoclePairFamiliesCompleteOrdinary
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalThirtyTwoProperIndex
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPointRadicalIndex
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryAdmissibleIndexLower
+public import SymmetricSubgroupAsymptotics.SimpleModelMinimumIndexDegreeTransport
+
+@[expose] public section
 
 /-! The whole primitive multifactor ordinary branch at every degree.
 The bounded range uses strict-coset induction, and the genuinely tiny
 range either has a proved pair family or is excluded by an actual index.
 Only literal Tits/sporadic factors remain. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveMultifactorOrdinaryCFSGReduction
 open PrimitiveSocleRawStructure TraceyStrictlySmallerTransitiveActions

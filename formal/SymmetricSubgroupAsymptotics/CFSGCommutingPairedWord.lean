@@ -1,8 +1,13 @@
-import Mathlib.Algebra.Group.Commute.Basic
+module
+
+public import Mathlib.Algebra.Group.Commute.Basic
+
+@[expose] public section
 
 /-! Four interleaved factors separate into two actual words when all
 cross factors commute. No commutativity within either word is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGCommutingPairedWord
 variable {G : Type*} [Monoid G]
 

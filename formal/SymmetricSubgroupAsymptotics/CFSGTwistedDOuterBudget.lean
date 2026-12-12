@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDOuterCardinality
-import SymmetricSubgroupAsymptotics.CFSGTwistedDIndexStarLower
-import SymmetricSubgroupAsymptotics.CFSGTwistedDOuterBudgetNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDOuterCardinality
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDIndexStarLower
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDOuterBudgetNumerics
+
+@[expose] public section
 
 /-! The proved original root-star degree lower bound installs the
 actual outer estimate in every admissible nonsplit D rank. The exact
 characteristic budget uses only q^(r-2), without a cubic lower bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDOuterBudget

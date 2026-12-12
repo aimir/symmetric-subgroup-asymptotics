@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNegativeColumns
-import SymmetricSubgroupAsymptotics.CFSGQuadraticWeylStrings
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.RootSystem.CartanMatrix
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNegativeColumns
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticWeylStrings
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.RootSystem.CartanMatrix
+
+@[expose] public section
 
 /-! The actual norm-two Geck Weyl operator on its three-dimensional root
 block and on all Cartan columns. The remaining root columns are the
@@ -65,8 +69,10 @@ theorem weyl_on_cartan (i j : b.support) :
   · exact F_u_self A hs hp b i
   · exact F_v_self A hs hp b i
   · exact F_v_negative A hs hp b i
-  · simpa only [Int.cast_smul_eq_zsmul] using E_u A hs hp b i j
-  · simpa only [Int.cast_smul_eq_zsmul] using F_u A hs hp b i j
+  · change RootPairing.GeckConstruction.e i *ᵥ RootPairing.GeckConstruction.u j = _
+    simpa only [Int.cast_smul_eq_zsmul] using E_u A hs hp b i j
+  · change RootPairing.GeckConstruction.f i *ᵥ RootPairing.GeckConstruction.u j = _
+    simpa only [Int.cast_smul_eq_zsmul] using F_u A hs hp b i j
 
 theorem weyl_four_cartan (i j : b.support) :
     ((weylOperator A hs hp b i)^4) (RootPairing.GeckConstruction.u j)=

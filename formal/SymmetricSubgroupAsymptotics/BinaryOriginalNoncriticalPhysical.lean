@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryOriginalSmallPairPhysical
-import SymmetricSubgroupAsymptotics.BinaryOriginalLargePhysical
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryOriginalSmallPairPhysical
+public import SymmetricSubgroupAsymptotics.BinaryOriginalLargePhysical
+
+@[expose] public section
 
 /-!
 # Every actual binary orbit of degree at least 32
@@ -12,6 +16,7 @@ The complementary action and all correlations remain unrestricted.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical

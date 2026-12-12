@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7ActualBlockCompressionClosure
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7ActualBlockCompressionClosure
+
+@[expose] public section
 
 /-!
 # Final pre-E7 exhaustion on primitive components
@@ -17,6 +21,7 @@ blocks.  No finite action census or owner label is inserted here.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

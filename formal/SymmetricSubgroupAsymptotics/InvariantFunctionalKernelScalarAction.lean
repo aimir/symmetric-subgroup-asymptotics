@@ -7,6 +7,7 @@ quotient. The scalar is derived from the SAME representation, and its
 kernel fixes the actual functional. It is not replaced by a trivial
 quotient action or by an assumed splitting. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.InvariantFunctionalKernelScalarAction
@@ -22,7 +23,7 @@ theorem scalar_formula (g : G) (v : V) :
     rw [map_sub,map_smul,ha,smul_eq_mul,mul_one,sub_self]
   have hz := (hstable g (v-ℓ v • a)).mpr hv
   have he : ℓ (ρ g v)-ℓ v*ℓ (ρ g a)=0 := by
-    simpa only [map_sub,map_smul,smul_eq_mul] using hz
+    simpa only [map_sub,map_smul,smul_eq_mul] using! hz
   exact (sub_eq_zero.mp he).trans (mul_comm _ _)
 
 theorem scalar_ne_zero (g : G) : ℓ (ρ g a)≠0 := by

@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSingerFirstBlock
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPairingUnitColumns
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldWeylCartan
-import SymmetricSubgroupAsymptotics.CFSGNormTwoRootNegation
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalColumns
-import SymmetricSubgroupAsymptotics.CFSGCharacteristicTwoA2SingerAdjointBlock
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSingerFirstBlock
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPairingUnitColumns
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldWeylCartan
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoRootNegation
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalColumns
+public import SymmetricSubgroupAsymptotics.CFSGCharacteristicTwoA2SingerAdjointBlock
+
+@[expose] public section
 
 /-! Binding the eight A2-adjoint columns to the actual lattice Geck word.
 The sum root and both negative strings are original norm-two roots. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -67,7 +72,7 @@ theorem singer_adjoint_seven (K : Type*) [CommRing K] [CharP K 2] (i j : Fin r)
   have riaj := reflection_add A hs hp hij hg
   have rjai : (rootPairing A hs hp).reflectionPerm (s j) (s i)=gamma := by
     apply reflection_add A hs hp hji
-    simpa only [add_comm] using hg
+    simpa only [add_comm] using! hg
   have riag : (rootPairing A hs hp).reflectionPerm (s i) gamma=(s j:Roots A) := by
     rw [←riaj,RootPairing.reflectionPerm_self]
   have rjag : (rootPairing A hs hp).reflectionPerm (s j) gamma=(s i:Roots A) := by

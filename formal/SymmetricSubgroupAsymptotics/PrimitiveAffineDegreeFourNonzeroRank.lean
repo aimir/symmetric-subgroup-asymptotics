@@ -8,6 +8,7 @@ killed translations use the actual signed-wreath quotient. No catalogue,
 all-normal certificate or unrestricted degree-sixteen owner is assumed. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -49,7 +50,7 @@ theorem degreeFourFourBlockNonzero_binary_relative_head_le_four
     (hD : degreeFourTernaryCore block P ≠ ⊥)
     (N : Subgroup (preE7NonPairAction w U)) [N.Normal] :
     Module.finrank (ZMod 2) (primeRelativeCharacters 2 N) ≤ 4 := by
-  simpa only [hs] using degreeFourNonzero_binary_relative_head_le block P
+  simpa only [hs] using! degreeFourNonzero_binary_relative_head_le block P
     hMN hClifford hTraceyPerm hr (by omega) hD N
 
 end Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer

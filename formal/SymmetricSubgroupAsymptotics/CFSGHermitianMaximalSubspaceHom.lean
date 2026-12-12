@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalSubspaceAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalSubspaceAction
+
+@[expose] public section
 
 /-! The maximal-subspace extension respects composition of the original
 point permutations. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
@@ -15,13 +20,20 @@ theorem isotropic_pointSet_injective
   rw [← pointSpan_pointSet_eq sigma H S hS, he, pointSpan_pointSet_eq sigma H T hT]
 
 def orthogonalityGroup : Subgroup (Equiv.Perm (SingularPoint sigma H)) where
-  carrier := PreservesOrthogonality sigma H
-  one_mem' := by intro P Q; rfl
+  carrier := {f | PreservesOrthogonality sigma H f}
+  one_mem' := by
+    change PreservesOrthogonality sigma H 1
+    intro P Q; rfl
   mul_mem' := by
-    intro f g hf hg P Q
+    intro f g hf hg
+    change PreservesOrthogonality sigma H f at hf
+    change PreservesOrthogonality sigma H g at hg
+    change PreservesOrthogonality sigma H (f * g)
+    intro P Q
     exact (hf (g P) (g Q)).trans (hg P Q)
   inv_mem' := by
     intro f hf
+    change PreservesOrthogonality sigma H f at hf
     exact preservesOrthogonality_symm sigma H f hf
 
 def maximalIsotropicActionHom : orthogonalityGroup sigma H →*

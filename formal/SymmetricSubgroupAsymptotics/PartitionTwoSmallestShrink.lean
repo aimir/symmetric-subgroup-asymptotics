@@ -6,6 +6,7 @@ The singleton case shrinks its entry by two and suppresses zero. An
 explicit inverse proves injectivity on nonempty lists with entries>=2;
 sorting makes this usable for partitions with no part1. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.PartitionTwoSmallestShrink
 
 def shrink : List ℕ → List ℕ
@@ -37,7 +38,7 @@ theorem restore_shrink (l : List ℕ) (hne : l≠[])
 theorem shrink_injective_on (l m : List ℕ) (hl : l≠[]) (hm : m≠[])
     (hlpos : ∀a∈l,2≤a) (hmpos : ∀a∈m,2≤a) (he : shrink l=shrink m) : l=m := by
   have h := congrArg restore he
-  simpa only [restore_shrink l hl hlpos,restore_shrink m hm hmpos] using h
+  simpa only [restore_shrink l hl hlpos,restore_shrink m hm hmpos] using! h
 
 theorem shrink_positive (l : List ℕ) (hpos : ∀a∈l,2≤a) :
     ∀a∈shrink l,0<a := by

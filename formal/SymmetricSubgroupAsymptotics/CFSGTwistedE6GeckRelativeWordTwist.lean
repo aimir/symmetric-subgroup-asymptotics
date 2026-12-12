@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRootSubgroupTwist
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRootSections
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalWeyl
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRootSubgroupTwist
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRootSections
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalWeyl
+
+@[expose] public section
 
 /-! The relative-word MATRIX conjugators are literally twist fixed.
 This is proved directly by orthogonal simple Weyl commutation; it is not

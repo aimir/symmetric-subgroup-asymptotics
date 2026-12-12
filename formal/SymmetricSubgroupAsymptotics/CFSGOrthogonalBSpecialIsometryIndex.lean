@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSpecialIsometryCover
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBLastDiagonalSquares
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldSquareIndex
-import SymmetricSubgroupAsymptotics.CFSGIndexFromCosetCover
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSpecialIsometryCover
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBLastDiagonalSquares
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldSquareIndex
+public import SymmetricSubgroupAsymptotics.CFSGIndexFromCosetCover
+
+@[expose] public section
 
 /-! The SAME original B elementary group has index at most two in the
 literal determinant-one isometry group, in every positive rank over an
 odd finite field. The proof is an actual coset cover and explicit square
 words, with no named classical-group recognition hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBSpecialIsometryIndex

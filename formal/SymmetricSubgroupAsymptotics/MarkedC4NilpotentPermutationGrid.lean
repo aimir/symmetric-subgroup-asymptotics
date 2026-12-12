@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4NilpotentSylowFactors
 orbit grids. Summed active binary/odd support fits inside its original
 physical degree. No grid chart or physical budget is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.NilpotentPermutationGrid

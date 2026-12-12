@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticInitialPureLongExtraction
-import SymmetricSubgroupAsymptotics.CFSGTypeAPrimitiveUnitSquare
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticInitialPureLongExtraction
+public import SymmetricSubgroupAsymptotics.CFSGTypeAPrimitiveUnitSquare
+
+@[expose] public section
 
 /-! For every finite field of order at least four, the two explicit
 initial elements recover the complete actual second long-root group.
@@ -44,7 +48,9 @@ theorem all_secondLong_parameters_of_initialTorus (K : Type) [Field K] [Finite K
   have hpow : ∀ k : ℕ, m * (g : K) ^ (2 * k) ∈ B := by
     intro k
     induction k with
-    | zero => simpa only [Nat.mul_zero, pow_zero, mul_one] using hM
+    | zero =>
+      change secondLongRoot K r (m * (g : K) ^ (2 * 0)) ∈ H
+      simpa only [Nat.mul_zero, pow_zero, mul_one] using hM
     | succ k ih =>
       have he : m * (g : K) ^ (2 * (k + 1)) =
           (g : K) ^ 2 * (m * (g : K) ^ (2 * k)) := by

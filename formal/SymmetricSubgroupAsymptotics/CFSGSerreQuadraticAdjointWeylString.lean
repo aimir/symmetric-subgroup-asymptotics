@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRootConjugation
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalWeyl
-import SymmetricSubgroupAsymptotics.CFSGQuadraticWeylParameterStrings
-import SymmetricSubgroupAsymptotics.CFSGAlgebraConjugationAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRootConjugation
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalWeyl
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticWeylParameterStrings
+public import SymmetricSubgroupAsymptotics.CFSGAlgebraConjugationAction
+
+@[expose] public section
 
 /-! An opaque adjoint-string calculation on ABSTRACT integral quadratic
 data. Actual root-system consumers discharge these four small Lie
@@ -11,6 +15,7 @@ set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSerreQuadraticAdjointWeylString
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 open CFSGSerreQuadraticMatrix
 variable {r : ℕ} {A : Matrix (Fin r) (Fin r) ℤ}
     {I : Type*} [Fintype I] [DecidableEq I] (D : Data A I)

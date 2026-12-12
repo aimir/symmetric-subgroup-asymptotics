@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterizedWeyl
-import SymmetricSubgroupAsymptotics.CFSGQuadraticRankOneIntertwiner
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterizedWeyl
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticRankOneIntertwiner
+
+@[expose] public section
 
 /-! The inverse-parameter constraint on a literal canonical simple
 rank-one word in every norm-two Geck realization. The original adjoint
 triple has a coefficient-one Cartan coordinate in every characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

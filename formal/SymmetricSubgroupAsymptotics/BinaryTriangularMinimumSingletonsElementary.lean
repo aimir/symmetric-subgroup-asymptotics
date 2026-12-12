@@ -11,6 +11,8 @@ set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 2000000
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped MonoidAlgebra
 namespace SymmetricSubgroupAsymptotics.BinaryTriangularPointCoordinates
@@ -44,7 +46,7 @@ private theorem moduleCoordinates_difference
     Module.End.one_apply, one_smul]
   have he := T.polynomialCoordinates_actual_difference g⁻¹
     (W.toRepresentation.asModuleEquiv v).val
-  simpa only [inv_inv] using he
+  simpa only [inv_inv] using! he
 
 private theorem moduleCoordinates_original_difference
     (W : Subrepresentation (permutationFunctionRepresentation (ZMod 2) G X))
@@ -80,7 +82,7 @@ theorem squaresActTrivially_of_minimum_singleton_generators
     obtain ⟨g, hg⟩ := T.exists_actualBooleanPermutation_flip i
     refine ⟨delta g⁻¹, ?_⟩
     rw [moduleCoordinates_difference]
-    simpa only [inv_inv] using triangular_permutation_difference_hasLeading
+    simpa only [inv_inv] using! triangular_permutation_difference_hasLeading
       (T.actualBooleanPermutation g) (T.actualBooleanPermutation_triangular g) i hg (E z) a hz hia
   have htriangular : ∀ g i (a : Fin 16), variableIndex i ≤ a → E (delta g • v i) a = 0 := by
     intro g i a ha

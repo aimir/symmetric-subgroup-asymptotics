@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.FieldFunctionalMultiplicationDuality
-import SymmetricSubgroupAsymptotics.InvariantAnnihilatorOrbitIndex
-import Mathlib.Data.Fintype.Units
-import Mathlib.Algebra.Module.Equiv.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.FieldFunctionalMultiplicationDuality
+public import SymmetricSubgroupAsymptotics.InvariantAnnihilatorOrbitIndex
+public import Mathlib.Data.Fintype.Units
+public import Mathlib.Algebra.Module.Equiv.Basic
+
+@[expose] public section
 
 /-! A surjective ACTUAL scalar action has a full nonzero orbit on the
 prime-field dual. An invariant subspace pays that orbit with its actual
 quotient cardinality and the index of the SAME preserving subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ScalarDualAnnihilatorOrbitIndex

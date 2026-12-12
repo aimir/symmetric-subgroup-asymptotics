@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAIntervalSource
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAIntervalSource
+
+@[expose] public section
 
 /-! Complete same-sign simple-generator action on original type-A
 interval vectors. The interior-node zero is a rational Jacobi/Serre

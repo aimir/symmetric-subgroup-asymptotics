@@ -30,7 +30,7 @@ theorem card_eq (he : 0 < e) (K : Subfield L)
   have hsplit : (P.map (algebraMap L L)).Splits := by
     simpa only [Algebra.algebraMap_self,Polynomial.map_id] using (IsAlgClosed.splits P)
   calc
-    Nat.card K = Nat.card (P.rootSet L) := Nat.card_congr (Equiv.setCongr hset)
+    Nat.card K = Nat.card (P.rootSet L) := Nat.card_congr (Set.equivOfEq hset)
     _ = Fintype.card (P.rootSet L) := Nat.card_eq_fintype_card
     _ = P.natDegree := card_rootSet_eq_natDegree hsep hsplit
     _ = p^e := FiniteField.X_pow_card_pow_sub_X_natDegree_eq L (Nat.ne_of_gt he) hp

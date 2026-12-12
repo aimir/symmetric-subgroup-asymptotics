@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalOuterWeylCoset
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterTorusReflection
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorusGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalOuterWeylCoset
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterTorusReflection
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorusGroup
+
+@[expose] public section
 
 /-! Genuine original torus reflection and its covariance under a
 pair-preserving automorphism. The diagonal residual in the outer Weyl
 coset cancels by the proved commutativity of the actual diagonal image. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalOuterTorusCovariance
@@ -45,7 +50,7 @@ theorem original_outer_torus_reflection (m : ℕ) (hm : 0<m) (a b : (Field m)ˣ)
   have hw : fixedPairedWord m [false]=outerFixedReflection m :=
     (simpleWeyl_false m).trans rfl
   have he := congrArg (fixedToOriginal m hm) (fixed_outer_torus_reflection m a b)
-  simpa only [map_mul,map_inv,←hw] using he
+  simpa only [map_mul,map_inv,←hw] using! he
 
 theorem pair_outer_torus_covariance (m : ℕ) (hm : 0<m) (f : pairStabilizer m hm)
     (a b : (Field m)ˣ) :

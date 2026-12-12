@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPositiveTwist
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDiagramFieldRootTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPositiveTwist
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDiagramFieldRootTwist
+
+@[expose] public section
 
 /-! The actual E6 diagram--field twist transports every integral root
 line, using the generic word-witness theorem for the SAME raw datum. -/

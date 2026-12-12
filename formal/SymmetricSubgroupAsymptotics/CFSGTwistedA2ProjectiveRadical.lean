@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2RadicalTorusAction
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoProjectiveNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2RadicalTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoProjectiveNormalizer
+
+@[expose] public section
 
 /-! The SAME actual radical is isomorphic to the literal original
 projective Sylow image. The upper/radical equality is proved by support,
 and injection is inherited from the proved original central quotient
 separation. Actual torus conjugation intertwines under this equivalence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

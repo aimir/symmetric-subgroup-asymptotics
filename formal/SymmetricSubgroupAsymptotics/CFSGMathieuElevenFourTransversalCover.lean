@@ -7,6 +7,7 @@ words; no group elements or action table are enumerated. Injectivity is
 proved from their successive base-point images, and actual order7920
 then supplies surjectivity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuElevenFourTransversalCover
@@ -51,29 +52,29 @@ theorem decode_injective : Function.Injective decode := by
   have hi : i=i' := by
     have h := congrArg (fun g : M11 => g.val (0 : Fin 11)) he
     simpa only [decode,Subgroup.coe_mul,Equiv.Perm.mul_apply,
-      fourth_zero,third_zero,second_zero,first_zero] using h
+      fourth_zero,third_zero,second_zero,first_zero] using! h
   subst i'
   have h1 : second j*third k*fourth l=second j'*third k'*fourth l' := by
     apply mul_left_cancel (a:=first i)
-    simpa only [decode,mul_assoc] using he
+    simpa only [decode,mul_assoc] using! he
   have hj : j=j' := by
     apply Subtype.ext
     have h := congrArg (fun g : M11 => g.val (1 : Fin 11)) h1
-    simpa only [Subgroup.coe_mul,Equiv.Perm.mul_apply,fourth_one,third_one,second_one] using h
+    simpa only [Subgroup.coe_mul,Equiv.Perm.mul_apply,fourth_one,third_one,second_one] using! h
   subst j'
   have h2 : third k*fourth l=third k'*fourth l' := by
     apply mul_left_cancel (a:=second j)
-    simpa only [mul_assoc] using h1
+    simpa only [mul_assoc] using! h1
   have hk : k=k' := by
     apply Subtype.ext
     have h := congrArg (fun g : M11 => g.val (2 : Fin 11)) h2
-    simpa only [Subgroup.coe_mul,Equiv.Perm.mul_apply,fourth_two,third_two] using h
+    simpa only [Subgroup.coe_mul,Equiv.Perm.mul_apply,fourth_two,third_two] using! h
   subst k'
   have h3 : fourth l=fourth l' := mul_left_cancel h2
   have hl : l=l' := by
     apply Subtype.ext
     have h := congrArg (fun g : M11 => g.val (3 : Fin 11)) h3
-    simpa only [fourth_three] using h
+    simpa only [fourth_three] using! h
   subst l'
   rfl
 

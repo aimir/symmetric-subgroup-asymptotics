@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.LinearSemidirectCoprimeSocleBounds
 The two explicit cyclic-module generators work in both dimensions. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical MonoidAlgebra
 

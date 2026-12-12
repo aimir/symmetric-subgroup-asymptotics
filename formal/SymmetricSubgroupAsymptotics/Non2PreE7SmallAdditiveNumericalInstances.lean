@@ -1,12 +1,16 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveBasicNumerics
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveRecoveredNumerics
-import SymmetricSubgroupAsymptotics.Non2PreE7SaprimDegreeFive
-import SymmetricSubgroupAsymptotics.Non2PreE7SaprimBinaryAffine
-import SymmetricSubgroupAsymptotics.Non2PreE7SaprimOddCyclicAffine
-import SymmetricSubgroupAsymptotics.Non2PreE7SaprimOddLargeAffine
-import SymmetricSubgroupAsymptotics.Non2PreE7SaprimExceptionalOdd
-import SymmetricSubgroupAsymptotics.Non2PreE7S3LocalAdditive
-import SymmetricSubgroupAsymptotics.Non2PreE7RankTailSourceDichotomyClosure
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveBasicNumerics
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveRecoveredNumerics
+public import SymmetricSubgroupAsymptotics.Non2PreE7SaprimDegreeFive
+public import SymmetricSubgroupAsymptotics.Non2PreE7SaprimBinaryAffine
+public import SymmetricSubgroupAsymptotics.Non2PreE7SaprimOddCyclicAffine
+public import SymmetricSubgroupAsymptotics.Non2PreE7SaprimOddLargeAffine
+public import SymmetricSubgroupAsymptotics.Non2PreE7SaprimExceptionalOdd
+public import SymmetricSubgroupAsymptotics.Non2PreE7S3LocalAdditive
+public import SymmetricSubgroupAsymptotics.Non2PreE7RankTailSourceDichotomyClosure
+
+@[expose] public section
 
 /-!
 # Completed small additive sources in the T1 owner infrastructure
@@ -19,6 +23,7 @@ final T1 action exhaustion.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

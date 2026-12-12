@@ -1,16 +1,21 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorTwiceQuadraticSylowTail
-import SymmetricSubgroupAsymptotics.PGroupCardPowerDivisibility
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckFixedBruhatOrderUpper
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointIndex
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalGoodSylow
-import SymmetricSubgroupAsymptotics.CFSGGTwoCompleteOuterBudget
-import SymmetricSubgroupAsymptotics.SimpleLeastIndexStrictOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorTwiceQuadraticSylowTail
+public import SymmetricSubgroupAsymptotics.PGroupCardPowerDivisibility
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckFixedBruhatOrderUpper
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointIndex
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalGoodSylow
+public import SymmetricSubgroupAsymptotics.CFSGGTwoCompleteOuterBudget
+public import SymmetricSubgroupAsymptotics.SimpleLeastIndexStrictOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+
+@[expose] public section
 
 /-! Actual original G2 positive-Sylow and index bounds pay the
 one-factor ordinary tail. The q=3 endpoint is obtained from the same
 model's order lower bound and faithful least-index coset action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleGTwoOneFactorOrdinaryTail
 open PrimitiveSocleRawStructure CFSGGTwoD4GeckOriginalProjection
@@ -23,7 +28,7 @@ private theorem field_square_le_index (q : CFSG.PrimePower) (hsmall : q.order �
   by_cases hthree : q.order = 3
   · have hcard : 3 ^ 12 ≤ Nat.card (CFSG.Models.G2 q) := by
       have hh := original_order_lower q.Field
-      simpa only [q.card_field, hthree] using hh
+      simpa only [q.card_field, hthree] using! hh
     have hdvd := SimpleLeastIndexStrictOrdinaryGenerators.card_dvd_factorial
       (CFSG.Models.G2 q) ell hell
     have hle := Nat.le_of_dvd (Nat.factorial_pos ell) hdvd
@@ -33,7 +38,7 @@ private theorem field_square_le_index (q : CFSG.PrimePower) (hsmall : q.order �
       norm_num only [show (8 : ℕ).factorial = 40320 by decide] at hf
       norm_num only [show (3 : ℕ)^12 = 531441 by decide] at hcard
       omega
-    simpa only [hthree, show (3 : ℕ)^2 = 9 by decide] using hnine
+    simpa only [hthree, show (3 : ℕ)^2 = 9 by decide] using! hnine
   · obtain ⟨H, hH, he⟩ := hell.1
     by_cases hchar : q.prime = 3
     · have hq4 : 4 ≤ q.order := by omega
@@ -65,7 +70,7 @@ theorem genRank_le_ceiling (hk : D.factorCount = 1) (q : CFSG.PrimePower)
     have hc := CFSGGTwoD4GeckFixedBruhatOrderUpper.originalPositiveSylow_card_le q.Field q.prime
     rw [q.card_field] at hc
     change Nat.card P ≤ (q.prime ^ q.exponent) ^ 6 at hc
-    simpa only [pow_mul] using hc
+    simpa only [pow_mul] using! hc
   have houter : SufficientOuterOrderBudget ell (Nat.card (Outer D.Simple)) := by
     rw [CFSGReduction.outer_card_congr e]
     exact CFSGGTwoCompleteOuterBudget.typeGTwo_sufficient_outer_budget q hsmall ell hellM

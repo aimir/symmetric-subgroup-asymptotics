@@ -11,6 +11,7 @@ of the original8T29 seed. The five direct point bindings cover the two
 other low models by the actual selected normalizer. The remaining low
 model is the checked binary seed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed29CanonicalCoverage

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIntrinsicRootLines
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBProjectiveEquiv
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIntrinsicRootLines
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBProjectiveEquiv
+
+@[expose] public section
 
 /-! Every actual projective automorphism preserves the literal image
 of the SAME original long-root-subgroup family. The natural/projective
 isomorphism is the actual centre quotient, not a lifting assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBIntrinsicLongRoots

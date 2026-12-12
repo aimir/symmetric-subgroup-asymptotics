@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.OriginalFourPointSharedTranslationKernel
-import SymmetricSubgroupAsymptotics.OriginalFourPointZeroOddCharacteristicCost
-import SymmetricSubgroupAsymptotics.ActualWreathSixOrderChooseCost
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineJointCharacteristicCost
-import SymmetricSubgroupAsymptotics.BinaryAffineJointSelectedWindowNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalFourPointSharedTranslationKernel
+public import SymmetricSubgroupAsymptotics.OriginalFourPointZeroOddCharacteristicCost
+public import SymmetricSubgroupAsymptotics.ActualWreathSixOrderChooseCost
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineJointCharacteristicCost
+public import SymmetricSubgroupAsymptotics.BinaryAffineJointSelectedWindowNumerics
+
+@[expose] public section
 
 /-! The genuine shared binary head cost for an actual primitive
 four-point component. Zero odd image has no linear-base charge; nonzero
@@ -10,6 +14,7 @@ odd image shares the translations in half as many positions and pays the
 SAME order-six tail. The final max bound has no odd-image premise and
 leaves the actual top rank explicit. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalFourPointSharedChooseCost
 open OriginalAffineBlockCharacteristicHead ActualWreathChooseDivisorCapacity
@@ -47,7 +52,7 @@ theorem genRank_le_half_add_primary_choose (hfour : Nat.card block.Fibre = 4)
       (Fintype.card block.Points : ℝ) * primaryRate 2 a +
       (Fintype.card block.Points : ℝ) / (2 : ℝ) ^ a + MarkedC4.genRank block.Top := by
   have hI : 2 ≤ Fintype.card block.Points := by
-    simpa only [Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have htail := ActualWreathSixOrderChooseCost.genRank_le_primary_choose_add_primeTo
     (quotientState J block P) i hI (quotientState_card_dvd_six J block P hp hdim) a hdiv
   have hhead := OriginalFourPointSharedTranslationKernel.genRank_le_half_add_quotient
@@ -55,7 +60,7 @@ theorem genRank_le_half_add_primary_choose (hfour : Nat.card block.Fibre = 4)
   have hheadR : (MarkedC4.genRank J : ℝ) ≤ (MarkedC4.genRank (quotientState J block P).A : ℝ) +
       (Nat.card block.Points / 2 : ℕ) := by exact_mod_cast hhead
   have hhalf : ((Nat.card block.Points / 2 : ℕ) : ℝ) ≤ (Fintype.card block.Points : ℝ) / 2 := by
-    simpa only [Fintype.card_eq_nat_card] using
+    simpa only [Fintype.card_eq_nat_card] using!
       (Nat.cast_div_le (m := Nat.card block.Points) (n := 2) (α := ℝ))
   linarith
 

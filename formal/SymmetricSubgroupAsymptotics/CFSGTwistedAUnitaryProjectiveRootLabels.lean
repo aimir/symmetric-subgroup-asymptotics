@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveUnipotentSeparation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveUnipotentSeparation
+
+@[expose] public section
 
 /-! The conjugate central-root subgroups in the ORIGINAL unitary
 projective model have exactly the proved natural point labels. Equality
 descends and reflects through the actual cover by p-power separation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

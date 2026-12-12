@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.S8AboveSixteenBinarySeedCanonicalCoverage
 /-! Exact actual-point canonical coverage above original8T6. The two low
 rows use one literal Top22 binding and the proved normalizer interchange. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed6CanonicalCoverage

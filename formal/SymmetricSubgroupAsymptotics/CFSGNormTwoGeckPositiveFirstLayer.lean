@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixGroupFirstLayer
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPositivePGroup
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFunctionalSupport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixGroupFirstLayer
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPositivePGroup
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFunctionalSupport
+
+@[expose] public section
 
 /-! Unconditional leading-term recognition for actual positive Geck
 GROUP words. The first height layer lies in the original simple E_i span

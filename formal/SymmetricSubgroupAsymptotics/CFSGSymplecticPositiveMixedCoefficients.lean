@@ -8,6 +8,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticPositiveMixedCoefficients
+attribute [local instance 100] LieRing.ofAssociativeRing
 open CFSGSymplecticSerreMatrices CFSGSymplecticUniformPositiveProfile
 open CFSGSymplecticUniformPositiveTables CFSGSymplecticUniformCorootWeights
 variable (r : ℕ)

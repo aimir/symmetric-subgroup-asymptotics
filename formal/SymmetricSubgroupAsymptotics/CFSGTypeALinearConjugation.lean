@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAPointRootConjugation
-import Mathlib.LinearAlgebra.SpecialLinearGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAPointRootConjugation
+public import Mathlib.LinearAlgebra.SpecialLinearGroup
+
+@[expose] public section
 
 /-! Every original linear change of basis induces an actual automorphism
 of the original SL and PSL models. The determinant of the change of
@@ -7,6 +11,7 @@ basis is unrestricted; conjugation preserves determinant one. The
 original transvection vectors/forms and point-root groups are transported
 with their exact contragredient parameters. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeAProjectivePointRoots
@@ -30,14 +35,14 @@ theorem linearConjugation_transvection (e : (n→F)≃ₗ[F](n→F))
     {f : Dual F (n→F)} {v : n→F} (hf : f v=0) :
     linearConjugation e (transvectionSL hf)=
       transvectionSL (show (f.comp e.symm.toLinearMap) (e v)=0 by
-        simpa only [LinearMap.comp_apply,LinearEquiv.coe_coe,e.symm_apply_apply] using hf) := by
+        simpa only [LinearMap.comp_apply,LinearEquiv.coe_coe,e.symm_apply_apply] using! hf) := by
   apply Matrix.SpecialLinearGroup.toLin'_injective
   apply LinearEquiv.ext
   intro x
   rw [linearConjugation_apply,transvectionSL_apply,transvectionSL_apply]
   simp only [map_add,map_smul,e.apply_symm_apply,LinearMap.comp_apply,LinearEquiv.coe_coe]
 
-private theorem linearConjugation_map_center (e : (n→F)≃ₗ[F](n→F)) :
+theorem linearConjugation_map_center (e : (n→F)≃ₗ[F](n→F)) :
     (Subgroup.center (SL (F:=F) (n:=n))).map (linearConjugation e).toMonoidHom=
       Subgroup.center (SL (F:=F) (n:=n)) := by
   apply le_antisymm

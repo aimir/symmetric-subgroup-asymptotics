@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.BinaryPlaneZeroOddTopKernel
 /-! A cubic local stabilizer transports through the actual transitive
 block image, so one such local cubic is enough for zero-odd top faithfulness. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneLocalCubicTransport
@@ -19,14 +22,14 @@ theorem transport (C : Subgroup Frame) (i j : Fin 4) (h q : C)
   let q' := h*q*h⁻¹
   have hin : (h : Frame).right⁻¹ j=i := by
     have he := congrArg (h : Frame).right.symm hh
-    simpa only [Equiv.symm_apply_apply] using he.symm
+    simpa only [Equiv.symm_apply_apply] using! he.symm
   have ht : (q' : Frame).right j=j := by
     change (((h : Frame)*(q : Frame)*(h : Frame)⁻¹).right) j=j
     simp only [PermutationalWreathProduct.mul_right,PermutationalWreathProduct.inv_right,
       Equiv.Perm.mul_apply,hin,hq,hh]
   have hqi : (q' : Frame).right⁻¹ j=j := by
     have he := congrArg (q' : Frame).right.symm ht
-    simpa only [Equiv.symm_apply_apply] using he.symm
+    simpa only [Equiv.symm_apply_apply] using! he.symm
   have hm : h*q=q'*h := by
     dsimp only [q']
     rw [mul_assoc,mul_assoc,inv_mul_cancel,mul_one]

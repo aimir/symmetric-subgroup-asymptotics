@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSLDouble
-import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSLDouble
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryGroup
+
+@[expose] public section
 
 /-! The checked literal SL double matrix also belongs to the actual C
 elementary group. Only the common adjacent chain roots are used, so no
 equality with a full symplectic group or alternate source is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticSLDoubleEmbedding

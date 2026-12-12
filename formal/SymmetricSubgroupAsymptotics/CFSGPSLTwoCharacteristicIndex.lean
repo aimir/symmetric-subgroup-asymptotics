@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.ClassicalClassEquationSmallParameters
 the actual FULL central quotient. No simplicity or subgroup recognition
 is needed. Prime fields therefore pay their full field order. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGPSLTwoCharacteristicIndex

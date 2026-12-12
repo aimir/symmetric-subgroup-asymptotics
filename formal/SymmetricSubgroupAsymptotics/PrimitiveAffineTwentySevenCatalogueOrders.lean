@@ -7,6 +7,9 @@ import Mathlib.GroupTheory.Perm.Finite
 composition catalogue. The actual affine factorization and actual faithful
 linear image filter the table; no row is selected from the degree alone. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -41,7 +44,7 @@ theorem primitiveCompositionBoundRow_degreeTwentySeven_order_cases
       primitiveCompositionBoundRow i∈primitiveCompositionBoundRows28To36.toList ∨
       primitiveCompositionBoundRow i∈primitiveCompositionBoundRows37To44.toList := by
     simpa only [primitiveCompositionBoundRows,Array.toList_append,List.mem_append,or_assoc]
-      using hmem
+      using! hmem
   rcases hchunks with hm | hm | hm | hm | hm
   · have h := primitiveCompositionBoundRows2To11_degree_range _ hm
     omega
@@ -69,7 +72,7 @@ theorem complement_order_cases_degreeTwentySeven
       Nat.card (P.complement x)=11232 := by
   letI := hprimitive
   have hfactor : Nat.card G=27*Nat.card (P.complement x) := by
-    simpa only [P.card_eq x,Nat.card_fin] using
+    simpa only [P.card_eq x,Nat.card_fin] using!
       (P.isComplement'_complement x).card_mul.symm
   have hdvd : Nat.card G∣303264 := by
     rw [hfactor]
@@ -81,7 +84,7 @@ theorem complement_order_cases_degreeTwentySeven
   | orderBound =>
       have ho := M.order_eq hk
       have hc := primitiveCompositionBoundRow_degreeTwentySeven_order_cases M.row
-        (by simpa only [Nat.card_fin] using M.degree_eq) hk (ho ▸ hdvd)
+        (by simpa only [Nat.card_fin] using! M.degree_eq) hk (ho ▸ hdvd)
       rw [←ho,hfactor] at hc
       omega
   | naturalAlternating =>

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.EvenCriticalAsymptotic
-import SymmetricSubgroupAsymptotics.OddCriticalAsymptotic
+module
+
+public import SymmetricSubgroupAsymptotics.EvenCriticalAsymptotic
+public import SymmetricSubgroupAsymptotics.OddCriticalAsymptotic
+
+@[expose] public section
 
 /-!
 # The complete critical-family theorem

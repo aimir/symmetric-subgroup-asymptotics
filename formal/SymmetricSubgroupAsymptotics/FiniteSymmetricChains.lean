@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.RectangleSymmetricChains
-import Mathlib.Data.Fintype.Card
+module
+
+public import SymmetricSubgroupAsymptotics.RectangleSymmetricChains
+public import Mathlib.Data.Fintype.Card
+
+@[expose] public section
 
 /-! Ranked symmetric-chain partitions and their exact middle-layer width
 consequence. The rectangle constructor is the first product step. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -54,7 +59,7 @@ theorem antichain_card_le_middle [Fintype I] (s : Finset I)
     exact hv
   have h1 := Fintype.card_le_of_injective _ hcolour
   have h2 := Fintype.card_le_of_injective _ hcentre
-  simpa only [Fintype.card_coe] using h1.trans h2
+  simpa only [Fintype.card_coe] using! h1.trans h2
 
 end FiniteSymmetricChains
 

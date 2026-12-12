@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualDecomposition
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPairProductQuadratic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualDecomposition
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPairProductQuadratic
+
+@[expose] public section
 
 /-! Exact quadratic and polar coordinates for the actual corrected
 tail. The b*c term is retained, including in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualQuadraticCoordinates

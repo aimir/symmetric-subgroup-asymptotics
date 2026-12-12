@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalLeadingHom
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCommutingRoots
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalAdjointStrings
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalLeadingHom
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCommutingRoots
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalAdjointStrings
+
+@[expose] public section
 
 /-! Canonical simple-root elements in the literal ORIGINAL positive
 subgroup have the exact single-coordinate parameters. Orthogonal such
 elements commute by the actual Serre relation and integral transport. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSimpleElements

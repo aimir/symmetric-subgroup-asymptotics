@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGPolarSemilinearPiece
-import SymmetricSubgroupAsymptotics.CFSGPolarCommonPlane
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBMaximalOverlapConstancy
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPolarSemilinearPiece
+public import SymmetricSubgroupAsymptotics.CFSGPolarCommonPlane
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBMaximalOverlapConstancy
+
+@[expose] public section
 
 /-! Every original odd-B polar point/plane automorphism has ONE field
 component on all maximal singular subspaces. Local representatives are
@@ -8,6 +12,7 @@ constructed by the proved projective theorem. Overlap uniqueness and
 actual root-word connectivity prove global coherence, rather than
 retaining it as an assumption. Whole-space linear gluing is separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBGlobalField
 open CFSGOrthogonalBSerreMatrices CFSGOrthogonalBPositiveSubspace

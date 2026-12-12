@@ -8,6 +8,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairFullConstantOriginalState
 select the same three inner zero models independently of the outer
 ordinary rank. The submodule is the whole SAME original outer kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame

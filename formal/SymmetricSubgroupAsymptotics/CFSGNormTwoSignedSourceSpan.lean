@@ -69,7 +69,9 @@ theorem span_eq_top (e f : Fin r→HalfIndex A→HalfIndex A→ℚ)
       cases neg
       · exact hmem
       · have hn:=Submodule.neg_mem _ hmem
-        simpa only [half,coroot,if_true,lie_neg,neg_neg] using hn
+        change ⁅rootVector A true i,generator A (.H a)⁆∈
+          Submodule.span ℚ (Set.range (rationalFamily A hd hs hp))
+        simpa only [half,coroot,ite_true,lie_neg,neg_neg] using hn
     | inr p =>
       obtain ⟨family,k⟩:=p
       have hp':0<halfHeight A (.inr k) := rootHeight_pos A k

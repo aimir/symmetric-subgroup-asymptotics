@@ -9,6 +9,7 @@ the centre, not because the quotient is assumed linear. This permits
 actual middle words and additional actual paired tori in one common
 semidirect extension and one common stabilizer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

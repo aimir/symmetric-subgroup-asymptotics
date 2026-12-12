@@ -149,7 +149,7 @@ theorem card_ge_twentySeven_of_central_moved [Finite G]
   have hmove' : (SemidirectProduct.inl (central (m := 1) c) :
       Heis ⋊[actionHom f] compatible f) • x≠x := by
     change (f (central (m := 1) c)*1) • x≠x
-    simpa only [mul_one] using hmove
+    simpa only [mul_one, TernaryHeisenbergGeneratorExt.third, c] using hmove
   have hcentre : ¬(central (K := P) (m := 1)).range ≤ M.comap SemidirectProduct.inl := by
     intro hh
     exact hmove' (hh ⟨c,rfl⟩)

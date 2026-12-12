@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.LMMUniformRectangularLiftCost
 The automorphism input has the actual cubic logarithmic loss; no
 stronger polynomial automorphism-order bound is substituted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open Filter
@@ -52,7 +53,7 @@ theorem log_supportCount_le (A : ℝ) (hA : 0 ≤ A) (r t m u : ℕ)
     have harg : 1+(m : ℝ)*(u : ℝ) ≤ 2*(m : ℝ)*(u : ℝ) := by
       have hmu : (1 : ℝ) ≤ (m : ℝ)*(u : ℝ) := by
         exact_mod_cast (show 1 ≤ m*u from by
-          simpa only [one_mul] using Nat.mul_le_mul (show 1 ≤ m by omega) hu)
+          simpa only [one_mul] using! Nat.mul_le_mul (show 1 ≤ m by omega) hu)
       linarith only [hmu]
     have hsumlog : Real.logb 2 (1+(m : ℝ)*(u : ℝ)) ≤
         1+Real.logb 2 (m : ℝ)+Real.logb 2 (u : ℝ) := by
@@ -60,7 +61,7 @@ theorem log_supportCount_le (A : ℝ) (hA : 0 ≤ A) (r t m u : ℕ)
         (by positivity : (0 : ℝ)<1+(m : ℝ)*(u : ℝ)) harg
       simpa only [Real.logb_mul (by positivity : (2 : ℝ)*(m : ℝ)≠0) (ne_of_gt hup),
         Real.logb_mul (by norm_num : (2 : ℝ)≠0) (ne_of_gt hmp),
-        Real.logb_self_eq_one (by norm_num : (1 : ℝ)<2)] using hh
+        Real.logb_self_eq_one (by norm_num : (1 : ℝ)<2)] using! hh
     have hlogeq : Real.logb 2 (supportCount m u : ℝ) =
         (m : ℝ)*(2+Real.logb 2 (1+(m : ℝ)*(u : ℝ))) := by
       simp only [supportCount,Nat.cast_mul,Nat.cast_pow,Nat.cast_add,Nat.cast_ofNat,Nat.cast_one]
@@ -95,15 +96,15 @@ theorem support_envelope_eventually (A : ℝ) (ε : ℝ) (hε : 0<ε) :
       (n : ℝ)*(3+Real.logb 2 (n : ℝ)) + A*(n : ℝ)*(Real.logb 2 (n : ℝ))^4 ≤
         ε*(n : ℝ)^2 := by
   have hzero : Tendsto (fun n : ℕ => 1/(n : ℝ)) atTop (𝓝 0) := by
-    simpa only [pow_zero,one_mul,add_zero] using
+    simpa only [pow_zero,one_mul,add_zero] using!
       (Real.tendsto_pow_logb_div_mul_add_atTop (b := 2) 1 0 0 one_ne_zero).comp
         tendsto_natCast_atTop_atTop
   have hone : Tendsto (fun n : ℕ => Real.logb 2 (n : ℝ)/(n : ℝ)) atTop (𝓝 0) := by
-    simpa only [pow_one,one_mul,add_zero] using
+    simpa only [pow_one,one_mul,add_zero] using!
       (Real.tendsto_pow_logb_div_mul_add_atTop (b := 2) 1 0 1 one_ne_zero).comp
         tendsto_natCast_atTop_atTop
   have hfour : Tendsto (fun n : ℕ => (Real.logb 2 (n : ℝ))^4/(n : ℝ)) atTop (𝓝 0) := by
-    simpa only [one_mul,add_zero] using
+    simpa only [one_mul,add_zero] using!
       (Real.tendsto_pow_logb_div_mul_add_atTop (b := 2) 1 0 4 one_ne_zero).comp
         tendsto_natCast_atTop_atTop
   have hlim : Tendsto (fun n : ℕ =>

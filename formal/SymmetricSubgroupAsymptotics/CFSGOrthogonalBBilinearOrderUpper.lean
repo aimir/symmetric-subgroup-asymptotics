@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.MatrixUnitBilinearIsometryOrderBound
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGramNondegenerate
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBOriginalMatrixBounds
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSharpOrderUpper
+module
+
+public import SymmetricSubgroupAsymptotics.MatrixUnitBilinearIsometryOrderBound
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGramNondegenerate
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBOriginalMatrixBounds
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSharpOrderUpper
+
+@[expose] public section
 
 /-! The actual odd-characteristic B representation preserves its
 nondegenerate Gram form. Characteristic two uses the already proved
 actual B-to-symplectic projective equivalence and sharper C order bound.
 No recognition of an unrelated natural group is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBBilinearOrderUpper
@@ -27,7 +32,7 @@ theorem elementaryProjective_card_le_bilinear_power (K : Type) [Field K] [Finite
     symm
     apply Nat.eq_div_of_mul_eq_right (by decide : (2:ℕ)≠0)
     ring
-  simpa only [hI, he] using hb
+  simpa only [hI, he] using! hb
 
 private theorem two_ne_zero (q : CFSG.PrimePower) (hq : q.prime≠2) : (2:q.Field)≠0 := by
   intro he
@@ -53,7 +58,7 @@ theorem typeB_order_le_bilinear_power (r : ℕ) (hr : 3≤r) (q : CFSG.PrimePowe
       (pow_pos q.prime_isPrime.pos _) (by nlinarith))
   · let e := serreProjectiveEquivElementaryProjective q.Field (s+2) (two_ne_zero q hq)
     rw [Nat.card_congr e.toEquiv]
-    simpa only [q.card_field] using
+    simpa only [q.card_field] using!
       elementaryProjective_card_le_bilinear_power q.Field (two_ne_zero q hq) (s+3)
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBBilinearOrderUpper

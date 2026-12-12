@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticDiagramFieldTwist
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDiagramIntegral
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCartanDiagramWords
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootSubgroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticDiagramFieldTwist
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDiagramIntegral
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCartanDiagramWords
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootSubgroup
+
+@[expose] public section
 
 /-! Actual diagram--field twists permute every literal integral lattice
 root subgroup. The proof transports original word witnesses and invokes

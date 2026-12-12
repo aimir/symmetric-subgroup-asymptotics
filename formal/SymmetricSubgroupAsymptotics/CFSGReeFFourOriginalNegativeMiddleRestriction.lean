@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeMiddleCoordinates
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPairRestriction
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalDiagonalNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeMiddleCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPairRestriction
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalDiagonalNormalizer
+
+@[expose] public section
 
 /-! The actual intrinsic negative middle block carries a genuine native
 Suzuki-U action of the original pair stabilizer. Every restriction and
 coordinate intertwiner is proved on the original quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeMiddleRestriction

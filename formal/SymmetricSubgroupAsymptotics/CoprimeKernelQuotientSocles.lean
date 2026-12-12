@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeNineSocleGenerators
-import SymmetricSubgroupAsymptotics.NonPrimarySocleCoprimeQuotient
-import SymmetricSubgroupAsymptotics.CoprimeCyclicQuotientSocleBounds
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeNineSocleGenerators
+public import SymmetricSubgroupAsymptotics.NonPrimarySocleCoprimeQuotient
+public import SymmetricSubgroupAsymptotics.CoprimeCyclicQuotientSocleBounds
+
+@[expose] public section
 
 /-! Socle bounds for a normal p-kernel and an arbitrary coprime quotient.
 The kernel-contained and quotient normal-generator bounds combine by a
@@ -9,6 +13,7 @@ surjective quotient. No cyclicity, splitting, or solubility is assumed.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -30,7 +35,7 @@ theorem socleBound_of_kernel (p : ℕ) [Fact p.Prime]
     NonPrimarySocleCoprimeQuotient.nonprimarySocle_inf_kernel_eq_bot p E hE hcop
   have himage : MarkedC4.normalGen H ≤
       MarkedC4.normalGen (H.map (QuotientGroup.mk' E)) := by
-    simpa only [hinf, MarkedC4.normalGen_bot, zero_add] using
+    simpa only [hinf, MarkedC4.normalGen_bot, zero_add] using!
       MarkedC4.normalGen_normal_le_inter_add_image H E
   have hHnormal : (H.map (QuotientGroup.mk' E)).Normal :=
     (inferInstance : H.Normal).map _ (QuotientGroup.mk'_surjective E)
@@ -46,7 +51,7 @@ theorem normalGen_image_bound {H Q : Type} [Group H] [Finite H]
     (K : Subgroup Q) [K.Normal] : MarkedC4.normalGen K ≤ a := by
   have hpre := hgen (K.comap f) inferInstance
   have hm := (MarkedC4.normalGen_map_le f hf (K.comap f)).trans hpre
-  simpa only [Subgroup.map_comap_eq_self_of_surjective hf K] using hm
+  simpa only [Subgroup.map_comap_eq_self_of_surjective hf K] using! hm
 
 /-- The bound applies to every actual surjective image, retaining pi(E).
 The quotient bound is transferred from the original G/E, not re-assumed
@@ -67,7 +72,7 @@ theorem socle_of_surjective (p : ℕ) [Fact p.Prime]
     QuotientGroup.map_surjective_of_surjective E F pi
       ((QuotientGroup.mk'_surjective F).comp hpi) (Subgroup.le_comap_map pi E)
   have hcopF : Nat.Coprime p (Nat.card (Q ⧸ F)) :=
-    hcop.of_dvd_right (Subgroup.card_dvd_of_surjective f hf)
+    hcop.of_dvd_right (Subgroup.card_dvd_of_surjective (f := f) hf)
   apply socleBound_of_kernel p F (hE.map pi) hcopF t a
   · intro H hH hHF
     letI := hH

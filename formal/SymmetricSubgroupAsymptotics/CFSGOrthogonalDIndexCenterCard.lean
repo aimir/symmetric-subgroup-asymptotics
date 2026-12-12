@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryCenter
-import Mathlib.Data.Finite.Card
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryCenter
+public import Mathlib.Data.Finite.Card
+
+@[expose] public section
 
 /-! A deliberately coarse centre bound sufficient for the D index
 cell: scalar recognition makes one literal diagonal entry injective.

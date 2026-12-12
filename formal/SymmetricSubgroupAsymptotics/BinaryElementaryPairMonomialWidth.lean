@@ -13,6 +13,9 @@ pointwise multiplication by a squarefree polynomial of degree at most two
 can add at most two variables before further difference operators act.
 This relation concerns 32 individual monomials, not families of submodules. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 namespace SymmetricSubgroupAsymptotics.BinaryElementaryPairMonomialWidth
 
 abbrev Monomial := Bool × Fin 16

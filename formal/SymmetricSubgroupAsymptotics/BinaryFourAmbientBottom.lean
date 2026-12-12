@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.BinaryFourAmbientNakayama
 The witness is one of four actual Klein differences, before any quotient. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryFourBlockAugmentation

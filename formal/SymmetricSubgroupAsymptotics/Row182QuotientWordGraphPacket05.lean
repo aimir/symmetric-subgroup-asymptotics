@@ -1,5 +1,6 @@
 import SymmetricSubgroupAsymptotics.Row182QuotientWordGraphData
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
 noncomputable section
 open scoped BigOperators

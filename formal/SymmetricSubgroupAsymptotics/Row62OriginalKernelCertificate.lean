@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.Row62CyclicFourKernelModel
 import SymmetricSubgroupAsymptotics.SchreierKernelImageContainment
 import SymmetricSubgroupAsymptotics.FiniteGeneratorWord
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Row62OriginalKernelCertificate
 open Row62OriginalQuartetFrame

@@ -10,6 +10,7 @@ degree induction with this SAME constant. No exact Tracey ceiling,
 McIver--Neumann theorem, model callback or bounded-degree census is used.
 This auxiliary estimate does not assert LMM or discharge sharp bounds. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -37,11 +38,11 @@ theorem exists_uniform_generator_budget (hCFSG : CFSG.CFSGClassification) :
     intro hn J htrans
     letI := htrans
     letI : Nontrivial (Fin n) := Finite.one_lt_card_iff_nontrivial.mp
-      (by simpa only [Nat.card_fin] using (show 1 < n by omega))
+      (by simpa only [Nat.card_fin] using! (show 1 < n by omega))
     by_cases hp : MulAction.IsPreprimitive J (Fin n)
     · letI := hp
       have hnat : MarkedC4.genRank J ≤ P * (Nat.log 2 n + 2) ^ 2 := by
-        simpa only [Nat.card_fin] using hP (G := J) (X := Fin n)
+        simpa only [Nat.card_fin] using! hP (G := J) (X := Fin n)
       have hnatA : MarkedC4.genRank J ≤ A * (Nat.log 2 n + 2) ^ 2 :=
         hnat.trans (Nat.mul_le_mul_right _ hPA)
       have hreal : (MarkedC4.genRank J : ℝ) ≤ localCharge A n := by
@@ -64,7 +65,7 @@ theorem exists_uniform_generator_budget (hCFSG : CFSG.CFSGClassification) :
       letI : MulAction.IsPretransitive block.Top block.Points := block.top_pretransitive
       have htop : (MarkedC4.genRank block.Top : ℝ) ≤ C * rate t :=
         rank_of_faithful_transitive_action C n hbelow block.Top block.Points ht
-          (by simpa only [Nat.card_fin] using block.degrees_lt.2)
+          (by simpa only [Nat.card_fin] using! block.degrees_lt.2)
       have hrate : 0 ≤ ActualWreathChiefUnitMinimumRate.rate t :=
         (by norm_num : (0 : ℝ) ≤ 1).trans (ActualWreathChiefUnitMinimumRate.one_le_rate t ht)
       have hsource : (MarkedC4.genRank J : ℝ) ≤
@@ -80,11 +81,11 @@ theorem exists_uniform_generator_budget (hCFSG : CFSG.CFSGClassification) :
             have hA : (1 : ℝ) ≤ A := by exact_mod_cast h1A
             exact le_mul_of_one_le_left (sq_nonneg _) hA
           exact hh.trans (add_le_add (mul_le_mul_of_nonneg_right hlocal hrate) le_rfl)
-      have hproduct : r * t = n := by simpa only [Nat.card_fin] using block.degree_product
+      have hproduct : r * t = n := by simpa only [Nat.card_fin] using! block.degree_product
       have hh := block_step (localCharge A r) K C (by dsimp only [localCharge]; positivity)
         hK (by dsimp only [C]; exact le_rfl) r t hr ht (hscaled r hr)
         (MarkedC4.genRank J : ℝ) (MarkedC4.genRank block.Top : ℝ) hsource htop
-      simpa only [hproduct] using hh
+      simpa only [hproduct] using! hh
 
 theorem exists_uniform_generating_finsets (hCFSG : CFSG.CFSGClassification) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ n : ℕ, 2 ≤ n →

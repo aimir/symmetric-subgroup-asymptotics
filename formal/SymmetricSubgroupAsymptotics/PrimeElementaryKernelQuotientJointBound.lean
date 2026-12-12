@@ -7,6 +7,9 @@ relative-head multiplier. The original ordinary rank-additivity premise
 supplies radical equality internally. The image top and every quotient
 map remain actual; no independent worst-case normal is substituted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics

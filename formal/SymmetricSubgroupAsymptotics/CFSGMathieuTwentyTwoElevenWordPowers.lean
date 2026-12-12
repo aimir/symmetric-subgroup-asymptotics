@@ -5,6 +5,7 @@ import Mathlib.Tactic.FinCases
 every original point. The old point-zero period theorem alone did not
 provide this identity. The conjugate word inherits the same period. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyTwoElevenWords

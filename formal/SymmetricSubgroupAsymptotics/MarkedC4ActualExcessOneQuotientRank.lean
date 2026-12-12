@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualGlobalMarkGeneratorRank
 DERIVED from an actual excessive quotient normal subgroup and the ordinary
 RDT5.3 assertion that only the original whole group is excessive. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualExcessOneQuotientRank

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierKernelNaturalizedReflection
-import SymmetricSubgroupAsymptotics.BinaryCarrierFusionNaturalPointChart
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierKernelNaturalizedReflection
+public import SymmetricSubgroupAsymptotics.BinaryCarrierFusionNaturalPointChart
+
+@[expose] public section
 
 /-!
 # Naturality under equality of bundled carrier slots
@@ -11,6 +15,7 @@ and packages their commuting quotient square.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

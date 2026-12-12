@@ -1,5 +1,6 @@
 import SymmetricSubgroupAsymptotics.TernaryLocalWreathProperRelativeHead
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TernaryLocalWreathSixFaithful
 local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩

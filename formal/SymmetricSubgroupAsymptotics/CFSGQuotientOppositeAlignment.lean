@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+
+@[expose] public section
 
 /-! Transitivity on actual opposite subgroup conjugates descends through
 a surjection injective on the positive subgroup. No automorphism of the
@@ -27,12 +31,12 @@ theorem opposite_alignment_map (f : G→*H) (hf : Function.Surjective f)
     rw [hdisj,Subgroup.mem_bot] at hfx
     have hUeq : f.comp U.subtype ⟨x,hx.1⟩=f.comp U.subtype 1 := by
       change f x=f 1
-      simpa only [map_one] using hfx
+      simpa only [map_one] using! hfx
     exact Subgroup.mem_bot.mpr (congrArg Subtype.val (hU hUeq))
   obtain ⟨b,hb,he⟩ := halign g hpre
   refine ⟨f b,⟨b,hb,rfl⟩,?_⟩
   have hh := congrArg (fun S : Subgroup G=>S.map f) he
-  dsimp only at hh
+  dsimp (config := { failIfUnchanged := false }) only at hh
   rwa [map_conjugate,map_conjugate] at hh
 
 end SymmetricSubgroupAsymptotics.CFSGQuotientOppositeAlignment

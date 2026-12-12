@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.LinearCentralizerSparseEvaluation
 columns in the actual automorphism centralizer chart. This needs no
 minimal polynomial or rational canonical form. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.LinearCentralizerTripleEvaluation
@@ -39,7 +40,7 @@ theorem card_le_of_basis_triple [Finite V] [Finite I]
     intro l
     change a.val (b l)=a'.val (b l)
     by_cases hli : l=i
-    · simpa only [hli] using hi
+    · simpa only [hli] using! hi
     by_cases hlj : l=j
     · subst l
       exact (hj a).trans ((congrArg e hi).trans (hj a').symm)
@@ -55,8 +56,8 @@ theorem card_le_of_basis_triple [Finite V] [Finite I]
     simp [Fintype.card_subtype_compl]
   have hJ : Nat.card J=Nat.card I-3 := by
     let a : J ≃ ↥(({i,j,k} : Finset I)ᶜ) := {
-      toFun := fun l => ⟨l.val,by simpa using l.property⟩
-      invFun := fun l => ⟨l.val,by simpa using l.property⟩
+      toFun := fun l => ⟨l.val,by simpa using! l.property⟩
+      invFun := fun l => ⟨l.val,by simpa using! l.property⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
     have ht : ({i,j,k} : Finset I).card=3 := by simp [hij,hik,hjk]
@@ -89,7 +90,7 @@ theorem card_le_of_independent_triple [Finite V]
     (by rw [hi,hj]) (by rw [hj,hk])
   letI : Fintype B := Fintype.ofFinite B
   have hd : Module.finrank K V=Nat.card B := by
-    simpa only [Nat.card_eq_fintype_card] using Module.finrank_eq_card_basis b
-  simpa only [hd] using hc
+    simpa only [Nat.card_eq_fintype_card] using! Module.finrank_eq_card_basis b
+  simpa only [hd] using! hc
 
 end SymmetricSubgroupAsymptotics.LinearCentralizerTripleEvaluation

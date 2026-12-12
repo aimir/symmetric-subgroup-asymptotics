@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateZeroFunctionalSupport
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNonnegativeHeightFlag
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateZeroFunctionalSupport
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNonnegativeHeightFlag
+
+@[expose] public section
 
 /-! A nonnegative integral root grading recognizes its zero-root subgroup
 by intersecting the actual positive group with the opposite weak flag.
@@ -7,6 +11,7 @@ The same recognition holds for every intermediate subgroup contained in
 that flag and containing the literal zero-root subgroup. No field-size,
 BN-pair, or fixed-point lifting hypothesis is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateFunctionalFlagIntersection
@@ -24,7 +29,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀ i, A i i = 2)
     [(rootPairing A hs hp).IsReduced] [(rootPairing A hs hp).IsIrreducible]
 local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "s₀" => coordinateIndexEquiv A hd hs hp ho
-private abbrev Mat (K : Type) := Matrix ((b₀).support ⊕ Roots A) ((b₀).support ⊕ Roots A) K
+abbrev Mat (K : Type) := Matrix ((b₀).support ⊕ Roots A) ((b₀).support ⊕ Roots A) K
 
 theorem positive_le_reverse_functional_flag (K : Type) [Field K]
     (f : (Fin r → ℤ) →ₗ[ℤ] ℤ) (hf : ∀ k : PositiveRoot A, 0 ≤ f k.val.val) :

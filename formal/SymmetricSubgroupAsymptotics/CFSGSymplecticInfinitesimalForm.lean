@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
-import Mathlib.LinearAlgebra.SymplecticGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
+public import Mathlib.LinearAlgebra.SymplecticGroup
+
+@[expose] public section
 
 /-! Every original simple type-C root matrix is infinitesimally
 symplectic for the same standard alternating-form matrix. -/

@@ -32,7 +32,7 @@ theorem exists_generating_finset_le_dimension_mul_width
       (by intro a b hab; exact finProdFinEquiv.symm.injective hab) hwidth (by
         intro a ha b hb hab hf hr
         exact hs ha hb hab ⟨hf,hr⟩)
-    simpa only [Fintype.card_fin] using h
+    simpa only [Fintype.card_fin] using! h
   exact representation_generating_finset_le_of_leading_width M.toRepresentation
     (subrepresentationCoordinates H rho T basis M)
     (subrepresentationCoordinates_injective H rho T basis hfactor M) (label a0 i0)

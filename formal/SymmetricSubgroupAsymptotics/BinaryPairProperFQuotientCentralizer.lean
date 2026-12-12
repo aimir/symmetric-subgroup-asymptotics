@@ -6,6 +6,9 @@ pair coordinates. Only an actual kernel layer and an actual selected top
 lift must lie in D; no zero-offset or split-extension assumption is used
 for this bound. The original normal N may have a nonzero top image. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 variable {X : Type} [Finite X] {w : ℕ} {U : Subgroup (Equiv.Perm X)}

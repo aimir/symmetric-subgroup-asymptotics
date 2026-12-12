@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.SubgroupActionIntersectionTransport
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateDisjoint
-import Mathlib.GroupTheory.Sylow
+module
+
+public import SymmetricSubgroupAsymptotics.SubgroupActionIntersectionTransport
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateDisjoint
+public import Mathlib.GroupTheory.Sylow
+
+@[expose] public section
 
 /-! Ordered Sylow pairs can be conjugated in the FULL ambient group.
 Disjoint restrictions to a normal subgroup are first upgraded using a
 proved standard-position criterion. The pair itself, not an automorphism
 of the normal subgroup, is transported. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Pointwise
@@ -29,7 +34,7 @@ theorem ambient_intersection_bot_of_normal_restrictions
   have hS : (S : Subgroup G).map (MulAut.conj a).toMonoidHom = (T : Subgroup G) := rfl
   have hN : (U : Subgroup G).comap N.subtype ⊓ (T : Subgroup G).comap N.subtype = ⊥ := by
     have hh := congrArg (fun P : Subgroup N => P.map (MulAut.conjNormal a).toMonoidHom) hRS
-    dsimp only at hh
+    dsimp -failIfUnchanged only at hh
     rw [Subgroup.map_inf _ _ (MulAut.conjNormal a).toMonoidHom
       (MulAut.conjNormal a).injective, Subgroup.map_bot] at hh
     rw [← normal_comap_conjugate N (R : Subgroup G) a,
@@ -64,7 +69,7 @@ theorem exists_conj_pair (P Q R S : Sylow p G)
   have hS : (S : Subgroup G).map (MulAut.conj a).toMonoidHom = (T : Subgroup G) := rfl
   have hPT : (P : Subgroup G) ⊓ (T : Subgroup G) = ⊥ := by
     have hh := congrArg (fun U : Subgroup G => U.map (MulAut.conj a).toMonoidHom) hRS
-    dsimp only at hh
+    dsimp -failIfUnchanged only at hh
     rw [Subgroup.map_inf _ _ (MulAut.conj a).toMonoidHom
       (MulAut.conj a).injective, Subgroup.map_bot, hR, hS] at hh
     exact hh

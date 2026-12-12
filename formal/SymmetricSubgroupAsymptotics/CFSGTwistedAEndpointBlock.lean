@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAEndpointFixedRoots
-import SymmetricSubgroupAsymptotics.CFSGTwistedAFirstBlock
-import SymmetricSubgroupAsymptotics.CFSGTwistedASLTwoDerivedWitness
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAEndpointFixedRoots
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAFirstBlock
+public import SymmetricSubgroupAsymptotics.CFSGTwistedASLTwoDerivedWitness
+
+@[expose] public section
 
 /-! Exact first-block coordinates of the literal endpoint natural roots.
 The tail factor contributes the identity block. Both the original unit

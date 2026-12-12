@@ -16,6 +16,9 @@ import SymmetricSubgroupAsymptotics.BinaryHeisenberg1FixedAxis14
 has the joint whole-quotient envelope. The fixed fifteen-state registry
 supplies exhaustive coverage with the original axis unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryHeisenbergFullJointAxisAlternatives
 open BinaryHeisenbergEightNaturalHeads BinaryHeisenbergCoordinateTemplate

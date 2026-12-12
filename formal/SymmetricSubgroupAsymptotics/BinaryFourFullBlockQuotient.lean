@@ -9,6 +9,7 @@ block-sum coordinates and the two Klein coordinates, both carrying the
 displayed ternary action. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

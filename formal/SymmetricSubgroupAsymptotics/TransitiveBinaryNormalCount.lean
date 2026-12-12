@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.TransitiveBinaryNormalHead
-import SymmetricSubgroupAsymptotics.PGroupNormalSubgroupCount
-import SymmetricSubgroupAsymptotics.BinaryPermutationOrder
+module
+
+public import SymmetricSubgroupAsymptotics.TransitiveBinaryNormalHead
+public import SymmetricSubgroupAsymptotics.PGroupNormalSubgroupCount
+public import SymmetricSubgroupAsymptotics.BinaryPermutationOrder
+
+@[expose] public section
 
 /-!
 # Counting original normals in a transitive binary action
@@ -12,6 +16,7 @@ head monotonicity nor an independently supplied head bound is used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

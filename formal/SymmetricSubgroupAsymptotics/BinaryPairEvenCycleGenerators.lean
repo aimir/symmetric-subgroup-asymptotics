@@ -6,6 +6,7 @@ pair flips by telescoping along the cycle. The six-point orbit certificate
 is shared, so an odd-offset original element gives uniform bound one. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 

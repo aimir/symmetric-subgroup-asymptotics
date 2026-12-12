@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSimpleIndexBounds
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSimpleIndexBounds
+
+@[expose] public section
 
 /-! The WHOLE original B family is removed from the exact remaining
 simple-index model predicate. Every other original model obligation is
 retained literally; no higher-level recognition input is substituted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction
 open PrimitiveSocleRawStructure

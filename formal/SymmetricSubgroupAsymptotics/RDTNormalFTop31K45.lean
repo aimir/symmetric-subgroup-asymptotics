@@ -10,6 +10,9 @@ Only zero/constant kernel denominators use selected proper normal images.
 All other axes use joint Qtop factors; large outside normals use the
 proved small-derived/abelianization bound. No split extension is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 open BinaryRegularEightNaturalRegistry (chart45)
@@ -78,9 +81,9 @@ theorem top31_kernel45_all_normal_unit
     have hp := normalF_unit_packet_of_actual_product_bound (⊤ : Subgroup (U ⧸ N)) 8 4
       (by simpa only [MarkedC4.RDTNormalFInterface.targetCommutator,
         MarkedC4.RDTNormalFInterface.targetCentralizer,Subgroup.coe_top,
-        Subgroup.centralizer_univ] using (Nat.mul_le_mul hderived hcenter).trans hprod)
+        Subgroup.centralizer_univ] using! (Nat.mul_le_mul hderived hcenter).trans hprod)
       (by simpa only [MarkedC4.RDTNormalFInterface.targetCentralizer,
-        Subgroup.coe_top,Subgroup.centralizer_univ] using hcenter.trans hzc)
+        Subgroup.coe_top,Subgroup.centralizer_univ] using! hcenter.trans hzc)
     exact ⟨⊤,inferInstance,hp.1,hp.2⟩
   by_cases hN : N ≤ F.top.ker
   · by_cases hzero : i = 0

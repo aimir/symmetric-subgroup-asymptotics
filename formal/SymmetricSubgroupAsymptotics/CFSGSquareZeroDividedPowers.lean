@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGSquareZeroAdjoint
-import SymmetricSubgroupAsymptotics.CFSGSerreLocalNilpotence
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.NormNum
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSquareZeroAdjoint
+public import SymmetricSubgroupAsymptotics.CFSGSerreLocalNilpotence
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! Divided adjoint powers of square-zero target roots have integral
 formulas. Consequently they preserve every actual subring containing the
 root, despite being initially defined by rational factorial denominators. -/
 set_option autoImplicit false
 namespace SymmetricSubgroupAsymptotics.CFSGSquareZeroDividedPowers
+attribute [local instance 100] LieRing.ofAssociativeRing
 variable {B : Type*} [Ring B] [Algebra ℚ B]
 
 def operator (e : B) (k : ℕ) : Module.End ℚ B :=

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLieForm
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckGramEntries
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNegative
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLieForm
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckGramEntries
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNegative
+
+@[expose] public section
 
 /-! The fourth root-conjugation coefficient vanishes on the SAME actual
 Geck Lie algebra, for both signs. It is not asserted on all matrices. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFourthCoefficient
 open CFSGIntegerMatrixPairing CFSGNormTwoRootPairing CFSGNormTwoGeckColumns
 open CFSGNormTwoGeckQuadratic CFSGNormTwoGeckNegative CFSGGeckOppositionAlgEquiv

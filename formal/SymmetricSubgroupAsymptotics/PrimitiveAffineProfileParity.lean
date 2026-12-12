@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineSolubleSource
-import Mathlib.GroupTheory.Sylow
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineSolubleSource
+public import Mathlib.GroupTheory.Sylow
+
+@[expose] public section
 
 /-!
 # Prime-power degree and nontrivial complements in affine profiles
@@ -11,6 +15,7 @@ contrary to its defining non-2 condition.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -64,7 +69,7 @@ theorem complement_nontrivial_of_proper_prime_divisor
   letI : Subsingleton (P.complement x) := hsub
   have hcomp : Nat.card (P.complement x) = 1 :=
     Nat.card_eq_one_iff_unique.mpr ⟨inferInstance, inferInstance⟩
-  have hV : Nat.card P.V = w := by simpa using P.card_eq x
+  have hV : Nat.card P.V = w := by simpa using! P.card_eq x
   have hL : Nat.card (preE7NonPairAction w U) = w := by
     calc
       Nat.card (preE7NonPairAction w U) =
@@ -75,7 +80,7 @@ theorem complement_nontrivial_of_proper_prime_divisor
   obtain ⟨K, hKcard⟩ :=
     Sylow.exists_subgroup_card_pow_prime (G := preE7NonPairAction w U)
       q (n := 1) (by rw [pow_one, hL]; exact hqdiv)
-  have hKcard' : Nat.card K = q := by simpa using hKcard
+  have hKcard' : Nat.card K = q := by simpa using! hKcard
   have hKne : K ≠ ⊥ := by
     intro hbot
     rw [hbot, Subgroup.card_bot] at hKcard'
@@ -106,7 +111,7 @@ theorem complement_nontrivial_of_binaryProfile
     (P : PrimitiveAffineProfile (preE7NonPairAction w U) (Fin w))
     (x : Fin w) (hp2 : P.p = 2) : Nontrivial (P.complement x) := by
   letI : Fact (Nat.Prime 2) := ⟨by norm_num⟩
-  have hVp : IsPGroup 2 P.V := by simpa [hp2] using P.V_pgroup
+  have hVp : IsPGroup 2 P.V := by simpa [hp2] using! P.V_pgroup
   obtain ⟨d, hd⟩ := IsPGroup.exists_card_eq hVp
   by_contra hnt
   have hsub : Subsingleton (P.complement x) :=
@@ -140,12 +145,12 @@ noncomputable def primitiveAffineEvenSoluble_rankTailOwnerSourceData
     (hprimitive : MulAction.IsPreprimitive
       (preE7NonPairAction w U) (Fin w))
     (P : PrimitiveAffineProfile (preE7NonPairAction w U) (Fin w))
-    (hsolvable : IsSolvable (P.complement ⟨0, by omega⟩)) :
+    (hsolvable : Group.IsSolvable (P.complement ⟨0, by omega⟩)) :
     PreE7RankTailOwnerSourceData w U := by
   let x : Fin w := ⟨0, by omega⟩
   letI : Nontrivial (P.complement x) :=
     complement_nontrivial_of_even_nonTwo P x hweven
-  letI : IsSolvable (P.complement x) := hsolvable
+  letI : Group.IsSolvable (P.complement x) := hsolvable
   let D : SolubleDerivedLength (P.complement x) :=
     Classical.choice (SolubleDerivedLength.nonempty _ inferInstance)
   exact PrimitiveAffineSolubleSource.toRankTailOwnerSource

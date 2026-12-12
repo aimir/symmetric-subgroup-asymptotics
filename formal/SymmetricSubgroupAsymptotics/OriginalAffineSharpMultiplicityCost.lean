@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.OriginalAffineBlockCharacteristicHead
-import SymmetricSubgroupAsymptotics.ActualWreathSharpUniformLocalOrderCost
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalAffineBlockCharacteristicHead
+public import SymmetricSubgroupAsymptotics.ActualWreathSharpUniformLocalOrderCost
+
+@[expose] public section
 
 /-! Original affine costs retaining the translation dimension and actual
 complement-quotient prime multiplicity separately, with the sharper
 sqrt(5/3) logarithmic coefficient. Valid at every characteristic and top
 degree. No permutation-generator premise or local classification is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalAffineSharpMultiplicityCost
 open OriginalAffineBlockCharacteristicHead
@@ -37,7 +42,7 @@ theorem genRank_le_half_cost (i : block.Points) :
         (ArithmeticFunction.cardFactors (Nat.card (block.Component ⧸ P.V)) : ℝ))*
           (Fintype.card block.Points : ℝ)/2+MarkedC4.genRank block.Top := by
   have hI : 2 ≤ Fintype.card block.Points := by
-    simpa only [Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have hhead := (headCharge J block P i).half
   simp only [headCharge_dimension] at hhead
   have htail := ActualWreathSharpUniformLocalOrderCost.genRank_le_half_local_cardFactors
@@ -56,7 +61,7 @@ theorem genRank_le_log_cost (i : block.Points) :
             Real.sqrt (Real.logb 2 (Fintype.card block.Points : ℝ))+
               MarkedC4.genRank block.Top := by
   have hI : 2 ≤ Fintype.card block.Points := by
-    simpa only [Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have hhead := ElementaryChargeSharpRealLogarithmic.logarithmic_real
     (headCharge J block P i) hI
   simp only [headCharge_dimension] at hhead

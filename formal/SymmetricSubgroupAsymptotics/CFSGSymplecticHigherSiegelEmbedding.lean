@@ -9,6 +9,7 @@ congruence normalizer inside the SAME elementary symplectic group.
 The full additive group injects into the original projective group in
 characteristic two. No parabolic recognition is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

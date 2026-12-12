@@ -6,6 +6,7 @@ the source dispatcher never reads. Structural proofs may supply the exact
 same B6 endpoint directly. Coverage remains a separate actual-class locator;
 no source row or coverage proof is supplied by this interface. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics

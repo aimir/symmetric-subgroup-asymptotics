@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CentralizingHomCount
-import SymmetricSubgroupAsymptotics.CentralizerCosetCode
+module
+
+public import SymmetricSubgroupAsymptotics.CentralizingHomCount
+public import SymmetricSubgroupAsymptotics.CentralizerCosetCode
+
+@[expose] public section
 
 /-! A fixed actual normal-kernel fibre of epimorphisms has the target-center
 slope. The short source tuple is fixed, but its image is only required to
@@ -8,6 +12,7 @@ The proof counts quotient-center maps on actual centralizer cosets and then
 counts their central differences on the original source group.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -76,7 +81,8 @@ theorem centralizerPreimage_maps_to_center (f : G →* Q)
     have hi := (Subgroup.mem_centralizer_iff.mp hc)
       ((QuotientGroup.mk' H) (x i)) (Set.mem_range_self i)
     have hi' := congrArg (QuotientGroup.lift H f hkill) hi
-    simpa only [map_mul,QuotientGroup.lift_mk] using hi'
+    simp only [map_mul,QuotientGroup.lift_mk] at hi'
+    exact hi'
   rw [← Subgroup.centralizer_closure,hgen,Subgroup.coe_top,
     Subgroup.centralizer_univ] at he
   exact he

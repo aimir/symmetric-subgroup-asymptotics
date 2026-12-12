@@ -78,7 +78,7 @@ theorem semisimplePolynomialConstant_le_orderLog_of_autSquare
           Real.logb 2 (Nat.card (C.factor i)))) ≤
       ∏ i : C.ι, (2 : ℝ) ^
         (3 * Real.logb 2 (Nat.card (C.factor i))) :=
-      Finset.prod_le_prod
+      Finset.prod_le_prod₀
         (fun i _ => add_nonneg zero_le_one (div_nonneg (by positivity)
           (C.logb_card_pos i).le))
         (fun i _ => hfactor i)

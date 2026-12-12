@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPreimageRelativeStructure
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeRootOrders
-import SymmetricSubgroupAsymptotics.CFSGOddGeneratedDoubleIndex
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDCharTwoQuantitative
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPreimageRelativeStructure
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeRootOrders
+public import SymmetricSubgroupAsymptotics.CFSGOddGeneratedDoubleIndex
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDCharTwoQuantitative
+
+@[expose] public section
 
 /-! The original Fixed action's natural preimage has commutator inside
 the literal relative-root subgroup. Odd characteristic keeps both
 index-two layers; characteristic two uses the actual trivial centre. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDPreimageCommutator

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGGeckIntegralMatrices
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNormalizedEntries
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGeckIntegralMatrices
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNormalizedEntries
+
+@[expose] public section
 
 /-! The same normalized zero-or-one root-step entries hold integrally.
 Rational casting recovers these integer equalities before any field

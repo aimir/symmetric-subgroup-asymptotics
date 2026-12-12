@@ -8,6 +8,7 @@ import SymmetricSubgroupAsymptotics.FiniteNormalRegistrySocleOfQuotientBounds
 original normal subgroups of Row182Top. The only literature arguments are
 the existing primitive socle and bounded catalogue published inputs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Row182OriginalBlockKernel
 open Non2UnipotentPrefixFiniteMenu

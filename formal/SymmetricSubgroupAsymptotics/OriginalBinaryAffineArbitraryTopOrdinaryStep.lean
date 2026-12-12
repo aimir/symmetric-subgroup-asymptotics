@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineTinyBinaryHigherStep
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineTinyBinaryLowerStep
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineTinyTernaryLowerStep
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineTinyOddZeroPureStep
-import SymmetricSubgroupAsymptotics.TinyComplementPrimaryExhaustion
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineTinyBinaryHigherStep
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineTinyBinaryLowerStep
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineTinyTernaryLowerStep
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineTinyOddZeroPureStep
+public import SymmetricSubgroupAsymptotics.TinyComplementPrimaryExhaustion
+
+@[expose] public section
 
 /-! Exhaustion of the literal binary affine block component on an
 arbitrary actual top action. Every branch retains the original group,
@@ -10,6 +14,7 @@ point degree and same chief-order coefficients. The only generation
 input is the genuine strictly-smaller top's coarse ceiling. No global
 Tracey/MN conclusion, solvability or simple two-generation is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineArbitraryTopOrdinaryStep
 open OriginalAffineBlockCharacteristicHead BinaryGeneralLinearMatchingPrimeMultiplicity
@@ -52,10 +57,10 @@ private theorem small_odd_zero (hp : P.p = 2)
     by_contra hh
     have hk1 : k = 1 := by omega
     apply hpure
-    simpa only [hk1,mul_one] using hk
+    simpa only [hk1,mul_one] using! hk
   have hnonpure : 2*M ≤ t := by
     rw [hk]
-    simpa only [Nat.mul_comm 2 M] using Nat.mul_le_mul_left M hk2
+    simpa only [Nat.mul_comm 2 M] using! Nat.mul_le_mul_left M hk2
   exact OriginalBinaryAffineTinyOddZeroNonpureStep.genRank_le_ceiling_of_nonpure_odd
     J block P hp hd1 hd3 i q hq hq2 hM5 hM9 hregime hnonpure hother htop
 
@@ -96,7 +101,7 @@ theorem genRank_le_ceiling (hp : P.p = 2) (i : block.Points)
     have hfac3 : 1 ≤ t.factorization 3 :=
       (Nat.prime_three.dvd_iff_one_le_factorization ht0).mp hdiv3
     have hthreePrimary : 3 ≤ 3^t.factorization 3 := by
-      simpa only [pow_one] using Nat.pow_le_pow_right (by decide : 0 < 3) hfac3
+      simpa only [pow_one] using! Nat.pow_le_pow_right (by decide : 0 < 3) hfac3
     have hM3 : 3 ≤ 2^a := hthreePrimary.trans (hmax 3 hmem3)
     have ha2 : 2 ≤ a := by
       by_contra hh

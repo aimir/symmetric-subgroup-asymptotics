@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalDiagramScalars
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalDiagramScalars
+
+@[expose] public section
 
 /-! The exact signed anti-diagonal form in the original natural diagram.
 Its transpose and inverse differ from itself by the INTEGER parity sign,

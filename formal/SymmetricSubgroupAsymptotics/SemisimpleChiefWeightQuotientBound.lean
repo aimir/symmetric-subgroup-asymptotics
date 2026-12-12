@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.ChiefTernaryOrderBound
 in the literal quotient by a specified semisimple normal subgroup. All
 original projected intervals are retained, including repeated endpoints. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLatticeWord
-import SymmetricSubgroupAsymptotics.CFSGCartanColumnTransport
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldWeylCartan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLatticeWord
+public import SymmetricSubgroupAsymptotics.CFSGCartanColumnTransport
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldWeylCartan
+
+@[expose] public section
 
 /-! A root-lattice-trivial original Weyl word fixes every original Cartan
 column. The proof transports the checked integral bipartite sign change;

@@ -15,6 +15,7 @@ capacity estimate or a finite action catalogue.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -50,7 +51,7 @@ theorem complement_nontrivial_of_proper_prime_card_divisor
   obtain ⟨K, hKcard⟩ :=
     Sylow.exists_subgroup_card_pow_prime (G := L) q (n := 1)
       (by rw [pow_one, hL]; exact hqdiv)
-  have hKcard' : Nat.card K = q := by simpa using hKcard
+  have hKcard' : Nat.card K = q := by simpa using! hKcard
   have hKne : K ≠ ⊥ := by
     intro hbot
     rw [hbot, Subgroup.card_bot] at hKcard'

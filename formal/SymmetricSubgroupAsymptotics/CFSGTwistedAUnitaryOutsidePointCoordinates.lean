@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleImage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleImage
+
+@[expose] public section
 
 /-! Each literal singular point outside the half-sum has a unique vector
 with middle coordinate one. This fixes the projective scaling without
 assuming a linear action on the ambient five-space. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

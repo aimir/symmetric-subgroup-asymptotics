@@ -1,14 +1,19 @@
-import Mathlib.GroupTheory.FixedPointFree
-import Mathlib.GroupTheory.PGroup
-import Mathlib.Algebra.Group.Subgroup.Map
-import Mathlib.GroupTheory.GroupAction.ConjAct
-import Mathlib.Tactic.Group
+module
+
+public import Mathlib.GroupTheory.FixedPointFree
+public import Mathlib.GroupTheory.PGroup
+public import Mathlib.Algebra.Group.Subgroup.Map
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! An involution cannot act fixed-point-freely on a nontrivial finite
 2-group. Consequently disjoint positive conjugates in an actual fixed
 subgroup remain disjoint before taking fixed points, provided the full
 positive subgroup is a 2-group preserved by the involution. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGInvolutiveTwoGroupFixedIntersection

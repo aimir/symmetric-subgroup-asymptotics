@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourNormCertificateRootOperators
-import Mathlib.Algebra.CharP.Two
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourNormCertificateRootOperators
+public import Mathlib.Algebra.CharP.Two
+
+@[expose] public section
 
 /-! Selected sparse binary coefficients of the eight actual signed simple roots.
 No root word or period statement is asserted here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGFFourNormCertificateSparseRootOperators
 open CFSGFFourNormCertificateRootOperators

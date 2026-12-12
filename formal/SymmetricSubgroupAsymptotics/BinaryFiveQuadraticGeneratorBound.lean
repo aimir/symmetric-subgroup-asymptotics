@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryFiveQuadraticRaisingWords
 Concrete applications supply each step by an operator in their original
 group algebra; no additional classification or capacity input is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -31,7 +34,7 @@ theorem binary_generating_finset_le_seven_of_five_quadratic_steps
     (BinaryFiveQuadraticRaisingWords.step j)
     (fun v label => FiniteRowLeadingWeight.HasLeading (C v) (index label))
     hstep (path (index.symm a) (index.symm b)) (index.symm a) (index.symm b)
-    (path_valid j _ _ hr) v (by simpa only [Equiv.apply_symm_apply] using hv)
-  exact ⟨r, by simpa only [Equiv.apply_symm_apply] using hraise⟩
+    (path_valid j _ _ hr) v (by simpa only [Equiv.apply_symm_apply] using! hv)
+  exact ⟨r, by simpa only [Equiv.apply_symm_apply] using! hraise⟩
 
 end SymmetricSubgroupAsymptotics

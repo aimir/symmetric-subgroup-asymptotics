@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiTorusElements
-import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentLaw
-import SymmetricSubgroupAsymptotics.CFSGSuzukiFieldParameterMaps
-import Mathlib.Tactic.FieldSimp
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiTorusElements
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentLaw
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiFieldParameterMaps
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-! A normalized parameter chart for the original Suzuki diagonal torus,
 and its exact action on original unipotent parameters. Every normalized

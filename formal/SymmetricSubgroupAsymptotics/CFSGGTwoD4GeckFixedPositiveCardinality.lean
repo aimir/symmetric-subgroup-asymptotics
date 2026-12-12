@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckFixedCoordinateCardinality
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveCardinality
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootGeneratedPGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckFixedCoordinateCardinality
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveCardinality
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootGeneratedPGroup
+
+@[expose] public section
 
 /-! The genuine identity-field-twist fixed D4 positive group has q^6
 members. The five actual height kernels contribute q^2,q,q,q,q.
 No exceptional group-order formula is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -93,7 +98,7 @@ theorem fixedPositive_card (K : Type) [Field K] [Finite K] :
     (Nat.card_congr (MulEquiv.subgroupCongr
       (fixedTail_one_eq K (RingEquiv.refl K))).toEquiv).symm
   have h6 : a 6 = 1 := by
-    simpa only [Subgroup.card_bot] using Nat.card_congr (MulEquiv.subgroupCongr
+    simpa only [Subgroup.card_bot] using! Nat.card_congr (MulEquiv.subgroupCongr
       (fixedTail_six_eq_bot K (RingEquiv.refl K))).toEquiv
   have hc1 : c 1 = (Nat.card K)^2 := coordinates_card_one K
   have hc2 : c 2 = (Nat.card K) := coordinates_card_two K

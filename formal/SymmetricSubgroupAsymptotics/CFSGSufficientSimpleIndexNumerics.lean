@@ -1,20 +1,25 @@
-import SymmetricSubgroupAsymptotics.PrimitiveOuterOrderNumerics
-import SymmetricSubgroupAsymptotics.CFSGCoarsePrimitiveNumerics
-import SymmetricSubgroupAsymptotics.GrowingComparatorPadding
-import Mathlib.Data.Nat.Factorization.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveOuterOrderNumerics
+public import SymmetricSubgroupAsymptotics.CFSGCoarsePrimitiveNumerics
+public import SymmetricSubgroupAsymptotics.GrowingComparatorPadding
+public import Mathlib.Data.Nat.Factorization.Basic
+
+@[expose] public section
 
 /-! Exact sufficient primitive numerics with coefficient six. The original
 compression margins, ternary weights and relative-head targets are unchanged.
 Only the large-degree cutoff moves to64. No simple-group assertion is an
 assumption of this file. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSufficientSimpleIndexNumerics
 
 theorem twoPow_le_sixthPower {ell q : ℕ} (hell : 0 < ell)
     (hq : (q : ℝ) ≤ 6 * Real.logb 2 ell) : 2 ^ q ≤ ell ^ 6 := by
   have hq' : (q : ℝ) ≤ Real.logb 2 ((ell : ℝ) ^ 6) := by
-    simpa only [Real.logb_pow] using hq
+    simpa only [Real.logb_pow] using! hq
   have hp := (Real.le_logb_iff_rpow_le (by norm_num : (1 : ℝ) < 2)
     (pow_pos (by exact_mod_cast hell) 6)).mp hq'
   rw [Real.rpow_natCast] at hp

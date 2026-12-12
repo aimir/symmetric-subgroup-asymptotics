@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.ActualWreathCharacteristicChiefProfile
-import SymmetricSubgroupAsymptotics.FiniteGroupPrimeMultiplicityGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathCharacteristicChiefProfile
+public import SymmetricSubgroupAsymptotics.FiniteGroupPrimeMultiplicityGenerators
+
+@[expose] public section
 
 /-! A joint defining-prime/total-prime budget along the SAME actual
 ordinary chief trace. A nonabelian layer is paid by the ordinary rank of
@@ -7,6 +11,7 @@ its actual selected internal simple factor, detected injectively in one
 original coordinate. No simple two-generation, solvability, CFSG, or
 published permutation-generator input is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ActualWreathChiefPrimeMultiplicityBudget
 open PermutationalWreathProduct ActualWreathCharacteristicChiefProfile
@@ -60,7 +65,7 @@ theorem elementary_capacity_le_binaryOrderCost {t : ℕ} (c : ElementaryCharge t
     norm_num only [Nat.cast_ofNat] at hh
     rw [htR,mul_div_cancel_right₀ _ hpow] at hh
     have hc : c.capacity ≤ c.dimension := by exact_mod_cast hh
-    simpa only [binaryOrderCost,hv,zero_mul,zero_add,hOmega] using hc
+    simpa only [binaryOrderCost,hv,zero_mul,zero_add,hOmega] using! hc
 
 section Factor
 variable {A D D' Q I : Type} [Group A] [Group D] [Finite D]
@@ -98,7 +103,7 @@ theorem cost_le_binaryOrderCost {i : I} {S : ActualWreathCompressionState Q I} {
   | vanishing S D' phi hphi hmin hz n next ih =>
       exact ih.trans (binaryOrderCost_mono_of_dvd
         (Nat.card_pos (α := D')).ne' (Nat.card_pos (α := S.D)).ne'
-        (Subgroup.card_dvd_of_surjective phi hphi) e)
+        (Subgroup.card_dvd_of_surjective (f := phi) hphi) e)
   | elementary S D' phi hphi hmin C n next ih =>
       have hc := elementary_capacity_le_binaryOrderCost (actualCharge S phi C i hI) e ht
       change ActualWreathElementaryOrdinaryStep.layerCapacity S phi C i ≤

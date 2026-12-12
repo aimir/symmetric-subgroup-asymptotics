@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CyclicQuotientSocles
-import SymmetricSubgroupAsymptotics.CoprimeCyclicQuotientSocles
+module
+
+public import SymmetricSubgroupAsymptotics.CyclicQuotientSocles
+public import SymmetricSubgroupAsymptotics.CoprimeCyclicQuotientSocles
+
+@[expose] public section
 
 /-! One normal generator from a cyclic image and one cyclic exceptional
 axis. Every normal outside that axis contains the actual kernel. Adjust
@@ -7,6 +11,7 @@ a lift by a kernel element when necessary to force its normal closure
 outside the axis. This keeps the original projection and kernel literal. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -42,7 +47,7 @@ theorem normal_generating_singletons_of_cyclic_image_axis
       · rw [map_mul,MonoidHom.mem_ker.mp hvker,mul_one,hzimage]
       · intro h
         apply hvC
-        simpa only [inv_mul_cancel_left] using C.mul_mem (C.inv_mem hzC) h
+        simpa only [inv_mul_cancel_left] using! C.mul_mem (C.inv_mem hzC) h
     · exact ⟨z,hz,hzimage,hzC⟩
   obtain ⟨w,_hwN,hwimage,hwC⟩ := hlift
   let x : Fin 1 → G := fun _ => w

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryDuplicatePairProfile
-import SymmetricSubgroupAsymptotics.PermutationPairOrbitCharacters
-import SymmetricSubgroupAsymptotics.BinaryFourPairSelectedModel
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryDuplicatePairProfile
+public import SymmetricSubgroupAsymptotics.PermutationPairOrbitCharacters
+public import SymmetricSubgroupAsymptotics.BinaryFourPairSelectedModel
+
+@[expose] public section
 
 /-!
 # Actual independent pair-orbit frames and original coordinates
@@ -13,6 +17,7 @@ coordinate selections used by the reversible E8 construction.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourShortPairedWeylMenu
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterParabolicFlag
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourShortPairedWeylMenu
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterParabolicFlag
+
+@[expose] public section
 
 /-! A bounded weak-flag test for the sixteen retained word actions.
 The outer parabolic admits only the identity and outer reflection
 among these actions. No source-word equality is inferred here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOuterParabolicWordMenu

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoRootUnits
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryGroup
-import Mathlib.Tactic.Module
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoRootUnits
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryGroup
+public import Mathlib.Tactic.Module
+
+@[expose] public section
 
 /-! The actual quadratic short-root unit is the product of the three
 outer D4 root units. Its cross term is retained over every commutative

@@ -7,6 +7,7 @@ history. Original excess-two degree-eight factors take first priority;
 then original excess two; then original excess one. Abelian CURRENT
 quotients receive priority zero and belong to the single abelian block. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualExcessHistorySelection
@@ -18,7 +19,8 @@ variable {t : ℕ} (degree : Fin t → ℕ)
   (J : Subgroup ((∀ i,G i) × M))
   (hfull : ∀ i,Function.Surjective (ActualPeelNormalChains.coordinate (fun j => ↥(G j)) J i))
 
-instance stageNormal (S : Finset (Fin t)) (i : Fin t) :
+include hfull in
+theorem stageNormal (S : Finset (Fin t)) (i : Fin t) :
     (ActualPeelNormalChains.factor (fun j => ↥(G j)) J S i).Normal := ActualPeelNormalChains.factor_normal (fun j => ↥(G j)) J hfull S i
 def Quotient (degree : Fin t → ℕ)
     (G : ∀ i,Subgroup (Equiv.Perm (Fin (degree i))))

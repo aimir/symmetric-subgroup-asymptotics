@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualOriginalWordHistoryEndpoint
 /-! The actual marked bounded-word endpoint, with the single Hall factor
 and a proved negligible physical error. No decomposition input is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualBoundedWordMarkedBound

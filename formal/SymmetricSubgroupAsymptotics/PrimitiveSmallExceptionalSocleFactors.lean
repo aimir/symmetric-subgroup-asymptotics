@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.BurnsideTwoPrimeSolvability
 one nonabelian simple factor. The proof uses actual degree forms, Burnside,
 and the elementary lower bound5 on a proper simple-group index. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics
@@ -17,10 +18,10 @@ private theorem selected_divisor_receipt :
 theorem isSolvable_of_card_dvd_small_head_degree
     {G : Type} [Group G] [Finite G] (r : ℕ)
     (hr : r=6 ∨ r=9 ∨ r=10 ∨ r=11 ∨ r=12 ∨ r=13 ∨ r=18 ∨ r=27)
-    (hdvd : Nat.card G∣r) : IsSolvable G := by
+    (hdvd : Nat.card G∣r) : Group.IsSolvable G := by
   have hr0 : r≠0 := by omega
   have hm := selected_divisor_receipt r (by simpa only [Finset.mem_insert,
-    Finset.mem_singleton] using hr) (Nat.mem_divisors.mpr ⟨hdvd,hr0⟩)
+    Finset.mem_singleton] using! hr) (Nat.mem_divisors.mpr ⟨hdvd,hr0⟩)
   simp only [Finset.mem_insert,Finset.mem_singleton] at hm
   rcases hm with h|h|h|h|h|h|h|h|h|h|h|h|h
   · exact burnsideTwoPrimeSolvability.solvable G 2 3 0 0 (by decide) (by decide) (by norm_num [h])
@@ -59,10 +60,10 @@ private theorem selected_power_exponent_one {r a k : ℕ}
       have h36 : 36≤r := calc
         36=6^2 := by decide
         _ ≤ a^2 := Nat.pow_le_pow_left h6' 2
-        _ = r := by simpa only [h] using hpower.symm
+        _ = r := by simpa only [h] using! hpower.symm
       omega
     have ha5 : a=5 := by omega
-    have hr25 : r=25 := by simpa only [ha5,h] using hpower
+    have hr25 : r=25 := by simpa only [ha5,h] using! hpower
     omega
 
 namespace PrimitiveSocleRawStructure

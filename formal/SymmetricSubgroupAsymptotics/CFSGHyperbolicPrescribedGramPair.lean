@@ -1,8 +1,14 @@
-import Mathlib.Data.Matrix.Mul
+module
+
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Algebra.Field.Defs
+
+@[expose] public section
 
 /-! Two literal hyperbolic coordinates realize arbitrary two quadratic
 values and their polar cross value, over every field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHyperbolicPrescribedGramPair
 variable {K I : Type*} [Field K] [Fintype I] [DecidableEq I]

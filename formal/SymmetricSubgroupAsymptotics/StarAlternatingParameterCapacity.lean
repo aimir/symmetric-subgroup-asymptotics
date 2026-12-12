@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.StarAlternatingHead
+module
+
+public import SymmetricSubgroupAsymptotics.StarAlternatingHead
+
+@[expose] public section
 
 /-! A nonzero actual subspace of star parameters has its common radical
 in the horizontal space. That radical is the ordinary dual coannihilator
@@ -6,6 +10,7 @@ of the same parameter subspace. This gives a dimension budget for every
 annihilated subspace without enumerating parameter tuples or assuming
 that a selected parameter family surjects onto a larger dual space. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

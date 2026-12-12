@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveCentre
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveCentre
+
+@[expose] public section
 
 /-! Decode the unique nonidentity positive centre element in the ORIGINAL
 fixed group. The central code has only its bit7, which is the square of
 one whole middle block. No equality is reflected from norm matrices. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveCentralWord
@@ -14,6 +19,9 @@ open CFSGReeFFourFixedModelEquivalence CFSGReeFFourFieldParameters
 open CFSGReeFFourMiddleDerivedFiveWord CFSGReeFFourInversionPeelingWords
 open CFSGReeFFourDerivedAmbientHom CFSGOpposedPeelingOrderedParameters
 open CFSGOpposedSubgroupPeelingChain
+
+local instance fixedMonoid : Monoid (originalModelFixed 0) :=
+  (inferInstance : Group (originalModelFixed 0)).toDivInvMonoid.toMonoid
 
 private theorem ordered_eight_single_four {G : Type*} [Group G]
     (w : ℕ → G) (x : G) :
@@ -46,7 +54,10 @@ theorem central_code_word_value (b : Fin 12 → Bool) (hb : CentralCode b) :
       h0,h1,h2,h3,h4,h5,h6,h8,h9,h10,h11]
   have he := ordered_letters_value 0 (exponentFunction b) 8
   rw [hp,ordered_eight_single_four] at he
-  cases h7 : b 7 <;> simpa [h7,centralWord] using he
+  cases h7 : b 7 <;>
+    simpa only [h7, Bool.toNat_false, Bool.toNat_true, Bool.false_eq_true, if_false, if_true,
+      Nat.mul_zero, Nat.mul_one, pow_zero, mul_one, inv_mul_cancel,
+      Subgroup.coe_one, centralWord] using! he
 
 theorem center_nonidentity_eq (z : Subgroup.center (derivedPositive 0))
     (hz : z.val.val.val≠1) : z.val.val.val=centralWord := by
@@ -56,9 +67,9 @@ theorem center_nonidentity_eq (z : Subgroup.center (derivedPositive 0))
   have hv := hb.symm.trans (central_code_word_value b hc)
   by_cases h7 : b 7=true
   · apply Subtype.ext
-    simpa only [h7,if_true] using hv
+    simpa only [h7,if_true] using! hv
   · have hfalse : b 7=false := Bool.eq_false_of_not_eq_true h7
-    have hu : u.val=1 := Subtype.ext (by simpa only [hfalse,if_false] using hv)
+    have hu : u.val=1 := Subtype.ext (by simpa only [hfalse,if_false] using! hv)
     exact False.elim (hz hu)
 
 end SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveCentralWord

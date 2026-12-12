@@ -9,6 +9,7 @@ import SymmetricSubgroupAsymptotics.S8AboveEightBinarySeedCanonicalCoverage
 The other two are retained normalizer images, with charts composed on the
 original eight points. No abstract-order correspondence is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed5CanonicalCoverage

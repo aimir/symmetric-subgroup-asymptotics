@@ -1,16 +1,21 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorSylowOrderOrdinaryTail
-import SymmetricSubgroupAsymptotics.PGroupCardPowerDivisibility
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6OriginalGoodSylow
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalFiniteBruhatCover
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6HeisenbergIndex
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6CompleteOuterBudget
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorSylowOrderOrdinaryTail
+public import SymmetricSubgroupAsymptotics.PGroupCardPowerDivisibility
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6OriginalGoodSylow
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalFiniteBruhatCover
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6HeisenbergIndex
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6CompleteOuterBudget
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+
+@[expose] public section
 
 /-! The whole original twisted E6 family in the one-factor ordinary
 generator bound. The same original positive Sylow has cardinal at most
 q^48, while the actual Heisenberg subgroup forces proper index at least
 p*q^10 and hence at least 2048. No separate degree threshold is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleTwistedE6OneFactorOrdinaryGenerators
 open PrimitiveSocleRawStructure CFSGTwistedE6GeckOriginalProjection
@@ -43,7 +48,7 @@ theorem genRank_le_ceiling (hk : D.factorCount = 1) (q : CFSG.PrimePower)
     apply PGroupCardPowerDivisibility.card_dvd_prime_pow_of_le P.isPGroup'
     have hc := CFSGTwistedE6GeckOriginalFiniteBruhatCover.originalPositiveSylow_card_le q
     change Nat.card P ≤ (q.prime ^ q.exponent) ^ 48 at hc
-    simpa only [pow_mul] using hc
+    simpa only [pow_mul] using! hc
   have houter : SufficientOuterOrderBudget ell (Nat.card (Outer D.Simple)) := by
     rw [CFSGReduction.outer_card_congr e]
     exact CFSGTwistedE6CompleteOuterBudget.typeTwistedE6_sufficient_outer_budget q ell hellM

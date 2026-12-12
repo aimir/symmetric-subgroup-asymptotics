@@ -11,6 +11,7 @@ five-dimensional translation module satisfy a uniform class bound.
 The proper-kernel branch retains the actual projected complement;
 the full-kernel branch uses its literal semidirect equivalence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryFiveElementSemidirectClassBound
@@ -21,14 +22,14 @@ variable {N H : Type*} [CommGroup N] [Group H]
 theorem proper_subgroup_card_le_sixteen [Finite N] (hN : Nat.card N=32)
     (K : Subgroup N) (hK : K ≠ ⊤) : Nat.card K ≤ 16 := by
   have hd : Nat.card K ∣ (2 : ℕ)^5 := by
-    simpa only [hN, show (2 : ℕ)^5=32 by decide] using K.card_subgroup_dvd_card
+    simpa only [hN, show (2 : ℕ)^5=32 by decide] using! K.card_subgroup_dvd_card
   obtain ⟨i, hi, he⟩ := (Nat.dvd_prime_pow Nat.prime_two).mp hd
   have hi4 : i ≤ 4 := by
     by_contra hn
     have hi5 : i=5 := by omega
     apply hK
     apply K.eq_top_of_card_eq
-    simpa only [he, hi5, show (2 : ℕ)^5=32 by decide] using hN.symm
+    simpa only [he, hi5, show (2 : ℕ)^5=32 by decide] using! hN.symm
   calc
     Nat.card K = 2^i := he
     _ ≤ 2^4 := Nat.pow_le_pow_right (by decide) hi4

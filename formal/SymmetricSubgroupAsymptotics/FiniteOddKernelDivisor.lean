@@ -6,6 +6,7 @@ import Mathlib.Data.Fintype.Units
 /-! An odd element makes a sign-valued homomorphism onto. Its kernel
 therefore pays exactly a factor two in finite cardinal divisibility. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteOddKernelDivisor
 
@@ -20,7 +21,7 @@ theorem kernel_card_mul_two {A : Type*} [Group A] [Finite A]
   have hh : Nat.card sign.ker * Nat.card sign.range = Nat.card A := by
     rw [←Subgroup.index_ker,sign.ker.card_mul_index]
   rw [MonoidHom.range_eq_top.mpr hsurj,Subgroup.card_top] at hh
-  simpa only [Nat.card_eq_fintype_card,Fintype.card_units_int] using hh
+  simpa only [Nat.card_eq_fintype_card,Fintype.card_units_int] using! hh
 
 theorem card_dvd_of_injective_to_odd_kernel
     {A B : Type*} [Group A] [Finite A] [Group B] [Finite B]
@@ -31,7 +32,7 @@ theorem card_dvd_of_injective_to_odd_kernel
     have hh := kernel_card_mul_two sign s hs
     have hd : 2 * Nat.card sign.ker ∣ 2*C := by
       rw [←hh] at hA
-      simpa only [Nat.mul_comm] using hA
+      simpa only [Nat.mul_comm] using! hA
     exact (Nat.mul_dvd_mul_iff_left (by decide : 0 < 2)).mp hd
   exact (Subgroup.card_dvd_of_injective f hf).trans hk
 

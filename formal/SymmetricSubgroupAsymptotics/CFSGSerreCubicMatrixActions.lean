@@ -1,21 +1,27 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreCubicImageDegreeThree
-import SymmetricSubgroupAsymptotics.CFSGSerreSquareZeroMatrixActions
-import SymmetricSubgroupAsymptotics.CFSGSquareZeroConjugation
-import SymmetricSubgroupAsymptotics.CFSGSerreImageRepresentation
-import SymmetricSubgroupAsymptotics.CFSGSerreModelRootGeneration
-import SymmetricSubgroupAsymptotics.CFSGInvariantSubmoduleAction
-import SymmetricSubgroupAsymptotics.CFSGAlgebraConjugationAction
-import SymmetricSubgroupAsymptotics.CFSGGeneratedActionRange
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreCubicImageDegreeThree
+public import SymmetricSubgroupAsymptotics.CFSGSerreSquareZeroMatrixActions
+public import SymmetricSubgroupAsymptotics.CFSGSquareZeroConjugation
+public import SymmetricSubgroupAsymptotics.CFSGSerreImageRepresentation
+public import SymmetricSubgroupAsymptotics.CFSGSerreModelRootGeneration
+public import SymmetricSubgroupAsymptotics.CFSGInvariantSubmoduleAction
+public import SymmetricSubgroupAsymptotics.CFSGAlgebraConjugationAction
+public import SymmetricSubgroupAsymptotics.CFSGGeneratedActionRange
+
+@[expose] public section
 
 /-! Cubic root units act on the SAME original integral matrix image.
 The higher coefficients vanish only by a proved rational adjoint-four
 condition transported integrally. This constructs image actions and
 actual equality of generated action ranges, without source faithfulness. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped TensorProduct BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGSerreCubicMatrix
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 open CFSG.Models.Chevalley CFSGSerreLocalNilpotence CFSGSerreModelRootGeneration
 open CFSGInvariantQuotientAction CFSGInvariantSubmoduleAction
 variable {n : ℕ} {A : Matrix (Fin n) (Fin n) ℤ}
@@ -94,7 +100,7 @@ theorem elementaryGroup_le_imageStabilizer :
         ((U neg i t)⁻¹) y∈(baseChange D K).range := by
       rw [root_inv D K U hU hUi]
       exact root_preserves_image D K U hU hUi hfour neg i (-t) y hy
-    simpa only [map_inv] using hh
+    simpa only [map_inv] using! hh
 
 def elementaryToImageStabilizer : elementaryGroup K U→*stabilizer (baseChange D K).range where
   toFun u := ⟨CFSGAlgebraConjugationAction.action K (Matrix I I K) u.val,

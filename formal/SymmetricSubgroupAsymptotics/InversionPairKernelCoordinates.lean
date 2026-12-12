@@ -5,6 +5,7 @@ faithful binary coordinates. Its elements act globally as identity or
 inversion, so conjugation by the original faithful automorphism group
 fixes every kernel element. No scalar-recognition assumption is added. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.InversionPairKernelCoordinates

@@ -6,6 +6,7 @@ resulting scalar-word capacity concerns the SAME central intersection,
 vector image and join as the original normal-layer index identity.
 No larger-field linearity of the subgroup is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PuncturedAnnihilatorScalarWordIndex

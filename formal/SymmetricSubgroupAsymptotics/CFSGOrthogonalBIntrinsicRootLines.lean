@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootLineRecognition
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIntrinsicLongRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootLineRecognition
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIntrinsicLongRoots
+
+@[expose] public section
 
 /-! Every abstract automorphism of the SAME odd-B group preserves the
 family of literal conjugate highest-root subgroups. The line is recovered
 from any nonidentity root element by prime-power double-centralizer tests. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBIntrinsicLongRoots
@@ -29,7 +34,7 @@ theorem mem_conjugateRootLine_iff (p : ℕ) [Fact p.Prime] [CharP K p]
     refine ⟨e.symm y, ?_, e.apply_symm_apply y⟩
     apply (mem_highestRootLine_iff_doubleCentralizer p h2 s a ha (e.symm y)).mpr
     apply (doubleCentralizer_map_iff p e (highestRoot s a) (e.symm y)).mp
-    simpa only [e.apply_symm_apply] using hy
+    simpa only [e.apply_symm_apply] using! hy
 
 theorem automorphism_maps_conjugateRootLine (p : ℕ) [Fact p.Prime] [CharP K p]
     (h2 : (2 : K) ≠ 0) (s : ℕ) (f : MulAut (elementaryRootGroup K (s + 3)))

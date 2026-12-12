@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierSurvival
-import SymmetricSubgroupAsymptotics.FusionEpimorphismTransport
-import SymmetricSubgroupAsymptotics.FusionFiniteMenu
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierSurvival
+public import SymmetricSubgroupAsymptotics.FusionEpimorphismTransport
+public import SymmetricSubgroupAsymptotics.FusionFiniteMenu
+
+@[expose] public section
 
 /-! Fixed-complete-source carrier transport for the original surviving
 epimorphism count. The literal exterior subgroup J is unchanged, and the
@@ -9,6 +13,7 @@ is tested on the inverse reconstructed original subgroup. An intrinsic
 carrier predicate can bound that count only after its acceptance implication
 and its own envelope have been supplied; no physical owner is inferred. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

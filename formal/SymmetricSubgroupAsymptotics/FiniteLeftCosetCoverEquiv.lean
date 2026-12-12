@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.FiniteLeftCosetCoverComposition
 /-! Transport an actual ambient left-coset cover through a group equivalence.
 The literal source subgroup and representative coordinates are preserved. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 variable {G G' I K : Type*} [Group G] [Group G']
@@ -30,7 +31,7 @@ variable {G G' I K : Type*} [Group G] [Group G']
     Subgroup.mem_map.mpr ⟨_, hk, rfl⟩
   rw [hmap] at hmem
   refine ⟨k, ?_⟩
-  simpa only [map_mul, map_inv, MulEquiv.apply_symm_apply] using hmem
+  simpa only [map_mul, map_inv, MulEquiv.apply_symm_apply] using! hmem
 
 end SymmetricSubgroupAsymptotics
 end

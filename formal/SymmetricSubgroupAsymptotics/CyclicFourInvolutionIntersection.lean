@@ -1,13 +1,18 @@
-import Mathlib.GroupTheory.GroupAction.ConjAct
-import Mathlib.GroupTheory.OrderOfElement
-import Lean.Elab.Tactic.Omega
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+public import Mathlib.GroupTheory.OrderOfElement
+public import Lean.Elab.Tactic.Omega
+public import Mathlib.Tactic.Group
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! Inner conjugation by an involution normalizes its literal two-sided
 subgroup intersection. Normalization of a cyclic order-four subgroup
 fixes its generator square. Only four scalar powers are considered. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CyclicFourInvolutionIntersection
@@ -37,7 +42,7 @@ theorem square_fixed_of_normalizes [Finite G] (y w : G) (hy : orderOf y=4)
   have hm : F y∈Subgroup.zpowers y :=
     (hw y).mp (Subgroup.mem_zpowers y)
   obtain ⟨k,hk,he⟩ := Finset.mem_image.mp (mem_zpowers_iff_mem_range_orderOf.mp hm)
-  have hk4 : k<4 := by simpa only [hy] using Finset.mem_range.mp hk
+  have hk4 : k<4 := by simpa only [hy] using! Finset.mem_range.mp hk
   have hy4 : y^4=1 := by rw [←hy]; exact pow_orderOf_eq_one y
   have hy2 : y^2≠1 := by
     intro h

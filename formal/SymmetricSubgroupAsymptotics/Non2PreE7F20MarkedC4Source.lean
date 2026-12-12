@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7AffineModel
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelNumerics
-import SymmetricSubgroupAsymptotics.FusionCompleteQuotientTransfer
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7AffineModel
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelNumerics
+public import SymmetricSubgroupAsymptotics.FusionCompleteQuotientTransfer
+
+@[expose] public section
 
 /-!
 # F20: the natural degree-five Frobenius action and its complete source
@@ -23,6 +27,7 @@ same source `J`.  No independent per-axis worst case is used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -117,6 +122,8 @@ theorem axis_eq_of_card_quotient_eq (π : G →* A) (hπ : Function.Surjective �
         rw [Subgroup.comap_map_eq, sup_eq_left.mpr h₁]
     _ = (N₂.map π).comap π := by rw [hmap]
     _ = N₂ := by rw [Subgroup.comap_map_eq, sup_eq_left.mpr h₂]
+
+local instance normalMenuSubgroupFintype : Fintype (Subgroup G) := Fintype.ofFinite _
 
 /-- **The cyclic menu.**  If every nontrivial literal normal subgroup contains
 the kernel of an onto map to a cyclic group `A`, then the complete literal
@@ -280,8 +287,8 @@ theorem irreducible : AffineModel.Irreducible R := by
     exact fact_prime_five
   exact AddSubgroup.eq_bot_or_eq_top_of_prime_card S
 
-instance solvable : IsSolvable R :=
-  isSolvable_of_comm (fun a b => Subtype.ext (GLV_comm a b))
+instance solvable : Group.IsSolvable R :=
+  Group.isSolvable_of_comm (fun a b => Subtype.ext (GLV_comm a b))
 
 theorem R_ne_bot : R ≠ ⊥ := by
   intro h
@@ -304,7 +311,7 @@ theorem epi_card_le {b : ℕ} (J : Subgroup (Equiv.Perm (Fin b))) :
     (Nat.card (GroupEpimorphism J G) : ℝ) ≤
       (Nat.card (G ≃* G) : ℝ) * (2 : ℝ) ^ ((Real.logb 2 5 / 5) * b) := by
   have := target.epi_card_le_prime J
-  simpa using this
+  simpa using! this
 
 /-- The quotient by the translations, charted as `C4`. -/
 def topC4 : G →* Multiplicative (ZMod 4) :=
@@ -402,8 +409,13 @@ theorem completeQuotient_le {b : ℕ} (J : Subgroup (Equiv.Perm (Fin b))) :
     (∑ N : {N : Subgroup (preE7NonPairAction w i) // N.Normal},
         Nat.card (GroupEpimorphism J (preE7NonPairAction w i ⧸ N.1))) ≤
       Nat.card (GroupEpimorphism J (preE7NonPairAction w i)) +
-        Nat.card (J →* Multiplicative (ZMod 4)) :=
-  normalMenu_epi_sum_le_cyclic S.topC4 S.topC4_surjective S.topC4_cover
+        Nat.card (J →* Multiplicative (ZMod 4)) := by
+  have h := normalMenu_epi_sum_le_cyclic (J := J)
+    S.topC4 S.topC4_surjective S.topC4_cover
+  rw [show (normalMenuSubgroupFintype : Fintype (Subgroup (preE7NonPairAction w i))) =
+    (inferInstance : Fintype (Subgroup (preE7NonPairAction w i)))
+      from Subsingleton.elim _ _] at h
+  exact h
 
 /-- The onto count of the original action. -/
 theorem epi_card_le {b : ℕ} (J : Subgroup (Equiv.Perm (Fin b))) :

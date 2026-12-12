@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairLayerHead8T22Kernel14
 /-! The literal layer classifications apply to the layers of the original
 module, retaining their actual kernel-product denominator. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 
@@ -81,22 +84,22 @@ theorem regular46_four_le_head_forces_original_layers
       S.toSubmodule ≤ L.toSubmodule := by
     have hp := F.actual_kernel_pairSum_product_le_constantLayer W
     rw [hK] at hp
-    simpa only [S,L,F.literalPairLayer_space] using hp
+    simpa only [S,L,F.literalPairLayer_space] using! hp
   have hb := hwide.trans (F.pairModuleHead_le_literalLayers _ hH W)
   rw [hK] at hb
   rcases BinaryPairLayerHead8T3Kernel46.four_le_pair_head_forces_layers S L hp hb with
     ⟨hs,hl⟩ | ⟨hs,hl⟩
   · apply Or.inl
     constructor
-    · simpa only [S,F.literalPairLayer_space,BinaryRegularEightNaturalRegistry.states_space] using
+    · simpa only [S,F.literalPairLayer_space,BinaryRegularEightNaturalRegistry.states_space] using!
         congrArg Subrepresentation.toSubmodule hs
-    · simpa only [L,F.literalPairLayer_space,BinaryRegularEightNaturalRegistry.states_space] using
+    · simpa only [L,F.literalPairLayer_space,BinaryRegularEightNaturalRegistry.states_space] using!
         congrArg Subrepresentation.toSubmodule hl
   · apply Or.inr
     constructor
-    · simpa only [S,F.literalPairLayer_space,BinaryRegularEightNaturalRegistry.states_space] using
+    · simpa only [S,F.literalPairLayer_space,BinaryRegularEightNaturalRegistry.states_space] using!
         congrArg Subrepresentation.toSubmodule hs
-    · simpa only [L,F.literalPairLayer_space,BinaryRegularEightNaturalRegistry.states_space] using
+    · simpa only [L,F.literalPairLayer_space,BinaryRegularEightNaturalRegistry.states_space] using!
         congrArg Subrepresentation.toSubmodule hl
 
 theorem heisenberg14_four_le_head_forces_original_layers
@@ -112,14 +115,14 @@ theorem heisenberg14_four_le_head_forces_original_layers
       S.toSubmodule ≤ L.toSubmodule := by
     have hp := F.actual_kernel_pairSum_product_le_constantLayer W
     rw [hK] at hp
-    simpa only [S,L,F.literalPairLayer_space] using hp
+    simpa only [S,L,F.literalPairLayer_space] using! hp
   have hb := hwide.trans (F.pairModuleHead_le_literalLayers _ hH W)
   rw [hK] at hb
   obtain ⟨hs,hl⟩ := BinaryPairLayerHead8T22Kernel14.four_le_pair_head_forces_layers S L hp hb
   constructor
-  · simpa only [S,F.literalPairLayer_space,BinaryHeisenbergEightNaturalHeads.states_space] using
+  · simpa only [S,F.literalPairLayer_space,BinaryHeisenbergEightNaturalHeads.states_space] using!
       congrArg Subrepresentation.toSubmodule hs
-  · simpa only [L,F.literalPairLayer_space,BinaryHeisenbergEightNaturalHeads.states_space] using
+  · simpa only [L,F.literalPairLayer_space,BinaryHeisenbergEightNaturalHeads.states_space] using!
       congrArg Subrepresentation.toSubmodule hl
 
 end SymmetricSubgroupAsymptotics.BinaryPairFrame

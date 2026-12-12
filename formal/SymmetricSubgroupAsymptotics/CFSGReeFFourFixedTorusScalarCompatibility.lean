@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourTwistedScalarCompatibility
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourTwistedScalarCompatibility
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorus
+
+@[expose] public section
 
 /-! The actual fixed torus has alpha-paired simple scalars. The unit
 endomorphism is induced by the literal defining-field alpha map. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

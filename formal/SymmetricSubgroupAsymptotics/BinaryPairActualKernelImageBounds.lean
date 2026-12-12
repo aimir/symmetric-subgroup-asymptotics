@@ -8,6 +8,8 @@ quotient. A nonzero top image is paid by the existing large-section
 faithfulness theorem; a large zero-top denominator is paid by exact order. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame

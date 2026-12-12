@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.TernaryLocalWreathNormalGenerators
 two-triple wreath. Offset binary lifts are retained. The algebraic proof
 uses independent sign and swap invariance, not a list of subgroups. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.TwoTripleFullUpperForcesFullWreath
@@ -101,6 +102,6 @@ theorem eq_top_of_full_upper_nonzero_kernel (H : Subgroup Model)
   obtain ⟨v,hv⟩ := translation_kernel (g*h⁻¹) hdiff
   have hvmem : v ∈ A := by rw [hA]; exact AddSubgroup.mem_top _
   have hmem : g*h⁻¹ ∈ H := by rw [← hv]; exact hvmem
-  simpa only [inv_mul_cancel_right] using H.mul_mem hmem hh
+  simpa only [inv_mul_cancel_right] using! H.mul_mem hmem hh
 
 end SymmetricSubgroupAsymptotics.TwoTripleFullUpperForcesFullWreath

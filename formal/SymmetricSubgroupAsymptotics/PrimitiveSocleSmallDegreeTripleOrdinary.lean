@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorTripleOrdinaryTail
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorTripleOrdinaryTail
+
+@[expose] public section
 
 /-! A uniform finite band for a three-generator simple socle. The actual
 outer order is bounded before taking its logarithm, avoiding the loose
 linear-log envelope. No ordinary permutation-generator input is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleSmallDegreeTripleOrdinary
 open PrimitiveSocleRawStructure
@@ -32,14 +37,14 @@ theorem genRank_le_ceiling (hk : D.factorCount = 1)
     have h := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
       (show (0 : ℝ) < (Nat.card X : ℝ) by exact_mod_cast (show 0 < Nat.card X by omega))
       (show (Nat.card X : ℝ) ≤ (32 : ℝ) by exact_mod_cast (show Nat.card X ≤ 32 by omega))
-    simpa only [h32] using h
+    simpa only [h32] using! h
   have hout : (Nat.card (Outer D.Simple) : ℝ) ≤ 32 := by
     have h := houter.log_six_of_le hell0 hdegree
     linarith
   have hlogOut : Real.logb 2 (Nat.card (Outer D.Simple) : ℝ) ≤ 5 := by
     have h := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
       (by exact_mod_cast (Nat.card_pos (α := Outer D.Simple))) hout
-    simpa only [h32] using h
+    simpa only [h32] using! h
   have hOmega := (ActualWreathUniformLocalOrderCost.cardFactors_le_logb
     (Nat.card (Outer D.Simple)) (Nat.card_pos (α := Outer D.Simple)).ne').trans hlogOut
   have hr : (MarkedC4.genRank D.Simple : ℝ) ≤ 3 := by exact_mod_cast hsimple

@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.FiniteSymmetricChainProduct
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteSymmetricChainProduct
+
+@[expose] public section
 
 /-! Products of two actual symmetric-chain partitions. Rectangles in the
 two old chains are decomposed symmetrically, retaining both original ranks. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.FiniteSymmetricChains

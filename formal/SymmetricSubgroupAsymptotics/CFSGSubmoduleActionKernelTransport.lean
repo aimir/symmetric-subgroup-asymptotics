@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
-import Mathlib.LinearAlgebra.Quotient.Defs
+module
+
+public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
+public import Mathlib.LinearAlgebra.Quotient.Defs
+
+@[expose] public section
 
 /-! Kernels of actions on equal submodules can be compared using their
 literal values in the ambient module. This avoids reducing large source

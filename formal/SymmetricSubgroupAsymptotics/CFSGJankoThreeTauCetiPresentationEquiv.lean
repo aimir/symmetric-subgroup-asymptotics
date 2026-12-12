@@ -42,14 +42,14 @@ theorem interpreted_relators_eq_old :
 theorem compiled_relators_eq_old :
     Sporadic.j3Presentation.relators.map FreeGroup.mk =
       CFSG.Models.Presentations.J3.relators := by
-  calc
-    Sporadic.j3Presentation.relators.map FreeGroup.mk =
+  have hcompiled :
+      Sporadic.j3Presentation.relators.map FreeGroup.mk =
         Sporadic.j3Presentation.transcribed.map Relator.toFreeGroup := by
-      rw [GroupPresentation.relators_def, List.map_map]
-      congr 1
-      funext r
-      exact Relator.toWord_toFreeGroup r
-    _ = _ := interpreted_relators_eq_old
+    rw [GroupPresentation.relators_def, List.map_map]
+    congr 1
+    funext r
+    exact Relator.toWord_toFreeGroup r
+  exact hcompiled.trans interpreted_relators_eq_old
 
 /-- No normal-closure argument is hidden here: the defining sets themselves agree. -/
 theorem relatorSet_eq_old :

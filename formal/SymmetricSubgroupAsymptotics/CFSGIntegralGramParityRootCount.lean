@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGParityEnergyEight
-import SymmetricSubgroupAsymptotics.CFSGIntegralGramRootFiniteness
-import SymmetricSubgroupAsymptotics.CFSGNormTwoRootPairing
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGParityEnergyEight
+public import SymmetricSubgroupAsymptotics.CFSGIntegralGramRootFiniteness
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoRootPairing
+
+@[expose] public section
 
 /-! An actual rectangular integral Gram factor with common row parity
 embeds its norm-two roots into the explicit energy-eight candidate type.
 Positive definiteness supplies injectivity; no root enumeration occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix BigOperators

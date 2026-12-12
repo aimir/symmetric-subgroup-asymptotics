@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.S8AboveEightBinarySeedCanonicalCoverage
 same original points. Odd complement rows use literal word-bound canonical
 charts; binary extensions recurse through the independently checked frontier. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.RegularEightElementaryNormalizerCanonicalCoverage

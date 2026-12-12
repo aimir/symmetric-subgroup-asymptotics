@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
+
+@[expose] public section
 
 /-! Exact norm and polar values of the original split quadratic form on
 arbitrary-parameter positive and negative coordinate vectors, uniformly
 in every characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSplitQuadraticBasisParameters

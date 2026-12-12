@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoAmbientSylowFlag
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDFourPartialFlagUpper
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBorelSoluble
-import SymmetricSubgroupAsymptotics.CFSGGTwoPositivePGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoAmbientSylowFlag
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDFourPartialFlagUpper
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBorelSoluble
+public import SymmetricSubgroupAsymptotics.CFSGGTwoPositivePGroup
+
+@[expose] public section
 
 /-! Actual G2 p-subgroup normalizers are soluble when the subgroup
 contains the two positive simple root groups. Ambient Sylow alignment,
 singular flag recovery and actual D4 component parity supply the proof. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -52,9 +57,9 @@ theorem normalizer_triangular (p : ℕ) [Fact p.Prime] [CharP K p]
 theorem normalizer_soluble (p : ℕ) [Fact p.Prime] [CharP K p]
     (P : Subgroup (naturalGroup K)) (hP : IsPGroup p P)
     (hUP : positiveSubgroup K ≤ P) :
-    IsSolvable (Subgroup.normalizer (P : Set (naturalGroup K))) := by
+    Group.IsSolvable (Subgroup.normalizer (P : Set (naturalGroup K))) := by
   let N := Subgroup.normalizer (P : Set (naturalGroup K))
-  letI : IsSolvable (borel K 4) := borel_soluble K 4
+  letI : Group.IsSolvable (borel K 4) := borel_soluble K 4
   let f : N →* borel K 4 :=
     { toFun := fun g => ⟨naturalIntoD4 K g.val,
         normalizer_triangular K p P hP hUP g.val g.property⟩

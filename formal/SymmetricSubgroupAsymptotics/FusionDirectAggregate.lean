@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.FusionDirectUniform
+module
+
+public import SymmetricSubgroupAsymptotics.FusionDirectUniform
+
+@[expose] public section
 
 /-! Numerical aggregation of varying-width first-moment coefficients.
 The menu hypothesis is an explicit bound on the sum of the original
 weights `D/a`, rather than a bound on the number of labels. The theorem
 does not supply that hypothesis or an actual subgroup-family cover. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -113,7 +118,6 @@ theorem fusionDirect_width_sum_le {ι : Type*} [Fintype ι]
           (-(h : ℝ)*(b : ℝ)/128-87*(h : ℝ)^2/1024+(h : ℝ)/2) =
           (1/2 : ℝ)*(h : ℝ)+(-(h : ℝ)*(b : ℝ)/128-55*(h : ℝ)^2/1024) := by ring
       have hp := congrArg (fun t : ℝ => (2 : ℝ)^t) hexp
-      dsimp only at hp
       simp only [Real.rpow_add (by norm_num : (0 : ℝ)<2)] at hp ⊢
       linear_combination (eulerProduct⁻¹^2*(2 : ℝ)^H*X^(3*h))*hp
     _ ≤ (eulerProduct⁻¹^2*(2 : ℝ)^H)*(X^3*(2 : ℝ)^(1/2 : ℝ))^h*

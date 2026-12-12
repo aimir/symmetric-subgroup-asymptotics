@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRationalForm
-import Mathlib.Algebra.Module.Torsion.Free
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRationalForm
+public import Mathlib.Algebra.Module.Torsion.Free
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! The actual odd-B Gram form forces an upper shear to be alternating.
 All coordinates include the unchanged middle axis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotent
 open CFSGOrthogonalBSerreMatrices
 variable {K : Type} [Field K]
@@ -31,7 +36,7 @@ theorem upperShear_alternating_of_form (h2 : (2 : K) ≠ 0) (n : ℕ)
   simp [Matrix.fromBlocks_multiply] at he
   have hb : B.transpose + B = 0 := by
     apply (smul_right_injective (Matrix (Fin n) (Fin n) K) h2)
-    simpa only [smul_add, smul_zero, mul_smul_comm, smul_mul_assoc, mul_one, one_mul, add_comm] using he
+    simpa only [smul_add, smul_zero, mul_smul_comm, smul_mul_assoc, mul_one, one_mul, add_comm] using! he
   refine ⟨eq_neg_of_add_eq_zero_left hb, ?_⟩
   intro i
   have hei := congrArg (fun M : Matrix (Fin n) (Fin n) K => M i i) hb

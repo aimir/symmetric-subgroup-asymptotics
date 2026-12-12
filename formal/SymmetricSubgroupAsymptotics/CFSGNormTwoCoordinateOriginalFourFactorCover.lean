@@ -9,6 +9,7 @@ image.  Only elements are lifted through the proved original projection.
 The two torus factors in the Bruhat cover are combined using the actual
 normalization identities. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalFourFactorCover

@@ -6,6 +6,7 @@ when the coefficient automorphism is nonidentity and fixed nonzero
 scalars are norms. This uses the checked all-characteristic polarization
 and gives a structural section, not an isometry-order hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteHermitianUnitVectorSection

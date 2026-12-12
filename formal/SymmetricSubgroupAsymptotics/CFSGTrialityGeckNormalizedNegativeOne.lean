@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGCentralRootNegativeOneRigidity
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortRankOneConstraint
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRankOneConstraint
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalSimpleParameterRanges
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSimpleSignedGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCentralRootNegativeOneRigidity
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortRankOneConstraint
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRankOneConstraint
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalSimpleParameterRanges
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSimpleSignedGeneration
+
+@[expose] public section
 
 /-! Fixing the positive parameter one forces both opposite negative
 parameters minus one in the SAME original model. All rank-one word,

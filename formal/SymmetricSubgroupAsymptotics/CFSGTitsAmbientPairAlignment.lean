@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.CentralKernelSylowPairLift
-import SymmetricSubgroupAsymptotics.SubgroupQuotientActionTransport
-import SymmetricSubgroupAsymptotics.CFSGReeFFourAmbientCentralQuotientAction
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryDerivedPairAlignment
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySylowNormalizerSolvable
-import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyStabilizer
+module
+
+public import SymmetricSubgroupAsymptotics.CentralKernelSylowPairLift
+public import SymmetricSubgroupAsymptotics.SubgroupQuotientActionTransport
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourAmbientCentralQuotientAction
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryDerivedPairAlignment
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySylowNormalizerSolvable
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyStabilizer
+
+@[expose] public section
 
 /-! Actual Tits Sylow-pair alignment by the FULL fixed-group action.
 We lift two Sylow subgroups separately through the full derived-centre
@@ -11,6 +15,7 @@ quotient; we do not lift their automorphism. The literal pair stabilizer
 and its ambient normalization cover are conclusions, not rigidity or
 outer-order assumptions. The normalizer remains in G rather than D. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTitsAmbientPairAlignment
@@ -22,6 +27,17 @@ open CFSGReeFFourOppositionFixedPositiveNegative
 open CFSGSubgroupFamilyStabilizer
 local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
 private abbrev D := commutator (originalModelFixed 0)
+local instance fixedMulOneClass : MulOneClass (originalModelFixed 0) :=
+  (inferInstance : Group (originalModelFixed 0)).toDivInvMonoid.toMonoid.toMulOneClass
+local instance derivedMulOneClass : MulOneClass D :=
+  (inferInstance : Group D).toDivInvMonoid.toMonoid.toMulOneClass
+
+local instance positiveMulOneClass : MulOneClass (positiveSylow 0 : Subgroup D) :=
+  (inferInstance : Group (positiveSylow 0 : Subgroup D)).toDivInvMonoid.toMonoid.toMulOneClass
+local instance positiveMulOne : MulOne (positiveSylow 0 : Subgroup D) :=
+  positiveMulOneClass.toMulOne
+local instance derivedMulOne : MulOne D := derivedMulOneClass.toMulOne
+
 private instance derivedFinite : Finite D :=
   Finite.of_injective (derivedAmbientHom 0) (derivedAmbientHom_injective 0)
 

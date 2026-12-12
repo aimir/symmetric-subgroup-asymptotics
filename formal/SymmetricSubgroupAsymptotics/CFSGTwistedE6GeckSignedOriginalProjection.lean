@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalOppositeAlignment
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeOpposition
-import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupHomInjective
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalOppositeAlignment
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeOpposition
+public import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupHomInjective
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+
+@[expose] public section
 
 /-! Both actual fixed signed upper subgroups inject into the ORIGINAL
 twisted E6 model. The negative restriction is transported by the actual
 relative opposition word from the proved positive restriction; no claim
 of global source or action-map faithfulness is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

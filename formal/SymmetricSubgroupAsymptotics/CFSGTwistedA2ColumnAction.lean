@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2IsometricColumns
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentWeyl
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2IsometricColumns
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentWeyl
+
+@[expose] public section
 
 /-! First-column action bookkeeping for the literal rank-one words.
 This preserves the actual matrices and avoids implicit function-coercion

@@ -6,6 +6,7 @@ line and the orthogonal kernel inside that SAME subspace. These lemmas
 retain the literal ambient pairing and provide the recursive geometric
 step toward an orthonormal basis. No order bound is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteHermitianUnitPerp
@@ -48,6 +49,6 @@ theorem nondegenerate_unitPerp (W : Submodule K (I → K)) (v : I → K)
   rw [←he,hermitianPair_add_right,hzero p hp,add_zero]
   have horth : hermitianPair sigma H x v=0 := (hswap v x).mp hx.2
   have hh := hermitianPair_smul sigma H 1 a x v
-  simpa only [one_smul,map_one,one_mul,horth,mul_zero] using hh
+  simpa only [one_smul,map_one,one_mul,horth,mul_zero] using! hh
 
 end SymmetricSubgroupAsymptotics.FiniteHermitianUnitPerp

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryFamilies
-import SymmetricSubgroupAsymptotics.BinaryAbelianization
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryFamilies
+public import SymmetricSubgroupAsymptotics.BinaryAbelianization
+
+@[expose] public section
 
 /-!
 # Shared-source graph moments
@@ -11,6 +15,7 @@ into actual permutation subgroups, without independently summing sources.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -208,7 +213,6 @@ theorem jointSourceHom_moment_le [Finite B] {s : ℕ}
     (π : A →* B) (hπ : Function.Surjective π) (b q : ℕ) :
     ∑ J : Subgroup (Equiv.Perm (Fin b)), Nat.card (J →* B) ^ q ≤ subgroupCount (b+q*s) := by
   classical
-  letI : Fintype (Subgroup (Equiv.Perm (Fin b))) := Fintype.ofFinite _
   letI (J : Subgroup (Equiv.Perm (Fin b))) : Finite (J →* B) :=
     Finite.of_injective DFunLike.coe DFunLike.coe_injective
   have hcard := Nat.card_le_card_of_injective _ (jointSourcePermutationGraph_injective ρ hρ π hπ b q)
@@ -294,7 +298,6 @@ theorem jointSourceMarked_moment_le {M : Type*} [Group M] {s t : ℕ}
   letI : Finite A := Finite.of_injective ρ hρ
   letI : Finite B := Finite.of_surjective π hπ
   letI : Finite M := Finite.of_injective μ hμ
-  letI : Fintype (Subgroup (Equiv.Perm (Fin b))) := Fintype.ofFinite _
   letI (J : Subgroup (Equiv.Perm (Fin b))) : Finite (J →* B) :=
     Finite.of_injective DFunLike.coe DFunLike.coe_injective
   letI (J : Subgroup (Equiv.Perm (Fin b))) : Finite (J →* M) :=

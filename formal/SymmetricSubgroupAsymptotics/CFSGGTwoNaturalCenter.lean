@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalLieCentralizer
-import SymmetricSubgroupAsymptotics.CFSGQuadraticParameterCommutant
-import Mathlib.Data.Finite.Card
-import Mathlib.GroupTheory.Subgroup.Center
-import Lean.Elab.Tactic.Omega
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalLieCentralizer
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticParameterCommutant
+public import Mathlib.SetTheory.Cardinal.NatCard
+public import Mathlib.GroupTheory.Subgroup.Center
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! The natural group's actual centre is trivial for every field with
 at least three elements. Two parameters separate the quadratic root
 words, without an odd-characteristic assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -32,7 +37,7 @@ theorem center_eq_bot_of_parameter (c : K) (hc0 : c ≠ 0) (hc1 : c ≠ 1) :
         rootMatrix K isNegative i * (g.val : Mat K) := by
     exact (CFSGQuadraticParameterCommutant.commute_of_all_parameters
       (g.val : Mat K) (rootMatrix K isNegative i) (rootSecond K isNegative i) c hc0 hc1
-      (fun t => by simpa only [rootTransvection_val] using hcomm isNegative i t)).1
+      (fun t => by simpa only [rootTransvection_val] using! hcomm isNegative i t)).1
   apply natural_eq_one_of_lie_commutation K g
   · exact hLie false
   · exact hLie true

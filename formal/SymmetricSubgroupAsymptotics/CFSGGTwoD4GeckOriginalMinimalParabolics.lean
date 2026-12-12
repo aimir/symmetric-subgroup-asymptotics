@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalUpperNormalizer
-import SymmetricSubgroupAsymptotics.CFSGSurjectiveMinimalOvergroups
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalUpperNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGSurjectiveMinimalOvergroups
+
+@[expose] public section
 
 /-! The same original G2 positive Sylow normalizer has exactly two
 minimal strict overgroups. Their Bool labels remain unordered: no
@@ -47,7 +51,7 @@ theorem original_minimal_overgroup_eq_simpleParabolic (p : ℕ) [Fact p.Prime] [
     obtain ⟨a, ha⟩ := exists_parabolicGenerated_le K (RingEquiv.refl K) M hBM
     exact ⟨a, (hminimal _ (upperGenerated_lt_parabolicGenerated K (RingEquiv.refl K) a) ha).symm⟩
   · rwa [upperGenerated_map_original K p]
-  · simpa only [upperGenerated_map_original K p] using hmin
+  · simpa only [upperGenerated_map_original K p] using! hmin
 
 theorem originalSimpleParabolic_injective : Function.Injective (originalSimpleParabolic K) :=
   map_family_injective (generatedToOriginal K) (original_kernel_le_upperGenerated K)

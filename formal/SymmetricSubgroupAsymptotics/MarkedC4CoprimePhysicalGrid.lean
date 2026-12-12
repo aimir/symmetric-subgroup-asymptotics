@@ -5,6 +5,7 @@ import Mathlib.GroupTheory.QuotientGroup.Basic
 /-! Concrete Cartesian grids for coprime direct factors. Splitting of
 point stabilizers is proved by powers, rather than assumed as grid data. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.MarkedC4.CoprimePhysicalGrid
 
@@ -18,7 +19,7 @@ theorem fst_mem (hcop : Nat.Coprime (Nat.card P) (Nat.card O)) (K : Subgroup (P 
   have hmem := K.pow_mem (K.pow_mem hk (Nat.card O)) m
   have heq : ((p,o)^(Nat.card O))^m=(p,1) := by
     apply Prod.ext
-    · simpa only [Prod.pow_fst] using hm
+    · simpa only [Prod.pow_fst] using! hm
     · simp only [Prod.pow_snd,pow_card_eq_one',one_pow]
   exact heq ▸ hmem
 
@@ -31,7 +32,7 @@ theorem snd_mem (hcop : Nat.Coprime (Nat.card P) (Nat.card O)) (K : Subgroup (P 
   have heq : ((p,o)^(Nat.card P))^m=(1,o) := by
     apply Prod.ext
     · simp only [Prod.pow_fst,pow_card_eq_one',one_pow]
-    · simpa only [Prod.pow_snd] using hm
+    · simpa only [Prod.pow_snd] using! hm
   exact heq ▸ hmem
 
 /-- A literal subgroup is recovered from its two actual coordinate images. -/
@@ -47,7 +48,7 @@ theorem subgroup_eq_product (hcop : Nat.Coprime (Nat.card P) (Nat.card O)) (K : 
     change o''=o at ho'
     have ha : (p,1)∈K := hp' ▸ fst_mem hcop K hk
     have hb : (1,o)∈K := ho' ▸ snd_mem hcop K hl
-    simpa only [Prod.mk_mul_mk,mul_one,one_mul] using K.mul_mem ha hb
+    simpa only [Prod.mk_mul_mk,mul_one,one_mul] using! K.mul_mem ha hb
 
 /-- Recovery makes the projected-subgroup code injective. -/
 theorem projection_code_injective (hcop : Nat.Coprime (Nat.card P) (Nat.card O)) : Function.Injective

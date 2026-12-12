@@ -8,6 +8,9 @@ sums are proved independently by injecting states into subsets and bounding
 actual quotient automorphisms by functions. No character class enumeration
 or supplied final coefficient estimate is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical BigOperators
 

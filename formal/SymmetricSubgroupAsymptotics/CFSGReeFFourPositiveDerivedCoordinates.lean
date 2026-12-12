@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPositiveHeightTorus
-import SymmetricSubgroupAsymptotics.CFSGFiniteOddOrbitCoordinateExtraction
-import SymmetricSubgroupAsymptotics.CFSGFiniteDiagonalCharacterAverage
-import Mathlib.Algebra.CharP.Two
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPositiveHeightTorus
+public import SymmetricSubgroupAsymptotics.CFSGFiniteOddOrbitCoordinateExtraction
+public import SymmetricSubgroupAsymptotics.CFSGFiniteDiagonalCharacterAverage
+public import Mathlib.Algebra.CharP.Two
+
+@[expose] public section
 
 /-! Each coordinate of the full positive subgroup can be matched by a
 literal product of torus commutators in the same height tail. Nontrivial
 characters and the odd torus cardinality are used only for m>0. No fixed
 coordinate lifting or generation by simple root groups is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -33,7 +38,7 @@ theorem exists_derived_same_coordinate (m : ℕ) (hm : 0<m)
     funext k
     exact CharTwo.add_self_eq_zero (v k)
   have hodd : Odd (Fintype.card T) := by
-    simpa only [Nat.card_eq_fintype_card] using
+    simpa only [Nat.card_eq_fintype_card] using!
       CFSGReeFFourRootTorusCharacters.torus_parameter_card_odd m
   have horbit : ∑t : T,(phi (c t)).toAdd=0 := by
     calc

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHyperbolicSingularSpanning
-import SymmetricSubgroupAsymptotics.CFSGTwoFunctionalKernelVector
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHyperbolicSingularSpanning
+public import SymmetricSubgroupAsymptotics.CFSGTwoFunctionalKernelVector
+
+@[expose] public section
 
 /-! A nonzero functional on a hyperbolic pair's actual perpendicular
 complement detects an actual singular vector there. The hyperbolic pair
 inside that complement is CONSTRUCTED from the original singular
 subspace and ambient nondegeneracy, rather than supplied as a premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHyperbolicPerpSingularWitness
 open CFSGHyperbolicPlaneProjection CFSGHyperbolicSingularSpanning

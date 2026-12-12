@@ -5,6 +5,9 @@ counting. Maximality, a conjugacy-class theorem and the sharp Pyber bound are
 not required. This accepts directly a constructed affine/wreath envelope
 menu, while Dixon supplies the alphabet order internally. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -19,8 +22,8 @@ structure SolubleContainerCover (b : ℕ) where
   Index : Type
   finiteIndex : Finite Index
   group : Index → Subgroup (PermutationGroup b)
-  soluble : ∀ i,IsSolvable (group i)
-  covers : ∀ G : Subgroup (PermutationGroup b),IsSolvable G → ∃ i,G≤group i
+  soluble : ∀ i,Group.IsSolvable (group i)
+  covers : ∀ G : Subgroup (PermutationGroup b),Group.IsSolvable G → ∃ i,G≤group i
 
 attribute [instance] SolubleContainerCover.finiteIndex
 
@@ -43,18 +46,18 @@ theorem subgroup_card_le_of_container_cover
   let M := ∑ m : Fin (b+1),2^b*Nat.card (NilpotentSources (b-m.val)) *
     (2^(2*b))^(OrdinaryNilpotentGeneration.nilpotentControlCutoff C*Nat.sqrt (2*b)+
       ⌈rate*(m.val : ℝ)⌉₊)
-  have hc := family_card_le_sum_inside (fun G : Subgroup (PermutationGroup b) => IsSolvable G)
+  have hc := family_card_le_sum_inside (fun G : Subgroup (PermutationGroup b) => Group.IsSolvable G)
     E.group E.covers
   have hi (i : E.Index) :
-      Nat.card {G : Subgroup (PermutationGroup b) // IsSolvable G ∧ G≤E.group i}≤M := by
+      Nat.card {G : Subgroup (PermutationGroup b) // Group.IsSolvable G ∧ G≤E.group i}≤M := by
     apply inside_card_le_nilpotent_convolution hC (E.group i)
-    · letI : IsSolvable (E.group i) := E.soluble i
-      simpa only [Fintype.card_fin] using SolubleContainerOrder.factor_order
+    · letI : Group.IsSolvable (E.group i) := E.soluble i
+      simpa only [Fintype.card_fin] using! SolubleContainerOrder.factor_order
         ElementaryDixonOrderProof.WithoutCatalogue.dixonOrder_of_primitive_inputs (Fin b) (E.group i)
     · intro G hG
-      letI : IsSolvable G := hG
+      letI : Group.IsSolvable G := hG
       exact ht b G
-  have hsol : Nat.card {G : Subgroup (PermutationGroup b) // IsSolvable G}≤Nat.card E.Index*M := by
+  have hsol : Nat.card {G : Subgroup (PermutationGroup b) // Group.IsSolvable G}≤Nat.card E.Index*M := by
     apply hc.trans
     calc
       _ ≤ ∑ _i : E.Index,M := Finset.sum_le_sum (fun i _ => hi i)
@@ -63,6 +66,6 @@ theorem subgroup_card_le_of_container_cover
     simp only [PermutationGroup,Nat.card_eq_fintype_card,Fintype.card_perm,Fintype.card_fin]
   have hall := subgroup_card_le_card_mul_soluble hAG (PermutationGroup b)
   rw [horder] at hall
-  exact hall.trans (by simpa [M,Nat.mul_assoc] using Nat.mul_le_mul_left b.factorial hsol)
+  exact hall.trans (by simpa [M,Nat.mul_assoc] using! Nat.mul_le_mul_left b.factorial hsol)
 
 end SymmetricSubgroupAsymptotics.CFSGOrdinaryContainerCoverFormula

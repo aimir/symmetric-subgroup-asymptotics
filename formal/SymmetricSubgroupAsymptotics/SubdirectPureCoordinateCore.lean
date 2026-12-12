@@ -6,6 +6,7 @@ pure word is an essential input: surjectivity of the projections alone
 also permits diagonal subgroups. No normal-generator bound is assumed. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -25,7 +26,7 @@ theorem rightPure_normal {L R : Type*} [Group L] [Group R]
     obtain ⟨l,hl⟩ := hright r
     change ((1 : L), r * n * r⁻¹) ∈ K
     have h := K.mul_mem (K.mul_mem hl hn) (K.inv_mem hl)
-    simpa [mul_assoc] using h
+    simpa [mul_assoc] using! h
 
 /-- The nontrivial pure element can be an evaluated original generator
 word. Its membership and nonidentity are separate finite obligations. -/

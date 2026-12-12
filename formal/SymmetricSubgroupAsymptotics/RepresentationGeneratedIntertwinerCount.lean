@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.TraceyPrimePowerInput
 The hypothesis is generation of the actual source module, rather than
 an assumed numerical bound on its space of maps. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped MonoidAlgebra
 
@@ -27,7 +28,7 @@ theorem linearMap_card_le [Finite N] {H : ℕ}
     rintro ⟨x, i, rfl⟩
     exact congrFun h i
   have h := Nat.card_le_card_of_injective evaluation hinj
-  simpa only [Nat.card_fun, Nat.card_fin] using h
+  simpa only [Nat.card_fun, Nat.card_fin] using! h
 
 end ModuleGeneratedBy
 
@@ -66,6 +67,6 @@ theorem representationGenerated_intertwiner_card_le [Finite W]
     rintro ⟨x, i, rfl⟩
     exact sigma.asModuleEquiv.injective (congrFun h i)
   have h := Nat.card_le_card_of_injective evaluation hi
-  simpa only [Nat.card_fun, Nat.card_fin] using h
+  simpa only [Nat.card_fun, Nat.card_fin] using! h
 
 end SymmetricSubgroupAsymptotics

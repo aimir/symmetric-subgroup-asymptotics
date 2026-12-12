@@ -1,15 +1,20 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSimpleElements
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalLeadingAutomorphism
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalLeadingNoncommute
-import SymmetricSubgroupAsymptotics.CFSGSimpleCoordinateAxisParameters
-import SymmetricSubgroupAsymptotics.CFSGFinitePermutationRelation
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOffDiagonalCollecting
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSimpleElements
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalLeadingAutomorphism
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalLeadingNoncommute
+public import SymmetricSubgroupAsymptotics.CFSGSimpleCoordinateAxisParameters
+public import SymmetricSubgroupAsymptotics.CFSGFinitePermutationRelation
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOffDiagonalCollecting
+
+@[expose] public section
 
 /-! The simple-axis permutation induced by an ACTUAL original positive
 subgroup automorphism preserves the Cartan zero pattern. Orthogonal
 source elements are literal commuting elements; adjacent target axes
 are excluded by the exact characteristic-free second layer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalDiagramAction

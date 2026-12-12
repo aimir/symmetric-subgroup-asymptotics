@@ -10,6 +10,9 @@ and actual automorphism-square bounds are proved internally. There is no
 ordinary primitive normal-generator or finite-simple two-generator premise.
 The optional CFSG variant retains its genuine nonclassical index callback. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
 open PrimitiveAffineImprimitiveBlockTransfer

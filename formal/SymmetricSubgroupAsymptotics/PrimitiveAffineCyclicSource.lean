@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineProfileParity
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineProfileParity
+
+@[expose] public section
 
 /-!
 # A profile-native cyclic-complement affine source
@@ -11,6 +15,7 @@ pure additive row without identifying the action with a catalogue model.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -20,7 +25,7 @@ namespace PrimitiveAffineCyclicSource
 
 variable {w : ℕ} {U : PreE7NonPairActionClass w}
 
-private theorem bottom_epi_le
+theorem bottom_epi_le
     (P : PrimitiveAffineProfile (preE7NonPairAction w U) (Fin w))
     (hw6 : 6 ≤ w)
     (hprimitive : MulAction.IsPreprimitive
@@ -93,7 +98,7 @@ def axis
       _ = 1 * (2 : ℝ) ^ ((Real.logb 2 3 / 3) * b) := by
         rw [one_mul, three_rpow_third_eq]
 
-private theorem axis_mainCoefficient
+theorem axis_mainCoefficient
     (P : PrimitiveAffineProfile (preE7NonPairAction w U) (Fin w))
     (hw6 : 6 ≤ w)
     (hprimitive : MulAction.IsPreprimitive
@@ -106,7 +111,7 @@ private theorem axis_mainCoefficient
   by_cases hN : N.1 = ⊥ <;>
     simp [axis, hN, PreE7SmallAxisCertificate.mainCoefficient]
 
-private theorem axis_tailCoefficient_le
+theorem axis_tailCoefficient_le
     (P : PrimitiveAffineProfile (preE7NonPairAction w U) (Fin w))
     (hw6 : 6 ≤ w)
     (hprimitive : MulAction.IsPreprimitive
@@ -180,11 +185,10 @@ noncomputable def numericalData
         apply Finset.sum_le_sum
         intro N _
         have h := axis_tailCoefficient_le P hw6 hprimitive x D hcyclic hKP N
-        convert h using 1
-        congr 2
-        exact propext ⟨
-          fun hn => by simpa [B] using congrArg Subtype.val hn,
-          fun hn => Subtype.ext (by simpa [B] using hn)⟩
+        have hB : N = B ↔ N.1 = ⊥ := ⟨
+          fun hn => by simpa [B] using! congrArg Subtype.val hn,
+          fun hn => Subtype.ext (by simpa [B] using! hn)⟩
+        simpa only [hB] using! h
       _ = (Nat.card {N : Subgroup (preE7NonPairAction w U) // N.Normal} : ℝ) +
           Nat.card (preE7NonPairAction w U ≃* preE7NonPairAction w U) := by
         unfold fusionAxisEnvelopeTotal

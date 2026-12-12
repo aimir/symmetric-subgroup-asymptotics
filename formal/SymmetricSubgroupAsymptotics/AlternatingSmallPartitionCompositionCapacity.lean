@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.AlternatingConjugacyPartitionBound
 mass five or seven. Literal even/split partition fibres then bound the
 actual alternating class numbers, without any group enumeration. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.AlternatingSmallPartitionCompositionCapacity
 open FinitePartitionCompositionMenu
@@ -34,7 +35,7 @@ private theorem even_card_le (n : ℕ) :
     apply Subtype.ext
     exact Nat.Partition.ext (congrArg Subtype.val he)
   have hc := Nat.card_le_card_of_injective f hf
-  simpa only [Nat.card_eq_finsetCard] using hc
+  simpa only [Nat.card_eq_finsetCard] using! hc
 
 private theorem split_card_le (n : ℕ) :
     Nat.card (SplitPartition n) ≤ (splitMenu n).card := by
@@ -45,7 +46,7 @@ private theorem split_card_le (n : ℕ) :
     apply Subtype.ext
     exact Nat.Partition.ext (congrArg Subtype.val he)
   have hc := Nat.card_le_card_of_injective f hf
-  simpa only [Nat.card_eq_finsetCard] using hc
+  simpa only [Nat.card_eq_finsetCard] using! hc
 
 theorem class_card_le_menus (n : ℕ) (hn : 2 ≤ n) :
     Nat.card (ConjClasses (alternatingGroup (Fin n))) ≤
@@ -64,12 +65,12 @@ theorem class_card_le_menus (n : ℕ) (hn : 2 ≤ n) :
 
 theorem alternating_five_class_card_le :
     Nat.card (ConjClasses (alternatingGroup (Fin 5))) ≤ 5 := by
-  simpa only [even_five_card, split_five_card, Nat.reduceAdd] using
+  simpa only [even_five_card, split_five_card, Nat.reduceAdd] using!
     class_card_le_menus 5 (by decide)
 
 theorem alternating_seven_class_card_le :
     Nat.card (ConjClasses (alternatingGroup (Fin 7))) ≤ 9 := by
-  simpa only [even_seven_card, split_seven_card, Nat.reduceAdd] using
+  simpa only [even_seven_card, split_seven_card, Nat.reduceAdd] using!
     class_card_le_menus 7 (by decide)
 
 end

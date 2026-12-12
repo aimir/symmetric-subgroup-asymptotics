@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7Sns2NumericalCatalogue
-import SymmetricSubgroupAsymptotics.Non2PreE7B6Y1Secondary
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallC3PacketPartition
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7Sns2NumericalCatalogue
+public import SymmetricSubgroupAsymptotics.Non2PreE7B6Y1Secondary
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallC3PacketPartition
+
+@[expose] public section
 
 /-!
 # Numerical catalogue with all three binary rank-tail owners
@@ -11,6 +15,7 @@ rank-tail estimate from being coerced into a false pointwise source bound.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -113,35 +118,35 @@ theorem preE7NumericalRankTailPredicate_natural
   | ordinary a =>
       simpa only [preE7NumericalRankTailAction,
         preE7NumericalRankTailPredicate, preE7NumericalRankTailOwner,
-        preE7NumericalRankTailActionClass, preE7NonPairFirstOwnerAction] using
+        preE7NumericalRankTailActionClass, preE7NonPairFirstOwnerAction] using!
         (preE7NoPairNoC3CertifiedFirstOwnerPredicate_natural
           preE7NoPairNoC3EarlierNumericalRankTailFamilyAction w
           (a.1.castSucc, a.2.1) b)
   | b6 a =>
       simpa only [preE7NumericalRankTailAction,
         preE7NumericalRankTailPredicate, preE7NumericalRankTailOwner,
-        preE7NumericalRankTailActionClass, preE7NonPairFirstOwnerAction] using
+        preE7NumericalRankTailActionClass, preE7NonPairFirstOwnerAction] using!
         (preE7NoPairNoC3CertifiedFirstOwnerPredicate_natural
           preE7NoPairNoC3EarlierNumericalRankTailFamilyAction w
           (a.1.castSucc, a.2.1) b)
   | y1 a =>
       simpa only [preE7NumericalRankTailAction,
         preE7NumericalRankTailPredicate, preE7NumericalRankTailOwner,
-        preE7NumericalRankTailActionClass, preE7NonPairFirstOwnerAction] using
+        preE7NumericalRankTailActionClass, preE7NonPairFirstOwnerAction] using!
         (preE7NoPairNoC3CertifiedFirstOwnerPredicate_natural
           preE7NoPairNoC3EarlierNumericalRankTailFamilyAction w
           (a.1.castSucc, a.2.1) b)
   | sns2 a =>
       simpa only [preE7NumericalRankTailAction,
         preE7NumericalRankTailPredicate, preE7NumericalRankTailOwner,
-        preE7NumericalRankTailActionClass, preE7NonPairFirstOwnerAction] using
+        preE7NumericalRankTailActionClass, preE7NonPairFirstOwnerAction] using!
         (preE7NoPairNoC3CertifiedFirstOwnerPredicate_natural
           preE7NoPairNoC3EarlierNumericalRankTailFamilyAction w
           (a.1.castSucc, a.2.1) b)
   | terminal t =>
       simpa only [preE7NumericalRankTailAction,
         preE7NumericalRankTailPredicate, preE7NumericalRankTailOwner,
-        preE7NumericalRankTailActionClass, preE7NonPairFirstOwnerAction] using
+        preE7NumericalRankTailActionClass, preE7NonPairFirstOwnerAction] using!
         (preE7NoPairNoC3CertifiedFirstOwnerPredicate_natural
           preE7NoPairNoC3EarlierNumericalRankTailFamilyAction w
           (Fin.last preE7NoPairNoC3EarlierOwnerCount, t.action) b)
@@ -190,11 +195,11 @@ private theorem numericalRankTail_owner_cell
       H ∈ GrowingQuotientCanonicalFamily 3 n
         preE7NumericalRankTailAction preE7NumericalRankTailPredicate j := by
   have hw : Nat.card W.orbit.orbit = W.width := by
-    simpa only [Nat.card_fin] using (Nat.card_congr W.chart).symm
+    simpa only [Nat.card_fin] using! (Nat.card_congr W.chart).symm
   have hwn : W.width ≤ n := by
     have hcard := Nat.card_le_card_of_injective
       (Subtype.val : W.orbit.orbit → Fin n) Subtype.val_injective
-    simpa only [hw, Nat.card_fin] using hcard
+    simpa only [hw, Nat.card_fin] using! hcard
   have hmem : W.width ∈ Finset.Ico 3 (n + 1) :=
     Finset.mem_Ico.mpr ⟨W.width_three, Nat.lt_succ_of_le hwn⟩
   have hold := mem_widthCanonicalFamily_preE7NoPairNoC3FirstOwner
@@ -231,7 +236,7 @@ private theorem numericalRankTail_owner_cell
   rw [← haction, ← haowner] at hold hpredicate
   simpa only [preE7NumericalRankTailAction,
     preE7NumericalRankTailPredicate, hpredicate,
-    preE7NonPairFirstOwnerAction] using hold
+    preE7NonPairFirstOwnerAction] using! hold
 
 /-- Literal coverage by the ordinary/B6/Y1/SNS2/terminal menu. -/
 theorem preE7NumericalRankTail_physical_cover
@@ -251,28 +256,28 @@ theorem preE7NumericalRankTail_physical_cover
   · let k : Fin preE7NoPairNoC3EarlierOwnerCount := ⟨owner.val, ho⟩
     have howner_eq : owner = k.castSucc := by apply Fin.ext; rfl
     have hearlier : Earlier n k H := by
-      simpa only [howner_eq, ownerOrResidualEligible_castSucc] using
+      simpa only [howner_eq, ownerOrResidualEligible_castSucc] using!
         hownerspec.1
     obtain ⟨W⟩ := hearlier
     rcases W.applies with hordinary | hb6 | hy1 | hsns2
     · let a : PreE7NumericalOwnedIndex W.width := ⟨k, W.action, hordinary⟩
       exact numericalRankTail_owner_cell H hResidual k
-        (by simpa only [howner_eq] using hownerspec) W (.ordinary a) rfl howner_eq
+        (by simpa only [howner_eq] using! hownerspec) W (.ordinary a) rfl howner_eq
     · let a : PreE7B6OwnedIndex W.width := ⟨k, W.action, hb6⟩
       exact numericalRankTail_owner_cell H hResidual k
-        (by simpa only [howner_eq] using hownerspec) W (.b6 a)
+        (by simpa only [howner_eq] using! hownerspec) W (.b6 a)
         rfl howner_eq
     · let a : PreE7Y1OwnedIndex W.width := ⟨k, W.action, hy1⟩
       exact numericalRankTail_owner_cell H hResidual k
-        (by simpa only [howner_eq] using hownerspec) W
+        (by simpa only [howner_eq] using! hownerspec) W
         (.y1 a) rfl howner_eq
     · let a : PreE7Sns2OwnedIndex W.width := ⟨k, W.action, hsns2⟩
       exact numericalRankTail_owner_cell H hResidual k
-        (by simpa only [howner_eq] using hownerspec) W
+        (by simpa only [howner_eq] using! hownerspec) W
         (.sns2 a) rfl howner_eq
   · have howner_eq : owner = Fin.last preE7NoPairNoC3EarlierOwnerCount :=
       Fin.eq_last_of_not_lt ho
-    simp only [AllPreE7ViolationOrbitsDegreeThree, not_forall, _root_.not_imp]
+    simp only [AllPreE7ViolationOrbitsDegreeThree, not_forall, Classical.not_imp]
       at hnotPacket
     obtain ⟨o, hbad, hcard_ne⟩ := hnotPacket
     let w : ℕ := Nat.card o.orbit
@@ -287,7 +292,7 @@ theorem preE7NumericalRankTail_physical_cover
     have hwn : w ≤ n := by
       have hcard := Nat.card_le_card_of_injective
         (Subtype.val : o.orbit → Fin n) Subtype.val_injective
-      simpa only [Nat.card_fin] using hcard
+      simpa only [Nat.card_fin] using! hcard
     obtain ⟨i, eO, himage⟩ := Non2TransitiveActionClass.orbit_cover
       H o rfl hbad.1
     let a : PreE7ActionClass w :=
@@ -304,8 +309,8 @@ theorem preE7NumericalRankTail_physical_cover
         (preE7NoPairNoC3EarlierFamilyPredicate_natural _))
       H hResidual.1.1.1.1 hResidual.2
         (Fin.last preE7NoPairNoC3EarlierOwnerCount)
-        (by simpa only [← howner_eq] using hownerspec) o rfl hwn U eO
-        (by simpa only [U, a, preE7NonPairAction, preE7Action] using himage)
+        (by simpa only [← howner_eq] using! hownerspec) o rfl hwn U eO
+        (by simpa only [U, a, preE7NonPairAction, preE7Action] using! himage)
     let x : PreE7NumericalRankTailIndex w :=
       .terminal ⟨U, hw4⟩
     let j : GrowingQuotientPhysicalIndex
@@ -316,7 +321,7 @@ theorem preE7NumericalRankTail_physical_cover
         preE7NoPairNoC3EarlierNumericalRankTailFamilyAction U).2
         (preE7NoPairNoC3TerminalActionEligible_of_violation
           H o hbad U eO (by
-            simpa only [U, a, preE7NonPairAction, preE7Action] using himage))
+            simpa only [U, a, preE7NonPairAction, preE7Action] using! himage))
     have hpredicate :
         preE7NoPairNoC3CertifiedFirstOwnerPredicate
             preE7NoPairNoC3EarlierNumericalRankTailFamilyAction w
@@ -333,7 +338,7 @@ theorem preE7NumericalRankTail_physical_cover
         preE7NoPairNoC3EarlierNumericalRankTailFamilyAction w
           (Fin.last preE7NoPairNoC3EarlierOwnerCount, U) (n - w))
     rw [hpredicate]
-    simpa only [preE7NonPairFirstOwnerAction] using hold
+    simpa only [preE7NonPairFirstOwnerAction] using! hold
 
 end Non2UnipotentPrefixFiniteMenu
 end SymmetricSubgroupAsymptotics

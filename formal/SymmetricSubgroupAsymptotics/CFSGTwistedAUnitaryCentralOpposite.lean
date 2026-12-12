@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralRoot
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOppositePivot
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationMonomialAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralRoot
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOppositePivot
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationMonomialAction
+
+@[expose] public section
 
 /-! The genuine opposite of the central upper root has exactly the
 lower extreme coefficient -t^-1. Its upper parameter is the proved valid

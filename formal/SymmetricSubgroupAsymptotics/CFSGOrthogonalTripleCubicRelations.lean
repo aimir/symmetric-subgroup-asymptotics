@@ -1,11 +1,16 @@
-import Mathlib.Algebra.Group.Commute.Defs
-import Mathlib.Tactic.NoncommRing
+module
+
+public import Mathlib.Algebra.Group.Commute.Defs
+public import Mathlib.Tactic.NoncommRing
+
+@[expose] public section
 
 /-! Integral multiplication identities for the cubic coefficients of
 three commuting quadratic factors. Mixed first/second products vanish
 as literal ring products; no Lie-image or characteristic assumption is
 hidden in this algebraic helper. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalTripleCubicRelations
 variable {B : Type*} [Ring B]
 

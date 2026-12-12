@@ -11,6 +11,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairRankFiveHighTopDispatch
 and its SAME rank-preserving normal quotient. Reindexing pair labels does
 not replace the group, denominator, or quotient by a split extension. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics
@@ -72,7 +75,7 @@ theorem binarySixteenExcessOneNormalF_proved : BinarySixteenExcessOneNormalF := 
         (fun i j => MulAction.exists_smul_eq F.top.range i j)
       intro t i
       obtain ⟨g,rfl⟩ := F.top.rangeRestrict_surjective t
-      rw [←map_pow]
+      rw [show F.top.rangeRestrict g ^ 2 = F.top.rangeRestrict (g ^ 2) from (map_pow _ _ _).symm]
       exact (hact (g^2) i).symm.trans (hel g i)
     exact F.small_pair_top_excess_one_rank_preserving_unit hact hG htrans hexcess
       hnon hsmall htop.le N (hquot.trans hrank) hnonab

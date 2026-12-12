@@ -6,6 +6,7 @@ translations. Its nonzero vectors and nonzero dual forms have stabilizer
 at most two. These are fixed 2-dimensional operator receipts, not a list
 of subgroups or original normal denominators. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.TwoTripleSignedUpperLinearAction

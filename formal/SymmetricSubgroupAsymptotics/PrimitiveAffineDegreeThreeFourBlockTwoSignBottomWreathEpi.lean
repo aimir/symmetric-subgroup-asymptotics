@@ -12,6 +12,7 @@ group onto `S₃ ≀ C₂`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -290,7 +291,7 @@ theorem degreeThreeFourBlockTwoSignBottomSemidirect_compatible
     degreeThreeFourBlockTwoSignBottomComplementD8Map,
     MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
     degreeThreeFourBlockTwoSignBottomComplementTopEquiv_apply,
-    topEquiv, c, H, action] using haction
+    topEquiv, c, H, action] using! haction
 
 /-- Semidirect-product epimorphism from the split bottom extension to the
 canonical split model of `S₃ ≀ C₂`. -/

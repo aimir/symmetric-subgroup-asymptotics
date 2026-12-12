@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveCommutationPath
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalRootAction
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalSimpleRootRanges
-import SymmetricSubgroupAsymptotics.CFSGSubgroupCommutationPermutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveCommutationPath
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalRootAction
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalSimpleRootRanges
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupCommutationPermutation
+
+@[expose] public section
 
 /-! An ORIGINAL opposed-Sylow stabilizer acts on the actual simple
 charts by a path automorphism. The label image has at most two elements;
 reversal is retained in every characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

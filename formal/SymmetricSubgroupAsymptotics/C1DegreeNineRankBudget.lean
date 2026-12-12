@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.C1DegreeNineSourceRank
+module
+
+public import SymmetricSubgroupAsymptotics.C1DegreeNineSourceRank
+
+@[expose] public section
 
 /-!
 # The conjugacy-invariant degree-nine source budget
@@ -10,6 +14,7 @@ and automatically conjugacy-invariant interface.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

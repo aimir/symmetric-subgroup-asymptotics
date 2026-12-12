@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldSignedSquares
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldSignedSquares
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Two nonlinear Ree weights cannot be the square values of a
 normalized additive map unless the field endomorphism is the identity.
 These are scalar identities, with no group reconstruction premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGCharacteristicThreeWeightRigidity
 
@@ -18,7 +23,7 @@ theorem middle_square_rigidity {K : Type*} [Field K] [CharP K 3]
   have hh := congrArg H hi
   rw [map_add,map_add,map_add,map_zero,h1,hsq,hsq,hsq] at hh
   have hp : ((x+1)*(α x+1))^2+((1-x)*(1-α x))^2+(x*α x)^2+1=0 := by
-    simpa only [map_add,map_sub,map_one] using hh
+    simpa only [map_add,map_sub,map_one] using! hh
   have hz : (α x-x)^2=0 := by
     calc
       _ = -(((x+1)*(α x+1))^2+((1-x)*(1-α x))^2+(x*α x)^2+1) := by
@@ -34,7 +39,7 @@ theorem cube_square_rigidity {K : Type*} [Field K] [Finite K] [CharP K 3]
     rcases CFSGFiniteFieldSignedSquares.isSquare_or_neg K hcard a with ⟨b,hb⟩ | ⟨b,hb⟩
     · rw [hb,←pow_two,hsq]
     · have ha : a=-(b^2) := by
-        simpa only [pow_two,neg_neg] using congrArg Neg.neg hb
+        simpa only [pow_two,neg_neg] using! congrArg Neg.neg hb
       rw [ha,map_neg,hsq]
       simp only [neg_sq,map_neg,mul_neg]
   have hh := map_add H x 1

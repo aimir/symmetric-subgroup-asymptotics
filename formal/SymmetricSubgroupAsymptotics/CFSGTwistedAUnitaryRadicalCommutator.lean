@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadical
-import Mathlib.GroupTheory.Commutator.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadical
+public import Mathlib.GroupTheory.Commutator.Basic
+
+@[expose] public section
 
 /-! The exact two-step commutator of the literal radical arrays. The
 signed central parameter is a surjective Frobenius-difference expression

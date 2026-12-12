@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergPairing
-import SymmetricSubgroupAsymptotics.CFSGHeisenbergCentralIsotropy
-import Mathlib.LinearAlgebra.Dimension.Constructions
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergPairing
+public import SymmetricSubgroupAsymptotics.CFSGHeisenbergCentralIsotropy
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+
+@[expose] public section
 
 /-! PRIME-field bilinearity of the actual radical commutator, with its
 actual signed central parameter space. In particular the half-dimension
@@ -45,8 +49,13 @@ def primeCentralPairLeftHom (q : CFSG.PrimePower) (s : ℕ) :
 
 def primeCentralPairing (q : CFSG.PrimePower) (s : ℕ) :
     (Fin (s + 1) → q.Extension 2) →ₗ[ZMod q.prime]
-      ((Fin (s + 1) → q.Extension 2) →ₗ[ZMod q.prime] primeCentralSpace q s) :=
-  (primeCentralPairLeftHom q s).toZModLinearMap q.prime
+      ((Fin (s + 1) → q.Extension 2) →ₗ[ZMod q.prime] primeCentralSpace q s) where
+  toFun := primeCentralPairLeftHom q s
+  map_add' := (primeCentralPairLeftHom q s).map_add
+  map_smul' c v := by
+    rw [← ZMod.intCast_zmod_cast c]
+    exact map_intCast_smul (primeCentralPairLeftHom q s)
+      (ZMod q.prime) (ZMod q.prime) (ZMod.cast c : ℤ) v
 
 theorem primeCentralPairing_apply (q : CFSG.PrimePower) (s : ℕ)
     (v w : Fin (s + 1) → q.Extension 2) :

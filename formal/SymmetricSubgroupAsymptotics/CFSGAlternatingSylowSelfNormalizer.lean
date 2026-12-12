@@ -10,6 +10,9 @@ self-normalizing. Its full symmetric normalizer preserves the intrinsic
 matching of a containing symmetric Sylow. The even part has the full
 cycle image because the cycle kernel contains an actual odd element. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -49,7 +52,7 @@ open CFSGInvolutionCentralizerTwoKernel
     (matching_fixedPoints_subsingleton Q)
   let Qc : Sylow 2 C := Q.subtype hQC
   have hkerle : phi.ker ≤ (Qc : Subgroup C) :=
-    le_sup_right.trans (Qc.is_maximal'
+    le_sup_right.trans (Qc.maximal_isPGroup.eq_of_ge
       (Qc.isPGroup'.to_sup_of_normal_right hker) le_sup_left).le
   obtain ⟨t, htker, htodd⟩ := CFSGInvolutionCycleActionOddKernel.exists_odd_kernel m hm2 hmne
   have htQ : t ∈ Qc := hkerle htker
@@ -89,6 +92,6 @@ theorem normalizer_isPGroup {X : Type*} [Fintype X] [DecidableEq X]
 theorem normalizer_eq_self {X : Type*} [Fintype X] [DecidableEq X]
     (P : Sylow 2 (alternatingGroup X)) (hn : 6 ≤ Nat.card X) :
     Subgroup.normalizer (P : Set (alternatingGroup X)) = P :=
-  P.is_maximal' (normalizer_isPGroup P hn) Subgroup.le_normalizer
+  P.maximal_isPGroup.eq_of_ge (normalizer_isPGroup P hn) Subgroup.le_normalizer
 
 end SymmetricSubgroupAsymptotics.CFSGAlternatingSylowSelfNormalizer

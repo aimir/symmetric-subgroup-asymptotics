@@ -13,6 +13,8 @@ on the whole selected socle part, without choosing its simple factors.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] Fintype.ofFinite
 noncomputable section
 open scoped Classical IsMulCommutative
 

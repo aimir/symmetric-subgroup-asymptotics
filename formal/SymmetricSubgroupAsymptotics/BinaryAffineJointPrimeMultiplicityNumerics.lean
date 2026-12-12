@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.FiniteGroupPrimeMultiplicityGenerators
-import SymmetricSubgroupAsymptotics.BinaryAffineJointSelectedWindowNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteGroupPrimeMultiplicityGenerators
+public import SymmetricSubgroupAsymptotics.BinaryAffineJointSelectedWindowNumerics
+
+@[expose] public section
 
 /-! Joint prime multiplicities of the actual binary GL4 and GL5 orders
 pay all three selected affine windows. Only two natural-number
 factorizations and scalar inequalities are checked; no group census or
 simple-generation assumption enters these certificates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.BinaryAffineJointPrimeMultiplicityNumerics
 open BinaryAffineJointSelectedWindowNumerics NaturalSquareRootQuotientCeiling
 

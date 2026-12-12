@@ -7,6 +7,9 @@ therefore puts every pair flip into any symmetric Sylow subgroup that
 centralizes the involution. No enumeration or normalizer conclusion is
 assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -51,7 +54,7 @@ theorem square_eq_one (g : flips t ht) : g ^ 2 = 1 := by
 
 theorem isPGroup : IsPGroup 2 (flips t ht) := by
   intro g
-  exact ⟨1, by simpa only [pow_one] using square_eq_one t ht g⟩
+  exact ⟨1, by simpa only [pow_one] using! square_eq_one t ht g⟩
 
 theorem centralizer_le_normalizer :
     Subgroup.centralizer ({t} : Set (Perm X)) ≤
@@ -70,18 +73,18 @@ theorem centralizer_le_normalizer :
       change g (f (g.symm x)) = t x
       rw [h]
       have he := congrArg (fun u : Perm X => u (g.symm x)) hcomm
-      simpa only [Perm.mul_apply, g.apply_symm_apply] using he.symm
+      simpa only [Perm.mul_apply, g.apply_symm_apply] using! he.symm
   · intro hf x
     have hcomm : t * g = g * t := (Subgroup.mem_centralizer_iff.mp hg) t (by simp)
     rcases hf (g x) with h | h
     · left
       change g (f (g.symm (g x))) = g x at h
-      simpa only [g.symm_apply_apply] using g.injective h
+      simpa only [g.symm_apply_apply] using! g.injective h
     · right
       change g (f (g.symm (g x))) = t (g x) at h
       have he := congrArg (fun u : Perm X => u x) hcomm
       have hh : g (f x) = g (t x) := by
-        simpa only [g.symm_apply_apply, Perm.mul_apply] using h.trans he
+        simpa only [g.symm_apply_apply, Perm.mul_apply] using! h.trans he
       exact g.injective hh
 
 theorem swap_mem [DecidableEq X] (x : X) : Equiv.swap x (t x) ∈ flips t ht := by
@@ -100,6 +103,6 @@ theorem flips_le_sylow [Finite X] (P : Sylow 2 (Perm X))
   letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   have hp := P.isPGroup'.to_sup_of_normal_right' (isPGroup t ht)
     (hP.trans (centralizer_le_normalizer t ht))
-  exact le_sup_right.trans (P.is_maximal' hp le_sup_left).le
+  exact le_sup_right.trans (P.maximal_isPGroup.eq_of_ge hp le_sup_left).le
 
 end SymmetricSubgroupAsymptotics.CFSGInvolutionPairFlipGroup

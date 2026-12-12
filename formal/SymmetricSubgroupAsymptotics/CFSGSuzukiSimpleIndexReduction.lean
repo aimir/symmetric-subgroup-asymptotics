@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexRemainingModels
-import SymmetricSubgroupAsymptotics.CFSGSuzukiOuterBound
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexRemainingModels
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiOuterBound
+
+@[expose] public section
 
 /-! Exact simple-index dispatch after proving the pinned Suzuki family.
 Only that proved family is removed from the existing open callback. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

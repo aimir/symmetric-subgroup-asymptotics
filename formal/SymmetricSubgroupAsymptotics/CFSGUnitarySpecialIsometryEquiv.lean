@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryHermitianScalarCardinality
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralRootLabels
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalSL
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryHermitianScalarCardinality
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralRootLabels
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalSL
+
+@[expose] public section
 
 /-! Special isometries of the literal signed reversal are exactly the
 already proved natural fixed elementary matrices. The equivalence is
 constructed on the same matrix units; no named unitary recognition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -68,7 +73,7 @@ theorem naturalFixedToSpecialIsometry_surjective (q : CFSG.PrimePower) (r : ℕ)
     exact e.val.property v w
   have hm := (CFSGHermitianMatrixPullback.similitude_matrix_iff sigma
     (H : Mat (q.Extension 2) r) (A : Mat (q.Extension 2) r) (1 : q.Extension 2)).mp
-    (by simpa only [one_mul] using hp)
+    (by simpa only [one_mul] using! hp)
   rw [one_smul] at hm
   have hgfix : diagramFieldUnitHom (q.Extension 2) r sigma.toRingHom A = A :=
     unit_fixed_of_signedForm _ _ _ A hm

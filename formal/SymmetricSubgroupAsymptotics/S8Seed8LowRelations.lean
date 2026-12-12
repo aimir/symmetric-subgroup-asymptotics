@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.S8Seed8LowModels
 /-! Actual ordinary words prove the normalizer interchange of the two
 literal48-element low rows. No fixation or order recognition is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed8LowRelations
@@ -43,7 +44,7 @@ theorem normalizer_two : MulAut.conj S8Seed8NormalizerRoots.normalizer • rows 
 
 theorem inverse_normalizer_two : MulAut.conj (S8Seed8NormalizerRoots.normalizer⁻¹) • rows 2 = rows 1 := by
   have h:=congrArg (fun W : Subgroup Ambient => MulAut.conj (S8Seed8NormalizerRoots.normalizer⁻¹) • W) normalizer_one
-  simpa only [map_inv,inv_smul_smul] using h.symm
+  simpa only [map_inv,inv_smul_smul] using! h.symm
 
 end SymmetricSubgroupAsymptotics.S8Seed8LowRelations
 end

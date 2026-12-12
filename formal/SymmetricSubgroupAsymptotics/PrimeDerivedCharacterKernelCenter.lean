@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimeRelativeCharacterKernel
-import SymmetricSubgroupAsymptotics.PrimeDerivedIntersectionImage
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeRelativeCharacterKernel
+public import SymmetricSubgroupAsymptotics.PrimeDerivedIntersectionImage
+
+@[expose] public section
 
 /-! Exact quotient-center detection for the literal kernel of an original
 invariant derived character. The same original evaluation and commutator
 form occur on both sides. Containment of the original derived group in the
 center preimage is proved before taking its quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 

@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.BinaryDiagonalSwapAffine
 generator pairs, one translation, and the displayed block-swap word. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -106,13 +107,13 @@ theorem affine_model_mem_of_generators
     rw [action_swap] at hc
     change (inl ((AffineModel.linAut R 1) 1, (AffineModel.linAut R 1) v) :
       Model (AffineModel.linAut R) B hsymm) ∈ K at hc
-    simpa only [map_one, MulAut.one_apply] using hc
+    simpa only [map_one, MulAut.one_apply] using! hc
   have htranslations (v : Multiplicative Vector × Multiplicative Vector) :
       (inl v : Model (AffineModel.linAut R) B hsymm) ∈ K := by
     have h := K.mul_mem (hfirst v.1) (hsecond v.2)
     change (inl (v.1, 1) : Model (AffineModel.linAut R) B hsymm) * inl (1, v.2) ∈ K at h
     rw [← map_mul] at h
-    simpa only [Prod.mk_mul_mk, mul_one, one_mul, Prod.eta] using h
+    simpa only [Prod.mk_mul_mk, mul_one, one_mul, Prod.eta] using! h
   have hcomplement (c : Complement (AffineModel.linAut R) B hsymm) :
       (inr c : Model (AffineModel.linAut R) B hsymm) ∈ K := by
     rcases c with ⟨p, c⟩

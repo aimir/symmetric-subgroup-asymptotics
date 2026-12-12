@@ -45,7 +45,7 @@ theorem quotient_socle_one
     obtain ⟨u,hu⟩ := hswap
     intro i j
     by_cases hij : i=j
-    · exact ⟨1,by simpa only [map_one,Equiv.Perm.one_apply] using hij⟩
+    · exact ⟨1,by simpa only [map_one,Equiv.Perm.one_apply] using! hij⟩
     · exact ⟨u,swap_sends u.val hu i j hij⟩
   have hfaithful : Function.Injective
       (TernaryTwoBlockMonomialNonbinaryQuotientSocles.ambient b d hone hmul) := by

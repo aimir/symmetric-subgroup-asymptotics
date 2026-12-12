@@ -1,9 +1,13 @@
-import Mathlib.LinearAlgebra.Matrix.Transvection
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Transvection
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+public import Mathlib.GroupTheory.Commutator.Basic
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # Elementary generation and perfectness of SL(3)
@@ -13,6 +17,7 @@ mathlib's checked diagonal/transvection induction.  The diagonal factors and
 the commutator identity are proved here by matrix multiplication.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Matrix
 open scoped commutatorElement
@@ -62,7 +67,7 @@ theorem eq_top_of_elementary (H : Subgroup (SL (F := F)))
       (fun T => ∃ A : SL (F := F), A ∈ H ∧ A.1 = T) M
     · intro D hD
       have hprod : D 0 * D 1 * D 2 = 1 := by
-        simpa [Matrix.det_diagonal, Fin.prod_univ_succ, mul_assoc] using hD.trans hM
+        simpa [Matrix.det_diagonal, Fin.prod_univ_succ, mul_assoc] using! hD.trans hM
       have h01 : D 0 * D 1 ≠ 0 := by
         intro h; rw [h, zero_mul] at hprod; exact zero_ne_one hprod
       have h0 : D 0 ≠ 0 := (mul_ne_zero_iff.mp h01).1
@@ -93,7 +98,7 @@ theorem eq_top_of_elementary (H : Subgroup (SL (F := F)))
         fin_cases i
         · simp
         · simp [h0]
-        · simpa using (inv_eq_of_mul_eq_one_right hprod)
+        · simpa using! (inv_eq_of_mul_eq_one_right hprod)
     · rintro ⟨i, j, hij, a⟩
       exact ⟨elementary hij a, hH i j hij a, rfl⟩
     · rintro _ _ ⟨A, hA, rfl⟩ ⟨B, hB, rfl⟩

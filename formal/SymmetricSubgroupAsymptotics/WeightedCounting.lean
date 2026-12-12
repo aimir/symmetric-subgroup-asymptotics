@@ -1,4 +1,9 @@
-import SymmetricSubgroupAsymptotics.AsymptoticTransfer
+module
+
+public import SymmetricSubgroupAsymptotics.AsymptoticTransfer
+
+public import Mathlib.Algebra.BigOperators.Field
+@[expose] public section
 
 /-!
 # Finite weighted counting estimates

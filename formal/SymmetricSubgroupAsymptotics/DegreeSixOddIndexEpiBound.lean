@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.DegreeSixOddIndexStructure
-import SymmetricSubgroupAsymptotics.KovacsPraegerAbelianization
-import SymmetricSubgroupAsymptotics.FusionEpimorphismTransport
-import SymmetricSubgroupAsymptotics.C1TernaryPrimeBaseMass
+module
+
+public import SymmetricSubgroupAsymptotics.DegreeSixOddIndexStructure
+public import SymmetricSubgroupAsymptotics.KovacsPraegerAbelianization
+public import SymmetricSubgroupAsymptotics.FusionEpimorphismTransport
+public import SymmetricSubgroupAsymptotics.C1TernaryPrimeBaseMass
+
+@[expose] public section
 
 /-!
 # Every quotient of a degree-six odd-index-two owner
@@ -19,6 +23,7 @@ the Kovács--Praeger input applies.  No quotient is classified.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

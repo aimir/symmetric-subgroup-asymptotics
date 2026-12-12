@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.DerivedWordFiniteCertificate
-import Mathlib.Tactic.FinCases
-import SymmetricSubgroupAsymptotics.GeneratedAction16.DataChunk034
+module
+
+public import SymmetricSubgroupAsymptotics.DerivedWordFiniteCertificate
+public import Mathlib.Tactic.FinCases
+public import SymmetricSubgroupAsymptotics.GeneratedAction16.DataChunk034
+
+@[expose] public section
 
 /-! Selected 64-row certificate for the derived subgroup of the literal
 16T1332 action. Displayed original derived words generate the candidate;
 all transitions, conjugates and original commutators are checked on the
 sixteen original points. No ambient-group enumeration is imported. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -20,10 +25,10 @@ def basisWords : Fin 6 → DerivedGeneratorWord (Fin 5) :=
   ![.comm 0 2, .comm 0 4, .comm 1 2, .comm 1 4,
     .comm 2 4, .comm 3 4]
 
-private def ambientBasis (j : Fin 6) : Equiv.Perm (Fin 16) :=
+def ambientBasis (j : Fin 6) : Equiv.Perm (Fin 16) :=
   (basisWords j).eval BinaryActionData16.node1332Generators
 
-private def rowWords (i : Fin 64) : List (Fin 6) :=
+def rowWords (i : Fin 64) : List (Fin 6) :=
   ![[], [0], [1], [2], [3], [4], [5], [0,1],
     [0,2], [0,3], [0,4], [0,5], [1,2], [1,3], [1,4], [1,5],
     [2,3], [2,4], [2,5], [3,4], [3,5], [4,3], [4,5], [5,1],
@@ -36,7 +41,7 @@ private def rowWords (i : Fin 64) : List (Fin 6) :=
 def ambientRows (i : Fin 64) : Equiv.Perm (Fin 16) :=
   ((rowWords i).map ambientBasis).prod
 
-private def elements (i : Fin 64) : Original :=
+def elements (i : Fin 64) : Original :=
   ((rowWords i).map
     (derivedWordGenerators BinaryActionData16.node1332Generators basisWords)).prod
 
@@ -56,7 +61,7 @@ private theorem elements_coe (i : Fin 64) :
   rw [map_list_prod, List.map_map, hf]
   rfl
 
-private def next (i : Fin 64) (j : Fin 6) : Fin 64 :=
+def next (i : Fin 64) (j : Fin 6) : Fin 64 :=
   ![![1,2,3,4,5,6], ![0,7,8,9,10,11], ![7,0,12,13,14,15], ![8,12,0,16,17,18],
     ![9,13,16,0,19,20], ![10,14,17,21,8,22], ![11,23,18,24,25,8], ![2,1,26,27,28,29],
     ![3,26,1,30,31,32], ![4,27,30,1,33,34], ![5,28,31,35,3,36], ![6,37,32,38,39,3],
@@ -74,11 +79,11 @@ private def next (i : Fin 64) (j : Fin 6) : Fin 64 :=
     ![46,34,43,29,62,27], ![47,36,45,63,37,28], ![48,63,49,36,34,35], ![49,62,48,39,38,33],
     ![62,49,63,45,43,44], ![63,48,62,47,46,42], ![60,59,61,55,53,54], ![61,58,60,57,56,52]] i j
 
-private def conjugateRow (i : Fin 5) (j : Fin 6) : Fin 64 :=
+def conjugateRow (i : Fin 5) (j : Fin 6) : Fin 64 :=
   ![![1,2,3,4,5,11], ![1,2,3,4,17,18], ![1,26,3,16,31,11],
     ![1,12,3,16,10,6], ![3,7,1,16,31,32]] i j
 
-private def commutatorRow (i j : Fin 5) : Fin 64 :=
+def commutatorRow (i j : Fin 5) : Fin 64 :=
   ![![0,0,1,0,2], ![0,0,3,3,4], ![1,3,0,1,5],
     ![0,3,1,0,6], ![2,4,31,32,0]] i j
 
@@ -877,7 +882,7 @@ private theorem pointwise_rows_injective : ∀ i j : Fin 64,
   · exact pointwise_rows_injective_row062
   · exact pointwise_rows_injective_row063
 
-private def cayley : FiniteCayleyCertificate
+def cayley : FiniteCayleyCertificate
     (derivedWordGenerators BinaryActionData16.node1332Generators basisWords) 64 where
   elements := elements
   identity := 0

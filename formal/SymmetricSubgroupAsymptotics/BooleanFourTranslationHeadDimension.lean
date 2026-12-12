@@ -11,6 +11,8 @@ lower term; the full thirteen-dimensional endpoint needs only three
 generators and is therefore excluded. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra
 namespace SymmetricSubgroupAsymptotics

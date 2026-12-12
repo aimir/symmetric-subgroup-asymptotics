@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortComplement
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortParameterWeyl
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckLongA2Commutator
-import Mathlib.Algebra.Group.Subgroup.Pointwise
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortComplement
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortParameterWeyl
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckLongA2Commutator
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+
+@[expose] public section
 
 /-! An actual complement factorization of U at the folded short simple
 orbit. The three outer simple-root groups commute; the remaining root
 tail is normal in U. The factorization uses actual subgroup generation
 and normality, independently of the coefficient-field characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Pointwise
@@ -57,7 +62,7 @@ theorem central_root_mem_shortComplement (K : Type) [Field K] (t : K) :
         (CartanMatrix.D_diag 4) (CartanMatrix.D_transpose 4) D4_positive_definite
         (CartanMatrix.D_off_diag_nonpos 4) K (longRoot 0) ((ε : K) * t) := by
     simpa only [longSection, longTransport, Matrix.cons_val_zero, one_mul, inv_one, mul_one]
-      using he K t
+      using! he K t
   rw [he0]
   exact root_mem_functionalTail (CartanMatrix.D 4) (CartanMatrix.D_diag 4)
     (CartanMatrix.D_transpose 4) D4_positive_definite (CartanMatrix.D_off_diag_nonpos 4)

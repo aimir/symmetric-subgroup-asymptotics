@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFourRootPathPermutation
-import Mathlib.Algebra.Group.Subgroup.Map
-import Mathlib.Algebra.Group.Commute.Hom
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFourRootPathPermutation
+public import Mathlib.Algebra.Group.Subgroup.Map
+public import Mathlib.Algebra.Group.Commute.Hom
+
+@[expose] public section
 
 /-! An actual subgroup permutation preserves a commutation graph.
 Specializing to the four-node path bounds its possible permutations by
 identity and reversal, without orienting the root lengths. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGSubgroupCommutationPermutation
@@ -30,7 +35,7 @@ theorem map_equiv_iff {G : Type*} [Group G] (f : MulAut G) (R S : Subgroup G) :
   · intro h x hx y hy
     have hh := h _ ⟨x,hx,rfl⟩ _ ⟨y,hy,rfl⟩
     apply f.injective
-    simpa only [map_mul] using hh.eq
+    simpa only [map_mul] using! hh.eq
   · intro h
     rintro _ ⟨x,hx,rfl⟩ _ ⟨y,hy,rfl⟩
     exact (h x hx y hy).map f.toMonoidHom

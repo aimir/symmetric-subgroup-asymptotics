@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMatrixTwist
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4PositiveRootIndex
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateFinitePositiveNormalForm
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMatrixTwist
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4PositiveRootIndex
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateFinitePositiveNormalForm
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePGroup
+
+@[expose] public section
 
 /-! Reuse of the checked actual positive normal form for D4 triality.
 Source-Cartan transport changes no natural root unit. Consequently the
 matrix twist acts on that SAME U, whose cardinality and p-group property
 are inherited from the proved coordinate-group theorems. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

@@ -5,6 +5,7 @@ larger seed by actual subgroup inclusion. This avoids a second join table
 when every nontrivial root contains such a larger subgroup. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 
@@ -27,7 +28,7 @@ theorem eqSeedOrContainsConjugate_conjugate (H K : Subgroup G)
       change (MulAut.conj d • K).map (MulAut.conj c).toMonoidHom ≤
         W.map (MulAut.conj c).toMonoidHom
       exact Subgroup.map_mono hd
-    simpa only [map_mul, mul_smul] using hmap
+    simpa only [map_mul, mul_smul] using! hmap
 
 theorem strict_adjoin_contains_of_forest {I : Type*} {generators : I → G}
     {H K : Subgroup G} {q r : ℕ}
@@ -61,7 +62,7 @@ theorem complete_above_of_strict_contains {I : Type*} (rows : I → Subgroup G)
     (U : Subgroup G) (hHU : H ≤ U) : Covered rows U := by
   classical
   by_cases heq : U = H
-  · simpa only [heq] using hH
+  · simpa only [heq] using! hH
   · have hnot : ¬ U ≤ H := fun h => heq (le_antisymm h hHU)
     obtain ⟨g, hgU, hgH⟩ := Set.not_subset.mp hnot
     obtain ⟨c, hc⟩ := hstrict g hgH
@@ -76,9 +77,9 @@ theorem complete_above_of_strict_contains {I : Type*} (rows : I → Subgroup G)
         U.map (MulAut.conj c⁻¹).toMonoidHom
       exact Subgroup.map_mono hKU
     have hKW : K ≤ MulAut.conj c⁻¹ • U := by
-      simpa only [map_inv, inv_smul_smul] using hmap
+      simpa only [map_inv, inv_smul_smul] using! hmap
     have hcovered := covered_conjugate rows (hK _ hKW) c
-    simpa only [map_inv, smul_inv_smul] using hcovered
+    simpa only [map_inv, smul_inv_smul] using! hcovered
 
 end FiniteSubgroupAdjunctionCoverage
 end SymmetricSubgroupAsymptotics

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegralGramFinite
-import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixPairing
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegralGramFinite
+public import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixPairing
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Finiteness of norm-two lattice roots from an actual denominator-cleared
 rectangular Gram factor. No root list is supplied. -/
@@ -38,8 +42,11 @@ theorem gram_mulVec_injective (A : Matrix n n ℤ) (T : Matrix m n ℤ) (d : ℕ
     have hcx : castVector x≠0 := by
       intro h
       apply hne
-      apply castVector_injective
-      simpa [castVector] using h
+      funext a
+      change x a=0
+      have ha:=congrFun h a
+      change (x a:ℚ)=0 at ha
+      exact_mod_cast ha
     have hpos := hp.dotProduct_mulVec_pos hcx
     have hz : star (castVector x) ⬝ᵥ(rationalMatrix A*ᵥcastVector x)=0 := by
       have hz' : rationalPairing A (castVector x) (castVector x)=0 := by

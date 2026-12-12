@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalFourteenSpan
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalFourteenSpan
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+
+@[expose] public section
 
 /-! An explicit finite family for the proved original fourteen-vector
 span. Every vector belongs to the SAME least divided-power-stable

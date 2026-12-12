@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeRootGenerated
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6RelativeOppositionLattice
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOppositeWord
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeRootGenerated
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6RelativeOppositionLattice
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOppositeWord
+
+@[expose] public section
 
 /-! The displayed E6 relative opposition word is genuinely fixed and
 belongs to J. It conjugates the actual full fixed upper subgroup onto
 its opposite, using the checked ambient root-word containment. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -26,7 +31,7 @@ def relativeOpposition (K : Type) [Field K] : (Matrix GeckIndex GeckIndex K)ˣ :
 
 theorem relativeOpposition_fixed (K : Type) [Field K] (sigma : K ≃+* K) :
     unitTwist K sigma (relativeOpposition K) = relativeOpposition K := by
-  simpa only [relativeOpposition, oppositionWord, word_eq_canonicalWord] using
+  simpa only [relativeOpposition, oppositionWord, word_eq_canonicalWord] using!
     relative_word_fixed K sigma oppositionRelativeWord
 
 theorem relativeOpposition_mem_generated (K : Type) [Field K] (sigma : K ≃+* K) :

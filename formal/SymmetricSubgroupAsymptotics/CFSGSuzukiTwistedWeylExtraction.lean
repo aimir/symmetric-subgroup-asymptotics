@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiOriginalTorusAction
-import SymmetricSubgroupAsymptotics.CFSGSuzukiWeylTorus
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiOriginalTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiWeylTorus
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! A word in the original torus and a unipotent times the original Weyl
 matrix has nonzero first unipotent parameter. Both second parameters are
 retained, and are irrelevant only in the subsequent saturation theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical CharTwo commutatorElement
@@ -40,7 +45,7 @@ theorem twistedWeyl_torus_commutator (m : ℕ) (c : (Field m)ˣ) :
     rw [unipotentElement_inv]
     simp only [map_one,mul_one,zero_add]
     simpa only [torusElement_inv,inv_inv,Units.val_inv_eq_inv_val,mul_one]
-      using original_torus_conjugation m c⁻¹ 1 1
+      using! original_torus_conjugation m c⁻¹ 1 1
   have hj : h*u⁻¹*h⁻¹=unipotentElement m (c : Field m)⁻¹
       (((c : Field m)*theta m (c : Field m))⁻¹) := by
     change torusElement m c*(unipotentElement m 1 0)⁻¹*(torusElement m c)⁻¹=_

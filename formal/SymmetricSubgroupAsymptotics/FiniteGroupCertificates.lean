@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Group.Prod
-import Mathlib.Algebra.Group.Subgroup.Ker
-import Mathlib.GroupTheory.OrderOfElement
+module
+
+public import Mathlib.Algebra.Group.Prod
+public import Mathlib.Algebra.Group.Subgroup.Ker
+public import Mathlib.GroupTheory.OrderOfElement
+
+@[expose] public section
 
 /-!
 # Finite Cayley and homomorphism certificates
@@ -161,7 +165,9 @@ theorem hom_graph (x : Subgroup.closure (Set.range generators)) :
   have hx := (C.firstEquiv.symm x).property
   have hfirst : (C.firstEquiv.symm x : G × Q).1 = x :=
     congrArg Subtype.val (C.firstEquiv.apply_symm_apply x)
-  simpa only [← hfirst] using hx
+  change ((x : G), (C.firstEquiv.symm x : G × Q).2) ∈ C.graph
+  rw [← hfirst]
+  exact hx
 
 theorem hom_eq_of_graph (x : Subgroup.closure (Set.range generators)) (y : Q)
     (hxy : ((x : G),y) ∈ C.graph) : C.hom x = y := by

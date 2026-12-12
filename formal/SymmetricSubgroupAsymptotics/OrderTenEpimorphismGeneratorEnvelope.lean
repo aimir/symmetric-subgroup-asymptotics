@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.Non2PreE7SmallOrderSemisimple
 under the retained ordinary permutation generator theorem. The extra
 generator in the rounded theorem is kept in the coefficient ten. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics

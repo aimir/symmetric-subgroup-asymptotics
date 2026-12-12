@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGInvolutiveOppositeAlignmentRestriction
-import SymmetricSubgroupAsymptotics.CFSGReeFFourModelOppositeAlignment
-import SymmetricSubgroupAsymptotics.CFSGReeFFourUniqueInversionCells
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGInvolutiveOppositeAlignmentRestriction
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourModelOppositeAlignment
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourUniqueInversionCells
+
+@[expose] public section
 
 /-! Actual positive fixed elements act transitively on the disjoint
 conjugates of the actual fixed positive Sylow. Ambient alignment takes
 place in the same original F4 Model, and its unique positive conjugator
 is proved exceptional-fixed. No fixed-point lifting is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourFixedOppositeAlignment

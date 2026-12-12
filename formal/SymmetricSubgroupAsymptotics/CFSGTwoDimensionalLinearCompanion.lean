@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwoDimensionalLinearBasis
-import SymmetricSubgroupAsymptotics.CFSGSingularPairSpan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwoDimensionalLinearBasis
+public import SymmetricSubgroupAsymptotics.CFSGSingularPairSpan
+
+@[expose] public section
 
 /-! A specified nonzero vector of a two-dimensional submodule extends
 to an independent spanning pair in any ambient module. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwoDimensionalLinearBasis
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [Module.Finite K V]

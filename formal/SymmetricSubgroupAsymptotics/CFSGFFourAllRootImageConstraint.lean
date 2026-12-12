@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourShortRootAdjoint
-import SymmetricSubgroupAsymptotics.CFSGFFourLongRootFourthCoefficient
-import SymmetricSubgroupAsymptotics.CFSGQuadraticAdjointCubeConstraint
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticImageConstraint
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourShortRootAdjoint
+public import SymmetricSubgroupAsymptotics.CFSGFFourLongRootFourthCoefficient
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticAdjointCubeConstraint
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticImageConstraint
+
+@[expose] public section
 
 /-! All four original F4 simple roots, of both lengths and signs,
 have vanishing fourth conjugation coefficient on the SAME rational
 source image. Integral lattice descent proves the same over every
 commutative ring, including characteristics two and three. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

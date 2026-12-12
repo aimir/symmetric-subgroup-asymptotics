@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMaximalSubspaceAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMaximalSubspaceAction
+
+@[expose] public section
 
 /-! Intrinsic root stars are joins of the ORIGINAL projective centre
 root lines at the actual singular points of a subspace. Their covariance
@@ -6,6 +10,7 @@ under every original-model automorphism follows from the checked point
 and maximal-subspace actions. No natural shear recognition is assumed
 in these statements; the separate matrix installer proves that binding. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

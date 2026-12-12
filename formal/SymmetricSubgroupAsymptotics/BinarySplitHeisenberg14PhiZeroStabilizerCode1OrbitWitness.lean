@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.BinarySplitHeisenberg14PhiZeroStabilizerCoun
 /-! Four actual original rows for ONE quotient code. Pairwise scalar
 images, not a full stabilizer count, are independently checked below. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 2000000

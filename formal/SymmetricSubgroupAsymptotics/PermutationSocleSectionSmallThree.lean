@@ -125,14 +125,14 @@ theorem threeBlockSelectedMinimal_isPGroup_two_or_three
   have hpTop : C.p ∣ Nat.card block.Top := hpM.trans hMtop
   have finish (p : ℕ) (hp : C.p = p) : IsPGroup p M := by
     apply IsPGroup.of_card
-    simpa only [hp] using hcard
+    simpa only [hp] using! hcard
   rcases degreeFive_top_card_eq_three_or_six block hs with htop | htop
-  · have hp3 : C.p ∣ 3 := by simpa only [htop] using hpTop
+  · have hp3 : C.p ∣ 3 := by simpa only [htop] using! hpTop
     have hp : C.p = 3 :=
       ((Nat.dvd_prime Nat.prime_three).mp hp3).resolve_left C.p_prime.ne_one
     exact Or.inr (finish 3 hp)
   · have hp6 : C.p ∣ 2 * 3 := by
-      simpa only [show 2 * 3 = 6 by norm_num, htop] using hpTop
+      simpa only [show 2 * 3 = 6 by norm_num, htop] using! hpTop
     rcases C.p_prime.dvd_mul.mp hp6 with hp2 | hp3
     · have hp : C.p = 2 :=
         ((Nat.dvd_prime Nat.prime_two).mp hp2).resolve_left C.p_prime.ne_one
@@ -174,7 +174,7 @@ theorem threeBlockSelectedSoclePart_normalGen_le_one
       refine ⟨hR, ?_⟩
       intro hp2
       apply hM.2.1
-      simpa only [inf_idem] using
+      simpa only [inf_idem] using!
         (isPGroup_inf_eq_bot_of_coprime 2 3 (by norm_num) M M hp2 hp3)
   have hH₂le : H₂ ≤ minimalNormalSoclePart Q R := by
     apply minimalNormalSoclePart_le_of

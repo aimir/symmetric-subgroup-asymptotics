@@ -29,7 +29,7 @@ theorem binaryCentralOmegaSubmodule_bot :
   · intro h
     apply Additive.toMul.injective
     apply binaryCentralOmegaEmbedding_injective
-    simpa only [toMul_zero, map_one] using h
+    simpa only [toMul_zero, map_one] using! h
   · rintro rfl
     exact map_one _
 

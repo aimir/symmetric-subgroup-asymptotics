@@ -11,6 +11,8 @@ quotients are intentionally excluded and retained for the degree8 comparator.
 The arbitrary original denominator N is never replaced. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -133,7 +135,7 @@ theorem quotientSocle (hB : IsPGroup 2 B)
     have hcard : Nat.card R=4 := by
       rw [Nat.card_congr Multiplicative.toAdd,Nat.card_fun,Nat.card_fin,Nat.card_zmod]
       norm_num
-    exact (actionKernel_card_le_of_comp sigma f hf).trans (by simpa only [hcard] using hk)
+    exact (actionKernel_card_le_of_comp sigma f hf).trans (by simpa only [hcard] using! hk)
   have hcop : Nat.Coprime 3 (Nat.card D) := by
     rw [hm]
     exact (by decide : Nat.Coprime 3 2).pow_right m

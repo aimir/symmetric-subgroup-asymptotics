@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalFoldedEquivalence
-import SymmetricSubgroupAsymptotics.CFSGFFourE6ExceptionalFoldedAutomorphism
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalFoldedEquivalence
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6ExceptionalFoldedAutomorphism
+
+@[expose] public section
 
 /-! The exceptional automorphism of the literal ORIGINAL F4 Model in
 every finite characteristic-two field. The proved parameter-preserving
@@ -7,6 +11,7 @@ source/folded equivalence transports the checked norm/quotient action.
 All signed original parameters are retained. Ordinary F4 simplicity is
 not assumed, including over the Tits defining field of two elements.
 -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

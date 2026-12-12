@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.McIverNeumannPermutationSection
 than the logarithm of the group order. This uses the already retained
 McIver--Neumann input on the literal image of each actual subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics

@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.OriginalAffineBoundedSharpCoTwoTopRefinement
 obstruction has rank≤3, contradicting its failed-three field. No CFSG,
 model callback, generator hypothesis or original-group IH is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ElementarySylowEightActualTopObstructionFalse
 

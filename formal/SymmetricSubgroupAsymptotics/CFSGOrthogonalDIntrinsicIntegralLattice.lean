@@ -8,6 +8,7 @@ whose upper-left diagonal has even sum. This is a genuine submodule of
 FULL integer matrices, not a redefinition of the original source lattice. -/
 set_option autoImplicit false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIntrinsicIntegralLattice
 open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDCartanParityLattice
 variable (r : ℕ)

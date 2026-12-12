@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveSerreStrings
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveSerreStrings
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! Completion of the six-positive-root bracket table in the literal
 original rational Serre quotient. The highest vector is central in the
@@ -18,7 +22,6 @@ private theorem short_highest_eq (neg : Bool) :
 
 theorem short_highest_zero (neg : Bool) : ⁅shortVector neg,highestVector neg⁆=0 := by
   have he := congrArg (fun v:L=>⁅shortVector neg,v⁆) (string_one_two neg)
-  dsimp only at he
   rw [leibniz_lie,short_string_one,short_string_two,smul_lie,lie_smul,lie_self,
     smul_zero,zero_add,lie_smul,←short_highest_eq] at he
   have hz : (6:ℚ) • ⁅shortVector neg,highestVector neg⁆=0 := by
@@ -33,7 +36,6 @@ theorem string_one_three_zero (neg : Bool) : ⁅stringVector neg 1,stringVector 
 
 theorem long_highest_zero (neg : Bool) : ⁅longVector neg,highestVector neg⁆=0 := by
   have he := congrArg (fun v:L=>⁅longVector neg,v⁆) (string_one_two neg)
-  dsimp only at he
   rw [leibniz_lie,long_string_one,long_string_two,zero_lie,lie_zero,zero_add,lie_smul] at he
   exact (smul_eq_zero.mp he.symm).resolve_left (by norm_num)
 
@@ -49,7 +51,6 @@ theorem string_highest_zero (neg : Bool) (k : ℕ) : ⁅stringVector neg k,highe
 
 theorem string_two_three_zero (neg : Bool) : ⁅stringVector neg 2,stringVector neg 3⁆=0 := by
   have he := congrArg (fun v:L=>⁅shortVector neg,v⁆) (string_one_three_zero neg)
-  dsimp only at he
   rw [lie_zero,leibniz_lie,short_string_one,short_string_three,smul_lie,lie_zero,add_zero] at he
   exact (smul_eq_zero.mp he).resolve_left (by norm_num)
 

@@ -5,6 +5,7 @@ import Mathlib.SetTheory.Cardinal.Finite
 literal determinant-one matrices. Its order is therefore at most the
 full matrix-space cardinality. No classical-group order formula is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

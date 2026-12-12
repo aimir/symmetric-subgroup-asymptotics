@@ -15,6 +15,7 @@ term is literal, and its first ternary coordinate separates under conjugacy.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
 noncomputable section
 open scoped Classical commutatorElement
@@ -348,7 +349,7 @@ def kernelCharacter : projection.ker →* C3 where
     change Multiplicative.ofAdd (ternaryCoordinate ((x * y).left.1)) =
       Multiplicative.ofAdd (ternaryCoordinate x.left.1) *
         Multiplicative.ofAdd (ternaryCoordinate y.left.1)
-    simpa [hx.1, C2Wreath.swapAut_one] using
+    simpa [hx.1, C2Wreath.swapAut_one] using!
       ternaryCoordinate_mul_of_even x.left.1 y.left.1 hx.2.1 hy.2.1
 
 private theorem kernelCharacter_separating :

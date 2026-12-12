@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationFiniteFields
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCharTwoModels
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationFiniteFields
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCharTwoModels
+
+@[expose] public section
 
 /-! Exact original type-B model generation. In odd characteristic the
 actual natural pair descends through the centre and the checked original
@@ -7,6 +11,7 @@ Serre projective equivalence. Characteristic two uses the previously
 proved actual action-image restriction to type C, with no scalar-commutant
 claim for the odd-dimensional natural representation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -23,7 +28,7 @@ theorem projective_exists_generating_pair (h2 : (2 : K) ≠ 0) (s : ℕ)
   refine ⟨pi x, pi y, ?_⟩
   have he := congrArg (Subgroup.map pi) hxy
   simpa only [MonoidHom.map_closure, Set.image_insert_eq, Set.image_singleton,
-    Subgroup.map_top_of_surjective pi (QuotientGroup.mk'_surjective _)] using he
+    Subgroup.map_top_of_surjective pi (QuotientGroup.mk'_surjective _)] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationModels
 
@@ -47,7 +52,7 @@ theorem typeB_odd_twoGenerated (s : ℕ) (q : CFSG.PrimePower) (hq : q.prime ≠
   have he := congrArg (Subgroup.map e.symm.toMonoidHom) hxy
   simpa only [MonoidHom.map_closure, Set.image_insert_eq, Set.image_singleton,
     Subgroup.map_top_of_surjective e.symm.toMonoidHom e.symm.surjective,
-    Finset.coe_insert, Finset.coe_singleton] using he
+    Finset.coe_insert, Finset.coe_singleton] using! he
 
 theorem typeB_twoGenerated (s : ℕ) (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.B (s + 3) q)] : TwoGenerated (CFSG.Models.B (s + 3) q) := by

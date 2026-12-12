@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticMaximalSingularGallery
-import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarSemilinearPiece
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticMaximalSingularGallery
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarSemilinearPiece
+
+@[expose] public section
 
 /-! The field components of local semilinear pieces on actual maximal
 Q-singular spaces agree along the proved maximal gallery. This needs
 only dimension at least three, not a split orthogonal model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGQuadraticMaximalFieldCoherence
@@ -14,14 +19,14 @@ variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [Module.Finite K 
 
 theorem exists_plane_le (S : Submodule K V) (hS : 2 ≤ Module.finrank K S) :
     ∃ W : Submodule K V, W ≤ S ∧ Module.finrank K W = 2 := by
-  have hd : Module.finrank K (Fin 2 → K) ≤ Module.finrank K S := by simpa using hS
+  have hd : Module.finrank K (Fin 2 → K) ≤ Module.finrank K S := by simpa using! hS
   obtain ⟨e, he⟩ := finrank_le_iff_exists_linearMap.mp hd
   let F : (Fin 2 → K) →ₗ[K] V := S.subtype.comp e
   refine ⟨F.range, ?_, ?_⟩
   · rintro _ ⟨x, rfl⟩
     exact (e x).property
   · have hF : Function.Injective F := S.subtype_injective.comp he
-    simpa using LinearMap.finrank_range_of_inj hF
+    simpa using! LinearMap.finrank_range_of_inj hF
 
 theorem piece_fields_eq_of_intersection (Q : QuadraticForm K V) (f : Equiv.Perm (Points Q))
     (W Z : Subspaces Q) (sigma tau : K ≃+* K)

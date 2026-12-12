@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckNormalizerEnvelopeTwist
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylIntersectionFactor
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralWord
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckNormalizerEnvelopeTwist
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylIntersectionFactor
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralWord
+
+@[expose] public section
 
 /-! The literal positive inversion subgroup and its natural inclusion.
 The twist of a fixed-word inversion factor stays in the same subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -61,7 +66,7 @@ def inversionTwistElement (K : Type) [Field K] (sigma : K≃+*K)
   refine ⟨⟨unitTwist K sigma v.val.val,hpos⟩,?_⟩
   change MulAut.conj (canonicalWord rawData K w) (unitTwist K sigma v.val.val)∈Negative K
   have hw : unitTwist K sigma (canonicalWord rawData K w)=canonicalWord rawData K w := by
-    simpa only [word_eq_canonicalWord] using hW
+    simpa only [word_eq_canonicalWord] using! hW
   have hn : unitTwist K sigma (MulAut.conj (canonicalWord rawData K w) v.val.val)∈Negative K := by
     have hm : unitTwist K sigma (MulAut.conj (canonicalWord rawData K w) v.val.val)∈
         (Negative K).map (unitTwist K sigma).toMonoidHom := ⟨_,v.property,rfl⟩

@@ -5,6 +5,7 @@ import Mathlib.Tactic.Ring
 grade one because the last two diagonal weights are one and zero. -/
 set_option autoImplicit false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDUniformRootGrading
 open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDOriginalRootCandidates
 open CFSGOrthogonalDUniformRationalFamily CFSGOrthogonalDUniformGramCoordinates

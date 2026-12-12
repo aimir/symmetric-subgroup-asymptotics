@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryPairPrefixChart
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairPrefixChart
+
+@[expose] public section
 
 /-! The zero-cut extension attached to an arbitrary original pair frame
 and normal subgroup. The quotient, its kernel, and its conjugation action

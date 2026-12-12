@@ -5,6 +5,9 @@ This checks integers, not a catalogue of groups or actions. Degree32 is
 excluded because its faithful irreducible complement requires the separate
 Clifford argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 namespace SymmetricSubgroupAsymptotics
 
 theorem fullAffine_component_integer_budget_bounded {p d : ℕ}

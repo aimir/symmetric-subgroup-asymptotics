@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelNormalization
-import SymmetricSubgroupAsymptotics.CFSGDiagonalMatrixUnits
-import Mathlib.Algebra.Group.Subgroup.Pointwise
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelNormalization
+public import SymmetricSubgroupAsymptotics.CFSGDiagonalMatrixUnits
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+
+@[expose] public section
 
 /-! Literal positive-times-torus factorization of the soluble envelope.
 Every torus element is a genuine diagonal unit; no uniqueness or

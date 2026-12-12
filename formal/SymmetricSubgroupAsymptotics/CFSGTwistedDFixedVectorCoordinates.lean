@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalQuadraticTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalQuadraticTwist
+
+@[expose] public section
 
 /-! Every coordinate except the final paired coordinates is literally
 fixed by the coefficient automorphism on the actual fixed-vector carrier. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorCoordinates
 open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDGenerationForkTorus

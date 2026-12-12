@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveCover
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveCover
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoTorus
+
+@[expose] public section
 
 /-! A direct upper bound for the ORIGINAL unitary simple model. The
 proved natural covers are surjective, and their domains inject into
 the full matrix space over the quadratic field. No unitary order
 formula or identification with an independently named group is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

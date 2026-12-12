@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveUnipotent
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSylowCenterFamily
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPlaneRootLine
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveUnipotent
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSylowCenterFamily
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPlaneRootLine
+
+@[expose] public section
 
 /-! Arbitrary automorphisms of the ACTUAL central quotient preserve
 its actual projected highest-root subgroup family. The proof acts on
 the projected Sylow itself; no lift of an automorphism to the natural
 matrix group or universal-cover identification is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexProjectiveRootFamily

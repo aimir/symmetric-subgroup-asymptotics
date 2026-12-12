@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryNormalSparseRegistry
-import SymmetricSubgroupAsymptotics.PrimeSubdirectNormalRank
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryNormalSparseRegistry
+public import SymmetricSubgroupAsymptotics.PrimeSubdirectNormalRank
+
+@[expose] public section
 
 /-! Exact ambient-normal head maxima from a complete literal registry.
 Finite head values and containment masks must be proved on the original
 states. Registry completeness supplies every original normal subgroup;
 no stored profile or normal-head maximum is accepted as an assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

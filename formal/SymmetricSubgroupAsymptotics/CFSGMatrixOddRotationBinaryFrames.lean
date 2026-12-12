@@ -7,6 +7,9 @@ literal matrix fibres. B^3=1 justifies B^-1=B^2 in those actual units.
 No whole power, source invertibility or generation claim is inferred from
 selected rows/vectors, numerical output, or a name-based model transfer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMatrixOddRotationBinaryFrames
 open CFSG.Models CFSGReduction

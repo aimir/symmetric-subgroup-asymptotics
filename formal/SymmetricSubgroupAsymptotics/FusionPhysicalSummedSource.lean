@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.GrowingQuotientHotKernel
+module
+
+public import SymmetricSubgroupAsymptotics.GrowingQuotientHotKernel
+
+@[expose] public section
 
 /-!
 # Physical transfer for estimates already summed over complete sources
@@ -14,6 +18,7 @@ reopening or independently maximizing any normal axis or source fibre.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -48,6 +53,11 @@ theorem fusionPhysical_summedSource_normalized_bound
       (exactBenchmark_pos (b + w)).le
   have hphysical := fusionPhysical_original_weight U P hP
   simp only [Fintype.card_fin, Nat.add_comm w b] at hphysical
+  have hfU : Fintype.ofFinite (Subgroup U) =
+      (inferInstance : Fintype (Subgroup U)) := Subsingleton.elim _ _
+  have hfJ : Fintype.ofFinite (Subgroup (Equiv.Perm (Fin b))) =
+      (inferInstance : Fintype (Subgroup (Equiv.Perm (Fin b)))) := Subsingleton.elim _ _
+  rw [hfU, hfJ] at hphysical
   have hnormalized :
       (Nat.card
           (FusionOrbitFamily U (FusionAcceptedOrbitPredicate U P)) : ℝ) /

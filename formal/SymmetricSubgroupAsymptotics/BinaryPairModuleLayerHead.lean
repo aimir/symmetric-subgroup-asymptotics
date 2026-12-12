@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.RepresentationCoinvariantExactDenominator
 inside the original point-module radical. The lower layer is charged
 only after dividing by that product and its own intrinsic radical. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 

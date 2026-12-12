@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDProjectiveRealization
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDProjectiveRealization
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! The ORIGINAL type-D model has at most as many elements as its
 literal 2r by 2r matrix space. This uses the actual projective
 realization and cardinal monotonicity, not an orthogonal order formula. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDOriginalOrderUpper
@@ -35,6 +40,6 @@ theorem typeD_order_le_matrix_power (r : ℕ) (hr : 4≤r) (q : CFSG.PrimePower)
   obtain ⟨s,rfl⟩ : ∃s : ℕ,r=s+4 := ⟨r-4,by omega⟩
   let e := serreProjectiveEquivElementaryProjective q.Field s
   rw [Nat.card_congr e.toEquiv]
-  simpa only [q.card_field] using elementaryProjective_card_le_matrix_power q.Field (s+4)
+  simpa only [q.card_field] using! elementaryProjective_card_le_matrix_power q.Field (s+4)
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDOriginalOrderUpper

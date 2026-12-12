@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootOrbitTransitive
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootCentralizerCardinality
-import SymmetricSubgroupAsymptotics.CFSGNormTwoRootNegation
-import SymmetricSubgroupAsymptotics.CFSGIntegralNormTwoSigns
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootOrbitTransitive
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootCentralizerCardinality
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoRootNegation
+public import SymmetricSubgroupAsymptotics.CFSGIntegralNormTwoSigns
+
+@[expose] public section
 
 /-! A small positive orthogonal-root witness at ONE original root
 transports to a uniform commuting-root bound at every original root.
 Actual Weyl words preserve the integer pairing; positive representatives
 of distinct original positive roots cannot collide by opposite signs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOrthogonalTransport
@@ -31,7 +36,7 @@ def positiveRepresentative (k : Roots A) : PositiveRoot A := by
     have heven (i : Fin r) : Even (A i i) := by rw [hd i];exact ⟨1,rfl⟩
     have hn := (norm_two_coordinates_one_sign A hs hp heven ho k.val k.property).resolve_left hk
     intro i
-    simpa only [negative_val,Pi.neg_apply] using neg_nonneg.mpr (hn i)
+    simpa only [negative_val,Pi.neg_apply] using! neg_nonneg.mpr (hn i)
 
 theorem positiveRepresentative_val (k : Roots A) :
     (positiveRepresentative A hd hs hp ho k).val.val=k.val ∨
@@ -66,7 +71,7 @@ theorem positiveRepresentative_eq_implies (k l : Roots A)
   · exact Or.inr (hk.symm.trans (hv.trans hl))
   · right
     have hh := hk.symm.trans (hv.trans hl)
-    simpa only [neg_neg] using congrArg Neg.neg hh
+    simpa only [neg_neg] using! congrArg Neg.neg hh
   · exact Or.inl (neg_injective (hk.symm.trans (hv.trans hl)))
 
 theorem transported_positive_injective {m : ℕ} (w : List (Fin r))
@@ -79,10 +84,10 @@ theorem transported_positive_injective {m : ℕ} (w : List (Fin r))
     apply Subtype.ext
     apply Subtype.ext
     apply (wordLinear A hs hp b₀ s₀ w).injective
-    simpa only [wordLinear_root] using h
+    simpa only [wordLinear_root] using! h
   · have hlin : wordLinear A hs hp b₀ s₀ w (f t).val.val=
         wordLinear A hs hp b₀ s₀ w (-(f s).val.val) := by
-      simpa only [map_neg,wordLinear_root] using h
+      simpa only [map_neg,wordLinear_root] using! h
     exact (positive_roots_ne_negative A (f t) (f s)
       ((wordLinear A hs hp b₀ s₀ w).injective hlin)).elim
 
@@ -113,6 +118,6 @@ theorem uniform_commuting_card_of_orthogonal_witness {m : ℕ} (a : Roots A)
     apply hg
     exact congrArg Subtype.val he
   have hc := Nat.card_le_card_of_injective enc henc
-  simpa only [Nat.card_fin,Nat.card_eq_fintype_card,Fintype.card_fin,Fintype.card_coe] using hc
+  simpa only [Nat.card_fin,Nat.card_eq_fintype_card,Fintype.card_fin,Fintype.card_coe] using! hc
 
 end SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOrthogonalTransport

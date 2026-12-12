@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterAdjointTriple
-import SymmetricSubgroupAsymptotics.CFSGQuadraticRankOneIntertwiner
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterAdjointTriple
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticRankOneIntertwiner
+
+@[expose] public section
 
 /-! The genuine signed original outer words satisfy the inverse-parameter
 constraint, detected by their original coefficient-one adjoint triple.
 No rank-one group identification or automorphism lift is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix Classical

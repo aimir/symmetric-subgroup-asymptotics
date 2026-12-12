@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierS16CertifiedAxisRouting
-import SymmetricSubgroupAsymptotics.BinaryDegreeEightSixteenPhysicalDecoration
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierS16CertifiedAxisRouting
+public import SymmetricSubgroupAsymptotics.BinaryDegreeEightSixteenPhysicalDecoration
+
+@[expose] public section
 
 /-!
 # Type-valued positive carrier routes with their finite tags retained
@@ -17,6 +21,7 @@ The critical E8 degree-eight branch is kept outside the positive package.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Pointwise
 

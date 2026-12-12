@@ -1,7 +1,11 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Pi
-import Mathlib.Order.MinMax
-import Mathlib.Algebra.Group.Pi.Lemmas
-import Mathlib.Algebra.BigOperators.Pi
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Pi
+public import Mathlib.Order.MinMax
+public import Mathlib.Algebra.Group.Pi.Lemmas
+public import Mathlib.Algebra.BigOperators.Pi
+
+@[expose] public section
 
 /-! A dependent product over an involution splits into singleton and paired
 orbit factors. The representative is the smaller index. This is literal
@@ -26,7 +30,7 @@ include hp
 theorem representative_mem (j : I) : min j (p j) ∈ representatives p := by
   simp only [representatives, Finset.mem_filter, Finset.mem_univ, true_and]
   by_cases h : j ≤ p j
-  · simpa only [min_eq_left h] using h
+  · simpa only [min_eq_left h] using! h
   · rw [min_eq_right (le_of_not_ge h), hp]
     exact le_of_not_ge h
 

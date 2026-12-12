@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGPGeneratedCentralKernel
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedPositiveSylow
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedOriginalProjection
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalOppositeSylows
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPGeneratedCentralKernel
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedPositiveSylow
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedOriginalProjection
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalOppositeSylows
+
+@[expose] public section
 
 /-! The map from literal J to the SAME original projective triality
 model has central kernel. The second central layer is controlled by

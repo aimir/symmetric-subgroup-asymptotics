@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.GroupTheory.PGroup
-import Mathlib.Data.Nat.Log
+module
+
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.GroupTheory.PGroup
+public import Mathlib.Data.Nat.Log
+
+@[expose] public section
 
 /-!
 # Definitions for scalar-F4 heads
@@ -12,6 +16,7 @@ proof.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairInvariantAxes
 model literally equivalent to the original action. The normal axis is
 then recovered from the same original subgroup, rather than enumerated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 open BinaryHeisenbergEightNaturalHeads
@@ -76,7 +79,7 @@ theorem heisenbergFullSplitEquiv_inl_mem_iff
     change F.physicalFlip v (F.frame (i,0)) = _ at hx
     have ht : F.affineTranslation u = F.bits k := F.affineTranslation_kernel k
     rw [F.physicalFlip_apply_frame,hku,ht] at hx
-    simpa only [zero_add,Equiv.Perm.one_apply] using
+    simpa only [zero_add,Equiv.Perm.one_apply] using!
       (congrArg Prod.snd (F.frame.injective hx)).symm
   have h := F.bits_mem_ambientAxis N k
   rw [hbits] at h

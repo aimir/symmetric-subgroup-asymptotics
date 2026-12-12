@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.FiniteSymmetricChainProduct
-import SymmetricSubgroupAsymptotics.FiniteSymmetricChainTransport
-import SymmetricSubgroupAsymptotics.PrimeCosetGridCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteSymmetricChainProduct
+public import SymmetricSubgroupAsymptotics.FiniteSymmetricChainTransport
+public import SymmetricSubgroupAsymptotics.PrimeCosetGridCoordinates
+
+@[expose] public section
 
 /-! Every actual recursive prime coset grid has symmetric-chain
 coordinates for its componentwise order. No antichain width is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics

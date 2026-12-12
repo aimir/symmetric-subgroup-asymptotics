@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryPlaneWreathIrreducible
-import SymmetricSubgroupAsymptotics.TernaryPermutationWreathEmbedding
-import SymmetricSubgroupAsymptotics.IrreducibleAbelianSemidirectSubgroup
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPlaneWreathIrreducible
+public import SymmetricSubgroupAsymptotics.TernaryPermutationWreathEmbedding
+public import SymmetricSubgroupAsymptotics.IrreducibleAbelianSemidirectSubgroup
+
+@[expose] public section
 
 /-! The local binary linear group acts faithfully on the three nonzero
 vectors. Its wreath therefore inherits actual-image normal bounds from

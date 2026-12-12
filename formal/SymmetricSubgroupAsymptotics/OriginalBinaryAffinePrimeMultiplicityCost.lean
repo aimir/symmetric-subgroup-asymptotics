@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.ActualWreathChiefPrimeMultiplicityBudget
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineJointCharacteristicCost
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathChiefPrimeMultiplicityBudget
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineJointCharacteristicCost
+
+@[expose] public section
 
 /-! Joint prime-multiplicity costs on the ORIGINAL binary affine block
 component. The quotient order divides its literal faithful GL order; its
 actual chief trace is used, including all nonabelian selected factors.
 No solvability or CFSG model hypothesis is imposed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffinePrimeMultiplicityCost
 open OriginalAffineBlockCharacteristicHead ActualWreathChiefPrimeMultiplicityBudget
@@ -31,7 +36,7 @@ theorem translation_tail_cost_le (e : ℕ)
     (hc : ActualWreathOrdinaryChiefRecurrence.ChiefCost i (quotientState J block P) c) :
     c ≤ binaryOrderCost (Nat.card (block.Component ⧸ P.V)) e := by
   have hI : 2 ≤ Fintype.card block.Points := by
-    simpa only [Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   exact cost_le_binaryOrderCost hc hI e ht
 
 theorem genRank_le_primeMultiplicityCost (hp : P.p = 2) (e : ℕ)

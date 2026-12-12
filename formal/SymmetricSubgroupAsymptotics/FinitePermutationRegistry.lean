@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.FiniteCayleyGroup
-import SymmetricSubgroupAsymptotics.FinitePermutationEncoding
-import SymmetricSubgroupAsymptotics.BinarySylowCoverage
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteCayleyGroup
+public import SymmetricSubgroupAsymptotics.FinitePermutationEncoding
+public import SymmetricSubgroupAsymptotics.BinarySylowCoverage
+
+@[expose] public section
 
 /-!
 # Soundness of finite row-mask action registries
@@ -12,6 +16,7 @@ permutation subgroups, not equality of abstract group identifiers.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

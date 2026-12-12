@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGCosetDataIndex
-import SymmetricSubgroupAsymptotics.CFSGConnectedRootParameterField
-import Mathlib.GroupTheory.GroupAction.ConjAct
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCosetDataIndex
+public import SymmetricSubgroupAsymptotics.CFSGConnectedRootParameterField
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Count semilinear root-parameter actions modulo a proved scalar
 subgroup. This does not assume a classification of automorphisms: the
 actual common-field formula, root-parameter faithfulness, and scalar lift
 are explicit inputs discharged by the later original-model consumers. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSemilinearRootCosetIndex
 open CFSGCosetDataIndex

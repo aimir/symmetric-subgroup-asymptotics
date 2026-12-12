@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedOppositeAlignment
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPerfectProjection
-import SymmetricSubgroupAsymptotics.CFSGQuotientOppositeAlignment
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedOppositeAlignment
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPerfectProjection
+public import SymmetricSubgroupAsymptotics.CFSGQuotientOppositeAlignment
+
+@[expose] public section
 
 /-! Positive-conjugator alignment descends through the actual surjection
 onto the SAME original Ree derived/full-centre quotient for m>0. Only
 the proved positive restriction is used; no quotient automorphism lifts
 to the fixed group. The parameter m=0 is deliberately excluded. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalOppositeAlignment

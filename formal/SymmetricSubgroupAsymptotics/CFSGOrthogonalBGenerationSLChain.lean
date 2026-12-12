@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationElements
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSLDouble
-import SymmetricSubgroupAsymptotics.CFSGMatrixIdentityExtension
-import Mathlib.Algebra.Group.Units.Hom
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationElements
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSLDouble
+public import SymmetricSubgroupAsymptotics.CFSGMatrixIdentityExtension
+public import Mathlib.Algebra.Group.Units.Hom
+
+@[expose] public section
 
 /-! Literal SL chain matrices inside the actual B elementary group.
 Membership follows from the original adjacent B roots and checked SL
 generation; no full orthogonal-group identification is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationSLChain

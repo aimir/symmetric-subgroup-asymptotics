@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalPresentation
-import SymmetricSubgroupAsymptotics.PrimeDerivedIntersectionImage
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalPresentation
+public import SymmetricSubgroupAsymptotics.PrimeDerivedIntersectionImage
+
+@[expose] public section
 
 /-! If the full original mixed commutator is the derived intersection,
 the relative radical equals that same intersection. All original powers
 are included: their containment follows from the actual ambient evaluation
 kernel. The resulting head is exactly the actual quotient-image dimension. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 

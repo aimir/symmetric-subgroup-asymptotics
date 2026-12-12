@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexCenterCard
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
-import Mathlib.Algebra.CharP.Two
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexCenterCard
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
+public import Mathlib.Algebra.CharP.Two
+
+@[expose] public section
 
 /-! The SAME elementary D centre has order at most two. Literal scalar
 recognition and preservation of the actual Q=1 vector force its scalar

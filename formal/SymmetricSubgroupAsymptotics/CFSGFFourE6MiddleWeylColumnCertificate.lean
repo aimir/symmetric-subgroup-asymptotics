@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleWeylColumnPilot
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleWeylColumnPilot
+
+@[expose] public section
 
 /-! A reusable sparse certificate for an arbitrary norm26 basis column.
 All data and transition assertions are over F2. Group-word conclusions
 require the separately proved actual-action installer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleWeylColumnCertificate
@@ -40,7 +45,7 @@ theorem right_transitions_of_blocks (states : Fin 57→Finset (Fin 26))
   rw [←he]
   exact hblocks b k
 
-private theorem zero_blocks (b : Fin 7) (n : Fin 8) : ∀j : Fin 26,
+theorem zero_blocks (b : Fin 7) (n : Fin 8) : ∀j : Fin 26,
     (∑r ∈ rightSupports (rightBlock b n).castSucc,
       oneEntry (rightActions (rightBlock b n)).1 (rightActions (rightBlock b n)).2 j r)=
       supportValue (rightSupports (rightBlock b n).succ) j := by

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.TernaryLocalWidth
-import Mathlib.Algebra.Order.Ring.Nat
+module
+
+public import SymmetricSubgroupAsymptotics.TernaryLocalWidth
+public import Mathlib.Algebra.Order.Ring.Nat
+
+@[expose] public section
 
 /-! Arithmetic for the self-proved ternary width route. All divisions are
 natural-number divisions, taken before the fibre dimension is multiplied.

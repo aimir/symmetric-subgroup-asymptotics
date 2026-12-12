@@ -1,10 +1,15 @@
-import Mathlib.GroupTheory.GroupAction.Basic
-import Mathlib.Algebra.Group.Subgroup.Defs
+module
+
+public import Mathlib.GroupTheory.GroupAction.Basic
+public import Mathlib.Algebra.Group.Subgroup.Defs
+
+@[expose] public section
 
 /-! A normal subgroup fixing one point fixes its whole group orbit.
 This is an action statement, without any transitivity or faithfulness
 assumption on the ambient action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.NormalSubgroupOrbitFixed
 variable {G X : Type*} [Group G] [MulAction G X]

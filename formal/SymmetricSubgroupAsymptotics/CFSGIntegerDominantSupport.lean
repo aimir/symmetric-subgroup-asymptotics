@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegerPairingPositiveDescent
-import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixPairing
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegerPairingPositiveDescent
+public import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixPairing
+
+@[expose] public section
 
 /-! Elementary support propagation for a nonnegative dominant vector
 in an integral matrix with nonpositive off-diagonal entries. -/

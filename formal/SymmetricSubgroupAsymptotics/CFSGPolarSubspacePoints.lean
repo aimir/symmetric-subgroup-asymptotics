@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSingularPlaneTriangle
-import SymmetricSubgroupAsymptotics.CFSGSingularPairSpan
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSingularPlaneTriangle
+public import SymmetricSubgroupAsymptotics.CFSGSingularPairSpan
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+@[expose] public section
 
 /-! Literal singular points and subspaces, and their exact incidence.
 These elementary linear facts require no polar-space classification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGPolarSubspacePoints
 open CFSGSingularPlaneTriangle

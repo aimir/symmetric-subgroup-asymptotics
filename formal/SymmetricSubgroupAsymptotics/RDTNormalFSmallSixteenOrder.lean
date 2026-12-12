@@ -5,6 +5,9 @@ source of order at most128. A nontrivial normal denominator leaves a
 quotient of order at most64; the trivial denominator retains the original
 faithful transitive centre bound. No source or normal catalogue is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.RDTNormalFSmallSixteenOrder
 open MarkedC4.ActualNormalFMarkedPeel MarkedC4.RDTNormalFInterface
@@ -19,14 +22,14 @@ theorem top_packet_of_card_bounds
       Real.logb 2 (n : ℝ) ≤ k := by
     apply (Real.logb_le_iff_le_rpow (by norm_num : (1 : ℝ) < 2)
       (by exact_mod_cast hn)).mpr
-    simpa only [Real.rpow_natCast, Nat.cast_pow, Nat.cast_ofNat] using
+    simpa only [Real.rpow_natCast, Nat.cast_pow, Nat.cast_ofNat] using!
       (show (n : ℝ) ≤ (2 ^ k : ℕ) by exact_mod_cast hk)
   have hdlog : commutatorLog (⊤ : Subgroup Q) ≤ 2 := by
     change Real.logb 2 (Nat.card (commutator Q) : ℝ) ≤ 2
-    simpa only [Nat.cast_ofNat] using hlog _ 2 Nat.card_pos (by simpa using hderived)
+    simpa only [Nat.cast_ofNat] using! hlog _ 2 Nat.card_pos (by simpa using! hderived)
   have hzlog : centralLog (⊤ : Subgroup Q) ≤ 4 := by
     simpa only [centralLog, targetCentralizer, Subgroup.coe_top,
-      Subgroup.centralizer_univ] using hlog _ 4 Nat.card_pos (by simpa using hcenter)
+      Subgroup.centralizer_univ, Nat.cast_ofNat] using! hlog _ 4 Nat.card_pos (by simpa using! hcenter)
   exact ⟨⊤, inferInstance, by linarith, hzlog⟩
 
 theorem all_nonabelian_quotients
@@ -57,7 +60,7 @@ theorem all_nonabelian_quotients
         apply hnonab
         intro a b
         apply e.injective
-        simpa only [map_mul] using h (e a) (e b)
+        simpa only [map_mul] using! h (e a) (e b)
       obtain ⟨x⟩ := (Nat.card_pos_iff.mp (by rw [hdegree]; decide : 0 < Nat.card X)).1
       have h := transitive_nonabelian_center_card_lt x hnonabG
       rw [hdegree] at h

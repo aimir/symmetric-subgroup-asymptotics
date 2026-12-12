@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6DiagonalOrbitFaithful
-import SymmetricSubgroupAsymptotics.CFSGFFourE6PairNormalizerScalars
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalPositiveDiagramImage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6DiagonalOrbitFaithful
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6PairNormalizerScalars
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalPositiveDiagramImage
+
+@[expose] public section
 
 /-! Four scalar actions of the retained diagonal subgroup of the same
 original characteristic-two F4 Model. The scalar actions are faithful;
 no identification with a torus or ordinary F4 simplicity is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -50,7 +55,7 @@ theorem exists_model_diagonal_scalars (d : Model CartanMatrix.F₄ K)
   apply rawHom_injective K
   simp only [map_mul,map_inv,rawHom_root,
     CFSGFFourE6FixedGeneratedGroup.folded_root_eq_orbitParameter]
-  simpa only [rawOrbit_id] using hc i t
+  simpa only [rawOrbit_id] using! hc i t
 
 theorem model_diagonal_eq_one_of_simple_fixed (d : Model CartanMatrix.F₄ K)
     (hdD : d∈modelDiagonalPart K)
@@ -61,8 +66,8 @@ theorem model_diagonal_eq_one_of_simple_fixed (d : Model CartanMatrix.F₄ K)
       intro i t
       have h := congrArg (rawHom K) (hfixed i t)
       simpa only [map_mul,map_inv,rawHom_root,
-        CFSGFFourE6FixedGeneratedGroup.folded_root_eq_orbitParameter] using h)
+        CFSGFFourE6FixedGeneratedGroup.folded_root_eq_orbitParameter] using! h)
   apply rawHom_injective K
-  simpa only [map_one] using hraw
+  simpa only [map_one] using! hraw
 
 end SymmetricSubgroupAsymptotics.CFSGFFourOriginalDiagonalScalars

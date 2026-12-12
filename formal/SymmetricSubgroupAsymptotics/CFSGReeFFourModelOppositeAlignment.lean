@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeStability
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedBruhatOppositeAlignment
-import SymmetricSubgroupAsymptotics.CFSGSubgroupOppositeAlignmentRestriction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeStability
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedBruhatOppositeAlignment
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupOppositeAlignmentRestriction
+
+@[expose] public section
 
 /-! Ordinary positive/opposite alignment in the same original F4 Model,
 without passing to its projective quotient or assuming its simplicity.
@@ -8,6 +12,7 @@ The unconditional original-to-folded equivalence supplies exactly the
 identity-coefficient diagram-fixed positives required by the checked
 E6 alignment theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBBorelPSubgroups
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBBorelPSubgroups
+
+@[expose] public section
 
 /-! A single actual defining-prime-power element of the same Borel
 already lies in its unipotent subgroup. No order/cardinality surrogate
 or subgroup replacement is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotent
 open CFSGOrthogonalBSerreMatrices
 variable {K : Type} [Field K]
@@ -25,9 +30,9 @@ theorem pPower_element_mem_unipotent (p n : ℕ) [Fact p.Prime] [CharP K p]
   have hp : (g.val : Mat K n) ^ (p ^ k) = 1 :=
     congrArg (fun x : elementaryRootGroup K n => (x.val : Mat K n)) hk
   have he := congrArg (fun A : Mat K n => A i i) hp
-  dsimp only at he
+  dsimp -failIfUnchanged only at he
   rw [upper_diagonal_pow (flagEquiv n) htri, Matrix.one_apply_eq] at he
   apply iterateFrobenius_inj K p k
-  simpa only [iterateFrobenius_def, one_pow] using he
+  simpa only [iterateFrobenius_def, one_pow] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotent

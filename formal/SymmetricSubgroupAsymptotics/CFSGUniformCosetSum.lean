@@ -1,9 +1,14 @@
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import Mathlib.GroupTheory.Coset.Card
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+
+@[expose] public section
 
 /-! A finite function constant on actual right H-translates is counted
 over the original left cosets with their common actual H multiplicity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGUniformCosetSum
@@ -15,7 +20,7 @@ theorem sum_eq_card_subgroup_mul_sum_quotient {A : Type*} [Group A] [Fintype A]
   have hcoset (q : A ⧸ H) (h : H) : ((q.out*(h : A) : A) : A ⧸ H)=q := by
     calc
       _ = (q.out : A ⧸ H) := QuotientGroup.eq.mpr (by
-        simpa [mul_inv_rev,mul_assoc] using H.inv_mem h.property)
+        simpa [mul_inv_rev,mul_assoc] using! H.inv_mem h.property)
       _ = q := Quotient.out_eq q
   have hlift : Function.Bijective lift := by
     constructor

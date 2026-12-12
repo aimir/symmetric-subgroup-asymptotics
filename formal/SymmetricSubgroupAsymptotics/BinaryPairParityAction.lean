@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryPairParityGraph
-import SymmetricSubgroupAsymptotics.BinaryPairAffineCoboundary
-import SymmetricSubgroupAsymptotics.BinarySwapCocycle
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairParityGraph
+public import SymmetricSubgroupAsymptotics.BinaryPairAffineCoboundary
+public import SymmetricSubgroupAsymptotics.BinarySwapCocycle
+
+@[expose] public section
 
 /-! The original two-block action and the zero-twist conjugation.
 
@@ -11,6 +15,7 @@ source to its full zero affine action. No involutory outside lift, split
 source extension, or equality of a larger normal subgroup is assumed.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Pointwise
 attribute [local instance] Fintype.ofFinite

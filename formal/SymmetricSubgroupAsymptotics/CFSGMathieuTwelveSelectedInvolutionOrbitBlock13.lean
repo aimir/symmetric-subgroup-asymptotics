@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.CFSGMathieuTwelveSelectedInvolutionOrbitData
 No fresh data, orbit search, capacity premise or full-class claim. Every
 numerical command is independent per row; wrappers use explicit index transport. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators

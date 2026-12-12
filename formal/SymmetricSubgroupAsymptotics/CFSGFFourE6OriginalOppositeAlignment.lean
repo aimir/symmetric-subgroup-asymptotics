@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6SignedFixedInclusion
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedBruhatOppositeAlignment
-import SymmetricSubgroupAsymptotics.CFSGSubgroupOppositeAlignmentRestriction
-import SymmetricSubgroupAsymptotics.CFSGQuotientOppositeAlignment
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6SignedFixedInclusion
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedBruhatOppositeAlignment
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupOppositeAlignmentRestriction
+public import SymmetricSubgroupAsymptotics.CFSGQuotientOppositeAlignment
+
+@[expose] public section
 
 /-! Actual opposite alignment for the SAME original simple F4 model.
 The folded positive Sylow covers all identity-coefficient fixed U;

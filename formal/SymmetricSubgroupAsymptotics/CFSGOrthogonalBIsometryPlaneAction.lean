@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBAdjacencyActions
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBDisjointCommonNeighbours
-import SymmetricSubgroupAsymptotics.CFSGCommonNeighbourRecognition
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBAdjacencyActions
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBDisjointCommonNeighbours
+public import SymmetricSubgroupAsymptotics.CFSGCommonNeighbourRecognition
+
+@[expose] public section
 
 /-! Actual natural linear isometries permute the SAME singular planes
 and their common neighbours. This uses only literal submodule images. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneFamilyAction
@@ -23,9 +28,9 @@ theorem inverse_isometry_pairing (s : ℕ)
     (he : ∀ x y, (gram K (s + 3)).toBilin' (e x) (e y) = (gram K (s + 3)).toBilin' x y)
     (x y : Index (s + 3) → K) :
     (gram K (s + 3)).toBilin' (e.symm x) (e.symm y) = (gram K (s + 3)).toBilin' x y := by
-  simpa only [e.apply_symm_apply] using (he (e.symm x) (e.symm y)).symm
+  simpa only [e.apply_symm_apply] using! (he (e.symm x) (e.symm y)).symm
 
-private theorem image_inverse_image (s : ℕ)
+theorem image_inverse_image (s : ℕ)
     (e : (Index (s + 3) → K) ≃ₗ[K] (Index (s + 3) → K))
     (P : Submodule K (Index (s + 3) → K)) :
     (P.map e.toLinearMap).map e.symm.toLinearMap = P := by
@@ -71,7 +76,7 @@ theorem isometryPlaneEquiv_adjacent_iff (s : ℕ)
     have hh := isometryPlaneMap_adjacent s e.symm (inverse_isometry_pairing s e he) _ _ h
     change PlaneAdjacent s ((isometryPlaneEquiv s e he).symm (isometryPlaneEquiv s e he P)).val
       ((isometryPlaneEquiv s e he).symm (isometryPlaneEquiv s e he Q)).val at hh
-    simpa only [Equiv.symm_apply_apply] using hh
+    simpa only [Equiv.symm_apply_apply] using! hh
   · exact isometryPlaneMap_adjacent s e he P Q
 
 theorem isometry_common_neighbours_card (s : ℕ)

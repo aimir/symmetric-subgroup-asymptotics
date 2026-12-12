@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveDegreeNineQuotientOrderEight
 /-! The degree-nine quotient bound on the original finite point type,
 needed for actual minimal-block fibres. Only the point coordinates change. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure
 

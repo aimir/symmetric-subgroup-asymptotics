@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticRootExponential
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticRootExponential
+public import Mathlib.Tactic.Module
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! The actual integral quadratic polynomial is additive in its root
 parameter. No characteristic restriction or divided-by-two coefficient

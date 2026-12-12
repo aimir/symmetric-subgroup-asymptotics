@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckCoordinateForm
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckGramEntries
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNegative
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckCoordinateForm
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckGramEntries
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNegative
+
+@[expose] public section
 
 /-! Abstract-base staging of the actual height-form calculation. The only
 extra condition is the scalar sign of each simple root; the coordinate-base
@@ -10,6 +14,7 @@ set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBasedForm
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 open CFSGIntegerMatrixPairing CFSGNormTwoRootPairing CFSGNormTwoGeckColumns
 open CFSGNormTwoGeckHeightData CFSGNormTwoGeckStepMatrices CFSGNormTwoGeckGram
 open CFSGNormTwoGeckQuadratic CFSGNormTwoGeckNegative CFSGGeckOppositionAlgEquiv

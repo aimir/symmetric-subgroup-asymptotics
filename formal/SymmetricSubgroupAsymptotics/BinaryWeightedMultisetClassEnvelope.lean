@@ -6,6 +6,7 @@ cover. Every selected multiset has its stated positive weight; adding
 one Unit head per block embeds it in the generic coefficient code.
 No selected matrix or action table is produced or expanded. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryWeightedMultisetClassEnvelope
@@ -18,7 +19,7 @@ theorem weight_eq_of_mem_codes (n : ℕ) (m : Multiset (List Bool))
   | h n ih =>
     cases n with
     | zero =>
-      have he : m=0 := by simpa only [codes,Finset.mem_singleton] using hm
+      have he : m=0 := by simpa only [codes,Finset.mem_singleton] using! hm
       subst m
       rfl
     | succ n =>
@@ -43,7 +44,7 @@ private theorem weight_addHeads (m : Multiset (List Bool)) :
 private theorem addHeads_injective : Function.Injective addHeads := by
   intro m n he
   have hh := congrArg (fun u : Multiset (Unit × List Bool) => u.map Prod.snd) he
-  simpa only [addHeads,Multiset.map_map,Function.comp_def,Multiset.map_id'] using hh
+  simpa only [addHeads,Multiset.map_map,Function.comp_def,Multiset.map_id'] using! hh
 
 theorem card_codes_le (n : ℕ) (hn : 0 < n) : (codes n).card ≤ 3^(n-1) := by
   let T := {m : Multiset (Unit × List Bool) //
@@ -59,9 +60,9 @@ theorem card_codes_le (n : ℕ) (hn : 0 < n) : (codes n).card ≤ 3^(n-1) := by
   have hh := FiniteCoefficientMultisetCardinality.card_le (A := Unit) (B := Bool) n hn
   have ht : Nat.card T ≤ 3^(n-1) := by
     simpa only [Nat.card_eq_fintype_card,Fintype.card_unique,Fintype.card_bool,
-      Nat.reduceAdd,one_mul] using hh
+      Nat.reduceAdd,one_mul] using! hh
   have hcc : (codes n).card ≤ Nat.card T := by
-    simpa only [Nat.card_eq_fintype_card,Fintype.card_coe] using hc
+    simpa only [Nat.card_eq_fintype_card,Fintype.card_coe] using! hc
   exact hcc.trans ht
 
 end SymmetricSubgroupAsymptotics.BinaryWeightedMultisetClassEnvelope

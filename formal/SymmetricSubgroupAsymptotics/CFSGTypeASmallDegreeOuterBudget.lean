@@ -10,12 +10,13 @@ the literal nine-element-field PSL2 model, whose proved order360 is
 retained for the SAME-action quotient calculation. No exceptional-model
 identification, group catalogue or global permutation bound is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeASmallDegreeOuterBudget
 open PrimitiveSocleRawStructure
 
 private theorem prime_le_order (q : CFSG.PrimePower) : q.prime ≤ q.order := by
-  simpa only [pow_one] using
+  simpa only [pow_one] using!
     (Nat.pow_le_pow_right q.prime_isPrime.pos (show 1 ≤ q.exponent from q.exponent_pos))
 
 private theorem odd_exponent_le_two (q : CFSG.PrimePower) (hp : q.prime ≠ 2)
@@ -116,10 +117,10 @@ theorem higher_outer_card_le_two (r : ℕ) (hr : 2 ≤ r) (q : CFSG.PrimePower)
     · have hr2 : r = 2 := by
         by_contra hh
         have h3 : r = 3 := by omega
-        have hb : 27 ≤ ell := by simpa only [hq,h3] using hi
+        have hb : 27 ≤ ell := by simpa only [hq,h3] using! hi
         omega
       norm_num [hq,hr2]
   have ho := CFSGTypeAOuterGcdCardinality.typeA_higher_outer_card_le_gcd r hr q
-  simpa only [hgcd,he,mul_one] using ho
+  simpa only [hgcd,he,mul_one] using! ho
 
 end SymmetricSubgroupAsymptotics.CFSGTypeASmallDegreeOuterBudget

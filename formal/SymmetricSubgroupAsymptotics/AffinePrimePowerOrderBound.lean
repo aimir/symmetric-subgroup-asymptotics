@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.PGroupAutomorphismCardinality
 /-! The actual affine-profile order bound uses log in its ORIGINAL
 regular subgroup's prime, uniformly for all finite p-groups. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.AffinePrimePowerOrderBound
 variable {G X : Type} [Group G] [Finite G] [Finite X] [MulAction G X]

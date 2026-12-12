@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialMatrices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialMatrices
+
+@[expose] public section
 
 /-! Exact multiplication of row-monomial matrices. Both the permutation
 order and the transported nonzero row coefficient are explicit. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGMonomialProductCoordinates

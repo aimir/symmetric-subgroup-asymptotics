@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.PerfectSmallPermutationEmbedding
 its order is at most2520, whereas two simple factors would have order
 at least3600. No global simple-index packet is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleSevenPointSingleFactorWithoutIndexInput
 open PrimitiveSocleRawStructure

@@ -6,6 +6,9 @@ import Mathlib.Tactic.Abel
 /-! A highest-variable identity for actual triangular polynomial errors.
 The product in the error term is pointwise on original Boolean functions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryBooleanFourPolynomialCoordinates

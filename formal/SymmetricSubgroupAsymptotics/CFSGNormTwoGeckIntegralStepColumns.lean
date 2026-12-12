@@ -1,7 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralStepEntries
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralStepEntries
+
+@[expose] public section
 
 /-! Sparse integral columns for a simply-laced Geck raising operator.
 The only possible root output is the literal sum vector of norm two. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

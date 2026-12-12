@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalSignedPathAction
 elements. Four literal scalar actions are faithful modulo the original
 centre, which is trivial in the noncommutative simple case. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -85,7 +86,7 @@ private theorem eq_of_positive_actions_eq (K:Type) [Field K] [Finite K]
     have he : z.val*x*z.val⁻¹=x := congrArg (fun A:MulAut (Projective CartanMatrix.F₄ K)=>A x) hf
     have hh := congrArg (fun a=>a*z.val) he
     have hc : z.val*x=x*z.val := by
-      simpa only [mul_assoc,inv_mul_cancel,mul_one] using hh
+      simpa only [mul_assoc,inv_mul_cancel,mul_one] using! hh
     exact hc.symm
   rw [hcenter] at hz
   have hz1 : e.val⁻¹*d.val=1 := Subgroup.mem_bot.mp hz

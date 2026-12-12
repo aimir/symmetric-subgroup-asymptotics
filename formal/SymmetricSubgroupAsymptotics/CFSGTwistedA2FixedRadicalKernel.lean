@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2ProjectiveRadical
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoSylowAlignment
-import SymmetricSubgroupAsymptotics.CFSGRankOneSylowRestrictionFaithful
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2ProjectiveRadical
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoSylowAlignment
+public import SymmetricSubgroupAsymptotics.CFSGRankOneSylowRestrictionFaithful
+
+@[expose] public section
 
 /-! The whole original projective automorphism is determined by its
 pointwise action on the actual radical and its two opposite Sylows.
 The proved same-model two-cell cover supplies the global kernel proof. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Pointwise

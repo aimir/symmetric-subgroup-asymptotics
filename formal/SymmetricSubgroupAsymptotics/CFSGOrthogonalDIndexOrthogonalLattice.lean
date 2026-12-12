@@ -1,4 +1,8 @@
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+module
+
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+
+@[expose] public section
 
 /-! Orthogonal-complement lattice identities needed by the actual
 maximal-singular triangle. No orthogonal group or component is assumed. -/

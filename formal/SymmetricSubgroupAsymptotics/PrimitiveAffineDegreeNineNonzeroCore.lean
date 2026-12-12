@@ -14,6 +14,7 @@ bound.  The generic whole-kernel theorem pairs the two tuples by maximum.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -105,7 +106,7 @@ theorem degreeNineCliffordLocalRepresentation_apply
   have hlocal : localMap block P c.1 = q := by
     apply Subtype.ext
     simpa only [localMap, MonoidHom.comp_apply,
-      P.complementProjection_complement] using hcq
+      P.complementProjection_complement] using! hcq
   have hclass : ε.symm q =
       QuotientGroup.mk' (localMap block P).ker c.1 := by
     apply ε.injective
@@ -210,7 +211,7 @@ theorem degreeNineWholeCore_cliffordData
     intro i
     simpa only [CliffordHomogeneousRestriction.linearCoordinate,
       CliffordHomogeneousRestriction.linearBlockKernel, S, initialState,
-      quotientEmbedding] using
+      quotientEmbedding] using!
         (degreeNineLinearBlockKernelCoordinate_range_ne_bot_of_kernel_ne_bot
           block P hK i)
   have hactive := hClifford.nontrivialActionSoclePart_eq_retainedElementary
@@ -227,12 +228,12 @@ theorem degreeNineWholeCore_cliffordData
       CliffordHomogeneousRestriction.elementaryKernel,
       ActualWreathAffineCapacity.K, S, initialState, quotientEmbedding,
       degreeNineWholeRetainedCore, degreeNineWholeCorePreimage,
-      degreeNineTranslationSoclePart, finiteGroupSoclePart] using hactive
+      degreeNineTranslationSoclePart, finiteGroupSoclePart] using! hactive
   · simpa only [CliffordHomogeneousRestriction.retainedCoreImage,
       CliffordHomogeneousRestriction.corePreimage,
       CliffordHomogeneousRestriction.linearBlockKernel,
       ActualWreathAffineCapacity.K, S, initialState, quotientEmbedding,
-      degreeNineWholeRetainedCore, degreeNineWholeCorePreimage] using hcentral
+      degreeNineWholeRetainedCore, degreeNineWholeCorePreimage] using! hcentral
 
 /-- Complete nonzero whole-core socle-generator row. -/
 theorem degreeNineNonzeroWholeCore_socleGenerators

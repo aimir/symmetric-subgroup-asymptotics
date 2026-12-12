@@ -14,6 +14,7 @@ source estimate attached to a model is proved in the imported Lean files.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

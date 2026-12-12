@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualMarkedCaseIIFibre
 source. This exposes the stronger intermediate ordinary4.6 bound needed
 for changing physical source coordinates by an actual group equivalence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualMarkedEpimorphismReserve

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.InducedTernaryHead
-import Mathlib.RepresentationTheory.Maschke
+module
+
+public import SymmetricSubgroupAsymptotics.InducedTernaryHead
+public import Mathlib.RepresentationTheory.Maschke
+
+@[expose] public section
 
 /-! Coprime restriction controls every actual induced submodule. Maschke
 extends each actual submodule character; Frobenius reciprocity bounds

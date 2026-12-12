@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6AmbientPositiveSylow
-import SymmetricSubgroupAsymptotics.CFSGRegularElementSylowIntersection
-import SymmetricSubgroupAsymptotics.CFSGGoodSylowOfTwoPSubgroups
-import SymmetricSubgroupAsymptotics.CFSGGoodSylowPrimeSurjective
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6AmbientPositiveSylow
+public import SymmetricSubgroupAsymptotics.CFSGRegularElementSylowIntersection
+public import SymmetricSubgroupAsymptotics.CFSGGoodSylowOfTwoPSubgroups
+public import SymmetricSubgroupAsymptotics.CFSGGoodSylowPrimeSurjective
+
+@[expose] public section
 
 /-! Actual good Sylow data for the literal folded F4 matrix subgroup.
 The regular folded word puts its intersection with the ambient E6 Sylow
@@ -57,10 +61,10 @@ theorem foldedInAmbient_goodSylowPrime (K : Type) [Field K] [Finite K]
   have hreg : ∀g : AmbientGroup K,g⁻¹*r*g∈(P : Subgroup (AmbientGroup K))→
       g∈Subgroup.normalizer (P : Set (AmbientGroup K)) :=
     regularAmbient_unique K
-  letI : IsSolvable (Subgroup.normalizer (P : Set (AmbientGroup K))) :=
+  letI : Group.IsSolvable (Subgroup.normalizer (P : Set (AmbientGroup K))) :=
     ambient_normalizer_soluble K
   let Q := intersectionSylow P R r hrP hrR hreg
-  have hQ : IsSolvable (Subgroup.normalizer (Q : Set R)) :=
+  have hQ : Group.IsSolvable (Subgroup.normalizer (Q : Set R)) :=
     normalizer_intersection_soluble P R r hrP hrR hreg
   exact CFSGReduction.goodSylowPrime_of_two_p_subgroups_and_exists_soluble_normalizer
     (rootPart K false) (rootPart K true) (rootPart_isPGroup K p false)

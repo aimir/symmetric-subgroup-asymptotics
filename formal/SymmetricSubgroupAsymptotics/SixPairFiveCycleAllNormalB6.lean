@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.SixPairPrimitiveFiveCycleSocles
 common polynomial matrix produce the primitive all-normal B6 certificate.
 The published primitive classification remains the existing explicit input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SixPairFiveCycleAllNormalB6
 open BinarySixPointFiveCyclePolynomial Non2UnipotentPrefixFiniteMenu

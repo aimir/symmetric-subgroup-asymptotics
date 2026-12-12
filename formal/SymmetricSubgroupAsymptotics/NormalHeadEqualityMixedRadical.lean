@@ -6,6 +6,9 @@ obstruction. Every relative character of the intersection then extends,
 so mixed commutators with the original top-image normal lie in the
 intersection's own whole-ambient radical. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical commutatorElement
 
@@ -33,7 +36,8 @@ theorem chainRestriction_surjective_of_head_additivity [Finite G]
         Module.finrank (ZMod p) (primeRelativeCharacters p (normalChainQuotient B N))) :
     Function.Surjective (normalChainRestriction B N p hBN) := by
   apply LinearMap.range_eq_top.mp
-  apply Submodule.eq_top_of_finrank_eq
+  refine Submodule.eq_top_of_finrank_eq (K := ZMod p) (V := primeRelativeCharacters p B)
+    (S := (normalChainRestriction B N p hBN).range) ?_
   change Module.finrank (ZMod p) (normalChainRetainedCharacters B N p hBN) = _
   have hh := primeRelativeHead_chain_eq B N p hBN
   omega
@@ -55,6 +59,6 @@ theorem mixed_commutator_le_intersection_radical_of_head_additivity
   · apply Subgroup.commutator_le.mpr
     intro k hk n hn
     have hr := commutator_mem_primeRelativeRadical p N (⟨n, hn⟩ : N) k
-    simpa only [commutatorElement_inv] using (primeRelativeRadical p N).inv_mem hr
+    simpa only [commutatorElement_inv] using! (primeRelativeRadical p N).inv_mem hr
 
 end SymmetricSubgroupAsymptotics

@@ -7,6 +7,8 @@ components. Its permutation and coordinate-kernel condition are proved
 from the original representation, rather than supplied as new premises. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra
 
@@ -36,7 +38,7 @@ theorem exists_uniform_block_chart (C : Components rho H) :
   let d := Module.finrank k C.val
   let rows (D : I) : D.val ≃ₗ[k] (Fin d → k) :=
     LinearEquiv.ofFinrankEq _ _ (by
-      simpa only [Module.finrank_pi, Fintype.card_fin] using
+      simpa only [Module.finrank_pi, Fintype.card_fin] using!
         component_module_finrank_eq rho H hrho D C)
   let ei : I ≃ Fin (Nat.card I) := Finite.equivFin I
   let E : V ≃ₗ[k] (Fin (Nat.card I) → Fin d → k) :=

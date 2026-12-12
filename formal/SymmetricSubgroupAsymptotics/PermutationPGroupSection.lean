@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.PermutationSubrepresentationHead
-import SymmetricSubgroupAsymptotics.RepresentationCoinvariantHead
-import Mathlib.RepresentationTheory.Coinvariants
-import Mathlib.RepresentationTheory.Invariants
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationSubrepresentationHead
+public import SymmetricSubgroupAsymptotics.RepresentationCoinvariantHead
+public import Mathlib.RepresentationTheory.Coinvariants
+public import Mathlib.RepresentationTheory.Invariants
+
+@[expose] public section
 
 /-!
 # Invariant quotients of permutation subrepresentations for p-groups
@@ -14,6 +18,7 @@ semiregular element.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

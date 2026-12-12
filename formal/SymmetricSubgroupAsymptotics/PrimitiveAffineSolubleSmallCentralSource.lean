@@ -19,6 +19,7 @@ normal-axis reductions, coefficient totals, and the final SAPRIM owners.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -33,7 +34,7 @@ structure PublishedSolublePrimitiveAffineSmallCentralInput where
     (P : PrimitiveAffineProfile (preE7NonPairAction 25 U) (Fin 25))
     (_hprimitive : MulAction.IsPreprimitive
       (preE7NonPairAction 25 U) (Fin 25))
-    (x : Fin 25), IsSolvable (P.complement x) →
+    (x : Fin 25), Group.IsSolvable (P.complement x) →
       CentralFourQuotientDatum (P.complement x)
 
 private theorem automorphism_card_le_two_pow_sq
@@ -71,7 +72,7 @@ private theorem affine_order_le_of_complement
     (x : Fin w) (hcomp : Nat.card (P.complement x) ≤ q)
     (hproduct : w * q ≤ 2 ^ m) :
     Nat.card (preE7NonPairAction w U) ≤ 2 ^ m := by
-  have hV : Nat.card P.V = w := by simpa using P.card_eq x
+  have hV : Nat.card P.V = w := by simpa using! P.card_eq x
   calc
     Nat.card (preE7NonPairAction w U) =
         Nat.card P.V * Nat.card (P.complement x) :=
@@ -139,7 +140,7 @@ def axis (N : Axis U) :
           hprimitive x J N hN
       _ ≤ (M.coefficient : ℝ) *
           completeQuotientWeight (R := M.Q) J := by
-        simpa [DegreeNineCentralProductModel.toComparator] using
+        simpa [DegreeNineCentralProductModel.toComparator] using!
           M.toComparator.complete_bound J
       _ = (M.coefficient : ℝ) * completeQuotientWeight (R := M.Q) J +
           0 * (2 : ℝ) ^ ((Real.logb 2 3 / 3) * b) := by
@@ -180,7 +181,7 @@ private theorem main_menu (b : ℕ) :
       (2 : ℝ) ^
         (16 * (9 : ℝ) * Real.log ((9 + b + 2 : ℕ) : ℝ) ^ 2) := by
   have hnormal : Nat.card (Axis U) ≤ 2 ^ 81 := by
-    simpa using normalSubgroup_card_le_two_pow_sq 9
+    simpa using! normalSubgroup_card_le_two_pow_sq 9
       (action_order U P x hcomp)
   have hcoeff : M.coefficient ≤ 2 ^ 72 := M.coefficient_le hcomp
   have hnat : Nat.card (Axis U) * M.coefficient ≤ 2 ^ 153 := by
@@ -240,9 +241,9 @@ noncomputable def numericalData :
         apply Finset.sum_le_sum
         intro N _
         have hiff : N = B ↔ N.1 = ⊥ := ⟨
-          fun hn => by simpa [B] using congrArg Subtype.val hn,
-          fun hn => Subtype.ext (by simpa [B] using hn)⟩
-        simpa only [hiff] using axis_tail_le U P hprimitive x D M N
+          fun hn => by simpa [B] using! congrArg Subtype.val hn,
+          fun hn => Subtype.ext (by simpa [B] using! hn)⟩
+        simpa only [hiff] using! axis_tail_le U P hprimitive x D M N
       _ = (Nat.card (preE7NonPairAction 9 U ≃*
           preE7NonPairAction 9 U) : ℝ) := by
         unfold fusionAxisEnvelopeTotal
@@ -351,13 +352,13 @@ private theorem tail_menu (b : ℕ) :
         (2 : ℝ) ^
           (16 * (25 : ℝ) * Real.log ((25 + b + 2 : ℕ) : ℝ) ^ 2) := by
   have hnormal : Nat.card (Axis U) ≤ 2 ^ 144 := by
-    simpa using normalSubgroup_card_le_two_pow_sq 12
+    simpa using! normalSubgroup_card_le_two_pow_sq 12
       (action_order U P x hcomp)
   have haut : Nat.card (preE7NonPairAction 25 U ≃*
       preE7NonPairAction 25 U) ≤ 2 ^ 144 :=
     automorphism_card_le_two_pow_sq 12 (action_order U P x hcomp)
   have hcoeff : M.coefficient ≤ (2 : ℝ) ^ (54 : ℕ) := by
-    simpa using M.coefficient_le hcomp
+    simpa using! M.coefficient_le hcomp
   have hnormalR : (Nat.card (Axis U) : ℝ) ≤ (2 : ℝ) ^ (144 : ℕ) := by
     exact_mod_cast hnormal
   have hautR : (Nat.card (preE7NonPairAction 25 U ≃*
@@ -406,9 +407,9 @@ noncomputable def numericalData :
         apply Finset.sum_le_sum
         intro N _
         have hiff : N = B ↔ N.1 = ⊥ := ⟨
-          fun hn => by simpa [B] using congrArg Subtype.val hn,
-          fun hn => Subtype.ext (by simpa [B] using hn)⟩
-        simpa only [hiff] using
+          fun hn => by simpa [B] using! congrArg Subtype.val hn,
+          fun hn => Subtype.ext (by simpa [B] using! hn)⟩
+        simpa only [hiff] using!
           axis_tail_le U P hprimitive x D M hgen hKP N
       _ = (Nat.card (preE7NonPairAction 25 U ≃*
               preE7NonPairAction 25 U) : ℝ) +
@@ -440,7 +441,7 @@ noncomputable def primitiveAffineSolubleSmallCentral_rankTailOwnerSourceData
       (preE7NonPairAction w U) (Fin w))
     (P : PrimitiveAffineProfile (preE7NonPairAction w U) (Fin w))
     (hdegree : w = 9 ∨ w = 25)
-    (hsolvable : IsSolvable (P.complement ⟨0, by omega⟩)) :
+    (hsolvable : Group.IsSolvable (P.complement ⟨0, by omega⟩)) :
     PreE7RankTailOwnerSourceData w U := by
   by_cases h9 : w = 9
   · subst w
@@ -448,7 +449,7 @@ noncomputable def primitiveAffineSolubleSmallCentral_rankTailOwnerSourceData
     letI : Nontrivial (P.complement x) :=
       complement_nontrivial_of_proper_prime_divisor P hprimitive x
         (q := 3) (by norm_num) (by norm_num) (by norm_num)
-    letI : IsSolvable (P.complement x) := hsolvable
+    letI : Group.IsSolvable (P.complement x) := hsolvable
     let D : SolubleDerivedLength (P.complement x) :=
       Classical.choice (SolubleDerivedLength.nonempty _ inferInstance)
     exact PrimitiveAffineDegreeNineCentralSource.toRankTailOwnerSource
@@ -460,7 +461,7 @@ noncomputable def primitiveAffineSolubleSmallCentral_rankTailOwnerSourceData
     letI : Nontrivial (P.complement x) :=
       complement_nontrivial_of_proper_prime_divisor P hprimitive x
         (q := 5) (by norm_num) (by norm_num) (by norm_num)
-    letI : IsSolvable (P.complement x) := hsolvable
+    letI : Group.IsSolvable (P.complement x) := hsolvable
     let D : SolubleDerivedLength (P.complement x) :=
       Classical.choice (SolubleDerivedLength.nonempty _ inferInstance)
     let M := DegreeTwentyFiveCentralFourModel.ofTopDatum

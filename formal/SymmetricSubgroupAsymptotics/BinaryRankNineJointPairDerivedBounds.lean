@@ -8,6 +8,8 @@ import SymmetricSubgroupAsymptotics.PGroupElementaryAbelianizationRank
 rank-nine source. This does not assert a normal-F packet or a splitting. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 local instance jointPairDerivedBoundsPrimeTwo : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
@@ -25,10 +27,10 @@ theorem rank_nine_derived_card_le_of_joint_pair_dimension
     (hH : Nat.card E.top.range ≤ 2 ^ h) (hbudget : d + h ≤ 9 + r) :
     Nat.card (commutator U) ≤ 2 ^ r := by
   have hFK : Nat.card F.kernelSpace = 2 ^ Module.finrank (ZMod 2) F.kernelSpace := by
-    simpa only [Nat.card_zmod] using
+    simpa only [Nat.card_zmod] using!
       (Module.natCard_eq_pow_finrank (K := ZMod 2) (V := F.kernelSpace))
   have hEK : Nat.card E.kernelSpace = 2 ^ Module.finrank (ZMod 2) E.kernelSpace := by
-    simpa only [Nat.card_zmod] using
+    simpa only [Nat.card_zmod] using!
       (Module.natCard_eq_pow_finrank (K := ZMod 2) (V := E.kernelSpace))
   have hproduct : Nat.card F.kernelSpace * Nat.card E.kernelSpace ≤ 2 ^ d := by
     rw [hFK, hEK, ← pow_add]
@@ -115,7 +117,7 @@ theorem rank_nine_nonelementary_inner_top_derived_card_le
     have hh := twoGroup_faithful_permutationSubrepresentationHead_le_quarter
       (E.top_isPGroup (F.top_isPGroup hU)) hnon A
     rw [representationHead_finrank_eq_coinvariants] at hh
-    simpa only [Nat.card_fin] using hh
+    simpa only [Nat.card_fin] using! hh
   have hd := E.very_wide_natural_head_joint_dimension_lt
     (F.top_isPGroup hU) 0 2 hcap W (by omega)
   have haxis := F.outer_axis_dimension

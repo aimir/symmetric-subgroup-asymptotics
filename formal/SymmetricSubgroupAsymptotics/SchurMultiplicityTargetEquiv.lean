@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.SchurMultiplicity
-import Mathlib.RepresentationTheory.Intertwining
+module
+
+public import SymmetricSubgroupAsymptotics.SchurMultiplicity
+public import Mathlib.RepresentationTheory.Intertwining
+
+@[expose] public section
 
 /-!
 # Schur multiplicity under a target-module equivalence

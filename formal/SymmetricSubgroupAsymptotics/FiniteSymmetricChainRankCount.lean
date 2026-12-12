@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.FiniteSymmetricChainProduct
-import SymmetricSubgroupAsymptotics.ChainMiddleBinomialReplacement
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteSymmetricChainProduct
+public import SymmetricSubgroupAsymptotics.ChainMiddleBinomialReplacement
+public import Mathlib.Data.Fintype.BigOperators
+
+@[expose] public section
 
 /-! Exact rank counts from a genuine symmetric-chain partition.  These
 identities connect the chain-mass comparison to the original finite poset. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.FiniteSymmetricChains
@@ -23,7 +28,7 @@ theorem rank_card (t : ℕ) :
     · intro x hx
       have hr := (Finset.mem_filter.mp hx).2
       have hb := D.rank_bounds x
-      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,by simpa only [hr] using hb⟩
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,by simpa only [hr] using! hb⟩
     · intro x hx y hy hxy
       exact D.rank_unique x y hxy ((Finset.mem_filter.mp hx).2.trans
         (Finset.mem_filter.mp hy).2.symm)
@@ -31,7 +36,7 @@ theorem rank_card (t : ℕ) :
       obtain ⟨x,hxc,hxt⟩ := D.rank_surjective c t
         (Finset.mem_filter.mp hc).2.1 (Finset.mem_filter.mp hc).2.2
       exact ⟨x,Finset.mem_filter.mpr ⟨Finset.mem_univ _,hxt⟩,hxc⟩
-  simpa only [Finset.card_eq_sum_ones,Finset.sum_filter] using hc
+  simpa only [Finset.card_eq_sum_ones,Finset.sum_filter] using! hc
 
 include D in
 /-- The original rank counts are symmetric, including both middle ranks

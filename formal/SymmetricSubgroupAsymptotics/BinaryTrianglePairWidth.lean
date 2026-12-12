@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.BinaryGenericPairLeadingGeneratorBound
 variables give two-layer width six. Only abstract leading labels are
 reindexed; the original point coordinates and vectors are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryTrianglePairWidth
 open BinaryElementaryPairMonomialWidth
@@ -61,6 +64,6 @@ theorem antichain_card_le_six (i : Fin 4) (s : Finset Monomial)
     obtain ⟨y, hy, rfl⟩ := Finset.mem_map.mp hb
     exact hs hx hy (fun he => hne (congrArg e he)) ((raises_relabel_iff p i hi x y).mp hab)
   have hb := BinaryThreeVariablePairMonomialWidth.antichain_card_le_six _ ht
-  simpa only [Finset.card_map] using hb
+  simpa only [Finset.card_map] using! hb
 
 end SymmetricSubgroupAsymptotics.BinaryTrianglePairWidth

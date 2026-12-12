@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryRegular46ParityZeroCarryCoordinates
 original regular-K46 affine rows. Only its smaller original state and
 radical and its quotient section differ from the full-constant case. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxHeartbeats 2000000
 noncomputable section

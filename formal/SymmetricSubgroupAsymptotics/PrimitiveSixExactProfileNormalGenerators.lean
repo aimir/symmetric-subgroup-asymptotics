@@ -12,6 +12,7 @@ order at most two. Thus all original normal subgroups form a chain.
 No degree-six group-isomorphism classification is an additional input. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -44,7 +45,7 @@ theorem subgroup_total_of_card_le_two {Q : Type} [Group Q] [Finite Q]
   have hcases : Nat.card Q = 1 ∨ Nat.card Q = 2 := by omega
   rcases hcases with hone | htwo
   · letI : Subsingleton Q := (Nat.card_eq_one_iff_unique.mp hone).1
-    exact Or.inl (by intro x hx; simpa only [Subsingleton.elim x 1] using B.one_mem)
+    exact Or.inl (by intro x hx; simpa only [Subsingleton.elim x 1] using! B.one_mem)
   · letI : Fact (Nat.card Q).Prime := ⟨by rw [htwo]; decide⟩
     rcases A.eq_bot_or_eq_top_of_prime_card with hA | hA
     · exact Or.inl (hA ▸ bot_le)
@@ -62,8 +63,8 @@ theorem normal_total_of_unique_minimal_small_quotient
   by_cases hBb : B = ⊥
   · exact Or.inr (hBb ▸ bot_le)
   let pi : G →* G ⧸ E := QuotientGroup.mk' E
-  have hEA : pi.ker ≤ A := by simpa only [pi,QuotientGroup.ker_mk'] using hmin A hA hAb
-  have hEB : pi.ker ≤ B := by simpa only [pi,QuotientGroup.ker_mk'] using hmin B hB hBb
+  have hEA : pi.ker ≤ A := by simpa only [pi,QuotientGroup.ker_mk'] using! hmin A hA hAb
+  have hEB : pi.ker ≤ B := by simpa only [pi,QuotientGroup.ker_mk'] using! hmin B hB hBb
   have hAc : (A.map pi).comap pi = A := Subgroup.comap_map_eq_self hEA
   have hBc : (B.map pi).comap pi = B := Subgroup.comap_map_eq_self hEB
   rcases subgroup_total_of_card_le_two hcard (A.map pi) (B.map pi) with h | h
@@ -96,7 +97,7 @@ theorem socle_quotient_card_le_two : Nat.card (L ⧸ D.profile.E) ≤ 2 := by
     (by simp) (by simp) (D.oneFactor_socle_nontrivial hone)
     (D.oneFactor_socle_le hone) (D.factorCount_eq_chart.symm.trans hone)
   exact M.quotientOrder_eq.trans_le
-    (six_receipt_outer_le_two M.row (by simpa using M.degree_eq))
+    (six_receipt_outer_le_two M.row (by simpa using! M.degree_eq))
 
 include D catalogue in
 theorem five_dvd_card : 5 ∣ Nat.card L := by
@@ -105,7 +106,7 @@ theorem five_dvd_card : 5 ∣ Nat.card L := by
     (by simp) (by simp) (D.oneFactor_socle_nontrivial hone)
     (D.oneFactor_socle_le hone) (D.factorCount_eq_chart.symm.trans hone)
   rw [M.groupOrder_eq]
-  exact six_receipt_five_dvd_groupOrder M.row (by simpa using M.degree_eq)
+  exact six_receipt_five_dvd_groupOrder M.row (by simpa using! M.degree_eq)
 
 include D catalogue in
 theorem normal_total (A B : Subgroup L) (hA : A.Normal) (hB : B.Normal) :

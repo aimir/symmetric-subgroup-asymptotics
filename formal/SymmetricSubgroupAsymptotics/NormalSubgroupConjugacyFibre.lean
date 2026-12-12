@@ -6,6 +6,7 @@ subgroup is bounded by the index of the subgroup joined with the actual
 centralizer. This retains more information than the whole subgroup
 index and can charge scalar centralizers in matrix groups. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.NormalSubgroupConjugacyFibre
 variable {G : Type*} [Group G] (H : Subgroup G) [H.Normal]

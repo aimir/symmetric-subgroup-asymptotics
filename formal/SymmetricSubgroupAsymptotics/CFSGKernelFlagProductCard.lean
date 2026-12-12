@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGDisjointSubgroupProductCard
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGDisjointSubgroupProductCard
+
+@[expose] public section
 
 /-! An actual subgroup disjoint from a flag subgroup stays disjoint
 and injective after a quotient whose kernel lies in that flag subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGKernelFlagProductCard
@@ -16,7 +21,7 @@ theorem injective_on_disjoint (f : G →* H) (B Q : Subgroup G)
   intro x hx
   have hxB : x.val ∈ B := hk hx
   have hm : x.val ∈ Q ⊓ B := ⟨x.property, hxB⟩
-  have he : x.val = 1 := by simpa only [hQB, Subgroup.mem_bot] using hm
+  have he : x.val = 1 := by simpa only [hQB, Subgroup.mem_bot] using! hm
   change x = 1
   exact Subtype.ext he
 
@@ -28,9 +33,9 @@ theorem disjoint_images (f : G →* H) (B Q : Subgroup G)
   have he : f (q * b⁻¹) = 1 := by rw [map_mul, map_inv, hqx, hbx, mul_inv_cancel]
   have hqB : q ∈ B := by
     have hh := B.mul_mem (hk he) hb
-    simpa only [mul_assoc, inv_mul_cancel, mul_one] using hh
+    simpa only [mul_assoc, inv_mul_cancel, mul_one] using! hh
   have hm : q ∈ Q ⊓ B := ⟨hq, hqB⟩
-  have hone : q = 1 := by simpa only [hQB, Subgroup.mem_bot] using hm
+  have hone : q = 1 := by simpa only [hQB, Subgroup.mem_bot] using! hm
   rw [hone, map_one] at hqx
   exact hqx.symm
 

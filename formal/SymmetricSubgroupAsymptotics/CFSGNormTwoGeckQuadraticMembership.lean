@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckComplementGrading
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLatticeDegree
-import SymmetricSubgroupAsymptotics.CFSGGradedQuadraticUnit
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckComplementGrading
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLatticeDegree
+public import SymmetricSubgroupAsymptotics.CFSGGradedQuadraticUnit
+
+@[expose] public section
 
 /-! Actual positive-group membership plus homogeneous quadratic degree
 detects the original simple-root factor or complement. These are local

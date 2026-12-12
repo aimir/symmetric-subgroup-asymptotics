@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalSourceWordWeights
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalOppositionCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalSourceWordWeights
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalOppositionCoordinates
+
+@[expose] public section
 
 /-! Exact root-image coordinates from unit lowering and rational weights.
 The functionals use only signed simple coordinates and iterated actual
@@ -9,6 +13,7 @@ source-basis or representation-faithfulness assumption is used. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGFFourOriginalRootCoordinateOrthogonality
 open CFSG.Models.Chevalley CFSGFFourSerreMatrices
 open CFSGFFourOriginalFiftyTwoFamily CFSGFFourOriginalRootFamilyProfile

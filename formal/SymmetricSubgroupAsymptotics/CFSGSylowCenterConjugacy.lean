@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSylowCenterRecognition
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSylowCenterRecognition
+
+@[expose] public section
 
 /-! Every element of any Sylow centre is an actual inner conjugate of
 an element in the centre of a fixed Sylow. The element and subgroup

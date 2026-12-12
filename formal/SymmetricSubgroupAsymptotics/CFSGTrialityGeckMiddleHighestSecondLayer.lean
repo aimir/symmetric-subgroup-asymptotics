@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFirstLayer
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixCommutatorSecondLayer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFirstLayer
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixCommutatorSecondLayer
+
+@[expose] public section
 
 /-! The degree-two coefficient of the literal highest root parameter is
 its primitive first root coefficient. This permits the actual middle
 commutator pairing to be read by the generic second-layer theorem,
 without collecting arbitrary eight-factor words or dividing by two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalMatrices
-import SymmetricSubgroupAsymptotics.CFSGAlgebraConjugationAction
-import Mathlib.Tactic.NoncommRing
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalMatrices
+public import SymmetricSubgroupAsymptotics.CFSGAlgebraConjugationAction
+public import Mathlib.Tactic.NoncommRing
+
+@[expose] public section
 
 /-! Explicit target-side maps for diagram reversal. The negative transpose
 is a genuine Lie homomorphism, and the signed reversal is an actual matrix
@@ -12,6 +16,7 @@ set_option Elab.async false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedANaturalMatrices
+attribute [local instance 100] LieRing.ofAssociativeRing
 variable (R : Type*) [CommRing R] (r : ℕ)
 
 def negativeTranspose : Mat R r →ₗ⁅R⁆ Mat R r where

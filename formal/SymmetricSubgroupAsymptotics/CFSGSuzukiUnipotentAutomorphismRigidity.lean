@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentTorusAction
-import SymmetricSubgroupAsymptotics.CFSGSuzukiCentralWeightRigidity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiCentralWeightRigidity
+
+@[expose] public section
 
 /-! An endomorphism of the actual U which fixes the first quotient and
 commutes with the original torus is the identity. Squares fix its actual
 central subgroup; multiplicativity makes the remaining shear additive,
 and the two literal torus weights force that shear to vanish. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical CharTwo
@@ -41,7 +46,7 @@ theorem fixes_center_of_fixes_first (m : ℕ)
     (hf : ∀ g,firstParameter m (f g)=firstParameter m g) (b : Field m) :
     f (coordinateElement m 0 b)=coordinateElement m 0 b := by
   obtain ⟨a,ha⟩ := (thetaProduct_bijective m).surjective b
-  have ha' : theta m a*a=b := by simpa only [thetaProduct,mul_comm] using ha
+  have ha' : theta m a*a=b := by simpa only [thetaProduct,mul_comm] using! ha
   calc
     f (coordinateElement m 0 b)=f (coordinateElement m a 0*coordinateElement m a 0) := by
       rw [coordinateElement_square,ha']
@@ -104,7 +109,7 @@ theorem firstTrivialShear_weight (m : ℕ)
       firstTrivialShear_shape,torusAction_coordinateElement] at he
     simp only [secondParameter_coordinateElement,Units.val_inv_eq_inv_val,map_inv₀,
       mul_inv_rev,inv_inv,mul_one,mul_zero,add_zero] at he
-    simpa only [c,Units.val_mk0,thetaProduct,mul_comm] using he
+    simpa only [c,Units.val_mk0,thetaProduct,mul_comm] using! he
 
 /-- Intrinsic rigidity of the actual root group once its first layer and
 original torus action have been fixed. No split/model isomorphism is assumed. -/

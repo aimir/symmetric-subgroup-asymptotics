@@ -9,6 +9,7 @@ The signed matrix is normalized by t^r, actual Gram--Schmidt gives its
 basis, and the full determinant image supplies q+1. The existing original
 natural fixed covers are retained; no unitary order formula is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
@@ -26,7 +27,7 @@ theorem naturalFixed_card_mul_normOne_le_frame (q : CFSG.PrimePower) (r : ℕ) :
   have he : Nat.card (specialIsometries (definingFieldAutomorphism q 2)
       (signedReversalUnit (q.Extension 2) r))=Nat.card (naturalFixed r q) :=
     Nat.card_congr (naturalFixedSpecialIsometryEquiv q r).symm.toEquiv
-  simpa only [he,Fintype.card_fin] using hh
+  simpa only [he,Fintype.card_fin] using! hh
 
 theorem twistedA_admissible_order_mul_normOne_le_frame (r : ℕ) (hr : 2 ≤ r)
     (q : CFSG.PrimePower) (hsmall : r=2 → q.order≠2) :

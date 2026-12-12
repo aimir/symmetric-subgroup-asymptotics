@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.TernaryStabilityArithmetic
 at degree10. The actual induced width there is2, so the original scalar
 recurrence still closes at every composite degree. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics
 
 def ternaryRelaxedStabilityBound (w : ℕ) : ℕ :=
@@ -35,7 +36,7 @@ theorem ternaryRelaxedStability_scalar (r s : ℕ) (hr : 2≤r) (hs : 2≤s)
   · have h := ternaryStability_scalar r s hr hs h18
     have hh : (r/3)*ternaryIndexWidth s+ternaryRelaxedStabilityBound s≤
         ternaryStabilityBound (r*s) := by
-      simpa only [ternaryRelaxedStabilityBound,if_neg h10] using h
+      simpa only [ternaryRelaxedStabilityBound,if_neg h10] using! h
     exact hh.trans (ternaryStability_le_relaxed (r*s))
 
 end SymmetricSubgroupAsymptotics

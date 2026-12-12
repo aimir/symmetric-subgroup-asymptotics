@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentProduct
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentProduct
+
+@[expose] public section
 
 /-! Exact coordinates of the same actual Borel envelope, read directly
 from its first column. No order of the whole Suzuki group is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotent

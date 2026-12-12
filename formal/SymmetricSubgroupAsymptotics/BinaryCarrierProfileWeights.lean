@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierMixedProfile
-import SymmetricSubgroupAsymptotics.FiniteFactorialProfiles
-import SymmetricSubgroupAsymptotics.WeightedCriticalAssembly
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierMixedProfile
+public import SymmetricSubgroupAsymptotics.FiniteFactorialProfiles
+public import SymmetricSubgroupAsymptotics.WeightedCriticalAssembly
+
+@[expose] public section
 
 /-!
 # Summing the original carrier profile weights
@@ -13,6 +17,7 @@ and an identification of different colours are unnecessary.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

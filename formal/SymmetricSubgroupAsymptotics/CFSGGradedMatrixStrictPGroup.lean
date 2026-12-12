@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSubgroups
-import Mathlib.Data.Fintype.Order
-import Mathlib.LinearAlgebra.Matrix.CharP
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.RingTheory.Nilpotent.Basic
-import Mathlib.GroupTheory.PGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSubgroups
+public import Mathlib.Data.Fintype.Order
+public import Mathlib.LinearAlgebra.Matrix.CharP
+public import Mathlib.Algebra.CharP.Lemmas
+public import Mathlib.RingTheory.Nilpotent.Basic
+public import Mathlib.GroupTheory.PGroup
+
+@[expose] public section
 
 /-! Strictly raising matrices for an arbitrary finite integer grading
 are nilpotent. Consequently the literal strict unit subgroup is a
 p-group in characteristic p, including repeated grading weights. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGGradedMatrixStrictPGroup
 open CFSGGradedMatrixSubgroups

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRankOneWitness
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPairedA2Commutator
-import SymmetricSubgroupAsymptotics.CFSGCommutatorParameterRange
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRankOneWitness
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPairedA2Commutator
+public import SymmetricSubgroupAsymptotics.CFSGCommutatorParameterRange
+
+@[expose] public section
 
 /-! The paired A2 commutator and its third root chart in the ORIGINAL
 twisted E6 model. All parameters range independently over the actual
 quadratic extension; the coefficient-one identity is proved by the same
 literal matrix words and then pushed through the original projection. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -66,7 +71,7 @@ theorem original_paired_adjacent_commutator (q : CFSG.PrimePower)
         pairedMatrixRoot (q.Extension 2) (definingFieldAutomorphism q 2) j (a*b)*
         ((simpleWeylGenerated q (pairedOrbit i)).val)⁻¹
     rw [hw]
-    simpa only [mul_comm b a] using hraw
-  simpa only [map_mul,map_inv] using congrArg (generatedToOriginal q) hJ
+    simpa only [mul_comm b a] using! hraw
+  simpa only [map_mul,map_inv] using! congrArg (generatedToOriginal q) hJ
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalPairedA2

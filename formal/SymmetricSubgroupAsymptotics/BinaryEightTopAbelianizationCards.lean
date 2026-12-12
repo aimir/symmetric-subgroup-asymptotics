@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.RDTDegreeEightE8Action
 Regularity is checked on the original eight rows. The Heisenberg order
 uses its proved literal action equivalence and actual derived subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryEightTopAbelianizationCards

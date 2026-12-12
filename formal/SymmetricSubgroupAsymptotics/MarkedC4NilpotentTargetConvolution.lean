@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4PhysicalOddConvolution
 Supported permutation images are restricted by actual group equivalences;
 odd subgroup configurations remain in the target summation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.NilpotentTargetConvolution
@@ -95,7 +96,7 @@ theorem target_sum_le (b r : ℕ) :
       (Nat.card (z.1.2.2.1 →* Multiplicative (ZMod 4)) : ℝ)^r)≤
       PhysicalOddConvolution.count binaryMoment oddCount b r := by
   have h := (restrictionEncoding b).homMoment_sum_le r
-  simpa only [Fintype.card_unit,Nat.cast_one,one_mul,canonical_sum] using h
+  simpa only [Fintype.card_unit,Nat.cast_one,one_mul,canonical_sum] using! h
 
 /-- Actual nilpotent sources now map to the degree-sensitive convolution;
 only the explicit finite original-label alphabet remains as overhead. -/

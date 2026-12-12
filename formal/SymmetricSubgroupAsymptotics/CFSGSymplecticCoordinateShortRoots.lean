@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticPairPermutationAction
-import SymmetricSubgroupAsymptotics.CFSGTwoPointPermutation
-import SymmetricSubgroupAsymptotics.CFSGSymplecticInitialRootLines
-import SymmetricSubgroupAsymptotics.CFSGActualMatrixRootLines
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticPairPermutationAction
+public import SymmetricSubgroupAsymptotics.CFSGTwoPointPermutation
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticInitialRootLines
+public import SymmetricSubgroupAsymptotics.CFSGActualMatrixRootLines
+
+@[expose] public section
 
 /-! All natural GL short-root lines belong to the original elementary
 C group, by actual simultaneous coordinate permutations. -/

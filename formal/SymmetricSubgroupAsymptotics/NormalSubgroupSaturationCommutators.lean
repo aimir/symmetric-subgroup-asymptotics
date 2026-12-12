@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.NormalSubgroupSaturationCertificate
-import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalPresentation
+module
+
+public import SymmetricSubgroupAsymptotics.NormalSubgroupSaturationCertificate
+public import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalPresentation
+
+@[expose] public section
 
 /-! Nonempty original commutator paths strengthen finite saturation from
 R≤B to R≤[B,G]. In the actual relative-radical case this identifies both
@@ -7,6 +11,7 @@ R≤B to R≤[B,G]. In the actual relative-radical case this identifies both
 B≤D is not contained in R_D. The previously checked base certificate is
 unchanged; path nonemptiness is an additional finite proof obligation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 open scoped commutatorElement
 
 namespace SymmetricSubgroupAsymptotics

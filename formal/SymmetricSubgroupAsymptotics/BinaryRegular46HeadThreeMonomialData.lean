@@ -6,6 +6,9 @@ import Mathlib.Tactic.FinCases
 or normal-subgroup family is enumerated. Each displayed successor path
 uses derivatives, one extra actual top shear, or an actual kernel shear. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.BinaryRegular46HeadThreeMonomial
 open BinaryElementaryPairMonomialWidth BinaryBooleanFourPolynomialCoordinates

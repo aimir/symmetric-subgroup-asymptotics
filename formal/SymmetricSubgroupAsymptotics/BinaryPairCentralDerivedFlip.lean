@@ -8,6 +8,8 @@ This supplies one selected central derived element of the actual source,
 without using an original-action catalogue or a split complement. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -66,6 +68,6 @@ theorem exists_central_derived_constant_flip
     rfl
   have hm := congrArg (fun k : F.top.ker => (k : U)*u) he
   change (u*(z : U)*u⁻¹)*u=(z : U)*u at hm
-  simpa only [mul_assoc,inv_mul_cancel,mul_one] using hm
+  simpa only [mul_assoc,inv_mul_cancel,mul_one] using! hm
 
 end SymmetricSubgroupAsymptotics.BinaryPairFrame

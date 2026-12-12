@@ -7,6 +7,7 @@ pays both the unmarked tuple and the single global C4-mark restriction.
 All structural data are constructed; the only inputs are ordinary published
 Proposition6.2 and the Pyber/Dixon statements in Theorem8.6. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped Classical
@@ -75,13 +76,13 @@ theorem marked_bound
   have hb0 : (0 : ℝ) ≤ b := Nat.cast_nonneg b
   have hr0 : (0 : ℝ) ≤ r := Nat.cast_nonneg r
   have hm : boundedWordError 14 b 0 ≤ (δ/4)*(b : ℝ)^2 := by
-    simpa only [Nat.cast_zero,add_zero] using hmenu 0 (by simp)
+    simpa only [Nat.cast_zero,add_zero] using! hmenu 0 (by simp)
   have hceil : (tupleLength rate b : ℝ) ≤ rate*b+1 :=
     (Nat.ceil_lt_add_one (mul_nonneg hrate.le hb0)).le
   have hb' : (8 : ℝ)/δ ≤ b :=
     (Nat.le_ceil _).trans (by exact_mod_cast hb)
   have hlarge : (8 : ℝ) ≤ δ*b := by
-    simpa only [mul_comm] using (div_le_iff₀ hδ).mp hb'
+    simpa only [mul_comm] using! (div_le_iff₀ hδ).mp hb'
   have hlinear : 2*((b : ℝ)+r) ≤ (δ/4)*((b : ℝ)+r)^2 := by
     have hmul := mul_nonneg (show 0 ≤ δ*((b : ℝ)+r)-8 by nlinarith) (add_nonneg hb0 hr0)
     nlinarith

@@ -7,6 +7,9 @@ maps are transported through the genuine permutation extension and the
 original checked M23 frame. The product is the represented pinned product.
 There is no acceptance statement, group recovery, or finite capacity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyThreeSelectedCodePointEncoding
 open CFSGMathieuTwentyThreeTailDecodeTransport
@@ -88,7 +91,7 @@ theorem fixedProduct_point_eq (p : Fin 23) :
         (CFSGMathieuTwentyThreeProductNecessaryRelations.fixedProduct p).val ∧
       productInverse p.val =
         (CFSGMathieuTwentyThreeProductNecessaryRelations.fixedProduct.symm p).val := by
-  simpa only [fixedProduct_eq] using
+  simpa only [fixedProduct_eq] using!
     CFSGMathieuTwentyThreeSelectedCodePointBinding.product_point_eq p
 
 end SymmetricSubgroupAsymptotics.CFSGMathieuTwentyThreeSelectedCodePointEncoding

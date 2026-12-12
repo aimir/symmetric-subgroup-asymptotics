@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixOperators
-import SymmetricSubgroupAsymptotics.CFSGSerreFieldTensor
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixOperators
+public import SymmetricSubgroupAsymptotics.CFSGSerreFieldTensor
+
+@[expose] public section
 
 /-! Coefficient automorphisms intertwine the original tensor space and
 the SAME integral quadratic realization. This uses only integral

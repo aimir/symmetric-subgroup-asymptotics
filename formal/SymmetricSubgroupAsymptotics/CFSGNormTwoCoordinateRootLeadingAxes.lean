@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateAllRootParameters
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDerivedFirstLayer
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightQuotient
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSimpleRootParametrization
-import Mathlib.Tactic.Abel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateAllRootParameters
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDerivedFirstLayer
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightQuotient
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSimpleRootParametrization
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! Actual root groups visible in U's abelianization are precisely the
 simple-root axes. Non-simple root parameters have zero leading map by
@@ -26,7 +30,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
     [(rootPairing A hs hp).IsReduced] [(rootPairing A hs hp).IsIrreducible]
 local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "s₀" => coordinateIndexEquiv A hd hs hp ho
-private abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
+abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
 
 theorem leading_selected_nonsimple (K : Type) [Field K] (k : Roots A)
     (hk : ∀i : Fin r,k≠(s₀ i : Roots A)) (a : K) :

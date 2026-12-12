@@ -6,6 +6,9 @@ import Mathlib.GroupTheory.Perm.Finite
 /-! In an actual full-component two-block wreath embedding, a Sylow seven
 fixes both blocks and has full Sylow image in each local component. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TwoBlockSylowSevenLocalImages
 open PermutationalWreathProduct
@@ -28,7 +31,7 @@ theorem fixes_blocks (p : P) (i : I) : (rho p.val).right • i = i := by
     P.isPGroup'.of_surjective f.rangeRestrict f.rangeRestrict_surjective
   have hd : Nat.card f.range ∣ 2 := by
     have hh := f.range.card_subgroup_dvd_card
-    simpa only [Nat.card_perm, hI, show Nat.factorial 2 = 2 from rfl] using hh
+    simpa only [Nat.card_perm, hI, show Nat.factorial 2 = 2 from rfl] using! hh
   have hc : Nat.card f.range = 1 := by
     rcases (Nat.dvd_prime Nat.prime_two).mp hd with hh | hh
     · exact hh

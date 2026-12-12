@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedModelEquivalence
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalFoldedEquivalence
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NonAdjacentRoots
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingHom
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedModelEquivalence
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalFoldedEquivalence
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NonAdjacentRoots
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingHom
+
+@[expose] public section
 
 /-! A first actual positive ReeF4 fixed root chart. The orthogonal outer
 nodes 0 and 3 give x0(a)*x3(alpha(a)), an injective additive parameter
@@ -10,6 +14,7 @@ passing to any derived group or central quotient. No assertion about the
 noncommuting middle orbit, whole positive group, or Tits quotient is made.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -49,7 +54,7 @@ private theorem source_outer_commute (K:Type) [Field K] [Finite K] [CharP K 2] (
       orbitParameter K false 3 b*orbitParameter K false 0 a:=
     (raw_nonadjacent_commute K 0 3 (by decide)
       (Multiplicative.ofAdd a) (Multiplicative.ofAdd b)).eq
-  simpa only [folded_root_eq_orbitParameter] using h
+  simpa only [folded_root_eq_orbitParameter] using! h
 
 def outerWord (m:ℕ) (a:Field m):Model A (Field m):=
   modelRoot A (Field m) false 0 a*modelRoot A (Field m) false 3 (alpha m a)
@@ -104,7 +109,7 @@ theorem outerWord_injective (m:ℕ):Function.Injective (outerWord m):=by
   have hh:=congrArg (ambientLeading m) hx
   simp only [map_mul,ambientLeading_root] at hh
   have hc:=congrArg (fun z:Multiplicative (Fin 6→Field m)=>z.toAdd 0) hh
-  simpa [Pi.single_apply] using hc
+  simpa [Pi.single_apply] using! hc
 
 theorem outerHom_injective (m:ℕ):Function.Injective (outerHom m):=by
   intro a b he

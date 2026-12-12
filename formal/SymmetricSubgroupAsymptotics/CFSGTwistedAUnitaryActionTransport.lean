@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryScalarPowers
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUpperUnipotent
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalImageKernel
-import Mathlib.Algebra.Group.Conj
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryScalarPowers
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUpperUnipotent
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalImageKernel
+public import Mathlib.Algebra.Group.Conj
+
+@[expose] public section
 
 /-! Original action equality transports actual upper elements without
 scalar ambiguity. The SAME-source action kernel is genuinely scalar,

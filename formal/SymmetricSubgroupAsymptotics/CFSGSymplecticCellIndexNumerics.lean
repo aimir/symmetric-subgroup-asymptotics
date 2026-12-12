@@ -1,11 +1,16 @@
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! One augmented symmetric block cell pays the squared-index bound
 at every admissible symplectic rank and field size. These are pure
 integer inequalities; actual cell membership is supplied separately. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticCellIndexNumerics
 
 theorem scaled_index_square_lt_cell (q r ell c : ℕ)
@@ -20,13 +25,13 @@ theorem scaled_index_square_lt_cell (q r ell c : ℕ)
       by_contra h
       have hr2 : r = 2 := by omega
       exact hs hr2 he
-    have hpoint : ell < X := by simpa [he] using (show ell * (q - 1) < X from by omega)
+    have hpoint : ell < X := by simpa [he] using! (show ell * (q - 1) < X from by omega)
     have hexp : (2 * r) * 2 ≤ r * (r + 1) + 1 := by nlinarith
     have hp : X ^ 2 ≤ q ^ (r * (r + 1) + 1) := by
       rw [show X ^ 2 = q ^ ((2 * r) * 2) by exact (pow_mul _ _ _).symm]
       exact Nat.pow_le_pow_right (by omega) hexp
     have hsq : ell ^ 2 < X ^ 2 := by nlinarith
-    simpa [hc2 he, he] using hsq.trans_le hp
+    simpa [hc2 he, he] using! hsq.trans_le hp
   · have hq3 : 3 ≤ q := by omega
     have hminus : r - 1 + 1 = r := by omega
     have hprod := Nat.mul_le_mul_left (r - 1) (show 3 ≤ r + 1 by omega)
@@ -42,7 +47,7 @@ theorem scaled_index_square_lt_cell (q r ell c : ℕ)
         exact h
       have hm := Nat.mul_le_mul_right (q - 1) hsq
       have hh : 4 * (q - 1) ≤ (q - 1) ^ 3 := by
-        simpa only [pow_succ] using hm
+        simpa only [pow_succ] using! hm
       omega
     have hscaled : c * ell ^ 2 * (q - 1) ^ 2 ≤ 2 * (X - 1) ^ 2 := by
       calc

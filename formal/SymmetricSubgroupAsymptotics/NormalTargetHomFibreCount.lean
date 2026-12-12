@@ -6,6 +6,9 @@ is unnecessary when the source's ordinary generating set is retained:
 the values on those generators lie in prescribed normal-subgroup cosets.
 No assertion that pointwise differences are homomorphisms is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical BigOperators
 

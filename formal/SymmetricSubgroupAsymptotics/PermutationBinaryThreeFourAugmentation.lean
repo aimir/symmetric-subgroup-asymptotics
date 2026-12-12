@@ -59,7 +59,7 @@ theorem coordinateKernel_head_le_four
           (Representation.trivial (ZMod 2) G (ZMod 2))) ≤ 2 := by
     intro j S
     have hb := twoGroup_permutationSubrepresentationHead_le_width hG 2
-      (by simpa using hcard (i.succAbove j)) (x (i.succAbove j)) S
+      (by simpa using! hcard (i.succAbove j)) (x (i.succAbove j)) S
     norm_num at hb
     exact hb
   have h := representationHom_finrank_le_coordinates
@@ -67,7 +67,7 @@ theorem coordinateKernel_head_le_four
     (f i).ker.toRepresentation
     (fun j ↦ permutationFunctionRepresentation (ZMod 2) G (X (i.succAbove j)))
     (Representation.trivial (ZMod 2) G (ZMod 2)) (fun _ ↦ 2) hlocal tail hi
-  simpa using h
+  simpa using! h
 
 /-- The extremal head identifies all three original coordinate images,
 and also fixes the dimension of the original correlated source. -/

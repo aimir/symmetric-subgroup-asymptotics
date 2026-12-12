@@ -5,6 +5,7 @@ import Mathlib.Data.Finite.Card
 partitions, using Mathlib's proved cycle-type conjugacy criterion.
 No class-count or partition-cardinality estimate is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.SymmetricConjugacyPartitionBound
@@ -26,7 +27,7 @@ theorem classPartition_injective : Function.Injective
   have hc : IsConj (representative c) (representative d) :=
     Equiv.Perm.partition_eq_of_isConj.mpr he
   have hm := ConjClasses.mk_eq_mk_iff_isConj.mpr hc
-  simpa only [mk_representative] using hm
+  simpa only [mk_representative] using! hm
 
 theorem class_card_le_partitions :
     Nat.card (ConjClasses (Equiv.Perm I))≤Nat.card (Nat.Partition (Fintype.card I)) :=

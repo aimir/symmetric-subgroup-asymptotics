@@ -11,6 +11,8 @@ on every nontrivial normal subgroup. The obstruction from Clifford theory
 would be a one-dimensional binary constituent, which is necessarily trivial. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra DirectSum
 
@@ -26,12 +28,12 @@ theorem one_dimensional_representation_trivial
     LinearMap.existsUnique_eq_smul_id_of_finrank_eq_one hd (rho g)
   have hc01 : c = 0 ∨ c = 1 := (show ∀ a : ZMod 2, a = 0 ∨ a = 1 by decide) c
   rcases hc01 with rfl | rfl
-  · have hz : rho g = 0 := by simpa only [zero_smul] using hc
+  · have hz : rho g = 0 := by simpa only [zero_smul] using! hc
     have hx : x = 0 := (Representation.apply_bijective rho g).1 (by
       rw [hz]
       rfl)
     simp only [hx, map_zero]
-  · simpa only [one_smul] using congrArg (fun f : V →ₗ[ZMod 2] V => f x) hc
+  · simpa only [one_smul] using! congrArg (fun f : V →ₗ[ZMod 2] V => f x) hc
 
 variable [Finite G]
 
@@ -80,7 +82,7 @@ theorem normal_restriction_trivial_of_trivial_constituent
           rfl
   have hsum : x = ∑ i : Fin n, rhoH.asModuleEquiv (e.symm y i).1 := by
     have heq := congrArg rhoH.asModuleEquiv hsum'
-    simpa only [y, LinearEquiv.apply_symm_apply, map_sum] using heq
+    simpa only [y, LinearEquiv.apply_symm_apply, map_sum] using! heq
   calc
     rho h x = rho h (∑ i : Fin n, rhoH.asModuleEquiv (e.symm y i).1) :=
       congrArg (rho h) hsum
@@ -105,7 +107,7 @@ theorem normal_restriction_irreducible
     apply hf
     apply LinearMap.ext
     intro x
-    simpa only [map_one, Module.End.one_apply] using
+    simpa only [map_one, Module.End.one_apply] using!
       normal_restriction_trivial_of_trivial_constituent rho hrho H W hW
         (one_dimensional_representation_trivial W.toRepresentation hd) ⟨h, hh⟩ x
 

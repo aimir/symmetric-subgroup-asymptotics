@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGProjectiveIncidence
-import SymmetricSubgroupAsymptotics.CFSGProjectiveFrameCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveIncidence
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveFrameCoordinates
+
+@[expose] public section
 
 /-! A permutation of original points with a matching incidence-preserving
 permutation of original hyperplanes is a genuine projective collineation.
 The point permutation also determines the hyperplane permutation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization

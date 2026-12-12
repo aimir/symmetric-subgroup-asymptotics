@@ -8,6 +8,7 @@ Over a four-element field, t*x²+s*x can take only prime-field values
 for every x only when s=t². The application supplies an actual nontrivial
 determinant in cyclic centralizers outside the cubic scalar blocks. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Polynomial
@@ -19,7 +20,7 @@ theorem exists_value_ne_zero_one (hK : Nat.card K=4) (s t : K) (hne : s≠t^2) :
     ∃ x : K, t*x^2+s*x≠0 ∧ t*x^2+s*x≠1 := by
   classical
   letI : Fintype K := Fintype.ofFinite K
-  have hcard : Fintype.card K=4 := by simpa only [Nat.card_eq_fintype_card] using hK
+  have hcard : Fintype.card K=4 := by simpa only [Nat.card_eq_fintype_card] using! hK
   by_contra hex
   have hprime (x : K) : t*x^2+s*x=0 ∨ t*x^2+s*x=1 := by
     by_cases hz : t*x^2+s*x=0
@@ -33,7 +34,7 @@ theorem exists_value_ne_zero_one (hK : Nat.card K=4) (s t : K) (hne : s≠t^2) :
     · exact Polynomial.natDegree_monomial_le _
     · exact (Polynomial.natDegree_monomial_le _).trans (by decide : 1≤2)
   have heval (x : K) : P.eval x=0 := by
-    have hx4 : x^4=x := by simpa only [hcard] using FiniteField.pow_card x
+    have hx4 : x^4=x := by simpa only [hcard] using! FiniteField.pow_card x
     have hsq : (t*x^2+s*x)^2=t^2*x^4+s^2*x^2 := by
       calc
         _ = (t*x^2)^2+(s*x)^2 := by
@@ -52,7 +53,7 @@ theorem exists_value_ne_zero_one (hK : Nat.card K=4) (s t : K) (hne : s≠t^2) :
   have hzero : P=0 := Polynomial.eq_zero_of_natDegree_lt_card_of_eval_eq_zero
     P Function.injective_id heval (hdeg.trans_lt hlt)
   have hc := congrArg (fun Q : K[X] => Q.coeff 1) hzero
-  have hcoef : t^2+s=0 := by simpa [P,Polynomial.coeff_monomial] using hc
+  have hcoef : t^2+s=0 := by simpa [P,Polynomial.coeff_monomial] using! hc
   exact hne (CharTwo.add_eq_zero.mp hcoef).symm
 
 end SymmetricSubgroupAsymptotics.QuaternaryLinearizedPolynomialImage

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalRootGeneration
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePairCollecting
-import Mathlib.GroupTheory.IsPerfect
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalRootGeneration
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePairCollecting
+public import Mathlib.GroupTheory.IsPerfect
+
+@[expose] public section
 
 /-! The actual canonical norm-two elementary group is perfect in rank
 at least two over EVERY field. One integral coefficient-one A2 root

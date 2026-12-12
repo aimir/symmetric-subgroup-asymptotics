@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticDiagramFieldTwist
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDiagramIndices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticDiagramFieldTwist
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDiagramIndices
+
+@[expose] public section
 
 /-! Literal involution identities for diagram--field matrix twists.
 These provide the compatibility of signed paired coordinates from the
 actual matrix action, rather than imposing compatibility on root signs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGDiagramFieldTwistInvolution

@@ -20,6 +20,8 @@ composition-series choice.
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra
 
@@ -190,7 +192,7 @@ private theorem selectedPrimeFactor_submoduleGroup_eq
     exact this
   · intro hg
     let kg : q.ker := ⟨g, by
-      simpa only [q, QuotientGroup.ker_mk'] using hMleE hg⟩
+      simpa only [q, QuotientGroup.ker_mk'] using! hMleE hg⟩
     have hkg : kg ∈ M.1.subgroupOf q.ker := by
       exact hg
     rw [← hintersection] at hkg
@@ -265,7 +267,7 @@ theorem selectedPrimeSoclePart_quotientRepresentation_isSemisimple :
   have hsimple (M : SelectedPrimeFactor p P) :
       IsSemisimpleModule (ZMod p)[G ⧸ E] (factor M).asSubmodule := by
     letI : IsSimpleModule (ZMod p)[G ⧸ E] (factor M).asSubmodule := by
-      simpa only [E, factor] using selectedPrimeFactor_isSimple p P M
+      simpa only [E, factor] using! selectedPrimeFactor_isSimple p P M
     exact inferInstance
   apply isSemisimpleModule_of_isSemisimpleModule_submodule'
     (p := fun M : SelectedPrimeFactor p P ↦ (factor M).asSubmodule)
@@ -286,7 +288,7 @@ theorem selectedPrimeSoclePart_quotientRepresentation_isSemisimple :
       let m : SelectedPrimeFactor p P := ⟨M, hM, hMP.1, hMP.2⟩
       have hmgroup : OriginalKernelQuotientChart.submoduleGroup
           q A C.originalKernelChart (factor m).toSubmodule = m.1 := by
-        simpa only [q, A, C, factor, E] using
+        simpa only [q, A, C, factor, E] using!
           selectedPrimeFactor_submoduleGroup_eq p P m
       intro x hx
       have hxsource : x ∈ OriginalKernelQuotientChart.submoduleGroup

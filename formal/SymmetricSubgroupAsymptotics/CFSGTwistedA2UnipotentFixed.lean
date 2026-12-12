@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentNatural
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2HighestFixedRoots
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnitRootTwist
-import SymmetricSubgroupAsymptotics.CFSGTwistedAPairedFixedRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentNatural
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2HighestFixedRoots
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnitRootTwist
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAPairedFixedRoots
+
+@[expose] public section
 
 /-! Norm-constrained adjacent A2 unipotent words are elements of the SAME
 original fixed Serre subgroup. Only explicit natural units and the checked

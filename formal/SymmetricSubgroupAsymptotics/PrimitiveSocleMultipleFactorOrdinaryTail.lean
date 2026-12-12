@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleProductIndexOrdinaryTail
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleProductIndexOrdinaryTail
+
+@[expose] public section
 
 /-! The same actual ordinary tail for all multi-factor primitive degree
 forms. The genuine index-square inequality is used only on the SAME
@@ -7,6 +11,7 @@ form arithmetic. Almost-simple one-factor actions remain explicit.
 No global simple-index, permutation-generator, or two-generation premise
 is introduced: the two actual simple-factor bounds are stated locally. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleMultipleFactorOrdinaryTail
 open PrimitiveSocleRawStructure TraceyStrictlySmallerTransitiveActions

@@ -7,6 +7,7 @@ any tuple lifting generators of its nonzero image already generates it.
 No splitting or semisimplicity is assumed. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -64,7 +65,7 @@ theorem uniform_of_kernel_comparison (q : M →ₗ[R] Q) (n : ℕ)
       change q (x - y) = 0
       rw [map_sub, hqy, sub_self]
     have hadd := S.add_mem (hKS hdiff) hy
-    simpa only [sub_add_cancel] using hadd
+    simpa only [sub_add_cancel] using! hadd
   refine ⟨v, top_unique ?_⟩
   intro x _
   obtain ⟨y, hy, hyx⟩ := hWS x.property

@@ -1,16 +1,21 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleReeGTwoOneFactorOrdinaryTail
-import SymmetricSubgroupAsymptotics.SmallSharpOuterPairNumerics
-import SymmetricSubgroupAsymptotics.TraceyCoarseCeilingMonotonicity
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoRectangularPermutationDegree
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalGoodSylow
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoCompleteOuterBudget
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleReeGTwoOneFactorOrdinaryTail
+public import SymmetricSubgroupAsymptotics.SmallSharpOuterPairNumerics
+public import SymmetricSubgroupAsymptotics.TraceyCoarseCeilingMonotonicity
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoRectangularPermutationDegree
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalGoodSylow
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoCompleteOuterBudget
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+
+@[expose] public section
 
 /-! The complete positive-parameter ReeGTwo one-factor ordinary branch.
 The actual selected source-Sylow and original outer bound pay the finite
 field range left by the existing infinite tail. No pair or index callback
 is supplied; the same original model and literal index are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleReeGTwoAllDegreeOrdinary
 open PrimitiveSocleRawStructure CFSGReeGTwoFixedModelEquivalence
@@ -34,7 +39,7 @@ theorem genRank_le_ceiling (hk : D.factorCount = 1) (m : ℕ) (hm : 1 ≤ m)
   obtain ⟨ell, hell⟩ := exists_leastProperIndex D.Simple
   have hellM := CFSGReduction.leastProperIndex_of_mulEquiv e ell hell
   have hfield : q.order ^ 1 ≤ ell := by
-    simpa only [pow_one] using
+    simpa only [pow_one] using!
       CFSGReeGTwoPermutationDegree.field_card_le_leastProperIndex m hm ell hellM
   let H := fixedRootGenerated m
   let P : Sylow 3 H := (fixedPositiveSylow m).subtype (positive_le_generated m)
@@ -50,7 +55,7 @@ theorem genRank_le_ceiling (hk : D.factorCount = 1) (m : ℕ) (hm : 1 ≤ m)
   have hf : Function.Surjective f := e.symm.surjective.comp (rootReeHom_surjective m hm)
   have hd := PrimitiveSocleLeastIndexDegreeComparison.least_index_le_degree D ell hell
   have hfieldN : 3^(2*m+1) ≤ Nat.card X := by
-    simpa only [pow_one] using hfield.trans hd
+    simpa only [pow_one] using! hfield.trans hd
   have hm2 : m ≤ 2 := by
     by_contra hh
     have hp : 2187 ≤ 3^(2*m+1) := Nat.pow_le_pow_right

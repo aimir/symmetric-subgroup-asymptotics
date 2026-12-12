@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.CFSGQuadraticHyperbolicSpanning
 /-! Singular vectors span the SAME odd-B natural space. The original
 middle coordinate is retained inside the smaller quadratic tail. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -35,6 +36,6 @@ theorem singular_span_eq_top (h2 : (2 : K) ≠ 0) (n : ℕ) :
   intro v _
   have hv := hle (show E v ∈ (⊤ : Submodule K (K × ((Index n → K) × K))) from trivial)
   change E.symm (E v) ∈ S at hv
-  simpa only [LinearEquiv.symm_apply_apply] using hv
+  simpa only [LinearEquiv.symm_apply_apply] using! hv
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBOddSingularSpanning

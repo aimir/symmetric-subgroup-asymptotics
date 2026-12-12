@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryCubicScalarGeneratorTransfer
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCubicScalarGeneratorTransfer
+
+@[expose] public section
 
 /-! A transitive action on binary planes is cyclic when an actual
 acting element supplies the common cubic scalar. Operators outside the
 cubic centralizer may be semilinear: only their actual unit-valued
 images of supported seeds are used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical MonoidAlgebra BigOperators
 namespace SymmetricSubgroupAsymptotics.BinaryCubicTransitiveCyclic
@@ -43,9 +48,9 @@ theorem generatedBy_one : RepresentationGeneratedBy rho 1 := by
     have hQimage : (u : Scalar) • (Pi.single i 1 : I → Scalar) ∈ Q.toSubmodule := himage
     have hinv := Q.toSubmodule.smul_mem (↑(u⁻¹) : Scalar) hQimage
     have hunit : (↑(u⁻¹) : Scalar) * (u : Scalar) = 1 := by
-      simpa only [Units.val_mul,Units.val_one] using
+      simpa only [Units.val_mul,Units.val_one] using!
         congrArg (fun z : Scalarˣ => (z : Scalar)) (inv_mul_cancel u)
-    simpa only [smul_smul,hunit,one_smul] using hinv
+    simpa only [smul_smul,hunit,one_smul] using! hinv
   have hall (v : I → Scalar) : v ∈ Q.toSubmodule := by
     have hsum : (∑ i : I, v i • (Pi.single i 1 : I → Scalar)) = v := by
       calc

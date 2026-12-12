@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexParabolicCoset
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexComponentOrbit
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexComponents
-import SymmetricSubgroupAsymptotics.CFSGMatrixSubspaceUnitAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexParabolicCoset
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexComponentOrbit
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexComponents
+public import SymmetricSubgroupAsymptotics.CFSGMatrixSubspaceUnitAction
+
+@[expose] public section
 
 /-! Every actual even-component isometry is a one-sided diagonal coset
 of the original elementary subgroup. Normalizing the INVERSE image of
 the positive space, and then inverting, is essential: a double-coset
 factorization alone would not give this assertion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -36,11 +41,11 @@ theorem component_one_sided_factor (s : ℕ) (g : componentMatrices K (s + 4)) :
       ((quadraticPreserving K (s + 4)).inv_mem (elementary_le_quadraticPreserving K s a.property))⟩
   have hga : (positiveSpace K (s + 4)).map
       (Matrix.mulVecLin (ga.val : Mat K (s + 4))) = positiveSpace K (s + 4) := by
-    simpa only [mul_inv_rev, inv_inv] using hinv
+    simpa only [mul_inv_rev, inv_inv] using! hinv
   obtain ⟨t, e, he⟩ := parabolic_one_sided_factor K s ga hga
   refine ⟨t, e * a, ?_⟩
   have hh := congrArg (fun u : (Mat K (s + 4))ˣ => u * a.val) he
   change (g.val * a.val⁻¹) * a.val = (lastDiagonalHom K (s + 3) t * e.val) * a.val at hh
-  simpa only [mul_assoc, inv_mul_cancel, mul_one, Subgroup.coe_mul] using hh
+  simpa only [mul_assoc, inv_mul_cancel, mul_one, Subgroup.coe_mul] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexComponentCover

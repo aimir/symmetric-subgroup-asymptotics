@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CyclicSocleQuotientTools
 an element in the first natural coordinate of the Xg kernel has conjugates
 spanning both coordinates; no inference from a two-slot bound is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

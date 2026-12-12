@@ -149,9 +149,9 @@ theorem linearPerm_mem {r : LinearGroup} (hr : r ∈ linearGroup) :
     · change linearPerm flip ∈ Top
       rw [linearPerm_flip]
       exact Subgroup.subset_closure (Set.mem_range_self 1)
-  | one => simpa only [map_one] using Top.one_mem
-  | mul r s _ _ hr hs => simpa only [map_mul] using Top.mul_mem hr hs
-  | inv r _ hr => simpa only [map_inv] using Top.inv_mem hr
+  | one => simpa only [map_one] using! Top.one_mem
+  | mul r s _ _ hr hs => simpa only [map_mul] using! Top.mul_mem hr hs
+  | inv r _ hr => simpa only [map_inv] using! Top.inv_mem hr
 
 def affineAction : AffineModel.Aff linearGroup →* Equiv.Perm (Fin 16) :=
   pointEquiv.permCongrHom.toMonoidHom.comp (AffineModel.action linearGroup)

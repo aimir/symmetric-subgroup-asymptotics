@@ -20,6 +20,8 @@ section theorem turns this into `3 m_E <= s`.
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra
 attribute [local instance] Fintype.ofFinite
@@ -155,7 +157,7 @@ theorem degreeFourBinaryTranslation_schurThree_le_blocks
     rw [Nat.card_zmod, hp]
   letI : FiniteDimensional (ZMod P.p) C.quotientRepresentation := by
     simpa only [C, DegreeFourBinarySocleChart,
-      selectedPrimeSoclePartElementaryChart] using C.finiteDimensional
+      selectedPrimeSoclePartElementaryChart] using! C.finiteDimensional
   let K : Subgroup G := (schurSimpleActionKernel sigma S).comap phi
   have hphi : Function.Surjective phi :=
     (QuotientGroup.mk'_surjective A).comp
@@ -164,7 +166,7 @@ theorem degreeFourBinaryTranslation_schurThree_le_blocks
   have hclasses : Nat.card
       (MulAction.orbitRel.Quotient K block.Points) = 1 := by
     simpa only [C, DegreeFourBinarySocleChart,
-      selectedPrimeSoclePartElementaryChart] using
+      selectedPrimeSoclePartElementaryChart] using!
       (schurSimpleActionKernel_comap_orbit_classes_eq_one_of_card_eight_or_sixteen
         hcard i sigma S phi hphi hnonfixed hS hSE hs)
   letI : MulAction.IsPretransitive K block.Points :=
@@ -175,11 +177,8 @@ theorem degreeFourBinaryTranslation_schurThree_le_blocks
     intro g
     rfl
   have hpre : MulAction.IsPretransitive K
-      ((initialState hTraceyPerm block).A ⧸
-        (initialState hTraceyPerm block).topPointStabilizer i) := by
-    change MulAction.IsPretransitive K
       ((preE7NonPairAction w U) ⧸
-        (initialState hTraceyPerm block).topPointStabilizer i)
+        (initialState hTraceyPerm block).topPointStabilizer i) := by
     exact hH0.symm ▸
       stabilizerCosets_isPretransitive_of_isPretransitive K i
   let localRep := degreeFourZeroCoreLocalRepresentation block P hTraceyPerm i
@@ -192,7 +191,7 @@ theorem degreeFourBinaryTranslation_schurThree_le_blocks
       ((initialState hTraceyPerm block).topPointStabilizer i).index := by
     rw [show ((initialState hTraceyPerm block).topPointStabilizer i).index =
         Nat.card block.Points by
-      simpa only [Fintype.card_eq_nat_card] using
+      simpa only [Fintype.card_eq_nat_card] using!
         (initialState hTraceyPerm block).topPointStabilizer_index i]
     rcases hs with hs | hs <;> omega
   let Vambient :=
@@ -213,7 +212,7 @@ theorem degreeFourBinaryTranslation_schurThree_le_blocks
     block P hTraceyPerm i
   let fK := representationRestrictionHom ambient induced K.subtype f₀
   have hfK : Function.Injective fK := by
-    simpa only [fK, f₀, representationRestrictionHom] using
+    simpa only [fK, f₀, representationRestrictionHom] using!
       (degreeFourZeroCoreInducedIntertwiner_injective
         block P hTraceyPerm i)
   have hinduced : UniformSubrepresentationHeadBound
@@ -227,7 +226,7 @@ theorem degreeFourBinaryTranslation_schurThree_le_blocks
     simpa only [ActualWreathCompressionState.topPointStabilizer_index,
       Fintype.card_eq_nat_card, induced,
       degreeFourZeroCoreInducedRepresentation,
-      degreeFourZeroCoreLocalRepresentation, localRep] using hM
+      degreeFourZeroCoreLocalRepresentation, localRep] using! hM
   have hambient : UniformSubrepresentationHeadBound
       (ambient.comp K.subtype)
       (Nat.card block.Points) :=
@@ -248,7 +247,7 @@ theorem degreeFourBinaryTranslation_schurThree_le_blocks
       ActualWreathAffineCapacity.ambientRepresentation,
       ActualWreathAffineCapacity.E,
       PermutationalWreathProduct.Compression.kernelElementaryChart,
-      DegreeFourBinarySourceSectionInflated] using
+      DegreeFourBinarySourceSectionInflated] using!
         (degreeFourBinaryTranslationSectionIntertwiner block P N)
   have hq : Function.Surjective q := by
     simpa only [q, M, M0, theta, T, ambient,
@@ -257,7 +256,7 @@ theorem degreeFourBinaryTranslation_schurThree_le_blocks
       ActualWreathAffineCapacity.ambientRepresentation,
       ActualWreathAffineCapacity.E,
       PermutationalWreathProduct.Compression.kernelElementaryChart,
-      DegreeFourBinarySourceSectionInflated] using
+      DegreeFourBinarySourceSectionInflated] using!
         (degreeFourBinaryTranslationSectionLinearMap_surjective block P N)
   have hrow := schurTargetIsotypic_finrank_le_of_kernel_section_head
     (k := ZMod P.p) sigma S theta phi K rfl ambient M q hq
@@ -265,7 +264,7 @@ theorem degreeFourBinaryTranslation_schurThree_le_blocks
   rw [hS] at hrow
   let eT : T.asSubmodule ≃ₗ[(ZMod P.p)[Q ⧸ A]]
       T.toRepresentation.asModule := by
-    simpa only using
+    simpa only using!
       (submoduleRepresentationModuleEquiv sigma T.asSubmodule)
   letI : FiniteDimensional (ZMod P.p) S :=
     FiniteDimensional.of_injective
@@ -274,7 +273,7 @@ theorem degreeFourBinaryTranslation_schurThree_le_blocks
     (k := ZMod P.p) (R := (ZMod P.p)[Q ⧸ A]) (X := S) eT.symm
   rw [hm] at hrow
   simpa only [theta, T, C, Q, A, DegreeFourBinarySocleChart,
-    selectedPrimeSoclePartElementaryChart] using hrow
+    selectedPrimeSoclePartElementaryChart] using! hrow
 
 end PrimitiveAffineImprimitiveBlockTransfer
 end Non2UnipotentPrefixFiniteMenu

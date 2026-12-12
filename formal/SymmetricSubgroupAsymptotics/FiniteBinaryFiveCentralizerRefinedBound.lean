@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.LinearCentralizerTwoStringEvaluation
 quadratic dichotomy as in dimension four. The independent strings are
 extended to an actual basis; no conjugacy or subgroup census occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteBinaryFiveCentralizerRefinedBound
@@ -44,7 +45,7 @@ theorem centralizer_card_le (hK : Nat.card K = 2) (hV : Nat.card V = 32)
     Nat.card {a : V ≃ₗ[K] V // Commute e a} ≤ 43904 := by
   letI : FiniteDimensional K V := Module.Finite.of_finite
   have hd : Module.finrank K V = 5 :=
-    FiniteBinarySmallCentralizerBounds.finrank_eq_of_card_pow hK 5 (by simpa using hV)
+    FiniteBinarySmallCentralizerBounds.finrank_eq_of_card_pow hK 5 (by simpa using! hV)
   rcases independent_triple_or_quadratic hK e with ⟨v, hv⟩ | hinv | hquad
   · have hb := LinearCentralizerTripleEvaluation.card_le_of_independent_triple e v hv
     rw [hV, hd] at hb
@@ -66,7 +67,7 @@ theorem centralizer_card_le (hK : Nat.card K = 2) (hV : Nat.card V = 32)
         rw [Module.natCard_eq_pow_finrank (K := K) (V := N.ker), hK, hkdim]
         decide
       have hb := RankOneSquareZeroCentralizer.card_le hK N hN hr e heN
-      simpa only [hk, hkdim] using hb
+      simpa only [hk, hkdim] using! hb
     · let c : Module.Basis (Fin 2) K N.range := Module.finBasisOfFinrankEq K N.range hr
       obtain ⟨v, hv⟩ := (c 0).property
       obtain ⟨u, hu⟩ := (c 1).property

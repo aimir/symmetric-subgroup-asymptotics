@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionHeightMembership
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateAllRootParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionHeightMembership
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateAllRootParameters
+
+@[expose] public section
 
 /-! The literal word parameters used by the fixed sections exhaust
 their ACTUAL root lines. Over finite fields they are bijections, by
 the proved root-line cardinality, with no recognition premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

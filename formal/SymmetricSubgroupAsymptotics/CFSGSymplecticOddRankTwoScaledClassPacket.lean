@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.CFSGConjugacyMinimumIndexBound
 Its proved order q^10, class equation and original outer bound3f≤q
 therefore pay the scaled packet for every odd finite field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticOddRankTwoScaledClassPacket
@@ -44,7 +45,7 @@ theorem scaled_class_cube_le_proper_index (q : CFSG.PrimePower) (hodd : q.prime 
       (Nat.add_le_add_right (Nat.div_le_div_right horder) 1)
   have ho : Nat.card (Outer (CFSG.Models.C 2 q)) ≤ q.order := by
     have houter : Nat.card (Outer (CFSG.Models.C 2 q)) ≤ 3*q.exponent := by
-      simpa only [CFSGFiniteFieldAutomorphisms.primePower_card_ringAut q] using
+      simpa only [CFSGFiniteFieldAutomorphisms.primePower_card_ringAut q] using!
         typeC_outer_card_le 2 (by decide) q
     exact houter.trans ((three_mul_le_three_pow q.exponent q.exponent_pos).trans
       (Nat.pow_le_pow_left hp3 q.exponent))

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4DualPolarStep
-import Mathlib.Logic.Relation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4DualPolarStep
+public import Mathlib.Logic.Relation
+
+@[expose] public section
 
 /-! Genuine connectedness of the maximal-singular dual-polar graph.
 The proof increases the target intersection one dimension at a time;
 actual quadratic zero is retained in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4PolarHyperplane

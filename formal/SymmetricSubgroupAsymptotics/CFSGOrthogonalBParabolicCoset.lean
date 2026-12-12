@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBParabolicRightClear
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBParabolicMiddle
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBParabolicFactor
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBLastDiagonal
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBParabolicRightClear
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBParabolicMiddle
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBParabolicFactor
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBLastDiagonal
+
+@[expose] public section
 
 /-! The actual positive-space stabilizer is covered on one side by
 last-pair diagonal parameters and SAME original elementary words.
 Right-clearing avoids any assumption that the elementary group is normal. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -42,7 +47,7 @@ theorem parabolic_one_sided_factor (p : ℕ) [Fact p.Prime] [CharP K p]
       rw [← Matrix.mulVec_mulVec, hbfix v hv]
     have he := congrFun hh (neg (s + 1) i)
     rw [hz] at he
-    simpa [v, Matrix.mulVec_single_one, Matrix.col] using he
+    simpa [v, Matrix.mulVec_single_one, Matrix.col] using! he
   have hcol : (gb.val : Mat K (s + 1)) *ᵥ Pi.single (middle (s + 1)) 1 =
       c • Pi.single (middle (s + 1)) 1 := hbcol
   have hc1 := CFSGOrthogonalBParabolicMiddle.middle_scalar_eq_one K h2 (s + 1) gb c hcol hnp
@@ -56,6 +61,6 @@ theorem parabolic_one_sided_factor (p : ℕ) [Fact p.Prime] [CharP K p]
     rw [he₁, he₂, ← lastDiagonalHom_eq_lift]
     group
   have hcancel := congrArg (fun u : (Mat K (s + 1))ˣ => u * b.val⁻¹) hh
-  simpa only [mul_assoc, mul_inv_cancel, mul_one, Subgroup.coe_mul, Subgroup.coe_inv] using hcancel
+  simpa only [mul_assoc, mul_inv_cancel, mul_one, Subgroup.coe_mul, Subgroup.coe_inv] using! hcancel
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBParabolicCoset

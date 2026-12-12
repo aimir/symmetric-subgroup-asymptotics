@@ -5,6 +5,9 @@ import Mathlib.Algebra.Group.Action.Sum
 block compression.  The action on the selected blocks may be nonfaithful;
 the actual embedding remains jointly faithful. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

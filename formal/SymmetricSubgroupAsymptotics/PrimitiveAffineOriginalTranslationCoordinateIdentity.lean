@@ -36,7 +36,7 @@ theorem originalTranslationCoordinate_identity_fixes_fibre
   have h' := congrArg Subtype.val h
   change (originalPhysicalFibreEquiv block i v).1 =
     (z : preE7NonPairAction w U) • (originalPhysicalFibreEquiv block i v).1 at h'
-  simpa only [hv'] using h'.symm
+  simpa only [hv'] using! h'.symm
 
 end Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer
 end SymmetricSubgroupAsymptotics

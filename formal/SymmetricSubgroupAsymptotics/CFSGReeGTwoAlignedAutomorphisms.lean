@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoDerivedPairNormalizer
-import SymmetricSubgroupAsymptotics.CFSGRankOnePairAutomorphisms
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoDerivedPairNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGRankOnePairAutomorphisms
+
+@[expose] public section
 
 /-! Actual original-derived-group automorphisms admit inner alignment
 of the positive Sylow, its actual opposite and the actual derived torus.
 No ordinary G2 automorphism lift is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Pointwise

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPairedWeylRotations
-import SymmetricSubgroupAsymptotics.CFSGMatrixPairRotationMonomial
-import SymmetricSubgroupAsymptotics.CFSGMonomialProductCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPairedWeylRotations
+public import SymmetricSubgroupAsymptotics.CFSGMatrixPairRotationMonomial
+public import SymmetricSubgroupAsymptotics.CFSGMonomialProductCoordinates
+
+@[expose] public section
 
 /-! The actual relative Weyl word has a literal signed monomial chart.
 The raw four-swap permutation and every row weight are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDPairedWeylMonomial

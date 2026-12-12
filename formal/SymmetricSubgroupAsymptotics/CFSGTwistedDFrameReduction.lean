@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNormalizeFirstPair
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedQuadraticPairTail
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNormalizeFirstPair
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedQuadraticPairTail
+
+@[expose] public section
 
 /-! Recursive frame elimination by literal relative-root words leaves
 an actual isometry of the final two-dimensional plane. Its defining
 fixedness is retained as the literal rank-two extension condition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDFrameReduction

@@ -1,20 +1,25 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleReeFFourOneFactorOrdinaryTail
-import SymmetricSubgroupAsymptotics.SmallSharpOuterPairNumerics
-import SymmetricSubgroupAsymptotics.TraceyCoarseCeilingMonotonicity
-import SymmetricSubgroupAsymptotics.PGroupCardPowerDivisibility
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightPrimeIndex
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSuzukiIndex
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalGoodSylow
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPositiveSylow
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalOrderLower
-import SymmetricSubgroupAsymptotics.CFSGReeFFourCompleteOuterBudget
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleReeFFourOneFactorOrdinaryTail
+public import SymmetricSubgroupAsymptotics.SmallSharpOuterPairNumerics
+public import SymmetricSubgroupAsymptotics.TraceyCoarseCeilingMonotonicity
+public import SymmetricSubgroupAsymptotics.PGroupCardPowerDivisibility
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightPrimeIndex
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSuzukiIndex
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalGoodSylow
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPositiveSylow
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalOrderLower
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourCompleteOuterBudget
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+
+@[expose] public section
 
 /-! The complete positive-parameter ReeFFour one-factor ordinary branch.
 The actual selected source-Sylow and original outer bound pay the finite
 field range left by the existing infinite tail. No pair or index callback
 is supplied; the same original model and literal index are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleReeFFourAllDegreeOrdinary
 open PrimitiveSocleRawStructure CFSGReeFFourFixedModelEquivalence
@@ -51,7 +56,7 @@ theorem genRank_le_ceiling (hk : D.factorCount = 1) (m : ℕ) (hm : 0 < m)
     exact hPQ.trans_eq (CFSGReeFFourOriginalOrderLower.derivedPositiveSylow_card m hm)
   have hP : Nat.card P ∣ q.prime ^ (q.exponent * 12) := by
     apply PGroupCardPowerDivisibility.card_dvd_prime_pow_of_le P.isPGroup'
-    simpa only [pow_mul] using hcard
+    simpa only [pow_mul] using! hcard
   obtain ⟨H,hH,hindex⟩ := hellM.1
   have hd := PrimitiveSocleLeastIndexDegreeComparison.least_index_le_degree D ell hell
   have hi : (2^(2*m+1)-1)*2^(m+1) ≤ Nat.card X :=
@@ -90,7 +95,7 @@ theorem genRank_le_ceiling (hk : D.factorCount = 1) (m : ℕ) (hm : 0 < m)
         (by decide) (by decide) (by decide) (by decide) (by decide)
     exact h38.trans (hb.trans (TraceyCoarseCeilingMonotonicity.ceiling_mono (by decide) hmin))
   · have he : m=2 := by omega
-    have hmin : 248 ≤ Nat.card X := by simpa only [he] using hi
+    have hmin : 248 ≤ Nat.card X := by simpa only [he] using! hi
     have hOmega : ArithmeticFunction.cardFactors (Nat.card (Outer D.Simple)) ≤ 2 :=
       SmallSharpOuterPairNumerics.cardFactors_le_of_lt_pow _ 2 Nat.card_pos (by omega)
     have h63 : MarkedC4.genRank G ≤ 63 := by omega

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.DegreeTwelveTopGeometry
-import SymmetricSubgroupAsymptotics.DegreeTwentySevenClosure
+module
+
+public import SymmetricSubgroupAsymptotics.DegreeTwelveTopGeometry
+public import SymmetricSubgroupAsymptotics.DegreeTwentySevenClosure
+
+@[expose] public section
 
 /-!
 # The ternary prime-base reduction in degree twelve
@@ -14,6 +18,7 @@ action catalogue.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -48,8 +53,10 @@ theorem ternaryBlock_coordinateSigns_eq_one_of_rank_gt_top
     apply MonoidHom.ext
     intro k
     funext x
-    simpa only [DegreeThreeBlockInversionHead.coordinateSigns,
-      MonoidHom.one_apply] using DFunLike.congr_fun (h x) k
+    have hx := DFunLike.congr_fun (h x) k
+    simp only [DegreeThreeBlockInversionHead.coordinateSigns,
+      MonoidHom.one_apply] at hx ⊢
+    exact hx
   obtain ⟨x₀, hx₀⟩ := hexists
   have hHead :=
     DegreeThreeBlockInversionHead.originalNormal_primeRelativeHead_le_top
@@ -126,12 +133,15 @@ theorem degreeTwelve_ternaryBlock_exists_retained_character
     ∃ χ : primeRelativeCharacters 3 (N ⊓ D.topMap.ker),
       χ ≠ 0 ∧
       χ ∈ normalChainRetainedCharacters (N ⊓ D.topMap.ker) N 3 inf_le_left := by
+  letI : AddCommGroup (primeRelativeCharacters 3 (N ⊓ D.topMap.ker)) :=
+    Submodule.addCommGroup _
   let R := normalChainRetainedCharacters (N ⊓ D.topMap.ker) N 3 inf_le_left
+  letI : AddCommGroup R := Submodule.addCommGroup R
   have hR : Module.finrank (ZMod 3) R = 1 :=
     D.degreeTwelve_ternaryBlock_retained_finrank_eq_one
       N hOriginalRank hTopRank
   have hpos : 0 < Module.finrank (ZMod 3) R := by omega
-  letI : Nontrivial R := Module.finrank_pos_iff.mp hpos
+  letI : Nontrivial R := (Module.finrank_pos_iff (R := ZMod 3) (M := R)).mp hpos
   obtain ⟨η, hη⟩ := exists_ne (0 : R)
   refine ⟨η.1, ?_, η.2⟩
   intro hzero

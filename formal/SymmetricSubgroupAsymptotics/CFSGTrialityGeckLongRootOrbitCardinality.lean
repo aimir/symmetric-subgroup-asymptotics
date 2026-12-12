@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortCentralizerCardinality
-import SymmetricSubgroupAsymptotics.CFSGHomConjugateOrbitCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortCentralizerCardinality
+public import SymmetricSubgroupAsymptotics.CFSGHomConjugateOrbitCardinality
+
+@[expose] public section
 
 /-! The orbit of each of the six signed long root lines under the SAME
 fixed positive matrix group has size charged to q^3 actual centralizers. -/

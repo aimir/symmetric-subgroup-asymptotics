@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.OrbitProfileAssembly
-import SymmetricSubgroupAsymptotics.FusionGoursat
+module
+
+public import SymmetricSubgroupAsymptotics.OrbitProfileAssembly
+public import SymmetricSubgroupAsymptotics.FusionGoursat
+
+@[expose] public section
 
 /-!
 # Original labelled orbit-pointing weights

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierAlphabetWordClosure
-import SymmetricSubgroupAsymptotics.BinaryActionCoverage8
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierAlphabetWordClosure
+public import SymmetricSubgroupAsymptotics.BinaryActionCoverage8
+
+@[expose] public section
 
 /-!
 # The eight base degree-eight actions in the carrier alphabet
@@ -12,6 +16,7 @@ slots.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -50,7 +55,7 @@ def baseKind : Base → MixtureKind
   | .t31 => .inr (some (.degree8 .t31))
   | .t35 => .inr (some (.degree8 .t35))
 
-private def e8NaturalIndex (x : criticalActionPoints .e8) : Fin 8 :=
+def e8NaturalIndex (x : criticalActionPoints .e8) : Fin 8 :=
   ⟨(x.1 0).val + 2 * (x.1 1).val + 4 * x.2.val,by
     have h0 := (x.1 0).val_lt
     have h1 := (x.1 1).val_lt

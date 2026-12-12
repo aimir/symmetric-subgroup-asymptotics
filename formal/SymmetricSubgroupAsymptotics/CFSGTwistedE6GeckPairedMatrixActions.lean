@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPairedA2Commutator
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPairedA2Commutator
+
+@[expose] public section
 
 /-! Typed SAME-group matrix actions for the original paired fixed roots
 and Weyl words, including the coefficient-one paired A2 commutator. -/

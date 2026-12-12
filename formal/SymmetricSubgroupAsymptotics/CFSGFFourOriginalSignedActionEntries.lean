@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalFullCoefficientCertificate
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalFullCoefficientCertificate
+
+@[expose] public section
 
 /-! Integer entries on all52 original source labels. Root slots retain
 their signs; signed Cartan vectors are converted back to the four literal

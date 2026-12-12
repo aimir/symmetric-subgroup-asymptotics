@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckQuadratic
-import SymmetricSubgroupAsymptotics.CFSGNormTwoRootNeighbors
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckQuadratic
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoRootNeighbors
+
+@[expose] public section
 
 /-! Orthogonal norm-two roots give genuine zero mixed second columns.
 This is a geometric root-pairing computation on the same actual lattice,

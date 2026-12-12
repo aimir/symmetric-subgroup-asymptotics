@@ -8,6 +8,7 @@ space has centralizer of cardinal at most 192. The structural orbit /
 quadratic dichotomy is proved independently; each branch here uses an
 injective sparse evaluation chart retaining independence of its images. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteBinaryFourCentralizerSharpBound
@@ -47,7 +48,7 @@ theorem centralizer_card_le_oneNinetyTwo (hK : Nat.card K = 2) (hV : Nat.card V 
     Nat.card {a : V ≃ₗ[K] V // Commute e a} ≤ 192 := by
   letI : FiniteDimensional K V := Module.Finite.of_finite
   have hd : Module.finrank K V = 4 :=
-    FiniteBinarySmallCentralizerBounds.finrank_eq_of_card_pow hK 4 (by simpa using hV)
+    FiniteBinarySmallCentralizerBounds.finrank_eq_of_card_pow hK 4 (by simpa using! hV)
   rcases independent_triple_or_quadratic hK e with ⟨v, hv⟩ | hinv | hquad
   · have hb := LinearCentralizerTripleSharpEvaluation.card_le_of_independent_triple e v hv
     rw [hV, hK, hd] at hb
@@ -69,7 +70,7 @@ theorem centralizer_card_le_oneNinetyTwo (hK : Nat.card K = 2) (hV : Nat.card V 
         rw [Module.natCard_eq_pow_finrank (K := K) (V := N.ker), hK, hkdim]
         decide
       have hb := RankOneSquareZeroCentralizerSharp.card_le hK N hN hr hkdim e heN
-      simpa only [hk, hK] using hb
+      simpa only [hk, hK] using! hb
     · obtain ⟨b, hb0, hb2⟩ :=
         SquareZeroLinearBasisPairs.exists_basis_difference_pairs N hN hr hd e heN
       have hb := LinearCentralizerTwoPairSharpEvaluation.card_le_of_basis_difference_pairs b e hb0 hb2

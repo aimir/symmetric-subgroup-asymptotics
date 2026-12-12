@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.OriginalOddAffineTameOrderTail
-import SymmetricSubgroupAsymptotics.OriginalAffineSharpSmallSeeds
-import SymmetricSubgroupAsymptotics.OddPrimePowerSmallDimensionBands
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalOddAffineTameOrderTail
+public import SymmetricSubgroupAsymptotics.OriginalAffineSharpSmallSeeds
+public import SymmetricSubgroupAsymptotics.OddPrimePowerSmallDimensionBands
+
+@[expose] public section
 
 /-! Independent odd-affine coarse induction in every local degree at
 least11. The finite prime-power band lemma and original dimension/order
 bounds discharge every scalar premise. The smaller transitive top action
 is retained literally. Local degrees3,5,7,9 are not claimed here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalOddAffineLargeLocalOrdinaryStep
 open OriginalAffineBlockCharacteristicHead TraceyStrictlySmallerTransitiveActions
@@ -52,7 +57,7 @@ theorem exists_generating_finset_of_smaller_subgroups (hp : P.p ≠ 2)
   letI : MulAction.IsPretransitive block.Top block.Points := block.top_pretransitive
   have htop := rank_of_faithful_transitive_action n (of_subgroup_generators n hbelow)
     block.Top block.Points block.degrees_ge_two.2
-    (by simpa only [Nat.card_fin] using block.degrees_lt.2)
+    (by simpa only [Nat.card_fin] using! block.degrees_lt.2)
   have hh := genRank_le_ceiling J block P hp hr i htop
   obtain ⟨S,hS,hgen⟩ := MarkedC4.genRank_spec (G := J)
   exact ⟨S,hgen,hS.le.trans hh⟩

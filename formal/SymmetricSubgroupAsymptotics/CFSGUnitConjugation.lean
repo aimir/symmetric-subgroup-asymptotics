@@ -1,4 +1,8 @@
-import Mathlib.Algebra.Group.Units.Basic
+module
+
+public import Mathlib.Algebra.Group.Units.Basic
+
+@[expose] public section
 
 /-! Unit conjugation fixes an element exactly when the two commute. -/
 set_option autoImplicit false

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinarySmallSectionCentralCut
-import SymmetricSubgroupAsymptotics.BinaryPairSectionInvariantBound
+module
+
+public import SymmetricSubgroupAsymptotics.BinarySmallSectionCentralCut
+public import SymmetricSubgroupAsymptotics.BinaryPairSectionInvariantBound
+
+@[expose] public section
 
 /-! Install the proved small-section central cut on each literal original
 pair frame and normal axis. The section, acting quotient and quotient-cut
 representation are the existing original objects. Inflation is only along
 the actual onto original quotient, and does not change Schur capacity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 

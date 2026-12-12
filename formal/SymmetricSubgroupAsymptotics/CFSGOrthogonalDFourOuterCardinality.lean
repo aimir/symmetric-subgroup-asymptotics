@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4PointTypeFaithfulness
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDPolarFamilyCardinality
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSubgroupOuterCardinality
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDProjectiveRealization
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4PointTypeFaithfulness
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDPolarFamilyCardinality
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSubgroupOuterCardinality
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDProjectiveRealization
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+
+@[expose] public section
 
 /-! Actual outer bounds on the original D4 model. The POINT-type
 stabilizer has index three; its two maximal-space types are allowed to
@@ -11,6 +15,7 @@ whole polar realization, so no recognition or lift premise remains.
 The characteristic-two centre and isometry index give the sharper factor.
 The logarithmic consumer is separate from these cardinality statements. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDFourOuterCardinality
 open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDIndexPlaneFamilyAction
@@ -31,14 +36,14 @@ theorem pointTypeStabilizer_card_le_quadratic_mul_field
 
 theorem outer_card_le_twentyFour_field (p : ℕ) [Fact p.Prime] [CharP K p] :
     Nat.card (Outer (elementaryProjective K 4)) ≤ 24 * Nat.card (K ≃+* K) := by
-  simpa using CFSGOrthogonalDSubgroupOuterCardinality.outer_card_le_eight_index_field K 0
+  simpa using! CFSGOrthogonalDSubgroupOuterCardinality.outer_card_le_eight_index_field K 0
     (naturalPointTypeStabilizer K p) 3 (naturalPointTypeStabilizer_index_le_three K p)
     (pointTypeStabilizer_card_le_quadratic_mul_field K p)
 
 theorem outer_card_le_six_field [CharP K 2] :
     Nat.card (Outer (elementaryProjective K 4)) ≤ 6 * Nat.card (K ≃+* K) := by
   letI : Fact (Nat.Prime 2) := ⟨by decide⟩
-  simpa using CFSGOrthogonalDSubgroupOuterCardinality.outer_card_le_two_index_field K 0
+  simpa using! CFSGOrthogonalDSubgroupOuterCardinality.outer_card_le_two_index_field K 0
     (naturalPointTypeStabilizer K 2) 3 (naturalPointTypeStabilizer_index_le_three K 2)
     (pointTypeStabilizer_card_le_quadratic_mul_field K 2)
 
@@ -58,7 +63,7 @@ theorem typeD_four_outer_card_le (q : CFSG.PrimePower)
 theorem typeD_four_binary_outer_card_le (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.D 4 q)] (hq : q.prime = 2) :
     Nat.card (Outer (CFSG.Models.D 4 q)) ≤ 6 * Nat.card (q.Field ≃+* q.Field) := by
-  letI : CharP q.Field 2 := by simpa only [hq] using (inferInstance : CharP q.Field q.prime)
+  letI : CharP q.Field 2 := by simpa only [hq] using! (inferInstance : CharP q.Field q.prime)
   let e := serreProjectiveEquivElementaryProjective q.Field 0
   letI : IsSimpleGroup (elementaryProjective q.Field 4) := e.symm.isSimpleGroup
   rw [outer_card_congr e]

@@ -8,6 +8,7 @@ import Mathlib.Tactic.NormNum
 Burnside transfer and its actual binary automorphism group rule out this Sylow2 in a nonbinary degree8 source;
 the actual larger Sylow subgroup retains its original point action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed2CanonicalCoverage

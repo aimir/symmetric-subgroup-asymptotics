@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.TernaryPermutationWreathCyclicQuotientSocles
 /-! Every actual cyclic-top binary-plane LINEAR image has quotient-socle
 bound two. This does not assert all-normal subgroup inheritance. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

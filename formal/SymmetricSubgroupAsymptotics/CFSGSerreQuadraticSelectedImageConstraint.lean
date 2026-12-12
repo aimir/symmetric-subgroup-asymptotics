@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixActions
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixActions
+
+@[expose] public section
 
 /-! Localizing the proved image constraint to one selected actual root.
 This supports folded representations without asserting any truncation

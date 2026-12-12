@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.NormalChiefSeries
-import SymmetricSubgroupAsymptotics.MaximalNormalQuotient
-import Mathlib.GroupTheory.IsSubnormal
-import Mathlib.Order.RelSeries
+module
+
+public import SymmetricSubgroupAsymptotics.NormalChiefSeries
+public import SymmetricSubgroupAsymptotics.MaximalNormalQuotient
+public import Mathlib.GroupTheory.IsSubnormal
+public import Mathlib.Order.RelSeries
+
+@[expose] public section
 
 /-! Genuine composition refinements of original finite chief chains.
 The finite poset contains literal subnormal subgroups. Its covers are

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiGoodSylow
-import SymmetricSubgroupAsymptotics.CFSGSuzukiBruhatDecomposition
-import SymmetricSubgroupAsymptotics.CFSGSuzukiOppositeGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiGoodSylow
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiBruhatDecomposition
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiOppositeGeneration
+
+@[expose] public section
 
 /-! Final literal Suzuki family installer. The temporary structural
 parameters are supplied by the original-matrix normalizer-intersection
 and opposite-unipotent generation theorems. No mathematical premise is
 left in the family witness. The classifier's m≥1 guard is explicit. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSuzukiModelGoodSylow

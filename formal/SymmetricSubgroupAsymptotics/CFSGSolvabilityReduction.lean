@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGClassificationTransport
-import Mathlib.GroupTheory.Solvable
-import Mathlib.GroupTheory.Index
-import Mathlib.Algebra.Order.Ring.Abs
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGClassificationTransport
+public import Mathlib.GroupTheory.Solvable
+public import Mathlib.GroupTheory.Index
+public import Mathlib.Algebra.Order.Ring.Abs
+
+@[expose] public section
 
 /-!
 # Solvability from simple-group order information
@@ -15,6 +19,7 @@ This file proves the reduction. It does not assume or claim the outstanding
 even-order facts about the concrete Lie and sporadic models.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGReduction
@@ -36,9 +41,9 @@ theorem solvable_of_simple_order_property
     (divisor_closed : ∀ {m n : ℕ}, P n → m ∣ n → P m)
     (simple_commutative : ∀ (G : Type) [Group G] [Finite G] [IsSimpleGroup G],
       P (Nat.card G) → IsMulCommutative G)
-    (G : Type) [Group G] [Finite G] (hG : P (Nat.card G)) : IsSolvable G := by
+    (G : Type) [Group G] [Finite G] (hG : P (Nat.card G)) : Group.IsSolvable G := by
   suffices aux : ∀ n : ℕ, ∀ (H : Type) [Group H] [Finite H],
-      Nat.card H = n → P n → IsSolvable H by
+      Nat.card H = n → P n → Group.IsSolvable H by
     exact aux (Nat.card G) G rfl hG
   intro n
   induction n using Nat.strong_induction_on with
@@ -62,15 +67,15 @@ theorem solvable_of_simple_order_property
         have hqlt : Nat.card (H ⧸ N) < n := by
           rw [← hcard]
           exact quotient_card_lt hbot
-        letI : IsSolvable N := ih (Nat.card N) hnlt N rfl hN
-        letI : IsSolvable (H ⧸ N) := ih (Nat.card (H ⧸ N)) hqlt (H ⧸ N) rfl hQ
+        letI : Group.IsSolvable N := ih (Nat.card N) hnlt N rfl hN
+        letI : Group.IsSolvable (H ⧸ N) := ih (Nat.card (H ⧸ N)) hqlt (H ⧸ N) rfl hQ
         exact solvable_of_ker_le_range N.subtype (QuotientGroup.mk' N)
           (le_of_eq (by rw [QuotientGroup.ker_mk', Subgroup.range_subtype]))
       · letI : IsSimpleGroup H := ⟨fun N hnormal => by
           by_contra hn
           push Not at hn
           exact hex ⟨N, hnormal, hn.1, hn.2⟩⟩
-        exact isSolvable_of_comm
+        exact Group.isSolvable_of_comm
           (isMulCommutative_iff.mp (simple_commutative H (hcard ▸ hP)))
 
 /-- The preceding induction with the concrete CFSG cases exposed. Model
@@ -80,7 +85,7 @@ theorem solvable_of_cfsg_order_property
     (divisor_closed : ∀ {m n : ℕ}, P n → m ∣ n → P m)
     (models : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
       P (Nat.card i.Model) → IsMulCommutative i.Model)
-    (G : Type) [Group G] [Finite G] (hG : P (Nat.card G)) : IsSolvable G := by
+    (G : Type) [Group G] [Finite G] (hG : P (Nat.card G)) : Group.IsSolvable G := by
   apply solvable_of_simple_order_property P divisor_closed ?_ G hG
   intro H _ _ _ hH
   let W := simpleModelWitness hCFSG H
@@ -96,7 +101,7 @@ theorem odd_order_solvable_of_cfsg_even_models
     (hCFSG : CFSG.CFSGClassification)
     (models_even : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
       ¬ IsMulCommutative i.Model → Even (Nat.card i.Model))
-    (G : Type) [Group G] [Finite G] (hG : Odd (Nat.card G)) : IsSolvable G := by
+    (G : Type) [Group G] [Finite G] (hG : Odd (Nat.card G)) : Group.IsSolvable G := by
   apply solvable_of_cfsg_order_property hCFSG Odd
     (fun hn hd => Odd.of_dvd_nat hn hd) ?_ G hG
   intro i _ _ hi

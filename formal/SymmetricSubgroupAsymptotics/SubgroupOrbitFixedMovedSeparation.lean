@@ -1,10 +1,15 @@
-import Mathlib.GroupTheory.GroupAction.Basic
-import Mathlib.Data.Set.Card
+module
+
+public import Mathlib.GroupTheory.GroupAction.Basic
+public import Mathlib.Data.Set.Card
+
+@[expose] public section
 
 /-! Two genuine subgroup orbits are disjoint when one fixes an element
 pointwise and the other consists of points moved by it. This couples
 local actions inside one original global action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SubgroupOrbitFixedMovedSeparation
@@ -45,12 +50,12 @@ theorem orbit_motion_of_conjugate_eq_or_inverse (Q : Subgroup G) (d : G) (y : X)
   intro he
   change d • ((q : G) • y) = (q : G) • y at he
   have hc : ((q : G)⁻¹*d*q) • y = y := by
-    simpa only [mul_smul,inv_smul_smul] using congrArg (fun w : X => (q : G)⁻¹ • w) he
+    simpa only [mul_smul,inv_smul_smul] using! congrArg (fun w : X => (q : G)⁻¹ • w) he
   rcases hconj q with hq|hq
   · rw [hq] at hc
     exact hy hc
   · rw [hq] at hc
     have hi := congrArg (fun w : X => d • w) hc
-    exact hy (by simpa only [smul_inv_smul] using hi.symm)
+    exact hy (by simpa only [smul_inv_smul] using! hi.symm)
 
 end SymmetricSubgroupAsymptotics.SubgroupOrbitFixedMovedSeparation

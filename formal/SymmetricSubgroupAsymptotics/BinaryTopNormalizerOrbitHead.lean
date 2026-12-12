@@ -69,7 +69,7 @@ theorem head_le_four (H : Subgroup G) (hindex : H.index = 16)
     intro q hq
     have hfull : inducedOrbitStabilizer H (P : Subgroup G) q.out = ⊤ := by
       simpa only [active, TernaryNormalizerBlockOrbits.active, Finset.mem_filter,
-        Finset.mem_univ, true_and, not_not] using hq
+        Finset.mem_univ, true_and, not_not] using! hq
     exact BinaryCoinducedSylowOrbitHead.fibre_invariants_eq_bot_of_sylow_full_stabilizer
       H P A hPA f hf rho hL hdim hrho q.out hfull
   have hhead := CoinducedNormalizerOrbitHead.subrepresentation_head_le_active

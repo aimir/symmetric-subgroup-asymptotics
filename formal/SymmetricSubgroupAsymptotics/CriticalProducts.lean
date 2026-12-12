@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CriticalActionModels
-import SymmetricSubgroupAsymptotics.HyperbolicFrames
-import SymmetricSubgroupAsymptotics.RetainedQuadraticAnnihilator
-import SymmetricSubgroupAsymptotics.PhysicalExceptionalBound
+module
+
+public import SymmetricSubgroupAsymptotics.CriticalActionModels
+public import SymmetricSubgroupAsymptotics.HyperbolicFrames
+public import SymmetricSubgroupAsymptotics.RetainedQuadraticAnnihilator
+public import SymmetricSubgroupAsymptotics.PhysicalExceptionalBound
+
+@[expose] public section
 
 /-!
 # Concrete products of critical actions
@@ -12,6 +16,7 @@ projection maps, and their original central square coordinates remain explicit.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

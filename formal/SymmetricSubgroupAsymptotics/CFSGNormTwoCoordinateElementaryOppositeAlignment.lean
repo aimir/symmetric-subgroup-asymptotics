@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOppositeAlignment
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateElementaryRootParameters
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOppositeAlignment
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateElementaryRootParameters
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+
+@[expose] public section
 
 /-! Opposite alignment inside the actual elementary matrix group, with
 the conjugator retained in its literal Borel subgroup. -/
@@ -42,7 +46,7 @@ theorem elementary_opposite_conjugate_by_borel (K : Type) [Field K] [Finite K]
     Subgroup.map_subgroupOf_eq_of_le hVH
   have hmatrix : U⊓U.map (MulAut.conj g.val).toMonoidHom=⊥ := by
     have hh := congrArg (fun S : Subgroup H=>S.map H.subtype) hdisj
-    dsimp only at hh
+    dsimp (config := { failIfUnchanged := false }) only at hh
     rw [Subgroup.map_inf _ _ _ H.subtype_injective,Subgroup.map_bot,
       map_conjugate,hUmap] at hh
     exact hh

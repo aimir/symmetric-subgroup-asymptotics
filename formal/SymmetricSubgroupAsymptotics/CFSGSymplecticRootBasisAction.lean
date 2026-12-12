@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
+
+@[expose] public section
 
 /-! Actual simple symplectic root matrices propagate the standard basis
 from the terminal pair to every coordinate, in every characteristic. -/

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PrimeActionQuotient
-import SymmetricSubgroupAsymptotics.PrimeRelativeHeadChain
-import SymmetricSubgroupAsymptotics.TernarySignInvariantHead
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeActionQuotient
+public import SymmetricSubgroupAsymptotics.PrimeRelativeHeadChain
+public import SymmetricSubgroupAsymptotics.TernarySignInvariantHead
+
+@[expose] public section
 
 /-!
 # Binary sign coordinates kill actual ternary relative heads
@@ -13,6 +17,7 @@ of an original normal subgroup, with its whole ambient conjugation action.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

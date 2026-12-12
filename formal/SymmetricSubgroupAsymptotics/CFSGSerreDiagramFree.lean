@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRelations
-import Mathlib.Algebra.Lie.Ideal
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRelations
+public import Mathlib.Algebra.Lie.Ideal
+
+@[expose] public section
 
 /-! Actual relator transport under a Cartan-preserving node permutation
 of the literal free Lie algebra. No root-basis identification is used. -/
@@ -40,7 +44,10 @@ def freeEquiv (p : Equiv.Perm (Fin n)) : Free (n := n) ≃ₗ⁅ℚ⁆ Free (n :
   __ := freeRename p
   invFun := freeRename p.symm
   left_inv := freeRename_symm_apply p
-  right_inv := by simpa only [Equiv.symm_symm] using freeRename_symm_apply p.symm
+  right_inv := by
+    intro x
+    change freeRename p (freeRename p.symm x) = x
+    simpa only [Equiv.symm_symm] using freeRename_symm_apply p.symm x
 
 theorem preserves_symm (A : Matrix (Fin n) (Fin n) ℤ) (p : Equiv.Perm (Fin n))
     (hA : ∀ i j, A (p i) (p j) = A i j) :

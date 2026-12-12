@@ -1,11 +1,16 @@
-import Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+
+@[expose] public section
 
 /-! A connected bipartite incidence geometry has exactly the global
 orientation ambiguity. Agreement at one vertex determines a proper
 two-colouring everywhere; the only other possibility reverses every
 colour. No finite geometry or group-classification premise is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGConnectedBipartiteOrientation
@@ -41,7 +46,7 @@ theorem evaluation_injective (hΓ : Γ.Connected) (v₀ : V) :
 
 theorem card_colorings_le_two (hΓ : Γ.Connected) : Nat.card (Γ.Coloring Bool) ≤ 2 := by
   obtain ⟨v₀⟩ := hΓ.nonempty
-  simpa using Nat.card_le_card_of_injective (fun c : Γ.Coloring Bool => c v₀)
+  simpa using! Nat.card_le_card_of_injective (fun c : Γ.Coloring Bool => c v₀)
     (evaluation_injective hΓ v₀)
 
 end SymmetricSubgroupAsymptotics.CFSGConnectedBipartiteOrientation

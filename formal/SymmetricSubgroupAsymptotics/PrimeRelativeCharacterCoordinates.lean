@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimeRelativeRadical
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeRelativeRadical
+
+@[expose] public section
 
 /-! Original-generator coordinates on the whole-ambient invariant
 character space. Word relations are checked modulo the actual relative
 radical. Exact dimension is used only for surjectivity of the resulting
 coordinate map; no extendibility of these characters is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -74,7 +79,9 @@ def primeRelativeCharacterCoordinateEquiv [Finite G] {r : ℕ}
     primeRelativeCharacters p N ≃ₗ[ZMod p] (Fin r → ZMod p) :=
   LinearEquiv.ofBijective (primeRelativeCharacterCoordinates p N g select)
     ⟨primeRelativeCharacterCoordinates_injective p N g hgen select words hwords,
-      (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (by rw [hdim]; simp)).mp
+      (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
+        (K := ZMod p) (V := primeRelativeCharacters p N) (V₂ := Fin r → ZMod p)
+        (f := primeRelativeCharacterCoordinates p N g select) (by rw [hdim]; simp)).mp
         (primeRelativeCharacterCoordinates_injective p N g hgen select words hwords)⟩
 
 end SymmetricSubgroupAsymptotics

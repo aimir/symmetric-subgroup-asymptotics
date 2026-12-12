@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.CFSGOddNilpotentCoarseNormalRank
 nontrivial coprime factor degrees are at least three and multiply to the
 original physical degree; no replacement degree or factor menu is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

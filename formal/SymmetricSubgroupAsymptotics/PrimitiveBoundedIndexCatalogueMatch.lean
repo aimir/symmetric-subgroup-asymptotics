@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PrimitiveBoundedIndexReceipt
-import SymmetricSubgroupAsymptotics.PrimitiveOuterLogProfile
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveBoundedIndexReceipt
+public import SymmetricSubgroupAsymptotics.PrimitiveOuterLogProfile
+
+@[expose] public section
 
 /-!
 # Exact bounded primitive row matching
@@ -10,6 +14,7 @@ without loading the full recurrence stack.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

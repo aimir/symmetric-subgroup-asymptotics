@@ -8,6 +8,7 @@ import Mathlib.Tactic.FinCases
 to a companion matrix. All fields are allowed; no noncyclic classification
 or finite-field selection argument occurs here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteThreeCyclicCompanion
@@ -58,7 +59,7 @@ theorem basisMatrix_conjugate (A : Matrix (Fin 3) (Fin 3) K)
         LinearMap.toMatrix b b (Matrix.toLin' A) := by
   change b.toMatrix (Pi.basisFun K (Fin 3)) * A *
     (Pi.basisFun K (Fin 3)).toMatrix b = _
-  simpa only [LinearMap.toMatrix_eq_toMatrix', LinearMap.toMatrix'_toLin'] using
+  simpa only [LinearMap.toMatrix_eq_toMatrix', LinearMap.toMatrix'_toLin'] using!
     basis_toMatrix_mul_linearMap_toMatrix_mul_basis_toMatrix b
       (Pi.basisFun K (Fin 3)) b (Pi.basisFun K (Fin 3)) (Matrix.toLin' A)
 
@@ -68,7 +69,7 @@ theorem exists_companion_conjugator (A : Matrix (Fin 3) (Fin 3) K)
       (↑(P⁻¹) : Matrix (Fin 3) (Fin 3) K) * A *
         (P : Matrix (Fin 3) (Fin 3) K) = companion c := by
   have hm : (minpoly K (Matrix.toLin' A)).natDegree = 3 := by
-    simpa only [Matrix.minpoly_toLin'] using hmin
+    simpa only [Matrix.minpoly_toLin'] using! hmin
   obtain ⟨b, c, hc⟩ := exists_companion_basis (Matrix.toLin' A)
     (by simp only [Module.finrank_fintype_fun_eq_card, Fintype.card_fin]) hm
   exact ⟨basisMatrix b, c, (basisMatrix_conjugate A b).trans hc⟩

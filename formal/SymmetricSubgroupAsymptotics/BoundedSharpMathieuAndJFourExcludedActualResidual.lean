@@ -11,6 +11,7 @@ actual prime23 divisibility excludes M23/M24/J4. The same original
 primitive or block witnesses and all existing guards are preserved.
 No expected outer orders or new numerical callback are assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -65,7 +66,7 @@ theorem small_mathieu_genRank_le_sharpFloor
   obtain ⟨ell,hell⟩ := exists_leastProperIndex D.Simple
   have hm := small_mathieu_packet s hs ell (leastProperIndex_of_mulEquiv e ell hell)
   have horder : ell^2 < Nat.card D.Simple := by
-    simpa only [Nat.card_congr e.toEquiv] using hm.1
+    simpa only [Nat.card_congr e.toEquiv] using! hm.1
   have houter : SufficientOuterOrderBudget ell (Nat.card (Outer D.Simple)) := by
     rw [outer_card_congr e]
     exact hm.2
@@ -122,11 +123,11 @@ theorem refine_primitive (hhi : n ≤ 21)
       by_contra hh
       exact (hglobal (by omega)) (newlyExcluded_global s (Or.inl hs))
     have hg := small_mathieu_genRank_le_sharpFloor D s hs e
-      (by simpa only [Nat.card_fin] using hlo) (by simpa only [Nat.card_fin] using hhi)
-    exact Or.inl (by simpa only [Nat.card_fin] using hg)
+      (by simpa only [Nat.card_fin] using! hlo) (by simpa only [Nat.card_fin] using! hhi)
+    exact Or.inl (by simpa only [Nat.card_fin] using! hg)
   · have hprime : ¬PrimeTwentyThree s :=
       not_prime_twentyThree_of_degree_le_twentyOne D s e
-        (by simpa only [Nat.card_fin] using hhi)
+        (by simpa only [Nat.card_fin] using! hhi)
     exact Or.inr ⟨hp,D,s,⟨e⟩,hglobal,hY,fun hx => hx.elim hs hprime⟩
 
 theorem refine_original_nonaffine

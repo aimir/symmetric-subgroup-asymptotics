@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGSufficientSimpleIndexBounds
 /-! CONDITIONAL internal consumer of a fixed-first-generator capacity.
 No such finite capacity is proved here or added to a T1 endpoint. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyTwoOuterBudgetOfFixedCapacity
@@ -40,7 +41,7 @@ theorem sufficient_outer_budget_of_fixed_capacity [IsSimpleGroup CFSG.Models.Mat
     (by norm_num : (0 : ℝ) < 8) h8R
   have hthree : (3 : ℝ) ≤ Real.logb 2 (ell : ℝ) := by
     simpa only [show (8 : ℝ) = (2 : ℝ)^3 by norm_num, Real.logb_pow,
-      Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2), mul_one] using hlog
+      Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2), mul_one] using! hlog
   apply SufficientOuterOrderBudget.of_sharp (by omega)
   have houtR : (Nat.card (Outer CFSG.Models.Mathieu22) : ℝ) ≤ 8 := by exact_mod_cast hout
   linarith

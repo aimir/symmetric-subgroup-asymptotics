@@ -7,6 +7,7 @@ literal Borel/torus coordinates. Its checked outer bound 2f, retained
 instead of replaced by 2q, yields a component budget 8m^4 at the actual
 half-field proper index. No subgroup classification is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeARankOneSharpComponentOrderCube
@@ -17,7 +18,7 @@ theorem projective_card_le_field_cube (F : Type) [Field F] [Finite F] :
   have ht : Nat.card (pairTorus (F:=F))≤Nat.card F-1 := by
     have h := Nat.card_le_card_of_surjective
       (projectiveTorusHom (F:=F)).rangeRestrict (projectiveTorusHom (F:=F)).rangeRestrict_surjective
-    simpa only [Nat.card_units] using h
+    simpa only [Nat.card_units] using! h
   have hq : 1≤Nat.card F := Nat.card_pos
   have hs : Nat.card F-1+1=Nat.card F := by omega
   rw [projective_card_eq_torus_mul]
@@ -29,7 +30,7 @@ theorem projective_card_le_field_cube (F : Type) [Field F] [Finite F] :
 
 theorem typeA_rank_one_order_le_cube (q : CFSG.PrimePower) :
     Nat.card (CFSG.Models.A 1 q)≤q.order^3 := by
-  simpa only [q.card_field] using projective_card_le_field_cube q.Field
+  simpa only [q.card_field] using! projective_card_le_field_cube q.Field
 
 private theorem four_mul_le_two_pow (f : ℕ) (hf : 4≤f) : 4*f≤2^f := by
   induction f, hf using Nat.le_induction with
@@ -73,7 +74,7 @@ theorem order_ge_1024 (q : CFSG.PrimePower) (hq : 64≤q.order)
     [IsSimpleGroup (CFSG.Models.A 1 q)] : 1024≤Nat.card (CFSG.Models.A 1 q) := by
   obtain ⟨ell,hell⟩ := exists_leastProperIndex (CFSG.Models.A 1 q)
   have hfield : q.order≤2*ell := by
-    simpa only [q.card_field] using
+    simpa only [q.card_field] using!
       CFSGPSLTwoGeometry.field_card_le_twice_leastProperIndex (F:=q.Field) ell hell
   have hlo : 32≤ell := by omega
   have hs := CFSGPSLTwoGeometry.leastProperIndex_square_lt_card (F:=q.Field)

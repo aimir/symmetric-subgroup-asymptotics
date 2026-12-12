@@ -1,12 +1,17 @@
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Algebra.BigOperators.Intervals
+module
+
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.Algebra.BigOperators.Intervals
+
+@[expose] public section
 
 /-! The defining-prime valuation of the ACTUAL finite GL order.
 Every factor p^d-p^i has valuation exactly i; the sum is d(d-1)/2.
 This is integer factorization, with no linear-group recognition premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.PrimeGeneralLinearDefiningValuation
@@ -45,7 +50,7 @@ theorem matrix_GL_defining_factorization (p d : ℕ) (hp : p.Prime) :
   letI : Fact p.Prime := ⟨hp⟩
   have hc : Nat.card (Matrix.GeneralLinearGroup (Fin d) (ZMod p)) =
       ∏ i : Fin d, (p ^ d - p ^ (i : ℕ)) := by
-    simpa only [Fintype.card_eq_nat_card, Nat.card_zmod] using
+    simpa only [Fintype.card_eq_nat_card, Nat.card_zmod] using!
       (Matrix.card_GL_field (𝔽 := ZMod p) d)
   rw [hc]
   exact GL_order_defining_factorization p d hp

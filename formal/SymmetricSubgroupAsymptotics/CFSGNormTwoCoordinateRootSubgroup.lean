@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWordIdentity
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRootSubgroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWordIdentity
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRootSubgroup
+
+@[expose] public section
 
 /-! Actual root subgroups indexed by the ORIGINAL norm-two lattice roots.
 The choice of a reflection word is obtained from the proved root orbit;

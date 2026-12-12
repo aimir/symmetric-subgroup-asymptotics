@@ -6,6 +6,9 @@ import Mathlib.Tactic.Group
 normal subgroups, actual top and correlated kernel. A physical zero-model
 conjugacy becomes a zero model in this new frame on the SAME source. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 
@@ -48,12 +51,12 @@ def reorient (a : I → ZMod 2) : BinaryPairFrame U I where
     refine ⟨b,?_⟩
     change F.bits b.toMul = v
     change (F.reorient a).bits b.toMul = v at hb
-    simpa only [reorient_bits] using hb
+    simpa only [reorient_bits] using! hb
   · rintro ⟨b,hb⟩
     refine ⟨b,?_⟩
     change (F.reorient a).bits b.toMul = v
     change F.bits b.toMul = v at hb
-    simpa only [reorient_bits] using hb
+    simpa only [reorient_bits] using! hb
 
 @[simp] theorem reorient_physicalFlip (a k : I → ZMod 2) :
     (F.reorient a).physicalFlip k = F.physicalFlip k := by
@@ -91,7 +94,7 @@ theorem reorient_splitAffineAction (a : I → ZMod 2) :
   apply le_antisymm
   · apply (Subgroup.closure_le _).mpr
     rintro p ⟨t,v,hv,rfl⟩
-    have hv' : v ∈ F.kernelSpace := by simpa only [reorient_kernelSpace] using hv
+    have hv' : v ∈ F.kernelSpace := by simpa only [reorient_kernelSpace] using! hv
     refine ⟨F.affinePermutation t.val v, Subgroup.subset_closure ⟨t,v,hv',rfl⟩,?_⟩
     exact (F.reorient_affinePermutation a v t.val).symm
   · apply Subgroup.map_le_iff_le_comap.mpr
@@ -100,7 +103,7 @@ theorem reorient_splitAffineAction (a : I → ZMod 2) :
     change c (F.affinePermutation t.val v) ∈ (F.reorient a).splitAffineAction
     change F.physicalFlip a * F.affinePermutation t.val v * (F.physicalFlip a)⁻¹ ∈ _
     rw [← F.reorient_affinePermutation]
-    exact Subgroup.subset_closure ⟨t,v,by simpa only [reorient_kernelSpace] using hv,rfl⟩
+    exact Subgroup.subset_closure ⟨t,v,by simpa only [reorient_kernelSpace] using! hv,rfl⟩
 
 theorem physicalFlip_square_eq_one (a : I → ZMod 2) :
     F.physicalFlip a * F.physicalFlip a = 1 := by
@@ -150,8 +153,8 @@ variable {X : Type} {w : ℕ} {U : Subgroup (Equiv.Perm X)}
   rw [(F.reorient a).mem_ambientAxis,F.mem_ambientAxis]
   constructor
   · rintro ⟨k,hk,he⟩
-    exact ⟨k,hk,by simpa only [reorient_bits] using he⟩
+    exact ⟨k,hk,by simpa only [reorient_bits] using! he⟩
   · rintro ⟨k,hk,he⟩
-    exact ⟨k,hk,by simpa only [reorient_bits] using he⟩
+    exact ⟨k,hk,by simpa only [reorient_bits] using! he⟩
 
 end SymmetricSubgroupAsymptotics.BinaryPairFrame

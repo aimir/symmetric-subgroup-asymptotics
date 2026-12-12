@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianFixedLinearRestriction
-import SymmetricSubgroupAsymptotics.CFSGHermitianSingularRay
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianFixedLinearRestriction
+public import SymmetricSubgroupAsymptotics.CFSGHermitianSingularRay
+
+@[expose] public section
 
 /-! A linear representative fixes a hyperplane and a transverse point
 with one common nonzero mixed-ray ratio. This keeps literal vector
 coefficients and will be used when gluing the maximal-space pieces. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan

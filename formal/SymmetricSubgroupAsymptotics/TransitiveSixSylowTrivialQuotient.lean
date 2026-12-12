@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PermutationTrivialQuotientOrbitBound
-import SymmetricSubgroupAsymptotics.TraceySylowIndices
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationTrivialQuotientOrbitBound
+public import SymmetricSubgroupAsymptotics.TraceySylowIndices
+
+@[expose] public section
 
 /-! Any actual trivial quotient of a binary permutation submodule on six
 transitive points has dimension at most two after restriction to a Sylow3.
 The same source submodule and quotient map are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 local instance transitiveSixSylowTrivialQuotientPrime3 : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
@@ -35,7 +40,7 @@ theorem transitiveSix_sylowThree_trivial_quotient_finrank_le_two
   have ho := traceySylow_orbit_count 3 P (X := Fin 6)
   have ho' : Nat.card (MulAction.orbitRel.Quotient P (Fin 6)) * 3 ≤ 6 := by
     simpa only [Nat.card_fin,show Nat.factorization 6 3 = 1 by decide +kernel,
-      pow_one,Nat.card_eq_fintype_card,Fintype.card_fin] using ho
+      pow_one,Nat.card_eq_fintype_card,Fintype.card_fin] using! ho
   omega
 
 end SymmetricSubgroupAsymptotics

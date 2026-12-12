@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFiniteSlTwoSerre
-import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRepresentation
-import Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Relations
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFiniteSlTwoSerre
+public import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRepresentation
+public import Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Relations
+
+@[expose] public section
 
 /-! A genuine rational Serre representation from an already defined finite
 based root pairing. Mathlib's Cartan convention places the acting coroot
@@ -10,6 +14,7 @@ set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGeckSerreRepresentation
+attribute [local instance 100] LieRing.ofAssociativeRing
 variable {ι M N : Type*} [Fintype ι] [DecidableEq ι]
     [AddCommGroup M] [Module ℚ M] [AddCommGroup N] [Module ℚ N]
     {P : RootPairing ι ℚ M N} [P.IsCrystallographic] [P.IsReduced] [P.IsIrreducible]
@@ -39,7 +44,7 @@ variable {ι M N : Type*} [Fintype ι] [DecidableEq ι]
   RootPairing.GeckConstruction.lie_h_e (s j) (s i)
 
  theorem HF (i j : Fin n) : ⁅H b s i,F b s j⁆= -(cartan b s i j • F b s j) := by
-  simpa only [neg_smul] using RootPairing.GeckConstruction.lie_h_f (s j) (s i)
+  simpa only [H,F,cartan,neg_smul] using RootPairing.GeckConstruction.lie_h_f (s j) (s i)
 
  theorem serreE (i j : Fin n) :
     (LieAlgebra.ad ℚ (Target b) (E b s i)^(-cartan b s i j).toNat) ⁅E b s i,E b s j⁆=0 := by

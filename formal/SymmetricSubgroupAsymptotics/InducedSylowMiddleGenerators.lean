@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.PGroupInducedMiddleHead
-import SymmetricSubgroupAsymptotics.InducedTernaryHead
-import SymmetricSubgroupAsymptotics.PGroupCoinvariantGenerators
-import SymmetricSubgroupAsymptotics.RepresentationGeneratorRestrictionMaschke
+module
+
+public import SymmetricSubgroupAsymptotics.PGroupInducedMiddleHead
+public import SymmetricSubgroupAsymptotics.InducedTernaryHead
+public import SymmetricSubgroupAsymptotics.PGroupCoinvariantGenerators
+public import SymmetricSubgroupAsymptotics.RepresentationGeneratorRestrictionMaschke
+
+@[expose] public section
 
 /-! Actual uniform generators from the full Sylow/Mackey middle-width
 sum.  The original module is restricted, not replaced by its ambient head. -/

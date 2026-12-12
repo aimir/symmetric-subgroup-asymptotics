@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeATransvectionHighestRoot
-import SymmetricSubgroupAsymptotics.CFSGTypeAProjectiveUpperSylow
-import SymmetricSubgroupAsymptotics.CFSGSylowCenterConjugacy
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeATransvectionHighestRoot
+public import SymmetricSubgroupAsymptotics.CFSGTypeAProjectiveUpperSylow
+public import SymmetricSubgroupAsymptotics.CFSGSylowCenterConjugacy
+
+@[expose] public section
 
 /-! Intrinsic recognition of original projective transvections. The
 concrete image of rank-one determinant-one transvections is exactly the
@@ -8,6 +12,7 @@ union of centres of actual defining-characteristic Sylow subgroups.
 Thus abstract PSL automorphisms preserve this family directly; no lift
 of an arbitrary PSL automorphism to SL is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeAProjectiveTransvectionRecognition

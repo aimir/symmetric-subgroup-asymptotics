@@ -5,6 +5,9 @@ has derived order at most512, no small-denominator certificate is needed;
 otherwise only original order-two derived denominators need a centre bound.
 The SAME derived intersection pays both actual quotient factors. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
@@ -65,13 +68,13 @@ theorem derived_one_thousand_twenty_four_unit_packet
           exact (Nat.mul_le_mul hd512 hz128).trans (by norm_num)
         · have hlarge : 4≤Nat.card L := by
             have hp := Nat.pow_le_pow_right (by decide : 0<(2 : ℕ)) (by omega : 2≤k)
-            simpa only [←hk] using hp
+            simpa only [←hk] using! hp
           have hq256 : Nat.card (commutator (G ⧸ N))≤256 := by nlinarith
           exact (Nat.mul_le_mul hq256 hz256).trans (by norm_num)
   have hp := normalF_unit_packet_of_actual_product_bound
     (⊤ : Subgroup (G ⧸ N)) 16 8 (by
       simpa only [targetCommutator,commutator_def,targetCentralizer,
-        Subgroup.coe_top,Subgroup.centralizer_univ] using hb) (by
-      simpa only [targetCentralizer,Subgroup.coe_top,Subgroup.centralizer_univ] using hz256)
+        Subgroup.coe_top,Subgroup.centralizer_univ] using! hb) (by
+      simpa only [targetCentralizer,Subgroup.coe_top,Subgroup.centralizer_univ] using! hz256)
   exact ⟨⊤,inferInstance,hp⟩
 end SymmetricSubgroupAsymptotics

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootGenerators
+
+@[expose] public section
 
 /-! Selected A-chain prefixes in the actual exceptional integer root lattices.
 Only two, three and five roots are used. The Gram and adjacent-string
 certificates precede every field specialization; in particular no modular
 root separation or source-faithfulness premise is built into this data. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGExceptionalChainStarData

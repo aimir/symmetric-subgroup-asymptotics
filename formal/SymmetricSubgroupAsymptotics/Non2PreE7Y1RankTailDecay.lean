@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailDecay
-import SymmetricSubgroupAsymptotics.Non2PreE7Y1RankTailPhysical
-import SymmetricSubgroupAsymptotics.Non2PreE7PaddedCertificateNumerics
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailDecay
+public import SymmetricSubgroupAsymptotics.Non2PreE7Y1RankTailPhysical
+public import SymmetricSubgroupAsymptotics.Non2PreE7PaddedCertificateNumerics
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelNumerics
+
+@[expose] public section
 
 /-!
 # Quadratic decay of the Y1 index-three rank tail
@@ -13,6 +17,7 @@ term remains an ordinary width-eight row of slope `153/200`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped Classical
@@ -128,7 +133,7 @@ theorem preE7Y1ExceptionalScalar_eventually
   have hbM : b ≤ M := Nat.le_add_right _ _
   have hMN : N ≤ M := hbN.trans hbM
   have hM3 : M ≤ 3 * b := by
-    simpa only [M, q] using y1_rankTail_degree_le_three_mul b hb1
+    simpa only [M, q] using! y1_rankTail_degree_le_three_mul b hb1
   have hM3R : (M : ℝ) ≤ 3 * (b : ℝ) := by exact_mod_cast hM3
   have hM0 : (0 : ℝ) ≤ M := by positivity
   have hb0 : (0 : ℝ) ≤ b := by positivity
@@ -192,7 +197,7 @@ theorem preE7Y1ExceptionalScalar_eventually
     have hsquare' :
         (M : ℝ) ^ 2 / 16 - (q : ℝ) * (51 / 200) * b ≤
           (b : ℝ) ^ 2 / 16 - (b : ℝ) ^ 2 / 40000 + 1 / 4 := by
-      simpa only [M, q, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat] using
+      simpa only [M, q, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat] using!
         hsquare
     dsimp [epsilon, gamma] at heM ⊢
     push_cast at hsquare' ⊢
@@ -376,7 +381,7 @@ theorem preE7NaturalA4ExceptionalScalar_eventually
   have hbM : b ≤ M := Nat.le_add_right _ _
   have hMN : N ≤ M := hbN.trans hbM
   have hM3 : M ≤ 3 * b := by
-    simpa only [M, q] using y1_rankTail_degree_le_three_mul b hb1
+    simpa only [M, q] using! y1_rankTail_degree_le_three_mul b hb1
   have hM3R : (M : ℝ) ≤ 3 * (b : ℝ) := by exact_mod_cast hM3
   have hM0 : (0 : ℝ) ≤ M := by positivity
   have hb0 : (0 : ℝ) ≤ b := by positivity
@@ -440,7 +445,7 @@ theorem preE7NaturalA4ExceptionalScalar_eventually
     have hsquare' :
         (M : ℝ) ^ 2 / 16 - (q : ℝ) * (51 / 200) * b ≤
           (b : ℝ) ^ 2 / 16 - (b : ℝ) ^ 2 / 40000 + 1 / 4 := by
-      simpa only [M, q, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat] using
+      simpa only [M, q, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat] using!
         hsquare
     dsimp [epsilon, gamma] at heM ⊢
     push_cast at hsquare' ⊢
@@ -566,6 +571,7 @@ noncomputable def PreE7EarlierLocalCertificate.ofNaturalA4
         have hv : paddedComparatorDegree preE7CharacterRho 3 4 = 3 := by
           norm_num [paddedComparatorDegree, preE7CharacterRho, evenWidth,
             halfDegree]
+          exact Nat.floor_le_of_le (by norm_num)
         let E : ℝ := C.normalCount * ((Nat.factorial b : ℕ) : ℝ) ^ 16 *
           ((Nat.factorial b : ℝ) *
             ((2 : ℝ) ^ (-((rankTail51Tilt b : ℝ) * (51 / 200) * b)) *
@@ -577,9 +583,9 @@ noncomputable def PreE7EarlierLocalCertificate.ofNaturalA4
             C.normalCount (156 * C.normalCount) 0 (1 / 3)
             preE7NaturalA4Delta preE7NaturalA4Cutoff E
             C.normalCount_nonneg (by
-              simpa only [zero_mul, Real.rpow_zero, mul_one] using C.summed b P)
+              simpa only [zero_mul, Real.rpow_zero, mul_one] using! C.summed b P)
         simpa only [hv, ordinarySubgroupRatio,
-          preE7NaturalA4ExceptionalScalar, E, zero_add] using h }
+          preE7NaturalA4ExceptionalScalar, E, zero_add] using! h }
 
 /-- The exceptional natural-`A4` scalar has finite width support and
 exponential decay. -/
@@ -648,7 +654,7 @@ noncomputable def PreE7NaturalA4Source.numericalPackage
       (paddedComparatorDegree preE7CharacterRho 3 4) 0
       preE7NaturalA4Delta preE7NaturalA4Cutoff preE7NaturalA4Cutoff
       (1 / 3)
-    simpa [preE7NaturalA4Delta, preE7NaturalA4Cutoff] using
+    simpa [preE7NaturalA4Delta, preE7NaturalA4Cutoff] using!
       (preE7Padded_entryParameters_withTail
       (w := 4) (v0 := 3) (eta := (0 : ℝ)) (theta := (1 / 3 : ℝ))
       (by norm_num) (by norm_num)
@@ -657,7 +663,7 @@ noncomputable def PreE7NaturalA4Source.numericalPackage
   · exact Or.inr (Or.inl ⟨by norm_num, C.normalCount, 0, C.normalCount_nonneg, by
       intro b
       simpa [PreE7EarlierLocalPackage.ofNaturalA4,
-        PreE7EarlierLocalCertificate.ofNaturalA4] using
+        PreE7EarlierLocalCertificate.ofNaturalA4] using!
         (le_refl C.normalCount)⟩)
   · intro b
     have haxes := normalAxis_card_le_two_pow_card (preE7NonPairAction 4 i)

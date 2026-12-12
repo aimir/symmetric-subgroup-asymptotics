@@ -7,6 +7,7 @@ characteristic restriction occurs. -/
 set_option autoImplicit false
 noncomputable section
 open scoped TensorProduct
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.IntegerMatrixLieBaseChange
 variable {I : Type*} [Fintype I] [DecidableEq I]
   {L : Type*} [LieRing L]

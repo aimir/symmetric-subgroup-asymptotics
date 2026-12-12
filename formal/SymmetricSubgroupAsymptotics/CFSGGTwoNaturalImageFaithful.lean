@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalLieCentralizer
-import SymmetricSubgroupAsymptotics.CFSGUnitConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoNaturalLieCentralizer
+public import SymmetricSubgroupAsymptotics.CFSGUnitConjugation
+
+@[expose] public section
 
 /-! Faithfulness of the actual natural action on the same integral
 base-change image. The four Lie generators lie in that literal image;

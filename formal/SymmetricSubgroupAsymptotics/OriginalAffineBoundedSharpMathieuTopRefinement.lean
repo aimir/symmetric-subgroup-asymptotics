@@ -7,6 +7,7 @@ This additional exclusion applies ONLY to the original top witness.
 The global failed-half witness remains unchanged with its nine proved
 prime-product exclusions; no elementary-Sylow property is inferred for it. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalAffineBoundedSharpMathieuTopRefinement
 open TraceySharpHalfDegreeNumerics

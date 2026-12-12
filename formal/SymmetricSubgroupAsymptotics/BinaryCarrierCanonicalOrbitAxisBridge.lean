@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierCanonicalOrbitPhysicalEncoding
-import SymmetricSubgroupAsymptotics.FusionOrbitProfileChart
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierCanonicalOrbitPhysicalEncoding
+public import SymmetricSubgroupAsymptotics.FusionOrbitProfileChart
+
+@[expose] public section
 
 /-!
 # A canonical product axis is the selected physical Goursat axis
@@ -14,6 +18,7 @@ local action or an assumption on the complementary action.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 noncomputable section
 open scoped Classical
@@ -169,7 +174,7 @@ theorem mem_canonicalAxis_iff
       CanonicalOrbitWord.model Ω U H C at hd
     have hh := (mem_relabelSubgroup C.chart.symm H
       (canonicalSingle Ω U H C q u)).mp hd
-    simpa [canonicalSingleConjugate] using hh
+    simpa [canonicalSingleConjugate] using! hh
   · intro hu
     refine Subgroup.mem_map.mpr
       ⟨(flatten Ω U C.multiplicity).symm
@@ -180,7 +185,7 @@ theorem mem_canonicalAxis_iff
       CanonicalOrbitWord.model Ω U H C
     apply (mem_relabelSubgroup C.chart.symm H
       (canonicalSingle Ω U H C q u)).mpr
-    simpa [canonicalSingleConjugate] using hu
+    simpa [canonicalSingleConjugate] using! hu
 
 /-- Membership in the physical Goursat axis is the same original-subgroup
 membership, written in the selected orbit/complement chart. -/

@@ -29,7 +29,7 @@ theorem doubleTransposition_even : doubleTransposition ∈ alternatingGroup (Fin
 
 theorem symmetric_generators :
     Subgroup.closure ({cycle, transposition} : Set (Equiv.Perm (Fin 5))) = ⊤ := by
-  simpa only [show finRotate 5 (0 : Fin 5) = 1 from rfl] using
+  simpa only [show finRotate 5 (0 : Fin 5) = 1 from rfl] using!
     Equiv.Perm.closure_cycle_adjacent_swap
       (isCycle_finRotate_of_le (by decide : 2 ≤ 5))
       (support_finRotate_of_le (by decide : 2 ≤ 5)) (0 : Fin 5)
@@ -61,7 +61,7 @@ theorem alternating_generators :
   have hs2 : (cycle ^ 2).support = Finset.univ := by decide +kernel
   have hgen2 : Subgroup.closure
       ({cycle ^ 2, Equiv.swap (0 : Fin 5) 2} : Set (Equiv.Perm (Fin 5))) = ⊤ := by
-    simpa only [show (cycle ^ 2) (0 : Fin 5) = 2 from rfl] using
+    simpa only [show (cycle ^ 2) (0 : Fin 5) = 2 from rfl] using!
       Equiv.Perm.closure_cycle_adjacent_swap hc2 hs2 (0 : Fin 5)
   have hsmall : Subgroup.closure
       ({cycle ^ 2, Equiv.swap (3 : Fin 5) 0 * Equiv.swap 0 2} :

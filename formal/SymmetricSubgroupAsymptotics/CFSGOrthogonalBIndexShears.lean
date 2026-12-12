@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexParameters
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationLongElements
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationSLChain
-import SymmetricSubgroupAsymptotics.CFSGMatrixShearUnits
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexParameters
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationLongElements
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationSLChain
+public import SymmetricSubgroupAsymptotics.CFSGMatrixShearUnits
+
+@[expose] public section
 
 /-! The SAME actual odd B group contains every alternating upper/lower
 block shear on its paired coordinates, with the middle coordinate fixed.
 Membership comes from explicit short-root commutators, not a D-model
 identification or an assumed full orthogonal group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators Matrix
@@ -27,7 +32,7 @@ theorem extensionHom_injective (r : ℕ) : Function.Injective (extensionHom K r)
   ext i j
   have he := congrArg (fun u : (Mat K r)ˣ =>
     (u : Mat K r) (Sum.inl i) (Sum.inl j)) h
-  simpa [extensionHom, extend, Matrix.fromBlocks] using he
+  simpa [extensionHom, extend, Matrix.fromBlocks] using! he
 
 private theorem upper_pair_mem (h2 : (2 : K) ≠ 0) (s : ℕ)
     (i j : Fin (s + 1)) (hij : i ≠ j) (a : K) :
@@ -35,7 +40,7 @@ private theorem upper_pair_mem (h2 : (2 : K) ≠ 0) (s : ℕ)
       elementaryRootGroup K (s + 1) := by
   let u := longRootElement K s (Sum.inl i) (Sum.inl j) a
   have hu : (u.val : Mat K (s + 1)) = 1 + a • longArray K (s + 1) (Sum.inl i) (Sum.inl j) :=
-    longRootElement_val K h2 s _ _ (by simpa using hij) (by intro h; cases h) a
+    longRootElement_val K h2 s _ _ (by simpa using! hij) (by intro h; cases h) a
   have he : extensionHom K (s + 1) (upper (Matrix.single i j a - Matrix.single j i a)) = u.val := by
     apply Units.ext
     rw [hu]
@@ -53,7 +58,7 @@ private theorem lower_pair_mem (h2 : (2 : K) ≠ 0) (s : ℕ)
       elementaryRootGroup K (s + 1) := by
   let u := longRootElement K s (Sum.inr i) (Sum.inr j) a
   have hu : (u.val : Mat K (s + 1)) = 1 + a • longArray K (s + 1) (Sum.inr i) (Sum.inr j) :=
-    longRootElement_val K h2 s _ _ (by simpa using hij) (by intro h; cases h) a
+    longRootElement_val K h2 s _ _ (by simpa using! hij) (by intro h; cases h) a
   have he : extensionHom K (s + 1) (lower (Matrix.single i j a - Matrix.single j i a)) = u.val := by
     apply Units.ext
     rw [hu]
@@ -73,7 +78,7 @@ private theorem alternating_sum {r : ℕ} (p : Parameters K r) :
   unfold alternating
   congr 1
   have ht := congrArg Matrix.transpose (Matrix.sum_sum_single (strictUpper p))
-  simpa only [Matrix.transpose_sum, Matrix.transpose_single] using ht.symm
+  simpa only [Matrix.transpose_sum, Matrix.transpose_single] using! ht.symm
 
 theorem upper_alternating_mem (h2 : (2 : K) ≠ 0) (s : ℕ) (p : Parameters K (s + 1)) :
     extensionHom K (s + 1) (upper (alternating p)) ∈ elementaryRootGroup K (s + 1) := by

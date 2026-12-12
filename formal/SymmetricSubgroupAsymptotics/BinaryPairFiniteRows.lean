@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryNormalParentSteps
-import Mathlib.GroupTheory.Subgroup.Centralizer
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryNormalParentSteps
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+
+@[expose] public section
 
 /-! Finite row checks for literal pair cuts and their complete fixed
 preimages. Kernels, cuts and source generators are actual group objects. -/

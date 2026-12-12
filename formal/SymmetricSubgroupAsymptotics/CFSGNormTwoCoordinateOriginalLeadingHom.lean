@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalPositiveCenter
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalAllRootLines
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootLeadingAxes
-import Mathlib.GroupTheory.Commutator.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalPositiveCenter
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalAllRootLines
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootLeadingAxes
+public import Mathlib.GroupTheory.Commutator.Basic
+
+@[expose] public section
 
 /-! Actual simple-root coordinates on the ORIGINAL positive subgroup.
 The map is transported through the proved literal U equivalence, and
@@ -27,7 +31,7 @@ local notation "s₀" => coordinateIndexEquiv A hd hs hp ho
 
 private theorem commutator_map_equiv {G Q : Type*} [Group G] [Group Q] (e : G≃*Q) :
     (commutator G).map e.toMonoidHom=commutator Q := by
-  rw [map_commutator_eq G e.toMonoidHom,MonoidHom.range_eq_top.mpr e.surjective]
+  rw [map_commutator_eq e.toMonoidHom,MonoidHom.range_eq_top.mpr e.surjective]
   rfl
 
 def originalLeadingHom (p : ℕ) [Fact p.Prime] [CharP K p]

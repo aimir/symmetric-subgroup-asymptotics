@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianMixedTest
-import SymmetricSubgroupAsymptotics.CFSGHermitianFixedProjectionRemainder
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianMixedTest
+public import SymmetricSubgroupAsymptotics.CFSGHermitianFixedProjectionRemainder
+
+@[expose] public section
 
 /-! Orthogonal mixed rays force the two opposed component scalars to
 agree even in the presence of an anisotropic perpendicular remainder.
 The separating mixed test is constructed on the actual singular spaces of rank at least two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan

@@ -1,8 +1,12 @@
-import Mathlib.Algebra.Group.Subgroup.Ker
-import Mathlib.Algebra.Group.TypeTags.Basic
-import Mathlib.Algebra.Field.Basic
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Ker
+public import Mathlib.Algebra.Group.TypeTags.Basic
+public import Mathlib.Algebra.Field.Basic
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-! Full field-unit scaling makes all nonidentity elements in a literal
 additive root image conjugate. No simple-group classification is used. -/
@@ -42,7 +46,7 @@ theorem nonidentity_range_conjugate (u : Multiplicative K →* G)
   have hparam : x.toAdd * (t : K) = y.toAdd := by
     change x.toAdd * (y.toAdd / x.toAdd) = y.toAdd
     field_simp
-  simpa only [hparam] using hg x.toAdd
+  simpa only [hparam, ofAdd_toAdd] using hg x.toAdd
 
 theorem range_card (u : Multiplicative K →* G) (hu : Function.Injective u) :
     Nat.card u.range = Nat.card K := by

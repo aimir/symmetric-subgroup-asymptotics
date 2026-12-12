@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOppositeWeylIntersection
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateElementaryRootParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOppositeWeylIntersection
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateElementaryRootParameters
+
+@[expose] public section
 
 /-! The full-normalizer/simple-root intersection inside the SAME actual
 elementary matrix group, ready for central-quotient transport. -/
@@ -40,7 +44,7 @@ theorem elementary_negative_weyl_join_eq_root_join (K : Type) [Field K] (i : Fin
   have hWH : Subgroup.closure {canonicalWeyl D K i}≤H := by
     apply (Subgroup.closure_le _).mpr
     rintro g (rfl : g=canonicalWeyl D K i)
-    simpa only [wordUnit,mul_one] using CFSGNormTwoGeckRootWordMembership.word_mem
+    simpa only [wordUnit,mul_one] using! CFSGNormTwoGeckRootWordMembership.word_mem
       A hs hp b₀ s₀ K [i]
   have hh := congrArg (fun S=>S.subgroupOf H)
     (negative_normalizer_weyl_join_eq_simple_join A hd hs hp ho K i)

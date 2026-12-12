@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7C2Wreath
-import SymmetricSubgroupAsymptotics.Non2PreE7A4WreathC2Group
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7C2Wreath
+public import SymmetricSubgroupAsymptotics.Non2PreE7A4WreathC2Group
+
+@[expose] public section
 
 /-!
 # The three named diagonal classes `Xc`, `Xg`, `Xs` of TF
@@ -22,6 +26,7 @@ of orders `192, 96, 96`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 

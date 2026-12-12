@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.DerivedOneCosetOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryDerivedGeneration
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOuterSaving
-import Mathlib.Data.Fin.VecNotation
+module
+
+public import SymmetricSubgroupAsymptotics.DerivedOneCosetOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryDerivedGeneration
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOuterSaving
+public import Mathlib.Data.Fin.VecNotation
+
+@[expose] public section
 
 /-! Seven ordinary generators of the original binary derived fixed group
 and its FULL central quotient defining Tits. The three actual derived
@@ -10,6 +14,7 @@ group, while y² is derived. The generic literal Schreier family gives7.
 No outer-automorphism bound, global Tracey bound, model order, simplicity,
 index table or assumed two-generation enters. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -18,7 +23,7 @@ open CFSGReeFFourFixedModelEquivalence CFSGReeFFourOuterThreeWord
 open CFSGReeFFourMiddleDerivedFiveWord CFSGReeFFourRelativePositiveSubgroups
 open CFSGReeFFourBinaryDerivedGeneration CFSGReeFFourBinaryOuterSaving
 open CFSGReeFFourMiddleSquareCommutator CFSGReeFFourOriginalPositiveSylow
-private abbrev D := commutator (originalModelFixed 0)
+abbrev D := commutator (originalModelFixed 0)
 
 private def g : Fin 3 → D := ![
   ⟨outerInvolution 0, outer_mem_derived 0⟩,
@@ -37,7 +42,7 @@ theorem exists_derived_generating_finset :
     ∃ T : Finset D, Subgroup.closure (T : Set D) = ⊤ ∧ T.card ≤ 7 := by
   obtain ⟨T, hT, hcard⟩ := DerivedOneCosetOrdinaryGenerators.exists_generating_finset
     g (fourCycle 0) original_generated (square_mem_derived 0)
-  exact ⟨T, hT, by simpa only [Nat.card_fin] using hcard⟩
+  exact ⟨T, hT, by simpa only [Nat.card_fin] using! hcard⟩
 
 theorem derived_genRank_le_seven : MarkedC4.genRank D ≤ 7 := by
   obtain ⟨T, hT, hcard⟩ := exists_derived_generating_finset

@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.FiniteChainGrid
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteChainGrid
+
+@[expose] public section
 
 /-! Exact central-binomial width bound for arbitrary finite positive
 chain products.  The induction keeps an arbitrary Boolean context. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics
@@ -24,7 +29,7 @@ theorem finiteChainGrid_middle_bound (l : List ℕ) (hl : FiniteChainGrid.Positi
       change (Finset.univ.filter (fun a : Unit×PrimeCosetGrid 2 m =>
         0+primeGridRank 2 m a.2=(0+m)/2)).card=m.choose (m/2)
       rw [Finset.card_eq_sum_ones,Finset.sum_filter,Fintype.sum_prod_type]
-      simpa only [Fintype.sum_unique,zero_add] using binaryGrid_rank_sum m (m/2)
+      simpa only [Fintype.sum_unique,zero_add] using! binaryGrid_rank_sum m (m/2)
     simp only [FiniteChainGrid.maxRank,List.map_nil,List.sum_nil,pow_zero,List.prod_nil,
       zero_add,one_mul,hm,le_refl]
   | cons n l ih =>
@@ -34,7 +39,7 @@ theorem finiteChainGrid_middle_bound (l : List ℕ) (hl : FiniteChainGrid.Positi
     let K := FiniteChainGrid.maxRank l
     have hkn : k+1=n := by dsimp [k]; omega
     let E : FiniteSymmetricChains (PrimeCosetGrid 2 m) (primeGridRank 2 m) m := by
-      simpa only [Nat.reduceSub,mul_one] using primeGridSymmetricChains 2 m (by decide)
+      simpa only [Nat.reduceSub,mul_one] using! primeGridSymmetricChains 2 m (by decide)
     let D := (finiteChainGridSymmetricChains l htail).pairProduct E
     letI : Fintype D.Colour := Fintype.ofFinite _
     let eA : ((FiniteChainGrid l×PrimeCosetGrid 2 m)×Fin (k+1)) ≃
@@ -59,7 +64,7 @@ theorem finiteChainGrid_middle_bound (l : List ℕ) (hl : FiniteChainGrid.Positi
         change FiniteChainGrid.maxRank l+m+(n-1)=
           (n-1+FiniteChainGrid.maxRank l)+m
         omega
-      simpa only [chainBinaryMiddle,he] using h
+      simpa only [chainBinaryMiddle,he] using! h
     let eB : ((FiniteChainGrid l×PrimeCosetGrid 2 m)×PrimeCosetGrid 2 k) ≃
         (FiniteChainGrid l×PrimeCosetGrid 2 (m+k)) :=
       (Equiv.prodAssoc _ _ _).trans
@@ -81,7 +86,7 @@ theorem finiteChainGrid_middle_bound (l : List ℕ) (hl : FiniteChainGrid.Positi
             (primeGridRank 2 m a.1.2+primeGridRank 2 k a.2)=
             (FiniteChainGrid.rank l a.1.1+primeGridRank 2 m a.1.2)+primeGridRank 2 k a.2
           omega) ((K+m+k)/2)
-      simpa only [chainBinaryMiddle,K,Nat.add_assoc] using h
+      simpa only [chainBinaryMiddle,K,Nat.add_assoc] using! h
     have hreplace : 2^k*chainBinaryMiddle (n::l) m≤n*chainBinaryMiddle l (m+k) := by
       have h := D.middle_card_chain_le_binary k
       change 2^k*(Finset.univ.filter (fun a :

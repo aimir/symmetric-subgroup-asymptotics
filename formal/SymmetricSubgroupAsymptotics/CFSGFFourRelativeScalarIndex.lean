@@ -1,5 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixPowerHom
-import Mathlib.Data.Matrix.Cartan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixPowerHom
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+@[expose] public section
 
 /-! The actual four relative coroot exponents have determinant one.
 An explicit integral right inverse proves the monomial map is surjective

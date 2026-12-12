@@ -16,6 +16,7 @@ No group elements or subgroups are enumerated here.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -109,12 +110,12 @@ theorem action_injective : Function.Injective action := by
     apply Multiplicative.toAdd.injective
     funext i
     have h := congrArg (fun p : Points ↦ p.1) (hpoint (0, i))
-    simpa [action_apply, hblock] using h
+    simpa [action_apply, hblock] using! h
   have hsign : g.right.left = 1 := by
     funext i
     apply Units.ext
     have h := congrArg (fun p : Points ↦ p.1) (hpoint (1, i))
-    simpa [action_apply, hblock, htranslation] using h
+    simpa [action_apply, hblock, htranslation] using! h
   exact SemidirectProduct.ext htranslation
     (PermutationalWreathProduct.ext hsign hblock)
 
@@ -153,7 +154,7 @@ theorem translate_mul (v w : Vector) : translate v * translate w = translate (v 
 
 theorem signed_conj_translate (g : Signed) (v : Vector) :
     signed g * translate v * (signed g)⁻¹ = translate (linear g v) := by
-  simpa only [signed, translate, map_inv] using
+  simpa only [signed, translate, map_inv] using!
     (SemidirectProduct.inl_aut (φ := linAut) g (Multiplicative.ofAdd v)).symm
 
 /-- Exact closure transport, independent of any order or completeness count. -/

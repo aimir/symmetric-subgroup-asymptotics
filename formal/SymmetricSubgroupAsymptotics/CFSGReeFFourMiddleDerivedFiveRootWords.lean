@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourNormPrimeFieldWords
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleDerivedFiveWord
-import SymmetricSubgroupAsymptotics.CFSGReeFFourAllParameterDerivedPositive
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourNormPrimeFieldWords
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleDerivedFiveWord
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourAllParameterDerivedPositive
+
+@[expose] public section
 
 /-! Exact constant-root lists for the derived order-five word and an actual
 positive commutator. No commutation inequality or quotient order is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -18,10 +23,10 @@ open CFSGReeFFourOuterFixedRoot CFSGReeFFourFixedPositiveFamilies
 open CFSGReeFFourMiddleFixedSubgroup CFSGReeFFourDerivedAmbientHom
 open CFSG.Models.Chevalley CFSGSerreModelRootGeneration
 
-private def weylLetters (i : Fin 4) : List Letter := [(false,i),(true,i),(false,i)]
-private def longLetters : List Letter := weylLetters 1 ++ [(false,2)] ++ (weylLetters 1).reverse
-private def shortLetters : List Letter := weylLetters 2 ++ [(false,1)] ++ (weylLetters 2).reverse
-private def middleWeylLetters : List Letter :=
+def weylLetters (i : Fin 4) : List Letter := [(false,i),(true,i),(false,i)]
+def longLetters : List Letter := weylLetters 1 ++ [(false,2)] ++ (weylLetters 1).reverse
+def shortLetters : List Letter := weylLetters 2 ++ [(false,1)] ++ (weylLetters 2).reverse
+def middleWeylLetters : List Letter :=
   weylLetters 1 ++ weylLetters 2 ++ weylLetters 1 ++ weylLetters 2
 
 def outerLetters : List Letter := [(false,0),(false,3)]

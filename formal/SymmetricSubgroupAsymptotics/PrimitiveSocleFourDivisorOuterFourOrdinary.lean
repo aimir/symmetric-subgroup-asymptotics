@@ -6,6 +6,7 @@ divisible by sixteen. Its genuine ordinary rank is then at most one.
 A displayed pair for the simple factor therefore gives three original
 generators, without charging the full outer group as the quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleFourDivisorOuterFourOrdinary
 open PrimitiveSocleRawStructure
@@ -21,7 +22,7 @@ theorem genRank_le_three (hk : D.factorCount = 1)
   let Q := G ⧸ finiteGroupSocle G
   have hdiv : Nat.card Q ∣ Nat.card (Outer D.Simple) := by
     have h := PrimitiveSocleStrictOuterOrdinaryRecurrence.quotient_card_dvd_outer_wreath D
-    simpa only [hk,pow_one,Nat.factorial_one,mul_one] using h
+    simpa only [hk,pow_one,Nat.factorial_one,mul_one] using! h
   have hq : Nat.card Q ≤ 4 :=
     (Nat.le_of_dvd (Nat.card_pos (α := Outer D.Simple)) hdiv).trans houter
   have hN : Nat.card (finiteGroupSocle G) = Nat.card D.Simple :=
@@ -34,7 +35,7 @@ theorem genRank_le_three (hk : D.factorCount = 1)
     intro h
     apply hnotSixteen
     rw [hG,h]
-    simpa only [show 4*4=16 by decide] using Nat.mul_dvd_mul hfour (dvd_refl 4)
+    simpa only [show 4*4=16 by decide] using! Nat.mul_dvd_mul hfour (dvd_refl 4)
   have homega : ArithmeticFunction.cardFactors (Nat.card Q) ≤ 1 :=
     SmallSharpOuterPairNumerics.cardFactors_le_of_lt_pow
       (Nat.card Q) 1 (Nat.card_pos (α := Q)) (by norm_num; omega)

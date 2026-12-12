@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.SubnormalSemisimpleClassExtension
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawONanScott
+module
+
+public import SymmetricSubgroupAsymptotics.SubnormalSemisimpleClassExtension
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawONanScott
+
+@[expose] public section
 
 /-! Actual subnormal subgroups of the original nonaffine group are
 counted across the original full socle. The kernel intersection consists
 of whole simple coordinates; the quotient is the original outer-wreath
 image. No bound for arbitrary subgroups of the simple factor is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure
@@ -22,7 +27,7 @@ theorem NonaffineData.subnormal_class_card_le_socle_quotient
   let e := a.trans D.socleEquiv
   have hh := SubnormalSemisimpleClassExtension.subnormal_class_card_le_kernel_mul_card
     q D.factorCount (fun _ => D.Simple) e H hH
-  simpa only [Finset.prod_const,Finset.card_univ,Fintype.card_fin] using hh
+  simpa only [Finset.prod_const,Finset.card_univ,Fintype.card_fin] using! hh
 
 theorem NonaffineData.subnormal_class_card_le_outer_wreath
     (D : NonaffineData G X) (H : Subgroup G) (hH : H.IsSubnormal) :
@@ -52,6 +57,6 @@ theorem NonaffineData.subnormal_class_card_le_of_factor_one
     (H : Subgroup G) (hH : H.IsSubnormal) :
     Nat.card (ConjClasses H) ≤ Nat.card (ConjClasses D.Simple)*Nat.card (Outer D.Simple) := by
   have hh := D.subnormal_class_card_le_outer_wreath H hH
-  simpa only [hk,pow_one,Nat.factorial_one,mul_one] using hh
+  simpa only [hk,pow_one,Nat.factorial_one,mul_one] using! hh
 
 end SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure

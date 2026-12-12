@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleGradedDerivedAction
-import SymmetricSubgroupAsymptotics.CFSGReeFFourAllParameterDerivedPositive
-import SymmetricSubgroupAsymptotics.CFSGCentralKernelPSubgroups
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleGradedDerivedAction
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourAllParameterDerivedPositive
+public import SymmetricSubgroupAsymptotics.CFSGCentralKernelPSubgroups
+
+@[expose] public section
 
 /-! Faithful descent of the literal derived graded 2-kernel through the
 FULL centre quotient defining the original model. Opposed Sylows and
 the actual central-p-element theorem eliminate its central kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleGradedOriginalImage

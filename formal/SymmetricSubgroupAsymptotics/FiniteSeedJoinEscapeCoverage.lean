@@ -5,6 +5,7 @@ seed. Only the low rows need a join table; larger adjunctions and joins
 are certified by actual subgroup inclusions. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 

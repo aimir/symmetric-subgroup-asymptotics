@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.MarkedC4SolubleReduction
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4SolubleReduction
+
+@[expose] public section
 
 /-!
 # Mark transport through permutation-group encodings
@@ -20,6 +24,7 @@ count with the target code, and injectivity of the unmarked code.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -102,7 +107,7 @@ theorem homMoment_sum_le
       (1 : ℝ) * (2 : ℝ) ^ (2 * r * l) *
         ∑ z : B × (Fin l → X),
           (Nat.card (target z.1 →* Multiplicative (ZMod 4)) : ℝ) ^ r := by
-      simpa only [Nat.cast_one] using hsum
+      simpa only [Nat.cast_one] using! hsum
     _ = (Fintype.card X : ℝ) ^ l * (2 : ℝ) ^ (2 * r * l) *
         ∑ q : B,
           (Nat.card (target q →* Multiplicative (ZMod 4)) : ℝ) ^ r := by

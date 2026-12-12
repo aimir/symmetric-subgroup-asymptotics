@@ -9,6 +9,7 @@ The originalA fifth-power identity is checked at every original point,
 not inferred from the older point-period assertion. These necessary
 equations are not asserted to define a presentation or an automorphism. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyTwoRecoveredPairRelations
@@ -68,7 +69,7 @@ theorem accepts_of_fixed_first (f : MulAut CFSG.Models.Mathieu22)
   have h := congrArg f (original_pair_relations r)
   have hm := relationValue_map f.toMonoidHom r firstElement secondElement
   have he : relationValue r (f firstElement) (f secondElement) = 1 :=
-    hm.symm.trans (by simpa only [map_one] using h)
-  simpa only [hf] using he
+    hm.symm.trans (by simpa only [map_one] using! h)
+  simpa only [hf] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGMathieuTwentyTwoRecoveredPairRelations

@@ -18,6 +18,7 @@ proof obligations; no completeness claim about a selected list is assumed.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -48,7 +49,7 @@ theorem class_card_sum_le (representative : Fin c → G)
     subst y
     rfl
   have h := Nat.card_le_card_of_injective f hf
-  simpa only [Nat.card_eq_fintype_card, Fintype.card_sigma] using h
+  simpa only [Nat.card_eq_fintype_card, Fintype.card_sigma] using! h
 
 /-- Saturation of the class-size lower bounds makes each one exact. -/
 theorem class_card_eq (representative : Fin c → G)
@@ -123,7 +124,7 @@ theorem card_le_of_kernel_range (f : G →* H) {k t : ℕ}
     Nat.card G ≤ k * t := by
   calc
     Nat.card G = Nat.card f.ker * Nat.card f.range := by
-      simpa only [Subgroup.index_ker] using f.ker.card_mul_index.symm
+      simpa only [Subgroup.index_ker] using! f.ker.card_mul_index.symm
     _ ≤ k * t := Nat.mul_le_mul hkernel hrange
 
 omit [Finite G] in
@@ -134,9 +135,9 @@ theorem card_le_of_kernel_range_codes (f : G →* H) {k t : ℕ}
     (rangeCode : f.range → Fin t) (rangeCode_injective : Function.Injective rangeCode) :
     Nat.card G ≤ k * t := by
   apply card_le_of_kernel_range f
-  · simpa only [Nat.card_fin] using
+  · simpa only [Nat.card_fin] using!
       Nat.card_le_card_of_injective kernelCode kernelCode_injective
-  · simpa only [Nat.card_fin] using
+  · simpa only [Nat.card_fin] using!
       Nat.card_le_card_of_injective rangeCode rangeCode_injective
 
 end FiniteConjugacyCentralizerUpperBounds

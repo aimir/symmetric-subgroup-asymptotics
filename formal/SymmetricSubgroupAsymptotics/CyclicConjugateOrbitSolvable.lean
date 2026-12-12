@@ -10,6 +10,7 @@ is cyclic. Thus the actual two-generator source is solvable. The orbit
 is literal, with all correlations retained; no order or catalogue input
 is required. Concrete relators must prove the commutation hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.CyclicConjugateOrbitSolvable
@@ -43,12 +44,12 @@ theorem orbitClosure_normal (g : Fin 2 → G)
     constructor
     · intro hz
       have hm := orbitClosure_map_le (g 0) (g 1) 1 ⟨z,hz,rfl⟩
-      simpa only [zpow_one,MulAut.conj_apply] using hm
+      simpa only [zpow_one,MulAut.conj_apply] using! hm
     · intro hz
       have hm := orbitClosure_map_le (g 0) (g 1) (-1) ⟨g 1*z*(g 1)⁻¹,hz,rfl⟩
       rw [zpow_neg_one] at hm
       change (g 1)⁻¹*(g 1*z*(g 1)⁻¹)*((g 1)⁻¹)⁻¹ ∈ H at hm
-      simpa only [inv_inv,mul_assoc,inv_mul_cancel_left,inv_mul_cancel,mul_one] using hm
+      simpa only [inv_inv,mul_assoc,inv_mul_cancel_left,inv_mul_cancel,mul_one] using! hm
   apply Subgroup.normalizer_eq_top_iff.mp
   apply top_unique
   rw [←hgen]
@@ -61,11 +62,11 @@ theorem orbitClosure_normal (g : Fin 2 → G)
 theorem isSolvable_of_commuting_orbit (g : Fin 2 → G)
     (hgen : Subgroup.closure (Set.range g) = ⊤)
     (hcomm : ∀ a b : ℤ, Commute (orbit (g 0) (g 1) a) (orbit (g 0) (g 1) b)) :
-    IsSolvable G := by
+    Group.IsSolvable G := by
   let H := orbitClosure (g 0) (g 1)
   letI : H.Normal := orbitClosure_normal g hgen
   letI : IsMulCommutative H := Subgroup.isMulCommutative_closure (by
-    rintro _ ⟨a,rfl⟩ _ ⟨b,rfl⟩
+    rintro _ ⟨a,rfl⟩ _ ⟨b,rfl⟩ _
     exact (hcomm a b).eq)
   let pi : G →* (G ⧸ H) := QuotientGroup.mk' H
   have hx : pi (g 0) = 1 := (QuotientGroup.eq_one_iff _).mpr (mem_orbitClosure (g 0) (g 1))

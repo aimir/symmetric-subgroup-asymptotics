@@ -7,6 +7,9 @@ abelianization. Centralizing that subgroup leaves a group whose central
 quotient has order at most four, so its derived subgroup has order at most
 two. No reduction modulo two is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped commutatorElement
 namespace SymmetricSubgroupAsymptotics
@@ -30,7 +33,7 @@ theorem normalIntegralCoinvariantOrder_double_le_abelianization_of_index_four
     rw [map_commutatorElement] at hc
     exact (commutatorElement_eq_one_iff_mul_comm.mp hc).symm
   have hiE : (E.map q).index = 4 := by
-    rw [Subgroup.index_map_eq E hq (by simpa only [q,QuotientGroup.ker_mk'] using hDE)]
+    rw [Subgroup.index_map_eq E hq (by simpa only [q,QuotientGroup.ker_mk'] using! hDE)]
     exact hindex
   have hiZ : (Subgroup.center H).index ≤ 4 := by
     have h := Subgroup.index_dvd_of_le hcentral
@@ -57,7 +60,7 @@ theorem normalIntegralCoinvariantOrder_double_le_abelianization_of_index_four
   have horder : normalIntegralCoinvariantOrder E * 4 = Nat.card H := by
     have hi := Subgroup.relIndex_mul_index hDE
     change normalIntegralCoinvariantOrder E * E.index = Nat.card H at hi
-    simpa only [hindex] using hi
+    simpa only [hindex] using! hi
   nlinarith
 
 theorem normalIntegralCoinvariantOrder_le_sixteen_of_index_four

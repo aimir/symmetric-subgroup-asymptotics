@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
+
+@[expose] public section
 
 /-! Ordinary generator rank from the actual finite group order. These
 bounds keep the binary exponent, rather than replacing it by twice itself. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteGroupBinaryOrderGenerators
 

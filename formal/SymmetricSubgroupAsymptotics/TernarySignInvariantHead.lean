@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.RepresentationCoordinateHeads
-import SymmetricSubgroupAsymptotics.RepresentationElementHead
-import SymmetricSubgroupAsymptotics.RepresentationQuotientElementHead
-import SymmetricSubgroupAsymptotics.TernarySignResolution
+module
+
+public import SymmetricSubgroupAsymptotics.RepresentationCoordinateHeads
+public import SymmetricSubgroupAsymptotics.RepresentationElementHead
+public import SymmetricSubgroupAsymptotics.RepresentationQuotientElementHead
+public import SymmetricSubgroupAsymptotics.TernarySignResolution
+
+@[expose] public section
 
 /-!
 # Nontrivial binary signs kill ternary invariant heads
@@ -14,6 +18,7 @@ or coordinate independence is assumed.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

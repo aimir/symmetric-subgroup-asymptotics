@@ -12,6 +12,7 @@ bit reflection to the exact chart used by the numerical degree-two package.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -111,7 +112,7 @@ theorem degreeThreeFourBlockPairChart_bits_eq_localBit
   let k' := F₁.reindexKernel idx (F₀.relabelKernel e k₀)
   have hk' : k' = k := by
     have hk₀ : k₀.1 = degreeThreeSignedQuotientRangeEquiv block P q := by
-      simpa only [k₀, q, C] using
+      simpa only [k₀, q, C] using!
         degreeThreeFourBlockOriginalPairKernelElement_val
           block P hr hs hcomponent k
     apply Subtype.ext
@@ -121,7 +122,7 @@ theorem degreeThreeFourBlockPairChart_bits_eq_localBit
       (U := (quotientAction block P).range) e k₀.1 = k.1
     rw [hk₀]
     simpa only [C, q, degreeThreeFourBlockPairChart,
-      degreeThreeSignedQuotientPairChart, MulEquiv.trans_apply] using
+      degreeThreeSignedQuotientPairChart, MulEquiv.trans_apply] using!
         C.sourceEquiv.apply_symm_apply k.1
   rw [← hk']
   change (F₁.reindex idx).bits k' i = _

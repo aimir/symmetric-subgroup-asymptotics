@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.JointCapacityRowEnvelope
-import SymmetricSubgroupAsymptotics.BinaryCarrierConeData
+module
+
+public import SymmetricSubgroupAsymptotics.JointCapacityRowEnvelope
+public import SymmetricSubgroupAsymptotics.BinaryCarrierConeData
+
+@[expose] public section
 
 /-! A pure scalar certificate for the coarse star crossing envelope.
 The 41 rows below are the displayed H16, X, J, P rows, in that order,
@@ -8,6 +12,7 @@ domination colors after merging X_whole and P_whole. This module proves
 only numerical inequalities against these literal rows. It does not
 assert that an actual normal subgroup belongs to this menu. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierStarEnvelope

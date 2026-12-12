@@ -18,6 +18,7 @@ was not meaningful after the terminal predicate had been discarded.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -189,7 +190,7 @@ theorem degreeThreeFourBlockBinaryAcceptedTopTerm_le_jointTopTerm
             (QuotientGroup.mk' (E block P))
             (elementaryChart block P).quotientRepresentation
             (elementaryChart block P).originalKernelChart N.1 b
-      exact @Fintype.sum_equiv Fibre Fibre ℝ
+      convert @Fintype.sum_equiv Fibre Fibre ℝ
         originalFibreFintype
         (@Subtype.fintype
           {N : Subgroup (preE7NonPairAction w U) // N.Normal}
@@ -322,12 +323,12 @@ theorem acceptedTopTerm_le_selectedCellBound
   cases hchoice : degreeThreeFourBlockBinaryAxisChoice
       block P hr hs hcomponent hbinary D with
   | direct A =>
-      simpa only [selectedCellBound, hchoice] using
+      simpa only [selectedCellBound, hchoice] using!
         degreeThreeFourBlockBinaryAcceptedTopTerm_direct_le block P
           hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm
           hr hs hcomponent hbinary source D A J
   | supported S =>
-      simpa only [selectedCellBound, hchoice] using C.supported_le D S J
+      simpa only [selectedCellBound, hchoice] using! C.supported_le D S J
   | criticalE8 hE8 =>
       rw [C.critical_vanish D hE8 J]
       simp only [selectedCellBound, hchoice]

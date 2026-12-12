@@ -8,6 +8,8 @@ characters of elementary abelian groups use the injective standard
 additive character of the prime field. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -28,7 +30,7 @@ theorem coinduced_fixedFree
   apply hfix
   intro n
   let m : N := ⟨g⁻¹ * n.1 * g, by
-    simpa only [inv_inv] using
+    simpa only [inv_inv] using!
       Subgroup.Normal.conj_mem inferInstance n.1 n.2 g⁻¹⟩
   have he := congrArg (fun u : Representation.coindV H.subtype sigma => u.1 g) (hf m)
   change f.1 (g * (g⁻¹ * n.1 * g)) = f.1 g at he

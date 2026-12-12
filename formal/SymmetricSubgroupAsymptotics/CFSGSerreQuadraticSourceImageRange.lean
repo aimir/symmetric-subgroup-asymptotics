@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSourceTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSourceTransport
+
+@[expose] public section
 
 /-! Transport of the literal source Cartan table changes no image
 submodule in the target matrix space. -/

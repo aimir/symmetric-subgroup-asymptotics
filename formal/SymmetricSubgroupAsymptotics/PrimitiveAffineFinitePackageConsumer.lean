@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineLowDegreeConsumerAssembly
 /-! The same affine consumer accepts its already assembled finite package,
 so it does not need an unused universal soluble-linear theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
 open PrimitiveAffineImprimitiveBlockTransfer

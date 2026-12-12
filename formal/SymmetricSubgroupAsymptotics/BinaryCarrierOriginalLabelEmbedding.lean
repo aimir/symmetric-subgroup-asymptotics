@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierOriginalLabelTargetAccessors
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierOriginalLabelTargetAccessors
+
+@[expose] public section
 
 /-!
 # The faithful ambient embedding behind a supplied-chart word target
@@ -12,6 +16,7 @@ dependent quotient types have been identified.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -30,7 +35,7 @@ open BinaryCarrierWordClosure
 variable {ι X : Type*} [Fintype ι] [DecidableEq ι]
   (slot : ι → Slot)
 
-private abbrev targetMultiplicity :=
+abbrev targetMultiplicity :=
   profileMultiplicity
     (criticalRank (cells slot) (colors slot))
     (cyclicMultiplicity (cells slot) (colors slot))
@@ -56,7 +61,7 @@ theorem ambientEmbedding_injective
       (targetMultiplicity slot) mixtureAction).comp
       ((originalColorDisplay (cells slot) (colors slot)).productEquiv.injective.comp
         (carrierReplacementEmbedding_injective (carriers slot))))
-  simpa only [ambientEmbedding,MonoidHom.coe_comp,Function.comp_apply] using h
+  simpa only [ambientEmbedding,MonoidHom.coe_comp,Function.comp_apply] using! h
 
 /-- The underlying permutation subgroup of a supplied-chart word target is
 exactly carrier transport mapped through the faithful ambient embedding. -/

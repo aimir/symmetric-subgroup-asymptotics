@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoSingularPointAction
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoSingularPointAction
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! The already defined literal native seven-space action is faithful
 in characteristic three. An arbitrary eight-vector becomes a member of

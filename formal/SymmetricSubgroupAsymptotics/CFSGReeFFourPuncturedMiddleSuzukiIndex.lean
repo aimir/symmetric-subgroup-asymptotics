@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
 cosets. A surviving actual central parameter moves a point, and the
 punctured quadratic/torus argument uses its one pulled-back stabilizer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourPuncturedMiddleSuzukiIndex
@@ -14,6 +15,9 @@ open CFSGReeFFourFieldParameters CFSGReeFFourMiddleSuzukiBorelHom
 open CFSGReeFFourFixedModelEquivalence CFSGReeFFourFixedAmbientHom
 open CFSGReeFFourPerfectProjection CFSGSuzukiCentralExtensionLayers
 open CFSGSuzukiCentralAnnihilatorIndex CFSGSuzukiPuncturedTorusStabilizerIndex
+
+local instance originalOne (m : ℕ) : One (CFSG.Models.ReeF4 m) :=
+  (inferInstance : Group (CFSG.Models.ReeF4 m)).toDivInvMonoid.toMonoid.toOne
 
 theorem middle_suzuki_le_proper_index (m : ℕ) (hm : 0 < m)
     [IsSimpleGroup (CFSG.Models.ReeF4 m)]
@@ -44,6 +48,6 @@ theorem middle_suzuki_le_proper_index (m : ℕ) (hm : 0 < m)
       _ = (MulAction.orbit (Borel m) x).ncard := MulAction.index_stabilizer _ _
       _ ≤ _ := Set.ncard_le_card _
   rw [field_card] at hb
-  simpa only [Subgroup.index_eq_card] using hb
+  simpa only [Subgroup.index_eq_card] using! hb
 
 end SymmetricSubgroupAsymptotics.CFSGReeFFourPuncturedMiddleSuzukiIndex

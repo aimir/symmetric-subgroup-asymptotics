@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPositiveSubspace
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBElementaryGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPositiveSubspace
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBElementaryGroup
+
+@[expose] public section
 
 /-! Every original simple B root word moves the positive maximal space
 across an intersection of codimension at most one. The proof fixes the
 kernel of one actual coordinate functional, including the quadratic
 coefficient of the short root. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBSimpleMaximalOverlap
@@ -61,7 +66,7 @@ theorem root_positive_intersection_finrank (r : ℕ) (ε : Bool) (i : Fin r) (t 
     exact ⟨w.property,⟨w.val,w.property,hk w.val w.property hz⟩⟩
   have hdim := ℓ.finrank_range_add_finrank_ker
   have hrange : Module.finrank K ℓ.range≤1 := by
-    simpa using Submodule.finrank_le ℓ.range
+    simpa using! Submodule.finrank_le ℓ.range
   have hL : Module.finrank K L=Module.finrank K ℓ.ker :=
     Submodule.finrank_map_subtype_eq P ℓ.ker
   have hP : Module.finrank K P=r := positiveSubspace_finrank K r

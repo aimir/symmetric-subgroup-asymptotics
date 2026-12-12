@@ -1,4 +1,8 @@
-import Mathlib.LinearAlgebra.TensorProduct.Tower
+module
+
+public import Mathlib.LinearAlgebra.TensorProduct.Tower
+
+@[expose] public section
 
 /-! An actual linear left inverse survives arbitrary tensor base change.
 No flatness, characteristic-zero hypothesis or rational-dimension

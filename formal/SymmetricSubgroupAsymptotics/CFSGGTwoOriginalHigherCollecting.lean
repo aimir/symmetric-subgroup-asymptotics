@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoSimpleHigherCollecting
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveCollecting
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoSimpleHigherCollecting
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveCollecting
+
+@[expose] public section
 
 /-! Actual source-model higher/simple collecting, with all signs retained.
 The only two noncommuting pairs are supplied by checked native sparse actions
 and transported through the unconditional whole original Model equivalence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoOriginalHigherCollecting
@@ -20,7 +25,7 @@ theorem pair_commute (i : Fin 6) (a b : K) :
   change _ * _ = _ * _
   apply (modelEquivNatural K).injective
   apply Subtype.ext
-  simpa only [map_mul,Subgroup.coe_mul,positiveModel_native] using
+  simpa only [map_mul,Subgroup.coe_mul,positiveModel_native] using!
     (positive_pair_commute K i a b).eq
 
 theorem two_short (a c : K) :
@@ -28,7 +33,7 @@ theorem two_short (a c : K) :
       positiveModel K 0 a * positiveModel K 2 c * positiveModel K 3 (-a*c) := by
   apply (modelEquivNatural K).injective
   apply Subtype.ext
-  simpa only [map_mul,Subgroup.coe_mul,positiveModel_native] using
+  simpa only [map_mul,Subgroup.coe_mul,positiveModel_native] using!
     positive_two_short K a c
 
 theorem four_long (b c : K) :
@@ -36,7 +41,7 @@ theorem four_long (b c : K) :
       positiveModel K 1 b * positiveModel K 4 c * positiveModel K 5 (b*c) := by
   apply (modelEquivNatural K).injective
   apply Subtype.ext
-  simpa only [map_mul,Subgroup.coe_mul,positiveModel_native] using
+  simpa only [map_mul,Subgroup.coe_mul,positiveModel_native] using!
     positive_four_long K b c
 
 private theorem shift_first {G : Type*} [Group G] (a u v w z delta : G)

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergRootPilot
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePairCollecting
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePairCommute
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSelectedRootAdditive
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergRootPilot
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePairCollecting
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePairCommute
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSelectedRootAdditive
+
+@[expose] public section
 
 /-! Unit-normalized Heisenberg relations from the selected integral root
 configuration. A single integral sign for each complementary pair works
 over every coefficient ring, so characteristic two requires no division. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergRootRelations
@@ -21,7 +26,7 @@ variable {r m : ℕ} (A:Matrix (Fin r) (Fin r) ℤ) (hd:∀i,A i i=2)
   [(rootPairing A hs hp).IsReduced] [(rootPairing A hs hp).IsIrreducible]
   (C:RootConfig A m)
 
-private theorem pair_sign_exists (i:Fin m) :
+theorem pair_sign_exists (i:Fin m) :
     ∃ε:ℤ,(ε=1 ∨ ε= -1) ∧ ∀(K:Type)[CommRing K](a b:K),
       selectedRootElement A hd hs hp ho K (C.xRoot i).val a *
       selectedRootElement A hd hs hp ho K (C.yRoot i).val b *
@@ -31,7 +36,7 @@ private theorem pair_sign_exists (i:Fin m) :
   have he : sumRoot A hs (C.xRoot i).val (C.yRoot i).val (C.paired i)=C.zRoot.val := by
     apply Subtype.ext
     exact C.sum i
-  simpa only [he] using positive_pair_commutator_sign A hd hs hp ho
+  simpa only [he] using! positive_pair_commutator_sign A hd hs hp ho
     (C.xRoot i).val (C.yRoot i).val (C.positive_x i) (C.positive_y i) (C.paired i)
 
 def pairSign (i:Fin m) : ℤ := (pair_sign_exists A hd hs hp ho C i).choose
@@ -39,7 +44,7 @@ def pairSign (i:Fin m) : ℤ := (pair_sign_exists A hd hs hp ho C i).choose
 theorem pairSign_unit (i:Fin m) : pairSign A hd hs hp ho C i=1 ∨ pairSign A hd hs hp ho C i= -1 :=
   (pair_sign_exists A hd hs hp ho C i).choose_spec.1
 
-private abbrev UnitsK (K:Type) [CommRing K] :=
+abbrev UnitsK (K:Type) [CommRing K] :=
   (Matrix ((coordinateBase A hd hs hp ho).support⊕Roots A)
     ((coordinateBase A hd hs hp ho).support⊕Roots A) K)ˣ
 

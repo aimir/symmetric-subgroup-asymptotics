@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.C1DegreeNineRankBudgetWithoutCatalogue
 /-! The old positive degree9 ternary row uses the same surviving source
 pattern and its newly proved exact rank budget. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 attribute [-instance] SymmetricSubgroupAsymptotics.originalNormalFintype
 open Filter
@@ -49,14 +50,14 @@ theorem c3HighAligned_degreeNine_unrestricted_local_bound_without_catalogue
   | nine =>
       let U : Subgroup (Equiv.Perm (Fin 9)) := i.representative
       letI : MulAction.IsPretransitive U (Fin 9) := by
-        simpa only [U, C3HighWidthLabel.width] using
+        simpa only [U, C3HighWidthLabel.width] using!
           (Non2TransitiveActionClass.representative_pretransitive i)
       have hU : IsPGroup 3 U := by
         have h := hj.2
         rw [hkind] at h
         simpa only [U, C3PhysicalOwnerKind.property,
           c3HighFirstOwnerAction, c3HighFirstOwnerWidth,
-          C3HighWidthLabel.width] using h
+          C3HighWidthLabel.width] using! h
       obtain ⟨constant, hconstant, hquotient⟩ :=
         degreeNine_rankBudget_quotientEpimorphism_le_binary
           U (by simp) hU
@@ -139,12 +140,12 @@ theorem c3HighAligned_degreeNine_unrestricted_local_bound_without_catalogue
       rw [fusionWidthCanonicalFamily_card]
       have hbn : b + 9 = n := Nat.sub_add_cancel (by
         simpa [c3HighAlignedFirstOwnerWidth, c3HighFirstOwnerWidth,
-          C3HighWidthLabel.width] using hn)
+          C3HighWidthLabel.width] using! hn)
       rw [hbn] at hphysical
       simpa only [U, c3HighAlignedFirstOwnerAction,
         c3HighAlignedFirstOwnerWidth, c3HighAlignedFirstOwnerPredicate,
         c3HighFirstOwnerAction, c3HighFirstOwnerWidth,
-        C3HighWidthLabel.width, b, ordinarySubgroupRatio] using hphysical
+        C3HighWidthLabel.width, b, ordinarySubgroupRatio] using! hphysical
 
 /-- The unrestricted degree-nine estimate packaged in the common aligned
 local-row interface. -/

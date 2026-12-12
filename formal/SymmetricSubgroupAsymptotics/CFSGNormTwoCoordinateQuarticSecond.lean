@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateQuarticColumn
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNegativeLatticeDegree
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalAdjointStrings
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralQuadratic
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixLieDegree
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateQuarticColumn
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNegativeLatticeDegree
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalAdjointStrings
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralQuadratic
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixLieDegree
+
+@[expose] public section
 
 /-! The actual adjacent-root quartic IS the negative second divided-power
 matrix. Degree twice the simple root leaves only one possible entry,
@@ -26,7 +30,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
     [(rootPairing A hs hp).IsReduced] [(rootPairing A hs hp).IsIrreducible]
 local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "s₀" => coordinateIndexEquiv A hd hs hp ho
-private abbrev MatQ := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) ℚ
+abbrev MatQ := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) ℚ
 
 theorem rational_quartic_eq_negative_second (i j : Fin r) (hij : i≠j)
     (hA : A i j= -1) (hA' : A j i= -1) :

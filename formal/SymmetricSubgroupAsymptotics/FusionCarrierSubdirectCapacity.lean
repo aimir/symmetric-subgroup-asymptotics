@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FusionCarrierIncidence
-import SymmetricSubgroupAsymptotics.BinaryMarkedSubdirect
+module
+
+public import SymmetricSubgroupAsymptotics.FusionCarrierIncidence
+public import SymmetricSubgroupAsymptotics.BinaryMarkedSubdirect
+
+@[expose] public section
 
 /-!
 # Joint capacity on the literal carrier pullback core
@@ -12,6 +16,7 @@ subdirect core is not replaced by a direct product or by independent maxima.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -197,7 +202,7 @@ theorem fusionCarrierAcceptedEpi_card_le_exactCoreCells
     (Nat.card (FusionCarrierAcceptedEpi C J Accepted) : ℝ) ≤
       (Nat.card (Subgroup (C.carrier × J)) : ℝ) *
         completeQuotientWeight (R := R) J := by
-  simpa only [Nat.mul_one] using
+  simpa only [Nat.mul_one] using!
     fusionCarrierAcceptedEpi_card_le_of_retainedCells
       C J Accepted (fusionCarrierReversibleCell C J Accepted f) 1
         (fusionCarrierReversibleCell_fibre_le_one C J Accepted f)

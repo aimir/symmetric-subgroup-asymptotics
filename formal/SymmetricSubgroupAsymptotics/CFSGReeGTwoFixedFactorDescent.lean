@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalBigCellUniqueness
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedOrdinaryCells
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalBorel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalBigCellUniqueness
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedOrdinaryCells
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalBorel
+
+@[expose] public section
 
 /-! Actual fixed-factor descent, not surjectivity of fixed points on a
 quotient. Ordinary U*T and B*w0*U factors are unique in the native flag;
 applying the SAME original Ree automorphism therefore fixes each factor.
 The resulting two-cell cover is inside the original fixed group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedFactorDescent
@@ -77,7 +82,7 @@ private theorem ordinary_big_cell_right_positive (m : ℕ)
   have htu : t⁻¹*u*t∈positiveWordGroup (Field m) := by
     have h := ((Subgroup.mem_normalizer_iff.mp
       (torus_le_positive_normalizer (Field m) ((torus (Field m)).inv_mem ht))) u).mp hu
-    simpa only [inv_inv] using h
+    simpa only [inv_inv] using! h
   refine ⟨b*(longestWord (Field m)*t*(longestWord (Field m))⁻¹),
     (borel (Field m)).mul_mem hb (torus_le_borel (Field m) hwt),t⁻¹*u*t,htu,?_⟩
   rw [he]

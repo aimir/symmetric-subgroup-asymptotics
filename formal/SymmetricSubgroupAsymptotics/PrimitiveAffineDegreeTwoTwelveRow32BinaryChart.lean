@@ -194,7 +194,7 @@ theorem binaryKernel_card : Nat.card beta.ker = 16 := by
   decide +kernel
 
 theorem binaryKernel_isPGroup : IsPGroup 2 beta.ker :=
-  IsPGroup.of_card (n := 4) (by simpa using binaryKernel_card)
+  IsPGroup.of_card (n := 4) (by simpa using! binaryKernel_card)
 
 theorem binaryKernel_pow_two (g : beta.ker) : g ^ 2 = 1 := by
   apply binaryKernelEquiv.symm.injective

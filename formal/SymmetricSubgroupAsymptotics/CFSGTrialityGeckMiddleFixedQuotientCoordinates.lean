@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedTensorImage
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleLayerCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedTensorImage
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleLayerCoordinates
+
+@[expose] public section
 
 /-! Coordinates of the literal fixed middle radical. Existence uses actual
 fixed words and surjectivity uses the constructed fixed lifts. The kernel
 is the actual highest root line; no fixed-quotient lifting is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -20,7 +25,7 @@ open CFSGTrialityGeckFixedPositiveRaw CFSGGradedMatrixGroupFirstLayer
 local instance : DecidableEq (CFSGNormTwoRootPairing.Roots (CartanMatrix.D 4)) := Classical.decEq _
 local instance : DecidableEq GeckIndex := inferInstance
 
-private theorem exists_coordinate (q : CFSG.PrimePower) (u : fixedMiddle q) :
+theorem exists_coordinate (q : CFSG.PrimePower) (u : fixedMiddle q) :
     ∃ c : fullEnvelope q, fixedTensorEmbedding q c = firstLayer middleWeight u.val := by
   have hu := ((mem_fixedPositiveRaw_iff q u.val).mp u.property.2).2
   obtain ⟨c, hc, he⟩ := exists_fixed_firstLayer_coordinates q ⟨u.val,u.property.1⟩ hu

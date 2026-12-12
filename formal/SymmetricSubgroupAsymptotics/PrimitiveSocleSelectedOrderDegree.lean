@@ -10,6 +10,7 @@ and order transport are proved with the model type left abstract. Concrete
 consumers discharge the element witness with their independently checked
 literal source theorem, without expanding model arithmetic in this proof. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleSelectedOrderDegree
 open PrimitiveSocleRawStructure
@@ -30,7 +31,7 @@ theorem prime_add_four_le_card (M : Type) [Group M] (e : D.Simple ≃* M)
     intro x y
     apply e.injective
     have h := (isMulCommutative_iff.mp hc) (e x) (e y)
-    simpa only [map_mul] using h
+    simpa only [map_mul] using! h
   let i : Fin D.factorCount := ⟨0,D.factorCount_pos⟩
   let axis : D.Simple →* G := MinimalNormalIsotypicRelativeOrdinaryGenerators.axisHom
     (finiteGroupSocle G) D.socleEquiv i

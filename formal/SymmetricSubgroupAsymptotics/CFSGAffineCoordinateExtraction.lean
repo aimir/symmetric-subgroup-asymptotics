@@ -1,10 +1,15 @@
-import Mathlib.Algebra.Field.Defs
-import Mathlib.Algebra.Group.Pi.Basic
-import Mathlib.GroupTheory.Perm.Basic
+module
+
+public import Mathlib.Algebra.Field.Defs
+public import Mathlib.Algebra.Group.Pi.Basic
+public import Mathlib.GroupTheory.Perm.Basic
+
+@[expose] public section
 
 /-! An actual affine permutation preserving coordinate fibres has literal
 one-variable coordinate permutations. A preserved diagonal identifies them. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -19,12 +24,12 @@ def coordinateEquiv (i : n) : F≃F :=
     constructor
     · intro a b hab
       have hh := (hf (Pi.single i a) (Pi.single i b) i).mp hab
-      simpa only [Pi.single_eq_same] using hh
+      simpa only [Pi.single_eq_same] using! hh
     · intro a
       let v := f.symm (Pi.single i a)
       refine ⟨v i,?_⟩
       have hh := (hf (Pi.single i (v i)) v i).mpr (by simp)
-      simpa only [v,Equiv.apply_symm_apply,Pi.single_eq_same] using hh)
+      simpa only [v,Equiv.apply_symm_apply,Pi.single_eq_same] using! hh)
 
 theorem apply_coordinate (v : n→F) (i : n) : f v i=coordinateEquiv f hf i (v i) := by
   exact ((hf (Pi.single i (v i)) v i).mpr (by simp)).symm

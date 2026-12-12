@@ -7,6 +7,7 @@ The only certificate premise is the proved finite Bool check in each
 natural second-coordinate cohort. Whitelist size, presentation converse,
 and any outer-group conclusion are not assumptions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwelvePackedPrefixCertificate
@@ -129,7 +130,7 @@ theorem acceptedElements_card_le_length (i : Fin 12) (whitelist : List RawTail) 
     (acceptedElements i whitelist).card ≤ whitelist.length := by
   classical
   change (whitelist.map (fun q => decode (code i (realize q)))).toFinset.card ≤ whitelist.length
-  simpa only [List.length_map] using
+  simpa only [List.length_map] using!
     (List.toFinset_card_le (whitelist.map (fun q => decode (code i (realize q)))))
 
 theorem map_second_mem_acceptedElements (i : Fin 12) (failure : Selector) (whitelist : List RawTail)

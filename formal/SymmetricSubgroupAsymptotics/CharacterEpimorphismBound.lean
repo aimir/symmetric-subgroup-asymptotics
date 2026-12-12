@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.IrreducibleCharacterLabels
+module
+
+public import SymmetricSubgroupAsymptotics.IrreducibleCharacterLabels
+
+@[expose] public section
 
 /-! The character-count envelope from an actual faithful tuple of
 irreducible target representations. The full original source J and its
@@ -108,8 +112,7 @@ theorem groupEpimorphism_card_le_faithful_characters
     rw [Nat.card_pi]
     calc
       _≤∏_i:ι,Nat.card (ConjClasses J) :=
-        Finset.prod_le_prod (fun _ _=>Nat.zero_le _)
-          (fun i _=>epimorphismCharacterLabels_card (J := J) (ρ i))
+        Finset.prod_le_prod (fun i _=>epimorphismCharacterLabels_card (J := J) (ρ i))
       _=_ := by simp
   exact h.trans ((Nat.mul_le_mul_right _ hc).trans_eq (Nat.mul_comm _ _))
 

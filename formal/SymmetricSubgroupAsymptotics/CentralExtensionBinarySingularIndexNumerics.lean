@@ -6,6 +6,7 @@ import Lean.Elab.Tactic.Omega
 stabilizer. The possible quotient sizes follow from its actual
 subgroup-cardinality divisibility, not from a subgroup census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 
 namespace SymmetricSubgroupAsymptotics.CentralExtensionBinarySingularIndexNumerics

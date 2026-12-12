@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryDegree16SplitCatalogueOwners
-import SymmetricSubgroupAsymptotics.BinaryCarrierMixtureCompletion
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryDegree16SplitCatalogueOwners
+public import SymmetricSubgroupAsymptotics.BinaryCarrierMixtureCompletion
+
+@[expose] public section
 
 /-!
 # Analytic closure of the degree-sixteen split frontier
@@ -12,6 +16,7 @@ master envelope.  No catalogue identifier is used as a counting premise.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 

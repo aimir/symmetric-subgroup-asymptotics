@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.RepeatedOddMarkerFibreCount
-import SymmetricSubgroupAsymptotics.RepeatedOddMarkerFullCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedOddMarkerFibreCount
+public import SymmetricSubgroupAsymptotics.RepeatedOddMarkerFullCoordinates
+
+@[expose] public section
 
 /-!
 # The complete exact state fibre of an original repeated-marker subgroup
@@ -12,6 +16,7 @@ Physical labelling and the weighted sum over states remain separate.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.RepeatedOddMarkerStateFibre

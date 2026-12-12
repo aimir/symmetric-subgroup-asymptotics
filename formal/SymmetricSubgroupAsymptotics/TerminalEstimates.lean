@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.TerminalGaussian
+module
+
+public import SymmetricSubgroupAsymptotics.TerminalGaussian
+
+@[expose] public section
 
 /-!
 # Uniform and endpoint-sensitive terminal ratios
@@ -8,6 +12,7 @@ assert the still separate incidence bound for actual terminal subgroups.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

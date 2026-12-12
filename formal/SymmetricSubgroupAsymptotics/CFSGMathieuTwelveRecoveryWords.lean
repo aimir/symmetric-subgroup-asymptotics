@@ -7,6 +7,7 @@ These whole12-point kernel proofs supply the mathematical obligation.
 The already certified short x/y table images avoid re-expanding the long
 original y word at every occurrence. No proof resource cap is increased. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwelveRecoveryWords

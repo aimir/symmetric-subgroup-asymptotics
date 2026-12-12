@@ -12,6 +12,7 @@ exception menu this leaves exactly `2, 4, 8, 16` blocks.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
@@ -47,9 +48,9 @@ noncomputable def degreeFourZeroCoreSource_of_oddPrime
   have hq3 : 3 ≤ q := by
     have := hq.two_le
     omega
-  have h := href.primeTo q 1 hq hq2 (by norm_num) (by simpa using hdiv)
+  have h := href.primeTo q 1 hq hq2 (by norm_num) (by simpa using! hdiv)
   calc
-    H ≤ (2 : ℝ) * blocks block / q := by simpa using h
+    H ≤ (2 : ℝ) * blocks block / q := by simpa using! h
     _ ≤ (2 : ℝ) * blocks block / 3 :=
       div_le_div_of_nonneg_left (by positivity) (by norm_num)
         (by exact_mod_cast hq3)
@@ -79,7 +80,7 @@ noncomputable def degreeFourZeroCoreSource_of_binaryPower
     nlinarith
   calc
     H ≤ (2 : ℝ) * blocks block * e.choose (e / 2) / (2 : ℝ) ^ e := by
-      simpa only [Nat.reduceSubDiff, Nat.mul_one] using h
+      simpa only [Nat.reduceSubDiff, Nat.mul_one] using! h
     _ = ((2 : ℝ) * blocks block) *
         ((e.choose (e / 2) : ℝ) / (2 : ℝ) ^ e) := by ring
     _ ≤ ((2 : ℝ) * blocks block) * (5 / 16 : ℝ) :=

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryFixedRadicalEmbedding
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSignedRootCollecting
-import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveRootUnits
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryFixedRadicalEmbedding
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSignedRootCollecting
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveRootUnits
+
+@[expose] public section
 
 /-! The literal long folded Levi parameter raises the two orthogonal
 central X factors into their complementary Y factors. This is an actual
 root-word commutator, with integral signs removed only in characteristic
 two. It is the bounded generator step before a centre7 action formula. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -44,10 +49,10 @@ private theorem sign_cast_one {K : Type} [CommRing K] [CharP K 2]
     (e : ℤ) (he : e=1 ∨ e= -1) : (e : K)=1 := by
   rcases he with rfl | rfl <;> simp only [Int.cast_one,Int.cast_neg,CharTwo.neg_eq]
 
-private abbrev firstParameter (K : Type) [CommRing K] (i : Fin 10) (t : K) :
+abbrev firstParameter (K : Type) [CommRing K] (i : Fin 10) (t : K) :
     (Matrix Index Index K)ˣ :=
   xHom A hd hs hp ho configuration K i (Multiplicative.ofAdd t)
-private abbrev secondParameter (K : Type) [CommRing K] (i : Fin 10) (t : K) :
+abbrev secondParameter (K : Type) [CommRing K] (i : Fin 10) (t : K) :
     (Matrix Index Index K)ˣ :=
   yNegative A hd hs hp ho configuration K i (Multiplicative.ofAdd t)
 

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootProductDisplacements
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootPairOperator
-import SymmetricSubgroupAsymptotics.CFSGAlternatingPairOrthogonality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootProductDisplacements
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootPairOperator
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingPairOrthogonality
+
+@[expose] public section
 
 /-! An intrinsic commuting/long-root-product test implies orthogonality
 of the SAME original natural long-root planes. This is one incidence
 constraint; it does not claim the full polar adjacency converse or
 reconstruct points. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.CentralExtensionScalarPairingIndex
 an explicit group equivalence. No new pairing or group recognition is
 postulated. This is useful for a subgroupOf copy of a normal radical. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CentralExtensionScalarPairingTransport
@@ -38,7 +39,7 @@ def transport (D : Data (F := F) (V := V) (N := N)) (e : R ≃* N) :
     change e (x*y*x⁻¹*y⁻¹) = e (e.symm (D.central (Multiplicative.ofAdd
       (D.pairing (D.projection (e x)).toAdd (D.projection (e y)).toAdd))))
     rw [e.apply_symm_apply]
-    simpa only [map_mul,map_inv] using D.commutator (e x) (e y)
+    simpa only [map_mul,map_inv] using! D.commutator (e x) (e y)
 
 theorem projection_apply (D : Data (F := F) (V := V) (N := N)) (e : R ≃* N) (u : R) :
     (transport D e).projection u = D.projection (e u) := rfl

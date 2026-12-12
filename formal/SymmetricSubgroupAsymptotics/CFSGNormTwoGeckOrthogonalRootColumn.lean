@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterTripleColumns
-import SymmetricSubgroupAsymptotics.CFSGNormTwoRootNeighbors
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterTripleColumns
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoRootNeighbors
+
+@[expose] public section
 
 /-! An actual quadratic simple-root unit fixes every root column
 orthogonal to its simple root. The norm-two sum criterion excludes a
 step; this is an integral root argument, not a root enumeration or a
 large-field polynomial separation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

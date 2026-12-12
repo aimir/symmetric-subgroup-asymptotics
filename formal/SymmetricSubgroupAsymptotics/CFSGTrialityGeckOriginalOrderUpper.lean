@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.FiniteFourFactorCoverCardinality
 finite U-D-W-U cover. The diagonal factor is bounded by its faithful
 scalar actions; no equality with a generated torus is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalOrderUpper

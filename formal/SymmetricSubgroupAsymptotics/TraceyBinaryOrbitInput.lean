@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.PermutationOrbitHeadSection
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationOrbitHeadSection
+
+@[expose] public section
 
 /-!
 # Visible binary transitive-module input
@@ -10,6 +14,7 @@ their small-degree arithmetic, is a separate formal obligation.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

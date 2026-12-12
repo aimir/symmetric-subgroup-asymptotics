@@ -7,6 +7,9 @@ import Mathlib.Data.Fintype.Pi
 quadratic supports related by an abstract variable permutation. The
 permutation acts solely on the finite antichain labels. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option maxRecDepth 10000
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryFourQuadraticAdjacentConsumer
@@ -34,8 +37,8 @@ private theorem adjacent_support_relabel : ∀ m n : Fin 16,
   let p := Equiv.ofBijective f
     (Function.Injective.bijective_of_finite (show Function.Injective f from hf))
   refine ⟨p, ?_, ?_⟩
-  · simpa only [Finset.map_eq_image] using hfm
-  · simpa only [Finset.map_eq_image] using hfn
+  · simpa only [Finset.map_eq_image] using! hfm
+  · simpa only [Finset.map_eq_image] using! hfn
 
 theorem raises_relabel_iff (p : Equiv.Perm (Fin 4)) (m n : Fin 16)
     (hm : (support m).map p.toEmbedding = support 3)
@@ -78,7 +81,7 @@ theorem antichain_card_le_seven (p : Equiv.Perm (Fin 4)) (m n : Fin 16)
     exact hs hx hy (fun he => hne (congrArg e he))
       ((raises_relabel_iff p m n hm hn x y).mp hab)
   have hb := BinaryFourQuadraticAdjacentWidth.antichain_card_le_seven _ ht
-  simpa only [Finset.card_map] using hb
+  simpa only [Finset.card_map] using! hb
 
 theorem antichain_card_le_seven_of_adjacent (m n : Fin 16)
     (hm : (support m).card = 2) (hn : (support n).card = 2)

@@ -12,6 +12,7 @@ the literal ternary incidence calculation or the terminal residual plumbing.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -57,17 +58,17 @@ noncomputable def degreeThreeIdentitySignedQuotientSource
   let T := translationLayerEnvelopeOver block P H Q
   have hpd := degreeThree_translation_prime_dim block P hr
   have hp : P.p = 3 := by
-    simpa only [localTranslationChart] using hpd.1
+    simpa only [localTranslationChart] using! hpd.1
   have hs2 : 2 ≤ Nat.card block.Points := block.degrees_ge_two.2
   have hw : w = 3 * Nat.card block.Points := by
-    simpa only [hr] using width_eq block
+    simpa only [hr] using! width_eq block
   have hcoeff0 := translationLayerJointCapacity_coefficient_le block P
     hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm
   have hcoeff : H.coefficient ≤ (3 : ℝ) ^
       traceyAffineCoefficientExponent 1 (Nat.card block.Points)
         (traceyInducedGeneratorCeiling 1 (Nat.card block.Points))
         (traceyPermutationGeneratorCeiling w) w 3 := by
-    simpa only [H, hpd.1, hpd.2, hp, Fintype.card_eq_nat_card] using hcoeff0
+    simpa only [H, hpd.1, hpd.2, hp, Fintype.card_eq_nat_card] using! hcoeff0
   have hD := degreeThreeTranslationCoefficient_bound
     (Nat.card block.Points) w hs2 hw H.coefficient hcoeff
   have hM : RelativeCompleteSourceEnvelope.PreE7Margin T := by
@@ -85,19 +86,19 @@ noncomputable def degreeThreeIdentitySignedQuotientSource
         (mul_nonneg (div_nonneg hlog (by positivity)) H.capacity_nonneg)
         le_rfl
     · simpa only [T, translationLayerEnvelopeOver_v, Q,
-        RelativeCompleteSourceEnvelope.identity] using hv
+        RelativeCompleteSourceEnvelope.identity] using! hv
     · have hep : (elementaryChart block P).p = 3 := by
-        simpa only [elementaryChart] using hp
+        simpa only [elementaryChart] using! hp
       simpa only [T, translationLayerEnvelopeOver_v,
         translationLayerEnvelopeOver_eta, Q,
-        RelativeCompleteSourceEnvelope.identity, H, hep, add_zero] using
+        RelativeCompleteSourceEnvelope.identity, H, hep, add_zero] using!
         hmargin
     · intro b
       simpa only [T, translationLayerEnvelopeOver_coefficient, Q,
-        RelativeCompleteSourceEnvelope.identity, mul_one] using hD b
+        RelativeCompleteSourceEnvelope.identity, mul_one] using! hD b
   let D : DegreeThreeSignedQuotientSourceData block P H :=
     { quotientEnvelope := Q
-      ambientMargin := by simpa only [T] using hM }
+      ambientMargin := by simpa only [T] using! hM }
   exact DegreeThreeSignedQuotientSourceData.source block P D
 
 /-- At three blocks a faithful signed-quotient comparator of degree at most
@@ -128,11 +129,11 @@ noncomputable def degreeThreeThreeBlocksIdentitySource
   have heta : Real.logb 2 3 / 3 * H.capacity ≤
       fixedTargetCompositionGamma := by
     unfold fixedTargetCompositionGamma
-    simpa only [mul_one] using
+    simpa only [mul_one] using!
       mul_le_mul_of_nonneg_left hcap hrate0
   have hgamma := fixedTargetCompositionGamma_lt_seventeen_thirtyTwo.le
   have hw9 : w = 9 := by
-    simpa only [hr, hs] using width_eq block
+    simpa only [hr, hs] using! width_eq block
   have hwR : (w : ℝ) = 9 := by exact_mod_cast hw9
   have heven : evenWidth w = 8 := by
     rw [hw9]

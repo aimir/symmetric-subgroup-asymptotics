@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticIntegralRepresentation
-import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixBaseChange
-import SymmetricSubgroupAsymptotics.CFSGSerreDiagramLattice
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticIntegralRepresentation
+public import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixBaseChange
+public import SymmetricSubgroupAsymptotics.CFSGSerreDiagramLattice
+
+@[expose] public section
 
 /-! The genuine integral symplectic representation is base-changed on the
 same source tensor product. Actual simple generator tensors map to the

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDMaximalSingularDimension
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDMaximalSingularDimension
+
+@[expose] public section
 
 /-! Coordinate recognition of the literal positive maximal singular
 space inside the actual defining-fixed carrier. Vanishing of all negative
 coordinates also kills the positive anisotropic coordinate by fixedness;
 the proved Witt ceiling gives the exact equality without a form replacement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDPositiveSpaceCoordinates

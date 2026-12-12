@@ -9,6 +9,9 @@ intersection/image filtration. Its actual top image has index two, its
 actual intersection has head four, and mixed commutators land in that
 same intersection's whole-ambient radical. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical commutatorElement

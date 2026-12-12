@@ -6,6 +6,7 @@ root vectors separately, never a possibly-zero raising bracket. -/
 set_option autoImplicit false
 noncomputable section
 open scoped BigOperators
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDPositiveComparison
 open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDOriginalRootCandidates
 open CFSGOrthogonalDUniformRationalFamily CFSGOrthogonalDUniformRootGrading

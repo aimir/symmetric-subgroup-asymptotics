@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryLeviConjugationGraph
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryLeviConjugationGraph
+
+@[expose] public section
 
 /-! The graph's actual normal radical is the original displayed
 Heisenberg4 × central6 group. Its central-coordinate embedding is
 faithful and equivariant for the SAME graph action. No split extension
 or full native image is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourBinaryGraphCentralLayers

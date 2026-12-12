@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6SimpleGeneratedParameters
-import SymmetricSubgroupAsymptotics.CFSGFourRootPathPermutation
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalWeyl
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6SimpleGeneratedParameters
+public import SymmetricSubgroupAsymptotics.CFSGFourRootPathPermutation
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalWeyl
+
+@[expose] public section
 
 /-! Nonadjacent nodes of the literal four-node F4 path have commuting
 positive root charts, with independent field parameters. The statement
 is first proved on actual E6 words and then mapped into ORIGINAL F4. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -75,6 +80,6 @@ theorem original_nonadjacent_commute (K : Type) [Field K] [Finite K]
       (simpleInGenerated K false j b).val * (simpleInGenerated K false i a).val
     rw [simpleInGenerated_val, simpleInGenerated_val]
     exact (raw_nonadjacent_commute K i j h a b).eq
-  simpa only [simpleInGenerated_original] using hJ.map (generatedToOriginal K)
+  simpa only [simpleInGenerated_original] using! hJ.map (generatedToOriginal K)
 
 end SymmetricSubgroupAsymptotics.CFSGFFourE6NonAdjacentRoots

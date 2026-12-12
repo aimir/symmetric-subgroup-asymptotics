@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.CFSGNormalizerTranspositionCapture
 the intrinsic matching of any contained symmetric Sylow two-subgroup.
 Both partner transport and the unmatched case use actual captured swaps. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -39,7 +42,7 @@ theorem preserves_partner (N : Subgroup (Perm X))
       intro h
       have hh := hasPartner_image N hsize Q hQN g⁻¹ (N.inv_mem hg) h
       change HasPartner Q (g.symm (g x)) at hh
-      exact hx (by simpa only [g.symm_apply_apply] using hh)
+      exact hx (by simpa only [g.symm_apply_apply] using! hh)
     rw [partner_of_not Q hx, partner_of_not Q hgx]
 
 theorem le_matching_centralizer (N : Subgroup (Perm X))

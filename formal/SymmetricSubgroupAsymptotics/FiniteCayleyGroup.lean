@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FiniteCayleyReflection
-import Mathlib.Tactic.DeriveFintype
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteCayleyReflection
+public import Mathlib.Tactic.DeriveFintype
+
+@[expose] public section
 
 /-!
 # Executable finite row groups from reflected Cayley certificates

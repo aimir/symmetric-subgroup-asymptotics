@@ -188,7 +188,7 @@ private theorem block_section (p : Equiv.Perm (Fin 3)) (v : Corner) :
       _ = scalarSection p (v.1 j) (v.2 0 j) (v.2 1 j) := by
         rw [scalarSection_eq]
         exact congrArg scalarSplit (funext (fun k => inverse_column v (p⁻¹ k) j))
-      _ = _ := by simpa only [active_column] using scalar_section p (v.1 j) (v.2 0 j) (v.2 1 j)
+      _ = _ := by simpa only [active_column] using! scalar_section p (v.1 j) (v.2 0 j) (v.2 1 j)
   apply Prod.ext
   · funext j
     exact congrArg Prod.fst (hc j)

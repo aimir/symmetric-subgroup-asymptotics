@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexShears
-import SymmetricSubgroupAsymptotics.CFSGMatrixFlagSubgroups
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexShears
+public import SymmetricSubgroupAsymptotics.CFSGMatrixFlagSubgroups
+public import Mathlib.Logic.Equiv.Fin.Basic
+
+@[expose] public section
 
 /-! The actual defining-characteristic flag-unipotent subgroup of the
 SAME elementary D group. It is proved a p-group; Sylow maximality and
 its intrinsic centre are separate subsequent obligations, not premises
 or properties inferred from the name. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexUnipotent

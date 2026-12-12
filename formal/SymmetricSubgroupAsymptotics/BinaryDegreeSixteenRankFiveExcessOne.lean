@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.RDTNormalFSixteenExcessOneRank
 /-! The proved proper-normal saving identifies excess one directly from
 the ordinary rank of the actual sixteen-point source. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 open MarkedC4 MarkedC4.RDTExcessStructure

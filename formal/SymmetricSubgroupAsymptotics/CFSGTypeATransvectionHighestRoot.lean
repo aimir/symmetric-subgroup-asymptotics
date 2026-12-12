@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeALinearConjugation
-import SymmetricSubgroupAsymptotics.CFSGTypeATransvectionBasis
-import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryMatrices
-import Mathlib.Data.Matrix.Basis
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeALinearConjugation
+public import SymmetricSubgroupAsymptotics.CFSGTypeATransvectionBasis
+public import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryMatrices
+public import Mathlib.Data.Matrix.Basis
+
+@[expose] public section
 
 /-! Every nonidentity original SL transvection is carried to the literal
 highest-root matrix by a proved linear-conjugation automorphism. This is
 an unrestricted original change of basis, not an unproved inner-conjugacy
 claim or abstract classical-group identification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeATransvectionHighestRoot

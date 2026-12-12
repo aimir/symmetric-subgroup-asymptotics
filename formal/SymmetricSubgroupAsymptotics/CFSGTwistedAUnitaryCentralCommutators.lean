@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergCommutator
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2RadicalFirstLayer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHeisenbergCommutator
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2RadicalFirstLayer
+
+@[expose] public section
 
 /-! Every element of the ACTUAL radical centre is one commutator.
 Consequently a first-layer-trivial endomorphism fixes the whole centre.
 This works in every characteristic, including the small field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement

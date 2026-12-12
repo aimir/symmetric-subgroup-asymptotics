@@ -9,6 +9,7 @@ the ambient degree many classes. The checked Frobenius difference/count
 and actual subgroup projection dichotomy discharge all hypotheses. This
 includes degrees five and seven without group catalogue rows. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.PrimeDegreeAffineAllSubgroupsClassBound

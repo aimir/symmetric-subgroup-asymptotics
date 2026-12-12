@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.IrreducibleLinearNormalPSubgroup
-import SymmetricSubgroupAsymptotics.PrimitiveAffineBottomFibre
+module
+
+public import SymmetricSubgroupAsymptotics.IrreducibleLinearNormalPSubgroup
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineBottomFibre
+
+@[expose] public section
 
 /-! The actual point complement of a primitive affine profile has no
 nontrivial normal subgroup of defining-prime order. Its faithful
@@ -7,6 +11,7 @@ irreducible representation is the already constructed conjugation
 action on the SAME elementary translation chart. No simple-factor
 classification or generator budget is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineProfile
 

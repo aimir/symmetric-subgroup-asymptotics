@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentWeyl
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentWeyl
+
+@[expose] public section
 
 /-! Literal inverse-Weyl and opposite upper-array matrices. These retain
 all parameters in the actual natural elementary group. -/

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierWordBound
-import SymmetricSubgroupAsymptotics.BinaryCarrierHistoryCons
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWordBound
+public import SymmetricSubgroupAsymptotics.BinaryCarrierHistoryCons
+
+@[expose] public section
 
 /-! Exact expansion of the proved carrier-word bound into finite histories
 of literal normal axes. Weights remain explicitly factored over the original
@@ -7,6 +11,7 @@ factors. The numerical rows are the actual group capacities and quotient
 slopes; no row coverage, domination certificate or terminal attachment is
 asserted by this module. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -39,8 +44,8 @@ theorem sum_history_cons (A : Factor) (w : List Factor)
     (∑ h : History (A :: w), f h) =
       ∑ N : NormalAxis A.Carrier, ∑ h : History w, f (N,h) := by
   have he := Fintype.sum_prod_type (fun h : NormalAxis A.Carrier × History w => f h)
-  convert (config := { transparency := .reducible }) he
-  exact eq_of_heq ‹_›
+  convert (config := { transparency := .reducible }) he <;>
+    first | rfl | exact eq_of_heq ‹_›
 
 def historyWeight : (w : List Factor) → AxisWeights w → History w → ℝ
   | [], _, _ => 1

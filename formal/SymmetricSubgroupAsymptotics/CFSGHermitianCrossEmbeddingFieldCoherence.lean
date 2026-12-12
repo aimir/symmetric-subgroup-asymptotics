@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGSesquilinearKernelRigidity
-import SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
-import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalExchange
-import Mathlib.LinearAlgebra.Pi
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSesquilinearKernelRigidity
+public import SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
+public import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalExchange
+public import Mathlib.LinearAlgebra.Pi
+
+@[expose] public section
 
 /-! Cross-pairing field coherence for two semilinear EMBEDDINGS into
 the ambient Hermitian space. No target-space surjectivity or target
 duality is required: only the original nondegenerate cross-duality and
 the SAME actual zero-pairing tests are used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

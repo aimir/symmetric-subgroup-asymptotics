@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveSylow
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootGeneratedPGroup
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedRangePreimage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveSylow
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootGeneratedPGroup
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedRangePreimage
+
+@[expose] public section
 
 /-! A named positive Sylow in J(K,sigma), for an arbitrary finite field
 and field automorphism. It is the actual intersection with the checked
 ambient fixed Sylow, and its carrier is exactly the literal rootPart.
 No source action or representation is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

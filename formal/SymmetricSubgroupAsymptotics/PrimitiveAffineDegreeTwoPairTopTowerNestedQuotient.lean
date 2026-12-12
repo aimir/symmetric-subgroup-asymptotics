@@ -168,7 +168,7 @@ theorem innerSectionImage_toSubmodule_eq_innerOmega
               R.frame.top.range ⧸ R.outerTopNormal N.1) =
         QuotientGroup.mk' (R.outerTopNormal N.1) (k : R.frame.top.range) := by
       simpa only [E, innerSectionModuleChart, innerSectionModule,
-        innerQuotientMap] using he
+        innerQuotientMap] using! he
     exact (congrArg (fun q : R.frame.top.range ⧸ R.outerTopNormal N.1 ↦
       q ∈ R.rawKernelOmegaTopImage N) he').mpr hk
   · intro hv
@@ -203,7 +203,7 @@ theorem innerSectionImage_toSubmodule_eq_innerOmega
       have he := R.secondFrame.literalSectionModuleChart_equiv_mk
         R.topEquiv (R.outerTopNormal N.1) k
       simpa only [E, innerSectionModuleChart, innerSectionModule,
-        innerQuotientMap] using he
+        innerQuotientMap] using! he
     have hkFixed : (k : R.frame.top.range) ∈
         R.rawKernelOmegaIntermediatePreimage N := by
       change QuotientGroup.mk' (R.outerTopNormal N.1)

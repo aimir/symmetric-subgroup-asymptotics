@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.QuadraticRankOrderCubeNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.QuadraticRankOrderCubeNumerics
+
+@[expose] public section
 
 /-! A common field/rank tail for the proved isometry order bound.
 Only small scalar seeds are evaluated; no action or group census occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.UnitaryIsometryOrderCubeNumerics
 open QuadraticRankOrderCubeNumerics
 

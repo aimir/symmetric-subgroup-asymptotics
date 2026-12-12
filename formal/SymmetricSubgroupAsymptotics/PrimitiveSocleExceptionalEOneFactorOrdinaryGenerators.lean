@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleModelRootStarOrdinaryTail
-import SymmetricSubgroupAsymptotics.CFSGNormTwoPrimePowerOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.CFSGExceptionalLongChainStarIndex
-import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergIndex
-import SymmetricSubgroupAsymptotics.CFSGExceptionalOuterBudget
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleModelRootStarOrdinaryTail
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoPrimePowerOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalLongChainStarIndex
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergIndex
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalOuterBudget
+
+@[expose] public section
 
 /-! All degrees of the same original E6/E7/E8 models in the one-factor
 ordinary bound. Their actual simple-root generators, long-chain stars,
@@ -10,6 +14,7 @@ and outer budgets are proved model facts. Their prime-field Heisenberg
 subgroups force every proper index above 2048, so the tail threshold is
 internal and no current-degree induction is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleExceptionalEOneFactorOrdinaryGenerators
 open PrimitiveSocleRawStructure CFSGExceptionalCartanPositiveDefinite

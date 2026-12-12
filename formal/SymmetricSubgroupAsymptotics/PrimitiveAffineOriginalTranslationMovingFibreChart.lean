@@ -50,7 +50,7 @@ theorem originalTranslationMovingFibreChart
     change (raw (t (t v))).1 = (raw v).1
     rw [hraw,hraw]
     have hz := congrArg Subtype.val (degreeFour_translation_pow_two block P hr z)
-    simpa only [pow_two,mul_smul,one_smul] using congrArg
+    simpa only [pow_two,mul_smul,one_smul] using! congrArg
       (fun g : preE7NonPairAction w U => g • (raw v).1) hz
   have hfree : ∀ v : Local, t v ≠ v := by
     intro v h

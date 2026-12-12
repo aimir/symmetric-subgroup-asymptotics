@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedMatrixData
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOuterEntryReduction
-import SymmetricSubgroupAsymptotics.MatrixBinaryAffineFactor
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedMatrixData
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOuterEntryReduction
+public import SymmetricSubgroupAsymptotics.MatrixBinaryAffineFactor
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! ONE universal selected entry through12 actual constant affine factors.
 The proof uses symbolic F2 variables, not4096 parameter evaluations.
 Original fixed-group parameter/action transport is a separate adapter. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryFirstGlobalEntry
 open CFSGReeFFourBinaryOrderedMatrixData MatrixBinaryAffineFactor
@@ -411,7 +416,7 @@ private def state12 (b : Fin 12 → ZMod 2) : Fin 26 → ZMod 2 :=
     (b 0)*(b 3)+(b 0)*(b 4)+(b 2)*(b 4)+(b 1)*(b 5)+(b 0)*(b 2)*(b 5)+(b 0)*(b 6)+(b 1)*(b 6)+(b 0)*(b 1)*(b 6)+(b 2)*(b 6)+(b 0)*(b 2)*(b 3)*(b 6)+(b 0)*(b 7)+(b 1)*(b 7)+(b 0)*(b 1)*(b 7)+(b 1)*(b 2)*(b 8)+(b 0)*(b 3)*(b 8)+(b 1)*(b 3)*(b 8)+(b 0)*(b 1)*(b 3)*(b 8),
     (b 3)*(b 5)+(b 4)*(b 6)+(b 0)*(b 5)*(b 6)+(b 2)*(b 7)+(b 0)*(b 3)*(b 7)+(b 0)*(b 2)*(b 8)+(b 0)*(b 3)*(b 8)+(b 2)*(b 3)*(b 8)+(b 1)*(b 6)*(b 8)+(b 2)*(b 9)+(b 1)*(b 2)*(b 9)+(b 3)*(b 9)+(b 0)*(b 3)*(b 9)+(b 1)*(b 3)*(b 9)+(b 0)*(b 1)*(b 3)*(b 9)+(b 0)*(b 2)*(b 3)*(b 9)+(b 4)*(b 9)+(b 3)*(b 4)*(b 9)+(b 0)*(b 3)*(b 5)*(b 9)+(b 0)*(b 6)*(b 9)+(b 0)*(b 1)*(b 6)*(b 9)+(b 0)*(b 3)*(b 6)*(b 9)+(b 2)*(b 3)*(b 6)*(b 9)+(b 1)*(b 7)*(b 9)+(b 0)*(b 8)*(b 9)+(b 1)*(b 8)*(b 9)+(b 0)*(b 1)*(b 8)*(b 9)+(b 2)*(b 10)+(b 1)*(b 2)*(b 10)+(b 0)*(b 3)*(b 10)+(b 1)*(b 3)*(b 10)+(b 0)*(b 1)*(b 3)*(b 10)+(b 0)*(b 2)*(b 3)*(b 10)+(b 0)*(b 6)*(b 10)+(b 1)*(b 6)*(b 10)+(b 0)*(b 1)*(b 6)*(b 10)+(b 1)*(b 2)*(b 9)*(b 10)+(b 0)*(b 3)*(b 9)*(b 10)+(b 1)*(b 3)*(b 9)*(b 10)+(b 0)*(b 1)*(b 3)*(b 9)*(b 10)+(b 0)*(b 3)*(b 11)+(b 0)*(b 4)*(b 11)+(b 2)*(b 4)*(b 11)+(b 1)*(b 5)*(b 11)+(b 0)*(b 2)*(b 5)*(b 11)+(b 0)*(b 6)*(b 11)+(b 1)*(b 6)*(b 11)+(b 0)*(b 1)*(b 6)*(b 11)+(b 2)*(b 6)*(b 11)+(b 0)*(b 2)*(b 3)*(b 6)*(b 11)+(b 0)*(b 7)*(b 11)+(b 1)*(b 7)*(b 11)+(b 0)*(b 1)*(b 7)*(b 11)+(b 1)*(b 2)*(b 8)*(b 11)+(b 0)*(b 3)*(b 8)*(b 11)+(b 1)*(b 3)*(b 8)*(b 11)+(b 0)*(b 1)*(b 3)*(b 8)*(b 11) ]
 
-private def chart0 (_b : Fin 12 → ZMod 2) : Mat := 1
+def chart0 (_b : Fin 12 → ZMod 2) : Mat := 1
 private theorem column0 (b : Fin 12 → ZMod 2) : (chart0 b).mulVec (Pi.single 7 1)=state0 b := by
   rw [chart0,Matrix.one_mulVec]
   funext j
@@ -427,7 +432,7 @@ private theorem stage0 (b : Fin 12 → ZMod 2) :
     StageRelation (bitMatrix 0) (b 0) (state0 b) (state1 b) :=
   stage_from_rows (bitMatrix 0) bitRows0 bit_entry0
     (b 0) (state0 b) (state1 b) (scalar_stage0 b)
-private def chart1 (b : Fin 12 → ZMod 2) : Mat :=
+def chart1 (b : Fin 12 → ZMod 2) : Mat :=
   affineFactor (b 0) (bitMatrix 0)*chart0 b
 private theorem column1 (b : Fin 12 → ZMod 2) :
     (chart1 b).mulVec (Pi.single 7 1)=state1 b := by
@@ -444,7 +449,7 @@ private theorem stage1 (b : Fin 12 → ZMod 2) :
     StageRelation (bitMatrix 1) (b 1) (state1 b) (state2 b) :=
   stage_from_rows (bitMatrix 1) bitRows1 bit_entry1
     (b 1) (state1 b) (state2 b) (scalar_stage1 b)
-private def chart2 (b : Fin 12 → ZMod 2) : Mat :=
+def chart2 (b : Fin 12 → ZMod 2) : Mat :=
   affineFactor (b 1) (bitMatrix 1)*chart1 b
 private theorem column2 (b : Fin 12 → ZMod 2) :
     (chart2 b).mulVec (Pi.single 7 1)=state2 b := by
@@ -461,7 +466,7 @@ private theorem stage2 (b : Fin 12 → ZMod 2) :
     StageRelation (bitMatrix 2) (b 2) (state2 b) (state3 b) :=
   stage_from_rows (bitMatrix 2) bitRows2 bit_entry2
     (b 2) (state2 b) (state3 b) (scalar_stage2 b)
-private def chart3 (b : Fin 12 → ZMod 2) : Mat :=
+def chart3 (b : Fin 12 → ZMod 2) : Mat :=
   affineFactor (b 2) (bitMatrix 2)*chart2 b
 private theorem column3 (b : Fin 12 → ZMod 2) :
     (chart3 b).mulVec (Pi.single 7 1)=state3 b := by
@@ -478,7 +483,7 @@ private theorem stage3 (b : Fin 12 → ZMod 2) :
     StageRelation (bitMatrix 3) (b 3) (state3 b) (state4 b) :=
   stage_from_rows (bitMatrix 3) bitRows3 bit_entry3
     (b 3) (state3 b) (state4 b) (scalar_stage3 b)
-private def chart4 (b : Fin 12 → ZMod 2) : Mat :=
+def chart4 (b : Fin 12 → ZMod 2) : Mat :=
   affineFactor (b 3) (bitMatrix 3)*chart3 b
 private theorem column4 (b : Fin 12 → ZMod 2) :
     (chart4 b).mulVec (Pi.single 7 1)=state4 b := by
@@ -495,7 +500,7 @@ private theorem stage4 (b : Fin 12 → ZMod 2) :
     StageRelation (bitMatrix 4) (b 4) (state4 b) (state5 b) :=
   stage_from_rows (bitMatrix 4) bitRows4 bit_entry4
     (b 4) (state4 b) (state5 b) (scalar_stage4 b)
-private def chart5 (b : Fin 12 → ZMod 2) : Mat :=
+def chart5 (b : Fin 12 → ZMod 2) : Mat :=
   affineFactor (b 4) (bitMatrix 4)*chart4 b
 private theorem column5 (b : Fin 12 → ZMod 2) :
     (chart5 b).mulVec (Pi.single 7 1)=state5 b := by
@@ -512,7 +517,7 @@ private theorem stage5 (b : Fin 12 → ZMod 2) :
     StageRelation (bitMatrix 5) (b 5) (state5 b) (state6 b) :=
   stage_from_rows (bitMatrix 5) bitRows5 bit_entry5
     (b 5) (state5 b) (state6 b) (scalar_stage5 b)
-private def chart6 (b : Fin 12 → ZMod 2) : Mat :=
+def chart6 (b : Fin 12 → ZMod 2) : Mat :=
   affineFactor (b 5) (bitMatrix 5)*chart5 b
 private theorem column6 (b : Fin 12 → ZMod 2) :
     (chart6 b).mulVec (Pi.single 7 1)=state6 b := by
@@ -529,7 +534,7 @@ private theorem stage6 (b : Fin 12 → ZMod 2) :
     StageRelation (bitMatrix 6) (b 6) (state6 b) (state7 b) :=
   stage_from_rows (bitMatrix 6) bitRows6 bit_entry6
     (b 6) (state6 b) (state7 b) (scalar_stage6 b)
-private def chart7 (b : Fin 12 → ZMod 2) : Mat :=
+def chart7 (b : Fin 12 → ZMod 2) : Mat :=
   affineFactor (b 6) (bitMatrix 6)*chart6 b
 private theorem column7 (b : Fin 12 → ZMod 2) :
     (chart7 b).mulVec (Pi.single 7 1)=state7 b := by
@@ -546,7 +551,7 @@ private theorem stage7 (b : Fin 12 → ZMod 2) :
     StageRelation (bitMatrix 7) (b 7) (state7 b) (state8 b) :=
   stage_from_rows (bitMatrix 7) bitRows7 bit_entry7
     (b 7) (state7 b) (state8 b) (scalar_stage7 b)
-private def chart8 (b : Fin 12 → ZMod 2) : Mat :=
+def chart8 (b : Fin 12 → ZMod 2) : Mat :=
   affineFactor (b 7) (bitMatrix 7)*chart7 b
 private theorem column8 (b : Fin 12 → ZMod 2) :
     (chart8 b).mulVec (Pi.single 7 1)=state8 b := by
@@ -563,7 +568,7 @@ private theorem stage8 (b : Fin 12 → ZMod 2) :
     StageRelation (bitMatrix 8) (b 8) (state8 b) (state9 b) :=
   stage_from_rows (bitMatrix 8) bitRows8 bit_entry8
     (b 8) (state8 b) (state9 b) (scalar_stage8 b)
-private def chart9 (b : Fin 12 → ZMod 2) : Mat :=
+def chart9 (b : Fin 12 → ZMod 2) : Mat :=
   affineFactor (b 8) (bitMatrix 8)*chart8 b
 private theorem column9 (b : Fin 12 → ZMod 2) :
     (chart9 b).mulVec (Pi.single 7 1)=state9 b := by
@@ -580,7 +585,7 @@ private theorem stage9 (b : Fin 12 → ZMod 2) :
     StageRelation (bitMatrix 9) (b 9) (state9 b) (state10 b) :=
   stage_from_rows (bitMatrix 9) bitRows9 bit_entry9
     (b 9) (state9 b) (state10 b) (scalar_stage9 b)
-private def chart10 (b : Fin 12 → ZMod 2) : Mat :=
+def chart10 (b : Fin 12 → ZMod 2) : Mat :=
   affineFactor (b 9) (bitMatrix 9)*chart9 b
 private theorem column10 (b : Fin 12 → ZMod 2) :
     (chart10 b).mulVec (Pi.single 7 1)=state10 b := by
@@ -597,7 +602,7 @@ private theorem stage10 (b : Fin 12 → ZMod 2) :
     StageRelation (bitMatrix 10) (b 10) (state10 b) (state11 b) :=
   stage_from_rows (bitMatrix 10) bitRows10 bit_entry10
     (b 10) (state10 b) (state11 b) (scalar_stage10 b)
-private def chart11 (b : Fin 12 → ZMod 2) : Mat :=
+def chart11 (b : Fin 12 → ZMod 2) : Mat :=
   affineFactor (b 10) (bitMatrix 10)*chart10 b
 private theorem column11 (b : Fin 12 → ZMod 2) :
     (chart11 b).mulVec (Pi.single 7 1)=state11 b := by
@@ -614,7 +619,7 @@ private theorem stage11 (b : Fin 12 → ZMod 2) :
     StageRelation (bitMatrix 11) (b 11) (state11 b) (state12 b) :=
   stage_from_rows (bitMatrix 11) bitRows11 bit_entry11
     (b 11) (state11 b) (state12 b) (scalar_stage11 b)
-private def chart12 (b : Fin 12 → ZMod 2) : Mat :=
+def chart12 (b : Fin 12 → ZMod 2) : Mat :=
   affineFactor (b 11) (bitMatrix 11)*chart11 b
 private theorem column12 (b : Fin 12 → ZMod 2) :
     (chart12 b).mulVec (Pi.single 7 1)=state12 b := by
@@ -627,7 +632,7 @@ theorem first_global_entry (b : Fin 12 → ZMod 2) :
     chartMatrix b 10 7=b 0+b 1+b 0*b 1 := by
   have h := congrFun (column12 b) (10 : Fin 26)
   rw [Matrix.mulVec_single_one] at h
-  simpa [chartMatrix,state12,Matrix.col_apply] using h
+  simpa [chartMatrix,state12,Matrix.col_apply] using! h
 
 theorem first_global_commutator_entry (b : Fin 12 → ZMod 2) :
     (chartMatrix b*outerMatrix-outerMatrix*chartMatrix b) 0 7=b 0+b 1+b 0*b 1 := by

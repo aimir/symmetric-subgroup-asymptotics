@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierIndexedKernelReflection
-import SymmetricSubgroupAsymptotics.BinaryCarrierOriginalLabelEmbedding
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierIndexedKernelReflection
+public import SymmetricSubgroupAsymptotics.BinaryCarrierOriginalLabelEmbedding
+
+@[expose] public section
 
 /-!
 # Kernel-first reflection for reindexed heterogeneous words
@@ -11,6 +15,7 @@ commuting faithful ambient square recover the complete correlated source.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

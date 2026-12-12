@@ -27,6 +27,7 @@ No System, root representation, compatible normalizer or capacity premise
 is assumed. Every concrete relation is imported from its literal checked
 certificate. The target is the ACTUAL derived node centralizer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMonsterE6ActualNormalizerIndex
 open CFSG.Models.MonsterConstruction
@@ -48,21 +49,21 @@ open CFSGYE6SelectedWords (adjacent)
 private theorem period_of_lt (i j : Fin 6) (hij : i < j) :
     (reflection i*reflection j)^(if adjacent i j then 3 else 2)=1 := by
   fin_cases i <;> fin_cases j <;> norm_num at hij
-  · simpa only [adjacent] using CFSGMonsterE6PairZeroOneCertificate.pair_period
-  · simpa only [adjacent] using CFSGMonsterE6PairZeroTwoCertificate.pair_period
-  · simpa only [adjacent] using CFSGMonsterE6PairZeroThreeCertificate.pair_period
-  · simpa only [adjacent] using CFSGMonsterE6PairZeroFourCertificate.pair_period
-  · simpa only [adjacent] using CFSGMonsterE6PairZeroFiveCertificate.pair_period
-  · simpa only [adjacent] using CFSGMonsterE6PairOneTwoCertificate.pair_period
-  · simpa only [adjacent] using CFSGMonsterE6PairOneThreeCertificate.pair_period
-  · simpa only [adjacent] using CFSGMonsterE6PairOneFourCertificate.pair_period
-  · simpa only [adjacent] using CFSGMonsterE6PairOneFiveCertificate.pair_period
-  · simpa only [adjacent] using CFSGMonsterE6PairTwoThreeCertificate.pair_period
-  · simpa only [adjacent] using CFSGMonsterE6PairTwoFourCertificate.pair_period
-  · simpa only [adjacent] using CFSGMonsterE6PairTwoFiveCertificate.pair_period
-  · simpa only [adjacent] using CFSGMonsterE6PairThreeFourCertificate.pair_period
-  · simpa only [adjacent] using CFSGMonsterE6PairThreeFiveCertificate.pair_period
-  · simpa only [adjacent] using CFSGMonsterE6PairFourFiveCertificate.pair_period
+  · simpa only [adjacent] using! CFSGMonsterE6PairZeroOneCertificate.pair_period
+  · simpa only [adjacent] using! CFSGMonsterE6PairZeroTwoCertificate.pair_period
+  · simpa only [adjacent] using! CFSGMonsterE6PairZeroThreeCertificate.pair_period
+  · simpa only [adjacent] using! CFSGMonsterE6PairZeroFourCertificate.pair_period
+  · simpa only [adjacent] using! CFSGMonsterE6PairZeroFiveCertificate.pair_period
+  · simpa only [adjacent] using! CFSGMonsterE6PairOneTwoCertificate.pair_period
+  · simpa only [adjacent] using! CFSGMonsterE6PairOneThreeCertificate.pair_period
+  · simpa only [adjacent] using! CFSGMonsterE6PairOneFourCertificate.pair_period
+  · simpa only [adjacent] using! CFSGMonsterE6PairOneFiveCertificate.pair_period
+  · simpa only [adjacent] using! CFSGMonsterE6PairTwoThreeCertificate.pair_period
+  · simpa only [adjacent] using! CFSGMonsterE6PairTwoFourCertificate.pair_period
+  · simpa only [adjacent] using! CFSGMonsterE6PairTwoFiveCertificate.pair_period
+  · simpa only [adjacent] using! CFSGMonsterE6PairThreeFourCertificate.pair_period
+  · simpa only [adjacent] using! CFSGMonsterE6PairThreeFiveCertificate.pair_period
+  · simpa only [adjacent] using! CFSGMonsterE6PairFourFiveCertificate.pair_period
 
 private theorem adjacent_symm (i j : Fin 6) : adjacent i j=adjacent j i := by
   fin_cases i <;> fin_cases j <;> rfl
@@ -88,8 +89,8 @@ private theorem commute_of_period_two {K : Type*} [Group K] (x y : K)
     (hx : x*x=1) (hy : y*y=1) (h : (x*y)^2=1) : x*y=y*x := by
   have hi : x⁻¹=x := inv_eq_of_mul_eq_one_right hx
   have hj : y⁻¹=y := inv_eq_of_mul_eq_one_right hy
-  have hp : (x*y)⁻¹=x*y := inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using h)
-  have hh : y*x=x*y := by simpa only [mul_inv_rev,hi,hj] using hp
+  have hp : (x*y)⁻¹=x*y := inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using! h)
+  have hh : y*x=x*y := by simpa only [mul_inv_rev,hi,hj] using! hp
   exact hh.symm
 
 private theorem braid_of_period_three {K : Type*} [Group K] (x y : K)
@@ -98,7 +99,7 @@ private theorem braid_of_period_three {K : Type*} [Group K] (x y : K)
   have hj : y⁻¹=y := inv_eq_of_mul_eq_one_right hy
   have hinv : (x*y*x)⁻¹=x*y*x := by simp only [mul_inv_rev,hi,hj,mul_assoc]
   have hm : (x*y*x)*(y*x*y)=1 := by
-    simpa only [pow_succ,pow_zero,mul_one,one_mul,mul_assoc] using h
+    simpa only [pow_succ,pow_zero,mul_one,one_mul,mul_assoc] using! h
   calc
     _=(x*y*x)⁻¹ := hinv.symm
     _=(x*y*x)⁻¹*((x*y*x)*(y*x*y)) := by rw [hm,mul_one]
@@ -115,7 +116,7 @@ private theorem braid_of_period_three {K : Type*} [Group K] (x y : K)
     · subst j
       rfl
     · apply commute_of_period_two _ _ (reflection_square i) (reflection_square j)
-      simpa only [hij,Bool.false_eq_true,↓reduceIte] using pair_period i j he
+      simpa only [hij,Bool.false_eq_true,↓reduceIte] using! pair_period i j he
   braid i j hij := by
     apply Subtype.ext
     have he : i≠j := by
@@ -125,7 +126,7 @@ private theorem braid_of_period_three {K : Type*} [Group K] (x y : K)
       rw [hf] at hij
       cases hij
     apply braid_of_period_three _ _ (reflection_square i) (reflection_square j)
-    simpa only [hij,↓reduceIte] using pair_period i j he
+    simpa only [hij,↓reduceIte] using! pair_period i j he
 
  theorem selected_cube_binding :
     E6BraidSystemDerivedWords.a system=CFSGMonsterSelectedDerivedCube.selectedCube := by

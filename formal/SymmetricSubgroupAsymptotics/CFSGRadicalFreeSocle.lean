@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.PrimitiveSocleCentralizerRegular
 socle in a radical-free finite group. These are elementary structural steps
 for soluble generation; no classification or group-order formula is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CFSGReduction
@@ -23,13 +26,13 @@ theorem minimalNormal_map {G Q : Type} [Group G] [Group Q]
       apply hKbot
       have hm := congrArg (fun L : Subgroup G => L.map e.toMonoidHom) he
       simpa only [Subgroup.map_comap_eq_self_of_surjective (f := e.toMonoidHom) e.surjective,
-        Subgroup.map_bot] using hm
+        Subgroup.map_bot] using! hm
     have hle : K.comap e.toMonoidHom ≤ N := by
       have h := Subgroup.comap_mono (f := e.toMonoidHom) hKN
       rwa [Subgroup.comap_map_eq_self_of_injective (f := e.toMonoidHom) e.injective] at h
     have he := hN.2.2 (K.comap e.toMonoidHom) inferInstance hpre hle
     have hm := congrArg (fun L : Subgroup G => L.map e.toMonoidHom) he
-    simpa only [Subgroup.map_comap_eq_self_of_surjective (f := e.toMonoidHom) e.surjective] using hm
+    simpa only [Subgroup.map_comap_eq_self_of_surjective (f := e.toMonoidHom) e.surjective] using! hm
 
 instance finiteGroupSocle_characteristic (G : Type) [Group G] :
     (finiteGroupSocle G).Characteristic := by
@@ -48,7 +51,7 @@ theorem minimalNormal_noncommutative_of_radical_eq_bot
     ¬ IsMulCommutative N := by
   intro hn
   letI := hN.1
-  letI : IsSolvable N := isSolvable_of_comm (isMulCommutative_iff.mp hn)
+  letI : Group.IsSolvable N := Group.isSolvable_of_comm (isMulCommutative_iff.mp hn)
   have hle := le_solubleRadical N
   rw [hR] at hle
   exact hN.2.1 (le_bot_iff.mp hle)

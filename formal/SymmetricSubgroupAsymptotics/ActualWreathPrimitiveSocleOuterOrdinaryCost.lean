@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.ActualWreathPrimitiveSocleOrdinaryCompression
-import SymmetricSubgroupAsymptotics.ActualWreathChiefUnitMinimumRate
-import SymmetricSubgroupAsymptotics.PrimitiveSocleStrictOuterOrdinaryRecurrence
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathPrimitiveSocleOrdinaryCompression
+public import SymmetricSubgroupAsymptotics.ActualWreathChiefUnitMinimumRate
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleStrictOuterOrdinaryRecurrence
+
+@[expose] public section
 
 /-! The SAME actual remaining chief trace after local full-socle compression
 is charged only to the genuine outer-wreath order. Both proved induced rates
 are retained. The simple ordinary rank stays separate; no simple2generation,
 Schreier solvability, permutation bound or scalar fitting premise is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ActualWreathPrimitiveSocleOuterOrdinaryCost
 open PrimitiveSocleRawStructure ActualWreathPrimitiveSocleOrdinaryCompression

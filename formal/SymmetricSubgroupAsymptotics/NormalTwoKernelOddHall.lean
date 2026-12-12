@@ -16,6 +16,7 @@ No Hall-existence or strengthened degree-four statement is assumed here.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -48,7 +49,9 @@ theorem exists_isTwoComplement_mapping_over_oddLayer
     obtain ⟨g, hg⟩ := QuotientGroup.mk'_surjective E q.1
     refine ⟨⟨g, ?_⟩, ?_⟩
     · change pi g ∈ Pq
-      simpa only [pi, hg] using q.2
+      have hpg : pi g = q.1 := hg
+      rw [hpg]
+      exact q.2
     · apply Subtype.ext
       exact hg
   let K : Subgroup T := piT.ker
@@ -112,7 +115,7 @@ theorem exists_isTwoComplement_mapping_over_oddLayer
       apply Subtype.ext
       have heq := congrArg piT hkh
       have heqval := congrArg Subtype.val heq
-      simpa only [map_mul, hkone, one_mul, ht] using heqval
+      simpa only [map_mul, hkone, one_mul, ht] using! heqval
     refine ⟨h.1.1, ?_, ?_⟩
     · exact ⟨h.1, h.2, rfl⟩
     · exact congrArg Subtype.val himage

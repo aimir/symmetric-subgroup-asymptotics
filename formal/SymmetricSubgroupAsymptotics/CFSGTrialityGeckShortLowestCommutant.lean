@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityFrobeniusSeparation
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLowestBracketRaise
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortOrbitCommutator
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityFrobeniusSeparation
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLowestBracketRaise
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortOrbitCommutator
+
+@[expose] public section
 
 /-! Commuting with every literal short Frobenius-orbit word forces the
 three OUTER simple brackets of the lowest height part to vanish. This
@@ -11,6 +15,7 @@ set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortLowestCommutant
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 open CFSGTrialityD4NormTwo CFSGTrialityGeckDiagramCovariance
 open CFSGTrialityGeckFixedRootWords CFSGTrialityFrobeniusSeparation
 open CFSGNormTwoRootPairing CFSGIntegerMatrixPairing CFSGSerreQuadraticMatrix
@@ -95,7 +100,7 @@ theorem short_commutation_lowest_brackets (q : CFSG.PrimePower) (h : ℤ)
       (shortOrbit_below_one K sigma t) (hc t)
     have hz : ⁅firstLayer (I := GeckIndex) w (shortOrbit K sigma false t),L⁆ = 0 := sub_eq_zero.mpr hh.symm
     rw [shortOrbit_first_height] at hz
-    simpa only [add_lie,smul_lie] using hz
+    simpa only [add_lie,smul_lie] using! hz
   have hij (i j : GeckIndex) :
       ⁅fieldRoot rawData K false 0,L⁆ i j = 0 ∧
       ⁅fieldRoot rawData K false 2,L⁆ i j = 0 ∧
@@ -106,7 +111,7 @@ theorem short_commutation_lowest_brackets (q : CFSG.PrimePower) (h : ℤ)
     change t * ⁅fieldRoot rawData K false 0,L⁆ i j +
       sigma t * ⁅fieldRoot rawData K false 2,L⁆ i j +
       sigma (sigma t) * ⁅fieldRoot rawData K false 3,L⁆ i j = 0 at ht
-    simpa only [mul_comm] using ht
+    simpa only [mul_comm] using! ht
   refine ⟨?_,?_,?_⟩
   · apply Matrix.ext
     intro i j

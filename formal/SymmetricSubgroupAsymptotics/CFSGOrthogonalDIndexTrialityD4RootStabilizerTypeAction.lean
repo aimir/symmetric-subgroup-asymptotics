@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4RootCompletionAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4RootCoordinateCliqueClassification
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4RootCompletionAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4RootCoordinateCliqueClassification
+
+@[expose] public section
 
 /-! The ACTUAL original root stabilizer permutes the natural GLOBAL
 clique types by a constructed homomorphism. The fixed direction/type
 relabeling is conjugation by swap(1,2), not an extra hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

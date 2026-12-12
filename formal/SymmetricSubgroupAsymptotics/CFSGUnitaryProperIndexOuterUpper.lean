@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryCompleteOuterBudget
-import SymmetricSubgroupAsymptotics.CFSGUnitaryProperIndexOrderUpper
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryCompleteOuterBudget
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryProperIndexOrderUpper
+
+@[expose] public section
 
 /-! The proved original-model outer reconstruction is bounded by the
 square of each actual proper index. Combined with the literal matrix
 upper bound, this supplies the socle-plus-outer budget for raw primitive
 index forms without a model-specific callback. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
@@ -21,11 +26,11 @@ theorem twistedA_admissible_raw_outer_order_le (r : ℕ) (hr : 2 ≤ r)
     have hq2 : 2 ≤ q.order := q.prime_isPrime.two_le.trans
       (Nat.le_self_pow (Nat.ne_of_gt q.exponent_pos) q.prime)
     have hq : 3 ≤ q.order := by have := hsmall rfl; omega
-    simpa only [Nat.reduceAdd,Nat.reduceMul] using
+    simpa only [Nat.reduceAdd,Nat.reduceMul] using!
       twistedA_rankTwo_outer_order_le_six_exponent q hq
   · obtain ⟨s,rfl⟩ : ∃ s : ℕ, r=s+3 := ⟨r-3,by omega⟩
     simpa only [Nat.add_assoc,Nat.reduceAdd,Nat.mul_comm,Nat.mul_left_comm,Nat.mul_assoc]
-      using twistedA_higher_outer_order_le q s hn
+      using! twistedA_higher_outer_order_le q s hn
 
 theorem twistedA_admissible_outer_order_le_proper_index_square
     (r : ℕ) (hr : 2 ≤ r) (q : CFSG.PrimePower) (hsmall : r=2 → q.order≠2)

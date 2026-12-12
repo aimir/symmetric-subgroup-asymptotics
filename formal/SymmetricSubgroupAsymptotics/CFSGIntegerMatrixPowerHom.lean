@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.GroupTheory.Index
-import Mathlib.RingTheory.RootsOfUnity.Basic
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.GroupTheory.Index
+public import Mathlib.RingTheory.RootsOfUnity.Basic
+
+@[expose] public section
 
 /-! Integer matrices act on finite products of a commutative group by
 monomials.  This is the literal exponent map used by diagonal root scalings. -/

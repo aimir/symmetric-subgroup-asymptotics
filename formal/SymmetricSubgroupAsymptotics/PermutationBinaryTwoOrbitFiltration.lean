@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.RepresentationHeadExact
-import SymmetricSubgroupAsymptotics.PermutationBinaryFourAugmentation
-import SymmetricSubgroupAsymptotics.PermutationBinaryRankTwoOrbits
+module
+
+public import SymmetricSubgroupAsymptotics.RepresentationHeadExact
+public import SymmetricSubgroupAsymptotics.PermutationBinaryFourAugmentation
+public import SymmetricSubgroupAsymptotics.PermutationBinaryRankTwoOrbits
+
+@[expose] public section
 
 /-! Equality in the actual two-orbit head filtration.
 
@@ -12,6 +16,7 @@ six. This alone does not identify that module with a product; the
 possible extension graph is explicitly not discarded here.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite
@@ -65,9 +70,9 @@ theorem filtration_eq_augmentation
   let x₁ : o₁.orbit := ⟨o₁.nonempty_orbit.choose,o₁.nonempty_orbit.choose_spec⟩
   let x₂ : o₂.orbit := ⟨o₂.nonempty_orbit.choose,o₂.nonempty_orbit.choose_spec⟩
   have hb₁ := twoGroup_permutationSubrepresentationHead_le_width hG 2
-    (by simpa using hcard₁) x₁ (firstKernelImage M o₁ o₂)
+    (by simpa using! hcard₁) x₁ (firstKernelImage M o₁ o₂)
   have hb₂ := twoGroup_permutationSubrepresentationHead_le_width hG 2
-    (by simpa using hcard₂) x₂ (secondImage M o₂)
+    (by simpa using! hcard₂) x₂ (secondImage M o₂)
   norm_num at hb₁ hb₂
   have hsplit := head_finrank_le_two_coordinates
     (permutationSubrepresentationOrbitRestriction M o₁)
@@ -129,7 +134,7 @@ theorem exists_filtration_eq_augmentation
     have hm : o∈({o₁,o₂} : Set (MulAction.orbitRel.Quotient G X)) := by
       rw [huniv]
       exact Set.mem_univ o
-    simpa only [Set.mem_insert_iff,Set.mem_singleton_iff] using hm
+    simpa only [Set.mem_insert_iff,Set.mem_singleton_iff] using! hm
   let q' : M.toRepresentation.Coinvariants →ₗ[ZMod 2] A :=
     Representation.Coinvariants.lift M.toRepresentation q (by
       intro g

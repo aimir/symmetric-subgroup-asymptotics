@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRelations
-import Mathlib.Tactic.NormNum
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRelations
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! Jacobi/Serre identities for the original type-A interval-root span.
 The middle-node cancellation is proved in the rational SOURCE Lie

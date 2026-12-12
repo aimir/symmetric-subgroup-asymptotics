@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryCoordinateFixedTopCardBounds
 and the constant line. The original31 top and actual augmentation kernel
 are retained in each factor. These facts do not enumerate source groups. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 10000
@@ -30,11 +33,11 @@ theorem zero_coordinate_capacity :
     Nat.card {v : V // v ∈ chart45.space ∧ rho z v-v ∈ chart0.space} *
       Nat.card {t : H // ∀ v, v ∈ chart37.space → rho t v-v ∈ chart0.space} ≤ 16 := by
   have ht : Nat.card {t : H // ∀ v, v ∈ chart37.space → rho t v-v ∈ chart0.space} ≤ 1 := by
-    simpa only [true_and] using BinaryCoordinateFixedTopCardBounds.top_card_le
+    simpa only [true_and] using! BinaryCoordinateFixedTopCardBounds.top_card_le
       rho chart37 chart0 rowEquiv (fun _ => True) 1 (by
-        simpa only [Nat.card_eq_fintype_card,true_and] using zero_top_count)
+        simpa only [Nat.card_eq_fintype_card,true_and] using! zero_top_count)
   have hf : Nat.card {v : V // v ∈ chart45.space ∧ rho z v-v ∈ chart0.space} = 16 := by
-    simpa only [Nat.card_eq_fintype_card] using zero_fixed_count
+    simpa only [Nat.card_eq_fintype_card] using! zero_fixed_count
   rw [hf]
   omega
 
@@ -42,11 +45,11 @@ theorem constant_coordinate_capacity :
     Nat.card {v : V // v ∈ chart45.space ∧ rho z v-v ∈ chart23.space} *
       Nat.card {t : H // ∀ v, v ∈ chart26.space → rho t v-v ∈ chart23.space} ≤ 32 := by
   have ht : Nat.card {t : H // ∀ v, v ∈ chart26.space → rho t v-v ∈ chart23.space} ≤ 1 := by
-    simpa only [true_and] using BinaryCoordinateFixedTopCardBounds.top_card_le
+    simpa only [true_and] using! BinaryCoordinateFixedTopCardBounds.top_card_le
       rho chart26 chart23 rowEquiv (fun _ => True) 1 (by
-        simpa only [Nat.card_eq_fintype_card,true_and] using constant_top_count)
+        simpa only [Nat.card_eq_fintype_card,true_and] using! constant_top_count)
   have hf : Nat.card {v : V // v ∈ chart45.space ∧ rho z v-v ∈ chart23.space} = 32 := by
-    simpa only [Nat.card_eq_fintype_card] using constant_fixed_count
+    simpa only [Nat.card_eq_fintype_card] using! constant_fixed_count
   rw [hf]
   omega
 end SymmetricSubgroupAsymptotics.BinaryEightTop31ProperFCapacities

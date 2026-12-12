@@ -9,6 +9,9 @@ occurs exactly when the first projection has nontrivial kernel.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -37,7 +40,7 @@ def subgroupChart {K : Type} [Group K] [Finite K]
       · exact a.property.trans b.property.symm
       · exact hab
     have hdiv : Nat.card f.ker ∣ 2 := by
-      simpa only [card_two] using Subgroup.card_dvd_of_injective t ht
+      simpa only [card_two] using! Subgroup.card_dvd_of_injective t ht
     have hcard : Nat.card f.ker = 2 := by
       rcases (Nat.dvd_prime Nat.prime_two).mp hdiv with h | h
       · have hlo : 1 < Nat.card f.ker := f.ker.one_lt_card_iff_ne_bot.mpr hker

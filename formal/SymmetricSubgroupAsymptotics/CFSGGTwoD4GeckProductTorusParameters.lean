@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckRelativeProductTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckRelativeProductTorus
+
+@[expose] public section
 
 /-! The actual relative product torus scales the two signed simple
 charts by the literal G2 Cartan power map and its inverse on negatives.
 All three short-orbit factors retain the SAME parameter. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -64,7 +69,7 @@ private theorem raw_long_action (x : Fin 2→Kˣ) (neg : Bool) (t : K) :
     congrFun (powerHom_scalarTuple x) 1
   have he := rawProductTorus_signed_action K (scalarTupleHom x) neg 1 t
   rw [h1] at he
-  simpa only [parameterScalar_val] using he
+  simpa only [parameterScalar_val] using! he
 
 theorem relativeProductTorus_simple_action (x : Fin 2→Kˣ) (neg a : Bool) (t : K) :
     relativeProductTorus K x*simpleGeneratedHom K neg a (Multiplicative.ofAdd t)*

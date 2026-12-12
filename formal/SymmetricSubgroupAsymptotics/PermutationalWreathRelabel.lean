@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.ActualFullWreathFamily
 It preserves the complete full-component family and the actual product
 point action. This is the transport used in the labelled block cover. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PermutationalWreathRelabel
 open PermutationalWreathProduct ActualFullWreathFamily
@@ -78,7 +81,7 @@ def family (L : Family D Q I) : Family D' Q' I' := by
     · change eQ g.val.right • j=j
       calc
         _=eI (g.val.right • eI.symm j) := by
-          simpa only [eI.apply_symm_apply] using (hQ g.val.right (eI.symm j)).symm
+          simpa only [eI.apply_symm_apply] using! (hQ g.val.right (eI.symm j)).symm
         _=j := (congrArg eI hfix).trans (eI.apply_symm_apply j)
     · exact (congrArg eD hcoord).trans (eD.apply_symm_apply d')
 

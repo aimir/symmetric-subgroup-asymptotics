@@ -8,6 +8,7 @@ The actual quotient has order at most eight. Orders at most seven use
 regular compression; noncyclic abelian order eight uses a six-point action;
 cyclic and nonabelian order eight use their complete source estimates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitarySubspaceCompression
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitarySubspaceCompression
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! A literal standard totally isotropic subspace: vectors are supported
 on coordinates i with 2*i+1 <= r. Its isotropy and compatibility with
 the original middle embedding are proved from the actual signed
 reversal entries. No Witt-index or classical-group order formula enters. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix BigOperators

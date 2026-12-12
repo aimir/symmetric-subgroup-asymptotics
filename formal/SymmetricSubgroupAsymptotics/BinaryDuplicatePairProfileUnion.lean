@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryDuplicatePairProfile
-import SymmetricSubgroupAsymptotics.BinaryExteriorOrbitMenu
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryDuplicatePairProfile
+public import SymmetricSubgroupAsymptotics.BinaryExteriorOrbitMenu
+
+@[expose] public section
 
 /-!
 # Duplicate-pair incidence on common labels and selected profile unions
@@ -18,6 +22,7 @@ In particular arbitrary exclusions are not declared collapse-invariant.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 attribute [local instance] Fintype.ofFinite

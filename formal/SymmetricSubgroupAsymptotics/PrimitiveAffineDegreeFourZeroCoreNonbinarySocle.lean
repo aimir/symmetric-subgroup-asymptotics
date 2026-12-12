@@ -15,6 +15,7 @@ published McIver--Neumann half-degree generator bound.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -48,7 +49,7 @@ theorem degreeFour_translationIntersection_isPGroup
     change P.p = 2
     exact (degreeFour_translationDimension block P hr).1
   apply IsPGroup.of_card
-  simpa only [hp] using hcard
+  simpa only [hp] using! hcard
 
 /-- The elementary translation intersection is commutative in its literal
 prime-field chart. -/
@@ -57,7 +58,7 @@ theorem degreeFour_translationIntersection_commutative :
   let C := elementaryChart block P
   exact IsMulCommutative.of_comm fun x y ↦ by
     apply C.equiv.injective
-    simpa only [map_mul] using
+    simpa only [map_mul] using!
       (mul_comm (C.equiv x) (C.equiv y))
 
 /-- The retained translation image remains a binary group. -/

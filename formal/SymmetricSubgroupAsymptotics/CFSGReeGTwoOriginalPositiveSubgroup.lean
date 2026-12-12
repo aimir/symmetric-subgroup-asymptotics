@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveWordSubgroup
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalFixedWordChart
-import Mathlib.GroupTheory.PGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveWordSubgroup
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalFixedWordChart
+public import Mathlib.GroupTheory.PGroup
+
+@[expose] public section
 
 /-! A genuine positive 3-subgroup of the literal ORIGINAL Ree fixed group.
 Its exact q^3 count is obtained from explicit fixed words and their actual
 closure, not from a supplied exceptional order formula. Derived membership
 and a Sylow assertion are separate obligations. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalPositiveSubgroup

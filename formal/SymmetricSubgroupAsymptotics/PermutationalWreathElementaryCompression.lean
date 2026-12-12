@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PermutationalWreathQuotient
-import SymmetricSubgroupAsymptotics.RefinedElementaryLayerEnvelope
-import SymmetricSubgroupAsymptotics.MinimalNormalCompositionCharts
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationalWreathQuotient
+public import SymmetricSubgroupAsymptotics.RefinedElementaryLayerEnvelope
+public import SymmetricSubgroupAsymptotics.MinimalNormalCompositionCharts
+
+@[expose] public section
 
 /-!
 # Elementary layers in an actual wreath compression
@@ -21,6 +25,7 @@ fibres survive the compression.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical

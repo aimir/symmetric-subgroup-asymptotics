@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalFixedSpace
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralDerived
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalFixedSpace
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralDerived
+
+@[expose] public section
 
 /-! The ACTUAL upper group separates the first coordinate of every
 nonzero natural vector. Central radical parameters detect the last
@@ -26,6 +30,7 @@ theorem exists_upper_head_ne_zero (q : CFSG.PrimePower) (s : ℕ)
     exact hn ⟨u, hu⟩
   let y : Index (Fin (s + 1)) → q.Extension 2 := x ∘ splitEquiv s
   have hyhead : y (.inl ()) = 0 := by
+    change x 0 = 0
     have h := hU 1
     simpa only [Subgroup.coe_one, Units.val_one, Matrix.one_mulVec] using h
   have hR (v : Fin (s + 1) → q.Extension 2) (b : q.Extension 2) (hb : Condition q s v b) :

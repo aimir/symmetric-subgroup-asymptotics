@@ -38,6 +38,6 @@ theorem exists_intertwining_equiv {A : Module.End K V} {B : Module.End K W}
   have he := congrArg (Module.AEval'.of B).symm (E.map_smul (Polynomial.X : K[X]) (Module.AEval'.of A v))
   change (Module.AEval'.of B).symm (E (Module.AEval'.of A (A v))) =
     B ((Module.AEval'.of B).symm (E (Module.AEval'.of A v)))
-  simpa only [Module.AEval.X_smul_of, Module.AEval.of_symm_X_smul] using he
+  simpa only [Module.AEval.X_smul_of, Module.AEval.of_symm_X_smul] using! he
 
 end SymmetricSubgroupAsymptotics.LinearMapCyclicCodeEquivalence

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalIntegralSimpleCoordinates
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalCartanCoordinateOrthogonality
-import SymmetricSubgroupAsymptotics.CFSGFFourRelativeScalarIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalIntegralSimpleCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalCartanCoordinateOrthogonality
+public import SymmetricSubgroupAsymptotics.CFSGFFourRelativeScalarIndex
+
+@[expose] public section
 
 /-! Four integral Cartan unit coordinates. The raw functionals are the
 simple unit entries after ad(integerE_i); the existing integral inverse
@@ -9,6 +13,7 @@ All root crosszeros are exact integer statements before base change. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGFFourOriginalIntegralCartanCoordinates
 open CFSG.Models.Chevalley CFSGSerreQuadraticMatrix CFSGFFourSerreMatrices

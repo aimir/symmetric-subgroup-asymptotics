@@ -6,6 +6,7 @@ import Mathlib.Tactic.Ring
 The finite weighted sum is charged against the finite Euler product; no
 infinite-product identity or partition enumeration is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -16,7 +17,7 @@ open PartitionGeometricEulerProductBound
 theorem count_recurrence (n k : ℕ) :
     count n (k+1)=count n k+
       (if k+1≤n then count (n-(k+1)) (k+1) else 0) := by
-  simpa only [card_eq_count] using card_recurrence n k
+  simpa only [card_eq_count] using! card_recurrence n k
 
 def weightedSum (N k : ℕ) (r : ℝ) : ℝ :=
   ∑ n∈Finset.range (N+1), (count n k : ℝ)*r^n
@@ -113,7 +114,7 @@ theorem partition_card_mul_five_pow_le (n : ℕ) :
   have hp : (0 : ℝ)<7^n := pow_pos (by norm_num) _
   have hr : (Nat.card (Nat.Partition n) : ℝ)*5^n≤64*7^n := by
     apply (div_le_iff₀ hp).mp
-    simpa only [mul_div_assoc] using h
+    simpa only [mul_div_assoc] using! h
   exact_mod_cast hr
 
 end SymmetricSubgroupAsymptotics.PartitionGeometricCoefficientBound

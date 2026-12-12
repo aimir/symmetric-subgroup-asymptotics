@@ -104,7 +104,7 @@ theorem quotientSocle (hB : IsPGroup 2 B)
   let H := (Representation.asGroupHom (sigma.comp f)).ker
   have hcH : Nat.card H≤2 := by
     have hh := Nat.card_le_card_of_injective (top.comp H.subtype) hkernel
-    simpa only [Nat.card_perm,Nat.card_fin] using hh
+    simpa only [Nat.card_perm,Nat.card_fin] using! hh
   have hHker : H=sigma.asGroupHom.ker.comap f := by
     ext u
     change (Representation.asGroupHom (sigma.comp f)) u=1 ↔ sigma.asGroupHom (f u)=1

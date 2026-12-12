@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPackedReflectionConstants
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOrderedTailMaskCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPackedReflectionConstants
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOrderedTailMaskCoordinates
+
+@[expose] public section
 
 /-! ONE prescribed sixteen-mask kernel pilot for the compact tail test.
 The selection includes the three diagnostic candidate masks and the
@@ -8,6 +12,7 @@ or actual-group inference is made here. The opposed product is written
 Q*M (rather than M*Q); for involutions these are conjugate, matching the
 actual source relation without changing the mathematical condition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourPackedTailSixteenPilot
 open BinaryPackedMatrix CFSGReeFFourPackedOrderedBitMatrices

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPositiveMatrixWordValues
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeWeylPositiveWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPositiveMatrixWordValues
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeWeylPositiveWords
+
+@[expose] public section
 
 /-! Positivity of the selected products entirely inside one coordinate
 realization, before applying any original-source value identities. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

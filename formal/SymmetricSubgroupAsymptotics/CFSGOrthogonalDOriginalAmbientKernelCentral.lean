@@ -10,6 +10,7 @@ those lines remain primitive after reduction, so their brackets vanish.
 No ambient-injectivity, root-table or source-faithfulness premise occurs. -/
 set_option autoImplicit false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 open scoped BigOperators TensorProduct
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDOriginalAmbientKernelCentral
 open CFSG.Models.Chevalley CFSGOrthogonalDSerreMatrices

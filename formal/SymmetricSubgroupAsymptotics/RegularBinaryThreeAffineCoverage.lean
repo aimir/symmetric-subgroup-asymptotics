@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.OrbitProfileAssembly
 point actions. No primitiveness or irreducibility premise is used; the
 translation chart and original point action are retained throughout. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.RegularBinaryThreeAffineCoverage

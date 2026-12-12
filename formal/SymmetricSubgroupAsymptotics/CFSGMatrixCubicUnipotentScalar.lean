@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGMatrixUnipotentScalar
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMatrixUnipotentScalar
+
+@[expose] public section
 
 /-! Scalar conjugacy cannot disguise a cubic unipotent when one
 coordinate has zero diagonal in both nilpotent powers. This covers

@@ -16,6 +16,7 @@ submodule.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -58,7 +59,7 @@ theorem degreeThreeLocalScalar_action
     (LinearMap.existsUnique_eq_smul_id_of_finrank_eq_one
       (degreeThree_translation_prime_dim block P hr).2
       ((binaryAffineLocalLinearRepresentation block P).ρ q))).1
-  simpa using LinearMap.congr_fun hscalar v
+  simpa using! LinearMap.congr_fun hscalar v
 
 /-- The scalar attached to the identity local complement is one. -/
 @[simp] theorem degreeThreeLocalScalar_one

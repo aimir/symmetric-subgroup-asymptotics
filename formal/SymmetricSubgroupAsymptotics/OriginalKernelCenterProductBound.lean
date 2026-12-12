@@ -5,6 +5,9 @@ import Mathlib.GroupTheory.QuotientGroup.Finite
 kernel and actual quotient centre. No splitting or faithful kernel action
 is assumed, and the quotient is not replaced by an unrelated model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -23,7 +26,7 @@ theorem OriginalKernelModuleChart.center_card_le_invariants_mul_center
     toFun z := ⟨pi z.val, Subgroup.mem_center_iff.mpr (by
       intro b
       obtain ⟨q, rfl⟩ := hpi b
-      simpa only [map_mul] using congrArg pi ((Subgroup.mem_center_iff.mp z.property) q))⟩
+      simpa only [map_mul] using! congrArg pi ((Subgroup.mem_center_iff.mp z.property) q))⟩
     map_one' := Subtype.ext pi.map_one
     map_mul' x y := Subtype.ext (pi.map_mul x.val y.val) }
   have hk (x : f.ker) : pi (x.val.val : Q) = 1 :=

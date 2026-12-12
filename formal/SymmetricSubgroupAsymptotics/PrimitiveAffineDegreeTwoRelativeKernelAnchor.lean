@@ -100,9 +100,9 @@ private theorem kernel_comap_eq_of_prefixLabel_eq
       have hi := representation_comp_ker_eq_of_character_eq
         (A.ordinary i) f g (congrArg Subtype.val (congrFun ho i))
       have hx : x ∈ ((A.ordinary i).action.comp f.1).ker := by
-        simpa only [MonoidHom.mem_ker, MonoidHom.comp_apply] using hord i
+        simpa only [MonoidHom.mem_ker, MonoidHom.comp_apply] using! hord i
       rw [hi] at hx
-      simpa only [MonoidHom.mem_ker, MonoidHom.comp_apply] using hx
+      simpa only [MonoidHom.mem_ker, MonoidHom.comp_apply] using! hx
   · rintro ⟨⟨hbin, hlin⟩, hord⟩
     refine ⟨⟨?_, ?_⟩, ?_⟩
     · intro i
@@ -115,9 +115,9 @@ private theorem kernel_comap_eq_of_prefixLabel_eq
       have hi := representation_comp_ker_eq_of_character_eq
         (A.ordinary i) f g (congrArg Subtype.val (congrFun ho i))
       have hx : x ∈ ((A.ordinary i).action.comp g.1).ker := by
-        simpa only [MonoidHom.mem_ker, MonoidHom.comp_apply] using hord i
+        simpa only [MonoidHom.mem_ker, MonoidHom.comp_apply] using! hord i
       rw [← hi] at hx
-      simpa only [MonoidHom.mem_ker, MonoidHom.comp_apply] using hx
+      simpa only [MonoidHom.mem_ker, MonoidHom.comp_apply] using! hx
 
 private def AnchorLabel {J : Type} [Group J] [Finite J]
     [Invertible (Nat.card J : ℂ)] : Type :=
@@ -343,13 +343,13 @@ private theorem labelKernel_label
       simpa only [ff, gg, sylowRestriction, sylowRestrictionOf,
         sylowEpimorphismRestriction, MonoidHom.mem_ker,
         MonoidHom.comp_apply, Units.ext_iff, MonoidHom.coe_toHomUnits,
-        Units.val_one] using hx
+        Units.val_one] using! hx
     have hu := hom_ker_eq_of_sylow_ker_eq P ff.toHomUnits gg.toHomUnits
       (A.constituent_comp_units_range_isPGroup i F)
       (A.constituent_comp_units_range_isPGroup i G)
       hPkerUnits
     have hfull : ff.ker = gg.ker := by
-      simpa only [MonoidHom.ker_toHomUnits] using hu
+      simpa only [MonoidHom.ker_toHomUnits] using! hu
     change ff.ker.map (A.anchorSource (A.anchorLabel f)).subtype =
       gg.ker.map (A.anchorSource (A.anchorLabel f)).subtype
     exact congrArg
@@ -462,7 +462,7 @@ private theorem product_card_le_two_rpow {n : ℕ}
   push_cast
   calc
     ∏ i, (c i : ℝ) ≤ ∏ _i : Fin n, (2 : ℝ) ^ (s * b) :=
-      Finset.prod_le_prod (fun i _ ↦ Nat.cast_nonneg _) (fun i _ ↦ hc i)
+      Finset.prod_le_prod₀ (fun i _ ↦ Nat.cast_nonneg _) (fun i _ ↦ hc i)
     _ = ((2 : ℝ) ^ (s * b)) ^ n := by simp
     _ = (2 : ℝ) ^ (((n : ℝ) * s) * b) := by
       rw [← Real.rpow_mul_natCast (by norm_num)]

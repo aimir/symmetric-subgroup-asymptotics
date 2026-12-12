@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.ScalarFourHeadDefinitions
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.GroupTheory.Index
-import Mathlib.GroupTheory.PGroup
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.GroupTheory.GroupAction.Transitive
+module
+
+public import SymmetricSubgroupAsymptotics.ScalarFourHeadDefinitions
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.GroupTheory.Index
+public import Mathlib.GroupTheory.PGroup
+public import Mathlib.GroupTheory.GroupAction.Quotient
+public import Mathlib.GroupTheory.GroupAction.Transitive
+
+@[expose] public section
 
 /-! Actual point stabilizers in a transitive twelve-point group with
 binary kernel and cubic quotient. Every stabilizer lies in the original
 binary kernel and has index four there. No classification is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace SixPairB6CubicPointStabilizer
@@ -57,7 +62,7 @@ theorem stabilizer_le_kernel (x : Fin 12) :
     exact hg
   have hd : 12 ∣ Nat.card top.ker := by
     have h := (MulAction.stabilizer top.ker x).index_dvd_card
-    simpa only [MulAction.index_stabilizer_of_transitive,Nat.card_fin] using h
+    simpa only [MulAction.index_stabilizer_of_transitive,Nat.card_fin] using! h
   obtain ⟨a,ha⟩ := hK.exists_card_eq
   have hthree : 3 ∣ 2^a := (show 3 ∣ 12 by decide).trans (ha ▸ hd)
   have hbad : 3 ∣ 2 := Nat.prime_three.dvd_of_dvd_pow hthree

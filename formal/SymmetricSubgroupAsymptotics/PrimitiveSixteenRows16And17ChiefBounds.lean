@@ -52,7 +52,7 @@ theorem card16 : Nat.card R16=720 := by
 theorem card17 : Nat.card R17=360 := by
   calc
     _=Nat.card (alternatingGroup (Fin 6)) := Nat.card_congr complementEquiv17.symm.toEquiv
-    _=360 := by simpa only [Nat.card_fin] using (nat_card_alternatingGroup (α := Fin 6))
+    _=360 := by simpa only [Nat.card_fin] using! (nat_card_alternatingGroup (α := Fin 6))
 
 theorem chief16 (s : ActualChiefSeries R16) : actualChiefSeriesAbelianLength s ≤ 1 :=
   symmetric_equiv_chief_bound 6 (by decide) complementEquiv16.symm s

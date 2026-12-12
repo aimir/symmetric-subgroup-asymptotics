@@ -6,6 +6,9 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 Its quotient action is trivial for EVERY actual top permutation; only
 actual derived top elements then receive a proved zero-offset lift. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxHeartbeats 1000000
 noncomputable section

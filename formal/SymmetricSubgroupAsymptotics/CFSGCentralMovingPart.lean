@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+
+@[expose] public section
 
 /-! Remove the points fixed by an entire normal subgroup, on the SAME
 permutation carrier. Constant nonidentity fixed-point counts descend to
 this invariant moving part by subtracting the common fixed subset. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -31,7 +36,7 @@ theorem subgroup_stabilizer_smul_of_normal (C : Subgroup G) [C.Normal]
   have hh := hx hconj
   change (g * c * g⁻¹) • (g • x) = g • x at hh
   have he := congrArg (fun z : X => g⁻¹ • z) hh
-  simpa only [mul_smul, inv_smul_smul] using he
+  simpa only [mul_smul, inv_smul_smul] using! he
 
 instance movingPartAction (C : Subgroup G) [C.Normal] : MulAction G (MovingPart C X) where
   smul g x := ⟨g • x.val, fun hh => x.property (subgroup_stabilizer_smul_of_normal C g x.val hh)⟩

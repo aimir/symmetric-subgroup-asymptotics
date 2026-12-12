@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMovingSpan
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNoFixedVectors
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMovingSpan
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNoFixedVectors
+
+@[expose] public section
 
 /-! Coinvariant saturation for the actual defining-fixed natural middle
 group, all ranks>=1 and every prime power, including2. Both transpose

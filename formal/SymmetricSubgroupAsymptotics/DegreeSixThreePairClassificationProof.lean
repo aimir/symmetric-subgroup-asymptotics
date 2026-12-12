@@ -16,6 +16,9 @@ No published finite classification is a premise of this proof.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -66,7 +69,7 @@ theorem model_of_pairFrame
   · have hJ : 3 ∣ Nat.card J := by
       have hprod : 3 ∣ Nat.card J * 2 := by
         have h := (Nat.card_congr e.toEquiv) ▸ hthree
-        simpa only [Nat.card_prod, DegreeSixThreePairCentralSubgroups.card_two] using h
+        simpa only [Nat.card_prod, DegreeSixThreePairCentralSubgroups.card_two] using! h
       exact (Nat.prime_three.dvd_mul.mp hprod).resolve_right (by decide)
     cases DegreeSixThreePairFourPointSubgroups.subgroupModel J hJ with
     | cyclicThree eJ =>

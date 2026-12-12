@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.CFSGSimpleAutomorphismOrderBound
  generating-tuple theorem. A displayed nontrivial factor forces w>=2,
  so log2(w+b+2)>=2 pays its square automorphism bound with coefficient3. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped BigOperators Classical
 namespace SymmetricSubgroupAsymptotics
@@ -22,7 +25,7 @@ theorem factorPermutation_degree_two_le (i : C.ι) : 2 ≤ w := by
         rw [Nat.card_eq_fintype_card, Fintype.card_perm, Fintype.card_fin]
   by_contra hn
   have hw : w ≤ 1 := by omega
-  have hfac : Nat.factorial w ≤ 1 := by simpa only [Nat.factorial_one] using Nat.factorial_le hw
+  have hfac : Nat.factorial w ≤ 1 := by simpa only [Nat.factorial_one] using! Nat.factorial_le hw
   have hpos := Finite.one_lt_card (α := C.factor i)
   omega
 
@@ -167,7 +170,7 @@ theorem semisimpleOuterFactorPermutationBound_of_autSquare
     calc
       1 + C.factorWeight L i ≤
           1 + (Nat.card (C.factor i ≃* C.factor i) : ℝ) * L :=
-        by simpa [add_comm] using add_le_add_right hweight 1
+        by simpa [add_comm] using! add_le_add_right hweight 1
       _ ≤ (Nat.card (C.factor i ≃* C.factor i) : ℝ) * (L + 1) := by
         nlinarith
       _ ≤ (2 : ℝ) ^ (a * X) * (2 : ℝ) ^ (2 * X) :=
@@ -237,7 +240,7 @@ theorem semisimpleOuterFactorPermutationBound_of_autSquare
         ∏ i : C.ι,
           (2 : ℝ) ^
             (3 * Real.logb 2 (Nat.card (C.factor i) : ℝ) * X) :=
-      Finset.prod_le_prod
+      Finset.prod_le_prod₀
         (fun i _ => add_nonneg zero_le_one (C.factorWeight_nonneg hL i))
         (fun i _ => hfactor i)
     _ = (2 : ℝ) ^

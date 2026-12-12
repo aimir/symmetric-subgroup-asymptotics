@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleFullCentralLine
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedCommutators
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePGroup
-import SymmetricSubgroupAsymptotics.FinitePGroupProperSubgroupCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleFullCentralLine
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedCommutators
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePGroup
+public import SymmetricSubgroupAsymptotics.FinitePGroupProperSubgroupCardinality
+
+@[expose] public section
 
 /-! Capacity of the literal full central intersection. The proof embeds
 the same fixed radical into the actual positive p-group, so no exponent
 three or additive coordinate chart on its q^3 centre is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleCentralCapacity

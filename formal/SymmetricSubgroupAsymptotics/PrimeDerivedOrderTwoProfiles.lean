@@ -1,18 +1,26 @@
-import SymmetricSubgroupAsymptotics.NormalOrderTwo
-import SymmetricSubgroupAsymptotics.NormalSubgroupSaturationCenter
-import SymmetricSubgroupAsymptotics.PrimeDerivedIntersectionForms
+module
+
+public import SymmetricSubgroupAsymptotics.NormalOrderTwo
+public import SymmetricSubgroupAsymptotics.NormalSubgroupSaturationCenter
+public import SymmetricSubgroupAsymptotics.PrimeDerivedIntersectionForms
+
+@[expose] public section
 
 /-! Two universal actual profiles below an order-two derived relative
 radical. Original pair-form separation and nonempty commutator saturation
 determine the original quotient-center preimages; cardinal identities
 then retain the same normal subgroup in both quotient slopes. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 
 namespace SymmetricSubgroupAsymptotics.PrimeDerivedOrderTwoProfiles
 
 variable {G : Type*} [Group G] [Finite G]
+
+local instance orderTwoDerivedCharacterAddCommGroup :
+    AddCommGroup (primeRelativeCharacters 2 (commutator G)) := Submodule.addCommGroup _
 
 abbrev radical : Subgroup G := primeRelativeRadical 2 (commutator G)
 
@@ -73,6 +81,8 @@ theorem centerPreimage_le_derived (M : Subgroup G) [M.Normal]
     (derivedCharactersVanishingOn_le_center_joint 2 hker M)
   rw [derivedCharactersVanishingOn_eq_top_of_le_radical 2 M hM, finrank_top] at hle
   have hone := linearJointAnnihilator_finrank_le_one
+    (k := ZMod 2) (L := primeRelativeCharacters 2 (commutator G))
+    (V := PrimeAbelianization 2 G) (U := Module.Dual (ZMod 2) (PrimeAbelianization 2 G))
     (derivedEvaluationBilinearMap 2 hker) (primeDerivedImage 2 (quotientCenterPreimage M))
     hpair hW
   have hrank := derived_head_add_one_eq d hD hR

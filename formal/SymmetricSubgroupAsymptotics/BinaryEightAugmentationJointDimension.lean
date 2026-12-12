@@ -7,6 +7,8 @@ import SymmetricSubgroupAsymptotics.PermutationCoordinateSumApply
 transfers to the SAME original pair frame and bounds its joint dimension. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -71,7 +73,7 @@ theorem head_four_joint_dimension_le_fourteen_of_literal_augmentation_head
       Module.finrank (ZMod 2) A.toRepresentation.Coinvariants ≤ 2 := by
     have hh := twoGroup_faithful_permutationSubrepresentationHead_le_quarter (E.top_isPGroup hU) hnon A
     rw [representationHead_finrank_eq_coinvariants] at hh
-    simpa only [Nat.card_fin] using hh
+    simpa only [Nat.card_fin] using! hh
   have hd := E.head_four_joint_dimension_add_two_le hU 0 hcap
     (E.literal_augmentation_head_le_one H hH hmodel) W hwide
   omega

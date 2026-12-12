@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveRootMatrices
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveRootWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveRootMatrices
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveRootWords
+
+@[expose] public section
 
 /-! Literal same-axis Weyl transport, including the minus parameter.
 Three separate integer coefficient certificates are transported to fields;
 there is no field-size restriction or ordinary G2 simplicity premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoSimpleWeylNegative
@@ -68,7 +73,7 @@ theorem short_original (t : K) :
   apply (modelEquivNatural K).injective
   apply Subtype.ext
   simpa only [map_mul,map_inv,shortWord_native,positiveModel_native,modelEquivNatural_root,
-    Subgroup.coe_mul,Subgroup.coe_inv] using short_native K t
+    Subgroup.coe_mul,Subgroup.coe_inv] using! short_native K t
 
 theorem long_original (t : K) :
     longWord K*positiveModel K 1 t*(longWord K)⁻¹=
@@ -76,6 +81,6 @@ theorem long_original (t : K) :
   apply (modelEquivNatural K).injective
   apply Subtype.ext
   simpa only [map_mul,map_inv,longWord_native,positiveModel_native,modelEquivNatural_root,
-    Subgroup.coe_mul,Subgroup.coe_inv] using long_native K t
+    Subgroup.coe_mul,Subgroup.coe_inv] using! long_native K t
 
 end SymmetricSubgroupAsymptotics.CFSGGTwoSimpleWeylNegative

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSubgroups
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSubgroups
+
+@[expose] public section
 
 /-! A genuine graded matrix unit transports strict triangularity to the
 transported grading. This tracks literal integer weights, independently
@@ -33,7 +37,7 @@ theorem conjugate_mem_strict (ell : I → W) (height : W → ℤ) (e : W ≃ W)
         · have hk' : e.symm (ell i) = ell k :=
             (congrArg e.symm hk).trans (e.symm_apply_apply (ell k))
           have hkl : height (ell k) ≤ height (ell l) := by
-            simpa only [hk', ← hl] using hij
+            simpa only [hk', ← hl] using! hij
           rw [Matrix.sub_apply, hu' k l hkl, sub_self, mul_zero]
         · rw [hp i k hk, zero_mul]
       rw [hinner, zero_mul]

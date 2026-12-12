@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.CFSGONFirstSquareRowZeroPilot
 65..80. All numerical commands are separate
 per row. Checked source columns are reused. No full matrix identity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 open scoped Matrix BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGONFirstSquareRows65Through80

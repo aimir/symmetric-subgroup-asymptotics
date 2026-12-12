@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7ExceptionalCatalogue
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7ExceptionalCatalogue
+
+@[expose] public section
 
 /-!
 # Quadratic decay of the B6 rank-tail scalar
@@ -11,6 +15,7 @@ certified B6 action.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped Classical
@@ -31,16 +36,16 @@ theorem eventually_succ_le_two_rpow {gamma : ℝ} (hgamma : 0 < gamma) :
   have hnpos : (0 : ℝ) < n := by
     exact_mod_cast (show 0 < n by omega)
   have hexp' : (2 : ℝ) ^ (-(gamma / 2) * n) ≤ 1 / (n : ℝ) := by
-    simpa using hexp
+    simpa using! hexp
   have hsmall : ((n + 1 : ℕ) : ℝ) * (2 : ℝ) ^ (-gamma * n) ≤ 1 := by
     calc
-      _ ≤ 2 * (2 : ℝ) ^ (-(gamma / 2) * n) := by simpa using hpoly
+      _ ≤ 2 * (2 : ℝ) ^ (-(gamma / 2) * n) := by simpa using! hpoly
       _ ≤ 2 * (1 / (n : ℝ)) :=
         mul_le_mul_of_nonneg_left hexp' (by norm_num)
       _ ≤ 1 := by
         rw [mul_one_div]
         exact (div_le_iff₀ hnpos).2 (by
-          simpa using (show (2 : ℝ) ≤ n by exact_mod_cast hn))
+          simpa using! (show (2 : ℝ) ≤ n by exact_mod_cast hn))
   calc
     ((n + 1 : ℕ) : ℝ) =
         (((n + 1 : ℕ) : ℝ) * (2 : ℝ) ^ (-gamma * n)) *
@@ -85,7 +90,7 @@ theorem preE7B6ExceptionalScalar_eventually
   have hbM : b ≤ M := Nat.le_add_right _ _
   have hMN : N ≤ M := hbN.trans hbM
   have hM3 : M ≤ 3 * b := by
-    simpa only [M, q] using b6_rankTail_degree_le_three_mul b hb1
+    simpa only [M, q] using! b6_rankTail_degree_le_three_mul b hb1
   have hM3R : (M : ℝ) ≤ 3 * (b : ℝ) := by exact_mod_cast hM3
   have hM0 : (0 : ℝ) ≤ M := by positivity
   have hb0 : (0 : ℝ) ≤ b := by positivity
@@ -149,7 +154,7 @@ theorem preE7B6ExceptionalScalar_eventually
     have hsquare' :
         (M : ℝ) ^ 2 / 16 - 13 * (q : ℝ) * b / 50 ≤
           (b : ℝ) ^ 2 / 16 - (b : ℝ) ^ 2 / 10000 + 1 / 4 := by
-      simpa only [M, q, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat] using
+      simpa only [M, q, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat] using!
         hsquare
     dsimp [epsilon, gamma] at heM ⊢
     push_cast at hsquare' ⊢

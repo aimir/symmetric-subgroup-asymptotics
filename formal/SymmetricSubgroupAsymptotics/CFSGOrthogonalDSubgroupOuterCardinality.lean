@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDCenterCardinality
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexCardinality
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDProjectiveCenter
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDCharTwoQuantitative
-import SymmetricSubgroupAsymptotics.CFSGOuterCardinalityCancellation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDCenterCardinality
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexCardinality
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDProjectiveCenter
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDCharTwoQuantitative
+public import SymmetricSubgroupAsymptotics.CFSGOuterCardinalityCancellation
+
+@[expose] public section
 
 /-! Inner/outer cancellation with the literal automorphism-subgroup index
 retained. This is useful for the natural-point stabilizer of D4: its index
@@ -10,6 +14,7 @@ is three even though it may interchange the two maximal-space types.
 The supplied subgroup count is still a premise of this counting lemma;
 the actual geometric reconstruction must establish that count. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDSubgroupOuterCardinality
 open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDIndexQuadraticForm

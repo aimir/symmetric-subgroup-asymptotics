@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PrimeCoordinateRanks
-import SymmetricSubgroupAsymptotics.OrbitProfileFromOrbits
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeCoordinateRanks
+public import SymmetricSubgroupAsymptotics.OrbitProfileFromOrbits
+
+@[expose] public section
 
 /-!
 # Prime-character excess is witnessed on an actual original orbit
@@ -13,6 +17,7 @@ introduced.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

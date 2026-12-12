@@ -4,6 +4,7 @@ import Mathlib.GroupTheory.SpecificGroups.Cyclic
 /-! Choose an actual nonidentity cubic generator of an actual Sylow
 subgroup of cardinal three; its literal subgroup is retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.CubicSylowGenerator
@@ -16,7 +17,7 @@ theorem exists_generator {G : Type} [Group G] [Finite G]
   obtain ⟨z,hz⟩ := isCyclic_iff_exists_zpowers_eq_top.mp (inferInstance : IsCyclic S)
   have ho : orderOf z = 3 := (orderOf_eq_card_of_zpowers_eq_top hz).trans hcard
   have hcube : z^3 = 1 := by
-    simpa only [ho] using pow_orderOf_eq_one z
+    simpa only [ho] using! pow_orderOf_eq_one z
   have hne : z ≠ 1 := by
     intro h
     rw [h,orderOf_one] at ho

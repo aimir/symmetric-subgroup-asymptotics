@@ -12,6 +12,7 @@ The free line direction is the actual vector u with Q(u)!=0; each
 line has at most two level points. Two genuine linear-functional
 kernels identify the remaining cardinal as q^(dim V-2). -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -24,7 +25,7 @@ theorem affine_line_formula (Q : QuadraticForm K V) (u w : V) (s : K) :
     Q (w + s • u) = Q u * s ^ 2 + Q.polarBilin w u * s + Q w := by
   have h : Q (w + s • u) - Q w - Q (s • u) = s * Q.polarBilin w u := by
     change QuadraticMap.polar Q w (s • u) = s * QuadraticMap.polar Q w u
-    simpa only [smul_eq_mul] using (QuadraticMap.polar_smul_right Q s w u)
+    simpa only [smul_eq_mul] using! (QuadraticMap.polar_smul_right Q s w u)
   calc
     _ = (s * Q.polarBilin w u + Q (s • u)) + Q w :=
       sub_eq_iff_eq_add.mp (sub_eq_iff_eq_add.mp h)

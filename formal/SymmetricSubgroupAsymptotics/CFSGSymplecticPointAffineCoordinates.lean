@@ -5,6 +5,7 @@ import Mathlib.Tactic.Ring
 obey the natural affine multiplication law. The partner is not assumed
 fixed. These identities work over every field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix BigOperators
@@ -21,10 +22,10 @@ theorem tailMatrix_mul_of_fixed_first (r : ℕ) (A B : Mat K (r+1))
   ext i j
   have hp : A (tailIndex r i) (Sum.inl 0) = 0 := by
     have h := fixed_basis_column (r+1) A (Sum.inl 0) heA (tailIndex r i)
-    cases i <;> simpa [tailIndex, Pi.single_apply] using h
+    cases i <;> simpa [tailIndex, Pi.single_apply] using! h
   have hn : B (Sum.inr 0) (tailIndex r j) = 0 := by
     have h := fixed_positive_basis_row (r+1) B hB 0 heB (tailIndex r j)
-    cases j <;> simpa [tailIndex, Pi.single_apply] using h
+    cases j <;> simpa [tailIndex, Pi.single_apply] using! h
   simp only [tailIndex] at hp hn
   simp only [tailMatrix, Matrix.submatrix_apply, Matrix.mul_apply,
     Fintype.sum_sum_type, Fin.sum_univ_succ, tailIndex, Sum.map_inl, Sum.map_inr,
@@ -41,10 +42,10 @@ theorem partnerColumn_mul (r : ℕ) (A B : Mat K (r+1))
   funext i
   have hp : A (tailIndex r i) (Sum.inl 0) = 0 := by
     have h := fixed_basis_column (r+1) A (Sum.inl 0) heA (tailIndex r i)
-    cases i <;> simpa [tailIndex, Pi.single_apply] using h
+    cases i <;> simpa [tailIndex, Pi.single_apply] using! h
   have hn : B (Sum.inr 0) (Sum.inr 0) = 1 := by
     have h := fixed_positive_basis_row (r+1) B hB 0 heB (Sum.inr 0)
-    simpa only [Pi.single_eq_same] using h
+    simpa only [Pi.single_eq_same] using! h
   simp only [tailIndex] at hp
   simp only [partnerColumn, tailMatrix, Matrix.submatrix_apply, Matrix.mul_apply,
     Matrix.mulVec, dotProduct, Pi.add_apply, Fintype.sum_sum_type,

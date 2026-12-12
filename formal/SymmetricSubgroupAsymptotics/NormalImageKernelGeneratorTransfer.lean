@@ -6,6 +6,7 @@ may hold only outside one distinguished normal subgroup; unlike a global
 normal cover, it need not hold for every nontrivial normal subgroup. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -54,7 +55,7 @@ theorem normal_generating_tuple_of_forced_kernel_intersection
     apply MonoidHom.mem_ker.mpr
     rw [map_mul, map_inv, hln, mul_inv_cancel]
   have hprod := L.mul_mem (hker hdiff) hl
-  simpa only [inv_mul_cancel_right] using hprod
+  simpa only [inv_mul_cancel_right] using! hprod
 
 theorem normalGen_le_of_forced_kernel_intersection
     {G Q : Type} [Group G] [Group Q] [Finite G]

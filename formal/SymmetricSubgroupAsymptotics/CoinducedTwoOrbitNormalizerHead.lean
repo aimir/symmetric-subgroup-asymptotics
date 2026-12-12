@@ -62,11 +62,11 @@ theorem evaluation_injective (hz : Representation.invariants rho = ⊥)
     have hleft0 (h : H) : v.1.1 (h : G) = 0 := by
       have hh := v.1.2 h 1
       change v.1.1 ((h : G) * 1) = rho h (v.1.1 1) at hh
-      simpa only [mul_one, hidentity, map_zero] using hh
+      simpa only [mul_one, hidentity, map_zero] using! hh
     have hleftc (h : H) : v.1.1 ((h : G) * c) = 0 := by
       have hh := v.1.2 h c
       change v.1.1 ((h : G) * c) = rho h (v.1.1 c) at hh
-      simpa only [hc, map_zero] using hh
+      simpa only [hc, map_zero] using! hh
     apply Subtype.ext
     apply Subtype.ext
     funext x

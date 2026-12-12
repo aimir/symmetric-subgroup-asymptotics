@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.ActualWreathChiefWeightedPrimeBudget
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathChiefWeightedPrimeBudget
+
+@[expose] public section
 
 /-! SAME-chief weighted ordinary costs from bounds on the literal local
 induced capacities. Unlike an abstract ElementaryCharge callback, this
@@ -6,6 +10,7 @@ interface can consume stronger theorems about actual local charts without
 adding unproved fields to the older charge structure. No extension-rank
 claim or final scalar estimate is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ActualWreathChiefLayerWeightBudget
 open ActualWreathChiefWeightedPrimeBudget ActualWreathChiefPrimeMultiplicityBudget
@@ -24,11 +29,11 @@ theorem cost_le_weightedOrder {i : I} {S : ActualWreathCompressionState Q I} {n 
   have hw0 : ∀ p, 0 ≤ weight p := fun p => le_trans (by norm_num) (hw p)
   induction h with
   | terminal S hD =>
-      simpa only [Nat.cast_zero] using weightedOrder_nonneg weight hw0 (Nat.card S.D)
+      simpa only [Nat.cast_zero] using! weightedOrder_nonneg weight hw0 (Nat.card S.D)
   | vanishing S D' phi hphi hmin hz n next ih =>
       exact ih.trans (weightedOrder_mono_of_dvd weight hw0
         (Nat.card_pos (α := D')).ne' (Nat.card_pos (α := S.D)).ne'
-        (Subgroup.card_dvd_of_surjective phi hphi))
+        (Subgroup.card_dvd_of_surjective (f := phi) hphi))
   | elementary S D' phi hphi hmin C n next ih =>
       have hc := hcap S phi C
       change (ActualWreathElementaryOrdinaryStep.layerCapacity S phi C i : ℝ) ≤
@@ -43,7 +48,7 @@ theorem cost_le_weightedOrder {i : I} {S : ActualWreathCompressionState Q I} {n 
       rw [←weightedOrder_mul weight (Nat.card_pos (α := phi.ker)).ne'
         (Nat.card_pos (α := D')).ne',
         ActualWreathChiefHalfOrderBudget.card_kernel_mul_card_of_surjective phi hphi] at hh
-      simpa only [Nat.cast_add] using hh
+      simpa only [Nat.cast_add] using! hh
   | nonabelian S D' phi hphi hmin hnc hne C j n next ih =>
       have hc := factor_genRank_le_local_cardFactors S.rho phi S.rho_injective C j
       have hcR : (MarkedC4.genRank (C.factor j) : ℝ) ≤
@@ -54,7 +59,7 @@ theorem cost_le_weightedOrder {i : I} {S : ActualWreathCompressionState Q I} {n 
       rw [←weightedOrder_mul weight (Nat.card_pos (α := phi.ker)).ne'
         (Nat.card_pos (α := D')).ne',
         ActualWreathChiefHalfOrderBudget.card_kernel_mul_card_of_surjective phi hphi] at hh
-      simpa only [Nat.cast_add] using hh
+      simpa only [Nat.cast_add] using! hh
 
 theorem exists_weightedOrder_bound (S : ActualWreathCompressionState Q I)
     (i : I) (weight : ℕ → ℝ) (hw : ∀ p, 1 ≤ weight p)

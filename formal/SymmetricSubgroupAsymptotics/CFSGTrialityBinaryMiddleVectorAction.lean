@@ -8,6 +8,7 @@ agrees with literal matrix conjugation for degree-preserving elements.
 Its displayed positive parameters are exactly the proved regular
 translation action on the eight actual norm-curve basis vectors. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityBinaryMiddleVectorAction

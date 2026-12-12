@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGThreeNodeFoldedBraid
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckA2Braid
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylSquareTorus
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalWeyl
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGThreeNodeFoldedBraid
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckA2Braid
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylSquareTorus
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalWeyl
+
+@[expose] public section
 
 /-! Actual characteristic-two Geck Weyl involutions and the folded A3
 four-term braid. One realization datum is retained throughout. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoGeckCharTwoFoldedBraid

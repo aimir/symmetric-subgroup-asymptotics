@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourInnerBracketCommutator
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryMiddleSquareSaving
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourInnerBracketCommutator
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryMiddleSquareSaving
+
+@[expose] public section
 
 /-! The actual whole-block inner commutator kills the outer character.
 Together with the proved middle-square relation, the binary abelian image
@@ -7,6 +11,7 @@ has at most two elements. The literal positive/derived intersection and
 its faithful Tits full-centre-quotient image have at least 2048 elements.
 No simplicity, known derived index or two-Sylow generation is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOuterSaving

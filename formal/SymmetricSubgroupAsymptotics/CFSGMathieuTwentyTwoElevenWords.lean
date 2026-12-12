@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.External.CFSG.Models.Mathieu22
 by the bounded primary diagnostic. Definitions alone certify nothing;
 the separate finite certificates check the actual original permutations. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyTwoElevenWords
 open CFSG.Models.Mathieu22Construction

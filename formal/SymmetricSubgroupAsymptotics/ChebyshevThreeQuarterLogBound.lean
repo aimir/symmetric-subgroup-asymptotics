@@ -1,16 +1,21 @@
-import SymmetricSubgroupAsymptotics.TraceyElementarySharperLogBudget
+module
+
+public import SymmetricSubgroupAsymptotics.TraceyElementarySharperLogBudget
+
+@[expose] public section
 
 /-! A uniform elementary improvement to the proved Chebyshev entropy
 constant. The only numerical exp/log constants are existing Mathlib
 proved rational bounds. There is no new analytic or published input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ChebyshevThreeQuarterLogBound
 
 theorem log_le_three_quarters_sqrt (x : ℝ) (hx : 0 ≤ x) :
     Real.log x ≤ (3/4)*Real.sqrt x := by
   by_cases hz : x = 0
-  · simpa only [hz,Real.log_zero,Real.sqrt_zero,mul_zero] using (le_rfl : (0 : ℝ) ≤ 0)
+  · simpa only [hz,Real.log_zero,Real.sqrt_zero,mul_zero] using! (le_rfl : (0 : ℝ) ≤ 0)
   · have hxpos : 0 < x := lt_of_le_of_ne hx (Ne.symm hz)
     have hs : 0 < Real.sqrt x := Real.sqrt_pos.mpr hxpos
     have he : (8/3 : ℝ) ≤ Real.exp 1 := by linarith [Real.exp_one_gt_d9]

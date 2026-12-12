@@ -6,6 +6,7 @@ import Mathlib.Logic.Equiv.Fin.Basic
 physical tail remains on P. Dependent physical factors and ACTUAL marker
 coordinate images form the bounded R-side, including vertical markers. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualMarkedRDTSource

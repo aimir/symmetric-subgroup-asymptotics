@@ -1,14 +1,20 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixCommutingFirstLayers
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingFactor
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSimpleBracketDegrees
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixCommutingFirstLayers
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingFactor
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSimpleBracketDegrees
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartan
+
+@[expose] public section
 
 /-! Nonzero first-layer parameters on adjacent simple axes cannot
 commute in the SAME actual positive matrix group, in every field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateAdjacentLeadingNoncommute
+attribute [local instance 100] LieRing.ofAssociativeRing
 open CFSGIntegerMatrixPairing CFSGNormTwoRootPairing CFSGSerreQuadraticMatrix
 open CFSGNormTwoGeckIntegralRealization CFSGNormTwoGeckHeightSupport
 open CFSGNormTwoGeckPositivePGroup CFSGNormTwoGeckPositiveFirstLayer
@@ -38,6 +44,7 @@ theorem adjacent_leading_not_commute (u v : U) (i j : Fin r) (a b : K)
     (hu : leadingCoordinates A hd hs hp ho K u.val=(Pi.single i a : Fin r→K))
     (hv : leadingCoordinates A hd hs hp ho K v.val=(Pi.single j b : Fin r→K)) :
     ¬Commute u v := by
+  classical
   intro hc
   have hu' := (positive_firstLayer_mem_span A hs hp b₀ s₀ coordinateHeight
     (simple_height A hd hs hp ho) K u.val u.property).1
@@ -47,7 +54,8 @@ theorem adjacent_leading_not_commute (u v : U) (i j : Fin r) (a b : K)
   have hz := firstLayers_lie_eq_zero w u.val v.val hu' hv' hc'
   rw [firstLayer_of_leading_single A hd hs hp ho K u i a hu,
     firstLayer_of_leading_single A hd hs hp ho K v j b hv,
-    smul_lie,lie_smul,smul_smul] at hz
+    smul_lie a (fieldRoot D K false i) (b • fieldRoot D K false j),
+    lie_smul b (fieldRoot D K false i) (fieldRoot D K false j), smul_smul] at hz
   have hcartan : (b₀).cartanMatrix (s₀ j) (s₀ i)= -1 := by
     rw [CFSGNormTwoRootPairing.coordinate_cartan_transpose A hd hs hp ho]
     exact hij

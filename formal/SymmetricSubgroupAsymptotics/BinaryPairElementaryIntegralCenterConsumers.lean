@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.QuotientCenterIntegralCoinvariants
 /-! The two useful dimension budgets retain complete integral orders for
 every original normal preimage of a nonabelian quotient center. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 

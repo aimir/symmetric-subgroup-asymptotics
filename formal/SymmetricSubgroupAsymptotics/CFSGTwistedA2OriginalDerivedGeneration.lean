@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2IsometricGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2IsometricGeneration
+
+@[expose] public section
 
 /-! The two ACTUAL original unipotent subgroups generate the ORIGINAL
 fixed-source derived group. Actual isometric lifts are eliminated in

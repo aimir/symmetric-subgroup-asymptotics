@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiSimpleIndexReduction
-import SymmetricSubgroupAsymptotics.CFSGPSLTwoIndexNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiSimpleIndexReduction
+public import SymmetricSubgroupAsymptotics.CFSGPSLTwoIndexNumerics
+
+@[expose] public section
 
 /-! Exact simple-index dispatch for the pinned rank-one type-A model.
 The model is the original projective special linear group over q.Field;
 the original small-field guard supplies its cardinality-at-least-four
 hypothesis. Higher-rank type A remains an explicit open obligation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction
@@ -16,7 +21,7 @@ theorem typeA_rank_one_simpleIndexBounds (q : CFSG.PrimePower)
     ∀ ell : ℕ, LeastProperIndex (CFSG.Models.A 1 q) ell →
       ell^2<Nat.card (CFSG.Models.A 1 q) ∧
         (Nat.card (Outer (CFSG.Models.A 1 q)) : ℝ)≤3*Real.logb 2 ell := by
-  have hfield : 4≤Nat.card q.Field := by simpa only [q.card_field] using hq
+  have hfield : 4≤Nat.card q.Field := by simpa only [q.card_field] using! hq
   exact CFSGPSLTwoGeometry.simpleIndexBounds hfield
 
 /-- The existing residual predicate with precisely the now-proved A1

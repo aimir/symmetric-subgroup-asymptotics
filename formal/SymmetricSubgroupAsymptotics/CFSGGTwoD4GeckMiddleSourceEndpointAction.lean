@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleSourceNormalizer
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleFullCentralLine
-import Mathlib.GroupTheory.GroupAction.ConjAct
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleSourceNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleFullCentralLine
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+
+@[expose] public section
 
 /-! Honest endpoint data on the actual source normalizer intersection.
 The normal radical is equivalent to the same fixed middle group, and
 both the full central embedding and quotient action use that equivalence.
 No complement, automorphism lift or new recognition premise is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleSourceEndpointAction

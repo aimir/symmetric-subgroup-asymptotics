@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeOppositionLattice
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeOpposition
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPairedModelWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeOppositionLattice
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeOpposition
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPairedModelWords
+
+@[expose] public section
 
 /-! The pinned opposition has involutive lattice action and commutes on
 that lattice with each of the two relative reflections. The certificates
 are products of one explicit six-coordinate signed permutation and the
 two small relative words. No equality of original group words is inferred. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix
@@ -91,6 +96,6 @@ theorem opposition_simple_linear_commute (b : Bool) :
     rw [latticeWord_append,latticeWord_append,opposition_matrix]
     exact signedDiagram_commute b
   have h := linearAction_eq_of_latticeWord_eq _ _ hm
-  simpa only [linearAction_append] using h
+  simpa only [linearAction_append] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGReeFFourOppositionWordAction

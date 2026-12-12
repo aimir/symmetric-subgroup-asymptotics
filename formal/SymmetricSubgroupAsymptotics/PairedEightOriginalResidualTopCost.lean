@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.FusionEpimorphismTransport
 published literal top costs transport to this top by the first isomorphism
 theorem, including denominators which are not contained in the kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PairedEightOriginalResidualTopCost
 open Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedSubgroupPeeling
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterFixedInversion
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFixedInversion
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedSubgroupPeeling
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterFixedInversion
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFixedInversion
+
+@[expose] public section
 
 /-! The actual single-letter opposed blocks have cardinal q and q².
 Their first-peel identities retain the literal residual subgroup; no
 eight-step positive-group count is inferred here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -50,7 +55,7 @@ theorem simple_inversion_card (m : ℕ) (b : Bool) :
       (2^(2*m+1))^(if b then 2 else 1) := by
   cases b
   · rw [simple_inversion_eq_block]
-    simpa only [Bool.false_eq_true,if_false,pow_one] using fixedOuterInversion_card m
+    simpa only [Bool.false_eq_true,if_false,pow_one] using! fixedOuterInversion_card m
   · rw [simple_inversion_eq_block]
     exact fixedMiddleInversion_card m
 

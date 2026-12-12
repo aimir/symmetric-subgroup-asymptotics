@@ -10,6 +10,7 @@ import Lean.Elab.Tactic.Omega
 partition is an image of a composition, so no partition-number census
 is required. The resulting budget meets the GM cube from n=7 onward. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPartitionBudget

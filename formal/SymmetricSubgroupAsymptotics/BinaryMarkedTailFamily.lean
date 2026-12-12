@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryMarkedTailImage
-import Mathlib.Tactic.Convert
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryMarkedTailImage
+public import Mathlib.Tactic.Convert
+
+@[expose] public section
 
 /-! The actual family-level induction step. The tail family is an arbitrary
 predicate on literal subgroups of the original B. Original survival is
@@ -7,6 +11,7 @@ transported by exact reconstruction, and every marked sum uses the same
 actual tail L before applying the checked fixed-tail Goursat peel.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -103,6 +108,7 @@ theorem core_sum_eq_iterated
         if P (decode R ⟨L,K⟩) then w L.1 (axis K)*mark K.1 x y z else 0 :=
   Fintype.sum_sigma _
 
+set_option backward.isDefEq.respectTransparency true in
 /-- The fixed-tail theorem is applied to the exact selected subgroup,
 with survival still evaluated on its original decoded subgroup. -/
 theorem core_tail_weighted_peel (hA : IsPGroup 2 A)
@@ -116,7 +122,7 @@ theorem core_tail_weighted_peel (hA : IsPGroup 2 A)
           mark L.1 (x+(centerSlope N : ℝ)) (y+(derivedSlope N : ℝ)) z := by
   have h := surviving_weighted_peel (A := A) (B := L.1) hA hL
     (fun K : Full A L.1 => P (decode R ⟨L,K⟩)) (w L.1) hw x y z hy hz
-  convert (config := { transparency := .reducible }) h
+  convert (config := { transparency := .instances }) h
 
 theorem cores_sum_le_peels (hA : IsPGroup 2 A)
     (hR : ∀ L : Subgroup B, R L → IsPGroup 2 L)

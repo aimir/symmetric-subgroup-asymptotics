@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.PrimeFrattini
-import SymmetricSubgroupAsymptotics.PrimeCharacterSubgroupCapacity
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
-import Mathlib.Data.Nat.Log
-import Mathlib.Logic.Function.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeFrattini
+public import SymmetricSubgroupAsymptotics.PrimeCharacterSubgroupCapacity
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Logic.Function.Basic
+
+@[expose] public section
 
 /-! Actual generators obtained by lifting the original prime quotient.
 For any onto map, a small subset of the SAME original generator indices
 already maps onto the target. No generating-set rank theorem is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGConnectedBipartiteOrientation
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGConnectedBipartiteOrientation
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! The subgroup preserving the two sides of a connected bipartite geometry
 has index at most two. The action is literal, and its kernel need not be
 trivial. This separates the orientation factor from subsequent collineation
 counts. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGColorOrientationIndex
@@ -19,7 +24,7 @@ def colorStabilizer (c : Γ.Coloring Bool) : Subgroup G where
     rw [mul_smul, hg, hh]
   inv_mem' := by
     intro g hg v
-    simpa using (hg (g⁻¹ • v)).symm
+    simpa using! (hg (g⁻¹ • v)).symm
 
 def translateColoring (c : Γ.Coloring Bool)
     (hact : ∀ g : G, ∀ v w, Γ.Adj v w → Γ.Adj (g • v) (g • w))
@@ -36,7 +41,7 @@ def cosetColoring (c : Γ.Coloring Bool)
     have hh : ∀ v, c ((g⁻¹ * h) • v) = c v :=
       (QuotientGroup.leftRel_apply.mp hrel)
     ext v
-    simpa [translateColoring, mul_smul] using hh (h⁻¹ • v))
+    simpa [translateColoring, mul_smul] using! hh (h⁻¹ • v))
 
 theorem cosetColoring_injective (c : Γ.Coloring Bool)
     (hact : ∀ g : G, ∀ v w, Γ.Adj v w → Γ.Adj (g • v) (g • w)) :
@@ -49,7 +54,7 @@ theorem cosetColoring_injective (c : Γ.Coloring Bool)
   intro v
   have hv := congrArg (fun z : Γ.Coloring Bool => z (h • v)) heq
   change c (g⁻¹ • (h • v)) = c (h⁻¹ • (h • v)) at hv
-  simpa [mul_smul] using hv
+  simpa [mul_smul] using! hv
 
 theorem index_le_two (hΓ : Γ.Connected) (c : Γ.Coloring Bool)
     (hact : ∀ g : G, ∀ v w, Γ.Adj v w → Γ.Adj (g • v) (g • w)) :

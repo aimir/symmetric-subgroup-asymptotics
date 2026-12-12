@@ -12,6 +12,7 @@ the eight-frame consumer.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -26,7 +27,7 @@ theorem stabilizer_card_six_of_card_fortyEight
     (hT : Nat.card T = 48) :
     Nat.card (MulAction.stabilizer T (0 : Fin 8)) = 6 := by
   have hindex : (MulAction.stabilizer T (0 : Fin 8)).index = 8 := by
-    simpa only [Nat.card_fin] using
+    simpa only [Nat.card_fin] using!
       MulAction.index_stabilizer_of_transitive T (0 : Fin 8)
   have hcard := (MulAction.stabilizer T (0 : Fin 8)).card_mul_index
   rw [hindex, hT] at hcard

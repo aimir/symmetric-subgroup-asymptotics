@@ -1,17 +1,23 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOrthogonalAdjoint
-import SymmetricSubgroupAsymptotics.CFSGFiniteEndomorphismWords
-import SymmetricSubgroupAsymptotics.CFSGThreeLetterWordDegree
-import SymmetricSubgroupAsymptotics.CFSGNormTwoOrthogonalTripleNorms
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOrthogonalAdjoint
+public import SymmetricSubgroupAsymptotics.CFSGFiniteEndomorphismWords
+public import SymmetricSubgroupAsymptotics.CFSGThreeLetterWordDegree
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoOrthogonalTripleNorms
+
+@[expose] public section
 
 /-! An actual orthogonal triple has adjoint fourth power zero on the
 SAME generated rational Geck Lie algebra. Operator words retain original
 lattice degrees; the proof uses integer counts rather than an expanded
 eighty-one-term matrix identity. No triality-model identification is made. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOrthogonalTripleAdjoint
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 open CFSGIntegerMatrixPairing CFSGNormTwoRootPairing CFSGNormTwoPairingBounds
 open CFSGNormTwoGeckLatticeDegree CFSGGradedMatrixSupport CFSGGradedMatrixLieDegree
 open CFSGGradedMatrixHomogeneousLieSpan CFSGNormTwoCoordinateHomogeneousDegrees
@@ -23,7 +29,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
     [(rootPairing A hs hp).IsReduced] [(rootPairing A hs hp).IsIrreducible]
 
 local notation "b₀" => coordinateBase A hd hs hp ho
-private abbrev CoordMat := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) ℚ
+abbrev CoordMat := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) ℚ
 local notation "Mat" => CoordMat A hd hs hp ho
 local notation "ell" => latticeWeight A hs hp b₀
 local notation "L" => RootPairing.GeckConstruction.lieAlgebra b₀
@@ -44,7 +50,7 @@ private theorem ad_word_supported (a : Fin 3→Roots A) (X : Fin 3→Mat)
     Supported ell (fun v=>v+(d+(w.map (fun i=>(a i).val)).sum))
       (applyWord (fun i=>LieAlgebra.ad ℚ Mat (X i)) w M) := by
   induction w with
-  | nil=>simpa only [List.map_nil,List.sum_nil,add_zero] using hMd
+  | nil=>simpa only [List.map_nil,List.sum_nil,add_zero] using! hMd
   | cons i w ih=>
     apply supported_congr (supported_lie ell (a i).val
       (d+(w.map (fun j=>(a j).val)).sum) (X i) _ (hXa i) ih)
@@ -95,7 +101,7 @@ private theorem four_letter_word_zero (a : Fin 3→Roots A)
     · rw [hword]
       have hh := root_four_steps_norm_ge_six A hs hp (⟨d,hc⟩ : Roots A)
         (a 0) (a 1) (a 2) h01 h02 h12 x y z hx hy hz hsum
-      dsimp only at hh
+      dsimp -failIfUnchanged only at hh
       omega
   exact CFSGNormTwoCoordinateOrthogonalAdjoint.supported_eq_zero_of_norm_ge_four
     A hd hs hp ho _ _ (ad_word_mem A hd hs hp ho X hX w M hM)

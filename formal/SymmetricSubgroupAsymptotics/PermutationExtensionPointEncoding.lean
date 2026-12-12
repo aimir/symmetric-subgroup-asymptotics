@@ -5,6 +5,9 @@ import Mathlib.Logic.Equiv.Fin.Basic
 shadow is the permutation homomorphism extendDomainHom. This transports
 already checked packed rows without producing any new permutation table. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.PermutationExtensionPointEncoding
 

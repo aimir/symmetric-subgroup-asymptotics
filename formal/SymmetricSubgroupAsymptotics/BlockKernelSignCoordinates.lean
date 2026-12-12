@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BlockKernelClassBound
-import Mathlib.GroupTheory.Perm.Sign
+module
+
+public import SymmetricSubgroupAsymptotics.BlockKernelClassBound
+public import Mathlib.GroupTheory.Perm.Sign
+
+@[expose] public section
 
 /-!
 # Binary signs on the literal block kernel
@@ -13,12 +17,13 @@ used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
 namespace SymmetricSubgroupAsymptotics
 
-private def binarySignUnitHom : ℤˣ →* Multiplicative (ZMod 2) where
+def binarySignUnitHom : ℤˣ →* Multiplicative (ZMod 2) where
   toFun z := Multiplicative.ofAdd (if z = 1 then 0 else 1)
   map_one' := by decide
   map_mul' z w := by

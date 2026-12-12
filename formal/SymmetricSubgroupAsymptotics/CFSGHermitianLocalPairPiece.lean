@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianMixedMaximalSpace
-import SymmetricSubgroupAsymptotics.CFSGHermitianPointFunctionals
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianMixedMaximalSpace
+public import SymmetricSubgroupAsymptotics.CFSGHermitianPointFunctionals
+
+@[expose] public section
 
 /-! Literal orthogonal singular vectors lie in one actual maximal
 singular subspace. The same local representative determines their image
 coefficients from point membership, without an ambient extension. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
@@ -21,7 +26,7 @@ theorem exists_hermitian_maximal_contains_pair (sigma : K ≃+* K) (H : Matrix I
     intro v hv
     obtain ⟨a,rfl⟩ := Submodule.mem_span_singleton.mp hv
     have hh := hermitianPair_smul sigma H 1 a z w
-    simpa only [one_smul, map_one, one_mul, hzw, mul_zero] using hh
+    simpa only [one_smul, map_one, one_mul, hzw, mul_zero] using! hh
   have hwz' : Orthogonal sigma H (K ∙ w) (K ∙ z) := by
     intro v hv u hu
     exact (hswap u v).mp (hzw' u hu v hv)

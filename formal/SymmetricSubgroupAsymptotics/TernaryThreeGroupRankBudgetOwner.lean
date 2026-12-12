@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.C1DegreeNineRankBudget
-import SymmetricSubgroupAsymptotics.FusionSourceRestriction
-import SymmetricSubgroupAsymptotics.TernaryThreeGroupPhysicalOwner
+module
+
+public import SymmetricSubgroupAsymptotics.C1DegreeNineRankBudget
+public import SymmetricSubgroupAsymptotics.FusionSourceRestriction
+public import SymmetricSubgroupAsymptotics.TernaryThreeGroupPhysicalOwner
+
+@[expose] public section
 
 /-!
 # The degree-nine ternary owner from its exact numerical source budget
@@ -12,6 +16,7 @@ way to produce the budget, but it is not carried through the numerical proof.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

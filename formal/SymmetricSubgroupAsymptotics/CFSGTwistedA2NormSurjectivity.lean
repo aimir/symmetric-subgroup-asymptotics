@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedField
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentArrays
-import Mathlib.Tactic.Linarith
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedField
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentArrays
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! The literal quadratic-extension norm is onto its ACTUAL Frobenius
 fixed field. In particular every second-coordinate parameter occurs in

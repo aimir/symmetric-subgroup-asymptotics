@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedDiagonalCardinality
-import Mathlib.Algebra.CharP.Two
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedDiagonalCardinality
+public import Mathlib.Algebra.CharP.Two
+
+@[expose] public section
 
 /-! The actual two-unit Ree torus as a group homomorphism. Squaring
 on its middle parameter is onto, including at the Tits field size. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorusGroup

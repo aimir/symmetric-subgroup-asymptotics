@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2OriginalFusionDirect
+module
+
+public import SymmetricSubgroupAsymptotics.Non2OriginalFusionDirect
+
+@[expose] public section
 
 /-!
 # Optional complete payloads for residual nonbinary fusion
@@ -11,6 +15,7 @@ residual surviving-epimorphism fibre is empty on every complete source.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical

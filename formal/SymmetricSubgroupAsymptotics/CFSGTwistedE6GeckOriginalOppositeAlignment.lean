@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckGeneratedOppositeAlignment
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedPositiveProjection
-import SymmetricSubgroupAsymptotics.CFSGQuotientOppositeAlignment
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckGeneratedOppositeAlignment
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedPositiveProjection
+public import SymmetricSubgroupAsymptotics.CFSGQuotientOppositeAlignment
+
+@[expose] public section
 
 /-! Actual opposite alignment descends to the SAME original simple
 twisted E6 model through the checked surjection from J. Only the genuine
 positive subgroup restriction is injective; no original automorphism
 is lifted and no faithfulness of the whole matrix action is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

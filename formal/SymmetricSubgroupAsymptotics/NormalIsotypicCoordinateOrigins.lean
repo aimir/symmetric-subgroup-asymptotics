@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.MinimalNormalIsotypicRelativeOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.SemisimpleSubdirectChart
+module
+
+public import SymmetricSubgroupAsymptotics.MinimalNormalIsotypicRelativeOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.SemisimpleSubdirectChart
+
+@[expose] public section
 
 /-! A normal subgroup of an ACTUAL homogeneous semisimple overgroup
 inherits coordinates with their original simple-factor origins. This
 makes the relative ordinary-generation theorem use the same original
 simple group, not a merely equicardinal replacement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.NormalIsotypicCoordinateOrigins

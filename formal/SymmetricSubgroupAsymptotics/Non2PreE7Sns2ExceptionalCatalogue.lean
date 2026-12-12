@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7ExceptionalCatalogue
-import SymmetricSubgroupAsymptotics.Non2PreE7Sns2RankTailNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7ExceptionalCatalogue
+public import SymmetricSubgroupAsymptotics.Non2PreE7Sns2RankTailNumerics
+
+@[expose] public section
 
 /-!
 # SNS2 in the mixed physical catalogue
@@ -11,6 +15,7 @@ entropy aggregation.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

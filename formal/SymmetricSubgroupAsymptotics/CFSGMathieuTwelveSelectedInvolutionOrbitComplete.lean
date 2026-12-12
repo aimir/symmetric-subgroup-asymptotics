@@ -19,6 +19,7 @@ import SymmetricSubgroupAsymptotics.CFSGMathieuTwelveSelectedInvolutionOrbitBloc
 All row bindings and transitions are checked exports; no class-size premise is supplied. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -405,18 +406,18 @@ private theorem selected_index (i : Fin 495) :
 theorem row_image (i : Fin 495) (p : Fin 12) :
     (rows i).val p = rowForward i p := by
   have h := (blockFacts (selectedBlock i)).row_image (selectedLocal i) p
-  simpa only [selected_index] using h
+  simpa only [selected_index] using! h
 
 theorem transition_check (s : Fin 4) (i : Fin 495) (p : Fin 12) :
     rowForward (nextIndex s i) (generatorPermutation s p) =
       generatorPermutation s (rowForward i p) := by
   have h := (blockFacts (selectedBlock i)).transition_check s (selectedLocal i) p
-  simpa only [selected_index] using h
+  simpa only [selected_index] using! h
 
 theorem code_encoding (i : Fin 495) :
     code i = ∑ p : Fin 12, (rowForward i p).val * 2^(4*p.val) := by
   have h := (blockFacts (selectedBlock i)).code_encoding (selectedLocal i)
-  simpa only [selected_index] using h
+  simpa only [selected_index] using! h
 
 private theorem code_adjacent (i : Fin 495) :
     ∀ hi : i.val+1 < 495, code i < code ⟨i.val+1,hi⟩ :=
@@ -438,7 +439,7 @@ theorem rows_injective : Function.Injective rows := by
   apply Finset.sum_congr rfl
   intro p _
   have hp := congrArg (fun z : M12 => (z.val p).val) hij
-  simpa only [row_image] using congrArg (fun n : ℕ => n*2^(4*p.val)) hp
+  simpa only [row_image] using! congrArg (fun n : ℕ => n*2^(4*p.val)) hp
 
 def certificate : Certificate x y x rows where
   base := 358
@@ -456,7 +457,7 @@ def certificate : Certificate x y x rows where
     apply Equiv.ext
     intro p
     simpa only [Subgroup.coe_mul,Equiv.Perm.mul_apply,row_image,generator_coe]
-      using transition_check s i p
+      using! transition_check s i p
 
 theorem selected_class_card : Nat.card {g : M12 // IsConj g x} = 495 :=
   FiniteGeneratedConjugacyOrbitCertificate.class_card_eq certificate

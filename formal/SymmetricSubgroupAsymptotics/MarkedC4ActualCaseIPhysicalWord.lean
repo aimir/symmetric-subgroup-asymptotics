@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualFullPhysicalWordPeel
 The actual physical projection and its entire Hall fibre are constructed;
 no product classification or encoding is supplied as an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualCaseIPhysicalWord

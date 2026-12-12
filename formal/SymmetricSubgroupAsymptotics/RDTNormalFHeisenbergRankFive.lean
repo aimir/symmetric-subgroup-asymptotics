@@ -11,6 +11,9 @@ import SymmetricSubgroupAsymptotics.NormalFPacketCoefficientMono
 nonabelian normal quotients, including arbitrary affine lifts. The complete
 fifteen-state natural registry is assembled by two reusable installers. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 open BinaryHeisenbergEightNaturalHeads
@@ -36,9 +39,9 @@ theorem heisenberg_rank_five_all_normal_quotients_unit
     rw [hzero] at hu
     norm_num at hu
     have hs := RDTNormalFSmallSixteenOrder.all_nonabelian_quotients hU
-      (by simpa only [Nat.card_fin] using F.card_points)
+      (by simpa only [Nat.card_fin] using! F.card_points)
       (by omega : Nat.card U ≤ 128) hrank N hnonab
-    simpa only [one_mul] using normalF_packet_coefficient_mono
+    simpa only [one_mul] using! normalF_packet_coefficient_mono
       1 (5/4) 8 4 (by norm_num) hs
   · exact F.heisenberg_full_kernel_unit_normalF_packet hU hrank hH hK hR N hnonab
   · exact F.heisenberg_head_one_registry_unit_normalF_packet hU hrank hH 2

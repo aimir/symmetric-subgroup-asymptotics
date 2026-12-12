@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineExactChooseDivisorCost
-import SymmetricSubgroupAsymptotics.ThreeComplementCeilingAggregation
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineSharedThreeComplementInterval
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineExactChooseDivisorCost
+public import SymmetricSubgroupAsymptotics.ThreeComplementCeilingAggregation
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineSharedThreeComplementInterval
+
+@[expose] public section
 
 /-! Every original binary affine action whose top degree has no other
 primary power above three, once its binary primary part is at least64.
@@ -8,6 +12,7 @@ The two small dimension-two exponents use the checked actual shared-head
 proof. All other cases use uniform scalar ranges; no census or fitted
 inequality is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineThreeComplementInterval
 open OriginalAffineBlockCharacteristicHead OriginalBinaryAffineExactChooseDivisorCost
@@ -38,7 +43,7 @@ theorem genRank_le_ceiling_of_three_mul_binary (hp : P.p = 2) (i : block.Points)
   let C : ℝ := totalMultiplicity d
   let m : ℝ := matchingMultiplicity d 2
   have ht : 2 ≤ t := by
-    simpa only [t,Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [t,Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have ht0 : t ≠ 0 := by omega
   have hd1 : 1 ≤ d := by
     by_contra hh
@@ -102,7 +107,7 @@ theorem genRank_le_ceiling_of_three_mul_binary (hp : P.p = 2) (i : block.Points)
   have htopR : (MarkedC4.genRank block.Top : ℝ) ≤
       (traceyPermutationGeneratorCeiling t : ℝ) := by
     exact_mod_cast (show MarkedC4.genRank block.Top ≤ traceyPermutationGeneratorCeiling t by
-      simpa only [t,Fintype.card_eq_nat_card] using htop)
+      simpa only [t,Fintype.card_eq_nat_card] using! htop)
   change (MarkedC4.genRank block.Top : ℝ) ≤
     (⌈(t : ℝ)/Real.sqrt (Real.logb 2 (t : ℝ))⌉₊ : ℝ) at htopR
   have hreal := ThreeComplementCeilingAggregation.aggregate_le a d t ha6 hd1 hregime
@@ -111,7 +116,7 @@ theorem genRank_le_ceiling_of_three_mul_binary (hp : P.p = 2) (i : block.Points)
   have hn : n = 2^d*t := by
     calc
       n = Nat.card block.Fibre*Nat.card block.Points := by
-        simpa only [Nat.card_fin] using block.degree_product.symm
+        simpa only [Nat.card_fin] using! block.degree_product.symm
       _ = 2^d*t := by
         rw [fibre_card_eq_prime_pow_dimension J block P,hp]
         simp only [d,t,Fintype.card_eq_nat_card]

@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4PointTypeAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4PointTypeAction
+
+@[expose] public section
 
 /-! The constructed actual point action preserves the actual
 point/plane incidence in both directions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace
@@ -29,7 +34,7 @@ theorem pointTypeAction_incidence (f : naturalPointTypeStabilizer K p)
   · intro h
     have hh := pointTypeAction_incidence_forward K p f⁻¹ (pointTypeAction K p f U)
       (singularActionHom K p 0 f.val P) h
-    simpa only [map_inv, Subgroup.coe_inv, Equiv.Perm.inv_def, Equiv.symm_apply_apply] using hh
+    simpa only [map_inv, Subgroup.coe_inv, Equiv.Perm.inv_def, Equiv.symm_apply_apply] using! hh
   · exact pointTypeAction_incidence_forward K p f U P
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

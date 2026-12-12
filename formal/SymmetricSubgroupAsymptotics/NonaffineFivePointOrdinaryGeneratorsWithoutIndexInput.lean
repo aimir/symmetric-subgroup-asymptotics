@@ -8,6 +8,7 @@ import SymmetricSubgroupAsymptotics.NaturalDegreeFiveSocleOrdinaryGenerators
 A5 by the internally proved Burnside theorem. No simple-index packet,
 Tracey input, or CFSG model distinction is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.NonaffineFivePointOrdinaryGeneratorsWithoutIndexInput
 open PrimitiveSocleRawStructure

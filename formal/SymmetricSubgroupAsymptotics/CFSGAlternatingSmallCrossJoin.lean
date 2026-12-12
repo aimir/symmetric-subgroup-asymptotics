@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.CFSGAlternatingSmallCrossWords
 group in the same two-conjugate Sylow join. No subgroup identification or
 transitivity assumption is used until the final explicit action consumer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -47,7 +50,7 @@ theorem rotation_mem_rawJoin (r : ℕ) (P : Sylow 2 (Alt 1 r))
     · apply Subtype.ext
       exact CFSGAlternatingSmallCrossSeed.p_square r
     · apply Subtype.ext
-      simpa only [map_mul, map_inv] using congrArg (extensionHom (Cycle 1) r)
+      simpa only [map_mul, map_inv] using! congrArg (extensionHom (Cycle 1) r)
         CFSGAlternatingSmallCrossSeed.baseReflection_inverts
     · apply Subtype.ext
       change extensionHom (Cycle 1) r (rotation 1) ^ 5 = 1
@@ -75,7 +78,7 @@ theorem cycle_three_closure :
       Set (Equiv.Perm (Cycle 1))) = alternatingGroup (Cycle 1) := by
   apply evenPairClosure_eq_alternating (by norm_num [Nat.card_eq_fintype_card, ZMod.card])
     (rotation 1) (Equiv.swap (0 : Cycle 1) 1) _ (Equiv.swap_inv _ _)
-  · simpa only [show rotation 1 (0 : Cycle 1) = 1 by decide] using
+  · simpa only [show rotation 1 (0 : Cycle 1) = 1 by decide] using!
       Equiv.Perm.closure_cycle_adjacent_swap (rotation_isCycle 1 (by decide))
         (rotation_support 1 (by decide)) (0 : Cycle 1)
   · exact Equiv.Perm.mem_alternatingGroup.mpr (rotation_even 1)
@@ -109,7 +112,7 @@ theorem join_eq_top_of_pretransitive (r : ℕ) (hr : 2 ≤ r) (hr5 : r < 5)
   have hfull : alternatingGroup (X 1 r) ≤ rawJoin 1 r P := by
     apply alternating_le_of_transitive_extension (Cycle 1) r (rawJoin 1 r P)
     · norm_num [ZMod.card]
-    · simpa only [ZMod.card] using hr5
+    · simpa only [ZMod.card] using! hr5
     · exact supported_alternating_mem r hr P hp hb
   apply (Subgroup.eq_top_iff' (join 1 r P)).mpr
   intro x

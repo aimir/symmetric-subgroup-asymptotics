@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6CharacteristicTwoNormImage
-import SymmetricSubgroupAsymptotics.CFSGE6FiniteRootMenu
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6CharacteristicTwoNormImage
+public import SymmetricSubgroupAsymptotics.CFSGE6FiniteRootMenu
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-! A selected 2+24 representative pilot for the actual E6 diagram
 involution. The root tests run only on the pinned complete 72-root menu;

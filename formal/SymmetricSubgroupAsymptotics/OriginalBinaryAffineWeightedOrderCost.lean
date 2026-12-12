@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.ActualWreathChiefDivisorWeights
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineJointCharacteristicCost
-import SymmetricSubgroupAsymptotics.BinaryGeneralLinearTotalPrimeMultiplicity
-import SymmetricSubgroupAsymptotics.LargeOrbitGeneratorNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathChiefDivisorWeights
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineJointCharacteristicCost
+public import SymmetricSubgroupAsymptotics.BinaryGeneralLinearTotalPrimeMultiplicity
+public import SymmetricSubgroupAsymptotics.LargeOrbitGeneratorNumerics
+
+@[expose] public section
 
 /-! Arbitrary-top weighted ordinary costs on the ORIGINAL binary affine
 block action. The actual quotient order divides its faithful binary GL
@@ -9,6 +13,7 @@ order. Constructed divisor weights retain characteristic information;
 the uniform half/log specializations give a dimension-squared aggregate.
 The actual top rank remains explicit, with no global Tracey/MN input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineWeightedOrderCost
@@ -40,7 +45,7 @@ theorem genRank_le_weightedCost (hp : P.p = 2) (i : block.Points)
         (Fin (translationDimension J block P)) (ZMod 2))) + MarkedC4.genRank block.Top := by
   obtain ⟨c,hc,_,hhead,hrank⟩ := exists_translation_head_and_tail J block P i
   have hI : 2 ≤ Fintype.card block.Points := by
-    simpa only [Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have htail := cost_le_weightedOrder hc hI weight hw hcap
   have htail' := htail.trans (weightedOrder_mono_of_dvd weight
     (fun p => le_trans (by norm_num) (hw p))
@@ -106,10 +111,10 @@ theorem genRank_le_half_cost (hp : P.p = 2) (i : block.Points) :
         MarkedC4.genRank block.Top := by
   have ht : (2 : ℝ) ≤ Fintype.card block.Points := by
     exact_mod_cast (show 2 ≤ Fintype.card block.Points by
-      simpa only [Fintype.card_eq_nat_card] using block.degrees_ge_two.2)
+      simpa only [Fintype.card_eq_nat_card] using! block.degrees_ge_two.2)
   have hh := uniform_cost J block P hp i ((Fintype.card block.Points : ℝ)/2)
-    (by linarith) (fun c => by simpa only [mul_div_assoc] using c.half)
-  simpa only [mul_div_assoc] using hh
+    (by linarith) (fun c => by simpa only [mul_div_assoc] using! c.half)
+  simpa only [mul_div_assoc] using! hh
 
 theorem genRank_le_log_cost (hp : P.p = 2) (i : block.Points) :
     (MarkedC4.genRank J : ℝ) ≤
@@ -120,13 +125,13 @@ theorem genRank_le_log_cost (hp : P.p = 2) (i : block.Points) :
   have ht : 2 ≤ t := by
     dsimp only [t]
     exact_mod_cast (show 2 ≤ Fintype.card block.Points by
-      simpa only [Fintype.card_eq_nat_card] using block.degrees_ge_two.2)
+      simpa only [Fintype.card_eq_nat_card] using! block.degrees_ge_two.2)
   have hL : 0 < Real.logb 2 t := Real.logb_pos (by norm_num) (by linarith)
   have hs : 0 < Real.sqrt (Real.logb 2 t) := Real.sqrt_pos.mpr hL
   have hsle : Real.sqrt (Real.logb 2 t) ≤ t :=
     (Real.sqrt_le_iff).mpr ⟨by linarith,LargeOrbitGeneratorNumerics.logb_le_square ht⟩
   have hunit : (1 : ℝ) ≤ t/Real.sqrt (Real.logb 2 t) :=
-    (le_div_iff₀ hs).mpr (by simpa using hsle)
+    (le_div_iff₀ hs).mpr (by simpa using! hsle)
   have hrate : (1 : ℝ) ≤ 2*t/Real.sqrt (Real.logb 2 t) := by
     calc
       1 ≤ t/Real.sqrt (Real.logb 2 t) := hunit

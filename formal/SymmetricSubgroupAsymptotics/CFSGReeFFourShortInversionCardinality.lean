@@ -8,6 +8,7 @@ remainder. Its existing cardinality factorization and the actual peel
 bijection cancel to determine the inversion count. No ambient group
 order, complementary-word identity, or cell disjointness is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourShortInversionCardinality

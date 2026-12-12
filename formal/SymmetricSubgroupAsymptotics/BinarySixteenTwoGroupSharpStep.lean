@@ -8,6 +8,7 @@ proved nilpotent lifting implication is used. An actual binary pair frame
 with a two-group top is itself a two-group by its actual correlated kernel;
 there is no transitive-eight rank-three claim or current-degree bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinarySixteenTwoGroupSharpStep
 open TraceySharpHalfDegreeNumerics
@@ -17,17 +18,17 @@ theorem genRank_le_six {X : Type} [Finite X] (J : Subgroup (Equiv.Perm X))
     MarkedC4.genRank J ≤ 6 := by
   letI : Group.IsNilpotent J := hJ.isNilpotent
   have hh := twoGroup_transitive_normalGen_le_quarter_add_two J hJ (⊤ : Subgroup J)
-  have hn : MarkedC4.normalGen (⊤ : Subgroup J) ≤ 6 := by simpa only [hcard] using hh
+  have hn : MarkedC4.normalGen (⊤ : Subgroup J) ≤ 6 := by simpa only [hcard] using! hh
   exact MarkedC4.genRank_le_normalGen_top.trans hn
 
 theorem genRank_le_sharpFloor (n : ℕ) (J : Subgroup (Equiv.Perm (Fin n)))
     [MulAction.IsPretransitive J (Fin n)] (hJ : IsPGroup 2 J) (hn : n = 16) :
     MarkedC4.genRank J ≤ sharpFloor n := by
-  have hh := genRank_le_six J hJ (by simpa only [Nat.card_fin] using hn)
+  have hh := genRank_le_six J hJ (by simpa only [Nat.card_fin] using! hn)
   have hsix : 6 ≤ sharpFloor 16 := TinyPrimeTopSharpFloorNumerics.le_sharpFloor_of_square
     16 6 4 (by decide)
       (TinyPrimeTopSharpFloorNumerics.log_le_of_pow 16 4 (by decide) (by decide)) (by decide)
-  exact hh.trans (by simpa only [hn] using hsix)
+  exact hh.trans (by simpa only [hn] using! hsix)
 
 theorem genRank_le_sharpFloor_of_binary_top
     {n : ℕ} (J : Subgroup (Equiv.Perm (Fin n))) [MulAction.IsPretransitive J (Fin n)]

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineOddSmallComplementTail
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineSmallComplementFrontier
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineOddSmallComplementTail
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineSmallComplementFrontier
+
+@[expose] public section
 
 /-! All odd dominant powers at least64 are discharged on the original
 action. The remaining arithmetic witnesses are a genuinely small dominant
 power or a binary dominant power with small complementary powers. This
 is a proved reduction, not a completed Tracey theorem or a fit assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineBinaryDominantFrontier
 open OriginalAffineBlockCharacteristicHead
@@ -43,7 +48,7 @@ theorem genRank_le_ceiling_or_binary_frontier (hp : P.p = 2)
   · by_cases hM : 64 ≤ q^(Fintype.card block.Points).factorization q
     · by_cases hq2 : q = 2
       · have hpow : (2 : ℕ)^6 ≤ 2^(Fintype.card block.Points).factorization q := by
-          simpa only [hq2,show (2 : ℕ)^6 = 64 by decide] using hM
+          simpa only [hq2,show (2 : ℕ)^6 = 64 by decide] using! hM
         have ha6 : 6 ≤ (Fintype.card block.Points).factorization q :=
           (Nat.pow_le_pow_iff_right (by decide : 1 < (2 : ℕ))).mp hpow
         exact Or.inr ⟨q,hq,hmax,Or.inr ⟨hq2,ha6,ha,hother⟩⟩

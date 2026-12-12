@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalNaturalEquivalence
-import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveDirections
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalNaturalEquivalence
+public import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveDirections
+
+@[expose] public section
 
 /-! Literal six positive root words in the SAME original Model and their
 exact native images. The two Weyl orientations are deliberately retained:
 short uses (+1,-1,+1), long uses (-1,+1,-1). No higher-root sign or
 exceptional covariance is inferred from an unsigned root permutation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveRootWords
@@ -46,12 +51,12 @@ theorem directionModel_native (j : Fin 6) :
   · exact congrArg Subtype.val (map_one (modelEquivNatural K))
   · exact congrArg Subtype.val (longWord_native K)
   · change (modelEquivNatural K (shortWord K * longWord K)).val=shortWeyl K * longWeyl K
-    simpa only [shortWord_native,longWord_native] using
+    simpa only [shortWord_native,longWord_native] using!
       congrArg (fun u : naturalGroup K => u.val)
         (map_mul (modelEquivNatural K) (shortWord K) (longWord K))
   · exact congrArg Subtype.val (shortWord_native K)
   · change (modelEquivNatural K (longWord K * shortWord K)).val=longWeyl K * shortWeyl K
-    simpa only [shortWord_native,longWord_native] using
+    simpa only [shortWord_native,longWord_native] using!
       congrArg (fun u : naturalGroup K => u.val)
         (map_mul (modelEquivNatural K) (longWord K) (shortWord K))
 

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Statements
+module
+
+public import SymmetricSubgroupAsymptotics.Statements
+
+@[expose] public section
 
 /-!
 # Actual homomorphic lift fibres and crossed homomorphisms

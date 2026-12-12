@@ -7,6 +7,7 @@ constant coefficient and degree at most the SAME original dimension.
 These restrictions are read from its proved primary quotient chart;
 no canonical-form uniqueness or class-number premise is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators

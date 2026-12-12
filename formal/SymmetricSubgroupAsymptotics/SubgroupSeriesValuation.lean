@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.ChiefTernaryWeights
+module
+
+public import SymmetricSubgroupAsymptotics.ChiefTernaryWeights
+
+@[expose] public section
 
 /-! Exact relative-index valuations along original subgroup series.
 These lemmas use actual group indices and their multiplicativity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 variable {R:Type} [Group R] [Finite R]

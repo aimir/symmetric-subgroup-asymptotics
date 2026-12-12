@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.BinaryPairSharedAcceptance
-import SymmetricSubgroupAsymptotics.BinaryPairCentralKernel
-import SymmetricSubgroupAsymptotics.GeneratedPairBindings.PilotBinding16T1086
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.GapsPilot097
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairSharedAcceptance
+public import SymmetricSubgroupAsymptotics.BinaryPairCentralKernel
+public import SymmetricSubgroupAsymptotics.GeneratedPairBindings.PilotBinding16T1086
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.GapsPilot097
+
+@[expose] public section
 
 /-! Complete coverage of every original normal by the shared independent
 registries. The exceptional branch identifies the literal original normal
 as its coordinate axis; no list of original normal lifts is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairAcceptance16T1086
 open BinaryPairBinding16T1086
@@ -25,7 +30,7 @@ private theorem cells (i : Fin 17) (j : Fin 11) :
       (fun i => BinaryKernelAxes097.states (BinaryKernelCuts097.cutIndex i))
       (fun i => BinaryKernelAxes097.states (BinaryKernelCuts097.fixedIndex i)) i=BinaryKernelCuts097.cost i :=
     (BinaryKernelCuts097.cost_eq_actual_finranks i).symm
-  simpa only [hc,Nat.card_eq_fintype_card,Fintype.card_fin] using
+  simpa only [hc,Nat.card_eq_fintype_card,Fintype.card_fin] using!
     BinaryKernelGaps097.gap_or_trivial_top i j
 
 /-- Every actual original normal has a physical certificate of width 16,
@@ -38,7 +43,7 @@ theorem accepted_or_exceptional (N : Subgroup Original) [N.Normal] :
     intro T hT
     letI : T.Normal := hT
     exact BinaryTopRegistry056.complete T
-  simpa only [Nat.card_eq_fintype_card,Fintype.card_fin] using
+  simpa only [Nat.card_eq_fintype_card,Fintype.card_fin] using!
     physicalFrame.shared_complete_acceptance BinaryKernelAxes097.action topEquiv action_eq
       BinaryKernelAxes097.kernel kernel_space BinaryKernelAxes097.states
       (fun i => BinaryKernelAxes097.states (BinaryKernelCuts097.cutIndex i))
@@ -60,7 +65,7 @@ theorem accepted_or_exceptional_even (N : Subgroup Original) [N.Normal] :
     intro j
     revert j
     decide +kernel
-  simpa only [Nat.card_eq_fintype_card,Fintype.card_fin] using
+  simpa only [Nat.card_eq_fintype_card,Fintype.card_fin] using!
     physicalFrame.shared_complete_acceptance_with_cover_property
       BinaryKernelAxes097.action topEquiv action_eq BinaryKernelAxes097.kernel kernel_space
       BinaryKernelAxes097.states

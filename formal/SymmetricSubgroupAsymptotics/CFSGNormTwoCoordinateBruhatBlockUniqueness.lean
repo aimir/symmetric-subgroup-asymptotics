@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylBlocks
-import SymmetricSubgroupAsymptotics.CFSGBlockMonomialBruhatUniqueness
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelFactorization
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckArbitraryHeightSupport
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSubgroups
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylBlocks
+public import SymmetricSubgroupAsymptotics.CFSGBlockMonomialBruhatUniqueness
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelFactorization
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckArbitraryHeightSupport
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSubgroups
+
+@[expose] public section
 
 /-! A proved positive integral separator gives actual block Bruhat
 uniqueness in every coordinate norm-two realization, in every field.

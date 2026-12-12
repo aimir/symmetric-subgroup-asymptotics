@@ -12,6 +12,7 @@ the shared finite-axis theorem pays the complete character coefficient.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -114,7 +115,7 @@ theorem degreeNine_exists_orderExponent_and_menuBound
   · refine ⟨19, horder.trans ?_, ?_⟩
     · rw [hs]
       norm_num
-    · have hw18 : w = 18 := by simpa only [hr, hs] using hw
+    · have hw18 : w = 18 := by simpa only [hr, hs] using! hw
       rw [hw18]
       have hlog := eight_thirds_le_log_of_sixteen_le 20 (by norm_num)
       norm_num at hlog ⊢
@@ -122,7 +123,7 @@ theorem degreeNine_exists_orderExponent_and_menuBound
   · refine ⟨29, horder.trans ?_, ?_⟩
     · rw [hs]
       norm_num
-    · have hw27 : w = 27 := by simpa only [hr, hs] using hw
+    · have hw27 : w = 27 := by simpa only [hr, hs] using! hw
       rw [hw27]
       have hlog := eight_thirds_le_log_of_sixteen_le 29 (by norm_num)
       norm_num at hlog ⊢
@@ -130,7 +131,7 @@ theorem degreeNine_exists_orderExponent_and_menuBound
   · refine ⟨40, horder.trans ?_, ?_⟩
     · rw [hs]
       norm_num
-    · have hw36 : w = 36 := by simpa only [hr, hs] using hw
+    · have hw36 : w = 36 := by simpa only [hr, hs] using! hw
       rw [hw36]
       have hlog := eight_thirds_le_log_of_sixteen_le 38 (by norm_num)
       norm_num at hlog ⊢
@@ -138,7 +139,7 @@ theorem degreeNine_exists_orderExponent_and_menuBound
   · refine ⟨64, horder.trans ?_, ?_⟩
     · rw [hs]
       norm_num
-    · have hw54 : w = 54 := by simpa only [hr, hs] using hw
+    · have hw54 : w = 54 := by simpa only [hr, hs] using! hw
       rw [hw54]
       have hlog := eight_thirds_le_log_of_sixteen_le 56 (by norm_num)
       norm_num at hlog ⊢
@@ -146,7 +147,7 @@ theorem degreeNine_exists_orderExponent_and_menuBound
   · refine ⟨137, horder.trans ?_, ?_⟩
     · rw [hs]
       norm_num
-    · have hw108 : w = 108 := by simpa only [hr, hs] using hw
+    · have hw108 : w = 108 := by simpa only [hr, hs] using! hw
       rw [hw108]
       have hlog := four_le_log_of_sixtyFour_le 110 (by norm_num)
       norm_num at hlog ⊢
@@ -174,7 +175,7 @@ theorem degreeNine_tailConstant_le_menuMass
   exact D.tailConstant_le_menuMass_of_order_and_generators_exact
     hgen m horder (by
       have hw : w = 9 * Nat.card block.Points := by
-        simpa only [hr] using width_eq block
+        simpa only [hr] using! width_eq block
       have hs2 := block.degrees_ge_two.2
       omega) hexp b
 

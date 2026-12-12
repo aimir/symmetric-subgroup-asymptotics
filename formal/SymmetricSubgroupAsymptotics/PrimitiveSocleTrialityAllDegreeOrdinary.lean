@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleTrialityOneFactorOrdinaryTail
-import SymmetricSubgroupAsymptotics.PrimePowerProperIndexExponentBound
-import SymmetricSubgroupAsymptotics.SmallSharpOuterPairNumerics
-import SymmetricSubgroupAsymptotics.TraceyCoarseCeilingMonotonicity
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddlePairingIndex
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleTrialityOneFactorOrdinaryTail
+public import SymmetricSubgroupAsymptotics.PrimePowerProperIndexExponentBound
+public import SymmetricSubgroupAsymptotics.SmallSharpOuterPairNumerics
+public import SymmetricSubgroupAsymptotics.TraceyCoarseCeilingMonotonicity
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddlePairingIndex
+
+@[expose] public section
 /-! The whole triality one-factor primitive ordinary branch. Actual
 root-Sylow order, outer order and proper index bounds pay every field
 through two exponent bands. No action census or pair premise is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleTrialityAllDegreeOrdinary
 open PrimitiveSocleRawStructure CFSGTrialityGeckOriginalRootFamily
@@ -41,7 +46,7 @@ theorem genRank_le_ceiling (hk : D.factorCount = 1) (q : CFSG.PrimePower)
     have hc := CFSGTrialityGeckOriginalFiniteBruhatCover.originalSylow_card_le q
 
     change Nat.card P ≤ (q.prime^q.exponent)^12 at hc
-    simpa only [pow_mul] using hc
+    simpa only [pow_mul] using! hc
   have hhead : MarkedC4.genRank D.Simple ≤ q.exponent*12+1 :=
     GoodSylowPrimeOrderOrdinaryGenerators.genRank_le_of_surjective_prime_power
       q.prime (q.exponent*12) (CFSGTrialityGeckGoodSylow.original_goodSylowPrime q)

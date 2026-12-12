@@ -5,6 +5,8 @@ binary degree-sixteen group has literal index two. This strengthens the
 excess-one implication: the whole source may have six generators. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -23,7 +25,7 @@ theorem prime_index_of_elementary_supplement_near_normalRank
   have hjpos : 0 < j := by
     by_contra he
     have hjzero : j = 0 := by omega
-    have hi : N.index = 1 := by simpa only [hjzero, pow_zero] using hj
+    have hi : N.index = 1 := by simpa only [hjzero, pow_zero] using! hj
     exact hproper (Subgroup.index_eq_one.mp hi)
   have heq := normalGen_add_indexExponent_eq_of_elementary_supplement
     p E N hsup hE hexp hG j hj
@@ -31,7 +33,7 @@ theorem prime_index_of_elementary_supplement_near_normalRank
   have hchar := (primeCharacterRank_le_generators p S hgen).trans_eq hS
   have htop := MarkedC4.genRank_le_normalGen_top (G := G)
   have hjone : j = 1 := by omega
-  simpa only [hjone, pow_one] using hj
+  simpa only [hjone, pow_one] using! hj
 
 namespace BinaryPairFrame
 variable {X : Type} [Finite X] {U : Subgroup (Equiv.Perm X)}
@@ -59,7 +61,7 @@ theorem full_actual_image_proper_normal_five_index_two
       (F.top.ker ⊔ N).mul_mem
         ((show F.top.ker ≤ F.top.ker ⊔ N from le_sup_left) hk)
         ((show N ≤ F.top.ker ⊔ N from le_sup_right) hn)
-    simpa only [inv_mul_cancel_right] using hprod
+    simpa only [inv_mul_cancel_right] using! hprod
   have hcomm : IsMulCommutative F.top.ker := IsMulCommutative.of_comm fun a b =>
     F.kernelChart.injective (by rw [map_mul, map_mul, mul_comm])
   have hexp (e : F.top.ker) : e ^ 2 = 1 := by
@@ -67,10 +69,10 @@ theorem full_actual_image_proper_normal_five_index_two
     rw [map_pow, map_one]
     change (2 : ℕ) • (F.kernelChart e).toAdd = 0
     rw [← Nat.cast_smul_eq_nsmul (ZMod 2), ZMod.natCast_self, zero_smul]
-  have hdegree : Nat.card X = 16 := by simpa only [Nat.card_fin] using F.card_points
+  have hdegree : Nat.card X = 16 := by simpa only [Nat.card_fin] using! F.card_points
   have hwhole : MarkedC4.normalGen (⊤ : Subgroup U) ≤ 6 := by
     have hb := twoGroup_transitive_normalGen_le_quarter_add_two U hU (⊤ : Subgroup U)
-    simpa only [hdegree] using hb
+    simpa only [hdegree] using! hb
   exact prime_index_of_elementary_supplement_near_normalRank
     2 hU F.top.ker N hsup hcomm hexp hproper 5 hN hwhole
 
@@ -143,7 +145,7 @@ theorem heisenberg_proper_normal_five_index_two
   have hD : MarkedC4.normalGen (N.map f) ≤ 3 := by
     have hb := twoGroup_transitive_proper_normalGen_le_quarter_add_one
       F.top.range hTop (N.map f) hDproper
-    simpa only [Nat.card_fin] using hb
+    simpa only [Nat.card_fin] using! hb
   obtain ⟨heq, hBexact, hDexact⟩ :=
     pGroup_actual_intersection_head_additivity_of_saturation
       2 f hf N hU 2 3 (by omega) hB hD

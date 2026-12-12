@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NonAdjacentRoots
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalA2
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalMiddleFactors
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NonAdjacentRoots
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalA2
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalMiddleFactors
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! The unoriented F4 simple path is intrinsic in the positive ORIGINAL
 root charts: distinct adjacent charts fail to commute, in every
 characteristic, while all nonadjacent charts commute. The middle edge
 retains its coefficient-one mixed factor even in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical commutatorElement
@@ -50,12 +55,12 @@ theorem original_adjacent_not_commute_one (K : Type) [Field K] [Finite K]
   apply four_chart_adjacent (fun k => originalSimpleHom K false k (Multiplicative.ofAdd 1))
     ?_ ?_ ?_ i j h
   · apply a2_noncommuting (sumOriginalHom K 0 1) (sumOriginalHom_injective K p 0 1)
-    simpa only [one_mul] using original_paired_commutator K 0 1 (by decide) 1 1
+    simpa only [one_mul] using! original_paired_commutator K 0 1 (by decide) 1 1
   · intro hc
     have hm := original_middle_commutator K 1 1
     have hh : middleLongOriginalHom K (Multiplicative.ofAdd 1)*
         middleShortOriginalHom K (Multiplicative.ofAdd (-1)) = 1 := by
-      simpa only [one_mul] using hm.symm.trans
+      simpa only [one_mul] using! hm.symm.trans
         (commutator_one _ _ hc)
     have hz : middleLongOriginalHom K (Multiplicative.ofAdd 0)*
         middleShortOriginalHom K (Multiplicative.ofAdd 0) = 1 := by
@@ -64,7 +69,7 @@ theorem original_adjacent_not_commute_one (K : Type) [Field K] [Finite K]
     exact (neg_ne_zero.mpr (one_ne_zero : (1 : K) ≠ 0))
       (original_middleFactor_snd_eq K p 1 0 (-1) 0 (hh.trans hz.symm))
   · apply a2_noncommuting (sumOriginalHom K 2 3) (sumOriginalHom_injective K p 2 3)
-    simpa only [one_mul] using original_singleton_commutator K 1 0 (by decide) 1 1
+    simpa only [one_mul] using! original_singleton_commutator K 1 0 (by decide) 1 1
 
 theorem original_charts_commute_iff_nonadjacent (K : Type) [Field K] [Finite K]
     (p : ℕ) [Fact p.Prime] [CharP K p] [IsSimpleGroup (Projective CartanMatrix.F₄ K)]

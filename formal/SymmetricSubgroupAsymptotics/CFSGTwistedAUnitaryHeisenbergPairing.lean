@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralRadical
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralRadical
+
+@[expose] public section
 
 /-! The centre-valued commutator pairing of the ACTUAL signed-Hermitian
 radical. Each nonzero vector pairs onto the entire actual central line,

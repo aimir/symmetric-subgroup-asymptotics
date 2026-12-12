@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGGeneratedOrbitConstancy
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSimpleMaximalOverlap
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexMaximalSpaceOrbit
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryElements
-import SymmetricSubgroupAsymptotics.CFSGMatrixSubspaceUnitAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGeneratedOrbitConstancy
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSimpleMaximalOverlap
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexMaximalSpaceOrbit
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDBinaryElements
+public import SymmetricSubgroupAsymptotics.CFSGMatrixSubspaceUnitAction
+
+@[expose] public section
 
 /-! The actual maximal Q-singular D spaces are connected by overlaps of
 codimension at most two. The elementary group has two orbits, so the proof
 retains its crossed alternative and the literal codimension-one bridge.
 No transitivity between the two components is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDMaximalOverlapConstancy

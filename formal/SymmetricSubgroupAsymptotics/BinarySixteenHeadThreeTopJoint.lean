@@ -13,6 +13,8 @@ literal normal quotient consequently has derived-times-center at most256.
 No affine lift is assumed split. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 local instance headThreeTopJointPrimeTwo : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
@@ -104,7 +106,7 @@ theorem sixteen_rank_six_head_three_all_quotient_joint_le_256
       intro q
       obtain ⟨g,rfl⟩ := QuotientGroup.mk'_surjective N q
       exact ⟨Abelianization.of g,rfl⟩
-    have hdegree : Nat.card X=16 := by simpa only [Nat.card_fin] using E.card_points
+    have hdegree : Nat.card X=16 := by simpa only [Nat.card_fin] using! E.card_points
     have hAb := twoGroup_transitive_abelianization_card_le_quarter_add_two U hU
     rw [hdegree] at hAb
     norm_num at hAb

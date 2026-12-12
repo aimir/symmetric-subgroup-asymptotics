@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticRootParameters
-import SymmetricSubgroupAsymptotics.CFSGMatrixPairRotation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticRootParameters
+public import SymmetricSubgroupAsymptotics.CFSGMatrixPairRotation
+
+@[expose] public section
 
 /-! Actual simple Weyl words in the literal elementary C group. A
 chain word is the product of the two disjoint coordinate-pair rotations;

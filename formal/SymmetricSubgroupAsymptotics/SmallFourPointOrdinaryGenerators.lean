@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineFourOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.PermutationPGroupOrdinaryGenerators
-import Mathlib.GroupTheory.SpecificGroups.Alternating
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineFourOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.PermutationPGroupOrdinaryGenerators
+public import Mathlib.GroupTheory.SpecificGroups.Alternating
+
+@[expose] public section
 
 /-! Ordinary generators for every actual faithful action on four points.
 The proof uses Lagrange's theorem, the already proved permutation p-group
@@ -8,6 +12,7 @@ bound, uniqueness of the index-two subgroup of S4, and the existing
 literal two-generator proofs for A4 and S4. No subgroup catalogue or
 smaller-degree generator hypothesis is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.SmallFourPointOrdinaryGenerators
@@ -24,10 +29,10 @@ theorem alternating_four_genRank_le_two :
     apply Subgroup.map_injective H.subtype_injective
     rw [MonoidHom.map_closure,← MonoidHom.range_eq_map,Subgroup.range_subtype]
     simpa only [S,Finset.coe_insert,Finset.coe_singleton,Set.image_insert_eq,
-      Set.image_singleton,a,b] using
+      Set.image_singleton,a,b] using!
       TernaryFourBlockPermutationGenerators.alternating_generated
   have hcard : S.card ≤ 2 := by
-    simpa only [S,Finset.card_singleton] using
+    simpa only [S,Finset.card_singleton] using!
       Finset.card_insert_le a ({b} : Finset H)
   exact (MarkedC4.genRank_le hgen).trans hcard
 
@@ -50,8 +55,8 @@ theorem subgroup_genRank_le_two (J : Subgroup (Equiv.Perm (Fin 4))) :
     have hp := (Nat.pow_le_pow_right (by decide : 0 < 2) hr).trans
       ((FiniteGroupBinaryOrderGenerators.two_pow_genRank_le_card J).trans hsmall)
     norm_num at hp
-  · have hp : IsPGroup 2 J := IsPGroup.of_card (n := 3) (by simpa using h8)
-    simpa only [Nat.card_fin,Nat.reduceDiv] using
+  · have hp : IsPGroup 2 J := IsPGroup.of_card (n := 3) (by simpa using! h8)
+    simpa only [Nat.card_fin,Nat.reduceDiv] using!
       PermutationPGroupOrdinaryGenerators.genRank_le_degree_div 2 J (Fin 4) hp
   · have hi : J.index = 2 := by
       have hh := J.index_mul_card

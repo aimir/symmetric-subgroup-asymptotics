@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterCentralizingReflection
-import SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicFiveFaithful
-import SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicOuterBlocks
-import SymmetricSubgroupAsymptotics.CFSGReeFFourSignedOuterOddProduct
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterCentralizingReflection
+public import SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicFiveFaithful
+public import SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicOuterBlocks
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourSignedOuterOddProduct
+
+@[expose] public section
 
 /-! An INTERNAL reflection and its centralizer flag in the SAME Tits
 radical. The literal pair-fixer fixes the reflection, preserves the flag,
 and sends the actual outer root into that flag. No automorphism is lifted
 to the full fixed group; no flag cardinality or head rank is presumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicOuterCentralizer
@@ -20,10 +25,10 @@ open CFSGReeFFourOriginalPositiveSylow CFSGReeFFourBinaryOuterSaving
 open CFSGTitsIntrinsicOuterBlocks CFSGReeFFourInnerBracketOriginalBlocks
 open CFSGReeFFourMiddlePositiveIntersectionNormalizer CFSGReeFFourRelativePositiveSubgroups
 open CFSGReeFFourOuterThreeWord
-private abbrev D := commutator (originalModelFixed 0)
+abbrev D := commutator (originalModelFixed 0)
 local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
 
-private def reflectionSource : D := ⟨reflectionWord 0,reflectionWord_mem_derived 0⟩
+def reflectionSource : D := ⟨reflectionWord 0,reflectionWord_mem_derived 0⟩
 
 private theorem map_conjugate {G H : Type*} [Group G] [Group H]
     (f : G→*H) (r t k : G) (a b : H)
@@ -73,7 +78,12 @@ theorem outerReflection_commutes_outer : Commute outerReflection (originalOuterR
   have hc : Commute reflectionSource (derivedOuterRoot 0) :=
     show reflectionSource*derivedOuterRoot 0=derivedOuterRoot 0*reflectionSource from
       Subtype.ext (reflectionWord_commutes_outer 0)
-  have hm := hc.map (derivedReeHom 0)
+  have he := congrArg (derivedReeHom 0) hc.eq
+  letI : MulOne (commutator (originalModelFixed 0)) :=
+    (inferInstance : Group (commutator (originalModelFixed 0))).toDivInvMonoid.toMonoid.toMulOneClass.toMulOne
+  rw [MonoidHom.map_mul (derivedReeHom 0), MonoidHom.map_mul (derivedReeHom 0)] at he
+  have hm : Commute (derivedReeHom 0 reflectionSource)
+      (derivedReeHom 0 (derivedOuterRoot 0)) := he
   exact Eq.mpr (congrArg (fun k : CFSG.Models.Tits=>Commute k (originalOuterRoot 0))
     outerReflection_value) hm
 
@@ -122,7 +132,7 @@ private theorem invariant_centralizer_intersection {G : Type*} [Group G]
     intro a ha
     have he : a=k := Set.mem_singleton_iff.mp ha
     have hc := congrArg F ((Subgroup.mem_centralizer_iff.mp hx.2) k (Set.mem_singleton k))
-    simpa only [map_mul,hk,he] using hc
+    simpa only [map_mul,hk,he] using! hc
   · intro hz
     obtain ⟨x,hx,he⟩ := Eq.mpr (congrArg (fun T : Subgroup G=>z∈T) hR) hz.1
     refine ⟨x,⟨hx,Subgroup.mem_centralizer_iff.mpr ?_⟩,he⟩
@@ -131,7 +141,7 @@ private theorem invariant_centralizer_intersection {G : Type*} [Group G]
     rw [hak]
     apply F.injective
     have heF : F x=z := he
-    simpa only [map_mul,hk,heF] using
+    simpa only [map_mul,hk,heF] using!
       ((Subgroup.mem_centralizer_iff.mp hz.2) k (Set.mem_singleton k))
 
 theorem pairStabilizer_preserves_outerCentralizerFlag (f : pairStabilizer) :

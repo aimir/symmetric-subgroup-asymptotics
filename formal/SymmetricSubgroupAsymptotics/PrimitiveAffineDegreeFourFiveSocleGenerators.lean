@@ -21,6 +21,7 @@ subgroups of `S4`. It is not a catalogue assumption.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical MonoidAlgebra
 
@@ -48,7 +49,7 @@ theorem degreeFour_profilePrime_eq_two
     (fun v : C.V => C.equiv.symm (Multiplicative.ofAdd v))
     C.equiv.symm.injective
   have hdegree0 : Nat.card block.Fibre = P.p ^ C.d := by
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using!
       P.degree_eq_prime_pow_finrank C.equiv (origin block)
   have hdegree : 4 = P.p ^ C.d := hr.symm.trans hdegree0
   exact (prime_pow_positive_injective (d := C.d) (e := 2)
@@ -175,7 +176,7 @@ theorem degreeFive_component_card_dvd_twenty
     (fun v : C.V => C.equiv.symm (Multiplicative.ofAdd v))
     C.equiv.symm.injective
   have hdegree0 : Nat.card block.Fibre = P.p ^ C.d := by
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using!
       P.degree_eq_prime_pow_finrank C.equiv (origin block)
   have hdegree : 5 = P.p ^ C.d := hr.symm.trans hdegree0
   have hp : P.p = 5 := (prime_pow_positive_injective (d := C.d) (e := 1)
@@ -190,7 +191,7 @@ theorem degreeFive_component_card_dvd_twenty
       (Matrix.GeneralLinearGroup (Fin 1) (ZMod P.p)) = 4 := by
     rw [Matrix.card_GL_field, ZMod.card]
     norm_num [hp]
-  simpa only [hr, hcard] using hdiv
+  simpa only [hr, hcard] using! hdiv
 
 /-- The literal point stabilizer in degree five has order dividing four. -/
 theorem degreeFive_complement_card_dvd_four
@@ -201,7 +202,7 @@ theorem degreeFive_complement_card_dvd_four
   have hdiv := degreeFive_component_card_dvd_twenty block P hr
   rw [hfactor.symm, hV] at hdiv
   apply Nat.dvd_of_mul_dvd_mul_left (by norm_num : 0 < 5)
-  simpa using hdiv
+  simpa using! hdiv
 
 include P in
 /-- A primitive affine five-point component has one of the three possible
@@ -255,7 +256,7 @@ theorem degreeFive_profilePrime_eq_five
     (fun v : C.V => C.equiv.symm (Multiplicative.ofAdd v))
     C.equiv.symm.injective
   have hdegree0 : Nat.card block.Fibre = P.p ^ C.d := by
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using!
       P.degree_eq_prime_pow_finrank C.equiv (origin block)
   have hdegree : 5 = P.p ^ C.d := hr.symm.trans hdegree0
   exact (prime_pow_positive_injective (d := C.d) (e := 1)

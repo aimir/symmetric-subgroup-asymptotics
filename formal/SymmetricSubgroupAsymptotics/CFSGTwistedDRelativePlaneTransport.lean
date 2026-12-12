@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNormalizedCommonNeighbours
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPlaneActionFaithful
-import SymmetricSubgroupAsymptotics.CFSGCommonNeighbourRecognition
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNormalizedCommonNeighbours
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPlaneActionFaithful
+public import SymmetricSubgroupAsymptotics.CFSGCommonNeighbourRecognition
+
+@[expose] public section
 
 /-! The already constructed inner-automorphism action on actual planes
 is the literal relative linear action. It transports the same finite
 common-neighbour sets, without any new isometry recognition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDRelativePlaneTransport

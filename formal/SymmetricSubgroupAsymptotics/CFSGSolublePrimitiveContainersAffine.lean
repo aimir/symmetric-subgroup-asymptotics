@@ -7,6 +7,7 @@ import Mathlib.GroupTheory.GroupAction.Basic
 permutation action is faithful and is conjugated by an explicit point
 equivalence when installed on a labelled point set. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGSolublePrimitiveContainers
@@ -46,16 +47,16 @@ theorem affineAction_injective (H : Subgroup (MulAut T)) :
     rw [hg]
     rfl
   have hl : g.left = 1 := by
-    simpa only [map_one, mul_one] using hpoint 1
+    simpa only [map_one, mul_one] using! hpoint 1
   have hr : g.right = 1 := by
     apply Subtype.ext
     apply MulEquiv.ext
     intro t
-    simpa only [hl, one_mul, MulAut.one_apply] using hpoint t
+    simpa only [hl, one_mul, MulAut.one_apply] using! hpoint t
   exact SemidirectProduct.ext hl hr
 
 theorem affineGroup_soluble (H : Subgroup (MulAut T))
-    [IsSolvable T] [IsSolvable H] : IsSolvable (AffineGroup T H) := by
+    [Group.IsSolvable T] [Group.IsSolvable H] : Group.IsSolvable (AffineGroup T H) := by
   apply solvable_of_ker_le_range
     (SemidirectProduct.inl : T →* AffineGroup T H)
     (SemidirectProduct.rightHom : AffineGroup T H →* H)
@@ -66,8 +67,8 @@ def labelledEnvelope {X : Type v} (H : Subgroup (MulAut T)) (e : T ≃ X) :
   (e.permCongrHom.toMonoidHom.comp (affineAction T H)).range
 
 theorem labelledEnvelope_soluble {X : Type v} (H : Subgroup (MulAut T)) (e : T ≃ X)
-    [IsSolvable T] [IsSolvable H] : IsSolvable (labelledEnvelope T H e) := by
-  letI solublePrimitiveAffine_source : IsSolvable (AffineGroup T H) := affineGroup_soluble T H
+    [Group.IsSolvable T] [Group.IsSolvable H] : Group.IsSolvable (labelledEnvelope T H e) := by
+  letI solublePrimitiveAffine_source : Group.IsSolvable (AffineGroup T H) := affineGroup_soluble T H
   exact solvable_of_surjective
     (e.permCongrHom.toMonoidHom.comp (affineAction T H)).rangeRestrict_surjective
 

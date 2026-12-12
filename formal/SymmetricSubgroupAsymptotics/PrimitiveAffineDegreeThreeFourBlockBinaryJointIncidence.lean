@@ -19,6 +19,7 @@ inequality.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -223,24 +224,24 @@ noncomputable def toAxisEnvelope
           (degreeThreeFourBlockBinary_directAxis_epi_le
             block P hr hs hcomponent D A J)
     | supported S =>
-        simpa only [selectedCellBound, hchoice] using
+        simpa only [selectedCellBound, hchoice] using!
           C.supported_nonneg D S b J
     | criticalE8 hE8 =>
-        simpa only [selectedCellBound, hchoice] using
+        simpa only [selectedCellBound, hchoice] using!
           C.critical_nonneg D hE8 b J
   direct := by
     intro D A hA b J
-    simpa only [selectedCellBound, hA] using
+    simpa only [selectedCellBound, hA] using!
       degreeThreeFourBlockBinary_directAxis_joint_le block P
         hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm
         hr hs hcomponent D A J
   supported := by
     intro D S hS hchoice b J
-    simpa only [selectedCellBound, hchoice] using
+    simpa only [selectedCellBound, hchoice] using!
       C.supported_le D ⟨S, hS⟩ b J
   criticalE8 := by
     intro D hE8 hchoice b J
-    simpa only [selectedCellBound, hchoice] using
+    simpa only [selectedCellBound, hchoice] using!
       C.critical_le D hE8 b J
 
 end DegreeThreeFourBlockBinaryNonDirectBounds

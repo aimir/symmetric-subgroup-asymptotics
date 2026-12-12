@@ -20,6 +20,7 @@ not reindex the quotient as a non-pair catalogue action.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -84,7 +85,7 @@ theorem translationLayerJointCapacity_refined
     S (LocalQuotient block P) (localMap block P)
       (localMap_surjective block P) C
   have h := (Classical.choose_spec raw).2.2.1
-  simpa only [translationLayerJointCapacity, S, C] using h
+  simpa only [translationLayerJointCapacity, S, C] using! h
 
 /-- The finite incidence coefficient of the selected ternary layer has the
 same explicit bound used by the full affine-component tower. -/
@@ -111,7 +112,7 @@ theorem translationLayerJointCapacity_coefficient_le
     S (LocalQuotient block P) (localMap block P)
       (localMap_surjective block P) C
   have h := (Classical.choose_spec raw).2.2.2.2
-  simpa only [translationLayerJointCapacity, S, C, initialState] using h
+  simpa only [translationLayerJointCapacity, S, C, initialState] using! h
 
 /-- The selected common capacity is an integer, even though the incidence
 record stores it in `ℝ`.  This is needed for the sharp three-block round
@@ -129,7 +130,7 @@ theorem translationLayerJointCapacity_integral
     S (LocalQuotient block P) (localMap block P)
       (localMap_surjective block P) C
   have h := (Classical.choose_spec raw).2.2.2.1
-  simpa only [translationLayerJointCapacity, S, C] using h
+  simpa only [translationLayerJointCapacity, S, C] using! h
 
 /-- In local degree three, the selected translation chart is one-dimensional
 over `F3`. -/
@@ -147,7 +148,7 @@ theorem degreeThree_translation_prime_dim
     (fun v : C₀.V => C₀.equiv.symm (Multiplicative.ofAdd v))
     C₀.equiv.symm.injective
   have hdegree₀ : Nat.card block.Fibre = P.p ^ C₀.d := by
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using!
       P.degree_eq_prime_pow_finrank C₀.equiv (origin block)
   have hdegree : 3 = P.p ^ C₀.d := hr.symm.trans hdegree₀
   have hpd := prime_pow_positive_injective (d := C₀.d) (e := 1)
@@ -155,7 +156,7 @@ theorem degreeThree_translation_prime_dim
     (hdegree.symm.trans (by norm_num))
   refine ⟨hpd.1, ?_⟩
   change Module.finrank (ZMod P.p) (chart block P).V = 1
-  simpa only [chart, C₀, PrimitiveAffineProfile.ElementaryChart.d] using hpd.2
+  simpa only [chart, C₀, PrimitiveAffineProfile.ElementaryChart.d] using! hpd.2
 
 private theorem degreeThree_translation_capacity_le_of_half
     (hTraceyHalf : TraceyAffineHalfInducedModuleInput)
@@ -191,7 +192,7 @@ theorem degreeThree_translation_capacity_threeBlocks
     hTraceyLog hTraceyRefined hTraceyPerm
   have hpd := degreeThree_translation_prime_dim block P hr
   have hpow := href.primePower 3 1 (by norm_num) (by norm_num) (by
-    simpa only [Fintype.card_eq_nat_card, hs] using
+    simpa only [Fintype.card_eq_nat_card, hs] using!
       (show (3 : ℕ) = 3 ^ 1 by norm_num))
   rw [hpd.2, Fintype.card_eq_nat_card, hs] at hpow
   obtain ⟨h, hh⟩ := translationLayerJointCapacity_integral block P
@@ -415,9 +416,10 @@ theorem translationLayer_summedSource_le
         unfold fusionCompleteSourceSum completeQuotientWeight
           completeQuotientCount
         rw [Nat.cast_sum]
-        exact Finset.sum_le_sum (fun N _ =>
+        convert Finset.sum_le_sum (s := Finset.univ) (fun N _ =>
           fusionSurvivingEpiCount_le_groupEpimorphism_card
-            (preE7NonPairAction w U) source N J)
+            (preE7NonPairAction w U) source N J) using 1 <;>
+          congr 1 <;> ext N <;> simp
       _ ≤ T.coefficient b * (2 : ℝ) ^ (T.eta * b) *
           completeQuotientWeight (R := T.R) J := T.bound b J
       _ = H.coefficient *
@@ -522,7 +524,7 @@ noncomputable def prependSignedQuotientSummedSource
         L * (∑ J : Subgroup (Equiv.Perm (Fin b)),
           completeQuotientWeight
             (R := preE7NonPairAction w U ⧸ E block P) J) := by
-      simpa only [L, tau] using hLayer
+      simpa only [L, tau] using! hLayer
     _ ≤ L * ((∑ J : Subgroup (Equiv.Perm (Fin b)),
           ((S.mainCoefficient * (2 : ℝ) ^ (S.eta * b)) *
               completeQuotientWeight (R := S.R) J +

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSemilinearFieldUniqueness
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSemilinearFieldUniqueness
+
+@[expose] public section
 
 /-! The field-uniqueness theorem applies to embeddings into an arbitrary
 common ambient module. This permits comparison on a two-dimensional
 overlap without assuming that the two maximal spaces have equal images
 as vector maps. Actual coincident rays supply the range containment. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSemilinearRayRigidity
 variable {K I U : Type*} [Field K] [DecidableEq I] [AddCommGroup U] [Module K U]

@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.AlternatingFourBinaryActualPolynomialUniform
 three-cycle has at most eight original point orbits. Local twists may be
 arbitrary; all four fibre points are retained over each coarse orbit seed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.ProductBlockFrame
@@ -40,7 +43,7 @@ theorem cubic_subgroup_orbit_card_le_eight
       rw [C.frame.apply_symm_apply] at hh
       change (C.frame.symm (u⁻¹ • x)).1 = C.top ((g.val ^ m.val)⁻¹) z.1 at hh
       rw [map_inv, map_pow, hg, ← hm] at hh
-      simpa only [y, Equiv.Perm.inv_def, Equiv.symm_apply_apply] using hh
+      simpa only [y, Equiv.Perm.inv_def, Equiv.symm_apply_apply] using! hh
     have hb : C.frame (![0,1] j,b) = y := by
       apply C.frame.symm.injective
       rw [C.frame.symm_apply_apply]
@@ -59,6 +62,6 @@ theorem cubic_subgroup_orbit_card_le_eight
     intro x
     obtain ⟨j,hj⟩ := hcover x
     exact ⟨j, (Quotient.sound ((MulAction.orbitRel_apply).mpr hj)).symm⟩
-  simpa only [Nat.card_fin] using Nat.card_le_card_of_surjective orbitMap honto
+  simpa only [Nat.card_fin] using! Nat.card_le_card_of_surjective orbitMap honto
 
 end SymmetricSubgroupAsymptotics.ProductBlockFrame

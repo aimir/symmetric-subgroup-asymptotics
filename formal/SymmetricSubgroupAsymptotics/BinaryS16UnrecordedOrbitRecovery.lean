@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryS16UnrecordedC2V4Recovery
-import SymmetricSubgroupAsymptotics.BinaryS16UnrecordedOrbitD8E8
-import SymmetricSubgroupAsymptotics.BinaryS16UnrecordedCyclicFourRecovery
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryS16UnrecordedC2V4Recovery
+public import SymmetricSubgroupAsymptotics.BinaryS16UnrecordedOrbitD8E8
+public import SymmetricSubgroupAsymptotics.BinaryS16UnrecordedCyclicFourRecovery
+
+@[expose] public section
 
 /-!
 # Recovering every unrecorded S16 source orbit from the physical target
@@ -11,6 +15,7 @@ record.  This file is the small exhaustive dispatcher.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

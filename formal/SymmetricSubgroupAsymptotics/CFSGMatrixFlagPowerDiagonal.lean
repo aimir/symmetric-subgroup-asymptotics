@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGMatrixFlagSubgroups
-import Mathlib.Algebra.CharP.Reduced
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMatrixFlagSubgroups
+public import Mathlib.Algebra.CharP.Reduced
+
+@[expose] public section
 
 /-! Defining-characteristic power elements in an actual triangular
 matrix flag have diagonal one, directly by injectivity of Frobenius. -/

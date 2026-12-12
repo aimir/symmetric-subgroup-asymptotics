@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGAxiomMonsterY443ElevenGenerators
-import SymmetricSubgroupAsymptotics.CFSGYBinaryDerivedFrames
-import SymmetricSubgroupAsymptotics.SylowTwoNormalizerOfOddOrderSolvability
-import SymmetricSubgroupAsymptotics.DerivedCenterSandwichEquivalence
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGAxiomMonsterY443ElevenGenerators
+public import SymmetricSubgroupAsymptotics.CFSGYBinaryDerivedFrames
+public import SymmetricSubgroupAsymptotics.SylowTwoNormalizerOfOddOrderSolvability
+public import SymmetricSubgroupAsymptotics.DerivedCenterSandwichEquivalence
+
+@[expose] public section
 
 /-! Actual facts for the new raw-derived Y443 carrier. The relation-set
 transport below compares literal presentations; it does not change the
@@ -12,6 +16,7 @@ FeitThompson theorem supplies this on the common Axiom69 toolchain. It does
 not require the old classification or an old/new Monster identification.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGAxiomMonsterY443BinaryFacts
@@ -46,19 +51,18 @@ theorem relations_eq : monsterY443Rels=relations arms443 := by
       exact Or.inr (Or.inl ⟨i,j,hne,(adjacent_iff i j).mp hij,hw⟩)
     · obtain ⟨i,j,hne,hij,hw⟩ := hn
       exact Or.inr (Or.inr (Or.inl ⟨i,j,hne,fun h => hij ((adjacent_iff i j).mpr h),hw⟩))
-    · exact Or.inr (Or.inr (Or.inr (by simpa only [spider_eq] using hsp)))
+    · exact Or.inr (Or.inr (Or.inr (by simpa only [spider_eq] using! hsp)))
   · rintro (hs | ha | hn | hsp)
     · exact Or.inl (Or.inl (Or.inl hs))
     · obtain ⟨i,j,hne,hij,hw⟩ := ha
       exact Or.inl (Or.inl (Or.inr ⟨i,j,(adjacent_iff i j).mpr hij,hw⟩))
     · obtain ⟨i,j,hne,hij,hw⟩ := hn
       exact Or.inl (Or.inr ⟨i,j,hne,fun h => hij ((adjacent_iff i j).mp h),hw⟩)
-    · exact Or.inr (by simpa only [spider_eq] using hsp)
+    · exact Or.inr (by simpa only [spider_eq] using! hsp)
 
 def rawMulEquiv : MonsterY443 ≃* CFSG.Models.YGroups.Group arms443 := by
   change PresentedGroup monsterY443Rels ≃* PresentedGroup (relations arms443)
   rw [relations_eq]
-  exact MulEquiv.refl _
 
 def derivedMulEquiv : MonsterY443Derived ≃*
     commutator (CFSG.Models.YGroups.Group arms443) :=
@@ -91,7 +95,7 @@ theorem even_card (hn : ¬IsMulCommutative MonsterY443Derived) :
   apply CFSGReduction.even_card_of_derived_involution_quotient
     (PresentedGroup.of (rels := relations arms443)) none
     (PresentedGroup.closure_range_of (relations arms443))
-    (fun i => by simpa only [pow_two] using CFSGGeneration.y_generator_sq arms443 i)
+    (fun i => by simpa only [pow_two] using! CFSGGeneration.y_generator_sq arms443 i)
     (CFSGReduction.y_abelianization_generators_equal arms443)
     (CFSGReduction.yNonadjacent arms443)
     (CFSGReduction.y_nonadjacent_product_sq arms443)
@@ -104,7 +108,7 @@ theorem quotient_even_card {H : Type} [Group H]
   exact CFSGReduction.even_card_of_derived_involution_quotient
     (PresentedGroup.of (rels := relations arms443)) none
     (PresentedGroup.closure_range_of (relations arms443))
-    (fun i => by simpa only [pow_two] using CFSGGeneration.y_generator_sq arms443 i)
+    (fun i => by simpa only [pow_two] using! CFSGGeneration.y_generator_sq arms443 i)
     (CFSGReduction.y_abelianization_generators_equal arms443)
     (CFSGReduction.yNonadjacent arms443)
     (CFSGReduction.y_nonadjacent_product_sq arms443)

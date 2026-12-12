@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.RepresentationHeadExact
 /-! The edge coinvariant bound on an actual embedded section with its
 original surjective quotient map. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.AlternatingEdgeActualSectionHead
 open AlternatingEdgeBinaryProjectors

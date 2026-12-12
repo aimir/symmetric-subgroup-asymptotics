@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGPolarSubspaceProjectiveRestriction
-import SymmetricSubgroupAsymptotics.CFSGProjectiveSemilinearDecomposition
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPolarSubspaceProjectiveRestriction
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveSemilinearDecomposition
+
+@[expose] public section
 
 /-! Semilinearity on each original singular subspace of dimension at
 least three. Coordinates are actual linear equivalences; their projective
 restriction is proved to be a collineation before the projective theorem
 is invoked. This does not assert an extension to the entire polar space. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped LinearAlgebra.Projectivization
 namespace SymmetricSubgroupAsymptotics.CFSGPolarSubspacePoints

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitIsometry
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnitriangularSimilitude
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2TorusFixed
-import Mathlib.LinearAlgebra.Matrix.Block
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitIsometry
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnitriangularSimilitude
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2TorusFixed
+public import Mathlib.LinearAlgebra.Matrix.Block
+
+@[expose] public section
 
 /-! Every actual upper-triangular determinant-one signed-form isometry
 factors as the literal original torus word times a norm-constrained upper

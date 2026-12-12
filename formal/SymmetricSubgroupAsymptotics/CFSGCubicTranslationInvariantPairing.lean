@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldPolynomialCurveSpan
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldPolynomialCurveSpan
+public import Mathlib.Algebra.CharP.Lemmas
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Translation invariance identifies a cubic-curve pairing from its
 initial endpoint. In characteristic three its whole four-coordinate
 form factors through the two endpoint coordinates, provided the actual
 cubic curve spans the space. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

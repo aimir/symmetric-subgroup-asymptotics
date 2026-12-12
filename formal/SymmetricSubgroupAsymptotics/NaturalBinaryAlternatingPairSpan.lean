@@ -12,6 +12,7 @@ vector. All point types and acting groups remain symbolic.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 
@@ -30,7 +31,7 @@ private theorem binary_zero_or_one (x : ZMod 2) : x = 0 ∨ x = 1 := by
   rcases hx01 with hx0 | hx1
   · left
     apply ZMod.val_injective 2
-    simpa only [ZMod.val_zero] using hx0
+    simpa only [ZMod.val_zero] using! hx0
   · right
     apply ZMod.val_injective 2
     rw [ZMod.val_one_eq_one_mod]
@@ -57,9 +58,9 @@ private theorem orbitSpan_apply_mem {G V : Type} [Group G]
       exact Submodule.subset_span ⟨g * h, rfl⟩
   | zero => simp
   | add x y _ _ hx hy =>
-      simpa only [map_add] using (binaryOrbitSpan rho v).add_mem hx hy
+      simpa only [map_add] using! (binaryOrbitSpan rho v).add_mem hx hy
   | smul a x _ hx =>
-      simpa only [map_smul] using (binaryOrbitSpan rho v).smul_mem a hx
+      simpa only [map_smul] using! (binaryOrbitSpan rho v).smul_mem a hx
 
 variable (T : Subgroup (Equiv.Perm X))
 
@@ -166,7 +167,7 @@ theorem pairVector_mem_orbitSpan
   rw [action_pairVector] at h
   change g.1 c = a at hga
   change g.1 d = b at hgb
-  simpa only [t, hga, hgb] using h
+  simpa only [t, hga, hgb] using! h
 
 /-- Pair vectors span the kernel of the coordinate-sum functional. -/
 theorem mem_of_sum_eq_zero (S : Submodule (ZMod 2) (X → ZMod 2))
@@ -185,7 +186,7 @@ theorem mem_of_sum_eq_zero (S : Submodule (ZMod 2) (X → ZMod 2))
       _ = v := LinearMap.sum_single_apply (fun _ : X ↦ ZMod 2) v
   have hm : (∑ i, v i • pairVector i b) ∈ S :=
     S.sum_mem fun i _ ↦ S.smul_mem (v i) (hpairs i b)
-  simpa only [hdecomp, hsum, zero_smul, add_zero] using hm
+  simpa only [hdecomp, hsum, zero_smul, add_zero] using! hm
 
 end NaturalBinaryAlternating
 end SymmetricSubgroupAsymptotics

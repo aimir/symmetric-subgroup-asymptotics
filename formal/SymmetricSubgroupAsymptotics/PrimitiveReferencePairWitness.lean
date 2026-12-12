@@ -1,6 +1,7 @@
 import Mathlib.GroupTheory.GroupAction.MultipleTransitivity
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -14,7 +15,7 @@ theorem two_pretransitive_of_reference_pair
   obtain ⟨q,hq0,hq1⟩ := h z t hzt
   have hpx : p⁻¹ • x = a := by rw [← hp0]; simp
   have hpy : p⁻¹ • y = b := by rw [← hp1]; simp
-  exact ⟨q * p⁻¹, by simpa only [mul_smul,hpx] using hq0,
-    by simpa only [mul_smul,hpy] using hq1⟩
+  exact ⟨q * p⁻¹, by simpa only [mul_smul,hpx] using! hq0,
+    by simpa only [mul_smul,hpy] using! hq1⟩
 
 end SymmetricSubgroupAsymptotics

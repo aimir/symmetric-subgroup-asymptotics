@@ -40,7 +40,7 @@ def intertwiner : Representation.IntertwiningMap
       have he := Representation.IntertwiningMap.isIntertwining _ _
         eV.toIntertwiningMap (eH.symm l) (f.1 (eG.symm q))
       simpa only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
-        eH.apply_symm_apply] using he⟩
+        eH.apply_symm_apply] using! he⟩
     map_add' f g := by
       apply Subtype.ext
       funext q
@@ -67,7 +67,7 @@ theorem intertwiner_injective :
   have h := congrArg
     (fun f : Representation.coindV L.subtype sigma => f.1 (eG x)) hfg
   change eV (f.1 (eG.symm (eG x))) = eV (g.1 (eG.symm (eG x))) at h
-  simpa only [eG.symm_apply_apply] using h
+  simpa only [eG.symm_apply_apply] using! h
 
 include eG eH commutes eV in
 /-- Uniform head bounds transport only after both original stabilizer and

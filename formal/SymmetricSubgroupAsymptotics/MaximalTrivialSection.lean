@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Span.Basic
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Span.Basic
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-!
 # Equality in the maximal trivial-section dimension bound
@@ -14,6 +18,7 @@ for these conclusions.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.MaximalTrivialSection

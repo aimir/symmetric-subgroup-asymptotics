@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortSectionCentralizer
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOuterParameterChart
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortSectionCentralizer
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOuterParameterChart
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveCardinality
+
+@[expose] public section
 
 /-! Each signed long root line has at least |K| centralizing elements
 in the literal fixed positive group, where K is the cubic extension. -/
@@ -83,7 +87,7 @@ theorem centralizerParameter_injective (K : Type) [Field K] [Finite K]
       (shortFixedElement K sigma horder (centralizerShort s) t) =
     fixedPositiveInclusion K sigma
       (shortFixedElement K sigma horder (centralizerShort s) u) at h
-  simpa only [shortFixedElement_val] using h
+  simpa only [shortFixedElement_val] using! h
 
 theorem longCentralizer_card_lower (q : CFSG.PrimePower) (neg : Bool) (s : Fin 3) :
     q.order ^ 3 ≤ Nat.card (longCentralizer (q.Extension 3)
@@ -91,6 +95,6 @@ theorem longCentralizer_card_lower (q : CFSG.PrimePower) (neg : Bool) (s : Fin 3
   have h := Nat.card_le_card_of_injective _
     (centralizerParameter_injective (q.Extension 3) (definingFieldAutomorphism q 3)
       (CFSGTrialityTripleFixedRoots.extension_three_pow_thrice q) neg s)
-  simpa only [CFSGTrialityTripleFixedRoots.extension_three_card] using h
+  simpa only [CFSGTrialityTripleFixedRoots.extension_three_card] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortCentralizerCardinality

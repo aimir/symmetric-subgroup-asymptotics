@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGMatrixFlagNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMatrixFlagNormalizer
+
+@[expose] public section
 
 /-! One upper-unitriangular matrix with every superdiagonal entry nonzero
 recovers every standard flag prefix from its displacement. No Jordan

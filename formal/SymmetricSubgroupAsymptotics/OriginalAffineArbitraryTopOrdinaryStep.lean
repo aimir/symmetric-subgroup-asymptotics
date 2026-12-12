@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineArbitraryTopOrdinaryStep
-import SymmetricSubgroupAsymptotics.OriginalOddAffineArbitraryTopOrdinaryStep
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineArbitraryTopOrdinaryStep
+public import SymmetricSubgroupAsymptotics.OriginalOddAffineArbitraryTopOrdinaryStep
+
+@[expose] public section
 
 /-! The complete affine-component branch of independent coarse degree
 induction. Every profile prime and every genuine top action is covered.
 The only quantitative IH concerns strictly-smaller transitive actions;
 the primitive and nonaffine branches are not asserted here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalAffineArbitraryTopOrdinaryStep
 open TraceyStrictlySmallerTransitiveActions
@@ -34,7 +39,7 @@ theorem exists_generating_finset_of_smaller_subgroups (i : block.Points)
   letI : MulAction.IsPretransitive block.Top block.Points := block.top_pretransitive
   have htop := rank_of_faithful_transitive_action n (of_subgroup_generators n hbelow)
     block.Top block.Points block.degrees_ge_two.2
-    (by simpa only [Nat.card_fin] using block.degrees_lt.2)
+    (by simpa only [Nat.card_fin] using! block.degrees_lt.2)
   have hh := genRank_le_ceiling J block P i htop
   obtain ⟨F,hF,hgen⟩ := MarkedC4.genRank_spec (G := J)
   exact ⟨F,hgen,hF.le.trans hh⟩

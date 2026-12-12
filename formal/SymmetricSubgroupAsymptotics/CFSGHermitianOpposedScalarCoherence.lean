@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianMixedMaximalSpace
-import SymmetricSubgroupAsymptotics.CFSGIndependentPairRayRatio
-import SymmetricSubgroupAsymptotics.CFSGTwoFunctionalKernelVector
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianMixedMaximalSpace
+public import SymmetricSubgroupAsymptotics.CFSGIndependentPairRayRatio
+public import SymmetricSubgroupAsymptotics.CFSGTwoFunctionalKernelVector
+
+@[expose] public section
 
 /-! One mixed scalar works across an entire opposed pair of singular
 spaces. Genuine common kernels in rank at least three connect every
 direction, with reciprocal ratios read from the same actual point map. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
@@ -54,7 +59,7 @@ theorem hermitian_opposed_common_ratio
       intro hz
       have hyneg : y.val.val = -x.val.val := by rw [add_eq_zero_iff_eq_neg.mp hz, neg_neg]
       exact hnotP _ y.val.property (hY y) (hyneg ▸ P.val.neg_mem x.val.property)
-    have hsum0' : y.val.val + x.val.val ≠ 0 := by simpa only [add_comm] using hsum0
+    have hsum0' : y.val.val + x.val.val ≠ 0 := by simpa only [add_comm] using! hsum0
     have hxy' := (hswap _ _).mp hxy
     have hsum : hermitianPair sigma H (x.val.val + y.val.val) (x.val.val + y.val.val) = 0 := by
       rw [hermitianPair_add_left, hermitianPair_add_right, hermitianPair_add_right,
@@ -62,7 +67,7 @@ theorem hermitian_opposed_common_ratio
         hxy, hxy']
       simp only [add_zero]
     have hsum' : hermitianPair sigma H (y.val.val + x.val.val) (y.val.val + x.val.val) = 0 := by
-      simpa only [add_comm] using hsum
+      simpa only [add_comm] using! hsum
     have hrep : singularRay sigma H (y.val.val + x.val.val) hsum0' hsum' =
         singularRay sigma H (x.val.val + y.val.val) hsum0 hsum := by
       apply Subtype.ext

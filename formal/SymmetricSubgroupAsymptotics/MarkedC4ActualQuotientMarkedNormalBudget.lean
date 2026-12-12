@@ -5,6 +5,7 @@ import Mathlib.Algebra.Order.Floor.Semiring
 /-! The actual marked dN budget is constructed as a natural floor of the
 sum of ORIGINAL dependent degrees/4. No marked normal-rank cap is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualQuotientMarkedNormalBudget

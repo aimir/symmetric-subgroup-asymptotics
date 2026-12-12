@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.BilinearForm.Basic
-import Mathlib.LinearAlgebra.Span.Basic
+module
+
+public import Mathlib.LinearAlgebra.BilinearForm.Basic
+public import Mathlib.LinearAlgebra.Span.Basic
+
+@[expose] public section
 
 /-! Nondegeneracy descends to a base-field space whose actual image spans
 the ambient extension-field space. No averaging by the extension degree
@@ -7,6 +11,7 @@ or trace normalization is used, so the extension degree may be zero in
 the characteristic. The scalar-valued base pairing is supplied together
 with its actual compatibility with the ambient pairing. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -31,7 +36,7 @@ theorem separating_of_spanning_image
     rw [hcompat, hv w, map_zero]
   have hz : e v = 0 := hBK (e v) (fun y => hker (by rw [hspan]; trivial))
   apply he
-  simpa only [map_zero] using hz
+  simpa only [map_zero] using! hz
 
 theorem surjective_of_spanning_image
     (B : V →ₗ[F] V →ₗ[F] F) (BK : M →ₗ[K] M →ₗ[K] K)

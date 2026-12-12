@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianTotallyIsotropic
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianTotallyIsotropic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+
+@[expose] public section
 
 /-! Orthogonality extends through literal linear spans. Consequently
 maximal orthogonal cliques of singular point lines correspond exactly to
 maximal totally isotropic subspaces. No dimension, Witt decomposition,
 or geometric extension theorem is an input to this correspondence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
@@ -15,12 +20,12 @@ variable {K I : Type*} [Field K] [Fintype I]
 theorem pair_zero_left (sigma : K ≃+* K) (H : Matrix I I K) (y : I → K) :
     hermitianPair sigma H 0 y = 0 := by
   have hh := hermitianPair_smul sigma H 0 1 (0 : I → K) y
-  simpa only [zero_smul, one_smul, map_zero, zero_mul] using hh
+  simpa only [zero_smul, one_smul, map_zero, zero_mul] using! hh
 
 theorem pair_zero_right (sigma : K ≃+* K) (H : Matrix I I K) (x : I → K) :
     hermitianPair sigma H x 0 = 0 := by
   have hh := hermitianPair_smul sigma H 1 0 x (0 : I → K)
-  simpa only [zero_smul, one_smul, map_one, mul_zero, one_mul, zero_mul] using hh
+  simpa only [zero_smul, one_smul, map_one, mul_zero, one_mul, zero_mul] using! hh
 
 def leftPerp (sigma : K ≃+* K) (H : Matrix I I K) (T : Submodule K (I → K)) :
     Submodule K (I → K) where
@@ -32,7 +37,7 @@ def leftPerp (sigma : K ≃+* K) (H : Matrix I I K) (T : Submodule K (I → K)) 
   smul_mem' := by
     intro a x hx y hy
     have hh := hermitianPair_smul sigma H a 1 x y
-    simpa only [one_smul, mul_one, hx y hy, mul_zero] using hh
+    simpa only [one_smul, mul_one, hx y hy, mul_zero] using! hh
 
 def rightPerp (sigma : K ≃+* K) (H : Matrix I I K) (S : Submodule K (I → K)) :
     Submodule K (I → K) where
@@ -44,7 +49,7 @@ def rightPerp (sigma : K ≃+* K) (H : Matrix I I K) (S : Submodule K (I → K))
   smul_mem' := by
     intro a y hy x hx
     have hh := hermitianPair_smul sigma H 1 a x y
-    simpa only [one_smul, map_one, one_mul, hy x hx, mul_zero] using hh
+    simpa only [one_smul, map_one, one_mul, hy x hx, mul_zero] using! hh
 
 def Orthogonal (sigma : K ≃+* K) (H : Matrix I I K)
     (S T : Submodule K (I → K)) : Prop :=
@@ -177,7 +182,7 @@ theorem maximalIsotropic_pointSet (sigma : K ≃+* K) (H : Matrix I I K)
       ((pointSpan_orthogonal_iff sigma H D).mpr hD) (by
         rw [← pointSpan_pointSet_eq sigma H S hS.1]
         exact pointSpan_mono sigma H hSD)
-    simpa only [he] using clique_subset_pointSet_pointSpan sigma H D
+    simpa only [he] using! clique_subset_pointSet_pointSpan sigma H D
   · exact hSD
 
 end SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan

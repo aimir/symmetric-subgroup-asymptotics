@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCanonicalMixedBlockTable
-import SymmetricSubgroupAsymptotics.BinaryS16JointOrbitData
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCanonicalMixedBlockTable
+public import SymmetricSubgroupAsymptotics.BinaryS16JointOrbitData
+
+@[expose] public section
 
 /-!
 # The canonical mixed block table of an S16 residual subgroup
@@ -15,6 +19,7 @@ builder then gives the canonical mixed decoration without a new marking.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 noncomputable section
 open scoped Classical BigOperators

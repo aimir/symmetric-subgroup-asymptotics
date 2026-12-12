@@ -1,12 +1,17 @@
-import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Data.Nat.Factorial.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! A base component ORDER cube pays every number of actual socle
 factors in an index form. The permutation factor is retained, rather
 than discarded or treated as a class-monotonicity assertion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.ComponentOrderCubeWreathNumerics
 
 theorem factorial_step_cube_le (k : ℕ) : (k + 1) ^ 3 ≤ 5 ^ (2 * k) := by
@@ -22,7 +27,7 @@ theorem wreath_order_cube_le (A m k : ℕ) (hm : 3 ≤ m) (hk : 1 ≤ k)
     (hA : A ^ 3 ≤ 5 ^ (m - 1)) :
     (A ^ k * k.factorial) ^ 3 ≤ 5 ^ (m ^ k - 1) := by
   induction k, hk using Nat.le_induction with
-  | base => simpa only [pow_one, Nat.factorial_one, mul_one] using hA
+  | base => simpa only [pow_one, Nat.factorial_one, mul_one] using! hA
   | succ k hk ih =>
     have hmk : k + 1 ≤ m ^ k :=
       (Nat.succ_le_of_lt k.lt_two_pow_self).trans

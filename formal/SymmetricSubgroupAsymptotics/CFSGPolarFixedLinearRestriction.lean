@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGPolarLocalFieldCoherence
-import SymmetricSubgroupAsymptotics.CFSGEmbeddedLinearRayScalar
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPolarLocalFieldCoherence
+public import SymmetricSubgroupAsymptotics.CFSGEmbeddedLinearRayScalar
+
+@[expose] public section
 
 /-! A genuine linear representative of a polar point map is a single
 scalar on every subspace whose actual points are fixed. This retains the
 literal embedding into the original ambient vector space. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGPolarSubspacePoints
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]

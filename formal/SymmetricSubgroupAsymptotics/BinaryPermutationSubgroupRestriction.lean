@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryCoordinateSpaces
 coordinates. The proof is generic in BOTH ambient permutation subgroups,
 so no closed finite-group implementation is normalized here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

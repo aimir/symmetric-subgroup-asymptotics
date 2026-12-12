@@ -12,6 +12,7 @@ import SymmetricSubgroupAsymptotics.S8AboveEightBinarySeedCanonicalCoverage
 Additional low rows are actual normalizer images. Every displayed chart
 is an imported bidirectional word proof, never a match inferred from order. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed4CanonicalCoverage

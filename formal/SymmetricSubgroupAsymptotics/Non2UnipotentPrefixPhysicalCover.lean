@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
-import SymmetricSubgroupAsymptotics.Non2OwnerCapacityFrontier
+module
+
+public import SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
+public import SymmetricSubgroupAsymptotics.Non2OwnerCapacityFrontier
+
+@[expose] public section
 
 /-!
 # Physical cover by the fixed unipotent-prefix pair menu
@@ -15,6 +19,7 @@ selected orbit inherited from the physical owner chain.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -64,7 +69,7 @@ theorem selectedUPPairOrbit_mem_residualCanonicalFamily
     hback ▸ F.relabelPoints eO.symm
   let i : ActionIndex := ⟨d, ⟨a, ⟨F'⟩⟩⟩
   refine ⟨i, hn, ?_⟩
-  simpa only [i] using
+  simpa only [i, non2FirstOwnerAction] using
     (FusionOrbitProfileChart.mem_widthCanonicalFamily_non2FirstOwner
       (ownerOrResidualEligible Earlier)
       (ownerOrResidualEligible_natural Earlier hEarlier)

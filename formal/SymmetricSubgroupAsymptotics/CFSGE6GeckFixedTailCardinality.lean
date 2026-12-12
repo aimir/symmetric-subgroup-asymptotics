@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckIntrinsicHeightAction
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedHeightOrbitLifting
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckIntrinsicHeightAction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedHeightOrbitLifting
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! Upper cardinal recursion for actual fixed E6 height tails.
 The coordinate map is retained with its exact next-tail kernel; only an
 upper bound on its range is used, with no fixed-point surjectivity input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -51,12 +56,12 @@ private theorem fixed_symm {C Q:Type*} [Group C] [Group Q]
   apply e.injective
   rw [←h,MulEquiv.apply_symm_apply,hx]
 
-private def underlyingCoordinateHom (h:ℤ) (hh:0<h) :
+def underlyingCoordinateHom (h:ℤ) (hh:0<h) :
     fixedTail K sigma h→*RootCoordinates K h :=
   ((intrinsicCoordinates K h hh).symm.toMonoidHom.comp (heightProjection K h)).comp
     (Subgroup.inclusion (show fixedTail K sigma h≤TailInPositive K h from inf_le_left))
 
-private theorem underlyingCoordinateHom_fixed (h:ℤ) (hh:0<h) (u:fixedTail K sigma h) :
+theorem underlyingCoordinateHom_fixed (h:ℤ) (hh:0<h) (u:fixedTail K sigma h) :
     underlyingCoordinateHom K sigma h hh u∈fixedCoordinates K sigma h := by
   change coordinateTwist K sigma h ((intrinsicCoordinates K h hh).symm
     (heightProjection K h ⟨u.val,u.property.1⟩))=
@@ -78,7 +83,7 @@ private theorem symm_eq_one_iff {C Q : Type*} [Group C] [Group Q]
   constructor
   · intro he
     have hh := congrArg e he
-    have hx : x = 1 := by simpa only [MulEquiv.apply_symm_apply,map_one] using hh
+    have hx : x = 1 := by simpa only [MulEquiv.apply_symm_apply,map_one] using! hh
     exact congrArg Subtype.val hx
   · intro he
     have hx : x = 1 := Subtype.ext he
@@ -99,7 +104,7 @@ theorem coordinateHom_eq_one_iff (h : ℤ) (hh : 0 < h) (u : fixedTail K sigma h
           CartanMatrix.E₆_off_diag_nonpos K (h+1)) u.val
 
 omit [Finite K] in
-private theorem next_le (h : ℤ) : fixedTail K sigma (h+1) ≤ fixedTail K sigma h := by
+theorem next_le (h : ℤ) : fixedTail K sigma (h+1) ≤ fixedTail K sigma h := by
   intro u hu
   refine ⟨?_,hu.2⟩
   exact heightTail_antitone CartanMatrix.E₆ CartanMatrix.E₆_diag

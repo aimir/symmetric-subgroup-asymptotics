@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryPairLargeSectionCharacter
-import SymmetricSubgroupAsymptotics.BinaryPairEightSmallSectionCuts
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairLargeSectionCharacter
+public import SymmetricSubgroupAsymptotics.BinaryPairEightSmallSectionCuts
+
+@[expose] public section
 
 /-!
 # Eight-pair sections: cut, original character, or dimension four
@@ -16,6 +20,7 @@ made that all axes in that residue pass either test.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -29,7 +34,7 @@ theorem section_invariants_finrank_le_three_of_eight [Finite X] [Finite I]
     [MulAction.IsPretransitive F.top.range I] (hU : IsPGroup 2 U)
     (hI : Nat.card I=8) :
     Module.finrank (ZMod 2) (F.sectionRepresentation N).invariants≤3 := by
-  have h := F.section_invariants_finrank_le_of_top N hU 3 (by simpa using hI)
+  have h := F.section_invariants_finrank_le_of_top N hU 3 (by simpa using! hI)
   norm_num at h
   exact h
 

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryMiddleSquareOpposition
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveCentralWord
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryDerivedGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryMiddleSquareOpposition
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveCentralWord
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryDerivedGeneration
+
+@[expose] public section
 
 /-! Original-group rank-one data attached to the ACTUAL decoded centre
 word. The opposed square is identified by proved inner normalization,
 not a representation test. No automorphism is extended to the ambient
 fixed group and no individual E6 parameter is assumed exceptional-fixed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryCentralReflection
@@ -37,7 +42,7 @@ private theorem transport_opposition {G : Type*} [Group G] (o k w s : G)
 private theorem conjugate_square {G : Type*} [Group G] (k w : G) (hw : w^2=1) :
     (k*w*k⁻¹)^2=1 := by
   have h := congrArg (MulAut.conj k) hw
-  simpa only [map_pow,map_one] using h
+  simpa only [map_pow,map_one] using! h
 
 def centralConjugator : originalModelFixed 0 := (wordPrefix (step 0 true) 4)⁻¹
 

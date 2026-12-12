@@ -7,6 +7,8 @@ has maximal annihilator. For an actual abelian-group representation this
 identifies its scalar-image quotient as a genuine field. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra
 

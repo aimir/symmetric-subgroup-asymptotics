@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.AlternatingGeneratorBridge
-import Mathlib.GroupTheory.Perm.Fin
+module
+
+public import SymmetricSubgroupAsymptotics.AlternatingGeneratorBridge
+public import Mathlib.GroupTheory.Perm.Fin
+
+@[expose] public section
 
 /-! Uniform bridges for the literal natural alternating generators.
 The final three-cycle is written as two adjacent swaps. The first
 generator is a full rotation in odd degree and the rotation with its
 final adjacent swap cancelled in even degree. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -37,7 +42,7 @@ theorem cycleThreeChiefSeries_zero (n:ℕ) (hn:5≤n)
         Set (Equiv.Perm (Fin n)))),actualChiefSeriesTernaryWeight z=0 := by
   apply alternatingPairChiefSeries_zero n hn σ (Equiv.swap b c)
     (Equiv.swap a b*Equiv.swap b c) (Equiv.swap_inv b c)
-  · simpa only [hb] using Equiv.Perm.closure_cycle_adjacent_swap hcycle hsupport b
+  · simpa only [hb] using! Equiv.Perm.closure_cycle_adjacent_swap hcycle hsupport b
   · exact hσ
   · exact hcycle.ne_one
   · exact Or.inl (cycle_adjacent_commutator σ a b c ha hb)
@@ -56,12 +61,12 @@ theorem twistedCycleThreeChiefSeries_zero (n:ℕ) (hn:5≤n)
   apply alternatingPairChiefSeries_zero n hn (σ*s) s
     (Equiv.swap a b*Equiv.swap b c) hs
   · apply closure_pair_top_of_mul_right
-    simpa only [mul_assoc,hsquare,mul_one,hb] using
+    simpa only [mul_assoc,hsquare,mul_one,hb] using!
       Equiv.Perm.closure_cycle_adjacent_swap hcycle hsupport b
   · exact hσ
   · intro he
     have hsa : s a=a := by simp [s,Equiv.swap_apply_def,hab,hac]
-    have heval : (σ*s) a=b := by simpa only [Equiv.Perm.mul_apply,hsa] using ha
+    have heval : (σ*s) a=b := by simpa only [Equiv.Perm.mul_apply,hsa] using! ha
     rw [he,Equiv.Perm.one_apply] at heval
     exact hab heval
   · right
@@ -118,8 +123,8 @@ from the full rotation. -/
 theorem naturalEvenAlternatingChiefSeries_zero (k:ℕ) :
     ∃z:ActualChiefSeries
       (Subgroup.closure
-        ({finRotate (2*k+1+5)*Equiv.swap (naturalAlternatingSecond (2*k+1))
-          (naturalAlternatingLast (2*k+1)),naturalAlternatingTriple (2*k+1)}:
+        ({(finRotate (2*k+1+5)*Equiv.swap (naturalAlternatingSecond (2*k+1))
+          (naturalAlternatingLast (2*k+1))),naturalAlternatingTriple (2*k+1)}:
           Set (Equiv.Perm (Fin (2*k+1+5))))),actualChiefSeriesTernaryWeight z=0 := by
   apply twistedCycleThreeChiefSeries_zero (2*k+1+5) (by omega)
     (finRotate (2*k+1+5)) (isCycle_finRotate_of_le (by omega))

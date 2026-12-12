@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldWeylColumns
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylRootStrings
-import Mathlib.Algebra.CharP.Two
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldWeylColumns
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylRootStrings
+public import Mathlib.Algebra.CharP.Two
+
+@[expose] public section
 
 /-! In characteristic two the actual Geck Weyl word permutes root columns
 by the actual lattice reflection. Signs disappear only after the proved
 integral word/column transport. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -53,15 +58,15 @@ theorem weyl_root_column (K : Type*) [CommRing K] [CharP K 2] (i : Fin r) (k : R
       abel
     have hq := (weyl_pair_of_add A hs hp b (s i) k l hl).1
     have hc := field_column A hs hp b s K i (Pi.single (.inr k) 1) (Pi.single (.inr l) 1)
-      (by simpa only [integerVector_single,Int.cast_one,RootPairing.GeckConstruction.v] using hq)
-    simpa only [integerVector_single,Int.cast_one,hr] using hc
+      (by simpa only [integerVector_single,Int.cast_one,RootPairing.GeckConstruction.v] using! hq)
+    simpa only [integerVector_single,Int.cast_one,hr] using! hc
   · have hr : (rootPairing A hs hp).reflectionPerm (s i) k=k := by
       apply Subtype.ext
       rw [reflection_val,integer_symmetric A hs k.val (s i:Roots A).val,h,zero_smul,sub_zero]
     have hq := weyl_fixed_of_pairing_zero A hs hp b (s i) k h
     have hc := field_column A hs hp b s K i (Pi.single (.inr k) 1) (Pi.single (.inr k) 1)
-      (by simpa only [integerVector_single,Int.cast_one,RootPairing.GeckConstruction.v] using hq)
-    simpa only [integerVector_single,Int.cast_one,hr] using hc
+      (by simpa only [integerVector_single,Int.cast_one,RootPairing.GeckConstruction.v] using! hq)
+    simpa only [integerVector_single,Int.cast_one,hr] using! hc
   · obtain ⟨l,hl⟩ := (root_sub_mem_iff A hs hp (s i) k).mpr h
     have hkl : (rootPairing A hs hp).root k=
         (rootPairing A hs hp).root (s i)+(rootPairing A hs hp).root l := by rw [hl];abel
@@ -75,14 +80,14 @@ theorem weyl_root_column (K : Type*) [CommRing K] [CharP K 2] (i : Fin r) (k : R
       exact hl
     have hq := (weyl_pair_of_add A hs hp b (s i) l k hkl).2
     have hc := field_column A hs hp b s K i (Pi.single (.inr k) 1) (-Pi.single (.inr l) 1)
-      (by simpa only [integerVector_single,integerVector_neg,Int.cast_one,RootPairing.GeckConstruction.v] using hq)
+      (by simpa only [integerVector_single,integerVector_neg,Int.cast_one,RootPairing.GeckConstruction.v] using! hq)
     have hn : -(Pi.single (.inr l) 1 : b.support⊕Roots A→K)=Pi.single (.inr l) 1 := by
       ext x
       exact CharTwo.neg_eq _
     have hc' : (canonicalWeyl (realizationData A hs hp b s) K i : Matrix
         (b.support⊕Roots A) (b.support⊕Roots A) K)*ᵥPi.single (.inr k) 1=
           -Pi.single (.inr l) 1 := by
-      simpa only [integerVector_single,integerVector_neg,Int.cast_one] using hc
+      simpa only [integerVector_single,integerVector_neg,Int.cast_one] using! hc
     rw [hn,hr] at hc'
     exact hc'
 

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckImageSylows
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckFixedPositiveCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckImageSylows
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckFixedPositiveCardinality
+
+@[expose] public section
 
 /-! Actual opposite image Sylows yield the q^12 lower bound in their
 central quotient. The input q^6 is the proved five-layer fixed-U count,
 not a supplied G2 group-order formula. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBorelIntersection
-import SymmetricSubgroupAsymptotics.CFSGDisjointSubgroupProductCard
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBorelIntersection
+public import SymmetricSubgroupAsymptotics.CFSGDisjointSubgroupProductCard
+
+@[expose] public section
 
 /-! The opposite positive-normalizer envelope has genuine V-D factors.
 The disjoint product embeds in N(V), and its cardinal equals that of
 N(U) by actual opposition. Finite cardinality gives surjectivity; no
 opposition source-square identity or new torus identification is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOppositeBorelFactors

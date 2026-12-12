@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGProjectiveSpanRepresentatives
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveSpanRepresentatives
+
+@[expose] public section
 
 /-! The projective span of literal nonzero vectors is exactly the
 projectivization of their original linear span. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical LinearAlgebra.Projectivization
@@ -21,7 +26,7 @@ theorem projectivization_span_vectors (v : I→V) (hv : ∀i,v i≠0) :
       rintro _ ⟨i,rfl⟩
       apply (Projectivization.Subspace.mem_submodule_iff S (hv i)).mpr
       exact Projectivization.Subspace.subset_span _ ⟨i,rfl⟩
-    simpa only [Submodule.projectivization,OrderIso.symm_apply_apply] using
+    simpa only [Submodule.projectivization,OrderIso.symm_apply_apply] using!
       Submodule.projectivization.monotone hL
   · apply Projectivization.Subspace.span_le_subspace_iff.mpr
     rintro _ ⟨i,rfl⟩

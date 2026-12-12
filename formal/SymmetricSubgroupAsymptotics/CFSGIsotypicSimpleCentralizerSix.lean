@@ -8,6 +8,8 @@ divides six. The only constituents have dimension three or six, and the
 only repetition beyond irreducibility is the checked twofold dimension-three case. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra IsMulCommutative
 
@@ -18,7 +20,7 @@ theorem irreducible_three_centralizer_soluble
     {S V : Type} [Group S] [AddCommGroup V] [Module (ZMod 2) V]
     [Finite V] [FiniteDimensional (ZMod 2) V]
     (rho : Representation (ZMod 2) S V) (hirr : Representation.IsIrreducible rho)
-    (hd : Module.finrank (ZMod 2) V = 3) : IsSolvable (linearCentralizer rho) := by
+    (hd : Module.finrank (ZMod 2) V = 3) : Group.IsSolvable (linearCentralizer rho) := by
   letI : Representation.IsIrreducible rho := hirr
   letI : Fact (Nat.Prime 7) := ⟨by decide⟩
   have hcard : Nat.card V - 1 = 7 := by
@@ -26,7 +28,7 @@ theorem irreducible_three_centralizer_soluble
     decide
   letI : IsCyclic (linearCentralizer rho) :=
     centralizer_isCyclic_of_prime_nonzero_card rho hcard
-  exact isSolvable_of_comm (fun a b => mul_comm a b)
+  exact Group.isSolvable_of_comm (fun a b => mul_comm a b)
 
 theorem isotypic_simple_centralizer_soluble
     {S V : Type} [Group S] [Finite S] [IsSimpleGroup S]
@@ -36,7 +38,7 @@ theorem isotypic_simple_centralizer_soluble
     (hnc : ¬ IsMulCommutative S) (hdvd : Module.finrank (ZMod 2) V ∣ 6)
     (hss : IsSemisimpleModule (ZMod 2)[S] rho.asModule)
     (hiso : IsIsotypic (ZMod 2)[S] rho.asModule) :
-    IsSolvable (linearCentralizer rho) := by
+    Group.IsSolvable (linearCentralizer rho) := by
   obtain ⟨n, U, hn, hirr, e, he⟩ := exists_irreducible_coordinates rho hss hiso
   let tau := U.toRepresentation
   letI : Representation.IsIrreducible tau := hirr
@@ -48,7 +50,7 @@ theorem isotypic_simple_centralizer_soluble
     have hh := e.finrank_eq.symm
     rw [Module.finrank_pi_fintype] at hh
     simpa only [Finset.sum_const, Finset.card_univ, Fintype.card_fin,
-      nsmul_eq_mul, Nat.cast_id] using hh
+      nsmul_eq_mul, Nat.cast_id] using! hh
   have hddiv : d ∣ 6 :=
     (show d ∣ Module.finrank (ZMod 2) V by rw [← hprod]; exact dvd_mul_left _ _).trans hdvd
   have hcases : ∀ j ∈ Nat.divisors 6, j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 6 := by decide +kernel
@@ -68,13 +70,13 @@ theorem isotypic_simple_centralizer_soluble
       omega
   rcases hnp with hn1 | ⟨hn2, hd3⟩
   · have hdU : Module.finrank (ZMod 2) U.toSubmodule = Module.finrank (ZMod 2) V := by
-      simpa only [hn1, one_mul] using hprod
+      simpa only [hn1, one_mul] using! hprod
     have htop : U = ⊤ := by
       apply Subrepresentation.toSubmodule_injective
       exact Submodule.eq_top_of_finrank_eq hdU
     have hrho : Representation.IsIrreducible rho := by
       apply isSimpleOrder_iff_isAtom_top.mpr
-      simpa only [htop] using (Subrepresentation.irreducible_iff_isAtom U).mp hirr
+      simpa only [htop] using! (Subrepresentation.irreducible_iff_isAtom U).mp hirr
     rcases hdcase with hd3 | hd6
     · exact irreducible_three_centralizer_soluble rho hrho (hdU.symm.trans hd3)
     · exact CFSGIsotypicCentralizerOriginalSix.original_irreducible_six_centralizer_soluble

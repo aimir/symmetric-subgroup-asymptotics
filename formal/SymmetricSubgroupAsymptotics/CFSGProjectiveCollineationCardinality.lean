@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGProjectiveFrameOrbitCount
-import SymmetricSubgroupAsymptotics.CFSGProjectiveFrameReindex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveFrameOrbitCount
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveFrameReindex
+
+@[expose] public section
 
 /-! The projective collineation count follows from actual PGL frame
 alignment and the independently constructed field automorphism of the
 frame stabilizer. No semilinear recognition theorem is a premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGProjectiveCollineationCardinality
 open CFSGProjectiveFrameCoordinates CFSGProjectiveFrameOrbitCount

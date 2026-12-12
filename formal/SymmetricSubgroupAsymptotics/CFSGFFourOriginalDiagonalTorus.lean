@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalDiagonalScalars
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalProductTorus
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootLineNormalizers
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalDiagonalScalars
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalProductTorus
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootLineNormalizers
+
+@[expose] public section
 
 /-! Actual torus realization of the retained original F4 diagonal part.
 Four scalar actions are matched by the unimodular relative Cartan map;
 their quotient is then killed by proved characteristic-two faithfulness. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -39,7 +44,7 @@ theorem modelProductTorus_mem_diagonal (x : Fin 4→Kˣ) :
   have hM : rawHom K (modelProductTorusHom K x)∈MatrixGroup K := by
     have h := CFSGTwistedE6GeckFixedRangePreimage.fixedRootGenerated_le_matrixGroup K (RingEquiv.refl K)
       (modelEquivGenerated K (modelProductTorusHom K x)).property
-    simpa only [modelEquivGenerated_val] using h
+    simpa only [modelEquivGenerated_val] using! h
   exact ⟨⟨hnorm false,hnorm true⟩,hM⟩
 
 theorem exists_model_diagonal_torus (d : Model CartanMatrix.F₄ K)
@@ -61,7 +66,7 @@ theorem exists_model_diagonal_torus (d : Model CartanMatrix.F₄ K)
       ((modelDiagonalPart K).inv_mem (modelProductTorus_mem_diagonal K x)) hdD) hfixed
   refine ⟨x,?_⟩
   have h := congrArg (fun z : Model CartanMatrix.F₄ K=>modelProductTorusHom K x*z) he
-  simpa only [mul_inv_cancel_left,mul_one] using h
+  simpa only [mul_inv_cancel_left,mul_one] using! h
 
 theorem modelDiagonalPart_eq_productTorus_range :
     modelDiagonalPart K=(modelProductTorusHom K).range := by

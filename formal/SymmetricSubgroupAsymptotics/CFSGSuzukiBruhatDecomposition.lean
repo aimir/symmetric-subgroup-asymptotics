@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGRankOneBruhatClosure
-import SymmetricSubgroupAsymptotics.CFSGSuzukiBruhatCell
-import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentWeylGeneration
-import SymmetricSubgroupAsymptotics.CFSGSuzukiFixedLine
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGRankOneBruhatClosure
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiBruhatCell
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentWeylGeneration
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiFixedLine
+
+@[expose] public section
 
 /-! The two Bruhat cells of the literal pinned Suzuki matrix model.
 The nonzero big-cell matrix entry also computes the normalizer of its
 actual unipotent group inside the actual generated model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotent
@@ -25,7 +30,7 @@ theorem model_two_cells (m : ℕ) (g : Ambient m) (hg : g ∈ subgroup m) :
     (normalizedTorus_normalizes_unipotent m)
     (weyl_normalizes_torus m) (weylElement_square m)
     (weyl_unipotent_cell m) g
-  simpa only [closure_borel_weyl] using hg
+  simpa only [closure_borel_weyl] using! hg
 
 theorem big_cell_entry_ne_zero (m : ℕ) (b : Ambient m)
     (hb : b ∈ borelEnvelope m) (u : Ambient m)

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.TraceyCoarseCeilingMonotonicity
-import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
-import Mathlib.Tactic.IntervalCases
+module
+
+public import SymmetricSubgroupAsymptotics.TraceyCoarseCeilingMonotonicity
+public import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+public import Mathlib.Tactic.IntervalCases
+
+@[expose] public section
 
 /-! Generic field-rank product and degree-band arithmetic for literal
 unitary Sylow heads. These are scalar parameter inequalities, not finite
 action rows or supplied generator certificates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.UnitaryBoundedPrimitiveOrdinaryNumerics
 open IntegerLogSquareRootCeilingCertificate
@@ -13,7 +18,7 @@ open IntegerLogSquareRootCeilingCertificate
 theorem product_bound (p f r n m : ℕ) (hp : 2 ≤ p)
     (hdegree : (p^f)^r ≤ n) (hn : n < 2^(m+1)) : f*r ≤ m := by
   have hpow : 2^(f*r) ≤ n :=
-    (Nat.pow_le_pow_left hp (f*r)).trans (by simpa only [pow_mul] using hdegree)
+    (Nat.pow_le_pow_left hp (f*r)).trans (by simpa only [pow_mul] using! hdegree)
   have hh : 2^(f*r) < 2^(m+1) := hpow.trans_lt hn
   have he : f*r < m+1 := (Nat.pow_lt_pow_iff_right (by decide : 1 < (2 : ℕ))).mp hh
   omega
@@ -41,7 +46,7 @@ private theorem lower_at (n lo c u : ℕ) (hlo : 2 ≤ lo) (hln : lo ≤ n)
     c ≤ traceyPermutationGeneratorCeiling n := by
   have hb : c ≤ traceyPermutationGeneratorCeiling lo := by
     exact le_ceil_of_square lo 1 u c hlo (by decide) hc
-      (by simpa only [Nat.pow_one] using hpow) (by simpa only [Nat.one_mul] using hsquare)
+      (by simpa only [Nat.pow_one] using! hpow) (by simpa only [Nat.one_mul] using! hsquare)
   exact hb.trans (TraceyCoarseCeilingMonotonicity.ceiling_mono hlo hln)
 
 theorem band_ceiling (n H : ℕ)

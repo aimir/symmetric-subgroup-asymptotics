@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGAlgebraConjugationAction
-import Mathlib.Algebra.Group.Semiconj.Defs
-import Mathlib.Algebra.Field.Rat
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGAlgebraConjugationAction
+public import Mathlib.Algebra.Group.Semiconj.Defs
+public import Mathlib.Algebra.Field.Rat
+
+@[expose] public section
 
 /-! Exact powers and quadratic polynomials under unit conjugation in
 the SAME possibly noncommutative algebra. -/
@@ -13,6 +17,7 @@ theorem conjugate_pow (u : Rˣ) (x y : R)
     (h : (u:R)*x*((u⁻¹:Rˣ):R)=y) (n : ℕ) :
     (u:R)*x^n*((u⁻¹:Rˣ):R)=y^n := by
   have hc : SemiconjBy (u:R) x y := by
+    change (u : R) * x = y * (u : R)
     have hh := congrArg (fun z : R=>z*(u:R)) h
     simpa only [mul_assoc,Units.inv_mul,mul_one] using hh
   have hh := congrArg (fun z : R=>z*((u⁻¹:Rˣ):R)) (hc.pow_right n)

@@ -9,6 +9,7 @@ Hermitian form in dimension four, in characteristic two. Each reversed
 coordinate pair uses columns (1,a), (1,a+1). No classification or
 orthonormal-basis existence theorem is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CharTwoHyperbolicOrthonormalBridge

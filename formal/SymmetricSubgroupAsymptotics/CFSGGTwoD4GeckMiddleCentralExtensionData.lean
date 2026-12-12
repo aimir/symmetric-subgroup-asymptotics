@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleFixedRadicalCoordinates
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleFixedPairing
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCommutatorParameter
-import SymmetricSubgroupAsymptotics.CentralExtensionScalarPairingIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleFixedRadicalCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleFixedPairing
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleCommutatorParameter
+public import SymmetricSubgroupAsymptotics.CentralExtensionScalarPairingIndex
+
+@[expose] public section
 
 /-! The actual diagram-fixed middle radical is a scalar central extension
 with four vector coordinates when three is nonzero in the field. All
 projection, highest-root and commutator identities retain the same raw
 D4 realization; no abstract Heisenberg recognition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

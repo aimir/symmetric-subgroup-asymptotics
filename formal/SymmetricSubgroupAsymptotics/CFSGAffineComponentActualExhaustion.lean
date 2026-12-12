@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.CFSGAffineComponentOrderExhaustion
 uses the proved original order-capacity theorem at degree25 and above.
 There is no primitive composition-length parameter. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.ActualAffineSources
@@ -40,7 +43,7 @@ noncomputable def capacityExhaustionAwaySixteen_sufficientOrder
     (fun v : C.V => C.equiv.symm (Multiplicative.ofAdd v))
     C.equiv.symm.injective
   have hdegree : Nat.card block.Fibre = P.p ^ C.d := by
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using!
       P.degree_eq_prime_pow_finrank C.equiv (origin block)
   by_cases h2 : Nat.card block.Fibre = 2
   · exact match degreeTwoExhaustion hTraceyHalf hTraceyLog hTraceyRefined

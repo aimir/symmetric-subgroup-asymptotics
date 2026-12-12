@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalSimpleWeylTransport
-import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveCoordinateKernels
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalSimpleWeylTransport
+public import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveCoordinateKernels
+
+@[expose] public section
 
 /-! The two actual coordinate-kernel complements are carried back into
 U6 by their simple Weyl words. This discharges the complement-normalization
 input of the generic local Bruhat multiplication lemma. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoSimpleBruhatComplement

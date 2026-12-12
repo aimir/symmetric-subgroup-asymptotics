@@ -73,7 +73,7 @@ theorem product_self_normalizing (H : ∀ i, Subgroup (S i))
 theorem finite_product_soluble [Fintype I] (H : ∀ i, Subgroup (S i))
     (hH : ∀ i, IsSolvable (H i)) : IsSolvable (Subgroup.pi Set.univ H) := by
   letI productSoluble_factor (i : I) : IsSolvable (H i) := hH i
-  choose n hn using fun i => IsSolvable.solvable (G := H i)
+  choose n hn using fun i => @Group.IsSolvable.solvable (H i) _ (hH i)
   have hp : IsSolvable (∀ i, H i) := by
     refine ⟨∑ i : I, n i, le_antisymm ?_ bot_le⟩
     intro x hx
@@ -91,7 +91,7 @@ theorem finite_product_soluble [Fintype I] (H : ∀ i, Subgroup (S i))
     { toFun := fun x i => ⟨x.val i, x.property i (Set.mem_univ _)⟩
       map_one' := rfl
       map_mul' := fun _ _ => rfl }
-  apply solvable_of_solvable_injective (f := f)
+  refine @Group.isSolvable_of_isSolvable_injective _ _ _ _ f ?_ hp
   intro x y h
   apply Subtype.ext
   funext i

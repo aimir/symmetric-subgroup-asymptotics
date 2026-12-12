@@ -6,6 +6,9 @@ absent from the remaining numerical guard, while all M24 refinements and
 the21-sporadic good-Sylow guard are retained. Four published bundles and
 pinned CFSG remain explicit; this is not a CFSG-only endpoint. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

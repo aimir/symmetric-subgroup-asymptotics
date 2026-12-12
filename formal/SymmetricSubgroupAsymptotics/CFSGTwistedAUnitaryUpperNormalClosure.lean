@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNestedRadical
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperFactorization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNestedRadical
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperFactorization
+
+@[expose] public section
 
 /-! A normal subgroup of the actual defining-fixed group containing its
 outer radical contains the entire upper group. The induction is on
@@ -21,7 +25,9 @@ theorem naturalUnipotent_small_support (q : CFSG.PrimePower) (r : ℕ) (hr : r �
   intro i j hi hj
   by_cases hij : i = j
   · subst j
-    simpa only [Matrix.one_apply, if_pos rfl] using g.property.1.2 i
+    have h := g.property.1.2 i
+    change (g.val.val : Mat (q.Extension 2) r) i i = 1 at h
+    simpa only [Matrix.one_apply_eq] using h
   · rw [Matrix.one_apply, if_neg hij]
     apply g.property.1.1
     change j.val < i.val
@@ -39,7 +45,9 @@ theorem naturalUnipotent_zero_eq_one (q : CFSG.PrimePower) (g : naturalUnipotent
   ext i j
   have hij : i = j := (Fin.eq_zero i).trans (Fin.eq_zero j).symm
   subst j
-  simpa only [Subgroup.coe_one, Units.val_one, Matrix.one_apply, if_pos rfl] using g.property.1.2 i
+  have h := g.property.1.2 i
+  change (g.val.val : Mat (q.Extension 2) 0) i i = 1 at h
+  simpa only [Subgroup.coe_one, Units.val_one, Matrix.one_apply_eq] using h
 
 theorem middle_supported_mem_of_outer_le (q : CFSG.PrimePower) (s : ℕ)
     (H : Subgroup (naturalFixed (s + 3) q)) [H.Normal]

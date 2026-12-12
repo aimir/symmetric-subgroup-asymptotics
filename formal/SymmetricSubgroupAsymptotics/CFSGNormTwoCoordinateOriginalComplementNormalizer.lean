@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateElementaryComplementNormalizer
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalComplementAmbient
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalNormalizerIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateElementaryComplementNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalComplementAmbient
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalNormalizerIntersection
+
+@[expose] public section
 
 /-! The FULL original complement normalizer is its full positive
 normalizer extended by the actual projected negative simple subgroup.
@@ -63,7 +67,7 @@ theorem original_complement_normalizer
     (Subgroup.inclusion hMUH) (Subgroup.inclusion_injective hMUH)
   have hh := congrArg (fun S : Subgroup H=>S.map f)
     (elementary_complement_normalizer A hd hs hp ho K ε hε hA hidentity j)
-  dsimp only at hh
+  dsimp (config := { failIfUnchanged := false }) only at hh
   rw [Subgroup.map_sup,
     originalProjection_normalizer_map A hd hs hp ho K ε hε hA hidentity p i MH hMp,
     originalProjection_normalizer_map A hd hs hp ho K ε hε hA hidentity p i UH hUp] at hh

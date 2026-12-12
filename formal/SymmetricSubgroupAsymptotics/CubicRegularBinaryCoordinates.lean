@@ -1,18 +1,23 @@
-import SymmetricSubgroupAsymptotics.CubicBinaryCoordinateUniform
+module
+
+public import SymmetricSubgroupAsymptotics.CubicBinaryCoordinateUniform
+
+@[expose] public section
 
 /-! Canonical trace/twisted decomposition of two regular F2[C3] modules.
 The three bits (a,b,c) become (a+b+c,(b+c,a+b)). -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CubicRegularBinaryCoordinates
 open CubicBinaryCoordinateUniform
 
 abbrev Vector := Points → ZMod 2
-private abbrev c0 : CyclicThree := Multiplicative.ofAdd 0
-private abbrev c1 : CyclicThree := Multiplicative.ofAdd 1
-private abbrev c2 : CyclicThree := Multiplicative.ofAdd 2
+abbrev c0 : CyclicThree := Multiplicative.ofAdd 0
+abbrev c1 : CyclicThree := Multiplicative.ofAdd 1
+abbrev c2 : CyclicThree := Multiplicative.ofAdd 2
 
-private def evaluation (j : Fin 2) (c : CyclicThree) : Vector →ₗ[ZMod 2] ZMod 2 :=
+def evaluation (j : Fin 2) (c : CyclicThree) : Vector →ₗ[ZMod 2] ZMod 2 :=
   LinearMap.proj (j,c)
 
 def invariant (j : Fin 2) : Vector →ₗ[ZMod 2] ZMod 2 :=

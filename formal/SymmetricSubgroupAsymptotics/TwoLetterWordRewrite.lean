@@ -1,12 +1,17 @@
-import Mathlib.Algebra.BigOperators.Group.List.Basic
-import Mathlib.Data.List.TakeDrop
-import Mathlib.Tactic.SplitIfs
+module
+
+public import Mathlib.Algebra.BigOperators.Group.List.Basic
+public import Mathlib.Data.List.TakeDrop
+public import Mathlib.Tactic.SplitIfs
+
+@[expose] public section
 
 /-! A syntactic two-letter word-rewrite checker and its actual monoid
 semantics. The checker validates positions and source letters. Each local
 rule must separately have its proved semantic equality; the checker never
 assumes a normal-form theorem or a group recognition result. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.TwoLetterWordRewrite
 
@@ -94,7 +99,7 @@ theorem run_sound {I G : Type*} [DecidableEq I] [Monoid G]
       simp only [run,hs,Option.bind] at h
       cases h
     | some v =>
-      have ht : run ss v = some w' := by simpa only [run,hs,Option.bind] using h
+      have ht : run ss v = some w' := by simpa only [run,hs,Option.bind] using! h
       exact (applyStep_sound f s w v (hrules s (by simp)) hs).trans
         (ih v w' (fun t ht => hrules t (List.mem_cons_of_mem s ht)) ht)
 

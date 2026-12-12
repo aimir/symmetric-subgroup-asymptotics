@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientProductEntry
-import Mathlib.Algebra.CharP.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientProductEntry
+public import Mathlib.Algebra.CharP.Basic
+
+@[expose] public section
 
 /-! The selected mod-two arithmetic identities hold for the literal
 integral folded Geck operators, hence in every characteristic-two
@@ -85,7 +89,7 @@ private theorem cast_eq_of_mod_two (K:Type*) [CommRing K] [CharP K 2]
 
 theorem cast_short_quotient_linear_zero (K:Type*) [CommRing K] [CharP K 2] (j k:PairIndex) :
     (actualQuotientCoefficient (integerE 1) j k:K)=0 := by
-  simpa only [Int.cast_zero] using cast_eq_of_mod_two K _ 0 (actual_short_quotient_linear_zero j k)
+  simpa only [Int.cast_zero] using! cast_eq_of_mod_two K _ 0 (actual_short_quotient_linear_zero j k)
 
 theorem cast_short_quotient_quadratic (K:Type*) [CommRing K] [CharP K 2] (j k:PairIndex) :
     (actualQuotientCoefficient (positiveSecondZ 1) j k:K)=(actualNormCoefficient (integerE 2) j k:K) :=
@@ -93,7 +97,7 @@ theorem cast_short_quotient_quadratic (K:Type*) [CommRing K] [CharP K 2] (j k:Pa
 
 theorem cast_long_norm_quadratic_zero (K:Type*) [CommRing K] [CharP K 2] (j k:PairIndex) :
     (actualNormCoefficient (positiveSecondZ 2) j k:K)=0 := by
-  simpa only [Int.cast_zero] using cast_eq_of_mod_two K _ 0 (actual_long_norm_quadratic_zero j k)
+  simpa only [Int.cast_zero] using! cast_eq_of_mod_two K _ 0 (actual_long_norm_quadratic_zero j k)
 
 theorem cast_long_quotient_linear (K:Type*) [CommRing K] [CharP K 2] (j k:PairIndex) :
     (actualQuotientCoefficient (integerE 2) j k:K)=(actualNormCoefficient (integerE 1) j k:K) :=

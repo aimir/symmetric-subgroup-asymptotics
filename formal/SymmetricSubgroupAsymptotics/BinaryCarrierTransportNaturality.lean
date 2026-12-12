@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierVaryingAxisRecovery
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierVaryingAxisRecovery
+
+@[expose] public section
 
 /-!
 # Naturality of simultaneous carrier transport
@@ -15,6 +19,7 @@ surjectivity hypothesis is used by the naturality proof.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -72,8 +77,8 @@ theorem carrierAxis_map_productEquiv
     have hj := congrFun hzeq j
     by_cases hji : j = i
     · subst j
-      simpa [x,productEquiv_apply] using hj.symm
-    · simpa [productEquiv_apply,hji] using hj.symm
+      simpa [x,productEquiv_apply] using! hj.symm
+    · simpa [productEquiv_apply,hji] using! hj.symm
 
 /-- Equality of two transported relations after a coordinatewise carrier
 equivalence recovers the replacement kernels before the quotient types have

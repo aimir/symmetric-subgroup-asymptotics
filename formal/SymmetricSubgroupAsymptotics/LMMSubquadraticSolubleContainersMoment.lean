@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.MarkedC4ConstructedLargeOrbitMoment
 index cardinality. The retained labelled transitive count pays this index
 once; no Pyber maximal-soluble conjugacy estimate is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open Filter
 open scoped Classical BigOperators
@@ -44,18 +47,18 @@ theorem moment_le_of_relative_tuples
         (2 : ℝ) ^ (2 * r * l) * OrbitCutoffFamilies.solubleCount C b r := by
   let D := physicalContainer (Fin b)
   have hcover (G : SolublePermutationSubgroup b) : ∃ i, G.val ≤ D i := by
-    letI : IsSolvable G.val := G.property
+    letI : Group.IsSolvable G.val := G.property
     exact cover (Fin b) G.val
   choose container hcontainer using hcover
   choose tuple htuple using hrelative
   let K : ∀ G : SolublePermutationSubgroup b, Subgroup G.val :=
     fun G => (projection G.val C).ker
   let P : Subgroup (PermutationGroup b) → Prop :=
-    fun J => IsSolvable J ∧ OrbitCutoffFamilies.OrbitCutoff C J
+    fun J => Group.IsSolvable J ∧ OrbitCutoffFamilies.OrbitCutoff C J
   letI : Fintype (ContainerRelativeEncoding.Target P) :=
     inferInstanceAs (Fintype (OrbitCutoffFamilies.SolubleFamily C b))
   have hP (G : SolublePermutationSubgroup b) : P ((K G).map G.val.subtype) := by
-    letI : IsSolvable G.val := G.property
+    letI : Group.IsSolvable G.val := G.property
     exact (solubleTarget G.val C hC).property
   have hs := ContainerRelativeEncoding.moment_le D
     (fun G : SolublePermutationSubgroup b => G.val) Subtype.val_injective
@@ -93,7 +96,7 @@ theorem exists_cutoff_moment_le
   intro b r
   apply moment_le_of_relative_tuples hDixon hC
   intro G
-  letI : IsSolvable G.val := G.property
+  letI : Group.IsSolvable G.val := G.property
   exact ht b G.val
 
 theorem code_cost_le (ε : ℝ) (rate : ℝ) (b r : ℕ)
@@ -142,7 +145,7 @@ theorem marked_bound
   have hb' : (8 : ℝ) / δ ≤ b :=
     (Nat.le_ceil _).trans (by exact_mod_cast hb)
   have hlarge : (8 : ℝ) ≤ δ * b := by
-    simpa only [mul_comm] using (div_le_iff₀ hδ).mp hb'
+    simpa only [mul_comm] using! (div_le_iff₀ hδ).mp hb'
   have hlinear : 2 * ((b : ℝ) + r) ≤ (δ / 4) * ((b : ℝ) + r) ^ 2 := by
     have hmul := mul_nonneg (show 0 ≤ δ * ((b : ℝ) + r) - 8 by nlinarith)
       (add_nonneg hb0 hr0)

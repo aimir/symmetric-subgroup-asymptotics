@@ -136,7 +136,7 @@ theorem rep3A_ambientAlternatingCentralizer_card :
         rep3AOddCentralizerWitness_sign] at h
     have hambient : Nat.card (RepresentativeAmbientCentralizer rep3AIndex) = 324 := by
       simpa [rep3AIndex, ambientCentralizerOrder, ambientCentralizerOrderList]
-        using representativeAmbientCentralizer_card rep3AIndex
+        using! representativeAmbientCentralizer_card rep3AIndex
     rw [hambient] at h
     exact h
   have hker : Nat.card (representativeAmbientCentralizerSignHom rep3AIndex).ker = 162 := by
@@ -170,7 +170,7 @@ theorem rep3A_centralizer_card_dvd_eighteen :
     rwa [M11Cardinality.card_M11] at h
   have hdvdGcd :=
     Nat.dvd_gcd rep3A_centralizer_card_dvd_ambient_alternating hdvdM11
-  simpa using hdvdGcd
+  simpa using! hdvdGcd
 
 /-- Upper bound for the `M11` centralizer of the 3A representative. -/
 theorem rep3A_centralizer_card_le :

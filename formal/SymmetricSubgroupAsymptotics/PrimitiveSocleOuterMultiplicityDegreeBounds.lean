@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleMultipleFactorOrdinaryTail
-import SymmetricSubgroupAsymptotics.BinaryAffineDominantPrimeSwitchNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleMultipleFactorOrdinaryTail
+public import SymmetricSubgroupAsymptotics.BinaryAffineDominantPrimeSwitchNumerics
+
+@[expose] public section
 
 /-! Degree control of the ACTUAL outer-wreath prime multiplicity. The
 retained local sufficient packet is used at its original least index;
 no weakening to the simple-group order and no source-rank fitting premise
 is needed. Final family consumers must supply the packet internally. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleOuterMultiplicityDegreeBounds
 open PrimitiveSocleRawStructure
@@ -51,13 +56,13 @@ theorem multiplicity_le_quadratic_log (ell : ℕ) (hell : LeastProperIndex D.Sim
   have hl : 1 ≤ l := by
     have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
       (by norm_num : (0 : ℝ) < 2) (show (2 : ℝ) ≤ ell by exact_mod_cast (show 2 ≤ ell by omega))
-    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using hh
+    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using! hh
   have hk0 : (0 : ℝ) ≤ D.factorCount := by positivity
   have hkl : (D.factorCount : ℝ)*l ≤ L := by
     have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
       (pow_pos (by exact_mod_cast hell0 : (0 : ℝ) < ell) D.factorCount)
       (show (ell : ℝ)^D.factorCount ≤ Nat.card X by exact_mod_cast hdegree)
-    simpa only [Real.logb_pow] using hh
+    simpa only [Real.logb_pow] using! hh
   have hkL : (D.factorCount : ℝ) ≤ L := by
     nlinarith only [hkl,mul_le_mul_of_nonneg_left hl hk0]
   have hL0 : 0 ≤ L := hk0.trans hkL
@@ -92,6 +97,6 @@ theorem multiplicity_le_linear_log_of_one_factor (hk : D.factorCount = 1)
   have hh := (outer_omega_le_three_add_log D ell hell2 houter).trans
     (add_le_add (le_refl (3 : ℝ)) hlog)
   simpa only [hk,Nat.one_mul,Nat.factorial_one,ArithmeticFunction.cardFactors_one,
-    Nat.add_zero] using hh
+    Nat.add_zero] using! hh
 
 end SymmetricSubgroupAsymptotics.PrimitiveSocleOuterMultiplicityDegreeBounds

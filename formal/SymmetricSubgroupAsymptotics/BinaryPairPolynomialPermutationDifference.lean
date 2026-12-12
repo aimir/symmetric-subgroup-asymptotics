@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairPolynomialCoordinates
 /-! Polynomial differences for any actual top permutation. The original
 lift offset remains in an unrestricted lower-layer error map. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace BinaryBooleanFourPolynomialCoordinates

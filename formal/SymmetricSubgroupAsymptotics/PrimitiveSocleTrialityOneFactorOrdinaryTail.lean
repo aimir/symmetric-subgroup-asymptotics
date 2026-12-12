@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorLinearSylowTail
-import SymmetricSubgroupAsymptotics.PGroupCardPowerDivisibility
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalFiniteBruhatCover
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGoodSylow
-import SymmetricSubgroupAsymptotics.CFSGTrialityCompleteOuterBudget
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorLinearSylowTail
+public import SymmetricSubgroupAsymptotics.PGroupCardPowerDivisibility
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalFiniteBruhatCover
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGoodSylow
+public import SymmetricSubgroupAsymptotics.CFSGTrialityCompleteOuterBudget
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+
+@[expose] public section
 
 /-! The original triality model has an actual positive Sylow of
 cardinal at most q^12. Its q^3 <= 2*ell bound implies q^2 <= ell,
 and the selected-Sylow linear-ratio theorem pays the ordinary tail. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleTrialityOneFactorOrdinaryTail
 open PrimitiveSocleRawStructure CFSGTrialityGeckOriginalRootFamily
@@ -38,7 +43,7 @@ theorem genRank_le_ceiling (hk : D.factorCount = 1) (q : CFSG.PrimePower)
     apply PGroupCardPowerDivisibility.card_dvd_prime_pow_of_le P.isPGroup'
     have hc := CFSGTrialityGeckOriginalFiniteBruhatCover.originalSylow_card_le q
     change Nat.card P ≤ (q.prime ^ q.exponent) ^ 12 at hc
-    simpa only [pow_mul] using hc
+    simpa only [pow_mul] using! hc
   have houter : SufficientOuterOrderBudget ell (Nat.card (Outer D.Simple)) := by
     rw [CFSGReduction.outer_card_congr e]
     exact CFSGTrialityCompleteOuterBudget.typeTriality_sufficient_outer_budget q ell hellM

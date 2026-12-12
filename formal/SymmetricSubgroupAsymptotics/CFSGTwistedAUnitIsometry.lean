@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedADerivedIsometricLift
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedADerivedIsometricLift
+
+@[expose] public section
 
 /-! The actual signed diagram/field fixed-unit equation is equivalent
 to its literal signed-form isometry equation. This is an equality of

@@ -6,6 +6,7 @@ import Mathlib.Tactic.IntervalCases
 abelian. Thus the original degree of a nonabelian quotient exceeds two;
 small physical factors can be put in the abelian block without a census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.SmallPermutationQuotient
 
 theorem perm_comm {n : ℕ} (hn : n ≤ 2) (f g : Equiv.Perm (Fin n)) :
@@ -20,7 +21,7 @@ theorem quotient_comm {n : ℕ} (hn : n ≤ 2)
   obtain ⟨u,rfl⟩ := onto x
   obtain ⟨v,rfl⟩ := onto y
   have h : u*v=v*u := Subtype.ext (perm_comm hn u.val v.val)
-  simpa only [map_mul] using congrArg q h
+  simpa only [map_mul] using! congrArg q h
 
 theorem two_lt_degree {n : ℕ} (G : Subgroup (Equiv.Perm (Fin n)))
     {Q : Type*} [Group Q] (q : G →* Q) (onto : Function.Surjective q)

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleRadicalCommutators
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleRadicalCommutators
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+public import Mathlib.GroupTheory.Commutator.Basic
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+@[expose] public section
 
 /-! A literal middle-degree radical and its central highest-root quotient.
 The quotient is proved commutative from the actual root commutators. No
@@ -95,7 +99,7 @@ private theorem commutative_of_generators {G : Type*} [Group G] (S : Set G)
     (hgen : Subgroup.closure S = ⊤)
     (hcomm : ∀ x ∈ S, ∀ y ∈ S, Commute x y) : IsMulCommutative G := by
   letI : IsMulCommutative (Subgroup.closure S) :=
-    Subgroup.isMulCommutative_closure (fun x hx y hy => (hcomm x hx y hy).eq)
+    Subgroup.isMulCommutative_closure (fun x hx y hy _ => (hcomm x hx y hy).eq)
   refine ⟨⟨fun x y => ?_⟩⟩
   have hx : x ∈ Subgroup.closure S := by rw [hgen]; trivial
   have hy : y ∈ Subgroup.closure S := by rw [hgen]; trivial

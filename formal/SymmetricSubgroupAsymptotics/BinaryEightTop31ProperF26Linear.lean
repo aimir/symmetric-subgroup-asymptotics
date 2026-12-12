@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryEightTop31ProperFLinear
 Its mixed commutator envelope is the actual five-dimensional layer,
 while the original lift offsets remain unrestricted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxHeartbeats 1000000
 noncomputable section

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckPositiveTwist
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCartanDiagramWords
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootSubgroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckPositiveTwist
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCartanDiagramWords
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootSubgroup
+
+@[expose] public section
 
 /-! The actual matrix diagram--field twist permutes ALL lattice root
 subgroups. The proof transports their original Weyl-word witnesses and
 uses the proved integral same-root word independence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

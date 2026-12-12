@@ -61,16 +61,16 @@ theorem originalBinaryMiddleSource
       intro g
       apply LinearMap.ext
       intro x
-      change i0 ((DegreeFourFullBinarySourceSectionInflated block P N).toRepresentation g x) =
-        rho g (i0 x)
+      change i0.toFun ((DegreeFourFullBinarySourceSectionInflated block P N).toRepresentation g x) =
+        rho g (i0.toFun x)
       have h := Representation.IntertwiningMap.isIntertwining _ _ i0 g x
       have heval := congrArg
         (fun r : Representation (ZMod P.p) (preE7NonPairAction w U)
-          (Fin 8 → ZMod P.p) => r g (i0 x)) heq
+          (Fin 8 → ZMod P.p) => r g (i0.toFun x)) heq
       exact h.trans heval }
-  have hi : Function.Injective i := by
+  have hi : Function.Injective i.toFun := by
     intro x y h
-    change i0 x = i0 y at h
+    change i0.toFun x = i0.toFun y at h
     exact (binarySectionCoordinates_injective
       (block := block) (P := P) (C := C) hr hD N) h
   let L := i.range
@@ -112,16 +112,16 @@ theorem originalBinaryMiddleSource
       intro g
       apply LinearMap.ext
       intro x
-      change i0 ((DegreeFourFullBinarySourceSectionInflated block P N).toRepresentation g x) =
-        rho g (i0 x)
+      change i0.toFun ((DegreeFourFullBinarySourceSectionInflated block P N).toRepresentation g x) =
+        rho g (i0.toFun x)
       have h := Representation.IntertwiningMap.isIntertwining _ _ i0 g x
       have heval := congrArg
         (fun r : Representation (ZMod P.p) (preE7NonPairAction w U)
-          (Fin 8 → ZMod P.p) => r g (i0 x)) heq
+          (Fin 8 → ZMod P.p) => r g (i0.toFun x)) heq
       exact h.trans heval }
-  have hi : Function.Injective i := by
+  have hi : Function.Injective i.toFun := by
     intro x y h
-    change i0 x = i0 y at h
+    change i0.toFun x = i0.toFun y at h
     exact (binarySectionCoordinates_injective
       (block := block) (P := P) (C := C) hr hD N) h
   let L := i.range

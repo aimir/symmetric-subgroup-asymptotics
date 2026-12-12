@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.QuaternaryPauliUnitaryRepresentation
-import Mathlib.Tactic.Abel
+module
+
+public import SymmetricSubgroupAsymptotics.QuaternaryPauliUnitaryRepresentation
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! The SAME displayed Fourier/phase elements conjugate the ACTUAL
 Pauli27 by explicit coordinate automorphisms. Quotient rotation/shear
 and the central carry are retained. Dense Fourier products reduce to
 ONE supported monomial entry, not a table of group elements. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.QuaternaryPauliFourierPhaseNormalization
 open CFSGHeisenbergCoordinateGroup QuaternaryPauliHeisenbergRepresentation

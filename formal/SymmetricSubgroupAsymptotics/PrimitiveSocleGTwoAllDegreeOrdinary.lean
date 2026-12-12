@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleGTwoOneFactorOrdinaryTail
-import SymmetricSubgroupAsymptotics.CFSGExceptionalThirtyTwoProperIndex
-import SymmetricSubgroupAsymptotics.SmallSharpOuterPairNumerics
-import SymmetricSubgroupAsymptotics.TraceyCoarseCeilingMonotonicity
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleGTwoOneFactorOrdinaryTail
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalThirtyTwoProperIndex
+public import SymmetricSubgroupAsymptotics.SmallSharpOuterPairNumerics
+public import SymmetricSubgroupAsymptotics.TraceyCoarseCeilingMonotonicity
+
+@[expose] public section
 
 /-! The whole G2 one-factor primitive ordinary branch. The actual
 selected Sylow gives head 6f+1, the original outer group has order at
@@ -9,6 +13,7 @@ most 2f, and the literal proper index is at least 2q^2. Below the
 existing infinite tail, two uniform exponent bands pay every field.
 No finite action census or generating-pair premise is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleGTwoAllDegreeOrdinary
 open PrimitiveSocleRawStructure CFSGGTwoD4GeckOriginalProjection
@@ -19,7 +24,7 @@ private theorem twice_square_le_index (q : CFSG.PrimePower) (hs : q.order ≠ 2)
   by_cases hthree : q.order = 3
   · have hi := CFSGGTwoCharacteristicThreeMiddleIndex.typeGTwo_field_three_le_proper_index
       q hthree H hH
-    simpa only [hthree, show 2*(3:ℕ)^2=18 by decide] using
+    simpa only [hthree, show 2*(3:ℕ)^2=18 by decide] using!
       (show 18 ≤ H.index by omega)
   have hq4 : 4 ≤ q.order := by
     have hh := CFSGTwistedAQuadraticTrace.order_two_le q
@@ -64,7 +69,7 @@ theorem genRank_le_ceiling (hk : D.factorCount = 1) (q : CFSG.PrimePower)
     have hc := CFSGGTwoD4GeckFixedBruhatOrderUpper.originalPositiveSylow_card_le q.Field q.prime
     rw [q.card_field] at hc
     change Nat.card P ≤ (q.prime^q.exponent)^6 at hc
-    simpa only [pow_mul] using hc
+    simpa only [pow_mul] using! hc
   have hhead : MarkedC4.genRank D.Simple ≤ q.exponent*6+1 :=
     GoodSylowPrimeOrderOrdinaryGenerators.genRank_le_of_surjective_prime_power
       q.prime (q.exponent*6) (CFSGGTwoOriginalGoodSylow.typeGTwo_goodSylowPrime q)

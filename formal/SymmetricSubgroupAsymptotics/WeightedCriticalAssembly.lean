@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.WeightedCounting
-import SymmetricSubgroupAsymptotics.CriticalProfileAssembly
+module
+
+public import SymmetricSubgroupAsymptotics.WeightedCounting
+public import SymmetricSubgroupAsymptotics.CriticalProfileAssembly
+
+@[expose] public section
 
 /-!
 # Original-weight assembly of critical-family estimates

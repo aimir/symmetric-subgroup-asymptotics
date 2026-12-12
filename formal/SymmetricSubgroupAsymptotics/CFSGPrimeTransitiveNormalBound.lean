@@ -6,6 +6,8 @@ permutation groups. It concerns the normal generators under the entire
 original group; normal subgroups need not act transitively. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -25,7 +27,7 @@ theorem normalGen_le_bound (p : ℕ) [Fact p.Prime] (k : ℕ)
     (N : Subgroup U) [N.Normal] : MarkedC4.normalGen N≤bound p k := by
   induction k generalizing X with
   | zero =>
-    letI : Subsingleton X := Finite.card_le_one_iff_subsingleton.mp (by simpa using hdegree.le)
+    letI : Subsingleton X := Finite.card_le_one_iff_subsingleton.mp (by simpa using! hdegree.le)
     letI : Subsingleton U := ⟨fun a b => eq_of_smul_eq_smul (α := X)
       (fun x => Subsingleton.elim (a • x) (b • x))⟩
     have hN : N=⊥ := Subsingleton.elim _ _
@@ -55,12 +57,12 @@ theorem normalGen_le_bound (p : ℕ) [Fact p.Prime] (k : ℕ)
     cases k with
     | zero =>
       letI : Subsingleton (CentralPrimeFrame.Blocks z) :=
-        Finite.card_le_one_iff_subsingleton.mp (by simpa using hI.le)
+        Finite.card_le_one_iff_subsingleton.mp (by simpa using! hI.le)
       have hNK : N≤F.top.ker := by
         intro n _
         exact Subsingleton.elim (F.top n) 1
       have h := F.normalGen_le_card hact hU N hNK
-      simpa only [hI,pow_zero,bound] using h
+      simpa only [hI,pow_zero,bound] using! h
     | succ k =>
       letI : Nontrivial (CentralPrimeFrame.Blocks z) :=
         Finite.one_lt_card_iff_nontrivial.mp (by

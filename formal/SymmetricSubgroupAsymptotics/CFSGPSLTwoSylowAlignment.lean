@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGPSLTwoBorelIntersection
-import SymmetricSubgroupAsymptotics.CFSGRankOneSylowAlignment
-import SymmetricSubgroupAsymptotics.CFSGRankOneWeylDisplacement
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPSLTwoBorelIntersection
+public import SymmetricSubgroupAsymptotics.CFSGRankOneSylowAlignment
+public import SymmetricSubgroupAsymptotics.CFSGRankOneWeylDisplacement
+
+@[expose] public section
 
 /-! Original U/opposite-U/torus alignment for automorphisms of literal
 PSL2. No simplicity or small-field recognition is needed for this geometry. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Pointwise

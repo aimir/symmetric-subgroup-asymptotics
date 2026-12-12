@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateChainStarForwardRows
-import SymmetricSubgroupAsymptotics.CFSGSignedSwapParameterAction
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateChainStarForwardRows
+public import SymmetricSubgroupAsymptotics.CFSGSignedSwapParameterAction
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! The actual simple Weyl word realizes a signed swap of the WHOLE
 additive root-star. Conjugating the proved forward row by that word,
 with the explicit unit rescaling, realizes the reverse row. No arbitrary
 negative-root collecting identity or ambient SL lift is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateChainStarReverseRows

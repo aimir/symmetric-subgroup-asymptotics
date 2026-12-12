@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.RepeatedOddMarkerIsotypeCount
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedOddMarkerIsotypeCount
+
+@[expose] public section
 
 /-!
 # Sum exact repeated-marker fibres over the original contraction images
@@ -10,6 +14,7 @@ normalizer divisor is applied to an individual image fibre.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

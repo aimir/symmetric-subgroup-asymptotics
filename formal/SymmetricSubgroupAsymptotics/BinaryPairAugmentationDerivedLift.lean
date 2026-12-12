@@ -6,6 +6,8 @@ quotient action trivial. Every derived actual top element therefore has
 an actual zero-offset lift; the other offsets remain unrestricted. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame

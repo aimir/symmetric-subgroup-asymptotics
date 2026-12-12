@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.Pi
+module
+
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.LinearAlgebra.Pi
+
+@[expose] public section
 
 /-!
 # Submodules preserve the number of generators over a PID
@@ -11,6 +15,7 @@ padding by zero proves the bound without classifying torsion modules.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -30,7 +35,7 @@ theorem submodule_generatedBy_of_pid
   let F : (Fin r → R) →ₗ[R] M := b.constr R v
   have hF : Function.Surjective F := by
     apply LinearMap.range_eq_top.mp
-    simpa only [F, Module.Basis.constr_range] using hv
+    simpa only [F, Module.Basis.constr_range] using! hv
   let U : Submodule R (Fin r → R) := W.comap F
   let q : U →ₗ[R] W :=
     (F.domRestrict U).codRestrict W (fun x ↦ x.property)

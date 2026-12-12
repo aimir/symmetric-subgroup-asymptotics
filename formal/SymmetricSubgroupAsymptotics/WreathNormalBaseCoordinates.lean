@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.PermutationalWreathQuotient
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationalWreathQuotient
+
+@[expose] public section
 
 /-! Normal subgroups inside the actual block kernel have normal local
 images. Full component and actual coarse transitivity force every image
 to be nontrivial once the original subgroup is nontrivial. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.WreathNormalBaseCoordinates
 open PermutationalWreathProduct

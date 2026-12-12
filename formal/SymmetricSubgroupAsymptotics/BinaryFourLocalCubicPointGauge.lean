@@ -8,6 +8,7 @@ census. The joint equation retains the actual order-three element and
 its actual inverting involution; it is the fixed-fibre gauge for the
 sixteen-point normalizer construction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryFourLocalCubicPointGauge
@@ -54,7 +55,7 @@ theorem cubic_gauge (c : Equiv.Perm Local) (hc : c^3 = 1) (hne : c ≠ 1) :
   apply Equiv.ext
   intro v
   change candidate j (c ((candidate j).symm v)) = localCycle v
-  simpa only [Equiv.apply_symm_apply] using hj ((candidate j).symm v)
+  simpa only [Equiv.apply_symm_apply] using! hj ((candidate j).symm v)
 
 theorem cubic_involution_gauge (c t : Equiv.Perm Local)
     (hc : c^3 = 1) (hne : c ≠ 1) (ht : t^2 = 1)
@@ -72,10 +73,10 @@ theorem cubic_involution_gauge (c t : Equiv.Perm Local)
   · apply Equiv.ext
     intro v
     change candidate j (c ((candidate j).symm v)) = localCycle v
-    simpa only [Equiv.apply_symm_apply] using hc' ((candidate j).symm v)
+    simpa only [Equiv.apply_symm_apply] using! hc' ((candidate j).symm v)
   · apply Equiv.ext
     intro v
     change candidate j (t ((candidate j).symm v)) = reflection v
-    simpa only [Equiv.apply_symm_apply] using ht' ((candidate j).symm v)
+    simpa only [Equiv.apply_symm_apply] using! ht' ((candidate j).symm v)
 
 end SymmetricSubgroupAsymptotics.BinaryFourLocalCubicPointGauge

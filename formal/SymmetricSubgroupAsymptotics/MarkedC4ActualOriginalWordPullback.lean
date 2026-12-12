@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualSubdirectFiltration
 /-! Quotient physical words are pulled back to their ORIGINAL physical
 factors, retaining original actions/degrees before any ordinary RDT5.5 use. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualOriginalWordPullback

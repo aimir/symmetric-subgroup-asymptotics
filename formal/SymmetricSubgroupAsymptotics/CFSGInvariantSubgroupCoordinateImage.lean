@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Group.Subgroup.Ker
-import Mathlib.GroupTheory.GroupAction.ConjAct
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Ker
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+
+@[expose] public section
 
 /-! Restriction of an actual ambient automorphism and transport of its
 subgroup images through an equivariant coordinate homomorphism. -/

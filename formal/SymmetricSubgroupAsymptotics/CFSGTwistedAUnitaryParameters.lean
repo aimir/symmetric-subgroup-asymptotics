@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAQuadraticTrace
-import Mathlib.Data.Matrix.Mul
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAQuadraticTrace
+public import Mathlib.Data.Matrix.Mul
+
+@[expose] public section
 
 /-! Actual quadratic-extension parameters for signed Hermitian block
 shears. Both the trace and skew-difference equations are soluble also at

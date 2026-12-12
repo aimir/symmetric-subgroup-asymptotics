@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4PhysicalGridLabels
 The label map is constructed from their original point grids and is
 injective on original points. The alphabet has (b+1)^(3b) elements. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.NilpotentOriginalLabels
@@ -22,21 +23,21 @@ local instance : Fintype (PhysicalGridLabels.Active (OddFiber K (Fin b))) :=
 private theorem orbit_count_le : Fintype.card (OrbitIndex K (Fin b))≤b := by
   have h := Nat.card_le_card_of_injective
     (fun ω : OrbitIndex K (Fin b) => ω.out) Quotient.out_injective
-  simpa only [Nat.card_eq_fintype_card,Fintype.card_fin] using h
+  simpa only [Nat.card_eq_fintype_card,Fintype.card_fin] using! h
 
 private theorem binary_card_le :
     Fintype.card (PhysicalGridLabels.Active (BinaryFiber K (Fin b)))≤b := by
   have h := physical_budget K (Fin b)
   rw [Nat.card_fin] at h
   have ha : Nat.card (BinarySupport K (Fin b))≤b := (Nat.le_add_right _ _).trans h
-  simpa only [Nat.card_eq_fintype_card] using ha
+  simpa only [Nat.card_eq_fintype_card] using! ha
 
 private theorem odd_card_le :
     Fintype.card (PhysicalGridLabels.Active (OddFiber K (Fin b)))≤b := by
   have h := physical_budget K (Fin b)
   rw [Nat.card_fin] at h
   have hd : Nat.card (OddSupport K (Fin b))≤b := (Nat.le_add_left _ _).trans h
-  simpa only [Nat.card_eq_fintype_card] using hd
+  simpa only [Nat.card_eq_fintype_card] using! hd
 
 def code : PhysicalGridLabels.Code b := fun x =>
   PhysicalGridLabels.boundedLabels (BinaryFiber K (Fin b)) (OddFiber K (Fin b))

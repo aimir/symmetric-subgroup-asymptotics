@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTitsOuterImagePackedConditions
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPackedTailClassification
-import SymmetricSubgroupAsymptotics.CFSGTitsPairStabilizerOuterEvaluation
-import SymmetricSubgroupAsymptotics.CFSGTitsPairStabilizerOuterBound
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTitsOuterImagePackedConditions
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPackedTailClassification
+public import SymmetricSubgroupAsymptotics.CFSGTitsPairStabilizerOuterEvaluation
+public import SymmetricSubgroupAsymptotics.CFSGTitsPairStabilizerOuterBound
+
+@[expose] public section
 
 /-! The actual opposed-Sylow pair stabilizer embeds in the three
 kernel-classified literal tail codes. This closes its cardinal target
@@ -9,6 +13,7 @@ and the sufficient Tits outer budget from the existing simple-model
 hypothesis. No code is interpreted as an arbitrary group element:
 the SAME original source word is retained throughout. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTitsCompleteOuterBudget
@@ -56,7 +61,7 @@ private theorem imageCode_injective [IsSimpleGroup CFSG.Models.Tits] :
 
 theorem pairStabilizer_card_le_three [IsSimpleGroup CFSG.Models.Tits] :
     Nat.card pairStabilizer≤3 := by
-  simpa only [Nat.card_fin] using Nat.card_le_card_of_injective imageCode imageCode_injective
+  simpa only [Nat.card_fin] using! Nat.card_le_card_of_injective imageCode imageCode_injective
 
 theorem pairStabilizer_card_le_four [IsSimpleGroup CFSG.Models.Tits] :
     Nat.card pairStabilizer≤4 :=

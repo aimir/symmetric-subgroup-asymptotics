@@ -5,6 +5,9 @@ import Mathlib.Data.Fintype.Fin
 /-! The two different double matchings on four original points commute.
 These symbolic Klein-four identities supply the small alternating Sylow seed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

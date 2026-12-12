@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.OrbitProfileFromOrbits
-import SymmetricSubgroupAsymptotics.CriticalActionModels
+module
+
+public import SymmetricSubgroupAsymptotics.OrbitProfileFromOrbits
+public import SymmetricSubgroupAsymptotics.CriticalActionModels
+
+@[expose] public section
 
 /-! The unique original singleton and pair actions, identified through
 actual point charts. The pair proof uses transitivity and the two-element
 permutation group, not an abstract-group replacement or a catalogue. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

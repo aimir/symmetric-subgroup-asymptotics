@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentScalarRigidity
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentNatural
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalImageKernel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentScalarRigidity
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentNatural
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalImageKernel
+
+@[expose] public section
 
 /-! Equality in the actual natural action is enough to transport literal
 upper arrays. The genuine scalar action kernel is removed by nilpotence,

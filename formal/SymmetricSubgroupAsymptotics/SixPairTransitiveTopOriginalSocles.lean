@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.TransitiveSixNormalGenerators
 actual physical six-pair frame give the original normal-quotient socle bound
 three. The top normal bound is derived for the actual transitive image. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SixPairTransitiveTopOriginalSocles
 open Non2UnipotentPrefixFiniteMenu

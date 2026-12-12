@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.NormalTargetShortTupleSource
 and their target values. The arbitrary normal F and the literal projection
 kernel are retained throughout. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical BigOperators
 
@@ -51,7 +54,7 @@ theorem epimorphism_card_le
   let T := Fin q → Option S
   let g : S → G := Subtype.val
   have hg : Subgroup.closure (Set.range g) = ⊤ := by
-    simpa only [g, Subtype.range_coe_subtype, Finset.setOf_mem] using hSgen
+    simpa only [g, Subtype.range_coe_subtype, Finset.setOf_mem] using! hSgen
   let v (t : T) : Fin q → G := fun a => (t a).elim 1 g
   let A (t : T) := {f : G →* Q // Subgroup.closure (Set.range (f ∘ v t)) = ⊤}
   let c := Nat.card (⁅F, (⊤ : Subgroup Q)⁆ : Subgroup Q)
@@ -61,7 +64,7 @@ theorem epimorphism_card_le
       PGroupProductAdaptedGenerators.SingleSupport P π (v t a) := by
     cases ht : t a with
     | none => exact Or.inl (by simp only [v, ht, Option.elim_none, map_one])
-    | some s => simpa only [v, ht, Option.elim_some] using hSsupport s s.property
+    | some s => simpa only [v, ht, Option.elim_some] using! hSsupport s s.property
   have hA (t : T) : Nat.card (A t) ≤ (Nat.card Q) ^ q * bound := by
     let V := Fin q → Q
     let values : A t → V := fun f => f.1 ∘ v t
@@ -80,11 +83,11 @@ theorem epimorphism_card_le
         have hb := NormalTargetShortTupleSource.prescribed_tuple_fibre_card_le P π
             p hG hQ (v t) (hv t) f₀.1.1 f₀.1.2 F M dN hMpos hM hd
         apply (Nat.card_le_card_of_injective j hj).trans
-        simpa only [Fintype.card_fin, bound, c] using hb
+        simpa only [Fintype.card_fin, bound, c] using! hb
       · letI : IsEmpty Y := not_nonempty_iff.mp hY
         simp only [Nat.card_of_isEmpty, zero_le]
     have hb := count_by_fibres values bound hfibre
-    simpa only [V, Nat.card_fun, Nat.card_fin] using hb
+    simpa only [V, Nat.card_fun, Nat.card_fin] using! hb
   let E := {f : G →* Q // Function.Surjective f}
   have hcover (f : E) : ∃ t : T, Subgroup.closure (Set.range (f.1 ∘ v t)) = ⊤ :=
     exists_padded_generating_subtuple p hG g hg f.1 f.2

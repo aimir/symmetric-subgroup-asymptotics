@@ -9,6 +9,8 @@ index at least four. At top index two, equality in the integral lift is
 excluded by the checked original-axis mixed-radical engines. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -44,13 +46,13 @@ theorem rank_six_top_large_index_normal_integral_order_le_two_fifty_six
   letI : (N.map f).Normal := Subgroup.Normal.map inferInstance f hf
   have hpowers : ∀ k : f.ker,(k : U)^2=1 := by
     intro k
-    exact F.kernel_square ⟨k.val,by simpa only [f,MonoidHom.ker_rangeRestrict] using k.property⟩
+    exact F.kernel_square ⟨k.val,by simpa only [f,MonoidHom.ker_rangeRestrict] using! k.property⟩
   by_cases hfull : N.map f=⊤
   · letI : IsMulCommutative F.top.ker := ⟨⟨fun a b => F.bitsHom_injective (by
       rw [map_mul,map_mul,mul_comm])⟩⟩
     have hsup : N⊔F.top.ker=⊤ := by
       have hh := congrArg (Subgroup.comap f) hfull
-      simpa only [Subgroup.comap_map_eq,Subgroup.comap_top,f,MonoidHom.ker_rangeRestrict] using hh
+      simpa only [Subgroup.comap_map_eq,Subgroup.comap_top,f,MonoidHom.ker_rangeRestrict] using! hh
     have he := relative_integral_order_mul_index_of_abelian_supplement N F.top.ker hsup
     change normalIntegralCoinvariantOrder N*N.index=Nat.card (Abelianization U) at he
     have hi : 4≤N.index := by
@@ -65,7 +67,7 @@ theorem rank_six_top_large_index_normal_integral_order_le_two_fifty_six
       (Nat.mul_le_mul_left _ hi).trans (he.le.trans hAb)
     omega
   have hTopAb : Nat.card (Abelianization F.top.range)≤64 := by
-    simpa only [Nat.card_fin] using twoGroup_transitive_abelianization_card_le_quarter_add_two F.top.range hTop
+    simpa only [Nat.card_fin] using! twoGroup_transitive_abelianization_card_le_quarter_add_two F.top.range hTop
   have hindexTwoOrFour : (N.map f).index=2 ∨ 4≤(N.map f).index := by
     have hlo := (N.map f).one_lt_index_of_ne_top hfull
     by_cases he : (N.map f).index=2
@@ -105,15 +107,15 @@ theorem rank_six_top_large_index_normal_integral_order_le_two_fifty_six
     exact hh
   have hb : normalIntegralCoinvariantOrder N≤
       2^MarkedC4.normalGen (N⊓F.top.ker)*normalIntegralCoinvariantOrder (N.map f) := by
-    simpa only [f,MonoidHom.ker_rangeRestrict] using
+    simpa only [f,MonoidHom.ker_rangeRestrict] using!
       normalIntegralCoinvariantOrder_le_elementary_kernel 2 hU f hf hpowers N
   have hmax : normalIntegralCoinvariantOrder N≤512 :=
     hb.trans ((Nat.mul_le_mul (Nat.pow_le_pow_right (by decide : 0<2) hA) hTint).trans (by decide))
   by_contra hbad
   have hlo : 256<normalIntegralCoinvariantOrder N := by omega
   obtain ⟨k,hk⟩ := integral_is_power_two hU N
-  have hkhi : k≤9 := (Nat.pow_le_pow_iff_right (by decide : 1<2)).mp (by simpa only [←hk] using hmax)
-  have hklo : 8<k := (Nat.pow_lt_pow_iff_right (by decide : 1<2)).mp (by simpa only [←hk] using hlo)
+  have hkhi : k≤9 := (Nat.pow_le_pow_iff_right (by decide : 1<2)).mp (by simpa only [←hk] using! hmax)
+  have hklo : 8<k := (Nat.pow_lt_pow_iff_right (by decide : 1<2)).mp (by simpa only [←hk] using! hlo)
   have hNexact : normalIntegralCoinvariantOrder N=512 := by rw [hk,show k=9 by omega];norm_num
   have hAexact : MarkedC4.normalGen (N⊓F.top.ker)=4 := by
     by_contra hn

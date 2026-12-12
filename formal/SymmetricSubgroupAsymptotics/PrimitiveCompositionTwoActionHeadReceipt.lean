@@ -6,6 +6,7 @@ by the same composition correspondence. Exact order factorization and
 transitivity, rather than a separate socle locator, close the small head
 budgets. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option synthInstance.maxSize 1024
 set_option maxSynthPendingDepth 16
 noncomputable section
@@ -58,7 +59,7 @@ private theorem row_mem_low (i : Fin 336) (h : (primitiveCompositionBoundRow i).
     primitiveCompositionBoundRow i∈primitiveCompositionBoundRows21To27.toList ∨
     primitiveCompositionBoundRow i∈primitiveCompositionBoundRows28To36.toList ∨
     primitiveCompositionBoundRow i∈primitiveCompositionBoundRows37To44.toList := by
-    simpa only [primitiveCompositionBoundRows,Array.toList_append,List.mem_append,or_assoc] using hm
+    simpa only [primitiveCompositionBoundRows,Array.toList_append,List.mem_append,or_assoc] using! hm
   rcases hc with h|h|h|h|h
   · exact Or.inl h
   · exact Or.inr h

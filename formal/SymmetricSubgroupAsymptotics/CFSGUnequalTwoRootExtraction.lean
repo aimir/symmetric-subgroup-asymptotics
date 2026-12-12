@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGAdditiveRootExtraction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationPrimitiveRootSaturation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGAdditiveRootExtraction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationPrimitiveRootSaturation
+
+@[expose] public section
 
 /-! A genuine two-root filter: one torus fixes the first commuting root
 and scales the second. Its commuting Weyl conjugate may act differently

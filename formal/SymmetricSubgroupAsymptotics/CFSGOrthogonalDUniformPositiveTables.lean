@@ -9,6 +9,7 @@ whole matrix equalities and exact source-induction height support. -/
 set_option autoImplicit false
 noncomputable section
 open scoped BigOperators
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDUniformPositiveTables
 open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDOriginalRootCandidates
 open CFSGOrthogonalDUniformRationalFamily CFSGOrthogonalDUniformGramCoordinates
@@ -59,10 +60,13 @@ theorem positive_reconstruction (M : Mat ℚ r) (hB : Orthogonal r M)
     (g : ℚ) (hg : 0≤g) (hM : ⁅gradingMatrix r,M⁆=g • M) :
     Fintype.linearCombination ℚ (positiveMatrix r) (positiveCoordinates r hr M)=M := by
   have h:=reconstruction r hr M hB
+  rw [Fintype.linearCombination_apply] at h
   have hz:=negative_coordinate_zero r hr M g hg hM
-  simpa only [Fintype.linearCombination_apply,Fintype.sum_sum_type,
-    Fintype.sum_prod_type,Fintype.sum_bool,hz,zero_smul,Finset.sum_const_zero,
-    zero_add,positiveMatrix,positiveCoordinates,fullIndex] using h
+  rw [Fintype.linearCombination_apply]
+  change (∑ j : PositiveIndex r, coordinates r hr M (fullIndex r j) •
+    matrix r (fullIndex r j)) = M
+  simpa only [Fintype.sum_sum_type,Fintype.sum_prod_type,Fintype.sum_bool,
+    hz,zero_smul,Finset.sum_const_zero,zero_add,fullIndex] using h
 
 include hr in
 private theorem bracket_weight (U : Mat ℚ r) (u : ℚ)

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedWeylWords
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSourceAction
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticWeylWord
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedWeylWords
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSourceAction
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticWeylWord
+
+@[expose] public section
 
 /-! Literal original fixed relative words have the same action as the
 corresponding canonical matrix words on the SAME E6 tensor image. This

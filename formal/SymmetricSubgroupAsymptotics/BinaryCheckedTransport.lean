@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.FiniteGroupCertificates
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteGroupCertificates
+
+@[expose] public section
 
 /-!
 # Literal checked permutation carriers with untouched exterior
@@ -9,6 +13,7 @@ are retained; transport recovers every exterior correlation.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

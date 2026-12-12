@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoFlagOrder
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoTorusKernel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoFlagOrder
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoTorusKernel
+
+@[expose] public section
 
 /-! The actual original rank-two quotient has order at least
 q^6(q^2-1)/3.  This counts its literal upper, opposite and unit-torus
 images; no published order formula or named SU recognition is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

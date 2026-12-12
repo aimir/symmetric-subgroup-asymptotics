@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGPolarSubspaceCardinality
-import SymmetricSubgroupAsymptotics.CFSGPolarSubspaceLineIncidence
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPolarSubspaceCardinality
+public import SymmetricSubgroupAsymptotics.CFSGPolarSubspaceLineIncidence
+
+@[expose] public section
 
 /-! An actual polar point/plane equivalence restricts on every original
 singular subspace to a projective line-incidence equivalence. This is
 derived from literal submodule maps, before choosing coordinates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped LinearAlgebra.Projectivization
 namespace SymmetricSubgroupAsymptotics.CFSGPolarSubspacePoints

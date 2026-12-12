@@ -6,6 +6,7 @@ Its isolated normals are selected from this same subgroup; the same global
 marker is retained. Projection followed by normalization therefore recovers
 every recursive state and its monotone original normal-chain labels. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualWholeWordNormalization
@@ -30,8 +31,8 @@ theorem mem_factor_iff (i : Fin t) (g : F i) :
       · funext j
         by_cases hji : j=i
         · subst j
-          simpa only [Pi.mulSingle_eq_same] using he
-        · simpa [Pi.mulSingle,hji,Ne.symm hji] using hother j hji
+          simpa only [Pi.mulSingle_eq_same] using! he
+        · simpa [Pi.mulSingle,hji,Ne.symm hji] using! hother j hji
       · exact hm
     exact hs ▸ h.property
   · intro hg
@@ -93,19 +94,19 @@ theorem isolated_eq_one (i : Fin t) (q : Factors F M J i)
   obtain ⟨z,hz,he⟩ := hq
   have hm : z.2=1 := congrArg (fun x : (∀ i,Factors F M J i) × M => x.2) he
   have hi : QuotientGroup.mk' (factor F M J i) (z.1 i)=q := by
-    simpa only [Pi.mulSingle_eq_same] using
+    simpa only [Pi.mulSingle_eq_same] using!
       congrArg (fun x : (∀ i,Factors F M J i) × M => x.1 i) he
   have hother (j : Fin t) (hji : j≠i) : z.1 j∈factor F M J j := by
     apply (QuotientGroup.eq_one_iff (N := factor F M J j) (z.1 j)).mp
     have hj := congrArg (fun x : (∀ i,Factors F M J i) × M => x.1 j) he
-    simpa [quotientMap,physicalMap,Pi.mulSingle,hji,Ne.symm hji] using hj
+    simpa [quotientMap,physicalMap,Pi.mulSingle,hji,Ne.symm hji] using! hj
   let w : ∀ j,F j := Function.update z.1 i 1
   have hw : w∈physicalProduct F M J := by
     intro j hj
     by_cases hji : j=i
     · subst j
-      simpa only [w,Function.update_self] using (factor F M J i).one_mem
-    · simpa only [w,Function.update_of_ne hji] using hother j hji
+      simpa only [w,Function.update_self] using! (factor F M J i).one_mem
+    · simpa only [w,Function.update_of_ne hji] using! hother j hji
   have hwm : (w,1)∈J.val := product_le_annihilator F M J hw
   have hc := J.val.mul_mem hz (J.val.inv_mem hwm)
   have hs : z*(w,1)⁻¹=(Pi.mulSingle i (z.1 i),1) := by
@@ -115,7 +116,7 @@ theorem isolated_eq_one (i : Fin t) (q : Factors F M J i)
       · subst j
         simp [w]
       · simp [w,Pi.mulSingle,hji,Ne.symm hji]
-    · simpa using hm
+    · simpa using! hm
   have hn : z.1 i∈factor F M J i := (mem_factor_iff F M J i _).mpr (hs ▸ hc)
   exact hi.symm.trans ((QuotientGroup.eq_one_iff (N := factor F M J i) (z.1 i)).mpr hn)
 

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGPolarMixedRatioExistence
-import SymmetricSubgroupAsymptotics.CFSGIndependentPairRayRatio
-import SymmetricSubgroupAsymptotics.CFSGTwoFunctionalKernelVector
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPolarMixedRatioExistence
+public import SymmetricSubgroupAsymptotics.CFSGIndependentPairRayRatio
+public import SymmetricSubgroupAsymptotics.CFSGTwoFunctionalKernelVector
+
+@[expose] public section
 
 /-! Linear pieces on the actual maximal singular spaces have ONE
 common mixed scalar across an opposed pair. Rank-three common kernels
@@ -8,6 +12,7 @@ connect every pair of negative directions. The proof uses reciprocal
 ratios from the very same point image, not independently chosen
 worst-case estimates on the two halves. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGPolarSubspacePoints
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
@@ -54,12 +59,12 @@ theorem opposed_common_ratio (B : LinearMap.BilinForm K V) (hs : ∀x y,B x y=B 
       intro hz
       have hyneg : y.val.val= -x.val.val := by rw [add_eq_zero_iff_eq_neg.mp hz,neg_neg]
       exact hnotP _ y.val.property (hY y) (hyneg ▸ P.val.neg_mem x.val.property)
-    have hsum0' : y.val.val+x.val.val≠0 := by simpa only [add_comm] using hsum0
+    have hsum0' : y.val.val+x.val.val≠0 := by simpa only [add_comm] using! hsum0
     have hsum : B (x.val.val+y.val.val) (x.val.val+y.val.val)=0 := by
       simp only [map_add,LinearMap.add_apply,P.property _ x.val.property _ x.val.property,
         Z.property _ y.val.property _ y.val.property,hxy,hs x.val.val y.val.val,add_zero]
     have hsum' : B (y.val.val+x.val.val) (y.val.val+x.val.val)=0 := by
-      simpa only [add_comm] using hsum
+      simpa only [add_comm] using! hsum
     have hrep : ray B (y.val.val+x.val.val) hsum0' hsum'=
         ray B (x.val.val+y.val.val) hsum0 hsum := by
       apply Subtype.ext

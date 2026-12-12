@@ -7,6 +7,9 @@ import Mathlib.Algebra.Field.ZMod
 row actions are literal affine formulas; completeness is a separate
 bijective original-row hypothesis supplied by the full-model bridge. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 2000000

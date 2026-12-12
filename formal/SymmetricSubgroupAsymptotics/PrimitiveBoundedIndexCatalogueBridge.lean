@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PrimitiveBoundedIndexCatalogueMatch
-import SymmetricSubgroupAsymptotics.PrimitiveSemisimpleBoundedIndexExhaustion
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveBoundedIndexCatalogueMatch
+public import SymmetricSubgroupAsymptotics.PrimitiveSemisimpleBoundedIndexExhaustion
+
+@[expose] public section
 
 /-!
 # Catalogue bridge for bounded primitive compression
@@ -10,6 +14,7 @@ recurrence interfaces.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

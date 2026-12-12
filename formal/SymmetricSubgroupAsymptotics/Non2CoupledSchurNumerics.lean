@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.RepresentationSchurRows
-import Mathlib.Tactic.Linarith
+module
+
+public import SymmetricSubgroupAsymptotics.RepresentationSchurRows
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-!
 # Numerical branches of the coupled nonbinary socle estimate

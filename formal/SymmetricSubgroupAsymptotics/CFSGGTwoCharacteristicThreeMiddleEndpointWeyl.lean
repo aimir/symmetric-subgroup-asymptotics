@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleEndpointAction
-import SymmetricSubgroupAsymptotics.ScalarPlaneAxisHom
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleEndpointAction
+public import SymmetricSubgroupAsymptotics.ScalarPlaneAxisHom
+
+@[expose] public section
 
 /-! Literal endpoint-axis sections determine the actual short-Weyl
 action. Additivity suffices; no full-field linearity of arbitrary source
 elements is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleEndpointWeyl
@@ -77,9 +82,9 @@ theorem sourceWeyl_endpoint (v : Fin 2 → K) :
       Multiplicative.ofAdd ![-v 1,v 0] := by
   have h := ScalarPlaneAxisHom.apply_of_axis_values
     (sourceAction K (sourceWeyl K)).toMonoidHom (-1 : K) 1
-    (by intro a; simpa only [one_mul] using sourceWeyl_firstAxis K a)
-    (by intro a; simpa only [neg_one_mul] using sourceWeyl_secondAxis K a) v
-  simpa only [neg_one_mul,one_mul] using h
+    (by intro a; simpa only [one_mul] using! sourceWeyl_firstAxis K a)
+    (by intro a; simpa only [neg_one_mul] using! sourceWeyl_secondAxis K a) v
+  simpa only [neg_one_mul,one_mul] using! h
 
 theorem involution_endpoint (v : Fin 2 → K) :
     sourceAction K (involution K) (Multiplicative.ofAdd v) = Multiplicative.ofAdd (-v) := by

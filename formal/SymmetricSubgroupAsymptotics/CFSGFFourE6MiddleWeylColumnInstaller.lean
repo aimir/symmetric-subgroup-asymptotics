@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleWeylColumnCertificate
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalMiddleWeylColumnAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6MiddleWeylColumnCertificate
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalMiddleWeylColumnAction
+
+@[expose] public section
 
 /-! One actual-action installer for arbitrary sparse column certificates.
 The same checked root words and original parameter-preserving equivalence
 are retained. Supplying all 26 kernel certificates, not a single column,
 is necessary before invoking action faithfulness. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix
@@ -33,8 +38,8 @@ private theorem finite_action_path {G V : Type*} [Monoid G]
     have hz := hstep (0 : Fin (N+1))
     rw [Fin.castSucc_zero] at hz
     rw [hz]
-    simpa only [Fin.succ_last] using ih (fun i=>g i.succ) (fun i=>v i.succ)
-      (fun i=>by simpa only [Fin.castSucc_succ] using hstep i.succ)
+    simpa only [Fin.succ_last] using! ih (fun i=>g i.succ) (fun i=>v i.succ)
+      (fun i=>by simpa only [Fin.castSucc_succ] using! hstep i.succ)
 
 private theorem finite_action_endpoint {G V : Type*} [Monoid G]
     (act : G→V→V) (hone : ∀x,act 1 x=x)
@@ -55,6 +60,7 @@ private theorem support_singleton (K : Type) [Field K] (k : Fin 26) :
   funext j
   simp only [supportVector,Finset.mem_singleton,Pi.single_apply]
 
+set_option maxRecDepth 2048 in
 theorem word_column_eq_of_certificate (K : Type) [Field K] [CharP K 2]
     (k : Fin 26) (cert : ColumnCertificate k) :
     matrixAction K (leftWord K)*ᵥ(Pi.single k (1:K))=

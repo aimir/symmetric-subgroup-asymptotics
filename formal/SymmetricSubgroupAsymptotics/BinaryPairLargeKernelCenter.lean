@@ -7,6 +7,8 @@ point degree puts the original centre inside that kernel. Under the
 original transitive top action its bits are literally constant. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -25,7 +27,7 @@ theorem original_center_le_kernel_of_half_lt
     Representation.IntertwiningMap.id _
   have hinj : Function.Injective M.toRepresentation :=
     permutationSection_injective_of_half_lt (F.top_isPGroup hU) x
-      M.toRepresentation M q (fun v => ⟨v,rfl⟩) (by simpa using hlarge)
+      M.toRepresentation M q (fun v => ⟨v,rfl⟩) (by simpa using! hlarge)
   intro z hz
   have he : F.top.rangeRestrict z=1 :=
     (F.actualOriginalKernelChart).center_le_ker hinj hz

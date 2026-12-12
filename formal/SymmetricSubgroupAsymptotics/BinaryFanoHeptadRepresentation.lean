@@ -7,6 +7,7 @@ is determined by the injective configuration chart and the faithful
 four-bit permutation action. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -23,7 +24,7 @@ theorem linearPerm_injective : Function.Injective linearPerm := by
   have hv := congrArg (fun p : Equiv.Perm (Fin 16) => p (pointEquiv v)) h
   change pointEquiv (r (pointEquiv.symm (pointEquiv v))) =
     pointEquiv (s (pointEquiv.symm (pointEquiv v))) at hv
-  simpa only [Equiv.symm_apply_apply] using hv
+  simpa only [Equiv.symm_apply_apply] using! hv
 
 abbrev sourceAction : Source8 →* Equiv.Perm Heptad :=
   heptadAction.comp (alternatingGroup (Fin 8)).subtype

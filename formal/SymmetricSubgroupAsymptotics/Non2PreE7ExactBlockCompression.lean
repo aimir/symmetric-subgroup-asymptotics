@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7SemisimpleCompression
-import SymmetricSubgroupAsymptotics.PermutationalWreathProduct
-import SymmetricSubgroupAsymptotics.PermutationalWreathQuotient
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7SemisimpleCompression
+public import SymmetricSubgroupAsymptotics.PermutationalWreathProduct
+public import SymmetricSubgroupAsymptotics.PermutationalWreathQuotient
+
+@[expose] public section
 
 /-!
 # Exact block compression into the COMP source
@@ -18,6 +22,7 @@ used here.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

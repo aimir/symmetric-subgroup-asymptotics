@@ -9,6 +9,7 @@ The normal-image dichotomy supplies the central type; rank six and the
 absence of a ternary quotient supply all other binary types. They share
 two Schur slots, and the odd socle uses the same maximum. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TwelvePointRemainingStructural
 local instance originalQuotientSocles_binaryPrimeFact : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
@@ -23,16 +24,16 @@ theorem quotientSocle_two_of_original_symmetricThree
     (hhead : ∀ (M : Subgroup G) [M.Normal],
       Module.finrank (ZMod 2) (primeRelativeCharacters 2 M) ≤ 2)
     (N : Subgroup G) [N.Normal] : SocleNormalGeneratorBound (G ⧸ N) 2 := by
-  letI : IsSolvable G := isSolvable_of_binary_kernel_symmetricThree b hker
+  letI : Group.IsSolvable G := isSolvable_of_binary_kernel_symmetricThree b hker
   let q := QuotientGroup.mk' N
-  letI : IsSolvable (G ⧸ N) := solvable_of_surjective (QuotientGroup.mk'_surjective N)
+  letI : Group.IsSolvable (G ⧸ N) := solvable_of_surjective (QuotientGroup.mk'_surjective N)
   have hno : NoTernaryQuotient (G ⧸ N) :=
     (noTernaryQuotient_of_binary_kernel_symmetricThree b hb hker).of_surjective q
       (QuotientGroup.mk'_surjective N)
   have hsection := binarySectionalRankBound_of_faithful_permutation_quotient
     (X := X) q (QuotientGroup.mk'_surjective N)
   have hsection' : PrimeSectionalRankBound 2 (G ⧸ N) 6 := by
-    simpa only [hX] using hsection
+    simpa only [hX] using! hsection
   have hcentral := centralOmega_quotient_finrank_le_allRelativeHeads 2 hhead N
   obtain ⟨a,ha⟩ := IsPGroup.iff_card.mp hker
   have hGcard : Nat.card G=2^(a+1)*3 := by

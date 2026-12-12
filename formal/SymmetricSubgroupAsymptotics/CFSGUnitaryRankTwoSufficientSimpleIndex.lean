@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitarySquareSufficientSimpleIndex
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoOuterBudget
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitarySquareSufficientSimpleIndex
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoOuterBudget
+
+@[expose] public section
 
 /-! The rank-two unitary tag leaves the sufficient simple-index
 residual entirely. Higher unitary ranks retain their actual outer-order
 budget obligation; every other surviving model obligation is unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRootIntersection
-import SymmetricSubgroupAsymptotics.CFSGE6GeckOppositionParabolicTransport
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalMinimalParabolics
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSignedOriginalProjection
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRootIntersection
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckOppositionParabolicTransport
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalMinimalParabolics
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSignedOriginalProjection
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+
+@[expose] public section
 
 /-! The ORIGINAL opposite parabolics are the actual opposition images
 of the previously intrinsic positive minimal parabolics. Consequently
 they are exactly the minimal overgroups of the original negative Sylow
 normalizer. No original automorphism is lifted to a source group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalOppositeParabolics
@@ -32,7 +37,7 @@ theorem original_positive_opposition (q : CFSG.PrimePower)
   have h := congrArg (fun S : Subgroup
       (fixedRootGenerated (q.Extension 2) (definingFieldAutomorphism q 2))=>
         S.map (generatedToOriginal q)) (rootPart_opposition q)
-  dsimp only at h
+  dsimp -failIfUnchanged only at h
   rw [map_conjugate,rootPart_positive_original_image] at h
   exact h
 
@@ -62,7 +67,7 @@ theorem original_simpleParabolic_opposition_map (q : CFSG.PrimePower)
   have hh := congrArg (fun S : Subgroup
       (fixedRootGenerated (q.Extension 2) (definingFieldAutomorphism q 2))=>
         S.map (generatedToOriginal q)) h
-  dsimp only at hh
+  dsimp -failIfUnchanged only at hh
   rw [map_conjugate] at hh
   exact hh
 
@@ -114,6 +119,6 @@ theorem originalOppositeParabolic_injective (q : CFSG.PrimePower)
   apply originalSimpleParabolic_injective q
   apply Subgroup.map_injective (f:=(originalOppositionAut q).toMonoidHom)
     (originalOppositionAut q).injective
-  simpa only [original_simpleParabolic_opposition_map] using he
+  simpa only [original_simpleParabolic_opposition_map] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalOppositeParabolics

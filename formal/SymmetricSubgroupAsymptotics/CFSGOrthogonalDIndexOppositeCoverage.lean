@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexChainCompletion
 original D simple-root parameters. Only checked sparse commutators and
 the original defining-generator closure are used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexOppositeCoverage
@@ -83,6 +86,6 @@ theorem elementary_le_of_U_and_coxeter_U (s : ℕ) (H : Subgroup (Mat K (s + 4))
     · exact unit_mem_of_line K H _ hpfork _ a (forkRoot_coe K s false a)
     · apply unit_mem_of_line K H _ hmfork _ a
       simpa only [minusArray, plusArray, Matrix.transpose_add, Matrix.transpose_sub,
-        Matrix.transpose_one, Matrix.transpose_single] using forkRoot_coe K s true a
+        Matrix.transpose_one, Matrix.transpose_single] using! forkRoot_coe K s true a
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexOppositeCoverage

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveJointFixed
-import SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveJointFixed
+public import SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonality
+
+@[expose] public section
 
 /-! The covector of an actual conjugate central root is exactly its
 signed-Hermitian pairing covector. Reciprocal zero pairing and isotropy

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.FiniteConjugacyCardinalCover
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.GroupTheory.Rank
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteConjugacyCardinalCover
+public import Mathlib.GroupTheory.GroupAction.Quotient
+public import Mathlib.GroupTheory.Rank
+
+@[expose] public section
 
 /-!
 # Centralizer input for sparse conjugacy covers
@@ -12,6 +16,7 @@ orders into the class-cardinality sum required by
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -42,7 +47,7 @@ theorem isConj_card_eq_div_centralizer (g : G) :
       Nat.card_congr (isConjSubtypeEquivCarrier g)
     _ = Nat.card G /
         Nat.card (MulAction.stabilizer (ConjAct G) g) := by
-      simpa only [Nat.card_eq_fintype_card] using
+      simpa only [Nat.card_eq_fintype_card] using!
         ConjClasses.card_carrier g
     _ = Nat.card G / Nat.card (Subgroup.centralizer ({g} : Set G)) := by
       rw [Subgroup.nat_card_centralizer_nat_card_stabilizer]
@@ -62,7 +67,7 @@ def ofCentralizerSum (representative : Fin c → G)
     FiniteConjugacyCardinalCover representative where
   separated := separated
   class_card_sum := by
-    simpa only [isConj_card_eq_div_centralizer] using class_card_sum
+    simpa only [isConj_card_eq_div_centralizer] using! class_card_sum
 
 end FiniteConjugacyCardinalCover
 end SymmetricSubgroupAsymptotics

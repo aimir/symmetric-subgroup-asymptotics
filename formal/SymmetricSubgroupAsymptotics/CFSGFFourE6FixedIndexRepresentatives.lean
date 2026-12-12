@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6CharacteristicTwoNormBasis
-import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedRootFramePilot
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6CharacteristicTwoNormBasis
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6FixedRootFramePilot
+
+@[expose] public section
 
 /-! The actual E6 diagram involution has 2+24 fixed Geck indices.
 Only the pinned 24-root fixed menu is reduced in the selected norm
@@ -43,7 +47,7 @@ theorem fixedLabel_card : Nat.card FixedLabel=26 := by
   rw [Nat.card_sum]
   simp only [Nat.card_fin,Nat.card_eq_fintype_card,Fintype.card_fin,Fintype.card_coe,fixedRootMenu_card]
 
-private def fixedRoot (r:fixedRootMenu) : Roots CartanMatrix.E₆ :=
+def fixedRoot (r:fixedRootMenu) : Roots CartanMatrix.E₆ :=
   ⟨r.val,fixedRootMenu_norm r.val r.property⟩
 
 def fixedRepresentative : FixedLabel→GeckIndex

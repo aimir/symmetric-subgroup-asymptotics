@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineSmallPrimaryComplementStep
-import SymmetricSubgroupAsymptotics.SmallPrimaryTinyComplementDegree
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineSmallPrimaryComplementStep
+public import SymmetricSubgroupAsymptotics.SmallPrimaryTinyComplementDegree
+
+@[expose] public section
 
 /-! The checked all-dimension large-complement step leaves a literal
 bounded factorization state on the ORIGINAL action. The quotient factor
 k is the actual prime-to-q part, not a free certificate parameter. This
 is a frontier theorem, not a completed coarse Tracey bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineTinyComplementFrontier
 open OriginalAffineBlockCharacteristicHead

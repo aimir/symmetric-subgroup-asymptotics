@@ -9,6 +9,7 @@ and four cyclic phase shifts. Completeness follows from injectivity and the
 already-proved ambient centralizer cardinal1944, not any M12 membership
 converse. No whitelist entries or target centralizer bound are supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -78,7 +79,7 @@ theorem chart_injective : Function.Injective chart := by
     have hp := congrArg (fun g : Perm12 =>
       coordinates (g (coordinates.symm (j,0)))) h
     simpa only [chart_coordinate,Equiv.apply_symm_apply,Prod.fst,Prod.snd,zero_add]
-      using hp
+      using! hp
   apply Prod.ext
   · exact Equiv.ext fun j => congrArg Prod.fst (hzero j)
   · exact funext fun j => congrArg Prod.snd (hzero j)

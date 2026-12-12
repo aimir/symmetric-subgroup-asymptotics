@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.C1DegreeNineSourceRankWithoutCatalogue
 
 /-! Install the proved orbitwise rank capacity on the unchanged source pattern. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics

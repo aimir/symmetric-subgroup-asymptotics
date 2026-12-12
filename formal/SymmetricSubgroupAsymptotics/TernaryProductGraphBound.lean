@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.AbelianProductGraphClassification
-import SymmetricSubgroupAsymptotics.PrimeElementaryEpimorphismBound
-import SymmetricSubgroupAsymptotics.TernarySubspaceEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.AbelianProductGraphClassification
+public import SymmetricSubgroupAsymptotics.PrimeElementaryEpimorphismBound
+public import SymmetricSubgroupAsymptotics.TernarySubspaceEnvelope
+
+@[expose] public section
 
 /-!
 # Ternary product graphs over a permutation tail
@@ -12,6 +16,7 @@ bounds the graph character by that image's ternary character rank.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -62,13 +67,13 @@ theorem quotient_hom_card_le (c d : ℕ) {B : Type*} [Group B] [Finite B]
   rw [hcard]
   apply Nat.pow_le_pow_right (by decide : 0 < 3)
   apply Nat.mul_le_mul hd
-  simpa only [Module.finrank_pi, Fintype.card_fin] using S.finrank_quotient_le
+  simpa only [Module.finrank_pi, Fintype.card_fin] using! S.finrank_quotient_le
 
 private abbrev RankSubspace (c r : ℕ) :=
   {S : Submodule (ZMod 3) (Space c) // Module.finrank (ZMod 3) S = r}
 
 private def rankIndex (c : ℕ) (S : Submodule (ZMod 3) (Space c)) : Fin (c + 1) :=
-  ⟨Module.finrank (ZMod 3) S, Nat.lt_succ_of_le (by simpa using S.finrank_le)⟩
+  ⟨Module.finrank (ZMod 3) S, Nat.lt_succ_of_le (by simpa using! S.finrank_le)⟩
 
 private theorem submodule_card_eq_rank_sum (c : ℕ) :
     Nat.card (Submodule (ZMod 3) (Space c)) =
@@ -98,7 +103,7 @@ theorem submodule_card_le (c : ℕ) :
           nlinarith [sq_nonneg ((c : ℤ) - 2 * r.val)]
         have hsq'' : 4 * r.val * (c - r.val) ≤ c * c := by
           exact_mod_cast hsq'
-        simpa only [mul_assoc] using hsq''
+        simpa only [mul_assoc] using! hsq''
       have hs : (r.val * (c - r.val + 1)) * 4 ≤ c * c + c * 4 := by
         rw [Nat.mul_add, Nat.mul_one]
         nlinarith

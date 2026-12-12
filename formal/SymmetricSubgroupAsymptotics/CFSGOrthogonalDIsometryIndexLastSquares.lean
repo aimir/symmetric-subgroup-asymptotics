@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexGeneralLinearLift
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationForkTorus
-import SymmetricSubgroupAsymptotics.CFSGDiagonalMatrixUnits
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexGeneralLinearLift
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationForkTorus
+public import SymmetricSubgroupAsymptotics.CFSGDiagonalMatrixUnits
+
+@[expose] public section
 
 /-! The remaining GL determinant parameter is an actual one-pair
 diagonal homomorphism. Every SQUARE parameter is an original D word:
 the fork torus times the inverse-parameter chain torus. This is a
 literal matrix identity, valid in every characteristic and rank>=2. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexLastSquares

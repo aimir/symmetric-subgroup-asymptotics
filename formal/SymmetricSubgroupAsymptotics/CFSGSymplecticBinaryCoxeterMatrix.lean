@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCoxeterAction
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryRotationArrays
-import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialRootAction
-import Mathlib.Logic.Equiv.Fin.Rotate
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCoxeterAction
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryRotationArrays
+public import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialRootAction
+public import Mathlib.Logic.Equiv.Fin.Rotate
+
+@[expose] public section
 
 /-! The actual binary Coxeter word is the literal cyclic permutation of
 all positive then negative coordinates. Its matrix is retained, so later
 root conjugations do not rely on an abstract Weyl-group identification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryCoxeterMatrix
@@ -38,7 +43,7 @@ theorem cyclePerm_paired (s : ℕ) (a : Index (s+1)) :
     by_cases hi : i.val<s
     · have hh := cyclePerm_shift s false i.val hi
       have hh' := cyclePerm_shift s true i.val hi
-      simpa only [paired,Bool.false_eq_true,if_false,if_true] using hh'.trans (congrArg paired hh).symm
+      simpa only [paired,Bool.false_eq_true,if_false,if_true] using! hh'.trans (congrArg paired hh).symm
     · have he : i=Fin.last s := Fin.ext (by simp only [Fin.val_last];omega)
       subst i
       rw [paired,cyclePerm_negative_last,cyclePerm_positive_last]
@@ -47,7 +52,7 @@ theorem cyclePerm_paired (s : ℕ) (a : Index (s+1)) :
     by_cases hi : i.val<s
     · have hh := cyclePerm_shift s false i.val hi
       have hh' := cyclePerm_shift s true i.val hi
-      simpa only [paired,Bool.false_eq_true,if_false,if_true] using hh.trans (congrArg paired hh').symm
+      simpa only [paired,Bool.false_eq_true,if_false,if_true] using! hh.trans (congrArg paired hh').symm
     · have he : i=Fin.last s := Fin.ext (by simp only [Fin.val_last];omega)
       subst i
       rw [paired,cyclePerm_positive_last,cyclePerm_negative_last]
@@ -63,7 +68,7 @@ theorem coxeter_binary_basis (s : ℕ) (a : Index (s+1)) :
     · have hh := coxeterWeyl_basis_shift K s side i.val hi
       rw [cyclePerm_shift s side i.val hi]
       simpa only [naturalCoordinateBasis_val K s side i,
-        naturalCoordinateBasis_val K s side (⟨i.val+1,by omega⟩ : Fin (s+1)),coordinateBasis] using hh
+        naturalCoordinateBasis_val K s side (⟨i.val+1,by omega⟩ : Fin (s+1)),coordinateBasis] using! hh
     · have he : i=Fin.last s := Fin.ext (by simp only [Fin.val_last];omega)
       subst i
       cases side
@@ -98,11 +103,11 @@ theorem coxeter_binary_monomial (s : ℕ) :
   simp only [Matrix.mulVec_single_one,Matrix.col_apply] at hh
   by_cases hi : i=cyclePerm s j
   · subst i
-    simpa [monomial_apply] using hh
+    simpa [monomial_apply] using! hh
   · have hi' : (cyclePerm s).symm i≠j := by
       intro he
       apply hi
       exact ((cyclePerm s).apply_symm_apply i).symm.trans (congrArg (cyclePerm s) he)
-    simpa [monomial_apply,hi',Pi.single_apply,hi,Ne.symm hi] using hh
+    simpa [monomial_apply,hi',Pi.single_apply,hi,Ne.symm hi] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryCoxeterMatrix

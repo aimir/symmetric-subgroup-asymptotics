@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.TernaryHeisenbergCompatibleNormalizerIndex
 actual proper-index27 obstruction in the original order-two rank-three
 unitary model. No order or splitting hypothesis is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGUnitaryBinaryRankThreePauliIndex
@@ -13,7 +14,7 @@ open CFSGTwistedAUnitaryCoordinates
 
 private theorem map_conjugacy {A B : Type*} [Group A] [Group B]
     (f : A →* B) (x y z : A) (h : x*y*x⁻¹=z) : f x*f y*(f x)⁻¹=f z := by
-  simpa only [map_mul,map_inv] using congrArg f h
+  simpa only [map_mul,map_inv] using! congrArg f h
 
 theorem proper_index_ge_twentySeven (q : CFSG.PrimePower) (hq : q.order=2)
     [IsSimpleGroup (CFSG.Models.TwistedA 3 q)]

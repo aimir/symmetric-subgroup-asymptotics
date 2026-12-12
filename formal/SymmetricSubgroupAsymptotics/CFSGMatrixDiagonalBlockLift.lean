@@ -1,8 +1,13 @@
-import Mathlib.Data.Matrix.Block
-import Mathlib.Algebra.Group.Units.Hom
+module
+
+public import Mathlib.Data.Matrix.Block
+public import Mathlib.Algebra.Group.Units.Hom
+
+@[expose] public section
 
 /-! The genuine natural GL block embedding A ↦ diag(A,A⁻ᵀ). -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMatrixDiagonalBlockLift
 variable {I : Type*} [Fintype I] [DecidableEq I] {K : Type*} [Field K]

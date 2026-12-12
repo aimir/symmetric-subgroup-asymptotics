@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.NonbinaryFourPointPrimitivity
 /-! Sixteen selected point words per original action; no enumeration of
 group elements, normal subgroups, or binary modules. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option maxRecDepth 10000
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
@@ -31,14 +34,14 @@ theorem transitive : MulAction.IsPretransitive Original (Fin 16) := by
   intro x
   refine ⟨((pointWords x).map ambient).prod,?_⟩
   change (((pointWords x).map ambient).prod : Equiv.Perm (Fin 16)) 0 = x
-  simpa [Subgroup.val_list_prod,ambient] using pointWords_checked x
+  simpa [Subgroup.val_list_prod,ambient] using! pointWords_checked x
 
 local instance : MulAction.IsPretransitive Original (Fin 16) := transitive
 abbrev fibre := originalBlockFibre chart.blockMap (0 : Fin 4)
 abbrev component := originalBlockComponent chart.blockMap chart.blockMap_equivariant (0 : Fin 4)
 
 theorem fibre_card : Nat.card fibre = 4 := by
-  simpa using chart.originalFibre_card (0 : Fin 4)
+  simpa using! chart.originalFibre_card (0 : Fin 4)
 
 theorem component_transitive : MulAction.IsPretransitive component fibre := by
   let H := MulAction.stabilizer Original (0 : Fin 4)
@@ -87,7 +90,7 @@ theorem component_nonbinary : ¬ IsPGroup 2 component := by
   intro h
   apply localCubic_ne_one
   apply (h.powEquiv (by decide : Nat.Coprime 2 3)).injective
-  simpa only [IsPGroup.powEquiv_apply,one_pow] using localCubic_cube
+  simpa only [IsPGroup.powEquiv_apply,one_pow] using! localCubic_cube
 
 theorem component_primitive : MulAction.IsPreprimitive component fibre := by
   letI := component_transitive
@@ -125,14 +128,14 @@ theorem transitive : MulAction.IsPretransitive Original (Fin 16) := by
   intro x
   refine ⟨((pointWords x).map ambient).prod,?_⟩
   change (((pointWords x).map ambient).prod : Equiv.Perm (Fin 16)) 0 = x
-  simpa [Subgroup.val_list_prod,ambient] using pointWords_checked x
+  simpa [Subgroup.val_list_prod,ambient] using! pointWords_checked x
 
 local instance : MulAction.IsPretransitive Original (Fin 16) := transitive
 abbrev fibre := originalBlockFibre chart.blockMap (0 : Fin 4)
 abbrev component := originalBlockComponent chart.blockMap chart.blockMap_equivariant (0 : Fin 4)
 
 theorem fibre_card : Nat.card fibre = 4 := by
-  simpa using chart.originalFibre_card (0 : Fin 4)
+  simpa using! chart.originalFibre_card (0 : Fin 4)
 
 theorem component_transitive : MulAction.IsPretransitive component fibre := by
   let H := MulAction.stabilizer Original (0 : Fin 4)
@@ -181,7 +184,7 @@ theorem component_nonbinary : ¬ IsPGroup 2 component := by
   intro h
   apply localCubic_ne_one
   apply (h.powEquiv (by decide : Nat.Coprime 2 3)).injective
-  simpa only [IsPGroup.powEquiv_apply,one_pow] using localCubic_cube
+  simpa only [IsPGroup.powEquiv_apply,one_pow] using! localCubic_cube
 
 theorem component_primitive : MulAction.IsPreprimitive component fibre := by
   letI := component_transitive

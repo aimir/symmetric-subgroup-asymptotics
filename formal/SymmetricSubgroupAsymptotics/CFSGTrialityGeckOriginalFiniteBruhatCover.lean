@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFiniteFixedBruhatCover
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalPairNormalizer
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFiniteFixedBruhatCover
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalPairNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveCardinality
+
+@[expose] public section
 
 /-! The finite fixed Bruhat cover passes through the actual surjection
 onto the ORIGINAL model. Only elements, never automorphisms, are lifted. -/
@@ -48,7 +52,7 @@ theorem exists_original_finite_cell (q:CFSG.PrimePower)
   refine ⟨⟨_,huO⟩,⟨_,hdO⟩,i,⟨_,hvO⟩,?_⟩
   have hx : x=U*D*W*V := Subtype.ext he
   have hm := congrArg (generatedToOriginal q) hx
-  simpa only [map_mul,originalMenuWord,W] using hm
+  simpa only [map_mul,originalMenuWord,W] using! hm
 
 theorem originalSylow_card_le (q:CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.TrialityD4 q)] :

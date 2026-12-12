@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSimpleRootAction
-import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyIndex
-import SymmetricSubgroupAsymptotics.CFSGExceptionalDiagramAutomorphisms
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSimpleRootAction
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyIndex
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalDiagramAutomorphisms
+
+@[expose] public section
 
 /-! Actual original pair stabilizer and its literal positive simple-root
 kernel. Its index is bounded by the actual Cartan diagram group, using
 the proved original root action rather than a supplied permutation action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSimpleStabilizer

@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.RepresentationDisplacementSubgroup
 /-! One actual proper-F axis. Only8 linear coordinates and the32 checked
 original top rows are used; no normal subgroup lattice is enumerated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 2000000
@@ -29,7 +32,7 @@ theorem fixed_iff (v : V) : v ∈ chart4.space ↔
   have h := binaryCoordinate_fixed_of_factor chart1 chart0 chart4 rho
     (fun _ : Fin 1 => generators 0) factor
     (by decide +kernel) (by decide +kernel) (by decide +kernel) v
-  simpa only [full_space, Submodule.mem_top, true_and, Fin.forall_fin_one] using h
+  simpa only [full_space, Submodule.mem_top, true_and, Fin.forall_fin_one] using! h
 
 theorem fixed_card : Nat.card {v : V // rho (generators 0) v - v ∈ chart0.space} = 2 ^ 4 := by
   let e : {v : V // rho (generators 0) v - v ∈ chart0.space} ≃ chart4.space :=

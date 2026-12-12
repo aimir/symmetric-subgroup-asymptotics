@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckRelativeSimpleHom
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRootIntersection
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalNegativeRootAction
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalPairAlignment
-import SymmetricSubgroupAsymptotics.CFSGRankOneNoncommutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckRelativeSimpleHom
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRootIntersection
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalNegativeRootAction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalPairAlignment
+public import SymmetricSubgroupAsymptotics.CFSGRankOneNoncommutation
+
+@[expose] public section
 
 /-! Actual parameter-one witnesses distinguish matching opposite root
 labels in the ORIGINAL group. Only literal rank-one word identities,
 signed restriction injectivity and disjoint Sylows are used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRankOneWitness
@@ -130,6 +135,6 @@ theorem original_same_orbit_not_commute (q : CFSG.PrimePower)
       rawOrbitHom (q.Extension 2) (definingFieldAutomorphism q 2) false a (Multiplicative.ofAdd 1))⁻¹=_
     rw [←rawOrbitHom_word]
     exact rawOrbitHom_reflection (q.Extension 2) (definingFieldAutomorphism q 2) a
-  simpa only [map_mul,map_inv] using congrArg (generatedToOriginal q) href
+  simpa only [map_mul,map_inv] using! congrArg (generatedToOriginal q) href
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRankOneWitness

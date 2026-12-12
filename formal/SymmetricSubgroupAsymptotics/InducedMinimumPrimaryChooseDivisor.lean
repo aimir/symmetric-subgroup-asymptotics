@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.InducedMinimumUniformCapacity
-import SymmetricSubgroupAsymptotics.CentralBinomialNormalizedAntitone
+module
+
+public import SymmetricSubgroupAsymptotics.InducedMinimumUniformCapacity
+public import SymmetricSubgroupAsymptotics.CentralBinomialNormalizedAntitone
+
+@[expose] public section
 
 /-! Exact primary middle-binomial bounds for a DIVISOR of the actual
 induction index. The literal Sylow-orbit exponents can exceed the divisor
@@ -32,9 +36,9 @@ theorem primary_choose_divisor (e : ℕ) (hdiv : p^e ∣ H.index) :
       intro q
       have heval : e ≤ H.index.factorization p :=
         ((Fact.out : p.Prime).pow_dvd_iff_le_factorization H.index_ne_zero_of_finite).mp hdiv
-      simpa only [mul_div_assoc] using
+      simpa only [mul_div_assoc] using!
         CentralBinomialNormalizedAntitone.primeGrid_primary_choose p (j q) e
           (Fact.out : p.Prime).pos (heval.trans (hval q)))
-  simpa only [mul_div_assoc] using hbound
+  simpa only [mul_div_assoc] using! hbound
 
 end SymmetricSubgroupAsymptotics.InducedMinimumUniformCapacity

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.PrimitiveLargeOrdinaryCFSGReduction
-import SymmetricSubgroupAsymptotics.PrimitiveMultifactorOrdinaryCFSGReduction
-import SymmetricSubgroupAsymptotics.PrimitiveSocleTwistedDAllDegreeOrdinary
-import SymmetricSubgroupAsymptotics.PrimitiveSocleUnitaryBinaryRankThreeOrdinary
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveLargeOrdinaryCFSGReduction
+public import SymmetricSubgroupAsymptotics.PrimitiveMultifactorOrdinaryCFSGReduction
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleTwistedDAllDegreeOrdinary
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleUnitaryBinaryRankThreeOrdinary
+
+@[expose] public section
 
 /-! Original primitive ordinary induction at every degree. The entire
 affine and multifactor branches, all proved pair families, every
@@ -9,6 +13,7 @@ nonsplit-D branch, the binary rank-three unitary branch, and every
 large one-factor branch are filled internally. Only a literal finite
 model or a bounded non-pair one-factor action remains. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveOrdinaryBoundedOneFactorCFSGReduction
 open PrimitiveSocleRawStructure TraceyStrictlySmallerTransitiveActions
@@ -35,7 +40,7 @@ theorem genRank_le_ceiling_or_actual_remaining_model
       ∃ D : NonaffineData J (Fin n), ∃ j : CFSG.Index,
         RemainingAtDegree n D.factorCount j ∧ Nonempty (D.Simple≃*j.Model) := by
   letI : Nontrivial (Fin n) := Finite.one_lt_card_iff_nontrivial.mp
-    (by simpa only [Nat.card_fin] using (show 1<n by omega))
+    (by simpa only [Nat.card_fin] using! (show 1<n by omega))
   letI : MulAction.IsPreprimitive J (Fin n) := hprimitive
   obtain ⟨P⟩ := publishedONanScottStructure J (Fin n)
   cases P with
@@ -45,31 +50,31 @@ theorem genRank_le_ceiling_or_actual_remaining_model
     by_cases hk : D.factorCount=1
     · by_cases hlarge : 1024≤n
       · rcases PrimitiveSocleLargeOneFactorOrdinaryCFSGReduction.genRank_le_ceiling_or_actual_remaining_model
-          D hCFSG hk (by simpa only [Nat.card_fin] using hlarge) with h | ⟨j,hj,e⟩
-        · exact Or.inl (by simpa only [Nat.card_fin] using h)
+          D hCFSG hk (by simpa only [Nat.card_fin] using! hlarge) with h | ⟨j,hj,e⟩
+        · exact Or.inl (by simpa only [Nat.card_fin] using! h)
         · exact Or.inr ⟨D,j,Or.inl hj,e⟩
       · obtain ⟨j,⟨e⟩⟩ := hCFSG.classify D.Simple
         by_cases hj : ClosedOneFactorFamily j
         · rcases hj with hpair | hmodel
-          · exact Or.inl (by simpa only [Nat.card_fin] using
+          · exact Or.inl (by simpa only [Nat.card_fin] using!
               (PrimitiveSoclePairFamiliesCompleteOrdinary.genRank_le_ceiling D j hpair e
-                (by simpa only [Nat.card_fin] using hbelow)))
+                (by simpa only [Nat.card_fin] using! hbelow)))
           · cases j with
             | twistedD rank q hr =>
-              exact Or.inl (by simpa only [Nat.card_fin] using
+              exact Or.inl (by simpa only [Nat.card_fin] using!
                 (PrimitiveSocleTwistedDAllDegreeOrdinary.genRank_le_ceiling D hk rank hr q e))
             | twistedA rank q hr hs =>
               obtain ⟨hthree,hbinary⟩ := hmodel
               have e3 : D.Simple ≃* CFSG.Models.TwistedA 3 q :=
                 (congrArg (fun t : ℕ => D.Simple ≃* CFSG.Models.TwistedA t q) hthree).mp e
-              exact Or.inl (by simpa only [Nat.card_fin] using
+              exact Or.inl (by simpa only [Nat.card_fin] using!
                 (PrimitiveSocleUnitaryBinaryRankThreeOrdinary.genRank_le_ceiling D hk q hbinary e3))
             | _ => exact False.elim hmodel
         · exact Or.inr ⟨D,j,Or.inr ⟨hk,by omega,hj⟩,⟨e⟩⟩
     · rcases PrimitiveMultifactorOrdinaryCFSGReduction.genRank_le_ceiling_or_actual_remaining_model
           D hCFSG (by have hp := D.factorCount_pos; omega)
-          (by simpa only [Nat.card_fin] using hbelow) with h | ⟨j,hj,e⟩
-      · exact Or.inl (by simpa only [Nat.card_fin] using h)
+          (by simpa only [Nat.card_fin] using! hbelow) with h | ⟨j,hj,e⟩
+      · exact Or.inl (by simpa only [Nat.card_fin] using! h)
       · exact Or.inr ⟨D,j,Or.inl hj,e⟩
 
 theorem exists_generating_finset_or_actual_remaining_model

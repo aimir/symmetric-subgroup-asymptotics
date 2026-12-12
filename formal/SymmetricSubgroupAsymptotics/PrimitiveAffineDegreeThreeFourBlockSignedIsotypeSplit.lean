@@ -35,6 +35,7 @@ one of the constructors below.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -90,7 +91,7 @@ theorem coordinateSign_injective_of_isotypeCount_eq_four
     Function.Injective C.coordinateSign := by
   exact ((Nat.bijective_iff_surjective_and_card C.coordinateSign).mpr
     ⟨C.coordinateSign_surjective, by
-      simpa only [Nat.card_fin, isotypeCount] using hfour.symm⟩).injective
+      simpa only [Nat.card_fin, isotypeCount] using! hfour.symm⟩).injective
 
 end DegreeThreeFourBlockSignedIsotypeProfile
 
@@ -130,7 +131,7 @@ private theorem fourCoordinateSignFunction_top
     fourCoordinateSignFunction F (F.top u i) =
       fun k ↦ fourCoordinateSignFunction F i (MulAut.conjNormal u⁻¹ k) := by
   funext k
-  simpa only [fourCoordinateSignFunction, map_inv, inv_inv] using
+  simpa only [fourCoordinateSignFunction, map_inv, inv_inv] using!
     (F.bits_conjNormal u⁻¹ k i).symm
 
 private theorem fourCoordinateSign_top_imp
@@ -159,7 +160,7 @@ theorem fourCoordinateSign_top_eq_iff
   · intro h
     have h' := fourCoordinateSign_top_imp F u⁻¹
       (F.top u i) (F.top u j) h
-    simpa using h'
+    simpa using! h'
   · intro h
     exact fourCoordinateSign_top_imp F u i j h
 
@@ -174,7 +175,7 @@ def fourCoordinateSignFiberEquiv
     (fourCoordinateSign_top_eq_iff F u j.1 i).2 j.2⟩
   invFun j := ⟨(F.top u)⁻¹ j,
     (fourCoordinateSign_top_eq_iff F u ((F.top u)⁻¹ j.1) i).1 (by
-      simpa using j.2)⟩
+      simpa using! j.2)⟩
   left_inv j := by
     apply Subtype.ext
     exact (F.top u).symm_apply_apply j
@@ -196,8 +197,8 @@ theorem fourCoordinateSign_fibre_card_eq
   letI : MulAction.IsPretransitive F.top.range (Fin 4) := F.top_pretransitive
   obtain ⟨t, ht⟩ := MulAction.exists_smul_eq F.top.range i j
   obtain ⟨u, rfl⟩ := F.top.rangeRestrict_surjective t
-  have htop : F.top u i = j := by simpa using ht
-  simpa only [htop] using Nat.card_congr (fourCoordinateSignFiberEquiv F u i)
+  have htop : F.top u i = j := by simpa using! ht
+  simpa only [htop] using! Nat.card_congr (fourCoordinateSignFiberEquiv F u i)
 
 attribute [local instance] Fintype.ofFinite
 
@@ -319,7 +320,7 @@ theorem degreeThreeFourBlockSignedIsotype_eq_one_iff_bits_constant
   let C := degreeThreeFourBlockPairChart block P hr hs hcomponent
   simpa only [degreeThreeFourBlockSignedIsotypeProfile,
     BinaryPairFrame.fourCoordinateSignedIsotypeProfile,
-    DegreeThreeFourBlockSignedIsotypeProfile.isotypeCount, C] using
+    DegreeThreeFourBlockSignedIsotypeProfile.isotypeCount, C] using!
       BinaryPairFrame.fourCoordinateSign_count_eq_one_iff_bits_constant
         C.frame
 
@@ -337,7 +338,7 @@ theorem degreeThreeFourBlockSignedIsotype_injective_of_count_eq_four
     Function.Injective (BinaryPairFrame.fourCoordinateSign C.frame) := by
   let C := degreeThreeFourBlockPairChart block P hr hs hcomponent
   simpa only [degreeThreeFourBlockSignedIsotypeProfile,
-    BinaryPairFrame.fourCoordinateSignedIsotypeProfile, C] using
+    BinaryPairFrame.fourCoordinateSignedIsotypeProfile, C] using!
       (DegreeThreeFourBlockSignedIsotypeProfile.coordinateSign_injective_of_isotypeCount_eq_four
           (degreeThreeFourBlockSignedIsotypeProfile
             block P hr hs hcomponent) hfour)

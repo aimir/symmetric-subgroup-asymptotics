@@ -1,15 +1,20 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryFirstGlobalEntry
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedMatrixData
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOuterEntryReduction
-import SymmetricSubgroupAsymptotics.MatrixBinaryAffineFactor
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryFirstGlobalEntry
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedMatrixData
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOuterEntryReduction
+public import SymmetricSubgroupAsymptotics.MatrixBinaryAffineFactor
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! ONE additional universal selected entry through12 actual constant affine factors.
 The proof uses symbolic F2 variables, not4096 parameter evaluations.
 Original fixed-group parameter/action transport is a separate adapter. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySecondGlobalEntry
 open CFSGReeFFourBinaryOrderedMatrixData MatrixBinaryAffineFactor
@@ -20,7 +25,7 @@ open scoped BigOperators
 private theorem two_zero : (2 : ZMod 2)=0 := by decide +kernel
 private theorem three_one : (3 : ZMod 2)=1 := by decide +kernel
 
-private abbrev Vec := Fin 26 → ZMod 2
+abbrev Vec := Fin 26 → ZMod 2
 
 private def StageRelation (A : Mat) (t : ZMod 2) (v w : Vec) : Prop :=
   (affineFactor t A).mulVec v=w
@@ -675,7 +680,7 @@ theorem second_global_entry (b : Fin 12 → ZMod 2) :
   rw [←chart_equal b]
   have h := congrFun (column12 b) (10 : Fin 26)
   rw [Matrix.mulVec_single_one] at h
-  simpa [columnFour,Matrix.col_apply] using h
+  simpa [columnFour,Matrix.col_apply] using! h
 
 theorem second_global_commutator_entry (b : Fin 12 → ZMod 2) :
     (CFSGReeFFourBinaryFirstGlobalEntry.chartMatrix b*outerMatrix-

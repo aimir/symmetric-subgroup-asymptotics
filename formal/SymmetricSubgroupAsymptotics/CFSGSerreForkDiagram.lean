@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreConcreteDiagrams
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreConcreteDiagrams
+
+@[expose] public section
 
 /-! The pinned D-fork involution is a genuine Cartan-preserving permutation
 in every rank, including the degenerate small-rank definitions. -/

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalSimpleStabilizer
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalParameterFaithful
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalSimpleStabilizer
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalParameterFaithful
+
+@[expose] public section
 
 /-! Actual faithful common-field data on the signed simple-label kernel
 inside the original F4 opposed-Sylow stabilizer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourE6StabilizerParameters

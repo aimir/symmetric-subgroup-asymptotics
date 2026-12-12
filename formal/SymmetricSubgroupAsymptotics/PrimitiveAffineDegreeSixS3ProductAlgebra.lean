@@ -11,6 +11,7 @@ commutators rather than by enumerating subgroups.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical commutatorElement
 
@@ -127,7 +128,7 @@ theorem derivedSeries_one_eq : derivedSeries G 1 = derivedBase := by
         rw [derivedSeries_one]
         exact Subgroup.commutator_mem_commutator
           (Subgroup.mem_top _) (Subgroup.mem_top _))
-    simpa only [prod_commutator, hs, ht, Prod.eta] using hmem
+    simpa only [prod_commutator, hs, ht, Prod.eta] using! hmem
 
 set_option maxRecDepth 8192 in
 private theorem derivedBase_selfCentralizing :
@@ -195,7 +196,7 @@ private theorem character_separating :
         kernelCoordinate (MulAut.conjNormal r y) = 1 := by
     intro q r
     simpa [character, x, y, firstKernel, secondKernel,
-      MulAut.conjNormal_apply] using h (q, r)
+      MulAut.conjNormal_apply] using! h (q, r)
   obtain ⟨hx, hy⟩ := pairedKernelCoordinate_separating x y hxy
   apply Subtype.ext
   apply Prod.ext
@@ -204,7 +205,7 @@ private theorem character_separating :
 
 /-- The concrete ternary cyclic-dual target on `A₃ × A₃`. -/
 def target : DerivedHead.DerivedCyclicTarget G derivedBase 0 3 where
-  derived_eq := by simpa only [Nat.zero_add] using derivedSeries_one_eq
+  derived_eq := by simpa only [Nat.zero_add] using! derivedSeries_one_eq
   character := character
   self_centralizing := derivedBase_selfCentralizing
   absorbing := derivedBase_absorbing
@@ -240,13 +241,13 @@ private theorem leftProjection_ker_le_of_second_ne_one
   subst u
   obtain ⟨s, hs | hs⟩ := nontrivial_commutator_witness b hb v hv
   · have hc : (1, ⁅s, b⁆) ∈ N := by
-      simpa only [prod_commutator, commutatorElement_one_left] using
+      simpa only [prod_commutator, commutatorElement_one_left] using!
         commutator_mem_normal N hN hab (1, s)
-    simpa only [hs] using hc
+    simpa only [hs] using! hc
   · have hc : (1, ⁅s, b⁆) ∈ N := by
-      simpa only [prod_commutator, commutatorElement_one_left] using
+      simpa only [prod_commutator, commutatorElement_one_left] using!
         commutator_mem_normal N hN hab (1, s)
-    simpa [hs] using N.inv_mem hc
+    simpa [hs] using! N.inv_mem hc
 
 private theorem rightProjection_ker_le_of_first_ne_one
     (N : Subgroup G) (hN : N.Normal) (a b : S3)
@@ -259,13 +260,13 @@ private theorem rightProjection_ker_le_of_first_ne_one
   subst v
   obtain ⟨s, hs | hs⟩ := nontrivial_commutator_witness a ha u hu
   · have hc : (⁅s, a⁆, 1) ∈ N := by
-      simpa only [prod_commutator, commutatorElement_one_left] using
+      simpa only [prod_commutator, commutatorElement_one_left] using!
         commutator_mem_normal N hN hab (s, 1)
-    simpa only [hs] using hc
+    simpa only [hs] using! hc
   · have hc : (⁅s, a⁆, 1) ∈ N := by
-      simpa only [prod_commutator, commutatorElement_one_left] using
+      simpa only [prod_commutator, commutatorElement_one_left] using!
         commutator_mem_normal N hN hab (s, 1)
-    simpa [hs] using N.inv_mem hc
+    simpa [hs] using! N.inv_mem hc
 
 /-- Every nontrivial normal subgroup contains one of the two displayed
 alternating-coordinate kernels. -/
@@ -279,10 +280,10 @@ theorem normal_cover (N : Subgroup G) (hN : N.Normal) (hNb : N ≠ ⊥) :
       intro hb
       exact hab1 (Prod.ext ha hb)
     refine ⟨false, ?_⟩
-    simpa only [projection] using
+    simpa only [projection] using!
       leftProjection_ker_le_of_second_ne_one N hN a b hab hb
   · refine ⟨true, ?_⟩
-    simpa only [projection] using
+    simpa only [projection] using!
       rightProjection_ker_le_of_first_ne_one N hN a b hab ha
 
 /-- The closed finite algebra package used by the degree-six source. -/

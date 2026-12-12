@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CentralPrimeFactorQuotientSocles
-import SymmetricSubgroupAsymptotics.TernaryFourAugmentationAffineImage
-import SymmetricSubgroupAsymptotics.TernaryFourBlockPermutationGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.CentralPrimeFactorQuotientSocles
+public import SymmetricSubgroupAsymptotics.TernaryFourAugmentationAffineImage
+public import SymmetricSubgroupAsymptotics.TernaryFourBlockPermutationGenerators
+
+@[expose] public section
 
 /-! The actual augmentation translations form a minimal self-centralizing
 core with no ambient fixed point. The absence of fixed points is proved in

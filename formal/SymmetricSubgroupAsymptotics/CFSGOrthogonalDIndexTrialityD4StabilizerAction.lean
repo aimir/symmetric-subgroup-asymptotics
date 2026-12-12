@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NeighborAutomorphism
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NeighborAutomorphism
+
+@[expose] public section
 
 /-! Genuine group actions of the original projective-D4 root-plane
 stabilizer on its original neighbours and their intrinsic twin quotient.
 The stabilizer and both homomorphisms are constructed internally. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

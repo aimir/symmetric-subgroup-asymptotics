@@ -1,9 +1,14 @@
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+@[expose] public section
 
 /-! The planes through a fixed line span the containing space. In
 particular global top and star cliques recover their ambient spaces;
 this distinguishes dimension-three tops from dimension-four stars. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4CliqueSpan
 variable {K : Type*} [Field K] {V : Type*} [AddCommGroup V] [Module K V]
   [FiniteDimensional K V]

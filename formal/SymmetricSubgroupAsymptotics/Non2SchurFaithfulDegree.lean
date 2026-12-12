@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2SchurScalarOrbit
+module
+
+public import SymmetricSubgroupAsymptotics.Non2SchurScalarOrbit
+
+@[expose] public section
 
 /-!
 # The first faithful Schur product degrees

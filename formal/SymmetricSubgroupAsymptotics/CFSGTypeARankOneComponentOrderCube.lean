@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveSocleRawChart
 /-! Concrete original PSL2 order cubes at the proved half-field index.
 No rank-one subgroup classification or class table is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeARankOneComponentOrderCube
@@ -39,7 +40,7 @@ theorem order_ge_1024 (q : CFSG.PrimePower) (hq : 128 ≤ q.order)
     [IsSimpleGroup (CFSG.Models.A 1 q)] : 1024 ≤ Nat.card (CFSG.Models.A 1 q) := by
   obtain ⟨ell, hell⟩ := exists_leastProperIndex (CFSG.Models.A 1 q)
   have hfield : q.order ≤ 2 * ell := by
-    simpa only [q.card_field] using
+    simpa only [q.card_field] using!
       CFSGPSLTwoGeometry.field_card_le_twice_leastProperIndex (F := q.Field) ell hell
   have hlo : 32 ≤ ell := by omega
   have hs := CFSGPSLTwoGeometry.leastProperIndex_square_lt_card (F := q.Field)

@@ -8,6 +8,7 @@ comparison and the symbolic inner-automorphism proof are reused unchanged.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 set_option maxHeartbeats 800000
 noncomputable section
@@ -65,8 +66,8 @@ noncomputable def representationEquiv_of_card_six
         representationGeneralLinear rho h := by
       apply (LinearMap.GeneralLinearGroup.congrLinearEquiv eV).injective
       simpa only [phi, coordinateGeneralLinearRepresentation,
-        MonoidHom.comp_apply] using hgh
-    simpa only [representationGeneralLinear] using congrArg Units.val hunits
+        MonoidHom.comp_apply] using! hgh
+    simpa only [representationGeneralLinear] using! congrArg Units.val hunits
   have hpsi_injective : Function.Injective psi := by
     intro g h hgh
     apply hsigma
@@ -74,8 +75,8 @@ noncomputable def representationEquiv_of_card_six
         representationGeneralLinear sigma h := by
       apply (LinearMap.GeneralLinearGroup.congrLinearEquiv eW).injective
       simpa only [psi, coordinateGeneralLinearRepresentation,
-        MonoidHom.comp_apply] using hgh
-    simpa only [representationGeneralLinear] using congrArg Units.val hunits
+        MonoidHom.comp_apply] using! hgh
+    simpa only [representationGeneralLinear] using! congrArg Units.val hunits
   have hphi_surjective : Function.Surjective phi := by
     letI := Fintype.ofFinite G
     let e := Matrix.GeneralLinearGroup.toLin (n := Fin 2) (R := ZMod 2)
@@ -124,7 +125,7 @@ noncomputable def representationEquiv_of_card_six
       eW (sigma g (eW.symm (C.toLinearEquiv (eV v)))) at hCgv
     apply eW.injective
     simpa only [e, LinearEquiv.trans_apply,
-      LinearEquiv.apply_symm_apply] using hCgv
+      LinearEquiv.apply_symm_apply] using! hCgv
   exact Representation.Equiv.mk e
     (fun g ↦ LinearMap.ext (hintertwines g))
 
@@ -168,8 +169,8 @@ theorem not_commutative_of_card_six
         representationGeneralLinear rho h := by
       apply (LinearMap.GeneralLinearGroup.congrLinearEquiv e).injective
       simpa only [phi, coordinateGeneralLinearRepresentation,
-        MonoidHom.comp_apply] using hgh
-    simpa only [representationGeneralLinear] using congrArg Units.val hunits
+        MonoidHom.comp_apply] using! hgh
+    simpa only [representationGeneralLinear] using! congrArg Units.val hunits
   let glEquiv := Matrix.GeneralLinearGroup.toLin
     (n := Fin 2) (R := ZMod 2)
   letI : Finite BinaryPlaneGL :=

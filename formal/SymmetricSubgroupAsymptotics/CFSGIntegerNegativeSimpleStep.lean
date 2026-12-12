@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegerPairingPositiveDescent
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegerPairingPositiveDescent
+
+@[expose] public section
 
 /-! A nonnegative lattice vector negatively paired with a norm-two
 coordinate axis has a positive off-axis coordinate. Subtracting that

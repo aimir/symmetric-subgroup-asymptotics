@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticPolarity
-import SymmetricSubgroupAsymptotics.CFSGProjectiveFieldAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticPolarity
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveFieldAction
+
+@[expose] public section
 
 /-! The literal alternating zero-pairing relation is well-defined on
 projective points and preserved by every coordinate field automorphism. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped LinearAlgebra.Projectivization
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticPointPairing

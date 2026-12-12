@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGCubicRootConjugation
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCubicRootConjugation
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRoots
+
+@[expose] public section
 
 /-! Rational adjoint-string conjugation by the ACTUAL canonical root
 unit of integral quadratic data. Cubic nilpotence and the half-square

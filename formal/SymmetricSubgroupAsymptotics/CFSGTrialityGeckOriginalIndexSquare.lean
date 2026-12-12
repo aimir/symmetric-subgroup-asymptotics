@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDerivedLongFamilyCardinality
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalOrderLower
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDerivedLongFamilyCardinality
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalOrderLower
+
+@[expose] public section
 
 /-! Squared least proper index in the SAME ORIGINAL simple triality
 model. The q-element highest-root subgroup survives its actual central

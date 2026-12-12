@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NeighborMaximalCliques
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingAxisMaximality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NeighborMaximalCliques
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingAxisMaximality
+
+@[expose] public section
 
 /-! Each of the three actual geometric clique families is maximal in
 the original neighbour residue. Together with the converse this is an
 exact classification, still before the global coherence argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

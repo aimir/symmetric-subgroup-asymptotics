@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.LinearAlgebra.Isomorphisms
-import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
+module
+
+public import Mathlib.LinearAlgebra.Quotient.Basic
+public import Mathlib.LinearAlgebra.Isomorphisms
+public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
+
+@[expose] public section
 
 /-! Actual linear automorphisms preserving a submodule in both directions
 act on its literal quotient. A surjective linear map transports that action

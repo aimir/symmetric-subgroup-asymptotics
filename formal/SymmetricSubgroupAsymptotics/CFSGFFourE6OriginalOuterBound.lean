@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6TorusStabilizer
-import SymmetricSubgroupAsymptotics.CFSGFFourE6SimpleStabilizerIndex
-import SymmetricSubgroupAsymptotics.CFSGOuterAlignedIndex
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6TorusStabilizer
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6SimpleStabilizerIndex
+public import SymmetricSubgroupAsymptotics.CFSGOuterAlignedIndex
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsParameters
+
+@[expose] public section
 
 /-! Actual original F4 automorphisms are aligned by inner automorphisms
 on the opposite Sylow pair. The signed simple-label permutation has
@@ -9,6 +13,7 @@ index at most two, including possible path reversal in characteristic
 two. The label kernel modulo actual inner product tori has index at
 most the actual field-automorphism count. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalOuterBound
@@ -37,7 +42,7 @@ theorem original_outer_card_le (K : Type) [Field K] [Finite K]
 theorem typeFFour_outer_card_le_two_exponent (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.F4 q)] :
     Nat.card (Outer (CFSG.Models.F4 q))≤2*q.exponent := by
-  simpa only [CFSGFiniteFieldAutomorphisms.primePower_card_ringAut q] using
+  simpa only [CFSGFiniteFieldAutomorphisms.primePower_card_ringAut q] using!
     original_outer_card_le q.Field q.prime
 
 end SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalOuterBound

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.ModuleGeneratorFiniteSubgroupAverageSharing
-import SymmetricSubgroupAsymptotics.RepresentationGeneratorRestrictionMaschke
-import SymmetricSubgroupAsymptotics.BinaryPlaneNontrivialCubicFixedFree
-import Mathlib.GroupTheory.PGroup
+module
+
+public import SymmetricSubgroupAsymptotics.ModuleGeneratorFiniteSubgroupAverageSharing
+public import SymmetricSubgroupAsymptotics.RepresentationGeneratorRestrictionMaschke
+public import SymmetricSubgroupAsymptotics.BinaryPlaneNontrivialCubicFixedFree
+public import Mathlib.GroupTheory.PGroup
+
+@[expose] public section
 
 /-! Kernel-class projectors for an ACTUAL correlated cubic diagonal group.
 Averages are constructed from its local projection kernels. Distinct actual local kernels give one packed seed, recovered by their

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedWordOpposition
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedRootLineCell
-import SymmetricSubgroupAsymptotics.CFSGFixedSubgroupConjugation
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateDisjoint
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedWordOpposition
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedRootLineCell
+public import SymmetricSubgroupAsymptotics.CFSGFixedSubgroupConjugation
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateDisjoint
+
+@[expose] public section
 
 /-! The genuine fixed positive group acts transitively on its disjoint
 conjugates inside the fixed matrix group. Actual fixed Bruhat factors

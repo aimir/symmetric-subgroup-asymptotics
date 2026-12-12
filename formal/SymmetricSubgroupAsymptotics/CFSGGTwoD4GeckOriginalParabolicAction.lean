@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalMinimalParabolics
-import SymmetricSubgroupAsymptotics.CFSGMinimalOvergroupAutomorphismAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalMinimalParabolics
+public import SymmetricSubgroupAsymptotics.CFSGMinimalOvergroupAutomorphismAction
+
+@[expose] public section
 
 /-! Original automorphisms preserving the actual positive Sylow
 permute its two minimal parabolics. The permutation is retained in
 every characteristic, including the characteristic-three graph case. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalParabolicAction

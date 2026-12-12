@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAFiniteFieldScalars
-import Lean.Elab.Tactic.Omega
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAFiniteFieldScalars
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! The only scalar exclusion used in the actual torus/Weyl generating
 pair. It follows from the order of the finite field's unit group. -/

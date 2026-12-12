@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBase
-import Mathlib.LinearAlgebra.RootSystem.CartanMatrix
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBase
+public import Mathlib.LinearAlgebra.RootSystem.CartanMatrix
+
+@[expose] public section
 
 /-! Exact original Cartan entries for the actual coordinate base. -/
 set_option autoImplicit false

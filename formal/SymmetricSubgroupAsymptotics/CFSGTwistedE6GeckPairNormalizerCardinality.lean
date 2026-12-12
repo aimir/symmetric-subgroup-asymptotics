@@ -103,7 +103,7 @@ theorem originalPairNormalizer_card_le (q:CFSG.PrimePower)
       intro x
       have hh : Z.val*x*Z.val⁻¹=x := congrArg (fun A:MulAut (CFSG.Models.TwistedE6 q)=>A x) hf
       have hc := congrArg (fun a=>a*Z.val) hh
-      have hcomm : Z.val*x=x*Z.val := by simpa only [mul_assoc,inv_mul_cancel,mul_one] using hc
+      have hcomm : Z.val*x=x*Z.val := by simpa only [mul_assoc,inv_mul_cancel,mul_one] using! hc
       exact hcomm.symm
     rw [center_eq_bot q hn] at hcenter
     have hz1 : e.val⁻¹*d.val=1 := Subgroup.mem_bot.mp hcenter

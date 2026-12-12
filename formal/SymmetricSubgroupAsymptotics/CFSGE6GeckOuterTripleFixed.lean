@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckOuterTripleChart
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckMatrixTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckOuterTripleChart
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckMatrixTwist
+
+@[expose] public section
 
 /-! The diagram involution swaps exactly the first two parameters of
 the genuine outer triple chart. Injectivity gives its complete fixed
 locus, over every field. No exceptional Ree fixedness is inferred here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

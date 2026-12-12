@@ -39,9 +39,9 @@ theorem linearPerm_mem {r : LinearGroup} (hr : r ∈ linearGroup) : linearPerm r
       exact Subgroup.subset_closure (Set.mem_range_self 0)
     · rw [hom13_beta_original]
       exact Subgroup.subset_closure (Set.mem_range_self 1)
-  | one => simpa only [map_one] using Top.one_mem
-  | mul r s _ _ hr hs => simpa only [map_mul] using Top.mul_mem hr hs
-  | inv r _ hr => simpa only [map_inv] using Top.inv_mem hr
+  | one => simpa only [map_one] using! Top.one_mem
+  | mul r s _ _ hr hs => simpa only [map_mul] using! Top.mul_mem hr hs
+  | inv r _ hr => simpa only [map_inv] using! Top.inv_mem hr
 
 theorem translation_mem (v : Multiplicative Vector) : translationPerm v ∈ Top := by
   apply BinaryFourAffineImage.translation_mem_of_irreducible

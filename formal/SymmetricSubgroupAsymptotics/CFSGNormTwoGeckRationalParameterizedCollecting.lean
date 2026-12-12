@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticParameterizedCollecting
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRationalRootValues
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRootAdditive
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckCollectingPairCubes
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticParameterizedCollecting
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRationalRootValues
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRootAdditive
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckCollectingPairCubes
+
+@[expose] public section
 
 /-! The actual rational adjacent collecting word at TWO arbitrary
 parameters. There are no new root-space or nilpotence hypotheses. -/

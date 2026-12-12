@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.SixPointFiveCyclePrimitive
 /-! Cauchy and the proved degree-six divisibility theorem give a literal
 five-cycle and a point conjugacy in the unchanged actual primitive top. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimitiveSixActualCycleWitness

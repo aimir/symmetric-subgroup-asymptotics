@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOppositeActionImages
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckGeneratedGroup
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOpposedImageKernel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOppositeActionImages
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckGeneratedGroup
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOpposedImageKernel
+
+@[expose] public section
 
 /-! The actual action of J(K,id) on the SAME original G2 integral image
 has central kernel. Its positive injectivity and opposite-image
 separation are proved by the original two Cartans. No natural-eight
 faithfulness or projective correspondence is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

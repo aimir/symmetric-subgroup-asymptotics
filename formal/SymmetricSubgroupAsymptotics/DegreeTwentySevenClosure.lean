@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.DegreeThreeBlockInversionHead
-import SymmetricSubgroupAsymptotics.OriginalMinimalBlock
+module
+
+public import SymmetricSubgroupAsymptotics.DegreeThreeBlockInversionHead
+public import SymmetricSubgroupAsymptotics.OriginalMinimalBlock
+
+@[expose] public section
 
 /-!
 # The degree-twenty-seven minimal-block owner
@@ -11,6 +15,7 @@ independent product of symmetric groups is introduced.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

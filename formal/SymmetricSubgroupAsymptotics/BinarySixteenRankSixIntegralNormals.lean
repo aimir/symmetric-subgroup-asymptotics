@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.BinaryTransitiveAbelianizationQuarterPlusTwo
 bounds all nonabelian quotient centres. This controls FULL integral
 coinvariants of normal subgroups of index at least four. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -32,7 +35,7 @@ theorem sixteen_rank_six_large_index_normal_integral_order_le_sixteen
     (hU : IsPGroup 2 U) (hrank : 6≤MarkedC4.genRank U)
     (N : Subgroup U) [N.Normal] (hindex : 4≤N.index) :
     normalIntegralCoinvariantOrder N≤16 := by
-  have hdegree : Nat.card X=16 := by simpa only [Nat.card_fin] using E.card_points
+  have hdegree : Nat.card X=16 := by simpa only [Nat.card_fin] using! E.card_points
   have hAb : Nat.card (Abelianization U)≤64 := by
     have hh := twoGroup_transitive_abelianization_card_le_quarter_add_two U hU
     rw [hdegree] at hh

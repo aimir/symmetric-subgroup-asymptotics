@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleArrays
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalCommutator
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleArrays
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalCommutator
+
+@[expose] public section
 
 /-! Exact action of the literal middle block on the two-step radical.
 In particular its commutator has middle parameter (A-1)v. These symbolic

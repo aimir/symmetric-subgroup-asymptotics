@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGeneralLinearForm
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBOpposedGraphShear
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGeneralLinearForm
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBOpposedGraphShear
+
+@[expose] public section
 
 /-! An actual injective linear representative on the positive space,
 with that SAME positive space as range, extends to a literal paired
 GL lift in the original determinant-one isometry group. The opposite
 negative space is preserved. No polar recognition hypothesis is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

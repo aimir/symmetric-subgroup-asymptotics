@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSupport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixSupport
+
+@[expose] public section
 
 /-! An invertible homogeneous matrix preserving a weak graded flag
 cannot decrease the grading of a column. This uses literal degree support
@@ -24,7 +28,7 @@ theorem degree_le_of_reverse_triangular (ell : I→V) (f : V→ℤ) (phi : V→V
       omega
     · exact hW i j hi
   have hh := congrArg (fun M : Matrix I I K=>M j j) (Units.inv_mul W)
-  dsimp only at hh
+  dsimp (config := { failIfUnchanged := false }) only at hh
   simp only [Matrix.one_apply_eq] at hh
   change ((↑(W⁻¹) : Matrix I I K)*(W : Matrix I I K)) j j=1 at hh
   rw [Matrix.mul_apply] at hh

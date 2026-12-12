@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoCentralUpper
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalGeneration
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoCentralUpper
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalGeneration
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! The kernel of the same natural cover of the original unitary
 central quotient is central in the actual natural fixed group. Literal

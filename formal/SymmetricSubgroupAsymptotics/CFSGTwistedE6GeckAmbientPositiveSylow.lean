@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPositiveActionInjective
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveSylow
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalizerSoluble
-import SymmetricSubgroupAsymptotics.CFSGExceptionalNormalizerWordIdentity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPositiveActionInjective
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveSylow
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalizerSoluble
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalNormalizerWordIdentity
+
+@[expose] public section
 
 /-! Typed literal E6 ambient upper Sylow and soluble-normalizer data,
 reusing the checked integral E6 normalizing-word identity. -/
@@ -45,12 +49,12 @@ theorem ambient_normalizer_map_le (K : Type) [Field K] :
   exact x.property
 
 theorem ambient_positive_normalizer_soluble (K : Type) [Field K] :
-    IsSolvable (Subgroup.normalizer (AmbientPositive K : Set (MatrixGroup K))) := by
-  letI : IsSolvable (CFSGExceptionalDiagramAutomorphisms.diagramGroup CartanMatrix.E₆) :=
+    Group.IsSolvable (Subgroup.normalizer (AmbientPositive K : Set (MatrixGroup K))) := by
+  letI : Group.IsSolvable (CFSGExceptionalDiagramAutomorphisms.diagramGroup CartanMatrix.E₆) :=
     CFSGExceptionalDiagramAutomorphisms.E6_diagram_soluble
   let N : Subgroup (Matrix GeckIndex GeckIndex K)ˣ :=
     Subgroup.normalizer (Positive K : Set (Matrix GeckIndex GeckIndex K)ˣ)⊓MatrixGroup K
-  letI : IsSolvable N := normalizer_inter_model_soluble CartanMatrix.E₆ CartanMatrix.E₆_diag
+  letI : Group.IsSolvable N := normalizer_inter_model_soluble CartanMatrix.E₆ CartanMatrix.E₆_diag
     CartanMatrix.E₆_transpose E6_positive_definite CartanMatrix.E₆_off_diag_nonpos
     K E6Signs E6_signs_square E6_signs_cartan
   let NH := Subgroup.normalizer (AmbientPositive K : Set (MatrixGroup K))
@@ -58,7 +62,7 @@ theorem ambient_positive_normalizer_soluble (K : Type) [Field K] :
     { toFun := fun x=>⟨x.val.val,ambient_normalizer_map_le K ⟨x.val,x.property,rfl⟩⟩
       map_one' := rfl
       map_mul' := fun _ _=>rfl }
-  apply solvable_of_solvable_injective (f:=f)
+  apply Group.isSolvable_of_isSolvable_injective (f:=f)
   intro x y h
   apply Subtype.ext
   apply Subtype.ext

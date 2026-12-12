@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryFixedRadicalGroup
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperIsometryEntries
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralDerived
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryFixedRadicalGroup
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperIsometryEntries
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCentralDerived
+
+@[expose] public section
 
 /-! The actual vector-quotient kernel is killed in the ORIGINAL fixed
 source abelianization. Its zero middle parameter forces the first row
@@ -58,13 +62,17 @@ theorem fixedRadicalParameter_kernel_original_derived (q : CFSG.PrimePower) (s :
     have hi := upperArray_isometry_left_entry (definingFieldAutomorphism q 2).toRingHom
       (parity q s) (middleForm q s) w 0 b hs i
     apply (definingFieldAutomorphism q 2).injective
-    simpa only [Matrix.mulVec_zero, Pi.zero_apply, add_zero, map_zero] using hi
+    simp only [Matrix.mulVec_zero, Pi.zero_apply, add_zero] at hi
+    change (definingFieldAutomorphism q 2) (w i) = 0 at hi
+    simpa only [Pi.zero_apply, map_zero] using hi
   subst w
   have hb : Condition q s 0 b := by
     apply (centralCondition_iff q s b).mpr
     have hi := upperArray_isometry_central_entry (definingFieldAutomorphism q 2).toRingHom
       (parity q s) (middleForm q s) 0 0 b hs
-    simpa only [Matrix.mulVec_zero, dotProduct_zero, add_zero] using hi
+    simp only [Matrix.mulVec_zero, dotProduct_zero, add_zero] at hi
+    change (definingFieldAutomorphism q 2) b + parity q s * b = 0 at hi
+    exact hi
   have he : g = fixedRadicalElement q s 0 b hb := by
     apply Subtype.ext
     apply blockFixedMatrixHom_injective q s

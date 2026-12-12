@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairOddOrbitSectionBound
 most 2^15 whenever its actual sixteen-point top has a transitive quartet
 frame with nonzero odd local kernel. Both factors use the SAME original N. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 open BinaryPlanePermutationAffineEquiv BinaryPlaneWreathActualOddKernel

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSignedRootCardinality
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckCrossShapeRootCommutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSignedRootCardinality
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckCrossShapeRootCommutation
+
+@[expose] public section
 
 /-! The recovered signed root permutation is rigid. Actual root-group
 cardinalities preserve the paired/singleton classes; their unique
 noncommuting cross-edge fixes the two middle labels and then all four.
 This works in characteristic two and uses no Dynkin-classification input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSignedRootRigidity
@@ -39,7 +44,7 @@ theorem signed_root_permutation_eq_one (q : CFSG.PrimePower)
     have hc := original_cross_shape_commute q (sigma 1) (sigma 2) hp hs hedge _ hmem1 _ hmem2
     have he : originalOrbitOne q false 1*originalOrbitOne q false 2=
         originalOrbitOne q false 2*originalOrbitOne q false 1 :=
-      f.injective (by simpa only [map_mul] using hc.eq)
+      f.injective (by simpa only [map_mul] using! hc.eq)
     exact original_middle_not_commute q he
   have hzero : sigma 0=0 := by
     have hlt : (sigma 0).val<2 := (hshape 0).mpr (by decide)

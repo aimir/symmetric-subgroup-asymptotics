@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.TransitiveSixOddNormalWreath
-import Mathlib.Data.Nat.Factorization.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.TransitiveSixOddNormalWreath
+public import Mathlib.Data.Nat.Factorization.Basic
+
+@[expose] public section
 
 /-! Every binary quotient of an actual faithful transitive six-point
 group has at most eight elements. The proof uses only orbit structure
 and the two-part of 6!, without a transitive-group classification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 local instance transitiveSixBinaryQuotientCardPrime2 : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
@@ -24,7 +29,7 @@ theorem transitiveSix_binary_quotient_card_le_eight
         apply eq_of_smul_eq_smul (α := Fin 6)
         intro x
         exact congrArg (fun p : Equiv.Perm (Fin 6) => p x) hab)
-    simpa only [Nat.card_eq_fintype_card,Fintype.card_perm,Fintype.card_fin] using h
+    simpa only [Nat.card_eq_fintype_card,Fintype.card_perm,Fintype.card_fin] using! h
   have hqdiv : Nat.card (G ⧸ N) ∣ Nat.card G := by
     rw [← Subgroup.index_eq_card]
     exact N.index_dvd_card
@@ -32,12 +37,12 @@ theorem transitiveSix_binary_quotient_card_le_eight
   have hpow : 2^a ∣ 720 := ha ▸ hqdiv.trans hG
   have ha4 : a ≤ 4 := by
     have h := (Nat.prime_two.pow_dvd_iff_le_factorization (by decide : 720 ≠ 0)).mp hpow
-    simpa only [show Nat.factorization 720 2 = 4 by decide +kernel] using h
+    simpa only [show Nat.factorization 720 2 = 4 by decide +kernel] using! h
   by_contra hlarge
   have hq16 : Nat.card (G ⧸ N) = 16 := by
     interval_cases a <;> norm_num at ha <;> omega
   have hprod : Nat.card N * 16 = Nat.card G := by
-    simpa only [Subgroup.index_eq_card,hq16] using N.card_mul_index
+    simpa only [Subgroup.index_eq_card,hq16] using! N.card_mul_index
   have hNdiv : Nat.card N ∣ 45 := by
     obtain ⟨k,hk⟩ := hG
     refine ⟨k,?_⟩
@@ -50,10 +55,10 @@ theorem transitiveSix_binary_quotient_card_le_eight
     norm_num at hbad
   have hNne : N ≠ ⊥ := by
     intro hN
-    have h16 : Nat.card G = 16 := by simpa only [hN,Subgroup.card_bot,one_mul] using hprod.symm
+    have h16 : Nat.card G = 16 := by simpa only [hN,Subgroup.card_bot,one_mul] using! hprod.symm
     have h6 : 6 ∣ Nat.card G := by
       have h := (MulAction.stabilizer G (0 : Fin 6)).index_dvd_card
-      simpa only [MulAction.index_stabilizer_of_transitive,Nat.card_fin] using h
+      simpa only [MulAction.index_stabilizer_of_transitive,Nat.card_fin] using! h
     rw [h16] at h6
     norm_num at h6
   have h72 := transitiveSix_odd_normal_card_dvd_seventyTwo N hNne hNodd

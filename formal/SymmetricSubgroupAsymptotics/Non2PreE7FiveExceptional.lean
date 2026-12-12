@@ -13,6 +13,7 @@ all-normal finite-group inequality for `s = 2,3,4` as one numerical owner.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -53,7 +54,7 @@ private theorem three_logFive_lt_seven :
   have h := Real.logb_lt_logb (by norm_num : (1 : ℝ) < 2)
     (pow_pos (by norm_num) 3) hp
   simpa [Real.logb_pow,
-    Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using h
+    Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using! h
 
 theorem PreE7FiveExceptionalKind.tail_window
     (k : PreE7FiveExceptionalKind) :
@@ -179,7 +180,7 @@ private theorem source_envelope {b : ℕ}
         completeQuotientWeight (R := preE7NonPairAction w i) J := by
     unfold fusionCompleteSourceSum completeQuotientWeight completeQuotientCount
     rw [Nat.cast_sum]
-    exact Finset.sum_le_sum (fun N _ =>
+    convert Finset.sum_le_sum (s := Finset.univ) (fun N _ =>
       fusionSurvivingEpiCount_le_groupEpimorphism_card
         (preE7NonPairAction w i)
         (preE7NoPairNoC3BroadActionPredicate w i b) N J)
@@ -214,7 +215,7 @@ noncomputable def localCertificate :
       (preE7NonPairAction w i) P hP S.Q
       (Nat.card S.Comparator : ℝ) S.tailConstant kind.tailSlope
       kind.delta kind.cutoff (Nat.cast_nonneg _) (S.source_envelope P hPbroad)
-    simpa only [zero_add, add_zero] using h
+    simpa only [zero_add, add_zero] using! h
 
 noncomputable def localPackage :
     PreE7EarlierLocalPackage .fiveExc w i where
@@ -233,7 +234,7 @@ noncomputable def numericalPackage :
     PreE7EarlierNumericalPackage .fiveExc w i where
   package := S.localPackage
   parameters := by
-    simpa only [localPackage, localCertificate] using
+    simpa only [localPackage, localCertificate] using!
       (S.width_eq.symm ▸ kind.entryParameters)
   main_total_growth := .inl S.main_menu
   tail_total_growth := .inl S.tail_menu

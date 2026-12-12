@@ -11,6 +11,7 @@ remains an explicit input. Its all-normal bound one and the common
 five-cycle polynomial operator give original quotient-socle bound two. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

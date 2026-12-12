@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.BinaryFourFullBlockPermutation
 the same reversible chart as the four-block translation module. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

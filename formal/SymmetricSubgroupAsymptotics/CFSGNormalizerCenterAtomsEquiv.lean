@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGNormalizerCenterAtoms
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormalizerCenterAtoms
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-! The intrinsic local atom sets themselves are equivalent under
 the same actual group isomorphism. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormalizerCenterAtoms
 variable {G G' : Type*} [Group G] [Group G']

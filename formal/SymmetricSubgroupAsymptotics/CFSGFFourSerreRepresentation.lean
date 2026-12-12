@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourSerrePowers
-import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRepresentation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourSerrePowers
+public import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRepresentation
+
+@[expose] public section
 
 /-! A genuine rational representation of the ORIGINAL pinned F4 Serre
 quotient in the actual folded E6 matrices, evaluating all six relators. -/
 set_option autoImplicit false
 set_option Elab.async false
+attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourSerreMatrices
 local instance fFourRepresentationDecEq : DecidableEq

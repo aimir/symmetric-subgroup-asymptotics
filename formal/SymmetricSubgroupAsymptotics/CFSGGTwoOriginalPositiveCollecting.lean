@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoHigherPositiveCommutation
-import SymmetricSubgroupAsymptotics.CFSGGTwoRootParameters
-import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveSimpleCollecting
-import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveSixWord
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoHigherPositiveCommutation
+public import SymmetricSubgroupAsymptotics.CFSGGTwoRootParameters
+public import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveSimpleCollecting
+public import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveSixWord
+
+@[expose] public section
 
 /-! Collecting inside the SAME original G2 Model. All native identities are
 transported by the checked unconditional Model equivalence. In characteristic
 three the four higher axes are an actual additive four-coordinate subgroup;
 no fixed-point lifting or recognition of a full positive subgroup is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveCollecting
@@ -33,11 +38,11 @@ theorem positiveModel_add (j : Fin 6) (a b : K) :
     positiveModel K j a * positiveModel K j b = positiveModel K j (a+b) := by
   apply (modelEquivNatural K).injective
   apply Subtype.ext
-  simpa only [map_mul, Subgroup.coe_mul, positiveModel_native] using positiveRoot_add K j a b
+  simpa only [map_mul, Subgroup.coe_mul, positiveModel_native] using! positiveRoot_add K j a b
 
 theorem positiveModel_zero (j : Fin 6) : positiveModel K j 0 = 1 := by
   have h := positiveModel_add K j 0 0
-  simpa only [add_zero, mul_eq_left] using h
+  simpa only [add_zero, mul_eq_left] using! h
 
 theorem simple_collecting (a b : K) :
     positiveModel K 1 b * positiveModel K 0 a =
@@ -46,7 +51,7 @@ theorem simple_collecting (a b : K) :
           positiveModel K 4 (-a^3*b) * positiveModel K 5 (a^3*b^2) := by
   apply (modelEquivNatural K).injective
   apply Subtype.ext
-  simpa only [map_mul, Subgroup.coe_mul, positiveModel_native] using
+  simpa only [map_mul, Subgroup.coe_mul, positiveModel_native] using!
     CFSGGTwoPositiveSimpleCollecting.simple_collecting K a b
 
 variable [CharP K 3]
@@ -56,7 +61,7 @@ theorem higher_commute (i j : Fin 4) (a b : K) :
   change _ * _ = _ * _
   apply (modelEquivNatural K).injective
   apply Subtype.ext
-  simpa only [map_mul, Subgroup.coe_mul, positiveModel_native] using
+  simpa only [map_mul, Subgroup.coe_mul, positiveModel_native] using!
     (positive_higher_commute K i j a b).eq
 
 /-- Four higher coordinates in their checked native ordering. -/

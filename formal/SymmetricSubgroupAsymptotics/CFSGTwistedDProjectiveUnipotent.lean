@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeProjectiveModel
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeUnipotentSylow
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeProjectiveModel
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeUnipotentSylow
+
+@[expose] public section
 
 /-! The SAME relative Sylow injects into the actual central quotient.
 Its projected subgroup is a Sylow, with its original centre transported
 by a literal isomorphism. No quotient automorphism is assumed to lift. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDProjectiveUnipotent

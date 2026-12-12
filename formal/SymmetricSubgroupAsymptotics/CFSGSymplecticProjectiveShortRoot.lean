@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticInitialRootLines
-import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryProjectiveCenter
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticInitialRootLines
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryProjectiveCenter
+
+@[expose] public section
 
 /-! The literal initial short-root subgroup injects into the actual
 central quotient. Its field parameter is read from the original
 (nonzero) off-diagonal matrix coordinate, so no faithful-root premise
 or classical-group recognition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
 
@@ -33,7 +38,7 @@ theorem initialShort_parameter_zero_of_central (K : Type) [Field K] (r : ℕ) (h
   have he := congrArg (fun M : Mat K (r + 1) => M (Sum.inl j) (Sum.inl 0)) hc
   rw [initialShortRoot_coe K r hr] at he
   simpa [initialShortMatrix, j, Matrix.one_apply, Matrix.single_apply,
-    Matrix.smul_apply, smul_eq_mul, hj, Ne.symm hj] using he
+    Matrix.smul_apply, smul_eq_mul, hj, Ne.symm hj] using! he
 
 theorem projectiveShortHom_injective (K : Type) [Field K] (r : ℕ) (hr : 0 < r) :
     Function.Injective (projectiveShortHom K r) := by

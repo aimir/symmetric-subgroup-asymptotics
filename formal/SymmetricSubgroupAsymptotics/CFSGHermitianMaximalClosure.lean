@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalSubspaceHom
-import SymmetricSubgroupAsymptotics.CFSGHermitianIsotropicExtension
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalSubspaceHom
+public import SymmetricSubgroupAsymptotics.CFSGHermitianIsotropicExtension
+
+@[expose] public section
 
 /-! Orthogonality determines the closure obtained by intersecting all
 maximal isotropic point sets. Once literal maximal spaces separate the
@@ -7,6 +11,7 @@ vectors outside a given subspace, this is exactly its full point set.
 This isolates the elementary separation lemma needed for line incidence;
 no polar extension or semilinearity statement is presumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
@@ -41,9 +46,9 @@ theorem maximalPointClosure_image (f : Equiv.Perm (SingularPoint sigma H))
     have hpre : C ⊆ pointSet sigma H (F.symm M).val := by
       intro Q hQ
       apply (hinc Q (F.symm M)).mp
-      simpa only [F.apply_symm_apply] using hCM (Set.mem_image_of_mem f hQ)
+      simpa only [F.apply_symm_apply] using! hCM (Set.mem_image_of_mem f hQ)
     have hh := (hinc P (F.symm M)).mpr (h (F.symm M) hpre)
-    simpa only [F.apply_symm_apply] using hh
+    simpa only [F.apply_symm_apply] using! hh
 
 def SeparatedByMaximal (S : Submodule K (I → K)) : Prop :=
   ∀ x ∉ S, ∃ M, MaximalIsotropic sigma H M ∧ S ≤ M ∧ x ∉ M
@@ -86,7 +91,7 @@ theorem pointSet_imageSpan_eq (f : Equiv.Perm (SingularPoint sigma H))
   constructor
   · intro hP
     refine ⟨f.symm P, (hinc (f.symm P)).mp ?_, f.apply_symm_apply P⟩
-    simpa only [f.apply_symm_apply] using hP
+    simpa only [f.apply_symm_apply] using! hP
   · rintro ⟨Q, hQ, rfl⟩
     exact (hinc Q).mpr hQ
 

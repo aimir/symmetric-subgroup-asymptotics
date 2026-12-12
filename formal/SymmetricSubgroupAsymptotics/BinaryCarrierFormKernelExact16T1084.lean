@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PrimeLinearKernelLowerCertificate
-import SymmetricSubgroupAsymptotics.BinaryCarrierFormTransport16T1084
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeLinearKernelLowerCertificate
+public import SymmetricSubgroupAsymptotics.BinaryCarrierFormTransport16T1084
+
+@[expose] public section
 
 /-! Exact nonzero-form kernel dimension for the same original 16T1084
 character family. Four distinct displayed numerical kernel vectors give
@@ -7,6 +11,7 @@ the lower bound, complementing the existing complete decoder upper bound.
 The checked actual kernel equivalence transports equality back to the
 original invariant derived character and canonical evaluation space. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

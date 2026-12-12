@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourInversionSuffixSignPilot
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourInversionSuffixSignPilot
+
+@[expose] public section
 
 /-! The remaining five bounded integer suffix certificates. Every
 certificate uses only six explicit root vectors in Z^6; the selected
 length-zero/one/two pilot is reused without alteration. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix

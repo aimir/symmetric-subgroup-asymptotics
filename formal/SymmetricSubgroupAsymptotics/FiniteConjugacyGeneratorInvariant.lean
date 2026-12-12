@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.FiniteGeneratorWord
-import Mathlib.Algebra.Group.Subgroup.Pointwise
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteGeneratorWord
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-!
 # Pairwise class separation from a checked generator invariant
@@ -13,6 +17,7 @@ not conjugate.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

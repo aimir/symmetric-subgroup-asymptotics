@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGInvolutionNormPairCoordinates
-import Mathlib.Algebra.Module.Submodule.EqLocus
-import Mathlib.LinearAlgebra.Isomorphisms
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGInvolutionNormPairCoordinates
+public import Mathlib.Algebra.Module.Submodule.EqLocus
+public import Mathlib.LinearAlgebra.Isomorphisms
+
+@[expose] public section
 
 /-! The literal fixed-space quotient by the norm image of an index
 involution has coordinates at its fixed indices in characteristic two.
@@ -28,7 +32,7 @@ def fixedCoordinates (p:Equiv.Perm I) :
   map_smul' _ _:=rfl
 
 omit [Fintype I] in
-private theorem extend_fixed (p:Equiv.Perm I) (c:FixedIndex p→R) :
+theorem extend_fixed (p:Equiv.Perm I) (c:FixedIndex p→R) :
     permutationLinear p (fun i=>if hi:p i=i then c ⟨i,hi⟩ else 0)=
       (fun i=>if hi:p i=i then c ⟨i,hi⟩ else 0) := by
   funext i
@@ -42,7 +46,7 @@ private theorem extend_fixed (p:Equiv.Perm I) (c:FixedIndex p→R) :
   · have hs:¬p (p.symm i)=p.symm i := by
       intro he
       apply hi
-      simpa only [Equiv.apply_symm_apply] using congrArg p he
+      simpa only [Equiv.apply_symm_apply] using! congrArg p he
     simp only [dif_neg hi,dif_neg hs]
 
 def extendFixed (p:Equiv.Perm I) : (FixedIndex p→R)→ₗ[R]fixedSpace (R:=R) p where
@@ -50,11 +54,11 @@ def extendFixed (p:Equiv.Perm I) : (FixedIndex p→R)→ₗ[R]fixedSpace (R:=R) 
   map_add' a b:=by
     apply Subtype.ext
     funext i
-    by_cases hi:p i=i <;> simp [hi]
+    by_cases hi:p i=i <;> simp [hi] <;> rfl
   map_smul' a c:=by
     apply Subtype.ext
     funext i
-    by_cases hi:p i=i <;> simp [hi]
+    by_cases hi:p i=i <;> simp [hi] <;> rfl
 
 omit [Fintype I] in
 theorem fixedCoordinates_extendFixed (p:Equiv.Perm I) (c:FixedIndex p→R) :

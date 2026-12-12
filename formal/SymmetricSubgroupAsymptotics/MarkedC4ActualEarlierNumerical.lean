@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualF20Numerical
 reduction input. The actual action catalogue remains an explicit obligation;
 this file does not assert catalogue exhaustiveness or T1. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
 
@@ -18,25 +19,25 @@ noncomputable def PreE7RankTailOwnerSourceData.toActionOwnerMarked
   | ordinary family source =>
       refine ⟨preE7NoPairNoC3EarlierOwnerEquiv.symm family, ?_⟩
       simpa only [preE7NoPairNoC3EarlierNumericalRankTailFamilyAction,
-        preE7NoPairNoC3EarlierOwnerEquiv.apply_symm_apply] using
+        preE7NoPairNoC3EarlierOwnerEquiv.apply_symm_apply] using!
         (Or.inl (preE7OrdinaryNumericalFamilyAction lit hgen source) :
           preE7NoPairNoC3EarlierNumericalRankTailFamilyAction family w U)
   | b6 source =>
       refine ⟨preE7NoPairNoC3EarlierOwnerEquiv.symm .b6, ?_⟩
       simpa only [preE7NoPairNoC3EarlierNumericalRankTailFamilyAction,
-        preE7NoPairNoC3EarlierOwnerEquiv.apply_symm_apply] using
+        preE7NoPairNoC3EarlierOwnerEquiv.apply_symm_apply] using!
         (Or.inr (Or.inl ⟨rfl, ⟨source⟩⟩) :
           preE7NoPairNoC3EarlierNumericalRankTailFamilyAction .b6 w U)
   | y1 source =>
       refine ⟨preE7NoPairNoC3EarlierOwnerEquiv.symm .y1, ?_⟩
       simpa only [preE7NoPairNoC3EarlierNumericalRankTailFamilyAction,
-        preE7NoPairNoC3EarlierOwnerEquiv.apply_symm_apply] using
+        preE7NoPairNoC3EarlierOwnerEquiv.apply_symm_apply] using!
         (Or.inr (Or.inr (Or.inl ⟨rfl, ⟨source⟩⟩)) :
           preE7NoPairNoC3EarlierNumericalRankTailFamilyAction .y1 w U)
   | sns2 source =>
       refine ⟨preE7NoPairNoC3EarlierOwnerEquiv.symm .sns2, ?_⟩
       simpa only [preE7NoPairNoC3EarlierNumericalRankTailFamilyAction,
-        preE7NoPairNoC3EarlierOwnerEquiv.apply_symm_apply] using
+        preE7NoPairNoC3EarlierOwnerEquiv.apply_symm_apply] using!
         (Or.inr (Or.inr (Or.inr ⟨rfl, ⟨source⟩⟩)) :
           preE7NoPairNoC3EarlierNumericalRankTailFamilyAction .sns2 w U)
   | f20 source =>

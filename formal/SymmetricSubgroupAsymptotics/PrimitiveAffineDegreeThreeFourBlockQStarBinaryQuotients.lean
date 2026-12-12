@@ -18,6 +18,7 @@ choice between the cyclic and Klein-four cases is required.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

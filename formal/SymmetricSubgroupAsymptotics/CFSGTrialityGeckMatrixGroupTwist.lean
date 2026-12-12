@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSourceWordAction
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootSubgroupTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSourceWordAction
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootSubgroupTwist
+
+@[expose] public section
 
 /-! The actual diagram-field twist preserves the entire literal natural
 elementary group, with its checked original simple-root formula. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

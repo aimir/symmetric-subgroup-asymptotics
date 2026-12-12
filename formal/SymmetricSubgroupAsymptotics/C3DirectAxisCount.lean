@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.C3LocalAxisPartition
+module
+
+public import SymmetricSubgroupAsymptotics.C3LocalAxisPartition
+
+@[expose] public section
 
 /-!
 # The full-axis regular C3 branch is a direct product
@@ -10,6 +14,7 @@ survival predicate on the original subgroup.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

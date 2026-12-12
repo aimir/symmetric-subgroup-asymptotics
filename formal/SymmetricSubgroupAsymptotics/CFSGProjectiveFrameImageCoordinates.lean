@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGProjectiveFrameImageBasis
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveFrameImageBasis
+
+@[expose] public section
 
 /-! The final point of the literal image coordinate frame has no zero
 coordinate in its actual image basis. The proof transports each original
 coordinate hyperplane; it does not assume semilinear classification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical LinearAlgebra.Projectivization
 namespace SymmetricSubgroupAsymptotics.CFSGProjectiveFrameAlignment
@@ -50,7 +55,7 @@ theorem image_final_coordinate_ne_zero (f : collineationGroup (F := F) (n := n))
   have hpre := (mem_mapSubspace f _ (f.val (sumPoint b))).mp hp
   have hsum : sumPoint (F := F) b ∈
       Projectivization.Subspace.span (basisPoint (F := F) '' {j : n | j ≠ i}) := by
-    simpa only [Equiv.symm_apply_apply] using hpre
+    simpa only [Equiv.symm_apply_apply] using! hpre
   rw [← coordinateHyperplane_projective_span] at hsum
   have hnz : (fun _ : n => (1 : F)) ≠ 0 := by
     intro hzero

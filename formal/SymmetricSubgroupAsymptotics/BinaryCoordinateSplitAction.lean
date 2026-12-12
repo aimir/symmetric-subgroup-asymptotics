@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryPairAffineCoboundary
-import SymmetricSubgroupAsymptotics.BinaryPairFrameTransport
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairAffineCoboundary
+public import SymmetricSubgroupAsymptotics.BinaryPairFrameTransport
+
+@[expose] public section
 
 /-!
 # Coordinate form of a split binary pair action
@@ -12,6 +16,7 @@ degree-sixteen split actions.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

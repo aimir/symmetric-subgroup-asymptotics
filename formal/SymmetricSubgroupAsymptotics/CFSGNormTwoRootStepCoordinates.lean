@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoRootNeighbors
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoRootNeighbors
+
+@[expose] public section
 
 /-! Coordinate and reflection identities for actual norm-two root steps.
 No enumeration or named root-system identification is used. -/

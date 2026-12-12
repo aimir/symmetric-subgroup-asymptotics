@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.BilinearForm.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+
+public import Mathlib.LinearAlgebra.BilinearForm.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+@[expose] public section
 
 /-! A nondegenerate invariant bilinear pairing restricts nondegenerately
 to the actual fixed space of a finite-order linear operator when the
@@ -7,6 +11,7 @@ order is nonzero in the coefficient field. The proof uses an orbit sum,
 so its characteristic restriction is explicit rather than hidden in a
 recognition or fixed-point lifting hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -24,7 +29,7 @@ theorem orbitSum_fixed (T : Module.End K M) (n : ℕ) (hT : T^n = 1) (y : M) :
   have hs : (∑ i ∈ Finset.range n, (T^(i+1)) y) + y = orbitSum T n y + y := by
     calc
       _ = ∑ i ∈ Finset.range (n+1), (T^i) y := by
-        simpa only [hzero] using (Finset.sum_range_succ' (fun i => (T^i) y) n).symm
+        simpa only [hzero] using! (Finset.sum_range_succ' (fun i => (T^i) y) n).symm
       _ = orbitSum T n y + (T^n) y := Finset.sum_range_succ _ _
       _ = _ := congrArg (fun z => orbitSum T n y + z) hn
   calc
@@ -42,7 +47,7 @@ theorem pairing_orbitSum (T : Module.End K M) (n : ℕ)
     (x : M) (hx : T x = x) (y : M) :
     B x (orbitSum T n y) = (n : K) * B x y := by
   have hstep (z : M) : B x (T z) = B x z := by
-    simpa only [hx] using hB x z
+    simpa only [hx] using! hB x z
   have hi : ∀ i : ℕ, B x ((T^i) y) = B x y := by
     intro i
     induction i with

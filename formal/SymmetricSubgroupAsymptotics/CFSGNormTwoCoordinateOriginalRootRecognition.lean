@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalAllRootLines
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalAllRootLines
+
+@[expose] public section
 
 /-! Arbitrary automorphisms send EVERY original lattice-labelled root
 subgroup, including negative roots, into the conjugacy family of the

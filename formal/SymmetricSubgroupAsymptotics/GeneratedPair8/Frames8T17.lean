@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryPairFrames
-import SymmetricSubgroupAsymptotics.FiniteCayleyMaps
-import SymmetricSubgroupAsymptotics.BinaryMenuCayley8T17
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairFrames
+public import SymmetricSubgroupAsymptotics.FiniteCayleyMaps
+public import SymmetricSubgroupAsymptotics.BinaryMenuCayley8T17
+
+@[expose] public section
 
 /-! Shared actual physical pair frames for 8T17. Generated from the
 original frame and original source permutations. Kernel checks bind all
 point actions; BinaryPairFrame proves the reversible actual flip chart. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 set_option linter.unusedVariables false
@@ -22,61 +27,61 @@ def frame : Fin 4 × ZMod 2 ≃ Fin 8 where
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-private def top0 : Equiv.Perm (Fin 4) where
+def top0 : Equiv.Perm (Fin 4) where
   toFun x := (#[3,2,1,0] : Array (Fin 4))[x.val]!
   invFun x := (#[3,2,1,0] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-private def top1 : Equiv.Perm (Fin 4) where
+def top1 : Equiv.Perm (Fin 4) where
   toFun x := (#[2,3,1,0] : Array (Fin 4))[x.val]!
   invFun x := (#[3,2,0,1] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-private def top2 : Equiv.Perm (Fin 4) where
+def top2 : Equiv.Perm (Fin 4) where
   toFun x := (#[3,2,0,1] : Array (Fin 4))[x.val]!
   invFun x := (#[2,3,1,0] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-private def top3 : Equiv.Perm (Fin 4) where
+def top3 : Equiv.Perm (Fin 4) where
   toFun x := (#[2,3,0,1] : Array (Fin 4))[x.val]!
   invFun x := (#[2,3,0,1] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-private def top4 : Equiv.Perm (Fin 4) where
+def top4 : Equiv.Perm (Fin 4) where
   toFun x := (#[1,0,3,2] : Array (Fin 4))[x.val]!
   invFun x := (#[1,0,3,2] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-private def top5 : Equiv.Perm (Fin 4) where
+def top5 : Equiv.Perm (Fin 4) where
   toFun x := (#[0,1,3,2] : Array (Fin 4))[x.val]!
   invFun x := (#[0,1,3,2] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-private def top6 : Equiv.Perm (Fin 4) where
+def top6 : Equiv.Perm (Fin 4) where
   toFun x := (#[1,0,2,3] : Array (Fin 4))[x.val]!
   invFun x := (#[1,0,2,3] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-private def top7 : Equiv.Perm (Fin 4) where
+def top7 : Equiv.Perm (Fin 4) where
   toFun x := (#[0,1,2,3] : Array (Fin 4))[x.val]!
   invFun x := (#[0,1,2,3] : Array (Fin 4))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-private def values (i : Fin 32) : Equiv.Perm (Fin 4) :=
+def values (i : Fin 32) : Equiv.Perm (Fin 4) :=
   (if i.val < 16 then (if i.val < 8 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then top4 else top6) else (if i.val < 3 then top4 else top6)) else (if i.val < 6 then (if i.val < 5 then top5 else top7) else (if i.val < 7 then top5 else top7))) else (if i.val < 12 then (if i.val < 10 then (if i.val < 9 then top4 else top6) else (if i.val < 11 then top4 else top6)) else (if i.val < 14 then (if i.val < 13 then top0 else top2) else (if i.val < 15 then top0 else top2)))) else (if i.val < 24 then (if i.val < 20 then (if i.val < 18 then (if i.val < 17 then top1 else top3) else (if i.val < 19 then top1 else top3)) else (if i.val < 22 then (if i.val < 21 then top0 else top2) else (if i.val < 23 then top0 else top2))) else (if i.val < 28 then (if i.val < 26 then (if i.val < 25 then top1 else top3) else (if i.val < 27 then top1 else top3)) else (if i.val < 30 then (if i.val < 29 then top5 else top7) else (if i.val < 31 then top5 else top7)))))
-private def images (j : Fin 2) : Equiv.Perm (Fin 4) :=
+def images (j : Fin 2) : Equiv.Perm (Fin 4) :=
   (if j.val < 1 then top6 else top0)
 private theorem step_checked : ∀ i j,
     values (BinaryMenuCayley8T17.certificate.next i j)=values i*images j := (Fin.addCases (m := 16) (n := 16) (by decide +kernel) (by decide +kernel))
-private theorem identity_checked : values BinaryMenuCayley8T17.certificate.identity=1 := by decide +kernel
+theorem identity_checked : values BinaryMenuCayley8T17.certificate.identity=1 := by decide +kernel
 
 def topHom : Source →* Equiv.Perm (Fin 4) where
   toFun u := values u.index

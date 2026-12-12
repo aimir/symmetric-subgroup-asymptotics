@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDominantSupport
-import SymmetricSubgroupAsymptotics.CFSGIntegralNormTwoSigns
-import SymmetricSubgroupAsymptotics.CFSGNormTwoPairingBounds
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDominantSupport
+public import SymmetricSubgroupAsymptotics.CFSGIntegralNormTwoSigns
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoPairingBounds
+
+@[expose] public section
 
 /-! A positive dominant root in the actual irreducible coordinate
 root system is unique. The argument uses the one-sign norm-two theorem,

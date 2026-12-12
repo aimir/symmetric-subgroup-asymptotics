@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeEightActualSocleGenerat
 same-type character sharing and every original normal axis. The proved
 actual degree8 locator supplies all local facts; no degree16 input occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 
@@ -33,7 +34,7 @@ noncomputable def binaryAffineExceptionalSocleGeneratorInterval
     (hdegreeEight : Nat.card block.Fibre=8)
     (shape : BinaryAffineExceptionalShape
       (Nat.card block.Fibre) (Nat.card block.Points))
-    (hsoluble : IsSolvable (P.complement (origin block))) :
+    (hsoluble : Group.IsSolvable (P.complement (origin block))) :
     SocleGeneratorCharacterIntervalData (preE7NonPairAction w U) where
   E := E block P
   quotientDegree := quotientDegree block
@@ -53,7 +54,7 @@ noncomputable def binaryAffineExceptionalCompleteCharacterInterval
     (hdegreeEight : Nat.card block.Fibre=8)
     (shape : BinaryAffineExceptionalShape
       (Nat.card block.Fibre) (Nat.card block.Points))
-    (hsoluble : IsSolvable (P.complement (origin block))) :
+    (hsoluble : Group.IsSolvable (P.complement (origin block))) :
     CompleteCharacterIntervalData (preE7NonPairAction w U) :=
   (_root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.DegreeEightActual.binaryAffineExceptionalSocleGeneratorInterval block P hgen hClifford
     hTraceyPerm hdegreeEight shape hsoluble).toCompleteCharacterIntervalData hZmud
@@ -67,7 +68,7 @@ noncomputable def binaryAffineExceptionalCharacterIntervalSource
     (hdegreeEight : Nat.card block.Fibre=8)
     (shape : BinaryAffineExceptionalShape
       (Nat.card block.Fibre) (Nat.card block.Points))
-    (hsoluble : IsSolvable (P.complement (origin block))) :
+    (hsoluble : Group.IsSolvable (P.complement (origin block))) :
     PreE7RankTailSourceOrYonedaTopData w U := by
   let D := _root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.DegreeEightActual.binaryAffineExceptionalCompleteCharacterInterval block P hZmud hgen
     hClifford hTraceyPerm hdegreeEight shape hsoluble
@@ -82,7 +83,7 @@ noncomputable def binaryAffineExceptionalCharacterIntervalSource
             w = Nat.card block.Fibre * Nat.card block.Points := width_eq block
             _ = 8 * Nat.card block.Points := by rw [hr]
         have hq := degreeEight_quotientDegree_eq_seven_mul block hr
-        simpa only [hw, hq] using
+        simpa only [hw, hq] using!
           degreeEight_comparator_margin_of_width
             (Nat.card block.Points) hs
     | degreeSixteen hr hcounts => omega

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.TernaryHighImprimitiveDegrees
-import SymmetricSubgroupAsymptotics.FaithfulFiniteActionImage
-import SymmetricSubgroupAsymptotics.PermutationChiefWeight
-import Mathlib.Tactic.NormNum
+module
+
+public import SymmetricSubgroupAsymptotics.TernaryHighImprimitiveDegrees
+public import SymmetricSubgroupAsymptotics.FaithfulFiniteActionImage
+public import SymmetricSubgroupAsymptotics.PermutationChiefWeight
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-!
 # The one-third primitive ternary chief weight from published inputs
@@ -21,6 +25,7 @@ finite arithmetic in Lean, and derives the former project-level
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -46,19 +51,19 @@ private theorem chiefWeight_le_three_of_degreeNine_small_order
     actualChiefSeriesTernaryWeight c ≤ 3 := by
   have h := actualChiefSeriesTernaryWeight_le_order c
   rcases hcard with hcard | hcard | hcard | hcard | hcard | hcard | hcard
-  · exact h.trans (by simpa only [hcard] using
+  · exact h.trans (by simpa only [hcard] using!
       (show ((36 : ℕ).factorization 3) ≤ 3 by decide +kernel))
-  · exact h.trans (by simpa only [hcard] using
+  · exact h.trans (by simpa only [hcard] using!
       (show ((72 : ℕ).factorization 3) ≤ 3 by decide +kernel))
-  · exact h.trans (by simpa only [hcard] using
+  · exact h.trans (by simpa only [hcard] using!
       (show ((144 : ℕ).factorization 3) ≤ 3 by decide +kernel))
-  · exact h.trans (by simpa only [hcard] using
+  · exact h.trans (by simpa only [hcard] using!
       (show ((216 : ℕ).factorization 3) ≤ 3 by decide +kernel))
-  · exact h.trans (by simpa only [hcard] using
+  · exact h.trans (by simpa only [hcard] using!
       (show ((432 : ℕ).factorization 3) ≤ 3 by decide +kernel))
-  · exact h.trans (by simpa only [hcard] using
+  · exact h.trans (by simpa only [hcard] using!
       (show ((504 : ℕ).factorization 3) ≤ 3 by decide +kernel))
-  · exact h.trans (by simpa only [hcard] using
+  · exact h.trans (by simpa only [hcard] using!
       (show ((1512 : ℕ).factorization 3) ≤ 3 by decide +kernel))
 
 /-- Every published primitive degree-nine row has a chosen chief series of
@@ -108,12 +113,12 @@ theorem primitiveTernaryChiefWeightBound_of_published
   intro G X _ _ _ _ _ _ _
   let r := Nat.card X
   by_cases hr9 : r = 9
-  · simpa only [r, hr9] using
-      (primitiveDegreeNine_chiefWeight_le_three h9 G X (by simpa only [r] using hr9))
+  · simpa only [r, hr9] using!
+      (primitiveDegreeNine_chiefWeight_le_three h9 G X (by simpa only [r] using! hr9))
   by_cases hr4 : 4 ≤ r
   · let c := actualChiefSeries G
     have hw : 10 * actualChiefSeriesTernaryWeight c ≤ 3 * r :=
-      hWeight G X (by simpa only [r] using hr4) (by simpa only [r] using hr9) c
+      hWeight G X (by simpa only [r] using! hr4) (by simpa only [r] using! hr9) c
     refine ⟨c, (Nat.le_div_iff_mul_le (by omega : 0 < 3)).mpr ?_⟩
     omega
   · let e : X ≃ Fin r := Finite.equivFin X
@@ -124,7 +129,7 @@ theorem primitiveTernaryChiefWeightBound_of_published
     have hcP : actualChiefSeriesTernaryWeight cP ≤ r / 3 := by
       by_cases hr2 : r ≤ 2
       · have hz := permutationChiefWeight_eq_zero_of_card_le_two P cP (by
-          simpa only [Nat.card_fin] using hr2)
+          simpa only [Nat.card_fin] using! hr2)
         omega
       · have ho := permutationChiefWeight_le_one_of_card_le_five P cP (by
           simp only [Nat.card_fin]

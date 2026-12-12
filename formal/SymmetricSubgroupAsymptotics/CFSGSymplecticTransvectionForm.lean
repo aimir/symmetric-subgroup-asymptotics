@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! The standard alternating pairing on the SAME paired natural
 coordinates used by the literal elementary C model. These identities

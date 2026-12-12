@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalizerWord
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylLatticeLinear
-import SymmetricSubgroupAsymptotics.CFSGIntegerConeAutomorphism
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalizerWord
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylLatticeLinear
+public import SymmetricSubgroupAsymptotics.CFSGIntegerConeAutomorphism
+
+@[expose] public section
 
 /-! An actual normalizing Weyl word induces an actual permutation of
 the coordinate simples preserving the original Cartan matrix. Identity

@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveFlexibleProfil
 import SymmetricSubgroupAsymptotics.FiniteNormalRegistrySocleOfQuotientBounds
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Rows228229ActualQuartetCoordinates
 open Non2UnipotentPrefixFiniteMenu

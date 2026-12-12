@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.MarkedC4Filtration
-import Mathlib.GroupTheory.Nilpotent
-import Mathlib.Order.Atoms.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4Filtration
+public import Mathlib.GroupTheory.Nilpotent
+public import Mathlib.Order.Atoms.Finite
+
+@[expose] public section
 
 /-!
 # Generator numbers and normal generator numbers
@@ -328,8 +332,8 @@ theorem genRank_le_col_zero {B : Type u} [CommGroup B] [Finite B] (h2 : IsPGroup
         intro q hq
         apply Subgroup.subset_closure
         refine ⟨Quotient.out q, ?_, QuotientGroup.out_eq' q⟩
-        simp only [T, Finset.coe_image]
-        exact ⟨q, hq, rfl⟩
+        change Quotient.out q ∈ S.image Quotient.out
+        exact Finset.mem_image.mpr ⟨q, hq, rfl⟩
       have := congrArg (Subgroup.comap (QuotientGroup.mk' (sqs B))) hmap
       rwa [Subgroup.comap_map_eq, QuotientGroup.ker_mk', Subgroup.comap_top] at this
   calc genRank B ≤ T.card := genRank_le hT
@@ -352,8 +356,8 @@ theorem genRank_le_col_abelianization (h2 : IsPGroup 2 G) :
         intro q hq
         apply Subgroup.subset_closure
         refine ⟨Quotient.out q, ?_, QuotientGroup.out_eq' q⟩
-        simp only [T, Finset.coe_image]
-        exact ⟨q, hq, rfl⟩
+        change Quotient.out q ∈ S.image Quotient.out
+        exact Finset.mem_image.mpr ⟨q, hq, rfl⟩
       have := congrArg (Subgroup.comap (Abelianization.of (G := G))) hmap
       rwa [Subgroup.comap_map_eq, Abelianization.ker_of, Subgroup.comap_top] at this
   calc genRank G ≤ T.card := genRank_le hT

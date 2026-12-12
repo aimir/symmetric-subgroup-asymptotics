@@ -7,6 +7,7 @@ Literal sum/difference codes bind every original generator to the shared
 actual image. No full-image equality or splitting is assumed. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

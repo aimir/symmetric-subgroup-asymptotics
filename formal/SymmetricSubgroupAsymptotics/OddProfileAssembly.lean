@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.OddProfileActions
+module
+
+public import SymmetricSubgroupAsymptotics.OddProfileActions
+
+@[expose] public section
 
 /-! Exact disjoint assembly of the two original odd critical orbit profiles. -/
 

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.RepresentationBinaryCommonCharacter
-import SymmetricSubgroupAsymptotics.BinaryDisplacementCentralCut
+module
+
+public import SymmetricSubgroupAsymptotics.RepresentationBinaryCommonCharacter
+public import SymmetricSubgroupAsymptotics.BinaryDisplacementCentralCut
+
+@[expose] public section
 
 /-! The actual rank-two residual has either a strict one-dimensional
 central cut or a common original character with kernel of index two.
@@ -8,6 +12,7 @@ The character branch retains the original displacement endomorphism;
 it does not identify any original extension with a split carrier.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.RepresentationBinaryCommonCharacter

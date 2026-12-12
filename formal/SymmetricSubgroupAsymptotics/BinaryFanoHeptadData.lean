@@ -14,6 +14,7 @@ The construction is motivated by Godsil, Finite Geometry, section4.4;
 no theorem from that source is a hypothesis of this module. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

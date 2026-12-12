@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.IrreducibleAbelianSemidirectOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.CoprimeNilpotentProductGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.IrreducibleAbelianSemidirectOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.CoprimeNilpotentProductGenerators
+
+@[expose] public section
 
 /-! A subgroup of an actual split group that contains the entire left
 factor is precisely the split preimage of its actual right image. This
 identification is proved; splitting is not assumed for an arbitrary
 extension. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.SemidirectSubgroupContainingLeft

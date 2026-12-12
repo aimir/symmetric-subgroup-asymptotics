@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalMatrixCoordinates
-import SymmetricSubgroupAsymptotics.CFSGGTwoIntegralRealization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalMatrixCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGGTwoIntegralRealization
+
+@[expose] public section
 
 /-! Constant matrix coefficients for the exceptional G2 quotient route.
 The column map is integral and sourceOperator is the actual quadratic

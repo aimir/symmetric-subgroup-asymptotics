@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.ExceptionalGaussianBound
-import SymmetricSubgroupAsymptotics.ElementaryParity
+module
+
+public import SymmetricSubgroupAsymptotics.ExceptionalGaussianBound
+public import SymmetricSubgroupAsymptotics.ElementaryParity
+
+@[expose] public section
 
 /-! A parity-uniform quadratic lower bound for the explicit binary Gaussian
 sum. The quarter in the exponent retains the entire odd-rank loss. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

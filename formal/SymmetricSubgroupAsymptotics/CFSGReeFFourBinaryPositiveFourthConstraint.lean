@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveThirdConstraint
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryFourthGlobalColumn
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveThirdConstraint
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryFourthGlobalColumn
+
+@[expose] public section
 
 /-! The remaining outer entry forces bit3 zero, then the checked relation
 bit3=bit4 forces bit4 zero. All five zeros refer to the SAME actual
 covered positive code. There is no common-centre or Out assertion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveFourthConstraint
@@ -37,7 +42,7 @@ theorem first_five_bits_zero_of_commute (u : originalModelFixed 0)
     outerMatrix*chartMatrix (bitValues b)) 0 2=0 at he
   rw [fourth_constraint_commutator_entry] at he
   have hv3 : bitValues b 3=0 := by
-    simpa [bitValues,hs.1,hs.2.1,hs.2.2] using he
+    simpa [bitValues,hs.1,hs.2.1,hs.2.2] using! he
   have h3 : b 3=false := bool_scalar_zero (b 3) hv3
   exact ⟨hs.1,hs.2.1,hs.2.2,h3,h34.symm.trans h3⟩
 

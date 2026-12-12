@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryNormalParentSteps
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryNormalParentSteps
+
+@[expose] public section
 
 /-! Sparse child slots retain complete central-row coverage without
 duplicating a proof branch for every noncentral quotient element. -/

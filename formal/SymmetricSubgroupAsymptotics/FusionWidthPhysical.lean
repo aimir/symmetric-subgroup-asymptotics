@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.FusionPhysicalUnion
-import SymmetricSubgroupAsymptotics.FusionPhysicalCharts
-import SymmetricSubgroupAsymptotics.FusionWidthContinuation
+module
+
+public import SymmetricSubgroupAsymptotics.FusionPhysicalUnion
+public import SymmetricSubgroupAsymptotics.FusionPhysicalCharts
+public import SymmetricSubgroupAsymptotics.FusionWidthContinuation
+
+@[expose] public section
 
 /-! Original-weight physical continuation for mixed odd/even widths.
 Local bounds concern actual surviving epimorphisms on the complete source.
@@ -30,6 +34,11 @@ theorem fusionWidthPhysical_bound {w : ℕ}
   have hq : 0≤q := by dsimp [q]; exact div_nonneg (by positivity) (exactBenchmark_pos _).le
   have hphysical := div_le_div_of_nonneg_right
     (fusionPhysical_original_weight U P hP) (exactBenchmark_pos (b+w)).le
+  have hfin : Fintype.ofFinite (Subgroup (Equiv.Perm (Fin b))) =
+      (inferInstance : Fintype (Subgroup (Equiv.Perm (Fin b)))) := Subsingleton.elim _ _
+  have haxes : Fintype.ofFinite (Subgroup U) =
+      (inferInstance : Fintype (Subgroup U)) := Subsingleton.elim _ _
+  rw [hfin, haxes] at hphysical
   have hnorm :
       (Nat.card (FusionOrbitFamily U (FusionAcceptedOrbitPredicate U P)):ℝ)/
         exactBenchmark (b+w) ≤ q * ∑ N : {N : Subgroup U // N.Normal},
@@ -86,10 +95,11 @@ theorem fusionWidthCanonicalFamily_of_chart {w n : ℕ}
   have hm := fusionDeletedModel_mem_family U (relabelSubgroup e.symm H)
     hblock hprojection P hP
   have hr := fusionRelabelledFamily_of_chart
-    (FusionOrbitModel U (FusionAcceptedOrbitPredicate U P))
+    (· ∈ FusionOrbitModel U (FusionAcceptedOrbitPredicate U P))
     e (fusionWidthPointEquiv w n hn) (relabelSubgroup e.symm H) hm
-  simpa only [relabelSubgroup_trans, Equiv.symm_trans_self,
-    relabelSubgroup_refl] using hr
+  simp only [relabelSubgroup_trans, Equiv.symm_trans_self,
+    relabelSubgroup_refl] at hr
+  exact hr
 
 theorem fusionWidthCanonicalFamily_card {w n : ℕ}
     (U : Subgroup (Equiv.Perm (Fin w))) (hn : w≤n)

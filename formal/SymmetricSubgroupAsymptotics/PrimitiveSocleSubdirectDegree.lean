@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.SemisimpleSubdirectChart
-import SymmetricSubgroupAsymptotics.SimpleProductAutomorphismCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.SemisimpleSubdirectChart
+public import SymmetricSubgroupAsymptotics.SimpleProductAutomorphismCoordinates
+
+@[expose] public section
 
 /-! The degree form of a core-free full subdirect subgroup of a homogeneous
 nonabelian simple power. Diagonal correlations are retained by Scott's
 proved chart; no primitive-group classification is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleONanScottHelpers
@@ -47,7 +52,7 @@ theorem subdirect_index_form
       simp only [Pi.mulSingle_eq_of_ne (hn i),map_one]
       rfl
     have he := congrFun (e.symm.injective (hz.trans e.symm.map_one.symm)) j
-    exact ht (by simpa only [Pi.mulSingle_eq_same,Pi.one_apply] using he)
+    exact ht (by simpa only [Pi.mulSingle_eq_same,Pi.one_apply] using! he)
   have hpartner (i : Fin k) : ∃ i' : Fin k, i'≠i ∧ r i'=r i := by
     by_contra hn
     push Not at hn
@@ -81,7 +86,7 @@ theorem subdirect_index_form
     rfl
   have hcount : 2*l≤k := by
     have hc := Fintype.card_le_of_injective F hF
-    simpa only [Fintype.card_prod,Fintype.card_fin,Fintype.card_bool,mul_comm] using hc
+    simpa only [Fintype.card_prod,Fintype.card_fin,Fintype.card_bool,mul_comm] using! hc
   have hcard : Nat.card K=Nat.card T ^ l := by
     rw [Nat.card_congr e.toEquiv,Nat.card_fun,Nat.card_fin]
   have hambient : Nat.card (Fin k → T)=Nat.card T ^ k := by

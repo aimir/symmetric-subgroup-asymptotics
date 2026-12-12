@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.TerminalIncidencePullback
+module
+
+public import SymmetricSubgroupAsymptotics.TerminalIncidencePullback
+
+@[expose] public section
 
 /-!
 # Original image fibres and literal terminal pullbacks
@@ -9,6 +13,7 @@ extension is replaced by another group having only the same order.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

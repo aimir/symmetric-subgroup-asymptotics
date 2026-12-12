@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryQuadraticRefinementTransvections
-import Mathlib.Algebra.CharP.Two
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryQuadraticRefinementTransvections
+public import Mathlib.Algebra.CharP.Two
+
+@[expose] public section
 
 /-! A binary symplectic linear action lifts to the additive point-radical
 coordinates by the genuine quadratic correction Q0(v)+Q0(gv). Its dual
 central-value-one slice acts on quadratic refinements. This constructs
 the action; it does not assume a split action on the central coordinate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -24,7 +29,7 @@ private theorem q0_add (v w : Vector (K := K) (I := I)) :
   simp only [q0, polar, Prod.fst_add, Prod.snd_add, add_dotProduct, dotProduct_add]
   ring
 
-private def liftFun (ρ : G →* Vector (K := K) (I := I) ≃ₗ[K] Vector (K := K) (I := I))
+def liftFun (ρ : G →* Vector (K := K) (I := I) ≃ₗ[K] Vector (K := K) (I := I))
     (g : G) (a : Coordinates (K := K) (I := I)) : Coordinates (K := K) (I := I) :=
   (ρ g a.1,a.2+q0 a.1+q0 (ρ g a.1))
 
@@ -60,11 +65,11 @@ private theorem nonzero_eq_one [Finite K] (hK : Nat.card K = 2) (c : K) (hc : c 
     c = 1 := by
   letI : Fintype K := Fintype.ofFinite K
   have hs : c^2=c := by
-    simpa only [← Nat.card_eq_fintype_card, hK] using FiniteField.pow_card c
+    simpa only [← Nat.card_eq_fintype_card, hK] using! FiniteField.pow_card c
   have hp : c*(c-1)=0 := by linear_combination hs
   exact sub_eq_zero.mp ((mul_eq_zero.mp hp).resolve_left hc)
 
-private def liftLinearMap [Finite K] (hK : Nat.card K = 2)
+def liftLinearMap [Finite K] (hK : Nat.card K = 2)
     (ρ : G →* Vector (K := K) (I := I) ≃ₗ[K] Vector (K := K) (I := I))
     (hB : ∀ g v w, polar (ρ g v) (ρ g w) = polar v w) (g : G) :
     Coordinates (K := K) (I := I) →ₗ[K] Coordinates (K := K) (I := I) where

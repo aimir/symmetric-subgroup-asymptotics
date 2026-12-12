@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryPairFrameMenuMass
-import SymmetricSubgroupAsymptotics.TransitiveBinaryActionCount
-import SymmetricSubgroupAsymptotics.BinaryMenuExponentUniform
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairFrameMenuMass
+public import SymmetricSubgroupAsymptotics.TransitiveBinaryActionCount
+public import SymmetricSubgroupAsymptotics.BinaryMenuExponentUniform
+
+@[expose] public section
 
 /-! Complete original binary menu mass at a fixed power degree. Each
 actual action contributes every distinct realized pair system, one fixed
@@ -10,6 +14,7 @@ separated by literal permutation conjugacy; no numerical menu bound is a
 premise. This module does not assert local cut acceptance or a physical
 cover of all subgroup owners. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Pointwise
 namespace SymmetricSubgroupAsymptotics

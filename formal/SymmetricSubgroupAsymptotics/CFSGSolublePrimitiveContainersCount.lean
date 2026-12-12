@@ -6,6 +6,7 @@ import Mathlib.Data.Nat.Log
 in a fixed affine translation group. This counts subgroups of its actual
 automorphism group, without classifying those subgroups or using matrices. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGSolublePrimitiveContainers
@@ -29,7 +30,7 @@ theorem automorphism_card_le_two_pow_logSize_sq (T : Type*) [Group T] [Finite T]
     _ = _ := by rw [pow_mul]
 
 def SolubleComplement (T : Type*) [Group T] :=
-  {H : Subgroup (MulAut T) // IsSolvable H}
+  {H : Subgroup (MulAut T) // Group.IsSolvable H}
 
 instance finiteSolubleComplement (T : Type*) [Group T] [Finite T] :
     Finite (SolubleComplement T) := by

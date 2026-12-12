@@ -6,6 +6,9 @@ Only compatible widths contribute. Their chart count is n!, and the
 single top count is charged to the sum of strictly smaller degrees.
 No asymptotic, CFSG or transitive-count input is used here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -25,17 +28,17 @@ abbrev Cell (n : ℕ) (r t : Width n) :=
 theorem chart_card_eq_factorial (n r t : ℕ) (hprod : r*t=n) :
     Nat.card (Fin n ≃ Fin r × Fin t) = n.factorial := by
   let e : Fin n ≃ Fin r × Fin t := Fintype.equivOfCardEq (by
-    simpa only [Fintype.card_fin,Fintype.card_prod] using hprod.symm)
+    simpa only [Fintype.card_fin,Fintype.card_prod] using! hprod.symm)
   rw [Nat.card_eq_fintype_card,Fintype.card_equiv e,Fintype.card_fin]
 
 theorem chart_card_eq_zero (n r t : ℕ) (hprod : r*t ≠ n) :
     Nat.card (Fin n ≃ Fin r × Fin t) = 0 := by
   apply Nat.card_eq_zero.mpr
   refine Or.inl ⟨fun e => ?_⟩
-  exact hprod (by simpa only [Nat.card_fin,Nat.card_prod] using (Nat.card_congr e).symm)
+  exact hprod (by simpa only [Nat.card_fin,Nat.card_prod] using! (Nat.card_congr e).symm)
 
 theorem width_card_le (n : ℕ) : Nat.card (Width n) ≤ n+1 := by
-  simpa only [Nat.card_fin] using
+  simpa only [Nat.card_fin] using!
     (Finite.card_subtype_le (fun r : Fin (n+1) => 2 ≤ r.val))
 
 private theorem cell_card_le (n P B : ℕ)

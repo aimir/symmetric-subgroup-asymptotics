@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTriangleRadical
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTriangleRadical
+
+@[expose] public section
 
 /-! The actual triangle radical has dimension equal to the sum of
 the three pair-intersection dimensions minus the triple intersection.

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoWeylMonomial
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoWeylMonomial
+
+@[expose] public section
 
 /-! Exact longest Weyl word in the natural G2 representation. Products
 are evaluated through the already checked signed monomial coordinates,
 never by expanding a long dense root-word matrix multiplication. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoLongestWeylMonomial

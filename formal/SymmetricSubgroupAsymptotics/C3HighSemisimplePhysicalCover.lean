@@ -8,6 +8,7 @@ The outer regular C3 stays in the untouched complement. The cover uses the
 finite set of literal actions, each carrying a proved actual-kernel rounding
 datum; no finite classification or canonical action recognition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -88,8 +89,8 @@ theorem c3PhysicalHighSemisimpleOwner_finiteFusionCover
   let C : C3HighNestedCarrier.Data H := ⟨o,N,hN,hHigh⟩
   obtain ⟨d,hd⟩ : ∃ d : Fin 2,c3SemisimpleHighWidth d=Nat.card o.orbit := by
     rcases hOwner.2.1 with h10|h12
-    · exact ⟨0,by simpa only [c3SemisimpleHighWidth,if_pos rfl] using h10.symm⟩
-    · exact ⟨1,by simpa only [c3SemisimpleHighWidth,if_neg (by decide : (1 : Fin 2)≠0)] using h12.symm⟩
+    · exact ⟨0,by simpa only [c3SemisimpleHighWidth,if_pos rfl] using! h10.symm⟩
+    · exact ⟨1,by simpa only [c3SemisimpleHighWidth,if_neg (by decide : (1 : Fin 2)≠0)] using! h12.symm⟩
   let lab : o.orbit≃Fin (c3SemisimpleHighWidth d) := Finite.equivFinOfCardEq hd.symm
   let U := relabelSubgroup lab A
   let a : A≃*U := lab.permCongrHom.subgroupMap A

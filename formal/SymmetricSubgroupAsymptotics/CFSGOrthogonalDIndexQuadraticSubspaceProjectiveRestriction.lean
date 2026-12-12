@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspaceCardinality
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspaceLineIncidence
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspaceCardinality
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspaceLineIncidence
+
+@[expose] public section
 
 /-! The literal Q-singular point/plane map restricts to an actual
 projective line-incidence equivalence on every Q-singular subspace. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped LinearAlgebra.Projectivization
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspacePoints

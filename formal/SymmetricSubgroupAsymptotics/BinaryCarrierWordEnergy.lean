@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierWordHistory
-import SymmetricSubgroupAsymptotics.BinaryCarrierHistorySum
-import SymmetricSubgroupAsymptotics.BinaryCarrierWordOrderBound
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWordHistory
+public import SymmetricSubgroupAsymptotics.BinaryCarrierHistorySum
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWordOrderBound
+
+@[expose] public section
 
 /-! Install the numerical reserve on the actual complete carrier-word sum.
 The certificates bind each literal history's group-derived rows. All original
 normal multiplicities survive as the product of the actual axis-weight sums.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.PermutationSubrepresentationHead
 the natural function module on the actual top's original point set. Both
 the original normal generator rank and its whole-ambient radical persist. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 variable {X : Type} {w : ℕ} {U : Subgroup (Equiv.Perm X)}

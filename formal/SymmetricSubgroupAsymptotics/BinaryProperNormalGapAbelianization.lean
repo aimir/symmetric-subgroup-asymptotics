@@ -9,6 +9,9 @@ proof is the literal preimage of the square-kernel in that abelianization;
 no elementary-abelianization assumption or quotient rank replacement is
 made in constructing it. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -35,7 +38,7 @@ theorem binary_abelian_subgroup_card_eq_pow_normalGen
       simp [commutatorElement_def,mul_assoc]
   have hc := primeRelativeRadical_card_factorization 2 T
   rw [← pGroup_normalGen_eq_primeRelativeHead 2 hA,hR] at hc
-  simpa only [Subgroup.card_bot,mul_one] using hc
+  simpa only [Subgroup.card_bot,mul_one] using! hc
 
 /-- The square-kernel of the full abelianization has at least the
 original ordinary generator rank, measured by its ambient normal rank. -/

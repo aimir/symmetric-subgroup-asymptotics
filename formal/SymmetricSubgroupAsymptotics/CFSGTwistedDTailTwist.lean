@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeTailEmbedding
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalFieldTwist
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalQuadraticTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeTailEmbedding
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalFieldTwist
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalQuadraticTwist
+
+@[expose] public section
 
 /-! The exact last-fork diagram--field twist commutes with omission of
 the first hyperbolic pair. Fixedness descends to the literal tail unit. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDTailTwist
@@ -71,7 +76,7 @@ theorem fixed_tail_of_fixed_extension (n : ℕ) (σ : K ≃+* K) (a : (Mat K (n 
     exact tailMatrixHom_tail_tail K (n + 2) _ i j
   have h := congrArg (fun M : Mat K (n + 3) =>
     M.submatrix (tailIndex (n + 2)) (tailIndex (n + 2))) hm
-  dsimp only at h
+  dsimp -failIfUnchanged only at h
   rw [← matrixTwist_tail, he] at h
   apply Units.ext
   exact h

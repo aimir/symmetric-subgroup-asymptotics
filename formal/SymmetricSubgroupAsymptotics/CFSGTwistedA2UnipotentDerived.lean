@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentLangParameters
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2PrimitiveWeights
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2OriginalUnipotent
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentLangParameters
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2PrimitiveWeights
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2OriginalUnipotent
+
+@[expose] public section
 
 /-! Actual original rank-two unipotents lie in the original fixed group's
 DERIVED subgroup. An explicit torus commutator inverse on the norm fibres

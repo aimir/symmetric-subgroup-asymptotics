@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationForkTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationForkTorus
+
+@[expose] public section
 
 /-! Literal four-root torus words at the two orthogonal terminal nodes.
 These identities concern the natural elementary group, and do not assert
 rank-one relations on the original Serre source. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDForkNodeTori

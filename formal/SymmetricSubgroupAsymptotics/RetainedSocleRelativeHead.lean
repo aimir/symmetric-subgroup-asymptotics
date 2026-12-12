@@ -7,6 +7,7 @@ quotient is formed after the original relative radical, and the case split
 uses the kernel of the explicit composite map from the original group. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

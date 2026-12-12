@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7Sns2ExhaustionClosure
-import SymmetricSubgroupAsymptotics.Non2PreE7Sns2ResidualJointTop
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7Sns2ExhaustionClosure
+public import SymmetricSubgroupAsymptotics.Non2PreE7Sns2ResidualJointTop
+
+@[expose] public section
 
 /-!
 # T1 from the exact earlier-owner or joint-capacity dichotomy
@@ -17,6 +21,7 @@ empty; the latter is passed unchanged to the proved weighted-incidence row.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -66,7 +71,7 @@ theorem preE7NumericalSns2_terminalAccepted_isEmpty_of_actionOwner
       preE7NoPairNoC3EarlierNumericalSns2FamilyAction (w + b) k G := by
     have h := preE7EarlierFamilyPredicate_of_fullDisplayedAction
       preE7NoPairNoC3EarlierNumericalSns2FamilyAction U hk H hfull
-    simpa only [Equiv.symm_apply_apply, G] using h
+    simpa only [Equiv.symm_apply_apply, G] using! h
   have hfirst : FirstOwned
       (ownerOrResidualEligible
         (preE7NoPairNoC3EarlierFamilyPredicate

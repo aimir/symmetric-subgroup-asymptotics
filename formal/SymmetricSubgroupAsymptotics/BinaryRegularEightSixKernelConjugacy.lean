@@ -8,6 +8,8 @@ permutations, their action on three generators, and six-vector bases are
 checked; no normalizer or group-action enumeration is used. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryRegularEightSixKernelConjugacy

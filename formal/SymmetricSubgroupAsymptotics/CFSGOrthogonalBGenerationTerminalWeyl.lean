@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationElements
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationElements
+
+@[expose] public section
 
 /-! The actual terminal B Weyl word. Its three-dimensional block
 interchanges the paired coordinates with minus signs and negates the
 middle coordinate, rather than using a type-C coordinate rotation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationTerminalWeyl

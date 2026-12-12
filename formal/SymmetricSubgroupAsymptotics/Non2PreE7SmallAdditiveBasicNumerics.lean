@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveInstances
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveInstances
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelNumerics
+
+@[expose] public section
 
 /-!
 # Numerical completion of the basic DIH and SAPRIM rows
@@ -11,6 +15,7 @@ places them inside the common subquadratic menu-mass envelope.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -98,7 +103,7 @@ private theorem main_total_eq_zero (hKP : KovacsPraegerAbelianizationBound)
   change (S.axis hKP N).mainCoefficient = 0
   exact S.axis_mainCoefficient hKP N
 
-private theorem tail_total_le (hKP : KovacsPraegerAbelianizationBound)
+theorem tail_total_le (hKP : KovacsPraegerAbelianizationBound)
     (b : ℕ) :
     fusionAxisEnvelopeTotal (preE7NonPairAction w i)
       (((S.toData hKP).certificate .dih).tailCoefficient b) ≤
@@ -189,7 +194,7 @@ private theorem main_total_eq_zero (hKP : KovacsPraegerAbelianizationBound)
   change (S.axis hKP N).mainCoefficient = 0
   exact S.axis_mainCoefficient hKP N
 
-private theorem tail_total_le (hKP : KovacsPraegerAbelianizationBound)
+theorem tail_total_le (hKP : KovacsPraegerAbelianizationBound)
     (b : ℕ) :
     fusionAxisEnvelopeTotal (preE7NonPairAction w i)
       (((S.toData hKP).certificate .saprim).tailCoefficient b) ≤

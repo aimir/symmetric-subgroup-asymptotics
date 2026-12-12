@@ -7,6 +7,7 @@ Product-action indices are at least5; diagonal degrees are at least60.
 No global simple-index-square packet, outer estimate or faithful action
 bound is needed beyond the exact raw NonaffineData fields. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleBelowTwentyFiveSingleFactorWithoutIndexInput
 open PrimitiveSocleRawStructure

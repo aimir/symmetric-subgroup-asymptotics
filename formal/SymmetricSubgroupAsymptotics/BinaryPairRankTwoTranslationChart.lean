@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryAdditiveTwoOrbitChart
-import SymmetricSubgroupAsymptotics.BinaryPairTranslationTwistCenter
-import SymmetricSubgroupAsymptotics.PermutationBinaryTwoOrbitKernel
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryAdditiveTwoOrbitChart
+public import SymmetricSubgroupAsymptotics.BinaryPairTranslationTwistCenter
+public import SymmetricSubgroupAsymptotics.PermutationBinaryTwoOrbitKernel
+
+@[expose] public section
 
 /-! Instantiation of the additive twist chart on the original residual.
 
@@ -11,6 +15,7 @@ to exclude central orbit swaps. No chart equation, original normal
 containment, or character criterion is an input.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

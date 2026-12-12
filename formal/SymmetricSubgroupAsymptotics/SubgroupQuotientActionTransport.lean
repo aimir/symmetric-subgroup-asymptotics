@@ -1,11 +1,16 @@
-import Mathlib.Algebra.Group.Subgroup.Map
-import Mathlib.Algebra.Group.Action.End
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Map
+public import Mathlib.Algebra.Group.Action.End
+
+@[expose] public section
 
 /-! Subgroup alignment transports along an actual intertwining quotient
 map. All map composition is proved over abstract groups, so concrete
 field/model aliases do not have to normalize inside subgroup rewrites.
 Neither surjectivity nor any automorphism lifting is asserted here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SubgroupQuotientActionTransport

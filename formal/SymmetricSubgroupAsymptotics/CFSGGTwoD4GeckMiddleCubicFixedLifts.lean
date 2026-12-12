@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleCubicCurveWords
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleCentralExtensionData
-import SymmetricSubgroupAsymptotics.ExactHomSubgroupCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleCubicCurveWords
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleCentralExtensionData
+public import SymmetricSubgroupAsymptotics.ExactHomSubgroupCardinality
+
+@[expose] public section
 
 /-! Actual fixed-word lifting of all four middle coordinates for fields
 with at least four elements, including characteristic three. Cubic curve
 words and their additive first-coordinate homomorphism provide the lifts.
 The exact q^5 order follows from the proved actual highest-root kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

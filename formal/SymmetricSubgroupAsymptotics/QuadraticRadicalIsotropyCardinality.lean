@@ -1,14 +1,19 @@
-import Mathlib.LinearAlgebra.QuadraticForm.Radical
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
-import Mathlib.LinearAlgebra.Dimension.Finite
-import Mathlib.FieldTheory.Finiteness
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.LinearAlgebra.QuadraticForm.Radical
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.LinearAlgebra.Dimension.Finite
+public import Mathlib.FieldTheory.Finiteness
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! A totally singular subspace has at most half the ambient dimension
 when the quadratic radical is zero.  The polar form itself may have a
 nonzero radical, so this applies to odd-dimensional quadratic spaces in
 characteristic two without pretending the polar pairing is nondegenerate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.QuadraticRadicalIsotropyCardinality

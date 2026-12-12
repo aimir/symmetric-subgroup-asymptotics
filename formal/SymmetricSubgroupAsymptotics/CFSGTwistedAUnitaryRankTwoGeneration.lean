@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryLowerOpposite
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2IsometricGeneration
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentScalarRigidity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryLowerOpposite
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2IsometricGeneration
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentScalarRigidity
+
+@[expose] public section
 
 /-! The already proved raw rank-two Gaussian generation is installed in
 the current literal signed-reversal upper/opposite join. This raw matrix

@@ -37,7 +37,7 @@ theorem normalGen_le_two {Q B : Type} [Group Q] [Finite Q] [Group B]
   letI : NeZero (Nat.card H : ZMod 2) := ⟨by rw [hH]; decide⟩
   have ha : a^3=1 := by
     apply Subtype.ext
-    simpa only [Subgroup.coe_pow,Subgroup.coe_one] using hg
+    simpa only [Subgroup.coe_pow,Subgroup.coe_one] using! hg
   have hgen : ∀ h : H, ∃ n : ℕ, h=a^n := by
     intro h
     have hm : (h : Q)∈Submonoid.powers g := mem_powers_iff_mem_zpowers.mpr h.property
@@ -47,6 +47,6 @@ theorem normalGen_le_two {Q B : Type} [Group Q] [Finite Q] [Group B]
     E.generatedBy_two_of_cubic_intersection pi H.subtype a hgen ha hke hkf hcard hfix
   have hn := normalGen_le_of_elementaryQuotientRepresentation_generated
     (minimalNormalSoclePart Q (fun M => True ∧ IsPGroup 2 M)) C 2 hgenerated
-  simpa only [true_and] using hn
+  simpa only [true_and] using! hn
 
 end SymmetricSubgroupAsymptotics.SelectedBinarySocleCubicIntersection

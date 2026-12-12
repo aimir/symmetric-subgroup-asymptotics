@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityMiddleFixedTensorSpan
-import SymmetricSubgroupAsymptotics.CFSGCubicTensorEnvelopeCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityMiddleFixedTensorSpan
+public import SymmetricSubgroupAsymptotics.CFSGCubicTensorEnvelopeCoordinates
+
+@[expose] public section
 
 /-! Exact dimension and order of the actual Frobenius-fixed tensor
 envelope. This is a statement about its already-proved scalar coordinates;
 the independent fixed-word lift and kernel theorems supply the eventual
 radical quotient identification. No fixed-point lifting is presumed here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

@@ -7,6 +7,9 @@ A nonidentity central element is fixed-point-free, and Cauchy's theorem
 supplies a central involution. These are action-level facts, independent
 of classification and of any Sylow-normalizer conclusion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -52,7 +55,7 @@ theorem exists_fixed_point_free_involution
     intro h
     rw [h, orderOf_one] at horder
     omega
-  exact ⟨z, hz, by simpa only [horder] using pow_orderOf_eq_one z,
+  exact ⟨z, hz, by simpa only [horder] using! pow_orderOf_eq_one z,
     central_ne_one_has_no_fixed_point hz hne⟩
 
 end SymmetricSubgroupAsymptotics.CFSGTransitiveTwoGroupCentralMatching

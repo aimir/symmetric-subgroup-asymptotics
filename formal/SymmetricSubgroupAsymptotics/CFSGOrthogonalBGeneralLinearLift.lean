@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexShears
-import SymmetricSubgroupAsymptotics.CFSGGeneralLinearDeterminantCosets
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexShears
+public import SymmetricSubgroupAsymptotics.CFSGGeneralLinearDeterminantCosets
+
+@[expose] public section
 
 /-! Literal GL block lifts in the original odd-orthogonal natural space.
 Their determinant-one parameter subgroup lies in the SAME elementary B
 group by the checked original adjacent-root SL generation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBGeneralLinearLift

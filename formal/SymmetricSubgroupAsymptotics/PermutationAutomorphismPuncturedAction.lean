@@ -1,12 +1,17 @@
-import Mathlib.Algebra.Group.Action.Basic
-import Mathlib.Data.Finite.Perm
-import Mathlib.Data.Fintype.Card
-import Mathlib.GroupTheory.Coset.Card
+module
+
+public import Mathlib.Algebra.Group.Action.Basic
+public import Mathlib.Data.Finite.Perm
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.GroupTheory.Coset.Card
+
+@[expose] public section
 
 /-! The actual faithful action of an automorphism complement on its
 original nonidentity translation elements. No linear coordinates are
 needed, and the point removed is the literal group identity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PermutationAutomorphismPuncturedAction
@@ -53,13 +58,13 @@ theorem punctured_card (V : Type) [Group V] [Finite V] :
     Nat.card (Punctured V)=Nat.card V-1 := by
   letI : Fintype V := Fintype.ofFinite V
   change Nat.card {v:V // v≠1}=Nat.card V-1
-  simpa only [Nat.card_eq_fintype_card,Fintype.card_subtype_eq] using
+  simpa only [Nat.card_eq_fintype_card,Fintype.card_subtype_eq] using!
     Fintype.card_subtype_compl (fun v:V=>v=1)
 
 theorem card_dvd_punctured_factorial {V H : Type} [Group V] [Finite V] [Group H]
     (φ : H→*MulAut V) (hφ : Function.Injective φ) :
     Nat.card H∣(Nat.card V-1).factorial := by
   have h := Subgroup.card_dvd_of_injective (puncturedHom φ) (puncturedHom_injective φ hφ)
-  simpa only [Nat.card_perm,punctured_card] using h
+  simpa only [Nat.card_perm,punctured_card] using! h
 
 end SymmetricSubgroupAsymptotics.PermutationAutomorphismPuncturedAction

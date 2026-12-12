@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.MinimalNormalCompositionCharts
 order costs discharged internally. The only global theorem input is CFSG;
 the displayed kernel chart is retained as genuine original structural data. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSimplePowerFullKernelBudget
 open PrimitiveSocleRawStructure
@@ -16,7 +17,7 @@ theorem simple_card_le_least_index_factorial
     (D : NonaffineData G X) (ell : ℕ) (hell : LeastProperIndex D.Simple ell) :
     Nat.card D.Simple≤ell.factorial := by
   obtain ⟨H,hH,he⟩ := hell.1
-  simpa only [he] using simple_card_le_index_factorial H hH
+  simpa only [he] using! simple_card_le_index_factorial H hH
 
 theorem exists_uniform_full_kernel_budget (hCFSG : CFSG.CFSGClassification) :
     ∃ A : ℕ, ∀ {G X : Type} [Group G] [Finite G] [Finite X] [MulAction G X]

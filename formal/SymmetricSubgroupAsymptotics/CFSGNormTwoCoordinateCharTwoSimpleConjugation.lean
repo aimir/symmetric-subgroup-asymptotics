@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSignedRootCollecting
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootPairCommute
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSignedRootCollecting
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootPairCommute
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! A simple positive parameter acts on an actual selected root parameter
 by the genuine two-factor A2 collecting law in characteristic two. The
 integral sign is removed by characteristic two, not by changing root words. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCharTwoSimpleConjugation
@@ -21,11 +26,11 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀ i,A i i=2)
 local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "s₀" => coordinateIndexEquiv A hd hs hp ho
 local notation "D" => realizationData A hs hp b₀ s₀
-private abbrev U (K : Type) [CommRing K] :=
+abbrev U (K : Type) [CommRing K] :=
   (Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K)ˣ
-private abbrev root (K : Type) [CommRing K] (k : Roots A) (t : K) : U A hd hs hp ho K :=
+abbrev root (K : Type) [CommRing K] (k : Roots A) (t : K) : U A hd hs hp ho K :=
   selectedRootElement A hd hs hp ho K k t
-private abbrev simple (K : Type) [CommRing K] (i : Fin r) (a : K) : U A hd hs hp ho K :=
+abbrev simple (K : Type) [CommRing K] (i : Fin r) (a : K) : U A hd hs hp ho K :=
   canonicalRoot D K false i a
 
 theorem simple_positive_conjugate (K : Type) [CommRing K] [CharP K 2]

@@ -7,6 +7,7 @@ twelve coordinate vectors. The polynomial/PID theorem then bounds every
 actual invariant subspace, including correlated subspaces. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped MonoidAlgebra BigOperators
 

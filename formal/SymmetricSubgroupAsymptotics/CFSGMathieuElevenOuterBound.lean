@@ -9,6 +9,7 @@ most eight, so the original outer quotient has cardinal at most one.
 The pinned presentation receives this result only through the checked
 actual equivalence and inherited simplicity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuElevenOuterBound
@@ -46,7 +47,7 @@ theorem sufficient_outer_budget [Finite CFSG.Models.Presentations.M11.Model]
   have hlog : (1 : ℝ) ≤ Real.logb 2 (11 : ℝ) := by
     have h := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
       (by norm_num : (0 : ℝ) < 2) (by norm_num : (2 : ℝ) ≤ 11)
-    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using h
+    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using! h
   have hout : (Nat.card (Outer CFSG.Models.Presentations.M11.Model) : ℝ) ≤ 1 := by
     exact_mod_cast outer_card_le_one
   exact SufficientOuterOrderBudget.of_sharp (by decide) (by

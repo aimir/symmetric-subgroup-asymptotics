@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.ActualBlockWreathEmbedding
 and top containers. The original whole-source action is kept through its
 explicit equivariant product-point equivalence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGSolubleWreathContainers

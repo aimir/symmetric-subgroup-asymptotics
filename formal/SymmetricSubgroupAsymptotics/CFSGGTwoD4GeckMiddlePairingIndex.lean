@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleCentralExtensionData
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalProjection
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedCommutators
-import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleCentralExtensionData
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalProjection
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedCommutators
+public import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+
+@[expose] public section
 
 /-! The actual diagram-fixed middle radical injects into the SAME
 original G2 central quotient. Its nondegenerate four-coordinate pairing
 forces p*q^2 proper index in characteristic different from three. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -24,7 +29,7 @@ local instance (q : CFSG.PrimePower) : Fact q.prime.Prime := ⟨q.prime_isPrime�
 local instance [IsSimpleGroup (Projective CartanMatrix.G₂ K)] : Finite (Projective CartanMatrix.G₂ K) :=
   Finite.of_surjective (generatedToOriginal K) (generatedToOriginal_surjective K)
 
-private def middleToGenerated : fixedMiddle K →* fixedRootGenerated K (RingEquiv.refl K) where
+def middleToGenerated : fixedMiddle K →* fixedRootGenerated K (RingEquiv.refl K) where
   toFun u := ⟨u.val,signedFixed_le_generated K (RingEquiv.refl K) false
     ⟨CFSGTrialityGeckMiddleFixedCommutators.middle_le_positive K u.property.1,u.property.2⟩⟩
   map_one' := rfl

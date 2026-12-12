@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.C1DegreeNineSourceRank
+module
+
+public import SymmetricSubgroupAsymptotics.C1DegreeNineSourceRank
+
+@[expose] public section
 
 /-!
 # Ternary rank after all small exceptional orbits are removed
@@ -15,6 +19,7 @@ are extracted into the elementary top, leaving precisely such a tail.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -51,7 +56,7 @@ theorem ternaryNoSmallOrbit_local_capacity
     exact transitiveTernaryHead_stability hChief hPrimitive h18 N
   by_cases h3 : w = 3
   · have hd : d ≤ 1 := by
-      simpa only [w, h3, ternaryStabilityBound_three] using hstable
+      simpa only [w, h3, ternaryStabilityBound_three] using! hstable
     have hd0 : d = 0 := by
       by_contra hd0
       have hd1 : d = 1 := by omega
@@ -59,7 +64,7 @@ theorem ternaryNoSmallOrbit_local_capacity
     simp [d, hd0]
   by_cases h4 : w = 4
   · have hd : d ≤ 1 := by
-      simpa only [w, h4, ternaryStabilityBound_four] using hstable
+      simpa only [w, h4, ternaryStabilityBound_four] using! hstable
     have hd0 : d = 0 := by
       by_contra hd0
       have hd1 : d = 1 := by omega
@@ -67,12 +72,12 @@ theorem ternaryNoSmallOrbit_local_capacity
     simp [d, hd0]
   by_cases h9 : w = 9
   · have hd : d ≤ 2 := by
-      simpa only [w, h9, ternaryStabilityBound_nine] using hstable
+      simpa only [w, h9, ternaryStabilityBound_nine] using! hstable
     omega
   · have hord : d ≤ 5 * w / 27 :=
       transitiveTernaryHead_stability_ordinary hChief hPrimitive h18 N h3 h4 h9
     have hmul : 27 * d ≤ 5 * w :=
-      by simpa only [Nat.mul_comm] using
+      by simpa only [Nat.mul_comm] using!
         (Nat.le_div_iff_mul_le (by decide : 0 < 27)).mp hord
     omega
 

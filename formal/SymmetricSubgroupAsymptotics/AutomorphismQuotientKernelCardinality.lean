@@ -6,6 +6,7 @@ by the displacements of a SAME generating tuple. Each displacement is
 an actual element of the original quotient kernel. Specializing to the
 proved Frattini generating tuple gives the genuine |Phi|^r bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.AutomorphismQuotientKernelCardinality
@@ -47,6 +48,6 @@ theorem card_le_frattini_pow_primeRank (p : ℕ) [Fact p.Prime]
   obtain ⟨g,hg⟩ := exists_primeFrattini_generating_tuple p hN
   have hh := card_le_kernel_pow_of_generating_tuple (primeAbelianizationGroupMap p N)
     g hg A htrivial
-  simpa only [primeAbelianizationGroupMap_ker p N hN,Fintype.card_fin] using hh
+  simpa only [primeAbelianizationGroupMap_ker p N hN,Fintype.card_fin] using! hh
 
 end SymmetricSubgroupAsymptotics.AutomorphismQuotientKernelCardinality

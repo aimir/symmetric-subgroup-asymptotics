@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGAlternatingStarGenerators
-import Mathlib.Tactic.NormNum
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingStarGenerators
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! Local geometry of actual 3-cycles. The proofs use three-point
 supports and actual permutation equations, rather than a group census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -48,7 +53,7 @@ theorem pair_normal_form (p q : Perm α) (hp : p.IsThreeCycle)
       (by rw [hp.card_support,hq.card_support])).symm
     rcases eq_or_eq_inv_of_support_eq p q hp hq he with h | h
     · subst q
-      have hfour : p^4=1 := by simpa only [pow_succ,pow_zero,mul_one,mul_assoc] using hpq
+      have hfour : p^4=1 := by simpa only [pow_succ,pow_zero,mul_one,mul_assoc] using! hpq
       have hd := orderOf_dvd_of_pow_eq_one hfour
       rw [hp.orderOf] at hd
       norm_num at hd
@@ -59,11 +64,11 @@ theorem pair_normal_form (p q : Perm α) (hp : p.IsThreeCycle)
     intro d hd
     by_contra hn
     exact h ⟨d,hd,hn⟩
-  have hpd : p d=d := by simpa only [notMem_support] using hdp
+  have hpd : p d=d := by simpa only [notMem_support] using! hdp
   have hqn := hq.nodup_iff_mem_support.mpr hdq
   have hqc : q (q (q d))=d := by
     have h := congrArg (fun r : Perm α => r d) (pow_orderOf_eq_one q)
-    simpa only [hq.orderOf,pow_succ,pow_zero,Perm.mul_apply,Perm.one_apply] using h
+    simpa only [hq.orderOf,pow_succ,pow_zero,Perm.mul_apply,Perm.one_apply] using! h
   have he := congrArg (fun r : Perm α => r d) hpq
   change p (q (p (q d)))=d at he
   have hab : p (q d)=q (q d) := by
@@ -80,7 +85,7 @@ theorem pair_normal_form (p q : Perm α) (hp : p.IsThreeCycle)
     grind
   · have h := hp.eq_swap_mul_swap_iff_mem_support.mpr ha
     change p=cycle (q d) (p (q d)) (p (p (q d))) at h
-    simpa only [hab] using h
+    simpa only [hab] using! h
   · have h := hq.eq_swap_mul_swap_iff_mem_support.mpr hdq
     change q=cycle d (q d) (q (q d)) at h
     exact h.trans (cycle_rotate d (q d) (q (q d)) (by grind) (by grind) (by grind))

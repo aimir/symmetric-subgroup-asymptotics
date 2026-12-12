@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootOrbitTransitive
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalRootFamily
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootOrbitTransitive
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalRootFamily
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateRestriction
+
+@[expose] public section
 
 /-! All original lattice-labelled root groups, transported through the
 SAME originalProjection, are conjugate in the ORIGINAL simple projective

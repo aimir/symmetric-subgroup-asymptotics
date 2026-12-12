@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryMixtureCyclicFour
-import SymmetricSubgroupAsymptotics.BinaryCarrierWordProductEnergy
-import Mathlib.Algebra.Group.Equiv.TypeTags
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryMixtureCyclicFour
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWordProductEnergy
+public import Mathlib.Algebra.Group.Equiv.TypeTags
+
+@[expose] public section
 
 /-! A cyclic-four product is bounded by the binary terminal reserve at
 abelian rank a+2c. The central-comparison inequality retains the exact
@@ -10,6 +14,7 @@ This upper bound alone gives no cyclic-four-only deficit when T=0; the
 separate Hall comparison remains a distinct input for that regime.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierCyclicFourProductEnergy
@@ -38,7 +43,7 @@ def binaryBlocksEquiv (a c : ℕ) :
       (H := (Fin c → ZMod 2) × (Fin a → ZMod 2))).symm
   (e₁.trans e₂).trans (binaryBlocksChart a c).toAddEquiv.toMultiplicative
 
-private def gatherThreeBlocks {A B C H T : Type*}
+def gatherThreeBlocks {A B C H T : Type*}
     [Group A] [Group B] [Group C] [Group H] [Group T] :
     (A × (B × ((C × H) × T))) ≃* (((A × (B × C)) × H) × T) where
   toFun x := (((x.1,(x.2.1,x.2.2.1.1)),x.2.2.1.2),x.2.2.2)

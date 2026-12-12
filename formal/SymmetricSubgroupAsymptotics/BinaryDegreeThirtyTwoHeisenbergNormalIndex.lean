@@ -12,6 +12,8 @@ set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 2000000
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped commutatorElement
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -81,7 +83,7 @@ theorem heisenberg_phi_zero_normal_abelianization_card
     (hN : 9 ≤ MarkedC4.normalGen N) : Nat.card (Abelianization U) = 1024 := by
   have hi := (F.heisenberg_phi_zero_normal_contains_kernel_and_index_two E hU hzero hH hK
     N hS hB hindex hcomm).2
-  have hdegree : Nat.card X = 32 := by simpa only [Nat.card_fin] using F.card_points
+  have hdegree : Nat.card X = 32 := by simpa only [Nat.card_fin] using! F.card_points
   exact binary_degree_thirty_two_abelianization_card_of_index_two_normal_nine U hU hdegree N hi hN
 
 end SymmetricSubgroupAsymptotics.BinaryPairFrame

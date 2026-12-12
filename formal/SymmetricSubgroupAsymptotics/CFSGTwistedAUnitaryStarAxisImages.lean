@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarExtensionSemilinearity
-import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoAxisNormalization
-import SymmetricSubgroupAsymptotics.CFSGTwoCoordinateRays
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarExtensionSemilinearity
+public import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoAxisNormalization
+public import SymmetricSubgroupAsymptotics.CFSGTwoCoordinateRays
+
+@[expose] public section
 
 /-! The two axis images used in the generic congruence normalization
 come from the ACTUAL ORIGINAL point permutation. Their distinctness,
 nonzero coefficients and nonzero wedge are proved here; none is an
 additional original-model recognition premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -14,11 +19,11 @@ open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
 open CFSGTwistedANaturalMatrices CFSGSerreOrdinaryTwists
 
-private theorem basisVector0_ne_zero (q : CFSG.PrimePower) : (![1, 0] : Fin 2 → q.Extension 2) ≠ 0 := by
+theorem basisVector0_ne_zero (q : CFSG.PrimePower) : (![1, 0] : Fin 2 → q.Extension 2) ≠ 0 := by
   intro h
   exact one_ne_zero (congrFun h 0)
 
-private theorem basisVector1_ne_zero (q : CFSG.PrimePower) : (![0, 1] : Fin 2 → q.Extension 2) ≠ 0 := by
+theorem basisVector1_ne_zero (q : CFSG.PrimePower) : (![0, 1] : Fin 2 → q.Extension 2) ≠ 0 := by
   intro h
   exact one_ne_zero (congrFun h 1)
 
@@ -29,7 +34,7 @@ theorem starPoint_eq_of_wedge_zero (q : CFSG.PrimePower) (s : ℕ)
   have hc0 : c ≠ 0 := by
     intro hz
     apply hv
-    simpa only [hz, zero_smul] using hc
+    simpa only [hz, zero_smul] using! hc
   have hvec : starVector q s v = c • starVector q s w := by
     change starVectorLinear q s v = c • starVectorLinear q s w
     rw [hc, map_smul]

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.TernaryHeisenbergThreeGeneratorHom
-import SymmetricSubgroupAsymptotics.TernaryPairedInversionIndependence
+module
+
+public import SymmetricSubgroupAsymptotics.TernaryHeisenbergThreeGeneratorHom
+public import SymmetricSubgroupAsymptotics.TernaryPairedInversionIndependence
+
+@[expose] public section
 
 /-! A literal three-cycle on three commuting ternary roots yields the
 Heisenberg collecting relation. Paired inversions prove the central
@@ -7,6 +11,7 @@ diagonal nontrivial in the SAME group. In a Y application every root,
 cycler and inverter must first be an actual derived-centre image, and
 the displayed identities still require actual word certificates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TernaryThreeCycleHeisenberg

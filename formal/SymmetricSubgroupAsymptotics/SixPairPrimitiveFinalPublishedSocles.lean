@@ -11,6 +11,7 @@ from the two published inputs already in the final T1 signature, via the
 actual degree-six socle profile. No separate h6 classification is needed. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSingletonDerivedSeeds
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPositiveActionInjective
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateAdjacentLeadingNoncommute
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSingletonDerivedSeeds
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPositiveActionInjective
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateAdjacentLeadingNoncommute
+
+@[expose] public section
 
 /-! The two genuine singleton fixed positive roots at parameter one
 have noncommuting actions on the SAME original image in every characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -49,6 +54,6 @@ theorem singleton_fixed_actions_not_commute (q : CFSG.PrimePower) :
   change singletonPositive (q.Extension 2) 0 1*singletonPositive (q.Extension 2) 1 1=
     singletonPositive (q.Extension 2) 1 1*singletonPositive (q.Extension 2) 0 1
   apply positiveAction_injective (q.Extension 2) q.prime
-  simpa only [map_mul] using hc.eq
+  simpa only [map_mul] using! hc.eq
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedPositiveNoncommute

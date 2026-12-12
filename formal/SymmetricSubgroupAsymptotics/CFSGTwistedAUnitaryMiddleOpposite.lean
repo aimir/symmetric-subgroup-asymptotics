@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleUpper
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOuterWeyl
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalMiddleAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleUpper
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOuterWeyl
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalMiddleAction
+
+@[expose] public section
 
 /-! The literal middle embedding intertwines the SAME signed reversals,
 hence carries the actual smaller upper/opposite join into the larger

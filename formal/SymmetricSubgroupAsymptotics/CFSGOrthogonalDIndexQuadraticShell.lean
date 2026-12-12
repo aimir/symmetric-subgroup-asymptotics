@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularVectorOrbit
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailQuadratic
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularVectorOrbit
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailQuadratic
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexBundledQuadratic
+
+@[expose] public section
 
 /-! A nonzero original singular axis pairs surjectively with EVERY
 quadratic shell of the literal split space of rank>=2. This constructive
 fact is valid over F2: an actual original root word normalizes the axis,
 and e1+c*f1+d*f0 realizes arbitrary quadratic/polar values (c,d). -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

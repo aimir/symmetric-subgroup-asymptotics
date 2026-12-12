@@ -16,6 +16,7 @@ without choosing an unrelated abstract group of order thirty-six.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -71,7 +72,7 @@ def length : AffineModel.DerivedLength S.R := by
     apply isMulCommutative_iff.mpr
     intro x y
     apply S.topEquiv.injective
-    simpa using mul_comm (S.topEquiv x) (S.topEquiv y)
+    simpa using! mul_comm (S.topEquiv x) (S.topEquiv y)
   · rw [derivedSeries_zero]
     exact top_ne_bot
 

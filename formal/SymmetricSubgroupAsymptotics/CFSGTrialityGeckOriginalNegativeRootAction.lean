@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalNegativeRootCardinality
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalParabolicAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalNegativeRootCardinality
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalParabolicAction
+
+@[expose] public section
 
 /-! An automorphism of the SAME original model fixing the actual
 opposed Sylow pair fixes both positive minimal parabolics and both full
@@ -7,6 +11,7 @@ negative simple relative root groups. Their exact q versus q^3 orders
 eliminate the potential type swap, including for q=2. No quotient
 automorphism or root parameter map is assumed to lift. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalNegativeRootAction

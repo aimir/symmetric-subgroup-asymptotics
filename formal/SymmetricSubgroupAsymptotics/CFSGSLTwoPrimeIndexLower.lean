@@ -7,6 +7,7 @@ import Mathlib.GroupTheory.OrderOfElement
 prime. A nonzero actual upper-root element moves a coset, so its image
 is a permutation of order p. Simplicity of SL2 or PSL2 is not required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSLTwoPrimeIndexLower
 open CFSGTypeASLTwoWeyl CFSGSLTwoUpperRoots

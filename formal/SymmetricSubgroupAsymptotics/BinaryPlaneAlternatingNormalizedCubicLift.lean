@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryPlaneRankOneOddGenerator
 /-! The local factor of an actual centralizing base-block stabilizer is
 removed by an actual power of the retained cubic generator. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneAlternatingNormalizedCubicLift
@@ -29,7 +32,7 @@ theorem normalize (C : Subgroup Frame) (e : oddKernel C ≃* Cubic)
   let M : Linear := (g : Frame).left (label 1)
   have hin : (g : Frame).right⁻¹ (label 1)=label 1 := by
     have he := congrArg (g : Frame).right.symm hb
-    simpa only [Equiv.symm_apply_apply] using he.symm
+    simpa only [Equiv.symm_apply_apply] using! he.symm
   have hcomm : M*K=K*M := by
     have hh := congrArg (fun z : C => (z : Frame).left (label 1)) (hcentral k).eq
     simp only [Subgroup.coe_mul,PermutationalWreathProduct.mul_left,
@@ -45,10 +48,10 @@ theorem normalize (C : Subgroup Frame) (e : oddKernel C ≃* Cubic)
   obtain ⟨n,hcorr⟩ := cubic_correction (toThree M) (toThree K)
     (by rw [← map_pow,hk,map_one])
     (fun h => hn (toThree_injective (h.trans (map_one _).symm)))
-    (by simpa only [map_mul] using congrArg toThree hcomm)
+    (by simpa only [map_mul] using! congrArg toThree hcomm)
   have hKM : K^n.val*M=1 := by
     apply toThree_injective
-    simpa only [map_mul,map_pow,map_one] using hcorr
+    simpa only [map_mul,map_pow,map_one] using! hcorr
   let u : oddKernel C := k^n.val
   let z : C := (u : C)*g
   have ht : (z : Frame).right=(g : Frame).right := by

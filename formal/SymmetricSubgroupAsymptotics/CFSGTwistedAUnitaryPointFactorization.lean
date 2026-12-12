@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryFieldGeometry
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedFixedRealization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryFieldGeometry
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedFixedRealization
+
+@[expose] public section
 
 /-! Reinsert the already constructed common field component after a
 literal linear point realization. This intermediate composition lemma
 retains its realization premise explicitly; concrete parity consumers
 discharge it rather than exposing a new model-recognition input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

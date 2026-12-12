@@ -2,6 +2,7 @@ import SymmetricSubgroupAsymptotics.FiniteGeneratorGraphInjection
 
 /-! Reuse a checked graph with a different exact original generator alphabet. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteGeneratorGraphCertificate
 variable {G H K I J L : Type} [Group G] [Group H] [Group K]

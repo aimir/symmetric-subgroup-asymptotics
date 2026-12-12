@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPairRootRealization
 the literal Gram pair operator of the first pole and the actual tail
 vector. The sign and the normalized opposite coordinate are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

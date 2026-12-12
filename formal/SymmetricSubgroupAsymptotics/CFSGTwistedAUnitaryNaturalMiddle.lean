@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleArrays
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalForm
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUpperUnipotent
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMiddleArrays
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalForm
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUpperUnipotent
+
+@[expose] public section
 
 /-! Literal defining-fixed middle block embedding. Every map is built
 from diag(1,A,1) on the existing natural elementary groups, and fixedness
@@ -68,6 +72,11 @@ theorem naturalMiddleHom_fixed (q : CFSG.PrimePower) (s : ℕ)
     (A : naturalFixed s q) : naturalMiddleHom (q.Extension 2) s A.val ∈ naturalFixed (s + 2) q := by
   have hs := fixed_unit_signedForm (q.Extension 2) s
     (definingFieldAutomorphism q 2).toRingHom A.val.val A.property
+  change (((A.val.val : Mat (q.Extension 2) s).map
+      (definingFieldAutomorphism q 2)).transpose *
+      (signedReversalUnit (q.Extension 2) s : Mat (q.Extension 2) s)) *
+      (A.val.val : Mat (q.Extension 2) s) =
+      (signedReversalUnit (q.Extension 2) s : Mat (q.Extension 2) s) at hs
   have hm : (((A.val.val : Mat (q.Extension 2) s).map (definingFieldAutomorphism q 2)).transpose *
       (-(signedReversalUnit (q.Extension 2) s : Mat (q.Extension 2) s))) *
       (A.val.val : Mat (q.Extension 2) s) = -(signedReversalUnit (q.Extension 2) s : Mat (q.Extension 2) s) := by
@@ -82,7 +91,15 @@ theorem naturalMiddleHom_fixed (q : CFSG.PrimePower) (s : ℕ)
     (definingFieldAutomorphism q 2).toRingHom (naturalMiddleUnitHom (q.Extension 2) s A.val.val) = _
   apply unit_fixed_of_signedForm (q.Extension 2) (s + 2)
     (definingFieldAutomorphism q 2).toRingHom
-  simpa only [naturalMiddleUnitHom_val] using hf
+  simp only [naturalMiddleUnitHom_val]
+  change ((Matrix.reindex (splitEquiv s) (splitEquiv s)
+      (middleArray (A.val.val : Mat (q.Extension 2) s))).map
+        (definingFieldAutomorphism q 2).toRingHom).transpose *
+      (signedReversalUnit (q.Extension 2) (s+2) : Mat (q.Extension 2) (s+2)) *
+      Matrix.reindex (splitEquiv s) (splitEquiv s)
+        (middleArray (A.val.val : Mat (q.Extension 2) s)) =
+      (signedReversalUnit (q.Extension 2) (s+2) : Mat (q.Extension 2) (s+2))
+  exact hf
 
 def naturalFixedMiddleHom (q : CFSG.PrimePower) (s : ℕ) : naturalFixed s q →* naturalFixed (s + 2) q where
   toFun A := ⟨naturalMiddleHom (q.Extension 2) s A.val, naturalMiddleHom_fixed q s A⟩

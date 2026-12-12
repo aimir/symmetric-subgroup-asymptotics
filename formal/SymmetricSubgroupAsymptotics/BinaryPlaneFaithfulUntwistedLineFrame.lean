@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.AlternatingFourBinaryActualPolynomialUniform
 /-! An untwisted faithful quartet top actually preserves local lines.
 It belongs to the earlier genuine pair-frame branch on original points. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneFaithfulUntwistedLineFrame
 open BinaryPlanePermutationAffineEquiv
@@ -48,7 +51,7 @@ theorem exists_frame (C : Subgroup Frame) (hinj : Function.Injective (top C))
     obtain ⟨q,hq⟩ := a.property
     have hs : a^2=1 := by
       apply Subtype.ext
-      simpa only [Subgroup.coe_pow,Subgroup.coe_one,hq] using hsquare q
+      simpa only [Subgroup.coe_pow,Subgroup.coe_one,hq] using! hsquare q
     have he : a^3=a := by rw [pow_succ,hs,one_mul]
     exact False.elim (han (he.symm.trans ha))
   · obtain ⟨v,hv,hfixed⟩ := hf

@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.CFSGPrimitiveAffineBinarySixSource
 budgets. The degree16 translation source and every original normal axis are
 preserved. There is no primitive-composition-length premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
 namespace CFSGPrimitiveAffineOrderConsumer
@@ -22,7 +25,7 @@ def primitiveSource
     exact .inr (PrimitiveAffineSixteenActualColdSource.source P hp 0)
   by_cases h64 : w = 64
   · subst w
-    by_cases hs : IsSolvable (P.complement ⟨0, by decide⟩)
+    by_cases hs : Group.IsSolvable (P.complement ⟨0, by decide⟩)
     · exact .inl (primitiveAffineEvenSoluble_rankTailOwnerSourceData
         U (by decide) (by decide) (by decide) hp P hs)
     · exact .inl (CFSGPrimitiveAffineBinarySixSource.source64 hindex U hp P hs)

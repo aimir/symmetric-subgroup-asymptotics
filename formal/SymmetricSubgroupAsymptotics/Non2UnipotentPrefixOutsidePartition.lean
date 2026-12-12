@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2UnipotentPrefixPhysicalForwardEstimate
-import SymmetricSubgroupAsymptotics.Non2UnipotentPrefixResidualClosure
+module
+
+public import SymmetricSubgroupAsymptotics.Non2UnipotentPrefixPhysicalForwardEstimate
+public import SymmetricSubgroupAsymptotics.Non2UnipotentPrefixResidualClosure
+
+@[expose] public section
 
 /-!
 # Exact outside-frontier split at the E7 alphabet boundary
@@ -15,6 +19,7 @@ estimates can be added without overlap or duplicate E7 payment.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

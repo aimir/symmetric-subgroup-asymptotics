@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOutsideWordPositive
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylRootMembership
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordAlgebra
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOutsideWordPositive
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylRootMembership
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordAlgebra
+
+@[expose] public section
 
 /-! A positive coordinate outside a conjugating word certifies positive
 membership of the literal conjugated root unit. All words and root units
 use the same integral realization. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOutsideWordConjugation
@@ -52,6 +57,6 @@ theorem conjugate_simple_mem_positive (K : Type) [Field K]
     change 0<(Pi.single i (1:ℤ) : Fin r→ℤ) i
     simp
   have h := conjugate_rootWord_mem_positive A hd hs hp ho K v [] i i t hv hj
-  simpa only [rootWord,wordUnit,one_mul,inv_one,mul_one] using h
+  simpa only [rootWord,wordUnit,one_mul,inv_one,mul_one] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOutsideWordConjugation

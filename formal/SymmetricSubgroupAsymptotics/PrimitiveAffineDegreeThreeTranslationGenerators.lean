@@ -50,7 +50,7 @@ theorem degreeThreeTranslationAmbient_uniform
   have h :=
     ActualWreathAffineCapacity.ambientTernary_uniformSubrepresentationGeneratorBound
       S (localMap block P) C hpd.1 hpd.2 i₀
-  simpa only [S, C, Fintype.card_eq_nat_card] using h
+  simpa only [S, C, Fintype.card_eq_nat_card] using! h
 
 /-- Every normal subgroup carried by the retained translation image has the
 same sharp ternary-width normal-generator bound. -/
@@ -85,7 +85,7 @@ theorem degreeThreeTranslationCarried_normalGen_le
       initialState, localTranslationChart, elementaryChart,
       ActualWreathAffineCapacity.E,
       PermutationalWreathProduct.Compression.kernelElementaryChart,
-      M, M₀] using hM
+      M, M₀] using! hM
   rw [← degreeNineTranslationPreimage_map_eq block P N H hH]
   exact (MarkedC4.normalGen_map_le (QuotientGroup.mk' N.1)
     (QuotientGroup.mk'_surjective N.1) L).trans hLgen

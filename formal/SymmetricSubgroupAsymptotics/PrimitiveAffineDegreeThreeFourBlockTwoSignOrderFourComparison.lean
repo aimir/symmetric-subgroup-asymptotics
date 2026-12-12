@@ -11,6 +11,7 @@ both first descend through a chosen central order-two axis to `C₂`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -136,7 +137,7 @@ noncomputable def degreeThreeFourBlockTwoSign_signedQuotientOrderFourComparison
       product_complete_bound := Dprod.completeQuotientWeight_le }
   · intro z hz x
     have hzC : z ∈ S.C := by
-      simpa only [QuotientGroup.ker_mk'] using hz
+      simpa only [QuotientGroup.ker_mk'] using! hz
     exact (Subgroup.mem_center_iff.mp (S.C_le_center hzC) x).symm
   · rw [QuotientGroup.ker_mk', S.C_card]
 

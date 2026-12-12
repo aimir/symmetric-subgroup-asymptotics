@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Group.Subgroup.Map
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Map
+public import Mathlib.GroupTheory.Coset.Card
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Exact cardinality from an actual rank-one two-cell decomposition.
 No group order is assumed: the original B and B*w*U cells are disjoint,

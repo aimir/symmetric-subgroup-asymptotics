@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CubicRegularBinaryCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CubicRegularBinaryCoordinates
+
+@[expose] public section
 
 /-! Two local binary observations whose original cubic translates
 separate vectors give one simultaneous invariant/twisted coordinate
 chart. Both coordinates use the SAME actual regular-module embedding. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace SixPairB6CubicOrbitCoordinates
@@ -45,7 +50,7 @@ theorem embedding_injective
   funext j
   have he := congrArg (fun f : CubicRegularBinaryCoordinates.Vector => f (j,c⁻¹)) hv
   change q (rho (c⁻¹)⁻¹ v) j = 0 at he
-  simpa only [inv_inv] using he
+  simpa only [inv_inv] using! he
 
 /-- Canonical trace/twisted coordinates, with no separate-maxima estimate. -/
 def coordinates

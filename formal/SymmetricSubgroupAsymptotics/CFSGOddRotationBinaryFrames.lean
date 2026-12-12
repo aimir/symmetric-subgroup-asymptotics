@@ -5,6 +5,9 @@ element has certified binary power, two commuting binary frames generate
 the original group. Original generator recovery is an algebraic identity,
 not a search, model recognition or normal-generation assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGOddRotationBinaryFrames
@@ -20,7 +23,7 @@ theorem bray_commute (a b : G) (m : ℕ) (ha : a^2=1)
     (hrotation : (a*(b⁻¹*a*b))^(2*m+1)=1) : Commute a (brayElement a b m) := by
   let r := a*(b⁻¹*a*b)
   let t := r^(m+1)
-  have haa : a*a=1 := by simpa only [pow_two] using ha
+  have haa : a*a=1 := by simpa only [pow_two] using! ha
   have hai : a⁻¹=a := inv_eq_of_mul_eq_one_right haa
   have hqa : b⁻¹*a*b=a*r := by
     dsimp only [r]
@@ -82,7 +85,7 @@ theorem join_eq_top (a b : G) (m : ℕ)
       dsimp only [c,brayElement]
       group
     exact he ▸ hh
-  have hbH : b∈H := by simpa only [inv_inv] using H.inv_mem hbiH
+  have hbH : b∈H := by simpa only [inv_inv] using! H.inv_mem hbiH
   apply top_unique
   rw [←hgen]
   apply (Subgroup.closure_le _).mpr

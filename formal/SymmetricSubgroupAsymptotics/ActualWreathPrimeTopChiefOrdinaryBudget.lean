@@ -8,6 +8,7 @@ multiplicity of the same local kernel. The result is an ordinary-generator
 budget in the original correlated source, not an assumed module capacity
 or a replacement full direct product. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ActualWreathPrimeTopChiefOrdinaryBudget
 open FiniteGroupPrimeMultiplicityGenerators
@@ -37,7 +38,7 @@ theorem cost_le_cardFactors {i : I} {S : ActualWreathCompressionState Q I} {n : 
   | vanishing S D' phi hphi hmin hz n next ih =>
       exact ih.trans (cardFactors_mono_of_dvd
         (Nat.card_pos (α := D')).ne' (Nat.card_pos (α := S.D)).ne'
-        (Subgroup.card_dvd_of_surjective phi hphi))
+        (Subgroup.card_dvd_of_surjective (f := phi) hphi))
   | elementary S D' phi hphi hmin C n next ih =>
       have hc := elementary_capacity_le_dimension S phi C i hprime
       have hk : ArithmeticFunction.cardFactors (Nat.card phi.ker) =

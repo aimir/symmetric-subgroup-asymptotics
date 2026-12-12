@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationShortMembership
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationShortCommutator
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationShortMembership
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationShortCommutator
+
+@[expose] public section
 
 /-! Genuine long-root words in the actual B group in odd characteristic.
 The coefficient two is inverted only in the proved matrix-value theorem;
 the group element itself is an explicit commutator of actual short roots. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationLongElements
@@ -31,6 +36,6 @@ theorem longRootElement_val (h2 : (2 : K) ≠ 0) (s : ℕ)
   have hc : -2 * a * (-(2 : K)⁻¹) = a := by
     field_simp [h2]
     all_goals ring
-  simpa only [longRootElement, hc] using hh
+  simpa only [longRootElement, hc] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationLongElements

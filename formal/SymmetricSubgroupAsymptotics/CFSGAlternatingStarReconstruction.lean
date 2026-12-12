@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGAlternatingStarRelations
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingStarRelations
+
+@[expose] public section
 
 /-! Point reconstruction from actual images of a star of 3-cycles.
 The bijection retains all original point labels. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -27,7 +32,7 @@ theorem exists_point_conjugator (a b A B : α) (hab : a≠b) (hAB : A≠B)
       rw [hc]
       simp only [cycle,Perm.mul_apply,swap_apply_def]
       grind
-    simpa only [he] using And.intro hcA (And.intro hcB hc)
+    simpa only [he] using! And.intro hcA (And.intro hcB hc)
   have hdi : ∀ i j,i≠a→i≠b→j≠a→j≠b→δ i=δ j→i=j := by
     intro i j hia hib hja hjb he
     apply hinj i j hia hib hja hjb

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryTransgressionExact
-import SymmetricSubgroupAsymptotics.PermutationTwoGroupRank
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryTransgressionExact
+public import SymmetricSubgroupAsymptotics.PermutationTwoGroupRank
+
+@[expose] public section
 
 /-! The actual terminal inflation defect is bounded on the original
 faithful permutation action. The rank theorem is applied to the literal
@@ -7,6 +11,7 @@ binary-evaluation kernel, with its inherited faithful action. This does
 not replace the source by a master inverse image or by its abelianization.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

@@ -8,6 +8,7 @@ identity p*k(G)=|N|+(p^2-1)*|Z(G) intersect N| is obtained from actual
 commuting pairs. It covers binary and ternary top groups uniformly,
 without a splitting, order-p lift, character theorem or GM hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 namespace SymmetricSubgroupAsymptotics.PrimeIndexAbelianClassCount
@@ -19,7 +20,7 @@ theorem sum_subgroup_add_complement [Fintype G] (N : Subgroup G) (f : G→ℕ) :
   have hh := Fintype.sum_equiv (Equiv.Set.sumCompl (N : Set G))
     (fun z=>f (Equiv.Set.sumCompl (N : Set G) z)) f (fun _=>rfl)
   simpa only [Fintype.sum_sum_type,Equiv.Set.sumCompl_apply_inl,
-    Equiv.Set.sumCompl_apply_inr] using hh.symm
+    Equiv.Set.sumCompl_apply_inr] using! hh.symm
 
 theorem sum_centralizer_card [Fintype G] :
     (∑g : G,Nat.card (Subgroup.centralizer {g}))=Nat.card (ConjClasses G)*Nat.card G := by
@@ -71,9 +72,9 @@ theorem prime_index_abelian_class_count [Finite G] (N : Subgroup G) [N.Normal]
       Nat.card C*Nat.card G+Nat.card D*Nat.card N+Nat.card O*(p*Nat.card C) := by
     rw [←sum_centralizer_card,sum_subgroup_add_complement N,hsumN,hsumO]
   have hNpart : Nat.card C+Nat.card D=Nat.card N := by
-    simpa only [Nat.card_sum] using Nat.card_congr (Equiv.Set.sumCompl (C : Set N))
+    simpa only [Nat.card_sum] using! Nat.card_congr (Equiv.Set.sumCompl (C : Set N))
   have hGpart : Nat.card N+Nat.card O=Nat.card G := by
-    simpa only [Nat.card_sum] using Nat.card_congr (Equiv.Set.sumCompl (N : Set G))
+    simpa only [Nat.card_sum] using! Nat.card_congr (Equiv.Set.sumCompl (N : Set G))
   have hGN := N.card_mul_index
   rw [hindex] at hGN
   have hsub : p^2-1+1=p^2 := Nat.sub_add_cancel (by nlinarith [hp.two_le])

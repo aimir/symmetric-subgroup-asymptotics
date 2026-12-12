@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.ZmudFaithfulCharacterInput
 /-! Every actual top embedded in S3 has a one-character onto envelope.
 This counts ALL concrete top maps on the same complete source. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.SymmetricThreeEmbeddedTopEpiEnvelope
@@ -31,5 +32,5 @@ theorem epi_card_le (hZmud : ZmudFaithfulCharacterTupleInput)
         (2 : ℝ)^((Real.logb 2 5 / 3)*b) := by
   have h := (hZmud.generalCertificate (socle_singleton f hf)).envelope lit b J
   simpa only [ZmudFaithfulCharacterTupleInput.generalCertificate_slope,
-    Nat.cast_one,one_mul] using h
+    Nat.cast_one,one_mul] using! h
 end SymmetricSubgroupAsymptotics.SymmetricThreeEmbeddedTopEpiEnvelope

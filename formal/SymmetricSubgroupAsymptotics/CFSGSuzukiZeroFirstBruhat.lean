@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiDiagonalTorus
-import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentGroup
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiDiagonalTorus
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentGroup
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! The zero-first-parameter Suzuki Bruhat identity, proved on the
 original four-by-four arrays. This is enough to recover every original

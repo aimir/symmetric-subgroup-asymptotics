@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalPairNormalizer
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalProductTorusAction
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckPairNormalizerScalars
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalPairNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalProductTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckPairNormalizerScalars
+
+@[expose] public section
 
 /-! Actual scalar upper bounds and complete scalar realization for the
 same original opposed-pair normalizer. Diagram fixedness identifies the
@@ -34,10 +38,10 @@ private theorem raw_positive_scalars (d : (Matrix GeckIndex GeckIndex K)ˣ)
   have h02 : CFSGSerreDiagram.trialityPermutation (0 : Fin 4) = 2 := by decide
   have h23 : CFSGSerreDiagram.trialityPermutation (2 : Fin 4) = 3 := by decide
   have h2 : ∀t, d*canonicalRoot rawData K false 2 t*d⁻¹ = canonicalRoot rawData K false 2 ((c:K)*t) := by
-    simpa only [h02,RingEquiv.refl_apply] using
+    simpa only [h02,RingEquiv.refl_apply] using!
       twist_simple_scalar K (RingEquiv.refl K) d hfix 0 (c:K) h0
   have h3 : ∀t, d*canonicalRoot rawData K false 3 t*d⁻¹ = canonicalRoot rawData K false 3 ((c:K)*t) := by
-    simpa only [h23,RingEquiv.refl_apply] using
+    simpa only [h23,RingEquiv.refl_apply] using!
       twist_simple_scalar K (RingEquiv.refl K) d hfix 2 (c:K) h2
   refine ⟨fun a => if a then b else c, ?_⟩
   intro a t
@@ -48,7 +52,7 @@ private theorem raw_positive_scalars (d : (Matrix GeckIndex GeckIndex K)ˣ)
           (d*canonicalRoot rawData K false 2 t*d⁻¹)*
           (d*canonicalRoot rawData K false 3 t*d⁻¹) := by group
       _ = _ := by rw [h0,h2,h3]
-  · simpa only [simpleGeneratedHom_val,if_true] using h1 t
+  · simpa only [simpleGeneratedHom_val,if_true] using! h1 t
 
 variable [IsSimpleGroup (Projective CartanMatrix.G₂ K)]
 variable (p : ℕ) [Fact p.Prime] [CharP K p]
@@ -64,7 +68,7 @@ theorem originalPairNormalizer_positive_scalars (d : Projective CartanMatrix.G�
   intro a t
   have he : g*simpleGeneratedHom K false a (Multiplicative.ofAdd t)*g⁻¹ =
       simpleGeneratedHom K false a (Multiplicative.ofAdd ((c a : K)*t)) := Subtype.ext (hc a t)
-  simpa only [map_mul,map_inv,originalSimpleHom,MonoidHom.comp_apply] using
+  simpa only [map_mul,map_inv,originalSimpleHom,MonoidHom.comp_apply] using!
     congrArg (generatedToOriginal K) he
 
 theorem originalPairNormalizer_realizes_scalars (c : Bool → Kˣ) :

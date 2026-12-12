@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2TorusFixed
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2TorusFixed
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentGroup
+
+@[expose] public section
 
 /-! Exact diagonal action on the two genuine unipotent parameter layers.
 The first weight is z²/σz and the central weight is zσz, with kσk=n. -/

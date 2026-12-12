@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalExceptionalRootCovariance
-import SymmetricSubgroupAsymptotics.CFSGGTwoSingularPointAction
-import SymmetricSubgroupAsymptotics.CFSGInvariantQuotientAction
-import SymmetricSubgroupAsymptotics.CFSGSerreModelRootGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalExceptionalRootCovariance
+public import SymmetricSubgroupAsymptotics.CFSGGTwoSingularPointAction
+public import SymmetricSubgroupAsymptotics.CFSGInvariantQuotientAction
+public import SymmetricSubgroupAsymptotics.CFSGSerreModelRootGeneration
+
+@[expose] public section
 
 /-! The ORIGINAL G2 Model acts on its actual seven-dimensional quotient.
 Both directions of kernel invariance follow from the proved signed root

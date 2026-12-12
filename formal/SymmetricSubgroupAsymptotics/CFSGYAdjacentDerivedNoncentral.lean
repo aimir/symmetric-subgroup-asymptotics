@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGYSectionEvenOrder
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGYSectionEvenOrder
+
+@[expose] public section
 
 /-! A selected adjacent product survives the FULL derived centre.
 Another-arm reflection makes a genuine derived inverter. Centrality
@@ -7,6 +11,7 @@ propagates through the original Y presentation and makes its actual
 derived-centre quotient commutative, contradicting the inherited input.
 No parabolic recognition, group order, finiteness or simplicity is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -23,20 +28,20 @@ private theorem nonadjacent_commute (arms : Arms) (i j : Node arms)
     (hne : i ≠ j) (hij : ¬Adjacent arms i j) :
     Commute (generator arms i) (generator arms j) := by
   have hi : (generator arms i)⁻¹ = generator arms i :=
-    inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using generator_square arms i)
+    inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using! generator_square arms i)
   have hj : (generator arms j)⁻¹ = generator arms j :=
-    inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using generator_square arms j)
+    inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using! generator_square arms j)
   have hp : (generator arms i * generator arms j)⁻¹ = generator arms i * generator arms j :=
     inv_eq_of_mul_eq_one_right
-      (by simpa only [pow_two] using y_nonadjacent_product_sq arms i j ⟨hne,hij⟩)
+      (by simpa only [pow_two] using! y_nonadjacent_product_sq arms i j ⟨hne,hij⟩)
   have he : generator arms j * generator arms i = generator arms i * generator arms j := by
-    simpa only [mul_inv_rev, hi, hj] using hp
+    simpa only [mul_inv_rev, hi, hj] using! hp
   exact he.symm
 
 private theorem eq_of_product_square_cube {G : Type*} [Group G] (x y : G)
     (hy : y^2=1) (h2 : (x*y)^2=1) (h3 : (x*y)^3=1) : x=y := by
   have hp : x*y=1 := by
-    have h : (x*y)^2*(x*y)=1 := by simpa only [pow_succ] using h3
+    have h : (x*y)^2*(x*y)=1 := by simpa only [pow_succ] using! h3
     rwa [h2,one_mul] at h
   calc
     x = x*1 := (mul_one x).symm
@@ -100,12 +105,12 @@ theorem source_commutative_of_first_eq_second (arms : Arms) (a : Fin 3)
 
 def armCube (arms : Arms) (a : Fin 3) : commutator (CFSG.Models.YGroups.Group arms) :=
   derivedInvolutionProduct (generator arms) none
-    (fun i => by simpa only [pow_two] using generator_square arms i)
+    (fun i => by simpa only [pow_two] using! generator_square arms i)
     (y_abelianization_generators_equal arms) (near arms a 0) (near arms a 1)
 
 def armInverter (arms : Arms) (a b : Fin 3) : commutator (CFSG.Models.YGroups.Group arms) :=
   derivedInvolutionProduct (generator arms) none
-    (fun i => by simpa only [pow_two] using generator_square arms i)
+    (fun i => by simpa only [pow_two] using! generator_square arms i)
     (y_abelianization_generators_equal arms) (near arms a 0) (near arms b 0)
 
 theorem armCube_cube (arms : Arms) (a : Fin 3) : armCube arms a ^ 3 = 1 := by
@@ -151,10 +156,10 @@ theorem armCube_conjugated_inverse (arms : Arms) (a b : Fin 3) (hab : a≠b) :
   let y := generator arms (near arms a 1)
   let z := generator arms (near arms b 0)
   have hi : x⁻¹=x := inv_eq_of_mul_eq_one_right
-    (by simpa only [pow_two] using generator_square arms (near arms a 0))
+    (by simpa only [pow_two] using! generator_square arms (near arms a 0))
   have hj : y⁻¹=y := inv_eq_of_mul_eq_one_right
-    (by simpa only [pow_two] using generator_square arms (near arms a 1))
-  have hxx : x*x=1 := by simpa only [pow_two] using generator_square arms (near arms a 0)
+    (by simpa only [pow_two] using! generator_square arms (near arms a 1))
+  have hxx : x*x=1 := by simpa only [pow_two] using! generator_square arms (near arms a 0)
   have hc : Commute z (x*y) :=
     (different_arms_commute arms b a (Ne.symm hab) 0 0).mul_right
       (different_arms_commute arms b a (Ne.symm hab) 0 1)
@@ -185,7 +190,7 @@ theorem armCube_not_mem_center (arms : Arms) (a : Fin 3)
       _ = 1 := inv_mul_cancel _
   have he : armCube arms a=1 := by
     have h : armCube arms a ^ 2 * armCube arms a=1 := by
-      simpa only [pow_succ] using armCube_cube arms a
+      simpa only [pow_succ] using! armCube_cube arms a
     rwa [hs,one_mul] at h
   exact armCube_ne_one arms a hn he
 

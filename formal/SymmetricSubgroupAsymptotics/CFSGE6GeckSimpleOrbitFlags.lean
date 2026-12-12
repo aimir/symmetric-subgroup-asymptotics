@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNonnegativeHeightFlag
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixTriangularDegree
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckNormalizerEnvelope
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedSimpleTests
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWordLatticeSupport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNonnegativeHeightFlag
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixTriangularDegree
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckNormalizerEnvelope
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedSimpleTests
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWordLatticeSupport
+
+@[expose] public section
 
 /-! Four actual integral flags distinguish the four simple folded Weyl
 representatives. The a-th grading is zero precisely on the a-th diagram
 orbit. The upper envelope and that orbit's Weyl representative preserve
 its weak flag; every other simple representative violates it. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
@@ -27,7 +32,7 @@ local notation "A" => CartanMatrix.E₆
 local notation "hs" => CartanMatrix.E₆_transpose
 local notation "hp" => E6_positive_definite
 
-private abbrev coordinate (i : Fin 6) : (Fin 6→ℤ)→ₗ[ℤ]ℤ := LinearMap.proj i
+abbrev coordinate (i : Fin 6) : (Fin 6→ℤ)→ₗ[ℤ]ℤ := LinearMap.proj i
 
 def orbitHeight (a : Fin 4) : (Fin 6→ℤ)→ₗ[ℤ]ℤ :=
   ![coordinate 1+coordinate 2+coordinate 3+coordinate 4,
@@ -99,7 +104,7 @@ theorem other_simple_weyl_not_mem_orbitFlag (K : Type) [Field K]
         (wordUnit A hs hp E6Base E6Index K (orbitWord b) : Matrix GeckIndex GeckIndex K)
         (fun j=> -orbitHeight a (latticeWeight A hs hp E6Base j)) from by
           rw [hweight]
-          simpa only [word_eq_canonicalWord] using hflag)
+          simpa only [word_eq_canonicalWord] using! hflag)
       (Sum.inr (E6Index (testCoordinate b) : Roots A))
   change orbitHeight a (E6Index (testCoordinate b) : Roots A).val≤
     orbitHeight a (linearAction (orbitWord b) (E6Index (testCoordinate b) : Roots A).val) at hh

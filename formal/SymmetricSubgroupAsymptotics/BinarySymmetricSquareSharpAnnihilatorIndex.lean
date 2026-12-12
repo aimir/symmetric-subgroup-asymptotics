@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.BinarySymmetricSquareAnnihilatorIndex
 base-field annihilator, retaining the same actual subspace and subgroup.
 Its q>=4 corollary includes the field of order four without enumeration. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

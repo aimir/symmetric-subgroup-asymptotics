@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.PrimeDerivedVanishingCenter
-import SymmetricSubgroupAsymptotics.PrimeRelativeVanishingOrder
-import SymmetricSubgroupAsymptotics.NormalSubgroupSaturationHeadBounds
-import SymmetricSubgroupAsymptotics.StarAlternatingExactDimensions
-import Lean.Elab.Tactic.Omega
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeDerivedVanishingCenter
+public import SymmetricSubgroupAsymptotics.PrimeRelativeVanishingOrder
+public import SymmetricSubgroupAsymptotics.NormalSubgroupSaturationHeadBounds
+public import SymmetricSubgroupAsymptotics.StarAlternatingExactDimensions
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Exact proper-intermediate invariants for a complete original star
 family. The full vanishing parameter space is retained. Actual nonempty
 saturation proves the relative radical, including the original powers;
 no mixed-commutator/parameter-space identification is postulated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -94,6 +99,8 @@ theorem starDerived_intermediate_invariants
     rw [hz, finrank_bot]
   have hcommon : Module.finrank (ZMod p) (derivedVanishingCommonRadical p hker N) = t := by
     have h := linearFamilyCommonRadical_finrank_add_parameter_eq_of_star
+      (k := ZMod p) (L := primeRelativeCharacters p (commutator G))
+      (V := PrimeAbelianization p G) (U := U)
       (derivedEvaluationBilinearMap p hker) eChars eV hform
       (derivedCharactersVanishingOn p N) hP
     change ell + Module.finrank (ZMod p) (derivedVanishingCommonRadical p hker N) =

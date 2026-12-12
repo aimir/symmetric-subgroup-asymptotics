@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarPointFunctionals
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarPointFunctionals
+
+@[expose] public section
 
 /-! The actual perpendicular-hyperplane replacement construction for
 Q-singular spaces, uniformly in characteristic two. Q=0 is proved on
 the whole new space and is not weakened to polar self-orthogonality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticSubspacePoints
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]

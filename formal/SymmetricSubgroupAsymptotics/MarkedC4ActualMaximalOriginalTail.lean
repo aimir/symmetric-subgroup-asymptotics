@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualOriginalWordPullback
 /-! Maximal fully projecting tails are selected in the ORIGINAL physical
 word. Their actual quotient tails remain fully projecting. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualMaximalOriginalTail

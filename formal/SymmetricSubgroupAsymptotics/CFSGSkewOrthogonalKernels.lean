@@ -1,9 +1,14 @@
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+module
+
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+
+@[expose] public section
 
 /-! Actual kernels of skew-adjoint linear maps are orthogonal
 complements of their actual ranges. Orthogonal lattice laws are proved
 from their definitions and finite-dimensional nondegeneracy. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSkewOrthogonalKernels
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
@@ -29,7 +34,7 @@ variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
   have h := orthogonal_sup B (B.orthogonal P) (B.orthogonal Q)
   rw [B.orthogonal_orthogonal hB hr P, B.orthogonal_orthogonal hB hr Q] at h
   have hh := congrArg (fun S : Submodule K V => B.orthogonal S) h
-  dsimp only at hh
+  dsimp -failIfUnchanged only at hh
   rw [B.orthogonal_orthogonal hB hr] at hh
   exact hh.symm
 

@@ -4,6 +4,7 @@ import Mathlib.GroupTheory.SpecificGroups.Cyclic
 from the additive residue group, with no chosen cyclic-group equivalence. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 namespace SymmetricSubgroupAsymptotics
 namespace ZModPowerHom

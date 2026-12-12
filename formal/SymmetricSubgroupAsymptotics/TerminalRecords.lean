@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryFrameIncidence
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryFrameIncidence
+
+@[expose] public section
 
 /-!
 # The original terminal quotient-record divisor
@@ -11,6 +15,7 @@ splits: that condition belongs to the retained annihilator in the next step.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

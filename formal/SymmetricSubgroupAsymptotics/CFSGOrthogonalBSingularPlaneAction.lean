@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBProjectivePlaneAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularPlaneLabels
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBProjectivePlaneAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularPlaneLabels
+
+@[expose] public section
 
 /-! Every actual projective B automorphism acts on ALL original totally
 singular two-dimensional submodules through the exact root-line label.
 This is an action on polar lines; no polar-point reconstruction or
 semilinear realization is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBPlaneFamilyAction

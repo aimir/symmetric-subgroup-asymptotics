@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourReducedPositiveIntersection
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedAmbientHom
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourReducedPositiveIntersection
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedAmbientHom
+
+@[expose] public section
 
 /-! A large subgroup of the actual binary positive group cannot be
 normalized by any retained short word except the identity or a simple
 relative Weyl word. The same subgroup is used throughout; the two
 length-two possibilities are excluded by their literal squares. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryNormalizerShortWords

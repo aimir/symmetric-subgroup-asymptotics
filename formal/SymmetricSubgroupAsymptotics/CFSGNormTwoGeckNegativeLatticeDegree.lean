@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLatticeDegree
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLatticeDegree
+
+@[expose] public section
 
 /-! The actual rational negative Geck operator lowers the SAME original
 integer lattice by its simple root. No division or coefficient-field

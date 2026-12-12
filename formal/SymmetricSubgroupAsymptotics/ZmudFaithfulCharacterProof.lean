@@ -8,6 +8,8 @@ normal subgroups. Tensoring and injected irreducible constituent selection
 retain both families' fixed-space exclusions. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

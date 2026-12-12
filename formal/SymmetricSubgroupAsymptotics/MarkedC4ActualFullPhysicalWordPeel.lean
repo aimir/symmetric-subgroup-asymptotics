@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualPhysicalPeelPackets
 Only one mark group M remains, including arbitrary vertical mark subgroups.
 The packet retains an actual source in the SAME smaller physical family. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualFullPhysicalWordPeel

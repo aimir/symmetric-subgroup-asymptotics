@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryDegreeEightPhysicalAnalyticClosure
-import SymmetricSubgroupAsymptotics.BinaryOriginalWeightedDirectEntry
-import SymmetricSubgroupAsymptotics.BinarySmallWidthCharacterConversion
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryDegreeEightPhysicalAnalyticClosure
+public import SymmetricSubgroupAsymptotics.BinaryOriginalWeightedDirectEntry
+public import SymmetricSubgroupAsymptotics.BinarySmallWidthCharacterConversion
+
+@[expose] public section
 
 /-!
 # Parity-retaining direct coverage in degree eight
@@ -20,6 +24,7 @@ back only after the weighted entry has been constructed.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 noncomputable section
@@ -81,7 +86,7 @@ theorem weightedEntryCoverage (N : Subgroup Original) [N.Normal] :
   · exact Or.inl ⟨ofInstalledPair original_isPGroup frame generators generators_full
       (physicalCertificates j) (physical_width j) (physical_cover_even j)⟩
   · exfalso
-    simpa [residualIndices] using hi
+    simpa [residualIndices] using! hi
 
 end T1
 
@@ -98,7 +103,7 @@ theorem weightedEntryCoverage (N : Subgroup Original) [N.Normal] :
   · exact Or.inl ⟨ofInstalledPair original_isPGroup frame generators generators_full
       (physicalCertificates j) (physical_width j) (physical_cover_even j)⟩
   · exfalso
-    simpa [residualIndices] using hi
+    simpa [residualIndices] using! hi
 
 end T2
 
@@ -115,7 +120,7 @@ theorem weightedEntryCoverage (N : Subgroup Original) [N.Normal] :
   · exact Or.inl ⟨ofInstalledPair original_isPGroup frame generators generators_full
       (physicalCertificates j) (physical_width j) (physical_cover_even j)⟩
   · exfalso
-    simpa [residualIndices] using hi
+    simpa [residualIndices] using! hi
 
 end T3
 
@@ -132,7 +137,7 @@ theorem weightedEntryCoverage (N : Subgroup Original) [N.Normal] :
   · exact Or.inl ⟨ofInstalledPair original_isPGroup frame generators generators_full
       (physicalCertificates j) (physical_width j) (physical_cover_even j)⟩
   · exfalso
-    simpa [residualIndices] using hi
+    simpa [residualIndices] using! hi
 
 end T4
 
@@ -149,7 +154,7 @@ theorem weightedEntryCoverage (N : Subgroup Original) [N.Normal] :
   · exact Or.inl ⟨ofInstalledPair original_isPGroup frame generators generators_full
       (physicalCertificates j) (physical_width j) (physical_cover_even j)⟩
   · exfalso
-    simpa [residualIndices] using hi
+    simpa [residualIndices] using! hi
 
 end T5
 
@@ -166,7 +171,7 @@ theorem weightedEntryCoverage (N : Subgroup Original) [N.Normal] :
   · exact Or.inl ⟨ofInstalledPair original_isPGroup frame generators generators_full
       (physicalCertificates j) (physical_width j) (physical_cover_even j)⟩
   · exfalso
-    simpa [residualIndices] using hi
+    simpa [residualIndices] using! hi
 
 end T6
 
@@ -182,7 +187,7 @@ theorem weightedEntryCoverage (N : Subgroup Original) [N.Normal] :
   rcases normal_coverage N with ⟨j,rfl⟩ | ⟨i,hi,he⟩
   · exact Or.inl ⟨ofInstalledPair original_isPGroup frame generators generators_full
       (physicalCertificates j) (physical_width j) (physical_cover_even j)⟩
-  · have hi0 : i = 0 := by simpa [residualIndices] using hi
+  · have hi0 : i = 0 := by simpa [residualIndices] using! hi
     subst i
     cases he
     exact Or.inl ⟨ofCharacter original_isPGroup
@@ -203,7 +208,7 @@ theorem weightedEntryCoverage (N : Subgroup Original) [N.Normal] :
   · exact Or.inl ⟨ofInstalledPair original_isPGroup frame generators generators_full
       (physicalCertificates j) (physical_width j) (physical_cover_even j)⟩
   · exfalso
-    simpa [residualIndices] using hi
+    simpa [residualIndices] using! hi
 
 end T8
 
@@ -220,7 +225,7 @@ theorem weightedEntryCoverage (N : Subgroup Original) [N.Normal] :
   · exact Or.inl ⟨ofInstalledPair original_isPGroup frame generators generators_full
       (physicalCertificates j) (physical_width j) (physical_cover_even j)⟩
   · exfalso
-    simpa [residualIndices] using hi
+    simpa [residualIndices] using! hi
 
 end T9
 
@@ -237,7 +242,7 @@ theorem weightedEntryCoverage (N : Subgroup Original) [N.Normal] :
   · exact Or.inl ⟨ofInstalledPair original_isPGroup frame generators generators_full
       (physicalCertificates j) (physical_width j) (physical_cover_even j)⟩
   · exfalso
-    simpa [residualIndices] using hi
+    simpa [residualIndices] using! hi
 
 end T10
 
@@ -253,7 +258,7 @@ theorem weightedEntryCoverage (N : Subgroup Original) [N.Normal] :
   rcases normal_coverage N with ⟨j,rfl⟩ | ⟨i,hi,he⟩
   · exact Or.inl ⟨ofInstalledPair original_isPGroup frame generators generators_full
       (physicalCertificates j) (physical_width j) (physical_cover_even j)⟩
-  · have hi0 : i = 0 := by simpa [residualIndices] using hi
+  · have hi0 : i = 0 := by simpa [residualIndices] using! hi
     subst i
     cases he
     exact Or.inl ⟨ofCharacter original_isPGroup
@@ -273,7 +278,7 @@ theorem weightedEntryCoverage (N : Subgroup Original) [N.Normal] :
   rcases normal_coverage N with ⟨j,rfl⟩ | ⟨i,hi,he⟩
   · exact Or.inl ⟨ofInstalledPair original_isPGroup frame generators generators_full
       (physicalCertificates j) (physical_width j) (physical_cover_even j)⟩
-  · have hi0 : i = 0 := by simpa [residualIndices] using hi
+  · have hi0 : i = 0 := by simpa [residualIndices] using! hi
     subst i
     cases he
     exact Or.inl ⟨ofCharacter original_isPGroup
@@ -293,7 +298,7 @@ theorem weightedEntryCoverage (N : Subgroup Original) [N.Normal] :
   rcases normal_coverage N with ⟨j,rfl⟩ | ⟨i,hi,he⟩
   · exact Or.inl ⟨ofInstalledPair original_isPGroup frame generators generators_full
       (physicalCertificates j) (physical_width j) (physical_cover_even j)⟩
-  · have hi01 : i = 0 ∨ i = 1 := by simpa [residualIndices] using hi
+  · have hi01 : i = 0 ∨ i = 1 := by simpa [residualIndices] using! hi
     rcases hi01 with rfl | rfl
     · cases he
       exact Or.inl ⟨ofCharacter original_isPGroup
@@ -316,7 +321,7 @@ theorem weightedEntryCoverage (N : Subgroup Original) [N.Normal] :
   rcases normal_coverage N with ⟨j,rfl⟩ | ⟨i,hi,he⟩
   · exact Or.inl ⟨ofInstalledPair original_isPGroup frame generators generators_full
       (physicalCertificates j) (physical_width j) (physical_cover_even j)⟩
-  · have hi0 : i = 0 := by simpa [residualIndices] using hi
+  · have hi0 : i = 0 := by simpa [residualIndices] using! hi
     subst i
     cases he
     exact Or.inl ⟨ofCharacter original_isPGroup
@@ -336,7 +341,7 @@ theorem weightedEntryCoverage (N : Subgroup Original) [N.Normal] :
   rcases normal_coverage N with ⟨j,rfl⟩ | ⟨i,hi,he⟩
   · exact Or.inl ⟨ofInstalledPair original_isPGroup frame generators generators_full
       (physicalCertificates j) (physical_width j) (physical_cover_even j)⟩
-  · have hi0 : i = 0 := by simpa [residualIndices] using hi
+  · have hi0 : i = 0 := by simpa [residualIndices] using! hi
     subst i
     cases he
     exact Or.inl ⟨ofCharacter original_isPGroup
@@ -356,7 +361,7 @@ theorem weightedEntryCoverage (N : Subgroup Original) [N.Normal] :
   rcases normal_coverage N with ⟨j,rfl⟩ | ⟨i,hi,he⟩
   · exact Or.inl ⟨ofInstalledPair original_isPGroup frame generators generators_full
       (physicalCertificates j) (physical_width j) (physical_cover_even j)⟩
-  · have hi01 : i = 0 ∨ i = 1 := by simpa [residualIndices] using hi
+  · have hi01 : i = 0 ∨ i = 1 := by simpa [residualIndices] using! hi
     rcases hi01 with rfl | rfl
     · cases he
       exact Or.inl ⟨ofCharacter original_isPGroup
@@ -379,7 +384,7 @@ theorem weightedEntryCoverage (N : Subgroup Original) [N.Normal] :
   rcases normal_coverage N with ⟨j,rfl⟩ | ⟨i,hi,he⟩
   · exact Or.inl ⟨ofInstalledPair original_isPGroup frame generators generators_full
       (physicalCertificates j) (physical_width j) (physical_cover_even j)⟩
-  · have hi01 : i = 0 ∨ i = 1 := by simpa [residualIndices] using hi
+  · have hi01 : i = 0 ∨ i = 1 := by simpa [residualIndices] using! hi
     rcases hi01 with rfl | rfl
     · cases he
       exact Or.inl ⟨ofCharacter original_isPGroup
@@ -402,7 +407,7 @@ theorem weightedEntryCoverage (N : Subgroup Original) [N.Normal] :
   rcases normal_coverage N with ⟨j,rfl⟩ | ⟨i,hi,he⟩
   · exact Or.inl ⟨ofInstalledPair original_isPGroup frame generators generators_full
       (physicalCertificates j) (physical_width j) (physical_cover_even j)⟩
-  · have hi01 : i = 0 ∨ i = 1 := by simpa [residualIndices] using hi
+  · have hi01 : i = 0 ∨ i = 1 := by simpa [residualIndices] using! hi
     rcases hi01 with rfl | rfl
     · cases he
       exact Or.inl ⟨ofCharacter original_isPGroup
@@ -461,7 +466,7 @@ def pullbackConjugateEntry
       (actionConjugacyNormal g hg N).map
         (actionConjugacyEquiv g hg).symm.toMonoidHom = N := by
     rw [actionConjugacyNormal,Subgroup.map_map]
-    simpa using Subgroup.map_id N
+    simpa using! Subgroup.map_id N
   exact BinaryOriginalWeightedDirectEntry.transport
     (actionConjugacyEquiv g hg).symm haxis E
 

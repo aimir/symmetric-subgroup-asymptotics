@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.NormalGeneratorQuotientSocles
-import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.NormalGeneratorQuotientSocles
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+
+@[expose] public section
 
 /-! A cyclic original group has normally cyclic socles in every quotient.
 This uses ordinary cyclic-subgroup generation and no subgroup census. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

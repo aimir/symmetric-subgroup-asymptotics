@@ -7,6 +7,7 @@ normalizers. Order11 elements act without fixed points on22 points, so
 their ambient centralizers have at most two cycle factors. The separate
 two-Sylow generation obligation is neither assumed nor concluded. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -14,7 +15,7 @@ namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyTwoElevenNormalizerSolva
 open CFSGMathieuTwentyTwoActualOrder
 
 theorem centralizer_isSolvable (g : CFSG.Models.Mathieu22) (hg : orderOf g=11) :
-    IsSolvable (Subgroup.centralizer ({g} : Set CFSG.Models.Mathieu22)) := by
+    Group.IsSolvable (Subgroup.centralizer ({g} : Set CFSG.Models.Mathieu22)) := by
   let σ : Equiv.Perm (Fin 22) := g.val
   have ho : orderOf σ=11 := (Subgroup.orderOf_coe g).trans hg
   obtain ⟨n,hn⟩ := Equiv.Perm.cycleType_prime_order (σ:=σ) (by rw [ho]; decide)
@@ -27,7 +28,7 @@ theorem centralizer_isSolvable (g : CFSG.Models.Mathieu22) (hg : orderOf g=11) :
         Multiset.card_map,Finset.card_val]
     rw [he,hn,Multiset.card_replicate]
     omega
-  letI : IsSolvable (Subgroup.centralizer ({σ} : Set (Equiv.Perm (Fin 22)))) :=
+  letI : Group.IsSolvable (Subgroup.centralizer ({σ} : Set (Equiv.Perm (Fin 22)))) :=
     TwoCyclePermutationCentralizerSolvable.isSolvable σ
       (no_fixed_point_of_order_eleven g hg) hc
   let C := Subgroup.centralizer ({g} : Set CFSG.Models.Mathieu22)
@@ -49,19 +50,19 @@ theorem sylow_eleven_isCyclic (P : Sylow 11 CFSG.Models.Mathieu22) : IsCyclic P 
   exact isCyclic_of_prime_card (sylow_eleven_card P)
 
 theorem normalizer_isSolvable (P : Sylow 11 CFSG.Models.Mathieu22) :
-    IsSolvable (Subgroup.normalizer (P : Set CFSG.Models.Mathieu22)) := by
+    Group.IsSolvable (Subgroup.normalizer (P : Set CFSG.Models.Mathieu22)) := by
   letI : IsCyclic P := sylow_eleven_isCyclic P
   obtain ⟨x,hx⟩ := isCyclic_iff_exists_zpowers_eq_top.mp (inferInstance : IsCyclic P)
   have hxorder : orderOf x=11 :=
     (orderOf_eq_card_of_zpowers_eq_top hx).trans (sylow_eleven_card P)
   have hg : orderOf (x.val : CFSG.Models.Mathieu22)=11 :=
     (Subgroup.orderOf_coe x).trans hxorder
-  letI : IsSolvable (Subgroup.centralizer ({x.val} : Set CFSG.Models.Mathieu22)) :=
+  letI : Group.IsSolvable (Subgroup.centralizer ({x.val} : Set CFSG.Models.Mathieu22)) :=
     centralizer_isSolvable x.val hg
   have hle : Subgroup.centralizer (P : Set CFSG.Models.Mathieu22)≤
       Subgroup.centralizer ({x.val} : Set CFSG.Models.Mathieu22) :=
     Subgroup.centralizer_le (Set.singleton_subset_iff.mpr x.property)
-  have hC : IsSolvable (Subgroup.centralizer (P : Set CFSG.Models.Mathieu22)) :=
+  have hC : Group.IsSolvable (Subgroup.centralizer (P : Set CFSG.Models.Mathieu22)) :=
     solvable_of_solvable_injective (f:=Subgroup.inclusion hle) (Subgroup.inclusion_injective hle)
   exact CyclicNormalizerSolvableOfCentralizer.isSolvable (P : Subgroup CFSG.Models.Mathieu22) hC
 

@@ -2,6 +2,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveRow181GraphIns
 /-! Shared numeric exclusion for all eight candidates after checked275.
 Only Fin8 and fresh additional sets are evaluated, never a301×old-union test. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer
@@ -200,7 +201,7 @@ theorem remainingIndices_eq_candidates :
   symm
   apply Finset.eq_of_subset_of_card_le candidates_subset_remaining
   simpa only [DegreeTwoTwelveRow181GraphInstalledJoint.remainingIndices_card,candidates_card]
-    using (le_rfl : (8 : ℕ) ≤ 8)
+    using! (le_rfl : (8 : ℕ) ≤ 8)
 end DegreeTwoTwelveRemainingEightExclusion
 end Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer
 end SymmetricSubgroupAsymptotics

@@ -30,10 +30,10 @@ theorem quotientSocle {U : Subgroup (Equiv.Perm (Fin 12))}
   have htwo : IsPGroup 2 pi.ker := E.kernel_isPGroup_two pi A
   let e : TernaryPairWreathSixImage.action.range ≃* F.top.range :=
     (MulEquiv.subgroupCongr himage).symm
-  letI : IsSolvable TernaryPairWreathSixImage.action.range := TernaryPairWreathSixImage.isSolvable
-  letI : IsSolvable F.top.range := solvable_of_surjective (f := e.toMonoidHom) e.surjective
+  letI : Group.IsSolvable TernaryPairWreathSixImage.action.range := TernaryPairWreathSixImage.isSolvable
+  letI : Group.IsSolvable F.top.range := solvable_of_surjective (f := e.toMonoidHom) e.surjective
   letI : Group.IsNilpotent pi.ker := htwo.isNilpotent
-  letI : IsSolvable U := solvable_of_ker_le_range pi.ker.subtype pi
+  letI : Group.IsSolvable U := solvable_of_ker_le_range pi.ker.subtype pi
     (by rw [Subgroup.range_subtype])
   have hc : Nat.card F.top.range∣3^2*2 := by
     rw [himage,TernaryPairWreathSixImage.range_card]

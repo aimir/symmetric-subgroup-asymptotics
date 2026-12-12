@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveGraph
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveGraph
+
+@[expose] public section
 
 /-! An actual invertible block-upper matrix fixes the literal positive
 space. No classical-group identification is needed. -/

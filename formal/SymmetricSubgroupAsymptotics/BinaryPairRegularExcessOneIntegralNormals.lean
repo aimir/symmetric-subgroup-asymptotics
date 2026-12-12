@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryExcessOneAbelianization
 /-! The regular-top integral theorem instantiated from the original
 sixteen-point excess-one profile. The exponent is proved internally. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 open MarkedC4 MarkedC4.RDTExcessStructure

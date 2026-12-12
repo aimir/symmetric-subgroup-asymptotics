@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierDerivedOrder16T1084
-import SymmetricSubgroupAsymptotics.BinaryCarrierDerived16T1084
-import SymmetricSubgroupAsymptotics.PrimeAbelianizationGeneratorCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDerivedOrder16T1084
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDerived16T1084
+public import SymmetricSubgroupAsymptotics.PrimeAbelianizationGeneratorCoordinates
+
+@[expose] public section
 
 /-! Six coordinates for the canonical binary evaluation quotient of the
 literal 16T1084 action. The original generator zero is the actual derived
@@ -8,6 +12,7 @@ row seven. Its evaluation vanishes, so the remaining six evaluations span
 the quotient. All seven generators remain in the original ambient group;
 no generation claim for the reduced group tuple is made. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators Classical

@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalOppositionAxes
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalRankOneWitness
-import SymmetricSubgroupAsymptotics.CFSGOpposedFamilyPermutation
-import SymmetricSubgroupAsymptotics.CFSGSignedSubgroupPermutationAgreement
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalOppositionAxes
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalRankOneWitness
+public import SymmetricSubgroupAsymptotics.CFSGOpposedFamilyPermutation
+public import SymmetricSubgroupAsymptotics.CFSGSignedSubgroupPermutationAgreement
+
+@[expose] public section
 
 /-! The same Bool permutation acts on both signs of the actual
 original simple G2 ranges. Opposition supplies positive recognition;
 cross-sign commutation matches the two permutations. The possible
 characteristic-three type swap is retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalSignedRootAction

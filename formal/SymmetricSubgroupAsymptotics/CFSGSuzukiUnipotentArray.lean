@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.Suzuki
-import Mathlib.Algebra.CharP.Two
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.Suzuki
+public import Mathlib.Algebra.CharP.Two
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! The actual Suzuki unipotent array, over an arbitrary characteristic-two
 commutative ring with an endomorphism whose square is Frobenius. -/

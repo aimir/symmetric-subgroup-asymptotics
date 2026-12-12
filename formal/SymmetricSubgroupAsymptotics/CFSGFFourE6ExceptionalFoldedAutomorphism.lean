@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormActionFaithful
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientActionRange
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormActionFaithful
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientActionRange
+
+@[expose] public section
 
 /-! An actual exceptional automorphism of the literal folded matrix group
 over every finite field of characteristic two. The checked norm26 action
 identifies the group with its image; the transported quotient26 action has
 exactly that image. No ordinary F4 simplicity or original F4 correspondence
 is used or asserted. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

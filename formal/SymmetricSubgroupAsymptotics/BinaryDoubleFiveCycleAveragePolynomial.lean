@@ -7,6 +7,7 @@ The same uniform polynomial/PID argument applies to every actual
 subrepresentation of any group realizing these operators. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

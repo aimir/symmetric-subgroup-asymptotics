@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.GrowingMenuMassAbsorption
-import SymmetricSubgroupAsymptotics.ForwardEstimateAlgebra
+module
+
+public import SymmetricSubgroupAsymptotics.GrowingMenuMassAbsorption
+public import SymmetricSubgroupAsymptotics.ForwardEstimateAlgebra
+
+@[expose] public section
 
 /-!
 # Complete forward estimates from a growing comparator menu
@@ -17,6 +21,7 @@ cold-only constructor, so no artificial lower bound on its degree is used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -163,7 +168,7 @@ def GrowingColdOnlyPhysicalBound (error : ℕ → ℝ) (w₀ : ℕ)
     error n ≤ ∑ b ∈ Finset.range n,
       growingQuotientColdRow w₀ D A α n b * ordinarySubgroupRatio b
 
-private theorem eventually_growing_ratio_half {ρ : ℝ} (hρ : 0 < ρ) :
+theorem eventually_growing_ratio_half {ρ : ℝ} (hρ : 0 < ρ) :
     ∀ᶠ n : ℕ in atTop, (2 : ℝ) ^ (-ρ * n / 8) ≤ 1 / 2 := by
   have ha : 0 < ρ / 8 := by positivity
   filter_upwards [eventually_exponential_le_inv_rpow ha 1,
@@ -176,7 +181,7 @@ private theorem eventually_growing_ratio_half {ρ : ℝ} (hρ : 0 < ρ) :
     apply (div_le_iff₀ hnpos).2
     nlinarith)
 
-private theorem eventually_growing_graph_coarse
+theorem eventually_growing_graph_coarse
     (s : ℕ → ℝ) (hs : FusionCoarseEstimate s)
     {ρ : ℝ} (w₀ : ℕ) (v : ∀ w, ι w → ℕ) (δ : ∀ w, ι w → ℝ)
     (hρ : 0 < ρ) (hρ1 : ρ ≤ 1)

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianSemilinearPiece
-import SymmetricSubgroupAsymptotics.CFSGSemilinearEmbeddingFieldUniqueness
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianSemilinearPiece
+public import SymmetricSubgroupAsymptotics.CFSGSemilinearEmbeddingFieldUniqueness
+
+@[expose] public section
 
 /-! The constructed representatives on literal isotropic subspaces
 have the same field automorphism on every common plane. No global
 semilinearity or connectedness assumption is used for this local step. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization
@@ -56,6 +61,6 @@ theorem semilinearPiece_fields_eq_of_common_plane
   have he : Submodule.span K {F.map (a x)} = Submodule.span K {G.map (b x)} := hF.trans hG.symm
   obtain ⟨c, hc⟩ := Submodule.span_singleton_eq_span_singleton.mp he.symm
   refine ⟨(c : K), Units.ne_zero c, ?_⟩
-  simpa only [LinearMap.comp_apply, Units.smul_def] using hc.symm
+  simpa only [LinearMap.comp_apply, Units.smul_def] using! hc.symm
 
 end SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan

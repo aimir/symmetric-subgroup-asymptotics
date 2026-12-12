@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.DegreeTwelveTopGeometry
-import SymmetricSubgroupAsymptotics.BlockKernelSignCoordinates
-import Mathlib.GroupTheory.SpecificGroups.Alternating.KleinFour
-import Mathlib.GroupTheory.SchurZassenhaus
+module
+
+public import SymmetricSubgroupAsymptotics.DegreeTwelveTopGeometry
+public import SymmetricSubgroupAsymptotics.BlockKernelSignCoordinates
+public import Mathlib.GroupTheory.SpecificGroups.Alternating.KleinFour
+public import Mathlib.GroupTheory.SchurZassenhaus
+
+@[expose] public section
 
 /-!
 # The original binary core after eliminating four-fibre signs
@@ -19,6 +23,7 @@ whole V4^3, and this intermediate split is not called an earlier owner.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -66,7 +71,7 @@ private theorem a4_involution_mul (g h : A4) (hg : g ^ 2 = 1) (hh : h ^ 2 = 1) :
     (g * h) ^ 2 = 1 := by
   decide +kernel +revert
 
-private theorem a4_involution_mem (g : A4) (hg : g ^ 2 = 1) : g ∈ V4 := by
+theorem a4_involution_mem (g : A4) (hg : g ^ 2 = 1) : g ∈ V4 := by
   have hperm : (g.val : Equiv.Perm (Fin 4)) ^ 2 = 1 := congrArg Subtype.val hg
   have hd : orderOf g.val ∣ 2 ^ 1 := by
     simpa only [pow_one] using orderOf_dvd_of_pow_eq_one hperm
@@ -248,7 +253,9 @@ theorem binary_core_and_ternary_complement
   obtain ⟨P, hP, hP3⟩ := complement_exists π ρ hρ hTop
   refine ⟨core π ρ hρ, P, core_normal π ρ hρ, fun _ => Iff.rfl,
     core_isPGroup π ρ hρ, core_exponent_two π ρ hρ, ?_, ?_, hP, hP3⟩
-  · simpa only [hX] using core_card_le π ρ hρ
+  · have h := core_card_le π ρ hρ
+    norm_num only [hX] at h
+    exact h
   · exact ⟨coreCoordinates π ρ hρ, coreCoordinates_injective π ρ hρ⟩
 
 end LiteralFibres

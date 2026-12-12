@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.LinearSemidirectCoprimeSocleBounds
 Invariance proves normality; no finite group table or chosen extension
 class is substituted for the literal subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.LinearSemidirectCoprimeSocleBounds
 open SemidirectProduct

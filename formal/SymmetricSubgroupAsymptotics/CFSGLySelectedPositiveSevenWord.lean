@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.Ly
 /-! Exact original positive Ly word ABABABB from the frozen guide.
 This proves only its literal-vector semantics, with NO order/period claim. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGLySelectedPositiveSevenWord

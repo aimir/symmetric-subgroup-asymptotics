@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierOriginalActions
-import SymmetricSubgroupAsymptotics.BinaryCarrierMixedRankGap
-import SymmetricSubgroupAsymptotics.PermutationFullBlockRankGap
-import SymmetricSubgroupAsymptotics.BinaryMenuCayley4T1
-import SymmetricSubgroupAsymptotics.DerivedGeneratorWords
-import SymmetricSubgroupAsymptotics.PrimeEvaluationKernelOrder
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierOriginalActions
+public import SymmetricSubgroupAsymptotics.BinaryCarrierMixedRankGap
+public import SymmetricSubgroupAsymptotics.PermutationFullBlockRankGap
+public import SymmetricSubgroupAsymptotics.BinaryMenuCayley4T1
+public import SymmetricSubgroupAsymptotics.DerivedGeneratorWords
+public import SymmetricSubgroupAsymptotics.PrimeEvaluationKernelOrder
+
+@[expose] public section
 
 /-!
 # The strict rank gap on the original finite noncritical alphabet
@@ -16,6 +20,7 @@ subgroup, including every correlation with its remaining original points.
 This supplies a small-support rank input, not an asymptotic counting bound.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryNoncriticalActionRankGap

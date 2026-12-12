@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGCompositionExtension
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawChart
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCompositionExtension
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawChart
+
+@[expose] public section
 
 /-! Actual-series composition bound from the full original nonaffine
 socle and its actual outer-wreath embedding. No numerical simple-group
 bound is assumed, and no quotient series is substituted for the input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNonaffineCoarseComposition
 open PrimitiveSocleRawStructure
@@ -16,7 +21,7 @@ theorem quotient_card_le_outer_wreath :
       Nat.card (Outer D.Simple) ^ D.factorCount * D.factorCount.factorial := by
   have h := Nat.card_le_card_of_injective D.quotientEmbedding D.quotientEmbedding_injective
   simpa only [OuterWreathPermutationCompression.Wreath, PermutationalWreathProduct.natCard_eq,
-    Nat.card_fin, Nat.card_perm] using h
+    Nat.card_fin, Nat.card_perm] using! h
 
 theorem composition_length_le_factors_add_quotient (s : SubnormalCompositionSeries G) :
     (s.chain.length : ℝ) ≤ D.factorCount + Real.logb 2 (Nat.card (G ⧸ finiteGroupSocle G)) := by
@@ -25,7 +30,7 @@ theorem composition_length_le_factors_add_quotient (s : SubnormalCompositionSeri
     (MulEquiv.subgroupCongr (QuotientGroup.ker_mk' (finiteGroupSocle G))).trans D.socleEquiv
   have h := CFSGCompositionExtension.length_le_kernel_factors_add_logb_image f
     (fun _ : Fin D.factorCount => D.Simple) (fun _ => D.noncommutative) e s
-  simpa only [Fintype.card_fin] using h
+  simpa only [Fintype.card_fin] using! h
 
 theorem composition_length_le_outer_wreath (s : SubnormalCompositionSeries G) :
     (s.chain.length : ℝ) ≤ D.factorCount +

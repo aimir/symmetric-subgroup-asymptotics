@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.EightPointHalfDegreeCompleteCFSG
 the completed eight-point theorem only on the SAME smaller-degree witness.
 No assertion that this group belongs to an earlier original action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TenPointMinimalFailureDegreeNineOrTen
 open EightPointHalfDegreeFiniteModelReduction

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDNegativeDilation
-import SymmetricSubgroupAsymptotics.CFSGDiagonalMatrixUnits
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveGraph
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDNegativeDilation
+public import SymmetricSubgroupAsymptotics.CFSGDiagonalMatrixUnits
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveGraph
+
+@[expose] public section
 
 /-! The actual MATRIX similitude group of the original split quadratic
 form. Every nonzero multiplier is realized by literal negative-coordinate
 dilation. An explicit bijection with Kˣ times the original isometry
 group gives its cardinality, without any group-order formula. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -49,7 +54,7 @@ theorem negativeScale_quadratic (r : ℕ) (c : Kˣ) (v : Index r → K) :
     splitQ K ((negativeScaleHom K r c : Mat K r) *ᵥ v) = (c : K) * splitQ K v := by
   rw [negativeScale_action]
   have h := CFSGOrthogonalDNegativeDilation.map_quadratic K r (c : K) v
-  simpa only [splitQuadraticForm_apply] using h
+  simpa only [splitQuadraticForm_apply] using! h
 
 def multiplier (r : ℕ) (g : similitudes K r) : Kˣ := Classical.choose g.property
 
@@ -66,7 +71,7 @@ theorem multiplier_unique (r : ℕ) (hr : 0 < r) (g : (Mat K r)ˣ) (c d : Kˣ)
     simp [splitQ, v, leftPart, rightPart]
   apply Units.ext
   have h := (hc v).symm.trans (hd v)
-  simpa only [hv, mul_one] using h
+  simpa only [hv, mul_one] using! h
 
 theorem multiplier_eq (r : ℕ) (hr : 0 < r) (g : similitudes K r) (c : Kˣ)
     (hc : ∀ v, splitQ K ((g.val : Mat K r) *ᵥ v) = (c : K) * splitQ K v) :

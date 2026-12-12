@@ -16,6 +16,7 @@ most one; no catalogue or ambient-order assumption is used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
@@ -110,18 +111,18 @@ noncomputable def translationLayerSource
     have hp0 : (0 : ℝ) ≤ (elementaryChart block P).p := by positivity
     simpa only [T, translationLayerEnvelope,
       RelativeCompleteSourceEnvelope.elementaryStep,
-      RelativeCompleteSourceEnvelope.identity, add_zero] using
+      RelativeCompleteSourceEnvelope.identity, add_zero] using!
       mul_nonneg (div_nonneg hlog hp0) H.capacity_nonneg
   · simpa only [T, translationLayerEnvelope,
       RelativeCompleteSourceEnvelope.elementaryStep,
-      RelativeCompleteSourceEnvelope.identity] using hv
+      RelativeCompleteSourceEnvelope.identity] using! hv
   · simpa only [T, translationLayerEnvelope,
       RelativeCompleteSourceEnvelope.elementaryStep,
-      RelativeCompleteSourceEnvelope.identity, add_zero] using hm
+      RelativeCompleteSourceEnvelope.identity, add_zero] using! hm
   · intro b
     simpa only [T, translationLayerEnvelope,
       RelativeCompleteSourceEnvelope.elementaryStep,
-      RelativeCompleteSourceEnvelope.identity, mul_one] using hD b
+      RelativeCompleteSourceEnvelope.identity, mul_one] using! hD b
 
 /-- The degree-three, eight-block affine translation intersection already
 has enough capacity deficit when one stops at its faithful degree-sixteen
@@ -143,7 +144,7 @@ noncomputable def degreeThreeEightTranslationSource
     (fun v : C₀.V => C₀.equiv.symm (Multiplicative.ofAdd v))
     C₀.equiv.symm.injective
   have hdegree₀ : Nat.card block.Fibre = P.p ^ C₀.d := by
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using!
       P.degree_eq_prime_pow_finrank C₀.equiv (origin block)
   have hdegree : 3 = P.p ^ C₀.d := hr.symm.trans hdegree₀
   have hpd := prime_pow_positive_injective (d := C₀.d) (e := 1)
@@ -156,10 +157,10 @@ noncomputable def degreeThreeEightTranslationSource
   have hvEq : quotientDegree block = 16 := by
     rw [quotientDegree_eq block, hr, hs]
   have hdim : Module.finrank (ZMod P.p) C₀.V = 1 := by
-    simpa only [PrimitiveAffineProfile.ElementaryChart.d] using hd
+    simpa only [PrimitiveAffineProfile.ElementaryChart.d] using! hd
   have hdim' : Module.finrank (ZMod P.p)
       (P.elementaryChart block.component_preprimitive).V = 1 := by
-    simpa only [C₀] using hdim
+    simpa only [C₀] using! hdim
   let S := initialState hTraceyPerm block
   let C := localTranslationChart block P
   let raw := (affineCapacityInput hTraceyHalf hTraceyLog hTraceyRefined block)
@@ -168,26 +169,26 @@ noncomputable def degreeThreeEightTranslationSource
   let H := Classical.choose raw
   have hH := Classical.choose_spec raw
   have hdimChart : Module.finrank (ZMod P.p) (chart block P).V = 1 := by
-    simpa only [chart] using hdim'
+    simpa only [chart] using! hdim'
   have href := hH.2.2.1
   change TraceyRefinedInducedCapacityBounds P.p
     (Module.finrank (ZMod P.p) (chart block P).V)
     (Fintype.card block.Points) H.capacity at href
   rw [hdimChart, show Fintype.card block.Points = 8 by
-    simpa only [Fintype.card_eq_nat_card] using hs, hp] at href
+    simpa only [Fintype.card_eq_nat_card] using! hs, hp] at href
   have hcap : H.capacity ≤ 1 := by
     have h := href.primeTo 2 3 Nat.prime_two (by norm_num)
       (by norm_num) (by norm_num)
     norm_num at h
     exact h
   have hchartp : (elementaryChart block P).p = 3 := by
-    simpa only [elementaryChart] using hp
+    simpa only [elementaryChart] using! hp
   have hlog2 : Real.logb 2 3 ≤ 2 := by
     have h := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
       (by norm_num : (0 : ℝ) < 3) (by norm_num : (3 : ℝ) ≤ 4)
     simpa [show (4 : ℝ) = 2 ^ (2 : ℕ) by norm_num,
       Real.logb_pow,
-      Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using h
+      Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using! h
   have heta : Real.logb 2 3 / 3 * H.capacity ≤ (2 / 3 : ℝ) := by
     have hlog0 : 0 ≤ Real.logb 2 3 :=
       Real.logb_nonneg (by norm_num) (by norm_num)
@@ -224,7 +225,7 @@ noncomputable def degreeThreeEightTranslationSource
           (Fintype.card block.Points))
         (traceyPermutationGeneratorCeiling w) w P.p at hcoeff₀
   rw [hdimChart, show Fintype.card block.Points = 8 by
-    simpa only [Fintype.card_eq_nat_card] using hs, hp] at hcoeff₀
+    simpa only [Fintype.card_eq_nat_card] using! hs, hp] at hcoeff₀
   have hcoeff : H.coefficient ≤ (3 : ℝ) ^
       traceyAffineCoefficientExponent 1 8
         (traceyInducedGeneratorCeiling 1 8)
@@ -237,7 +238,7 @@ noncomputable def degreeThreeEightTranslationSource
             (traceyInducedGeneratorCeiling 1 8)
             (traceyPermutationGeneratorCeiling 24) 24 3 := by
       rw [hw]
-    simpa only [hexponent] using hcoeff₀
+    simpa only [hexponent] using! hcoeff₀
   have hD : ∀ b : ℕ, H.coefficient ≤
       (2 : ℝ) ^ (affineComponentWidthCost w +
         8 * (w : ℝ) * Real.logb 2 (b + 1)) := by
@@ -271,7 +272,7 @@ noncomputable def degreeThreeEightTranslationSource
       calc
         X * (A : ℝ) ≤ 4 * (8 : ℝ) ^ 2 / q * X ^ 2 + B * X := by
           simpa only [X, A, q, B, one_mul, Nat.cast_ofNat,
-            Nat.cast_add, Nat.cast_one] using hexp₀
+            Nat.cast_add, Nat.cast_one] using! hexp₀
         _ ≤ 4 * (8 : ℝ) ^ 2 / q * (4 : ℝ) ^ 2 + B * 4 :=
           add_le_add (mul_le_mul_of_nonneg_left hXsq hA0)
             (mul_le_mul_of_nonneg_left hX4 hB0)
@@ -300,7 +301,7 @@ noncomputable def degreeThreeEightTranslationSource
       rw [← Real.rpow_natCast (3 : ℝ) A]
       exact hpowReal
     calc
-      H.coefficient ≤ (3 : ℝ) ^ A := by simpa only [A] using hcoeff
+      H.coefficient ≤ (3 : ℝ) ^ A := by simpa only [A] using! hcoeff
       _ = (2 : ℝ) ^ (X * (A : ℝ)) := hpow
       _ ≤ (2 : ℝ) ^ affineComponentCoefficientExponent 3 8 24 b :=
         Real.rpow_le_rpow_of_exponent_le (by norm_num) hexp
@@ -335,7 +336,7 @@ noncomputable def degreeFiveFourTranslationSource
     (fun v : C₀.V => C₀.equiv.symm (Multiplicative.ofAdd v))
     C₀.equiv.symm.injective
   have hdegree₀ : Nat.card block.Fibre = P.p ^ C₀.d := by
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using!
       P.degree_eq_prime_pow_finrank C₀.equiv (origin block)
   have hdegree : 5 = P.p ^ C₀.d := hr.symm.trans hdegree₀
   have hpd := prime_pow_positive_injective (d := C₀.d) (e := 1)
@@ -344,9 +345,9 @@ noncomputable def degreeFiveFourTranslationSource
   have hp : P.p = 5 := hpd.1
   have hd : C₀.d = 1 := hpd.2
   have hdim : Module.finrank (ZMod P.p) (chart block P).V = 1 := by
-    simpa only [chart, C₀, PrimitiveAffineProfile.ElementaryChart.d] using hd
+    simpa only [chart, C₀, PrimitiveAffineProfile.ElementaryChart.d] using! hd
   have hw : w = 5 * Nat.card block.Points := by
-    simpa only [hr] using width_eq block
+    simpa only [hr] using! width_eq block
   have hvEq : quotientDegree block = 4 * Nat.card block.Points := by
     rw [quotientDegree_eq block, hr]
   let S := initialState hTraceyPerm block
@@ -368,7 +369,7 @@ noncomputable def degreeFiveFourTranslationSource
     norm_num at h
     exact h
   have hchartp : (elementaryChart block P).p = 5 := by
-    simpa only [elementaryChart] using hp
+    simpa only [elementaryChart] using! hp
   have hlog0 : 0 ≤ Real.logb 2 5 :=
     Real.logb_nonneg (by norm_num) (by norm_num)
   have heta : Real.logb 2 5 / 5 * H.capacity ≤ (7 / 15 : ℝ) := by
@@ -378,7 +379,7 @@ noncomputable def degreeFiveFourTranslationSource
           (Real.logb 2 5 / 5) * 1 :=
         mul_le_mul_of_nonneg_left hcap hrate0
       _ ≤ (7 / 15 : ℝ) := by
-        simpa only [mul_one] using
+        simpa only [mul_one] using!
           logb_two_five_div_five_lt_seven_fifteenths.le
   have hm : preE7CharacterRho * w ≤
       ((evenWidth w : ℝ) - quotientDegree block) / 8 -
@@ -421,14 +422,14 @@ noncomputable def degreeFiveFourTranslationSource
     have hs2 : 2 ≤ s := by
       dsimp [s]
       omega
-    have hX0 : 0 ≤ X := by simpa only [X] using hlog0
+    have hX0 : 0 ≤ X := by simpa only [X] using! hlog0
     have hX9 : X ≤ 9 := by
       have hlog3 : Real.logb 2 5 < 3 := by
         have h := Real.logb_lt_logb (by norm_num : (1 : ℝ) < 2)
           (by norm_num : (0 : ℝ) < 5) (by norm_num : (5 : ℝ) < 8)
         simpa [show (8 : ℝ) = 2 ^ (3 : ℕ) by norm_num,
           Real.logb_pow,
-          Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using h
+          Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using! h
       dsimp [X]
       linarith
     have hXsq : X ^ 2 ≤ (9 : ℝ) ^ 2 := by nlinarith
@@ -452,7 +453,7 @@ noncomputable def degreeFiveFourTranslationSource
         X * (A : ℝ) ≤
             4 * (s : ℝ) ^ 2 / q * X ^ 2 + B * X := by
           simpa only [X, A, q, B, one_mul, Nat.cast_ofNat,
-            Nat.cast_add, Nat.cast_one] using hraw
+            Nat.cast_add, Nat.cast_one] using! hraw
         _ ≤ 4 * (s : ℝ) ^ 2 / q * (9 : ℝ) ^ 2 + B * 9 :=
           add_le_add (mul_le_mul_of_nonneg_left hXsq hA0)
             (mul_le_mul_of_nonneg_left hX9 hB0)
@@ -481,7 +482,7 @@ noncomputable def degreeFiveFourTranslationSource
       exact hpowReal
     calc
       H.coefficient ≤ (5 : ℝ) ^ A := by
-        simpa only [A, s] using hcoeff₀
+        simpa only [A, s] using! hcoeff₀
       _ = (2 : ℝ) ^ (X * (A : ℝ)) := hpow
       _ ≤ (2 : ℝ) ^ affineComponentCoefficientExponent 5 s w b :=
         Real.rpow_le_rpow_of_exponent_le (by norm_num) hexp
@@ -489,7 +490,7 @@ noncomputable def degreeFiveFourTranslationSource
           8 * (w : ℝ) * Real.logb 2 (b + 1)) :=
         Real.rpow_le_rpow_of_exponent_le (by norm_num)
           (affineComponentCoefficientExponent_le_widthCost
-            5 s w b (by norm_num) hs2 (by simpa only [s] using hw))
+            5 s w b (by norm_num) hs2 (by simpa only [s] using! hw))
   exact translationLayerSource block P H
     (by rw [hvEq]; omega) hm hD
 

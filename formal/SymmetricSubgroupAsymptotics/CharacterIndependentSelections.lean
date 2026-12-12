@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.IndependentBinarySelections
-import Mathlib.Data.Fintype.Powerset
+module
+
+public import SymmetricSubgroupAsymptotics.IndependentBinarySelections
+public import Mathlib.Data.Fintype.Powerset
+
+@[expose] public section
 
 /-!
 # Independent selections among original character occurrences
@@ -11,6 +15,7 @@ moment bound is supplied by this combinatorial statement.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite

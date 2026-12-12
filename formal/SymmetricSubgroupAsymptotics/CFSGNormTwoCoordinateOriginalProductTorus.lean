@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSimpleParameters
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootTorusConjugation
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckTorusHom
-import SymmetricSubgroupAsymptotics.CFSGProductTorusAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSimpleParameters
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootTorusConjugation
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckTorusHom
+public import SymmetricSubgroupAsymptotics.CFSGProductTorusAction
+
+@[expose] public section
 
 /-! The actual inner product torus in the same original projective group
 realizes the literal Cartan scaling map on every positive simple root.
 No prescribed diagonal automorphism is assumed to be inner. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalProductTorus
@@ -82,7 +87,7 @@ theorem original_torus_simple_action [IsSimpleGroup (Projective (cartan b₀ s�
   rw [← map_inv, ← map_mul, ← map_mul]
   apply congrArg (originalProjection A hd hs hp ho K i)
   apply Subtype.ext
-  simpa only [hpair] using torus_conjugate_selected_root A hd hs hp ho K j t (s₀ k) a
+  simpa only [hpair] using! torus_conjugate_selected_root A hd hs hp ho K j t (s₀ k) a
 
 /-- Actual inner words realize every vector in the Cartan monomial image. -/
 theorem original_product_torus_simple_action [IsSimpleGroup (Projective (cartan b₀ s₀) K)]

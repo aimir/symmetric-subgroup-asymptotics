@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGPSLTwoPairRestriction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPSLTwoPairRestriction
+
+@[expose] public section
 
 /-! The original projective torus acts faithfully by inner automorphisms
 and preserves the same opposite pair. Equality of its root scalars is
 charged only modulo its actual square-one projective kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

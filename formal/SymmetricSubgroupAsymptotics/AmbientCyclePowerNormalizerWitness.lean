@@ -4,6 +4,7 @@ import Mathlib.Algebra.Group.Conj
 /-! Two literal power-conjugacy identities certify cyclic-normalizer
 membership, without any order or coprimality premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.AmbientCyclePowerNormalizerWitness
 variable {G : Type*} [Group G]
 
@@ -27,8 +28,8 @@ theorem mem_normalizer_zpowers (sigma a : G) (r s : ℕ)
   constructor
   · exact conjugate_mem_zpowers_of_power sigma a r hforward z
   · intro hz
-    have hi : sigma⁻¹*a*(sigma⁻¹)⁻¹=a^s := by simpa only [inv_inv] using hinverse
+    have hi : sigma⁻¹*a*(sigma⁻¹)⁻¹=a^s := by simpa only [inv_inv] using! hinverse
     have hh := conjugate_mem_zpowers_of_power sigma⁻¹ a s hi (sigma*z*sigma⁻¹) hz
-    simpa [mul_assoc] using hh
+    simpa [mul_assoc] using! hh
 
 end SymmetricSubgroupAsymptotics.AmbientCyclePowerNormalizerWitness

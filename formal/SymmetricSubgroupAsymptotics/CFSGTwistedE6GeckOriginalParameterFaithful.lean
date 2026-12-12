@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckSimpleGeneration
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckSimpleGeneration
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeTorus
+
+@[expose] public section
 
 /-! Actual ORIGINAL automorphisms are determined by the displayed signed
 simple parameters. The equalizer is pulled back along the literal J
@@ -7,6 +11,7 @@ projection, and genuine fixed-height generation proves it is all J.
 Positive parameters alone suffice within the opposed-Sylow stabilizer,
 by the already proved original mixed A2 negative-parameter rigidity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -68,17 +73,17 @@ theorem eq_one_of_positive_simple_parameters_fixed (q : CFSG.PrimePower)
     cases neg
     · exact hpair j a
     · have hj : j≠j.rev := by fin_cases j <;> decide
-      simpa only [RingEquiv.refl_apply,one_mul,inv_one] using
+      simpa only [RingEquiv.refl_apply,one_mul,inv_one] using!
         paired_negative_of_positive q f hU hV j j.rev hj (RingEquiv.refl (q.Extension 2)) 1 1 one_ne_zero one_ne_zero
-          (fun t=>by simpa only [RingEquiv.refl_apply,one_mul] using hpair j t)
-          (fun t=>by simpa only [RingEquiv.refl_apply,one_mul] using hpair j.rev t) a
+          (fun t=>by simpa only [RingEquiv.refl_apply,one_mul] using! hpair j t)
+          (fun t=>by simpa only [RingEquiv.refl_apply,one_mul] using! hpair j.rev t) a
   · intro neg j a
     cases neg
     · exact hsingle j a
     · have hj : j≠j.rev := by fin_cases j <;> decide
-      simpa only [RingEquiv.refl_apply,one_mul,inv_one] using
+      simpa only [RingEquiv.refl_apply,one_mul,inv_one] using!
         singleton_negative_of_positive q f hU hV j j.rev hj (RingEquiv.refl (Coefficient q)) 1 1 one_ne_zero one_ne_zero
-          (fun t=>by simpa only [RingEquiv.refl_apply,one_mul] using hsingle j t)
-          (fun t=>by simpa only [RingEquiv.refl_apply,one_mul] using hsingle j.rev t) a
+          (fun t=>by simpa only [RingEquiv.refl_apply,one_mul] using! hsingle j t)
+          (fun t=>by simpa only [RingEquiv.refl_apply,one_mul] using! hsingle j.rev t) a
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalParameterFaithful

@@ -5,6 +5,7 @@ survival predicate. In particular a surviving regular C3 elsewhere in the
 literal complement does not prevent using the same semisimple comparator.
 The complete sum over the original normal axes is bounded only once. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics
@@ -28,8 +29,9 @@ theorem fusionCompleteSourceSum_le {w b : ℕ}
     exact Finset.sum_le_sum (fun N _ =>
       fusionSurvivingEpiCount_le_groupEpimorphism_card U P N J)
   exact hs.trans (by
-    simpa only [completeQuotientWeight,completeQuotientCount,Nat.cast_sum]
-      using C.outerSum_le (J := J))
+    have h := C.outerSum_le (J := J)
+    simp only [completeQuotientWeight,completeQuotientCount,Nat.cast_sum] at h ⊢
+    convert h)
 
 end SemisimpleNormalChart
 
@@ -81,9 +83,9 @@ theorem arbitrary_predicate_kernel_bound (b : ℕ)
     (D.coefficient b) 0 D.eta D.theta D.delta D.cutoff
     (D.coefficient_nonneg b) le_rfl (by
       intro J
-      simpa only [zero_mul,add_zero] using D.arbitrary_predicate_source_bound b P J)
+      simpa only [zero_mul,add_zero] using! D.arbitrary_predicate_source_bound b P J)
   simpa only [D.alpha_eq,fusionWidthColdKernel,zero_mul,mul_zero,zero_div,add_zero]
-    using h
+    using! h
 
 end Non2UnipotentPrefixFiniteMenu.PreE7SemisimpleCompleteSourceData
 end SymmetricSubgroupAsymptotics

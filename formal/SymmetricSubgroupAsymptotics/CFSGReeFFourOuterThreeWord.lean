@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterSignedConjugation
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeWeylInvolutions
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativePositiveSubgroups
-import Mathlib.Algebra.CharP.Two
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterSignedConjugation
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeWeylInvolutions
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativePositiveSubgroups
+public import Mathlib.Algebra.CharP.Two
+
+@[expose] public section
 
 /-! The literal positive outer parameter at one and its actual relative
 Weyl element satisfy the order-three product relation. This is transported
 from the checked original positive/negative word, not an identification
 with a rank-one finite group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOuterThreeWord
@@ -46,7 +51,7 @@ theorem outerWeyl_three_word (m : ℕ) :
 
 private theorem product_cube {G : Type*} [Group G] (x w : G)
     (hw : w⁻¹ = w) (hword : w = x * (w*x*w⁻¹) * x) : (w*x)^3 = 1 := by
-  have he : w = x*w*x*w*x := by simpa only [hw, mul_assoc] using hword
+  have he : w = x*w*x*w*x := by simpa only [hw, mul_assoc] using! hword
   calc
     (w*x)^3 = w*(x*w*x*w*x) := by
       simp only [pow_succ, pow_zero, one_mul, mul_assoc]
@@ -64,7 +69,7 @@ theorem outerInvolution_conjugates_product_square (m : ℕ) :
     outerInvolution m * (outerFixedWeyl m * outerInvolution m) * (outerInvolution m)⁻¹ =
       (outerFixedWeyl m * outerInvolution m)^2 := by
   have hx : (outerInvolution m)⁻¹ = outerInvolution m :=
-    (eq_inv_of_mul_eq_one_left (by simpa only [pow_two] using outerInvolution_square m)).symm
+    (eq_inv_of_mul_eq_one_left (by simpa only [pow_two] using! outerInvolution_square m)).symm
   have hw : (outerFixedWeyl m)⁻¹ = outerFixedWeyl m :=
     Subtype.ext (outerRelativeWeyl_inv m)
   have hr : (outerFixedWeyl m * outerInvolution m)⁻¹ =

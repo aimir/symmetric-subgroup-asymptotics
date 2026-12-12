@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoZeroSixteenInterface
 on 16 points are reduced. These charts do not assert a minimal-block
 profile, a zero ternary core, or a quotient-socle bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace PrimitiveAffineDegreeTwoZeroSixteenFourByFourCharts

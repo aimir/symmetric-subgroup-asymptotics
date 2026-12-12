@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalAutomorphism
-import SymmetricSubgroupAsymptotics.CFSGSerreModelHomGraph
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalAutomorphism
+public import SymmetricSubgroupAsymptotics.CFSGSerreModelHomGraph
+
+@[expose] public section
 
 /-! Functionality of the literal ORIGINAL ReeF4 twist graph, including
 the Tits defining field. The constructed homomorphism acts on the
 original Model itself; no lift to ambient linear automorphisms or
 fixed points of a quotient is assumed. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

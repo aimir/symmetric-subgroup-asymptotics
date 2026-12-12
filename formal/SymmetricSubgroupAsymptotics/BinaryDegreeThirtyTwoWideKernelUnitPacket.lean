@@ -12,6 +12,9 @@ whole kernel head four has an all-normal unit packet. The three original
 coordinate states are selected internally; no rank-ten hypothesis or
 outer split is inferred. Only the fullconstant order-two capacity is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -28,7 +31,7 @@ theorem rank_nine_rank_six_top_wide_kernel_all_normal_unit
     (N : Subgroup U) [N.Normal] (hnonab : ¬∀ a b : U ⧸ N,a*b=b*a) :
     ∃ V : Subgroup (U ⧸ N),V.Normal ∧
       commutatorLog V+centralLog V≤16 ∧ centralLog V≤8 := by
-  have hdegree : Nat.card X=32 := by simpa only [Nat.card_fin] using F.card_points
+  have hdegree : Nat.card X=32 := by simpa only [Nat.card_fin] using! F.card_points
   have hexp := binary_degree_thirty_two_rank_nine_abelianization_exponent U hU hdegree hrank
   have hAb : Nat.card (Abelianization U)=512 := by
     rw [pGroup_abelianization_card_eq_pow_genRank 2 hU hexp,hrank]

@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.Non2PreE7Y1RankTailDecay
 index. Any fixed factorial power is absorbed by the same quadratic deficit.
 The actual subgroup sum must still be proved by the source constructor. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
@@ -63,7 +64,7 @@ theorem raw_eventually
         ring
   have hsq : (M : ℝ)^2/16-(q : ℝ)*(51/200)*b ≤
       (b : ℝ)^2/16-(b : ℝ)^2/40000+1/4 := by
-    simpa only [M,q,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat] using
+    simpa only [M,q,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat] using!
       y1RankTail_squareCompletion b
   have herr : epsilon*(M : ℝ)^2 ≤ 9*epsilon*(b : ℝ)^2 := by
     nlinarith [mul_le_mul_of_nonneg_left hM2 hepsilon.le]

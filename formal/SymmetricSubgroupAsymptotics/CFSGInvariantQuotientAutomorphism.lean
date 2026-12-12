@@ -1,10 +1,15 @@
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.Algebra.Group.Action.End
+module
+
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.Algebra.Group.Action.End
+
+@[expose] public section
 
 /-! An actual automorphism action preserving the kernel of a surjective
 additive quotient acts on that quotient. The kernel need not be
 characteristic under automorphisms outside the given action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGInvariantQuotientAutomorphism
@@ -41,8 +46,8 @@ theorem quotientAddAut_first (a : A) (g : G) :
     quotientAddAut pi hpi rho hker a (pi g).toAdd=(pi (rho a g)).toAdd :=
   congrArg (fun z : Multiplicative V => z.toAdd) (quotientMulAut_first pi hpi rho hker a g)
 
-def quotientAddAutHom : A →* AddAut V where
-  toFun := quotientAddAut pi hpi rho hker
+def quotientAddAutHom : A →* Multiplicative (AddAut V) where
+  toFun a := Multiplicative.ofAdd (quotientAddAut pi hpi rho hker a)
   map_one' := by
     apply AddEquiv.ext
     intro v

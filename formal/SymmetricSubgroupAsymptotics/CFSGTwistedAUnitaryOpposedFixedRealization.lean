@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNormalizedPointDetermination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNormalizedPointDetermination
+
+@[expose] public section
 
 /-! A literal rank3/4 point permutation fixing its original opposed
 planes is realized by a CONSTRUCTED linear similitude. The common mixed
 ratio and the odd middle coefficient are both derived, not supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

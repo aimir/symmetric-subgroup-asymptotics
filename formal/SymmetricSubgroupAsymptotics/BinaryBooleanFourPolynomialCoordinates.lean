@@ -7,6 +7,9 @@ import Mathlib.LinearAlgebra.Matrix.ToLin
 Evaluation and coefficient extraction are the same subset-incidence map
 in characteristic two. Multiplication below is explicitly pointwise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators

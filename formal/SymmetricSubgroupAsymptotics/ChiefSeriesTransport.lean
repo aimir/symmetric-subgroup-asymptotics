@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.SimpleChiefFamilies
+module
+
+public import SymmetricSubgroupAsymptotics.SimpleChiefFamilies
+
+@[expose] public section
 
 /-! Transport symbolic chief charts back to an original group through
 an actual group equivalence. Every subgroup is the literal inverse image;

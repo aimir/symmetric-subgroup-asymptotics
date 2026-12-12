@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeightLeadingKernel
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeightLeadingKernel
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-! UNIQUE one-height collection in the actual Geck matrix U. Two
 height-h words followed by higher remainders have the same parameters
@@ -19,7 +23,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
     [Fintype (Roots A)] [DecidableEq (Roots A)]
     [(rootPairing A hs hp).IsReduced] [(rootPairing A hs hp).IsIrreducible]
 local notation "b₀" => coordinateBase A hd hs hp ho
-private abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
+abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
 
 theorem height_factor_parameters_unique (K : Type) [Field K] (h : ℤ) (hh : 0<h)
     (c d : ExactHeightRoot A h→K) (y z : PositiveGroup A hd hs hp ho K)
@@ -30,7 +34,7 @@ theorem height_factor_parameters_unique (K : Type) [Field K] (h : ℤ) (hh : 0<h
   have hlead := congrArg (fun x : PositiveGroup A hd hs hp ho K=>
     CFSGGradedMatrixSingleDegreeSpan.degreePart (heightWeight A hd hs hp ho) h
       ((x.val : CoordMat A hd hs hp ho K)-1)) he
-  dsimp only at hlead
+  dsimp (config := { failIfUnchanged := false }) only at hlead
   rw [factored_height_leading A hd hs hp ho K h hh c y hy,
     factored_height_leading A hd hs hp ho K h hh d z hz] at hlead
   exact root_family_coefficients_unique A hd hs hp ho K

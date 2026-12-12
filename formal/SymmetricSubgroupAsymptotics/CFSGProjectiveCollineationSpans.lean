@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGProjectiveCollineationSubspaces
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveCollineationSubspaces
+
+@[expose] public section
 
 /-! Exact transport of spans, and fixed coordinate spans, under the original
 projective collineation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical LinearAlgebra.Projectivization
@@ -56,6 +61,6 @@ theorem mem_span_fixed_iff (f : collineationGroup (F:=F) (n:=n))
     (p : Points (F:=F) (n:=n)) :
     f.val p∈Projectivization.Subspace.span S↔p∈Projectivization.Subspace.span S := by
   have he := mem_mapSubspace f (Projectivization.Subspace.span S) (f.val p)
-  simpa only [mapSubspace_span_eq_of_fixed f S hS,Equiv.symm_apply_apply] using he
+  simpa only [mapSubspace_span_eq_of_fixed f S hS,Equiv.symm_apply_apply] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGProjectiveFrameCoordinates

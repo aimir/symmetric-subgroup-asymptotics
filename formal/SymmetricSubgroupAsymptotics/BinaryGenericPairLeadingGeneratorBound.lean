@@ -7,6 +7,9 @@ derivatives and prescribed pointwise kernel shears. Exact translation
 formulas are not required. The proof composes operators in the original
 acting algebra. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryGenericPairLeadingGeneratorBound
@@ -68,7 +71,7 @@ theorem exists_operator_of_raises (Allowed : Finset (Fin 4) → Prop)
     obtain ⟨r, hr⟩ := hshear v a (differenceIndex b a) hv hAllowed (difference_disjoint a b)
     obtain ⟨q, hq⟩ := exists_operator_of_leading_derivatives C hderivative false (r • v)
       (unionIndex (differenceIndex b a) a) b hr (union_difference_contains a b)
-    exact ⟨q * r, by simpa only [mul_smul] using hq⟩
+    exact ⟨q * r, by simpa only [mul_smul] using! hq⟩
   · change support b ⊆ support a at hab
     exact exists_operator_of_leading_derivatives C hderivative true v a b hv hab
 
@@ -93,10 +96,10 @@ theorem generating_finset_le_of_width
     cases l <;> simp [Raises]
   · intro v a b hv hab
     have hv' : FiniteRowLeadingWeight.HasLeading (C v) (index (index.symm a)) := by
-      simpa only [Equiv.apply_symm_apply] using hv
+      simpa only [Equiv.apply_symm_apply] using! hv
     obtain ⟨r, hr⟩ := exists_operator_of_raises C Allowed hderivative hshear v
       (index.symm a) (index.symm b) hv' hab
-    exact ⟨r, by simpa only [Equiv.apply_symm_apply] using hr⟩
+    exact ⟨r, by simpa only [Equiv.apply_symm_apply] using! hr⟩
   · intro s hs
     let t := s.image index.symm
     have ht : IsAntichain (Raises Allowed) (t : Set Monomial) := by

@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleTwoOrbits
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalProjectiveNaturalEquivalence
-import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
-import Mathlib.Data.Nat.Prime.Int
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleTwoOrbits
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalProjectiveNaturalEquivalence
+public import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+public import Mathlib.Data.Nat.Prime.Int
+
+@[expose] public section
 
 /-! The actual two-source orbit bound acts on the SAME original G2
 central quotient. Its checked Model equivalence supplies honest moved
 root parameters; simplicity is used only for moved cosets of a proper
 subgroup. No finite action census or automorphism lift is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoCharacteristicThreeMiddleIndex

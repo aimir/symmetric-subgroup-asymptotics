@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalExchange
-import SymmetricSubgroupAsymptotics.CFSGHermitianSingularRay
-import SymmetricSubgroupAsymptotics.CFSGLinearFunctionalKernelScalar
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalExchange
+public import SymmetricSubgroupAsymptotics.CFSGHermitianSingularRay
+public import SymmetricSubgroupAsymptotics.CFSGLinearFunctionalKernelScalar
+
+@[expose] public section
 
 /-! Fixed actual singular points determine restricted Hermitian
 functional kernels. Proportionality retains the genuine field
 involution on the first vector variable. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan

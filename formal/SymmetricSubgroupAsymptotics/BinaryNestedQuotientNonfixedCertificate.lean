@@ -77,7 +77,7 @@ theorem comp_nonfixed_le_end_finrank
         representationGeneratedBy_of_surjective
           (inflatedRepresentation gamma tau.dual) (inflatedRepresentation gamma tau).dual
           E.symm.toIntertwiningMap E.symm.surjective hgenComp
-      simpa only [tau, one_mul] using
+      simpa only [tau, one_mul] using!
         schurSocleMultiplicity_le_of_dual_generated
           (inflatedRepresentation gamma tau) 1 hdual (X := S)
   | small A B hAB hsmall =>

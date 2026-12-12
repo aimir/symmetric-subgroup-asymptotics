@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGPolarSubspacePoints
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPolarSubspacePoints
+
+@[expose] public section
 
 /-! Natural isometries transport literal singular submodules and
 preserve their dimension. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGPolarSubspacePoints
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]

@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.Non2LiftBound
 coordinates through its Schreier words. No original group closure/table
 or normal census is a premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalKernelModuleChart
 variable {G Q V ι : Type} [Group G] [Group Q] [AddCommGroup V] [Module (ZMod 2) V]

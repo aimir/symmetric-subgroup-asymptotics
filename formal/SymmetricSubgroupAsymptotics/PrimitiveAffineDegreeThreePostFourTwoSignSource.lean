@@ -13,6 +13,7 @@ blocks.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -86,7 +87,7 @@ noncomputable def degreeThreePostFourTwoSignQuotientEnvelope
         have h := D.completeQuotientWeight_le J
         rw [Non2UnipotentPrefixFiniteMenu.completeQuotientWeight_congr e J]
           at h
-        simpa only [zero_mul, Real.rpow_zero, mul_one] using h }
+        simpa only [zero_mul, Real.rpow_zero, mul_one] using! h }
 
 private theorem two_rpow_oneHundredSeventy_width_le_menuMass
     {w : ℕ} (hw : 36 ≤ w) (b : ℕ) :
@@ -107,7 +108,7 @@ private theorem two_rpow_oneHundredSeventy_width_le_menuMass
     have hstrict : (10 : ℝ) / 3 < 5 * Real.log 2 := by
       nlinarith
     exact le_trans (le_of_lt hstrict) (by
-      simpa only [Nat.cast_ofNat] using hmono)
+      simpa only [Nat.cast_ofNat] using! hmono)
   have hw0 : (0 : ℝ) ≤ w := by positivity
   nlinarith [sq_nonneg
     (Real.log ((w + b + 2 : ℕ) : ℝ) - 10 / 3)]
@@ -162,7 +163,7 @@ theorem degreeThreePostFourTwoSign_coefficient_menu
       (QuotientGroup.mk'_surjective S.C)
   rcases hHcases with ⟨hs6, _hH⟩ | ⟨hs12, hH⟩ | ⟨hs18, hH⟩
   · rcases hs with hs | hs <;> omega
-  · have hw : w = 36 := by simpa only [hr, hs12] using width_eq block
+  · have hw : w = 36 := by simpa only [hr, hs12] using! width_eq block
     have hRpow : Nat.card (preE7NonPairAction w U ⧸ E block P) ≤
         2 ^ 31 := by
       rw [hs12] at hR
@@ -229,7 +230,7 @@ theorem degreeThreePostFourTwoSign_coefficient_menu
         norm_num
       _ ≤ _ := two_rpow_oneHundredSeventy_width_le_menuMass
         (hw.symm ▸ (by norm_num : 36 ≤ 36)) b
-  · have hw : w = 54 := by simpa only [hr, hs18] using width_eq block
+  · have hw : w = 54 := by simpa only [hr, hs18] using! width_eq block
     have hRpow : Nat.card (preE7NonPairAction w U ⧸ E block P) ≤
         2 ^ 55 := by
       rw [hs18] at hR
@@ -309,7 +310,7 @@ theorem degreeThreePostFourTwoSign_margin
           ternaryWidthCore (Nat.card block.Points)
             ((Nat.card block.Points).factorization 3) := by
   have hw : w = 3 * Nat.card block.Points := by
-    simpa only [hr] using width_eq block
+    simpa only [hr] using! width_eq block
   have hlog : Real.logb 2 3 ≤ 8 / 5 := by
     have hp : (3 : ℝ) ^ (5 : ℕ) < (2 : ℝ) ^ (8 : ℕ) := by norm_num
     have h := Real.logb_lt_logb (by norm_num : (1 : ℝ) < 2)
@@ -317,7 +318,7 @@ theorem degreeThreePostFourTwoSign_margin
     simp only [Real.logb_pow,
       Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2), mul_one] at h
     exact (le_div_iff₀ (by norm_num : (0 : ℝ) < 5)).2 (by
-      simpa only [mul_comm] using le_of_lt h)
+      simpa only [mul_comm] using! le_of_lt h)
   have hf12 : (12 : ℕ).factorization 3 = 1 := by decide +kernel
   have hf18 : (18 : ℕ).factorization 3 = 2 := by decide +kernel
   rcases hs with hs | hs
@@ -352,7 +353,7 @@ noncomputable def degreeThreePostFourTwoSignSource
   let T := translationLayerEnvelopeOver block P H Q
   have hpd := degreeThree_translation_prime_dim block P hr
   have hp : (elementaryChart block P).p = 3 := by
-    simpa only [elementaryChart, localTranslationChart] using hpd.1
+    simpa only [elementaryChart, localTranslationChart] using! hpd.1
   have hcap : H.capacity = ternaryWidthCore (Nat.card block.Points)
       ((Nat.card block.Points).factorization 3) :=
     degreeThreeTernaryWidthJointCapacity_capacity block P hTraceyHalf
@@ -372,13 +373,13 @@ noncomputable def degreeThreePostFourTwoSignSource
           (by norm_num)) H.capacity_nonneg
       exponent_margin := by
         have hm := degreeThreePostFourTwoSign_margin block hr hs
-        simpa only [hcap] using hm
+        simpa only [hcap] using! hm
       tail_window := by
         rcases hs with hs | hs
-        · have hw36 : w = 36 := by simpa only [hr, hs] using width_eq block
+        · have hw36 : w = 36 := by simpa only [hr, hs] using! width_eq block
           rw [hw36]
           norm_num [preE7CharacterWindow, preE7CharacterRho, halfDegree]
-        · have hw54 : w = 54 := by simpa only [hr, hs] using width_eq block
+        · have hw54 : w = 54 := by simpa only [hr, hs] using! width_eq block
           rw [hw54]
           norm_num [preE7CharacterWindow, preE7CharacterRho, halfDegree]
       complete_bound := by
@@ -388,7 +389,7 @@ noncomputable def degreeThreePostFourTwoSignSource
           translationLayerEnvelopeOver_eta,
           translationLayerEnvelopeOver_coefficient,
           degreeThreePostFourTwoSignQuotientEnvelope, hp, zero_add,
-          zero_mul, Real.rpow_zero, mul_one, add_zero] using h
+          zero_mul, Real.rpow_zero, mul_one, add_zero] using! h
       main_menu := by
         intro b
         exact degreeThreePostFourTwoSign_coefficient_menu block P

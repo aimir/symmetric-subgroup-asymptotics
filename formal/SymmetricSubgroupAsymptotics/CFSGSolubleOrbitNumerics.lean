@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.LargeOrbitGeneratorNumerics
 This allows the asymptotic soluble recurrence to avoid both sharp primitive
 inputs. The scalar constant is intentionally loose. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSolubleOrbitNumerics
 open LargeOrbitGeneratorNumerics
@@ -16,7 +19,7 @@ theorem sqrt_quadratic_le_binary_exp (a : ℝ) (ha : 0 ≤ a) :
   have hp : 1+(a^2+a)/256 ≤ Real.exp (a/8) := by
     have he := Real.add_one_le_exp (a/16)
     have hsq : (1+a/16)^2 ≤ (Real.exp (a/16))^2 :=
-      by simpa only [add_comm (a/16) 1] using pow_le_pow_left₀ (by positivity : 0 ≤ a/16+1) he 2
+      by simpa only [add_comm (a/16) 1] using! pow_le_pow_left₀ (by positivity : 0 ≤ a/16+1) he 2
     have heq : (Real.exp (a/16))^2 = Real.exp (a/8) := by
       rw [sq, ← Real.exp_add]; congr 1; ring
     rw [heq] at hsq
@@ -98,6 +101,6 @@ theorem block_recurrence (r s : ℕ) (hr : 2 ≤ r) (hs : 2 ≤ s) :
   have hlog : Real.logb 2 (r*s:ℕ) = a+b := by
     rw [Nat.cast_mul, Real.logb_mul (by linarith : (r:ℝ)≠0) (by linarith : (s:ℝ)≠0)]
   rw [hlog, Nat.cast_mul]
-  simpa only [mul_assoc] using hfirst.trans hscaled
+  simpa only [mul_assoc] using! hfirst.trans hscaled
 
 end SymmetricSubgroupAsymptotics.CFSGSolubleOrbitNumerics

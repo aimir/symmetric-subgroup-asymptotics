@@ -8,6 +8,7 @@ import SymmetricSubgroupAsymptotics.FaithfulFiniteActionImage
 has faithful primitive coset action, hence the original ambient group
 has rank≤3. The original group need not itself be simple or even. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OneFactorSocleEightCosetOrdinaryGenerators
 open PrimitiveSocleRawStructure
@@ -26,11 +27,11 @@ theorem genRank_le_three {G X : Type} [Group G] [Finite G] [Finite X]
     apply IsMulCommutative.of_comm
     intro a b
     have he := congrArg eS (hh.is_comm.comm (eS.symm a) (eS.symm b))
-    simpa only [map_mul,eS.apply_symm_apply] using he
+    simpa only [map_mul,eS.apply_symm_apply] using! he
   have hN : N≠⊤ := by intro ht; rw [ht,Subgroup.index_top] at hN8; omega
   have hnotS : ¬S≤N := by
     intro hSN
-    have ht : N=⊤ := by simpa only [sup_eq_left.mpr hSN] using hsupS
+    have ht : N=⊤ := by simpa only [sup_eq_left.mpr hSN] using! hsupS
     exact hN ht
   have hcore : N.normalCore=⊥ := by
     by_contra hh
@@ -58,7 +59,7 @@ theorem genRank_le_three {G X : Type} [Group G] [Finite G] [Finite X]
         intro s hs
         have hh : (⟨s,hs⟩ : S) ∈ L.subgroupOf S := by rw [ht]; trivial
         exact hh
-      simpa only [sup_eq_left.mpr hSL] using hLS
+      simpa only [sup_eq_left.mpr hSL] using! hLS
     have hmin := nonabelianSimple_proper_index_five_le
       (fun hh => hnS (isMulCommutative_iff.mpr hh)) (L.subgroupOf S) hproper
     have hidx := NormalSubgroupSylowNormalizerIndex.index_eq_of_sup_eq_top S L hLS

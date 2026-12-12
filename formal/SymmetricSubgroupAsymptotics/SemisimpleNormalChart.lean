@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.Subgroup.Simple
-import Mathlib.Data.Fintype.Basic
+module
+
+public import Mathlib.GroupTheory.Subgroup.Simple
+public import Mathlib.Data.Fintype.Basic
+
+@[expose] public section
 
 /-! # A finite direct-product chart for a semisimple normal subgroup -/
 

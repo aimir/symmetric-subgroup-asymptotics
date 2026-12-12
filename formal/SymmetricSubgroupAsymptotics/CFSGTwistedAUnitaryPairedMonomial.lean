@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPairedRotation
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMonomialEntries
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPairedRotation
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMonomialEntries
+
+@[expose] public section
 
 /-! Literal monomial chart of the actual paired Weyl word, with all
 nonzero signed row weights retained. The four-coordinate proof is

@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActiveFiberPermutation
 /-! Every orbit in the constructed compressed action stays in its
 original fiber. Its size bound is proved by an explicit injection. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActiveFiberOrbitBounds

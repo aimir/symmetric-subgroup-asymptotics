@@ -1,4 +1,8 @@
-import Mathlib.FieldTheory.Finite.GaloisField
+module
+
+public import Mathlib.FieldTheory.Finite.GaloisField
+
+@[expose] public section
 
 /-! The actual automorphism group of a finite field. Every ring
 automorphism fixes its prime field, so it is an actual power of the
@@ -6,6 +10,7 @@ arithmetic Frobenius, with exact order and cardinality equal to the
 prime-field extension degree. This file makes no assertion identifying
 field automorphisms with outer automorphisms of a simple group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -47,7 +52,7 @@ theorem bijective_primeFrobenius_pow :
     rfl
   have hb := (primeFieldAutEquiv F p).symm.bijective.comp
     (FiniteField.bijective_frobeniusAlgEquivOfAlgebraic_pow (ZMod p) F)
-  simpa only [Function.comp_def,he] using hb
+  simpa only [Function.comp_def,he] using! hb
 
 theorem exists_primeFrobenius_pow (σ : F ≃+* F) :
     ∃ k : Fin (Module.finrank (ZMod p) F),primeFrobenius F p^k.val=σ :=
@@ -70,7 +75,7 @@ theorem card_ringAut : Nat.card (F ≃+* F)=Module.finrank (ZMod p) F := by
   have hc := Nat.card_congr (Equiv.ofBijective
     (fun k : Fin (Module.finrank (ZMod p) F) => primeFrobenius F p^k.val)
     (bijective_primeFrobenius_pow F p))
-  simpa only [Nat.card_fin] using hc.symm
+  simpa only [Nat.card_fin] using! hc.symm
 
 /-- The cardinality of the original field is the characteristic to the
 exact cardinality of its actual automorphism group. -/

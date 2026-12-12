@@ -23,14 +23,14 @@ theorem model_card : Nat.card Model=2^7*3 := by
   norm_num
 
 theorem card_dvd_single_cubic (B : Subgroup Model) : Nat.card B∣2^7*3 := by
-  simpa only [model_card] using B.card_subgroup_dvd_card
+  simpa only [model_card] using! B.card_subgroup_dvd_card
 
-theorem isSolvable (B : Subgroup Model) : IsSolvable B := by
-  letI : IsSolvable (Equiv.Perm (Fin 4)) := naturalS4_isSolvable
+theorem isSolvable (B : Subgroup Model) : Group.IsSolvable B := by
+  letI : Group.IsSolvable (Equiv.Perm (Fin 4)) := naturalS4_isSolvable
   let pi := LinearSemidirectActualImageKernelChart.top action B
   let A := LinearSemidirectActualImageKernelChart.kernelModule action B
   let E := LinearSemidirectActualImageKernelChart.originalKernelChart action B
-  letI : IsSolvable (Image action B) := solvable_of_solvable_injective
+  letI : Group.IsSolvable (Image action B) := solvable_of_solvable_injective
     (f := (Image action B).subtype) Subtype.val_injective
   exact E.isSolvable_of_solvable_base pi A
 

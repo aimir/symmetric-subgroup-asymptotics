@@ -1,10 +1,15 @@
-import Mathlib.RepresentationTheory.Subrepresentation
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+module
+
+public import Mathlib.RepresentationTheory.Subrepresentation
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+
+@[expose] public section
 
 /-! Independent finite certificates for every invariant axis of one
 retained binary module. Completeness follows from finite point additions;
 it is not an assumption that the supplied list covers all submodules. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

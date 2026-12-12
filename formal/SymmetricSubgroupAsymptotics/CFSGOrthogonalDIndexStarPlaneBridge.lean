@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexStarVectorBridge
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticStarPairs
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexR11Action
-import SymmetricSubgroupAsymptotics.CFSGTwoDimensionalCompanion
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexStarVectorBridge
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticStarPairs
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexR11Action
+public import SymmetricSubgroupAsymptotics.CFSGTwoDimensionalCompanion
+
+@[expose] public section
 
 /-! The exact local star-bridge axiom on the ORIGINAL quadratic
 singular two-planes, in every characteristic. Its extra not-both-R11
 premise is used to obtain the quadratic-shell vector; it is not dropped
 in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPlaneFamilyAction
@@ -40,7 +45,7 @@ theorem exists_star_bridge (s : ℕ) (u : Index (s + 5) → K) (hu : u ≠ 0)
   have hut : A.polarBilin u t = 0 := polar_zero_of_singular A T.val T.property.2 u t huT ht
   have hvw : A.polarBilin v w ≠ 0 := by
     apply pairing_ne_zero_of_nonsingular_join A u v w hQu hQv hQw huv huw
-    simpa only [hspanP, hspanQ] using hPQ.2
+    simpa only [hspanP, hspanQ] using! hPQ.2
   have hav : A.polarBilin v t = 0 ∨ A.polarBilin w t = 0 := by
     by_cases hvt : A.polarBilin v t = 0
     · exact Or.inl hvt

@@ -11,6 +11,9 @@ All field calculations below concern three vectors in a two-dimensional space.
 There is no multiplication-table certificate or classification premise. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical Matrix
 open Equiv Subgroup MulAction
@@ -36,7 +39,7 @@ private theorem matrix_mulVec_ne_zero (g : LinearFive) (v : VectorFive) (hv : v 
   intro hz
   apply hv
   apply (Matrix.GeneralLinearGroup.toLin g).toLinearEquiv.injective
-  simpa using hz
+  simpa using! hz
 
 private theorem lineAction_mk (g : LinearFive) (v : VectorFive) (hv : v ≠ 0) :
     lineAction g (Projectivization.mk (ZMod 5) v hv) =
@@ -84,19 +87,19 @@ theorem lineAction_ker : lineAction.ker = Subgroup.center LinearFive := by
     have hdiag : (g : Matrix (Fin 2) (Fin 2) (ZMod 5)) 1 1 = ↑a := by
       calc
         (g : Matrix (Fin 2) (Fin 2) (ZMod 5)) 1 1 = ↑c := by
-          simpa only [← ha1, zero_add] using hc1.symm
+          simpa only [← ha1, zero_add] using! hc1.symm
         _ = (g : Matrix (Fin 2) (Fin 2) (ZMod 5)) 0 0 := by
-          simpa only [← hb0, add_zero] using hc0
+          simpa only [← hb0, add_zero] using! hc0
         _ = ↑a := ha0.symm
     rw [Matrix.GeneralLinearGroup.center_eq_range_scalar]
     refine ⟨a, ?_⟩
     apply Matrix.GeneralLinearGroup.ext
     intro i j
     fin_cases i <;> fin_cases j
-    · simpa [Matrix.GeneralLinearGroup.scalar, Matrix.scalar] using ha0
-    · simpa [Matrix.GeneralLinearGroup.scalar, Matrix.scalar] using hb0
-    · simpa [Matrix.GeneralLinearGroup.scalar, Matrix.scalar] using ha1
-    · simpa [Matrix.GeneralLinearGroup.scalar, Matrix.scalar] using hdiag.symm
+    · simpa [Matrix.GeneralLinearGroup.scalar, Matrix.scalar] using! ha0
+    · simpa [Matrix.GeneralLinearGroup.scalar, Matrix.scalar] using! hb0
+    · simpa [Matrix.GeneralLinearGroup.scalar, Matrix.scalar] using! ha1
+    · simpa [Matrix.GeneralLinearGroup.scalar, Matrix.scalar] using! hdiag.symm
   · intro hg
     rw [Matrix.GeneralLinearGroup.center_eq_range_scalar] at hg
     obtain ⟨u, rfl⟩ := hg
@@ -119,7 +122,7 @@ theorem sixAction_ker : sixAction.ker = Subgroup.center LinearFive := by
   constructor
   · intro h
     apply pointsEquiv.permCongrHom.injective
-    simpa only [map_one] using h
+    simpa only [map_one] using! h
   · intro h
     rw [h, map_one]
 

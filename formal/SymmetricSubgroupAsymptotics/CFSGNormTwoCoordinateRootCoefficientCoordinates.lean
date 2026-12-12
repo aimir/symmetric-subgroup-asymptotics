@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootBracketTransport
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixDistinctDegreeCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootBracketTransport
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixDistinctDegreeCoordinates
+
+@[expose] public section
 
 /-! Actual selected coefficients in DISTINCT original integer root
 degrees are independent over EVERY field. Literal lattice-degree

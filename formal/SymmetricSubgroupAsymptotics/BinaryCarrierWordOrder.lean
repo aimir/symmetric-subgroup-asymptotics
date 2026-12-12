@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierWord
-import SymmetricSubgroupAsymptotics.BinaryStructuredOrderConstant
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWord
+public import SymmetricSubgroupAsymptotics.BinaryStructuredOrderConstant
+
+@[expose] public section
 
 /-! Original order budgets for a complete word of bounded carriers.
 The same cap controls the full product, every correlated subgroup and
 every literal normal quotient of an original factor.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierWord

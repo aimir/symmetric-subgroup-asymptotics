@@ -5,6 +5,7 @@ is not a theorem premise. Only square-one, the checked reflection0
 membership, and the literal c/d anchors are established here. Other
 centralizer memberships and E6 pair relations require their own proofs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMonsterE6SelectedReflectionWords
 open CFSG.Models.MonsterConstruction InvolutionBraidTrace CFSGMonsterE8BraidBinding

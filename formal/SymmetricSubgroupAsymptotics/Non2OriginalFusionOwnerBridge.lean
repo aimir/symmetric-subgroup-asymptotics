@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2OriginalFusionPayloadSelection
-import SymmetricSubgroupAsymptotics.Non2OwnerCapacityFrontier
+module
+
+public import SymmetricSubgroupAsymptotics.Non2OriginalFusionPayloadSelection
+public import SymmetricSubgroupAsymptotics.Non2OwnerCapacityFrontier
+
+@[expose] public section
 
 /-!
 # Earlier ownership gives an empty residual axis fibre
@@ -11,6 +15,7 @@ physical earlier ownership of every Goursat reconstruction on the axis.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

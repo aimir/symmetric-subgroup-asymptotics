@@ -10,6 +10,9 @@ actual square-in-kernel and commutator-in-radical constraints are used.
 The sparse row witnesses are checked on 24 coordinate basis vectors,
 without enumerating any of the 2^24 assignments. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -174,7 +177,7 @@ theorem square_carry45 (x : Offsets)
   rw [binaryLinearFunctional_ext_basis (target45_basis _)] at ht
   have hdiv : (4 * i.val + a.val) / 4 = i.val := by omega
   have hmod : (4 * i.val + a.val) % 4 = a.val := by omega
-  simpa only [target45Actual, hdiv, hmod] using ht
+  simpa only [target45Actual, hdiv, hmod] using! ht
 
 /-- For the kernel J², square-in-J² and commuting modulo J³ force all
 three square carries into J³. -/
@@ -203,6 +206,6 @@ theorem square_carry46 (x : Offsets)
   rw [binaryLinearFunctional_ext_basis (target46_basis _)] at ht
   have hdiv : (7 * i.val + a.val) / 7 = i.val := by omega
   have hmod : (7 * i.val + a.val) % 7 = a.val := by omega
-  simpa only [target46Actual, hdiv, hmod] using ht
+  simpa only [target46Actual, hdiv, hmod] using! ht
 
 end SymmetricSubgroupAsymptotics.BinaryRegularEightSquareCarry

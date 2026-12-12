@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveGeneration
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeOpposition
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOvergroupWeylExtraction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveGeneration
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeOpposition
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOvergroupWeylExtraction
+
+@[expose] public section
 
 /-! All genuinely fixed signed simple parameters generate the entire
 actual folded D4 root-generated group, over arbitrary finite fields and
@@ -8,6 +12,7 @@ arbitrary field automorphisms. The scalar fixedness conditions are proved
 for section parameters by actual fixed-height peeling; no presentation
 or fixed-point quotient-surjectivity premise is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -81,10 +86,10 @@ theorem fixedRootGenerated_le_of_simple_parameters (K : Type) [Field K] [Finite 
       cases a
       · rw [expandRelative,wordUnit_append]
         apply H.mul_mem _ ih
-        simpa only [word_eq_canonicalWord,shortWeyl] using hshortW
+        simpa only [word_eq_canonicalWord,shortWeyl] using! hshortW
       · rw [expandRelative,wordUnit_append]
         apply H.mul_mem _ ih
-        simpa only [word_eq_canonicalWord,longWeyl] using hlongW
+        simpa only [word_eq_canonicalWord,longWeyl] using! hlongW
   have hO : relativeOpposition K∈H := hword oppositionRelativeWord
   have hnegative : signedFixed K sigma true≤H := by
     rw [←fixed_positive_image_eq_fixed_negative]

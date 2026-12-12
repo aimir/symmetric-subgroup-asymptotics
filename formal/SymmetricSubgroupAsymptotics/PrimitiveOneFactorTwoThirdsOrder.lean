@@ -8,6 +8,7 @@ primitive degree. The proof uses two actual order matches in the SAME retained
 composition correspondence, actual binary action charts, and the unchanged
 ordinary simple-index input. It does not claim the stronger half-degree bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure
@@ -16,7 +17,7 @@ open Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer
 private theorem two_pow_le_cube_of_log {q ell : ℕ} (hell : 0<ell)
     (hq : (q : ℝ)≤3*Real.logb 2 ell) : 2^q≤ell^3 := by
   have hq' : (q : ℝ)≤Real.logb 2 ((ell : ℝ)^3) := by
-    simpa only [Real.logb_pow] using hq
+    simpa only [Real.logb_pow] using! hq
   have hp := (Real.le_logb_iff_rpow_le (by norm_num : (1 : ℝ)<2)
     (pow_pos (by exact_mod_cast hell) 3)).mp hq'
   rw [Real.rpow_natCast] at hp
@@ -58,9 +59,9 @@ theorem NonaffineData.oneFactor_twoThirds_quotient_bound_under_thirty
       (by rwa [ht]) (by rwa [ht,M.degree_eq])
       (by rw [←T.card_eq_row,←M.card_eq_row]; exact hfactor)
       (by rw [M.degree_eq,←T.card_eq_row]; exact hd)
-      (by simpa only [ht] using hp)
+      (by simpa only [ht] using! hp)
     rcases hr with hb|⟨h8,horder⟩|h16|hsol
-    · simpa only [M.degree_eq] using hb
+    · simpa only [M.degree_eq] using! hb
     · exact (D.oneFactor_degreeEight_card_ne_1344 hk published8
         (M.degree_eq.symm.trans h8) (M.card_eq_row.trans horder)).elim
     · have hn : Nat.card X=16 := M.degree_eq.symm.trans h16

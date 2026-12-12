@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.GrowingQuotientHotKernel
+module
+
+public import SymmetricSubgroupAsymptotics.GrowingQuotientHotKernel
+
+@[expose] public section
 
 /-!
 # Uniform degree bounds for the growing quotient graph
@@ -12,6 +16,7 @@ degree; the upper bound controls its quadratic error.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

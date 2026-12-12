@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOddMiddleCoefficient
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOddOutsidePointConnectivity
-import SymmetricSubgroupAsymptotics.CFSGHermitianMiddleEdgeIndependence
-import SymmetricSubgroupAsymptotics.CFSGHermitianLocalPairPiece
-import SymmetricSubgroupAsymptotics.CFSGLinearMiddleRayComparison
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOddMiddleCoefficient
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOddOutsidePointConnectivity
+public import SymmetricSubgroupAsymptotics.CFSGHermitianMiddleEdgeIndependence
+public import SymmetricSubgroupAsymptotics.CFSGHermitianLocalPairPiece
+public import SymmetricSubgroupAsymptotics.CFSGLinearMiddleRayComparison
+
+@[expose] public section
 
 /-! Uniform odd-dimensional reconstruction in the literal signed unitary coordinates. The finite field may have order two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
@@ -16,7 +21,7 @@ private theorem vector_decomposition (q : CFSG.PrimePower) (m : ℕ) (R : Unitar
     unitaryOddOutsideVector q m R = unitaryOddProjection q m (unitaryOddOutsideVector q m R) +
       unitaryOddMiddle q m := by
   have hh := unitaryOddProjection_decomposition q m (unitaryOddOutsideVector q m R)
-  simpa only [unitaryOddOutsideVector_middle, one_smul] using hh
+  simpa only [unitaryOddOutsideVector_middle, one_smul] using! hh
 
 private theorem chart_nonzero (q : CFSG.PrimePower) (m : ℕ) (R : UnitaryOddOutsidePoint q m) (t : q.Extension 2) :
     unitaryOddProjection q m (unitaryOddOutsideVector q m R) + t • unitaryOddMiddle q m ≠ 0 := by

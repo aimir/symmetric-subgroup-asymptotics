@@ -32,7 +32,7 @@ theorem affineTranslation_inv_at_inv_top
   have h := congrFun (F.affineTranslation_mul u u⁻¹) i
   rw [mul_inv_cancel, F.affineTranslation_one] at h
   have hneg := eq_neg_of_add_eq_zero_left h.symm
-  simpa only [ZMod.neg_eq_self_mod_two] using hneg
+  simpa only [ZMod.neg_eq_self_mod_two] using! hneg
 
 /-- The standard coordinate basis identifies the signed module with its
 linear dual. -/

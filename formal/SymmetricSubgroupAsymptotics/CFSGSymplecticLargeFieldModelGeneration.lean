@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticLargeFieldGeneration
-import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveRealization
-import SymmetricSubgroupAsymptotics.CFSGSimpleGenerationReduction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticLargeFieldGeneration
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveRealization
+public import SymmetricSubgroupAsymptotics.CFSGSimpleGenerationReduction
+
+@[expose] public section
 
 /-! Transport the actual large-field elementary C pair through its
 literal central quotient and the checked original Serre-model bridge.
 No equality with the full symplectic matrix group is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
 
@@ -18,7 +23,7 @@ theorem projective_large_field_exists_generating_pair (K : Type) [Field K] [Fini
   refine ⟨pi x, pi y, ?_⟩
   have he := congrArg (Subgroup.map pi) hxy
   simpa only [MonoidHom.map_closure, Set.image_insert_eq, Set.image_singleton,
-    Subgroup.map_top_of_surjective pi (QuotientGroup.mk'_surjective _)] using he
+    Subgroup.map_top_of_surjective pi (QuotientGroup.mk'_surjective _)] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticSerreMatrices
 
@@ -37,6 +42,6 @@ theorem typeC_large_field_twoGenerated (r : ℕ) (hr : 2 ≤ r) (q : CFSG.PrimeP
   have he := congrArg (Subgroup.map e.symm.toMonoidHom) hxy
   simpa only [MonoidHom.map_closure, Set.image_insert_eq, Set.image_singleton,
     Subgroup.map_top_of_surjective e.symm.toMonoidHom e.symm.surjective,
-    Finset.coe_insert, Finset.coe_singleton] using he
+    Finset.coe_insert, Finset.coe_singleton] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGReduction

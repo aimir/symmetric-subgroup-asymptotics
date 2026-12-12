@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.RelativeSecondIsomorphism
+module
+
+public import SymmetricSubgroupAsymptotics.RelativeSecondIsomorphism
+
+@[expose] public section
 
 /-! Relative character heads transport through the original ambient map.
 In particular the quotient ambient of a block action is identified with

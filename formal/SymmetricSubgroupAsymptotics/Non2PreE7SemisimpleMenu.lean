@@ -1,7 +1,12 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7SemisimpleNumerics
-import SymmetricSubgroupAsymptotics.GrowingMenuMassLogSquared
-import SymmetricSubgroupAsymptotics.Non2PreE7NonPairMenuMassAggregation
-import SymmetricSubgroupAsymptotics.Non2PreE7NumericalEarlierPackage
+module
+
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import SymmetricSubgroupAsymptotics.Non2PreE7SemisimpleNumerics
+public import SymmetricSubgroupAsymptotics.GrowingMenuMassLogSquared
+public import SymmetricSubgroupAsymptotics.Non2PreE7NonPairMenuMassAggregation
+public import SymmetricSubgroupAsymptotics.Non2PreE7NumericalEarlierPackage
+
+@[expose] public section
 
 /-!
 # Complete ordinary semisimple menu
@@ -12,6 +17,7 @@ rank-tail moment; its all-width menu is proved separately.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -62,7 +68,7 @@ noncomputable def preE7BoundedNsaprimCertificate
     PreE7NsaprimActionCertificate z.1.1 z.2.1.1.2 := by
   exact preE7OrdinarySemisimpleNsaprimCertificate z.2.1 z.2.2
 
-private noncomputable def ordinarySemisimpleCertificate
+noncomputable def ordinarySemisimpleCertificate
     (hgen : PermutationSubgroupGeneratorBound)
     (family : PreE7NoPairNoC3EarlierOwnerFamily)
     (hfamily : IsPreE7OrdinarySemisimpleFamily family)
@@ -126,7 +132,7 @@ theorem preE7OrdinarySemisimpleCoefficient_nonneg
     · exact fusionAxisEnvelopeTotal_nonneg _ _
         ((preE7OrdinarySemisimpleMenuCertificate hgen j).coefficient_nonneg b)
 
-private theorem source_total_bound
+theorem semisimple_source_total_bound
     (hgen : PermutationSubgroupGeneratorBound)
     (family : PreE7NoPairNoC3EarlierOwnerFamily)
     (hfamily : IsPreE7OrdinarySemisimpleFamily family)
@@ -148,7 +154,7 @@ private theorem source_total_bound
   case sns2 => exact absurd rfl hne
   case nsaprim => exact absurd rfl hnotns
 
-private theorem source_tail_total_bound
+theorem semisimple_source_tail_total_bound
     (hgen : PermutationSubgroupGeneratorBound)
     (family : PreE7NoPairNoC3EarlierOwnerFamily)
     (hfamily : IsPreE7OrdinarySemisimpleFamily family)
@@ -174,7 +180,7 @@ private theorem source_tail_total_bound
       fusionAxisEnvelopeTotal]
   all_goals positivity
 
-private theorem ordinarySemisimpleEntryParameters
+theorem ordinarySemisimpleEntryParameters
     (hgen : PermutationSubgroupGeneratorBound)
     (family : PreE7NoPairNoC3EarlierOwnerFamily)
     (hfamily : IsPreE7OrdinarySemisimpleFamily family)
@@ -203,7 +209,7 @@ theorem preE7OrdinarySemisimpleCoefficient_bound_of_not_nsaprim
         (16 * (w : ℝ) * Real.log ((w + b + 2 : ℕ) : ℝ) ^ 2) := by
   unfold preE7OrdinarySemisimpleCoefficient
   rw [dif_neg hne]
-  exact source_total_bound hgen j.1.1.1 j.1.1.2 hne
+  exact semisimple_source_total_bound hgen j.1.1.1 j.1.1.2 hne
     (preE7OrdinarySemisimpleMenuSource j) b
 
 theorem preE7OrdinarySemisimpleMenuIndex_subquadratic
@@ -267,7 +273,7 @@ private theorem shifted_natPow_le_width_logSquared
     nlinarith [sq_nonneg (Real.log X - 1)]
   have hexp : (p : ℝ) * Real.logb 2 X ≤
       (p : ℝ) * w * Real.log X ^ 2 := by
-    simpa only [mul_assoc] using
+    simpa only [mul_assoc] using!
       (mul_le_mul_of_nonneg_left (hlogb.trans hwidth) (Nat.cast_nonneg p))
   have hbase : (1 : ℝ) + (n - w : ℕ) ≤ X := by
     dsimp [X]
@@ -435,12 +441,12 @@ noncomputable def preE7OrdinarySemisimpleNumericalPackage
       (ordinarySemisimpleCertificate hgen .nsaprim hfamily source)
       (ordinarySemisimpleEntryParameters hgen .nsaprim hfamily source)
       source.down.width_upper hpoly
-      (source_tail_total_bound hgen .nsaprim hfamily source)
+      (semisimple_source_tail_total_bound hgen .nsaprim hfamily source)
   · exact .ofComparator
       (ordinarySemisimpleCertificate hgen family hfamily source)
       (ordinarySemisimpleEntryParameters hgen family hfamily source)
-      (source_total_bound hgen family hfamily hns source)
-      (source_tail_total_bound hgen family hfamily source)
+      (semisimple_source_total_bound hgen family hfamily hns source)
+      (semisimple_source_tail_total_bound hgen family hfamily source)
 
 end Non2UnipotentPrefixFiniteMenu
 end SymmetricSubgroupAsymptotics

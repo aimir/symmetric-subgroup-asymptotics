@@ -5,6 +5,7 @@ import Mathlib.GroupTheory.Perm.Fin
 /-! Literal natural A8/S8 tops, independent of the growing paired catalogue. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -58,7 +59,7 @@ theorem top23_eq_alternating :
     have hrotate : top23Generator0 * Equiv.swap (6 : Fin 8) 7 = finRotate 8 := by
       decide +kernel
     rw [hrotate]
-    simpa only [show finRotate 8 (6 : Fin 8) = 7 from rfl] using
+    simpa only [show finRotate 8 (6 : Fin 8) = 7 from rfl] using!
       Equiv.Perm.closure_cycle_adjacent_swap
         (isCycle_finRotate_of_le (by decide))
         (support_finRotate_of_le (by decide)) (6 : Fin 8)
@@ -103,7 +104,7 @@ theorem top24_eq_top :
       · exact ⟨1, h1⟩
   change Subgroup.closure (Set.range top24Generators) = _
   rw [hrange]
-  simpa only [finRotate_apply_zero] using
+  simpa only [finRotate_apply_zero] using!
     Equiv.Perm.closure_cycle_adjacent_swap
       (isCycle_finRotate_of_le (by decide))
       (support_finRotate_of_le (by decide)) (0 : Fin 8)

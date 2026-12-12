@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineCharacteristicCost
-import SymmetricSubgroupAsymptotics.CharacteristicChiefBinaryJointBudget
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineCharacteristicCost
+public import SymmetricSubgroupAsymptotics.CharacteristicChiefBinaryJointBudget
+
+@[expose] public section
 
 /-! The joint complement-order optimization on the original block
 action. The tail is the actual translation quotient, its order divides
@@ -7,6 +11,7 @@ the literal GL order, and both primary and remaining costs consume that
 same order. No separate full logarithmic charge is added to the primary
 valuation. The actual top rank is left explicit. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineJointCharacteristicCost
 open OriginalAffineBlockCharacteristicHead

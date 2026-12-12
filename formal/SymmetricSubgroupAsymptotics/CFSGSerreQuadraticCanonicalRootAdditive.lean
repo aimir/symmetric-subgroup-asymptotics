@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRoots
-import SymmetricSubgroupAsymptotics.CFSGQuadraticRootAdditive
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRoots
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticRootAdditive
+
+@[expose] public section
 
 /-! Additive parameter and inverse formulas for the literal canonical
 integral quadratic roots, with no restriction on characteristic. -/

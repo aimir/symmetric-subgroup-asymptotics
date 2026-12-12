@@ -1,18 +1,23 @@
-import SymmetricSubgroupAsymptotics.GeneralThreeTwoSmallAffineBindings
-import SymmetricSubgroupAsymptotics.GeneralThreeTwoSurvivingOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.GeneralThreeTwoTwentyOneSinger
-import SymmetricSubgroupAsymptotics.SmallAffineTwentyOneSelfCentralizingSeven
-import SymmetricSubgroupAsymptotics.ProjectiveThreeSimplicity
-import SymmetricSubgroupAsymptotics.MetacyclicNormalGenerators
-import SymmetricSubgroupAsymptotics.FiniteGroupBinaryOrderGenerators
-import SymmetricSubgroupAsymptotics.CoprimeNilpotentProductGenerators
-import Lean.Elab.Tactic.Omega
+module
+
+public import SymmetricSubgroupAsymptotics.GeneralThreeTwoSmallAffineBindings
+public import SymmetricSubgroupAsymptotics.GeneralThreeTwoSurvivingOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.GeneralThreeTwoTwentyOneSinger
+public import SymmetricSubgroupAsymptotics.SmallAffineTwentyOneSelfCentralizingSeven
+public import SymmetricSubgroupAsymptotics.ProjectiveThreeSimplicity
+public import SymmetricSubgroupAsymptotics.MetacyclicNormalGenerators
+public import SymmetricSubgroupAsymptotics.FiniteGroupBinaryOrderGenerators
+public import SymmetricSubgroupAsymptotics.CoprimeNilpotentProductGenerators
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Actual subnormal-image facts for the three already checked
 degree-eight complement models. Prime order, unconditional GL3(2)
 simplicity, and the actual normal self-centralizing C7 are used; no new
 subgroup census or published classification hypothesis is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.GeneralThreeTwoSurvivingSubnormal
@@ -63,7 +68,7 @@ theorem model_one_subnormal_contains_singer
       (Subgroup.mem_zpowers SmallAffineTwentyOneSelfCentralizingSeven.singer) 2)
   obtain ⟨n,hn,he⟩ := hs
   have he' : n = model_one_singer := twentyOneEquiv.injective he
-  simpa only [he'] using hn
+  simpa only [he'] using! hn
 
 private theorem twentyOne_subgroup_genRank_le_two
     (N : Subgroup SmallAffineSoluble8Row2Order.R) : MarkedC4.genRank N ≤ 2 := by

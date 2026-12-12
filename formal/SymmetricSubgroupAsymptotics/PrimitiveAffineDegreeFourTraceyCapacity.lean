@@ -73,7 +73,7 @@ theorem degreeFourTracey_esol_sum_le_half
         subst y
         rfl
       have hcard := Nat.card_le_card_of_injective point hpointInjective
-      simpa only [Nat.card_sigma] using hcard
+      simpa only [Nat.card_sigma] using! hcard
 
 /-- Prime-indexed form of Tracey's binary soluble-orbit statement.  The
 index is useful when a concrete elementary chart retains its prime as a
@@ -86,7 +86,7 @@ def PrimeTraceySolubleOrbitInducedModuleInput
     (V : Type) [AddCommGroup V] [Module (ZMod p) V]
       [FiniteDimensional (ZMod p) V]
     (rho : Representation (ZMod p) (MulAction.stabilizer G i) V)
-    (N : Subgroup G) [IsSolvable N]
+    (N : Subgroup G) [Group.IsSolvable N]
     (P : Subgroup N), IsTwoComplement P →
     ∀ M : Subrepresentation
       (Representation.ind (MulAction.stabilizer G i).subtype rho),
@@ -108,7 +108,7 @@ theorem primeTraceySolubleOrbitInducedModuleInput_of_eq_two
   subst p
   simpa only [PrimeTraceySolubleOrbitInducedModuleInput,
     TraceySolubleOrbitInducedModuleInput,
-    primeTraceyLocalDualOrbitCount, traceyLocalDualOrbitCount] using hTracey
+    primeTraceyLocalDualOrbitCount, traceyLocalDualOrbitCount] using! hTracey
 
 /-- The prime-indexed published input, a one-orbit local dual, and the
 literal orbit sum give the uniform half-degree induced bound. -/
@@ -121,7 +121,7 @@ theorem PrimeTraceySolubleOrbitInducedModuleInput.uniform_half
     [AddCommGroup V] [Module (ZMod p) V]
     [FiniteDimensional (ZMod p) V]
     (rho : Representation (ZMod p) (MulAction.stabilizer G i) V)
-    (N : Subgroup G) [IsSolvable N]
+    (N : Subgroup G) [Group.IsSolvable N]
     (P₂ : Subgroup N) (hP₂ : IsTwoComplement P₂)
     (hchi : primeTraceyLocalDualOrbitCount i rho N P₂ = 1)
     (hdim : Module.finrank (ZMod p) V = 2)
@@ -158,7 +158,7 @@ theorem primeTraceySolubleOrbitInduced_uniform_half
     [AddCommGroup V] [Module (ZMod p) V]
     [FiniteDimensional (ZMod p) V]
     (rho : Representation (ZMod p) (MulAction.stabilizer G i) V)
-    (N : Subgroup G) [IsSolvable N]
+    (N : Subgroup G) [Group.IsSolvable N]
     (P₂ : Subgroup N) (hP₂ : IsTwoComplement P₂)
     (hchi : primeTraceyLocalDualOrbitCount i rho N P₂ = 1)
     (hdim : Module.finrank (ZMod p) V = 2)
@@ -177,7 +177,7 @@ theorem primeTraceySolubleOrbitInduced_uniform_half
     orbitSum_le_half e he
   have hchi' : traceyLocalDualOrbitCount i rho N P₂ = 1 := by
     simpa only [primeTraceyLocalDualOrbitCount,
-      traceyLocalDualOrbitCount] using hchi
+      traceyLocalDualOrbitCount] using! hchi
   have hcoefficient :
       min (Module.finrank (ZMod 2) V)
           (traceyLocalDualOrbitCount i rho N P₂) *
@@ -200,7 +200,7 @@ theorem primeTraceySolubleOrbitInduced_concrete_generated
     [AddCommGroup V] [Module (ZMod p) V]
     [FiniteDimensional (ZMod p) V]
     (rho : Representation (ZMod p) (MulAction.stabilizer G i) V)
-    (N : Subgroup G) [IsSolvable N]
+    (N : Subgroup G) [Group.IsSolvable N]
     (P₂ : Subgroup N) (hP₂ : IsTwoComplement P₂)
     (hchi : primeTraceyLocalDualOrbitCount i rho N P₂ = 1)
     (hdim : Module.finrank (ZMod p) V = 2)

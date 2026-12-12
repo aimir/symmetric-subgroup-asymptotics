@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryDegree16SplitFrontier
-import SymmetricSubgroupAsymptotics.BinaryDegreeEightElementaryTopClassification
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryDegree16SplitFrontier
+public import SymmetricSubgroupAsymptotics.BinaryDegreeEightElementaryTopClassification
+
+@[expose] public section
 
 /-!
 # Exact top-axis classification of the degree-sixteen split residual
@@ -11,6 +15,7 @@ literal top-and-axis pairs selected by the complete finite registries.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 

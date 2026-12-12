@@ -1,5 +1,9 @@
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Algebra.Group.Subgroup.Basic
+module
+
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Algebra.Group.Subgroup.Basic
+
+@[expose] public section
 
 /-! Charge the literal size of a right-invariant fibre to the image.
 No normality or freeness assumption on the subgroup is needed. -/

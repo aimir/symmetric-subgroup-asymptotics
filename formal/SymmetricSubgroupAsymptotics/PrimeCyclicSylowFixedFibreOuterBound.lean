@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.SimplePrimeSylowSuccessorIndexSquare
 Sylow subgroup in a finite nonabelian simple source. No finite capacity
 or named-group metadata is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Pointwise
@@ -73,7 +74,7 @@ theorem twice_prime_mul_outer_le_pred_mul_fixed [IsSimpleGroup G]
     (2*p) * Nat.card (Outer G) ≤
         Nat.card (Subgroup.normalizer (P : Set G)) * Nat.card (Outer G) :=
       Nat.mul_le_mul_right _ hN
-    _ = Nat.card (preservingAutomorphisms P) := by simpa only [Nat.mul_comm] using he
+    _ = Nat.card (preservingAutomorphisms P) := by simpa only [Nat.mul_comm] using! he
     _ ≤ Nat.card (fixedAutomorphisms a) * (p-1) := hh
     _ = (p-1) * Nat.card (fixedAutomorphisms a) := Nat.mul_comm _ _
 

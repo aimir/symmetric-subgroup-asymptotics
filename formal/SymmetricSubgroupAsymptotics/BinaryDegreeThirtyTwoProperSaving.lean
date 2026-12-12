@@ -8,6 +8,9 @@ import SymmetricSubgroupAsymptotics.BinaryDegreeThirtyTwoHeisenbergNormalCarryCo
 an added classification or capacity premise. The actual intersection,
 actual top image, original normal and original point action are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace BinaryPairFrame

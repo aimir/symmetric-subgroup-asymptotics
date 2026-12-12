@@ -1,13 +1,17 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierFusionEmbeddingFormula
-import SymmetricSubgroupAsymptotics.BinaryCarrierIdentityPresentationNaturality
-import SymmetricSubgroupAsymptotics.BinaryCarrierIndexedAlignedWordReflection
-import SymmetricSubgroupAsymptotics.BinaryCarrierSlotCastNaturality
-import SymmetricSubgroupAsymptotics.BinaryS16CommonSourceTransport
-import SymmetricSubgroupAsymptotics.BinaryS16ExceptionalDisplayedAction
-import SymmetricSubgroupAsymptotics.BinaryS16LocalActionAlignment
-import SymmetricSubgroupAsymptotics.BinaryS16RouteActionNaturality
-import SymmetricSubgroupAsymptotics.BinaryS16RouteMatching
-import SymmetricSubgroupAsymptotics.BinaryS16TargetCastAccessor
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierFusionEmbeddingFormula
+public import SymmetricSubgroupAsymptotics.BinaryCarrierIdentityPresentationNaturality
+public import SymmetricSubgroupAsymptotics.BinaryCarrierIndexedAlignedWordReflection
+public import SymmetricSubgroupAsymptotics.BinaryCarrierSlotCastNaturality
+public import SymmetricSubgroupAsymptotics.BinaryS16CommonSourceTransport
+public import SymmetricSubgroupAsymptotics.BinaryS16ExceptionalDisplayedAction
+public import SymmetricSubgroupAsymptotics.BinaryS16LocalActionAlignment
+public import SymmetricSubgroupAsymptotics.BinaryS16RouteActionNaturality
+public import SymmetricSubgroupAsymptotics.BinaryS16RouteMatching
+public import SymmetricSubgroupAsymptotics.BinaryS16TargetCastAccessor
+
+@[expose] public section
 
 /-!
 # Final fibre reflection for the direct S16 carrier word
@@ -21,6 +25,7 @@ point chart with literal transport of that fixed slot.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 noncomputable section
 open scoped Classical
@@ -163,7 +168,7 @@ private theorem carrier8DisplayedCertificateChart_coe
       Fin (2 * M))) =
       (((FusionActualOrbitCharts.orbitEquiv
         G W.point W.orbit_card (R.displayedPointEquiv z) : Fin (2 * M)))) := by
-  simpa only [Equiv.trans_apply] using
+  simpa only [Equiv.trans_apply] using!
     carrier8CertificateChart_coe W hpoint R (R.displayedPointEquiv z)
 
 private theorem carrier16DisplayedCertificateChart_coe
@@ -182,7 +187,7 @@ private theorem carrier16DisplayedCertificateChart_coe
       Fin (2 * M))) =
       (((FusionActualOrbitCharts.orbitEquiv
         G W.point W.orbit_card (R.displayedPointEquiv z) : Fin (2 * M)))) := by
-  simpa only [Equiv.trans_apply] using
+  simpa only [Equiv.trans_apply] using!
     carrier16CertificateChart_coe W hpoint R (R.displayedPointEquiv z)
 
 section Matched
@@ -201,13 +206,13 @@ abbrev leftSlot (q : Occurrence C H) :=
 abbrev rightSlot (q : Occurrence C H) :=
   routeSlot (subgroup C K) (residualSector C K) (eI C hblocks htarget q)
 
-private def actionEquiv (q : Occurrence C H) :
+def actionEquiv (q : Occurrence C H) :
     LocalAction C H q ≃* LocalAction C K (eI C hblocks htarget q) :=
   localActionEquiv C hblocks htarget
     (occurrenceLocalPointEquiv_action C hblocks htarget) q
 
 /-- The literal equality of the two fixed proper slots. -/
-private def properSlotEq (q : Occurrence C H) (e : Exceptional)
+def properSlotEq (q : Occurrence C H) (e : Exceptional)
     (he : properKindAt (subgroup C H) (residualSector C H) q.1 = some e) :
     leftSlot C q = rightSlot C hblocks htarget q :=
   (matched_proper_slots C hblocks htarget q e he).1.trans
@@ -244,7 +249,7 @@ private theorem routedDisplayedPointEquiv_eq_of_proper
           (subgroup C K) (residualSector C K) (eI C hblocks htarget q).1 =
         BinaryS16CanonicalMixedBlockTable.recordAt
           (subgroup C H) (residualSector C H) q.1 := by
-    simpa [eI] using
+    simpa [eI] using!
       (BinaryS16SourceOrbitRecordStatus.sourceOrbitEquiv_recordAt
         C hblocks htarget q.1)
   generalize hpH : BinaryS16DirectCertifiedOrbitProfile.profile
@@ -322,28 +327,9 @@ private theorem routedDisplayedPointEquiv_eq_of_proper
         BinaryCarrierS16TaggedPositiveRoutes.DegreeEightRoute.sourcePointEquiv,
         slotChart, properSlotEq, displayedPointEquivOfEq,
         hpH, hpK, hrouteH, hrouteK, zH, zK, hz, y]
-      change
-        ((((BinaryS16JointOrbitData.ExactOrbitChart.transport
-          (subgroup C H) hpoint_H
-          ⟨FusionActualOrbitCharts.orbitEquiv
-              (subgroup C H) W_H.point W_H.orbit_card,
-            BinaryS16JointOrbitData.witnessEight_image_eq
-              (subgroup C H) W_H⟩).pointEquiv
-            (((Equiv.uniqueSigma (fun _ : Fin 1 => Fin 8)).trans _)
-              (routedDisplayedPointsCast hrouteH z)) : q.1.orbit) :
-          Fin (2 * N))) =
-        ((((BinaryS16JointOrbitData.ExactOrbitChart.transport
-          (subgroup C K) hpoint_K
-          ⟨FusionActualOrbitCharts.orbitEquiv
-              (subgroup C K) W_K.point W_K.orbit_card,
-            BinaryS16JointOrbitData.witnessEight_image_eq
-              (subgroup C K) W_K⟩).pointEquiv
-            (((Equiv.uniqueSigma (fun _ : Fin 1 => Fin 8)).trans _)
-              (routedDisplayedPointsCast hrouteH z)) :
-              (eI C hblocks htarget q).1.orbit) : Fin (2 * N)))
       rw [BinaryS16JointAxisRouting.exactOrbitChart_transport_point_coe,
         BinaryS16JointAxisRouting.exactOrbitChart_transport_point_coe]
-      simpa [y, Equiv.trans_apply] using (congrFun hrecord.2 y).symm
+      simpa [y, Equiv.trans_apply] using! (congrFun hrecord.2 y).symm
 
   case carrier16.carrier16 W_H hpoint_H R_H W_K hpoint_K R_K =>
     cases R_H <;> cases R_K <;>
@@ -412,34 +398,9 @@ private theorem routedDisplayedPointEquiv_eq_of_proper
         BinaryCarrierS16TaggedPositiveRoutes.DegreeSixteenRoute.sourcePointEquiv,
         slotChart, properSlotEq, displayedPointEquivOfEq,
         hpH, hpK, hrouteH, hrouteK, zH, zK, hz, y]
-      change
-        ((((BinaryS16JointOrbitData.ExactOrbitChart.transport
-          (subgroup C H) hpoint_H
-          ⟨FusionActualOrbitCharts.orbitEquiv
-              (subgroup C H) W_H.point W_H.orbit_card,
-            BinaryS16JointOrbitData.witnessSixteen_image_eq
-              (subgroup C H) W_H⟩).pointEquiv
-            (((((BinaryCarrierFusionNaturalPointChart.profilePointEquivOccurrencePoint
-                  BinaryExceptional16PhysicalProfile.ExactProfile.pointFamily
-                  BinaryExceptional16PhysicalProfile.ExactProfile.multiplicity).symm.trans
-                BinaryExceptional16PhysicalProfile.ExactProfile.chart).trans _))
-              (routedDisplayedPointsCast hrouteH z)) : q.1.orbit) :
-          Fin (2 * N))) =
-        ((((BinaryS16JointOrbitData.ExactOrbitChart.transport
-          (subgroup C K) hpoint_K
-          ⟨FusionActualOrbitCharts.orbitEquiv
-              (subgroup C K) W_K.point W_K.orbit_card,
-            BinaryS16JointOrbitData.witnessSixteen_image_eq
-              (subgroup C K) W_K⟩).pointEquiv
-            (((((BinaryCarrierFusionNaturalPointChart.profilePointEquivOccurrencePoint
-                  BinaryExceptional16PhysicalProfile.ExactProfile.pointFamily
-                  BinaryExceptional16PhysicalProfile.ExactProfile.multiplicity).symm.trans
-                BinaryExceptional16PhysicalProfile.ExactProfile.chart).trans _))
-              (routedDisplayedPointsCast hrouteH z)) :
-              (eI C hblocks htarget q).1.orbit) : Fin (2 * N)))
       rw [BinaryS16JointAxisRouting.exactOrbitChart_transport_point_coe,
         BinaryS16JointAxisRouting.exactOrbitChart_transport_point_coe]
-      simpa [y, Equiv.trans_apply] using (congrFun hrecord.2 y).symm
+      simpa [y, Equiv.trans_apply] using! (congrFun hrecord.2 y).symm
 
 /-- Pointwise form of the proper-route chart comparison.  It is the exact
 local square used below to reflect source elements from their faithful
@@ -458,7 +419,7 @@ private theorem occurrenceLocalPointEquiv_slotChart_of_proper
   have h := congrArg (fun E => E z)
     (routedDisplayedPointEquiv_eq_of_proper C hblocks htarget q e he)
   simpa only [routedDisplayedPointEquiv, Equiv.trans_apply,
-    Equiv.apply_symm_apply] using congrArg
+    Equiv.apply_symm_apply] using! congrArg
       (slotChart (subgroup C K) (residualSector C K)
         (eI C hblocks htarget q)) h
 
@@ -478,7 +439,7 @@ def routedSourceEquiv (q : Occurrence C H) :
 the two local-action charts is exactly literal transport of the fixed
 exceptional slot.  Faithfulness of the fixed displayed action is what rules
 out a hidden automorphism of the proper source, including for 16T1086. -/
-private theorem routedSourceEquiv_eq_of_proper
+theorem routedSourceEquiv_eq_of_proper
     (q : Occurrence C H) (e : Exceptional)
     (he : properKindAt (subgroup C H) (residualSector C H) q.1 = some e) :
     routedSourceEquiv C hblocks htarget q =
@@ -607,7 +568,7 @@ private theorem routedCarrierAction_natural
           RK.axisSlot.sourceEquiv (actionEquiv C hblocks htarget q u) by
         simp [routedSourceEquiv, RH, RK]]
       rw [huH]
-      simpa [routedCarrierEquiv, he, P] using
+      simpa [routedCarrierEquiv, he, P] using!
         (carrierEval_carrierEquiv P.1 P.2
           (routedSourceEquiv C hblocks htarget q) p).symm
     have hleft : displayedCarrierAction (leftSlot C q) p z =
@@ -660,7 +621,7 @@ private theorem routedCarrierAction_natural
           ((u : Equiv.Perm _) (slotChart
             (subgroup C H) (residualSector C H) q z)) := by
         apply congrArg (occurrenceLocalPointEquiv C hblocks htarget q)
-        simpa [P, RH] using
+        simpa [P, RH] using!
           (axisRouting_identity_action
             (subgroup C H) (residualSector C H) q he u
             (slotChart (subgroup C H) (residualSector C H) q z))
@@ -668,7 +629,7 @@ private theorem routedCarrierAction_natural
             LocalAction C K (eI C hblocks htarget q)) : Equiv.Perm _)
           (occurrenceLocalPointEquiv C hblocks htarget q
             (slotChart (subgroup C H) (residualSector C H) q z)) := by
-        simpa [actionEquiv] using
+        simpa [actionEquiv] using!
           (localActionEquiv_apply_point C hblocks htarget
             (occurrenceLocalPointEquiv_action C hblocks htarget)
             q u (slotChart (subgroup C H) (residualSector C H) q z)).symm
@@ -695,7 +656,7 @@ private theorem routedCarrierAction_natural
               (eI C hblocks htarget q)
               (routedDisplayedPointEquiv C hblocks htarget q z) by
           simp [routedDisplayedPointEquiv]]
-        simpa [P, RK] using hK.symm
+        simpa [P, RK] using! hK.symm
   · have hs : (properKindAt
         (subgroup C H) (residualSector C H) q.1).isSome :=
       Option.isSome_iff_ne_none.mpr he
@@ -767,10 +728,10 @@ def routedNaturalizer (q : Occurrence C H)
   by_cases he : properKindAt
       (subgroup C H) (residualSector C H) q.1 = none
   · let P := matched_identityPresentations C hblocks htarget q he
-    simpa [routedCarrierEquiv, he] using
+    simpa [routedCarrierEquiv, he] using!
       (quotientSquare P.1 P.2
         (routedSourceEquiv C hblocks htarget q)
-        (by simpa [routedCarrierEquiv, he] using hkernel))
+        (by simpa [routedCarrierEquiv, he] using! hkernel))
   · have hs : (properKindAt
         (subgroup C H) (residualSector C H) q.1).isSome :=
       Option.isSome_iff_ne_none.mpr he
@@ -780,7 +741,7 @@ def routedNaturalizer (q : Occurrence C H)
       Option.eq_some_iff_get_eq.mpr ⟨hs,rfl⟩
     let hslot := properSlotEq C hblocks htarget q e heq
     rw [routedSourceEquiv_eq_of_proper C hblocks htarget q e heq]
-    simpa [routedCarrierEquiv, he, hs, e, hslot] using
+    simpa [routedCarrierEquiv, he, hs, e, hslot] using!
       (quotientSquareOfEq hslot)
 
 /-! ## Reassembling the indexed source word -/
@@ -903,7 +864,7 @@ theorem canonicalFlatSource_eq_of_wordSource_eq
         (subgroup C K)
         (data (subgroup C K) (residualSector C K))).map EK.toMonoidHom := by
     simpa [wordSource, CanonicalOrbitWord.sourceAt,
-      BinaryCarrierRoutedWordClosure.routedSource, EH, EK, E] using hword
+      BinaryCarrierRoutedWordClosure.routedSource, EH, EK, E] using! hword
   apply Subgroup.map_injective (f := EK.toMonoidHom) EK.injective
   rw [Subgroup.map_map]
   rw [← hhom]

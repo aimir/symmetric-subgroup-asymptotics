@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.ProductBlockFrameGenerators
 /-! An actual two-triple product frame gives a point-conjugate subgroup
 of the standard ternary local wreath. The original subgroup is retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.TwoTripleProductFrameRecognition
@@ -42,6 +43,6 @@ theorem conjugate_le : MulAut.conj (conjugator F) • P ≤
   rw [h]
   congr 1
   have hb := block_conjugator F ((conjugator F).symm x)
-  simpa only [Equiv.apply_symm_apply] using hb.symm
+  simpa only [Equiv.apply_symm_apply] using! hb.symm
 
 end SymmetricSubgroupAsymptotics.TwoTripleProductFrameRecognition

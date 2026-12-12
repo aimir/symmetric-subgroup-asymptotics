@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOddOrderSolvabilityComplete
-import SymmetricSubgroupAsymptotics.CFSGGoodSylowOfTwoPSubgroups
-import Mathlib.GroupTheory.Nilpotent
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOddOrderSolvabilityComplete
+public import SymmetricSubgroupAsymptotics.CFSGGoodSylowOfTwoPSubgroups
+public import Mathlib.GroupTheory.Nilpotent
+
+@[expose] public section
 
 /-! Classification now supplies the odd quotient in every finite Sylow-two
 normalizer. Two generating binary subgroups then suffice for GoodSylowPrime;
 the generation condition is retained explicitly. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -28,7 +33,7 @@ theorem sylow_two_normalizer_quotient_odd (P : Sylow 2 G) :
 
 /-- This holds for every Sylow-two subgroup, without a simple-group premise. -/
 theorem sylow_two_normalizer_isSolvable (hCFSG : CFSG.CFSGClassification)
-    (P : Sylow 2 G) : IsSolvable (Subgroup.normalizer (P : Set G)) := by
+    (P : Sylow 2 G) : Group.IsSolvable (Subgroup.normalizer (P : Set G)) := by
   letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   let N : Subgroup G := Subgroup.normalizer (P : Set G)
   let Q : Sylow 2 N := P.subtype Subgroup.le_normalizer
@@ -37,8 +42,8 @@ theorem sylow_two_normalizer_isSolvable (hCFSG : CFSG.CFSGClassification)
     change ((P : Subgroup G).subgroupOf (Subgroup.normalizer (P : Set G))).Normal
     exact (P : Subgroup G).normal_in_normalizer
   letI : Group.IsNilpotent S := Q.isPGroup'.isNilpotent
-  letI : IsSolvable S := inferInstance
-  letI : IsSolvable (N ⧸ S) :=
+  letI : Group.IsSolvable S := inferInstance
+  letI : Group.IsSolvable (N ⧸ S) :=
     odd_order_solvable_of_cfsg hCFSG (N ⧸ S) (sylow_two_normalizer_quotient_odd P)
   exact solvable_of_ker_le_range S.subtype (QuotientGroup.mk' S)
     (le_of_eq (by rw [QuotientGroup.ker_mk', Subgroup.range_subtype]))

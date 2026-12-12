@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryS16CommonSourceTransport
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryS16CommonSourceTransport
+
+@[expose] public section
 
 /-!
 # The final semantic boundary of the direct S16 decoder
@@ -11,6 +15,7 @@ equivalent to the public target-subgroup reflection obligation.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

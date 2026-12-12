@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PermutationalWreathQuotient
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationalWreathQuotient
+
+@[expose] public section
 
 /-! Equal literal local kernels give equal correlated compression kernels.
 The quotient of the original group is consequently equivalent to the
 actual image of either local model. No equality of their ambient target
 groups or surjectivity onto an oversized target is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.WreathCompressionKernelCongruence
 open PermutationalWreathProduct

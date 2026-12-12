@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryPairCertificateCapacity
-import SymmetricSubgroupAsymptotics.GeneratedPair8.Local8T6
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairCertificateCapacity
+public import SymmetricSubgroupAsymptotics.GeneratedPair8.Local8T6
+
+@[expose] public section
 
 /-! Every pair record for 8T6, installed on the literal original
 permutation subgroup with its retained original normal and physical width.
 The residual character/transport indices remain an explicit branch. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 noncomputable section
@@ -72,7 +77,7 @@ theorem physical_gap (j : Fin 7) :
         frame (physicalNormal j) generators generators_full)<8 := by
   have h := (physicalCertificates j).physical_gap frame (physicalNormal j) generators
     generators_full original_isPGroup (physical_width j)
-  simpa only [Nat.card_fin] using h
+  simpa only [Nat.card_fin] using! h
 
 theorem physical_gap_actual (j : Fin 7) :
     ((physicalCertificates j).coverDegree:ℝ)+2*Module.finrank (ZMod 2) (physicalCut j)+
@@ -91,5 +96,5 @@ theorem normal_coverage (N : Subgroup Original) [N.Normal] :
     BinaryNormal8T6.source_isPGroup BinaryMenuCayley8T6.originalEquiv N
   rcases index_coverage i with hr|⟨j,hj⟩
   · exact Or.inr ⟨i,hr,hi⟩
-  · exact Or.inl ⟨j,by simpa only [physicalNormal,hj] using hi⟩
+  · exact Or.inl ⟨j,by simpa only [physicalNormal,hj] using! hi⟩
 end SymmetricSubgroupAsymptotics.BinaryPairInstalled8T6

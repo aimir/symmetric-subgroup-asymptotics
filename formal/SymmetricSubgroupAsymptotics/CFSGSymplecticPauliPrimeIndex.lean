@@ -9,6 +9,7 @@ from F2 is injective; in characteristic two the proved elementary centre
 is trivial. No normalizer order, splitting or model-recognition premise
 occurs in the final proper-index statement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticPauliPrimeIndex
@@ -23,7 +24,7 @@ private def binarySymplecticHom : Matrix.symplecticGroup (Fin 3) (ZMod 2) →*
     rw [Matrix.J,Matrix.J,Matrix.fromBlocks_map]
     congr 1
     · exact map_zero φ.mapMatrix
-    · simpa only [map_one] using map_neg φ.mapMatrix (1:Matrix (Fin 3) (Fin 3) (ZMod 2))
+    · simpa only [map_one] using! map_neg φ.mapMatrix (1:Matrix (Fin 3) (Fin 3) (ZMod 2))
     · exact map_one φ.mapMatrix
     · exact map_zero φ.mapMatrix
   exact
@@ -32,7 +33,7 @@ private def binarySymplecticHom : Matrix.symplecticGroup (Fin 3) (ZMod 2) →*
         have he := congrArg φ.mapMatrix (_root_.SymplecticGroup.mem_iff.mp A.property)
         change φ.mapMatrix (A.val*Matrix.J (Fin 3) (ZMod 2)*A.val.transpose)=
           φ.mapMatrix (Matrix.J (Fin 3) (ZMod 2)) at he
-        simpa only [map_mul,RingHom.mapMatrix_apply,Matrix.transpose_map,hJ] using he⟩
+        simpa only [map_mul,RingHom.mapMatrix_apply,Matrix.transpose_map,hJ] using! he⟩
       map_one' := Subtype.ext (map_one φ.mapMatrix)
       map_mul' A C := Subtype.ext (map_mul φ.mapMatrix A.val C.val) }
 
@@ -57,7 +58,7 @@ private theorem projectiveHom_injective : Function.Injective (projectiveHom K) :
 
 private theorem map_conjugacy {A B : Type*} [Group A] [Group B]
     (f : A →* B) (x y z : A) (h : x*y*x⁻¹=z) : f x*f y*(f x)⁻¹=f z := by
-  simpa only [map_mul,map_inv] using congrArg f h
+  simpa only [map_mul,map_inv] using! congrArg f h
 
 /-- The literal elementary projective rank-three group over ANY finite
 characteristic-two field has the same actual 3-local index27 obstruction. -/

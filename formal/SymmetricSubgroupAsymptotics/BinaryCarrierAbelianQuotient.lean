@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryMarkedGoursatPeel
-import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalDerivedHead
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryMarkedGoursatPeel
+public import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalDerivedHead
+
+@[expose] public section
 
 /-! Automatic carrier-row fields for an actual normal axis containing the
 original derived subgroup. All heads retain whole-ambient conjugation.
 The optional head calculation requires an actual radical equality, not a
 stored profile value. No finite normal catalogue is assumed complete. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.MarkedC4Filtration
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4Filtration
+
+@[expose] public section
 
 /-!
 # Product and cyclic-four columns
@@ -10,6 +14,7 @@ the later tableau estimates.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -107,7 +112,7 @@ private theorem two_le_card_tors2_cyclicFour :
     2 ≤ Nat.card (tors2 (Multiplicative (ZMod 4))) := by
   let f : Fin 2 → tors2 (Multiplicative (ZMod 4)) := fun i =>
     if i = 0 then ⟨1, Subgroup.one_mem _⟩ else ⟨cyclicFourTwo, cyclicFourTwo_mem_tors2⟩
-  simpa using Nat.card_le_card_of_injective f (by
+  simpa using! Nat.card_le_card_of_injective f (by
     intro i j hij
     by_cases hi : i = 0
     · subst i
@@ -128,7 +133,7 @@ private theorem two_le_card_sqs_cyclicFour :
     2 ≤ Nat.card (sqs (Multiplicative (ZMod 4))) := by
   let f : Fin 2 → sqs (Multiplicative (ZMod 4)) := fun i =>
     if i = 0 then ⟨1, Subgroup.one_mem _⟩ else ⟨cyclicFourTwo, cyclicFourTwo_mem_sqs⟩
-  simpa using Nat.card_le_card_of_injective f (by
+  simpa using! Nat.card_le_card_of_injective f (by
     intro i j hij
     by_cases hi : i = 0
     · subst i

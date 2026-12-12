@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGExceptionalNormTwoBases
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalNormTwoBases
+
+@[expose] public section
 
 /-! The literal six rational E6 Geck generators used for the F4 folding.
 Their relations use the already proved original E6 Cartan equality. -/

@@ -6,6 +6,7 @@ import Mathlib.GroupTheory.SpecificGroups.Alternating
 /-! Parity sharpening with an EXPLICIT odd ambient normalizer witness.
 No witness, candidate capacity, or sporadic model fact is assumed globally. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -59,7 +60,7 @@ theorem normalizer_card_dvd_prime_half (hnon : ¬IsMulCommutative G)
     have hd := normalizer_card_dvd_centralizer_mul_aut Q
     rw [hC,hAut,hhalf] at hd
     have he : p*(2*q) = 2*(p*q) := by ac_rfl
-    simpa only [he] using hd
+    simpa only [he] using! hd
   have hmap : (P : Subgroup G).map rho = Q := by
     rw [hgen,MonoidHom.map_zpowers]
   let f : Subgroup.normalizer (P : Set G) →* chi.ker := {
@@ -94,7 +95,7 @@ theorem normalizer_card_eq_prime_half (hnon : ¬IsMulCommutative G)
   have hd := normalizer_card_dvd_prime_half hnon P a hgen hn htype hhalf sigma hsigma hodd
   have hpN : p ∣ Nat.card (Subgroup.normalizer (P : Set G)) := by
     have hh := Subgroup.card_dvd_of_le (P : Subgroup G).le_normalizer
-    simpa only [hP] using hh
+    simpa only [hP] using! hh
   obtain ⟨k,hk⟩ := hpN
   have hkq : k ∣ q := by
     rw [hk] at hd
@@ -104,7 +105,7 @@ theorem normalizer_card_eq_prime_half (hnon : ¬IsMulCommutative G)
     rw [hk,h1,mul_one] at hb
     have := (Fact.out : Nat.Prime p).pos
     omega
-  · simpa only [hq] using hk
+  · simpa only [hq] using! hk
 
 theorem prime_mul_outer_le_twice_fixed (hnon : ¬IsMulCommutative G)
     (P : Sylow p G) (hP : Nat.card P = p) (a : G)
@@ -123,7 +124,7 @@ theorem prime_mul_outer_le_twice_fixed (hnon : ¬IsMulCommutative G)
   rw [←he,hhalf] at hb
   have hh : (p * Nat.card (Outer G)) * q ≤
       (2 * Nat.card (OuterFixedElementEvaluationBound.fixedAutomorphisms a)) * q := by
-    simpa only [Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm] using hb
+    simpa only [Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm] using! hb
   exact Nat.le_of_mul_le_mul_right hh (Fact.out : Nat.Prime q).pos
 
 end SymmetricSubgroupAsymptotics.PrimeCycleParityNormalizer

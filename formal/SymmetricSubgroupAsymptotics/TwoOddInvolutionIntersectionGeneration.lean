@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.OddInvolutionConjugateRecovery
 subgroup-head generation to generation by its two actual subgroups.
 The ambient group and all subgroup inclusions are abstract here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 namespace SymmetricSubgroupAsymptotics.TwoOddInvolutionIntersectionGeneration
 variable {G : Type*} [Group G]
 

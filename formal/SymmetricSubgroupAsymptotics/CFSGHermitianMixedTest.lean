@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianIndependentPairingValues
-import Mathlib.Tactic.Abel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianIndependentPairingValues
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! A separating orthogonal mixed ray exists at every opposed rank
 at least two. Independent cross-pairing prescription replaces a
 rank-two dimension count. No hypothesis on the opposite dimension is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

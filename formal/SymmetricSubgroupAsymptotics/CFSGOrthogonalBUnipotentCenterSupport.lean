@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotentCenterShear
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUpperShearChain
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexForm
-import SymmetricSubgroupAsymptotics.CFSGSkewUpperCentralizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotentCenterShear
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBUpperShearChain
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexForm
+public import SymmetricSubgroupAsymptotics.CFSGSkewUpperCentralizer
+
+@[expose] public section
 
 /-! A central element of the actual odd-B unipotent group has only its
 highest long-root parameter free. This is a necessary support theorem,
 not an assumed root-recognition or automorphism statement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBUnipotent

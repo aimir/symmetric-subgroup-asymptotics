@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicMiddleRadical
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixGroupFirstLayer
-import Mathlib.GroupTheory.Abelianization.Defs
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicMiddleRadical
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixGroupFirstLayer
+public import Mathlib.GroupTheory.Abelianization.Defs
+
+@[expose] public section
 
 /-! Actual first-layer coordinates on the SAME intrinsic Tits 2-layer.
 The faithful source equivalence is only the proved restriction of the
@@ -8,6 +12,7 @@ FULL central quotient. Commutators and squares lie in the kernel; the
 reverse kernel inclusion, characteristicity and any dimension remain
 separate obligations. No target automorphism is made matrix-linear. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicFirstLayer
@@ -18,7 +23,19 @@ open CFSGReeFFourFixedPositiveFamilies CFSGReeFFourMiddleGradedKernel
 open CFSGReeFFourMiddlePositiveKernelIntersection CFSGGradedMatrixSubgroups
 open CFSGReeFFourMiddlePositiveIntersectionNormalizer CFSGReeFFourFieldParameters
 open CFSGTwistedE6GeckDiagramCovariance CFSGGradedMatrixGroupFirstLayer
-private abbrev D := commutator (originalModelFixed 0)
+abbrev D := commutator (originalModelFixed 0)
+
+local instance fixedMulOneClass : MulOneClass (originalModelFixed 0) :=
+  (inferInstance : Group (originalModelFixed 0)).toDivInvMonoid.toMonoid.toMulOneClass
+local instance fixedMulOne : MulOne (originalModelFixed 0) := fixedMulOneClass.toMulOne
+
+local instance derivedMulOneClass : MulOneClass (D) :=
+  (inferInstance : Group (D)).toDivInvMonoid.toMonoid.toMulOneClass
+local instance derivedMulOne : MulOne (D) := derivedMulOneClass.toMulOne
+
+local instance sourceMulOneClass : MulOneClass (sourceIntersection) :=
+  (inferInstance : Group (sourceIntersection)).toDivInvMonoid.toMonoid.toMulOneClass
+local instance sourceMulOne : MulOne (sourceIntersection) := sourceMulOneClass.toMulOne
 
 def sourceHom : sourceIntersection →* CFSG.Models.Tits :=
   (derivedReeHom 0).comp sourceIntersection.subtype
@@ -31,7 +48,7 @@ theorem sourceHom_injective : Function.Injective sourceHom := by
     titsPositiveHom_injective h
   exact Subtype.ext (congrArg (fun z : derivedPositive 0 => (z : D)) he)
 
-private theorem sourceHom_range : sourceHom.range=middleRadical := by
+theorem sourceHom_range : sourceHom.range=middleRadical := by
   have he : sourceHom.range=sourceIntersection.map (derivedReeHom 0) := by
     rw [sourceHom,MonoidHom.range_comp,sourceIntersection.range_subtype]
   exact he.trans sourceIntersection_image
@@ -39,7 +56,7 @@ private theorem sourceHom_range : sourceHom.range=middleRadical := by
 def sourceEquiv : sourceIntersection≃*middleRadical :=
   (MonoidHom.ofInjective sourceHom_injective).trans (MulEquiv.subgroupCongr sourceHom_range)
 
-private def sourceRawHom :=
+def sourceRawHom :=
   (fixedRawHom 0).comp (D.subtype.comp sourceIntersection.subtype)
 
 def radicalRawHom := sourceRawHom.comp sourceEquiv.symm.toMonoidHom

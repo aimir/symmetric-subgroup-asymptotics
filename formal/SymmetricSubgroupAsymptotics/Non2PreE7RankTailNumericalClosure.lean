@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7RankTailSecondaryNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7RankTailSecondaryNumerics
+
+@[expose] public section
 
 /-!
 # Complete numerical rank-tail closure of the pre-E7 residual
@@ -9,6 +13,7 @@ the terminal row against that enlarged first-owner predicate.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 

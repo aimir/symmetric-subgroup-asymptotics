@@ -7,6 +7,7 @@ index at most11. The separately certified equivalence gives exact order
 7920 under inherited pinned simplicity, hence strict least-index square.
 No subgroup census or expected model identification is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -25,7 +26,7 @@ theorem least_index_le_eleven [Finite Model] (ell : ℕ) (hell : LeastProperInde
     rw [permutationRepresentation_pinnedY] at he
     exact hmove he
   have hi : K.index≤11 := by
-    simpa only [Nat.card_fin] using
+    simpa only [Nat.card_fin] using!
       (MulAction.index_stabilizer Model (2 : Fin 11)).trans_le (Set.ncard_le_card _)
   exact (hell.2 K hK).trans hi
 

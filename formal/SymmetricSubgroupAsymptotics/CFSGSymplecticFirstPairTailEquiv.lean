@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticFullGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticFullGroup
+
+@[expose] public section
 
 /-! The concrete first-pair stabilizer is exactly the smaller elementary
 symplectic group, not only a subgroup injecting into its matrix units. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticStabilizerCoordinates
 open CFSGSymplecticSerreMatrices

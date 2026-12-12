@@ -10,6 +10,9 @@ import SymmetricSubgroupAsymptotics.PrimitiveComponentExhaustionWithoutCompositi
 C336, degree12 correspondence and global strict-head statements are not asserted. The
 complete physical C3 estimate pays the actual primitive10/12 sector. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
 open PrimitiveAffineImprimitiveBlockTransfer

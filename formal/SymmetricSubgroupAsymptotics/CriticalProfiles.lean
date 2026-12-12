@@ -1,5 +1,10 @@
-import SymmetricSubgroupAsymptotics.GeneratingFunction
-import Mathlib.Data.Nat.Choose.Cast
+module
+
+public import SymmetricSubgroupAsymptotics.GeneratingFunction
+public import Mathlib.Data.Nat.Choose.Cast
+
+public import Mathlib.Algebra.BigOperators.Field
+@[expose] public section
 
 /-!
 # Four-colour critical profiles
@@ -35,28 +40,28 @@ def CriticalProfile.weight (p : CriticalProfile) : ℚ :=
     8 ^ p.d8 * (Nat.factorial p.d8 : ℚ) *
     384 ^ p.e8 * (Nat.factorial p.e8 : ℚ))
 
-private abbrev ProfileIndex := (_ : (ℕ × ℕ) × ℕ) × ℕ
+abbrev CriticalProfiles.ProfileIndex := (_ : (ℕ × ℕ) × ℕ) × ℕ
 
-private def profileIndices (r : ℕ) : Finset ProfileIndex :=
+def CriticalProfiles.profileIndices (r : ℕ) : Finset CriticalProfiles.ProfileIndex :=
   (((Finset.range (r + 1)).product (Finset.range (r + 1))).product
     (Finset.range (r + 1))).sigma (fun q => Finset.range (q.1.2 + 1))
 
-private def profileOfIndex (i : ProfileIndex) : CriticalProfile :=
+def CriticalProfiles.profileOfIndex (i : CriticalProfiles.ProfileIndex) : CriticalProfile :=
   ⟨i.1.1.1, i.2, i.1.1.2 - i.2, i.1.2⟩
 
 /-- The finite set of all four-colour profiles of rank `r`. The triangular
 index only enumerates the split `v4 + d8`; it imposes no extra restriction. -/
 def criticalProfiles (r : ℕ) : Finset CriticalProfile :=
-  ((profileIndices r).image profileOfIndex).filter (fun p => p.rank = r)
+  ((CriticalProfiles.profileIndices r).image CriticalProfiles.profileOfIndex).filter (fun p => p.rank = r)
 
-private theorem mem_profileIndices (r : ℕ) (i : ProfileIndex) :
-    i ∈ profileIndices r ↔
+private theorem mem_profileIndices (r : ℕ) (i : CriticalProfiles.ProfileIndex) :
+    i ∈ CriticalProfiles.profileIndices r ↔
       i.1.1.1 ≤ r ∧ i.1.1.2 ≤ r ∧ i.1.2 ≤ r ∧ i.2 ≤ i.1.1.2 := by
-  simp [profileIndices]
+  simp [CriticalProfiles.profileIndices]
   omega
 
 private theorem profileOfIndex_injective (r : ℕ) :
-    Set.InjOn profileOfIndex (profileIndices r : Set ProfileIndex) := by
+    Set.InjOn CriticalProfiles.profileOfIndex (CriticalProfiles.profileIndices r : Set CriticalProfiles.ProfileIndex) := by
   intro i hi j hj hij
   have hi' := (mem_profileIndices r i).mp hi
   have hj' := (mem_profileIndices r j).mp hj
@@ -64,7 +69,7 @@ private theorem profileOfIndex_injective (r : ℕ) :
   have hv := congrArg CriticalProfile.v4 hij
   have hb := congrArg CriticalProfile.d8 hij
   have he := congrArg CriticalProfile.e8 hij
-  dsimp [profileOfIndex] at ha hv hb he
+  dsimp [CriticalProfiles.profileOfIndex] at ha hv hb he
   have hk : i.1.1.2 = j.1.1.2 := by omega
   exact Sigma.ext (Prod.ext (Prod.ext ha hk) he) (by simpa using hv)
 
@@ -84,7 +89,7 @@ every quadruple satisfying it occurs once in the finite profile set. -/
       unfold CriticalProfile.rank at hp
       omega
     · cases p
-      simp [profileOfIndex]
+      simp [CriticalProfiles.profileOfIndex]
 
 /-- The sum is over actual four-coordinate profiles, each with its own weight. -/
 def criticalProfileSum (r : ℕ) : ℚ :=
@@ -152,7 +157,7 @@ theorem criticalProfileSum_eq_criticalCoefficient (r : ℕ) :
     criticalProfileSum r = criticalCoefficient r := by
   unfold criticalProfileSum criticalProfiles
   rw [Finset.sum_filter, Finset.sum_image (profileOfIndex_injective r)]
-  unfold profileIndices
+  unfold CriticalProfiles.profileIndices
   simp only [Finset.product_eq_sprod]
   rw [Finset.sum_sigma, Finset.sum_product]
   simp_rw [Finset.sum_product]
@@ -173,7 +178,7 @@ theorem criticalProfileSum_eq_criticalCoefficient (r : ℕ) :
       have hrank : CriticalProfile.rank ⟨a, v, k - v, e⟩ = a + 2 * k + 4 * e := by
         dsimp [CriticalProfile.rank]
         omega
-      simp only [profileOfIndex, hrank]
+      simp only [CriticalProfiles.profileOfIndex, hrank]
     _ = _ := by
       rw [Finset.sum_ite_irrel, profileWeight_split_sum]
       simp

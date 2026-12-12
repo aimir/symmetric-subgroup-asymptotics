@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPlaneRootLine
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPlaneRootLine
+
+@[expose] public section
 
 /-! The SAME nonidentity D highest-root displacement has the actual
 positive two-plane as its image, in all characteristics. Conjugate
@@ -6,6 +10,7 @@ root-subgroup equality therefore determines its original natural plane.
 Together with the reverse pair-operator theorem this is an exact label,
 not a recognition assumption or an abstract point action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -86,7 +91,7 @@ theorem conjugateRootPlane_eq_of_rootLine_eq (s : ℕ)
   obtain ⟨b, hb⟩ := (mem_highestRootLine_iff K s u).mp hu
   have he' : h * highestRoot K s b * h⁻¹ = g * highestRoot K s 1 * g⁻¹ := by
     change h * u * h⁻¹ = g * highestRoot K s 1 * g⁻¹ at he
-    simpa only [hb] using he
+    simpa only [hb] using! he
   have hroot : highestRoot K s 1 ≠ 1 := by
     intro hz
     exact one_ne_zero (highestRoot_injective K s (hz.trans (highestRoot_zero K s).symm))

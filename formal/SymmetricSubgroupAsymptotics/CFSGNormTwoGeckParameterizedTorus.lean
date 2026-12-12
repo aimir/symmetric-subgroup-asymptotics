@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterizedWeylPairs
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterizedWeylPairs
+
+@[expose] public section
 
 /-! Literal rank-one torus words and their columns. The quotient of the
 parameterized Weyl words fixes every Cartan column and is diagonal on

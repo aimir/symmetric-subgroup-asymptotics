@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveCardinality
-import SymmetricSubgroupAsymptotics.CFSGReeFFourShortPairedWeylMenu
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveCardinality
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourShortPairedWeylMenu
+
+@[expose] public section
 
 /-! Residuals attached to the actual sixteen short original words.
 Literal source inverses and the proved prefix factorization supply the
 weighted-cover inputs; no equality with a larger prefix intersection is
 asserted or needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourShortMenuPeeling
@@ -45,7 +50,7 @@ theorem shortResidual_card_factorization (m : ℕ) (i : Fin 16) :
     Nat.card (fixedPositive m)=Nat.card (shortResidual m i)*
       (2^(2*m+1))^(inversionWeight i) := by
   have hn : shortLength i≤8 := by
-    simpa only [shortWord,List.length_map,List.length_range] using shortWord_length_le i
+    simpa only [shortWord,List.length_map,List.length_range] using! shortWord_length_le i
   have h := fixedPositive_card_factorization m (shortHead i) (shortLength i) hn
   rw [prefixWeight_short_eq] at h
   exact h

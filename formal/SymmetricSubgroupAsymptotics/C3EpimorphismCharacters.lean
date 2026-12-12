@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.C3DirectAxisNormalized
-import SymmetricSubgroupAsymptotics.FusionEpimorphismTransport
+module
+
+public import SymmetricSubgroupAsymptotics.C3DirectAxisNormalized
+public import SymmetricSubgroupAsymptotics.FusionEpimorphismTransport
+
+@[expose] public section
 
 /-!
 # Epimorphisms onto the regular C3 action as oriented characters
@@ -11,6 +15,7 @@ the physical regular-C3 graph model.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -97,7 +102,10 @@ theorem c3Epimorphism_character_graph {Z : Type*}
           (ternaryCharacterHom χ.1)
       refine ⟨j,hj,?_⟩
       apply ternaryRegularEquiv.injective
-      simpa using hq
+      change ternaryRegularEquiv (ternaryRegularEquiv.symm x.1) =
+        ternaryRegularEquiv (ternaryCharacterHom χ.1 j)
+      rw [ternaryRegularEquiv.apply_symm_apply]
+      exact hq
     · apply Prod.ext
       · change ternaryRegularEquiv (ternaryRegularEquiv.symm x.1) = x.1
         exact ternaryRegularEquiv.apply_symm_apply x.1

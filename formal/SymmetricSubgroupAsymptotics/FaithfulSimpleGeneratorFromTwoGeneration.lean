@@ -12,6 +12,9 @@ The finite-simple two-generation input remains a published assumption.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -30,10 +33,10 @@ theorem FiniteSimpleTwoGeneratorBound.faithfulSimplePermutationGeneratorBound
       simp only [Fintype.card_fin]
       omega
     obtain ⟨e⟩ := Function.Embedding.nonempty_of_card_le hcard
-    letI : IsSolvable (Equiv.Perm (Fin 4)) := naturalS4_isSolvable
-    letI : IsSolvable (Equiv.Perm (Fin w)) :=
+    letI : Group.IsSolvable (Equiv.Perm (Fin 4)) := naturalS4_isSolvable
+    letI : Group.IsSolvable (Equiv.Perm (Fin w)) :=
       solvable_of_solvable_injective (Equiv.Perm.viaEmbeddingHom_injective e)
-    have hsol : IsSolvable G := solvable_of_solvable_injective hrho
+    have hsol : Group.IsSolvable G := solvable_of_solvable_injective hrho
     have hcomm : ∀ a b : G, a * b = b * a :=
       IsSimpleGroup.comm_iff_isSolvable.mpr hsol
     obtain ⟨g, hg⟩ := exists_ne (1 : G)

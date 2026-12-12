@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.TernaryHighEarlierOwnerSoluble
 /-! Earlier aligned degree12 cells are actually imprimitive; retain their
 same literal top geometry and the unchanged mixed source-pattern row. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped Classical BigOperators
@@ -36,7 +37,7 @@ theorem degreeTwelve_alignedAction_primeBase_or_binaryNine_without_catalogue
   letI := hN0
   have hHigh' : 3 * Nat.card (Fin 12) <
       20 * Module.finrank (ZMod 3) (primeRelativeCharacters 3 N0) := by
-    simpa using hHigh
+    simpa using! hHigh
   obtain ⟨ω₀, D, c, horient, hc, hTopRank, hRank⟩ :=
     degreeTwelve_high_imprimitive_top_geometry_without_catalogue
       hChief hWeight hgen hindex published8 h18

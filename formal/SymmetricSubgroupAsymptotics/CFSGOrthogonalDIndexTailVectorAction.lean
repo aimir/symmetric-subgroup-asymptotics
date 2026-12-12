@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailRootEmbedding
-import Mathlib.LinearAlgebra.Matrix.ToLin
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailRootEmbedding
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+@[expose] public section
 
 /-! The actual tail root embedding acts by the original smaller matrix
 on all tail coordinates and fixes the SAME first hyperbolic coordinates.

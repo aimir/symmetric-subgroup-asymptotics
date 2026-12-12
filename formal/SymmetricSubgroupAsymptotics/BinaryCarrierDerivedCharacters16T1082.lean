@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierDerivedRadical16T1082
-import Mathlib.Algebra.CharP.Two
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDerivedRadical16T1082
+public import Mathlib.Algebra.CharP.Two
+
+@[expose] public section
 
 /-! Three literal original derived generators give coordinates on the
 whole-original-group invariant character space. The fourth generator has
@@ -7,6 +11,7 @@ the same character value as the first because their product is an actual
 mixed commutator. Surjectivity follows from the checked exact relative
 radical dimension, not from an assumption that characters extend. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -16,9 +21,9 @@ namespace SymmetricSubgroupAsymptotics.BinaryCarrierDerivedCharacters16T1082
 abbrev Original := BinaryCarrierDerivedOrder16T1082.Original
 abbrev D := commutator Original
 abbrev Characters := primeRelativeCharacters 2 D
-private abbrev g := BinaryActionData16.node1082Generators
-private abbrev words := BinaryCarrierDerivedOrder16T1082.basisWords
-private abbrev basis := derivedWordGenerators g words
+abbrev g := BinaryActionData16.node1082Generators
+abbrev words := BinaryCarrierDerivedOrder16T1082.basisWords
+abbrev basis := derivedWordGenerators g words
 
 def originalBasis (j : Fin 4) : D :=
   ⟨basis j, (words j).eval_mem_commutator (closureGenerators g)⟩
@@ -96,7 +101,8 @@ theorem coordinates_injective : Function.Injective coordinates := by
 characters; it does not assert that these characters extend to Original. -/
 def coordinateEquiv : Characters ≃ₗ[ZMod 2] (Fin 3 → ZMod 2) :=
   LinearEquiv.ofBijective coordinates ⟨coordinates_injective,
-    (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (by
+    (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
+      (K := ZMod 2) (V := Characters) (V₂ := Fin 3 → ZMod 2) (f := coordinates) (by
       rw [BinaryCarrierDerivedRadical16T1082.relative_character_rank]
       simp)).mp coordinates_injective⟩
 

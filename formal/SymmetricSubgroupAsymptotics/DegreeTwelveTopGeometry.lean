@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.DegreeTwelveBlockReduction
-import SymmetricSubgroupAsymptotics.TernaryDegreeFourClosure
+module
+
+public import SymmetricSubgroupAsymptotics.DegreeTwelveBlockReduction
+public import SymmetricSubgroupAsymptotics.TernaryDegreeFourClosure
+
+@[expose] public section
 
 /-!
 # Literal top geometries in the high degree-twelve branch
@@ -12,6 +16,7 @@ needed by the prime-base and `V₄`-block owner arguments.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

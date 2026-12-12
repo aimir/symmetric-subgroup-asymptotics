@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CentralBinaryProductNormalAxes
+module
+
+public import SymmetricSubgroupAsymptotics.CentralBinaryProductNormalAxes
+
+@[expose] public section
 
 /-! The checked minimal self-centralizing core argument works with any
 second factor. The core lies in the first factor and every normal subgroup
@@ -6,6 +10,7 @@ missing it lies in the literal second axis. Commutativity of that axis is
 only needed by later socle type-sharing, not by this dichotomy. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical commutatorElement
 
@@ -95,11 +100,11 @@ theorem normal_contains_productCore_or_le_productCentral
       have hcN : n * v * n⁻¹ * v⁻¹ ∈ N := by
         have hconj : v * n⁻¹ * v⁻¹ ∈ N :=
           hN.conj_mem n⁻¹ (N.inv_mem hn) v
-        simpa only [mul_assoc] using N.mul_mem hn hconj
+        simpa only [mul_assoc] using! N.mul_mem hn hconj
       have hcV : n * v * n⁻¹ * v⁻¹ ∈ D.productCore C := by
         have hconj : n * v * n⁻¹ ∈ D.productCore C :=
           (inferInstance : (D.productCore C).Normal).conj_mem v hv n
-        simpa only [mul_assoc] using (D.productCore C).mul_mem hconj ((D.productCore C).inv_mem hv)
+        simpa only [mul_assoc] using! (D.productCore C).mul_mem hconj ((D.productCore C).inv_mem hv)
       have hcommW : n * v * n⁻¹ * v⁻¹ ∈ W := ⟨hcN, hcV⟩
       rw [hbot] at hcommW
       have hc1 : n * v * n⁻¹ * v⁻¹ = 1 := Subgroup.mem_bot.mp hcommW
@@ -118,14 +123,14 @@ theorem normal_contains_productCore_or_le_productCentral
         have hconj : (x, 1) * n⁻¹ * (x, 1)⁻¹ ∈ N :=
           hN.conj_mem n⁻¹ (N.inv_mem hn) (x, 1)
         change n * (x, 1) * n⁻¹ * (x, 1)⁻¹ ∈ N
-        simpa only [mul_assoc] using N.mul_mem hn hconj
+        simpa only [mul_assoc] using! N.mul_mem hn hconj
       have hcV : c ∈ D.productCore C := by
         apply (D.mem_productCore C c).mpr
         constructor
         · change n.1 * x * n.1⁻¹ * x⁻¹ ∈ D.V
           have hconj : x * n.1⁻¹ * x⁻¹ ∈ D.V :=
             (inferInstance : D.V.Normal).conj_mem n.1⁻¹ (D.V.inv_mem hnV) x
-          simpa only [mul_assoc] using D.V.mul_mem hnV hconj
+          simpa only [mul_assoc] using! D.V.mul_mem hnV hconj
         · simp [c]
       have hcW : c ∈ W := ⟨hcN, hcV⟩
       rw [hbot] at hcW

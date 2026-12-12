@@ -7,6 +7,9 @@ The difference of a genuine top-translation lift and the identity has
 the triangular form used by the leading proof, with its actual offset
 retained as an unrestricted lower-error map. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryBooleanFourPolynomialCoordinates
 

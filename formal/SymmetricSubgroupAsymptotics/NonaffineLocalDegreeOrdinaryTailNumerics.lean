@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.PrimitiveProductOrdinaryTailNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveProductOrdinaryTailNumerics
+
+@[expose] public section
 
 /-! Uniform dyadic scalar budgets for a LARGE LOCAL nonaffine component.
 They control arbitrary top degrees through separate logarithmic scaling;
 there are no action rows or supplied scalar-fit hypotheses. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.NonaffineLocalDegreeOrdinaryTailNumerics
 
 private theorem polynomial_step (m : ℕ) (hm : 10 ≤ m) :
@@ -31,7 +36,7 @@ theorem polynomial_budget (m : ℕ) (hm : 10 ≤ m) :
     calc
       9*(m+1+2)*(2*(m+1+1)^2+10*(m+1+1)+3)^2 ≤
           4*(9*(m+2)*(2*(m+1)^2+10*(m+1)+3)^2) := by
-        simpa only [Nat.add_assoc] using polynomial_step m hm
+        simpa only [Nat.add_assoc] using! polynomial_step m hm
       _ ≤ 4*(16*4^m) := Nat.mul_le_mul_left _ ih
       _ = 16*4^(m+1) := by rw [pow_succ]; omega
 
@@ -44,7 +49,7 @@ theorem cubic_budget (m : ℕ) (hm : 10 ≤ m) :
     calc
       16*(m+1+2)*(2*(m+1+1)+5)^2 ≤
           4*(16*(m+2)*(2*(m+1)+5)^2) := by
-        simpa only [Nat.add_assoc] using cubic_step m hm
+        simpa only [Nat.add_assoc] using! cubic_step m hm
       _ ≤ 4*4^m := Nat.mul_le_mul_left _ ih
       _ = 4^(m+1) := by rw [pow_succ]; omega
 

@@ -6,6 +6,7 @@ import Mathlib.Tactic.FieldSimp
 and torus words. The paired torus is not replaced by a full unitary
 Levi, and all extension-field scalars are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Lie.Matrix
-import Mathlib.Data.Matrix.Basis
+module
+
+public import Mathlib.Algebra.Lie.Matrix
+public import Mathlib.Data.Matrix.Basis
+
+@[expose] public section
 
 /-! The literal weight of a matrix unit under a diagonal commutator. -/
 set_option autoImplicit false

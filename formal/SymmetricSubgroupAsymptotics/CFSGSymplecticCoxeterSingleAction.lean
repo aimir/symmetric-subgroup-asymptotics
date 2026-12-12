@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCoxeterMonomial
-import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialRootAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCoxeterMonomial
+public import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialRootAction
+
+@[expose] public section
 
 /-! Signed conjugation of every literal matrix coordinate by the actual
 Coxeter word. This applies in odd characteristic too; no signs are

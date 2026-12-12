@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGMatrixFlagSubgroups
-import SymmetricSubgroupAsymptotics.CFSGSymplecticSymmetricShearMembership
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMatrixFlagSubgroups
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticSymmetricShearMembership
+public import Mathlib.Logic.Equiv.Fin.Basic
+
+@[expose] public section
 
 /-! Actual defining-characteristic unipotent and Borel subgroups of
 the SAME elementary C model, in its natural isotropic complete flag.
 The order is positive0,...,positiveLast,negativeLast,...,negative0. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent
 open CFSGSymplecticSerreMatrices

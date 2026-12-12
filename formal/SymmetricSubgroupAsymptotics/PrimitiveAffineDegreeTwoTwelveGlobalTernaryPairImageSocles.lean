@@ -8,6 +8,7 @@ The fixed chart follows the orbit of the original word g1*g2*g3.
 Explicit image codes and words prove equality with the dihedral image. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticForm
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPolarForm
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDTerminalRootCommutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticForm
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPolarForm
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDTerminalRootCommutation
+
+@[expose] public section
 
 /-! Literal elementary D matrices preserve their quadratic and polar
 forms already in ranks two and three. These statements concern the
 same coordinate root matrices, without a low-rank group identification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticAdjointTriple
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticAdjointTriple
+
+@[expose] public section
 
 /-! Every actual rational quadratic root exponential preserves any Lie
 subalgebra containing its root operator. The FULL degree-four polynomial
@@ -7,6 +11,7 @@ set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSerreQuadraticLieInvariance
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 open CFSGSerreQuadraticMatrix
 variable {r : ℕ} {A : Matrix (Fin r) (Fin r) ℤ}
     {I : Type*} [Fintype I] [DecidableEq I] (D : Data A I)

@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.AlternatingEdgeBinaryProjectorRanks
 /-! The active rank of any actual quotient section killing Klein
 commutators is at most two. The section is arbitrary and retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.AlternatingEdgeBinaryProjectors
 

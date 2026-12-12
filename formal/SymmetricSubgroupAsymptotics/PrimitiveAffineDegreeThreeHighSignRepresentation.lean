@@ -138,7 +138,7 @@ literal elementary chart while comparing representation types. -/
 def degreeThreeElementaryQuotientRepresentation :
     Representation (ZMod P.p) (preE7NonPairAction w U ⧸ E block P)
       (TranslationSubmodule block P) := by
-  simpa [elementaryChart] using
+  simpa [elementaryChart] using!
     (elementaryChart block P).quotientRepresentation.ρ
 
 /-- Scalarization intertwines quotient conjugation on the correlated
@@ -229,7 +229,7 @@ theorem degreeThreeNativeSignedRepresentation_dual_uniform_high_sign
   subst_vars
   simpa [degreeThreeNativeSignedRepresentation,
     degreeThreeNativeSignRepresentation, degreeThreeNativeSignScalar,
-    degreeThreeScalarFieldEquiv] using hgeneric
+    degreeThreeScalarFieldEquiv] using! hgeneric
 
 /-- High sign count makes the actual quotient translation contragredient
 uniformly cyclic.  Dualizing the coordinate inclusion is surjective. -/
@@ -273,7 +273,7 @@ theorem degreeThreeTranslationQuotient_dual_uniform_high_sign
       simp [Representation.dual, map_inv]
     apply hpull.of_surjective (RepresentationHeadExact.dualMap f)
     exact LinearMap.dualMap_surjective_of_injective hf
-  simpa [degreeThreeElementaryQuotientRepresentation, elementaryChart] using hhelper
+  simpa [degreeThreeElementaryQuotientRepresentation, elementaryChart] using! hhelper
 
 /-- Pull the quotient theorem back to the original affine group, in the
 exact ambient representation used by the capacity construction. -/
@@ -306,7 +306,7 @@ theorem degreeThreeActualAmbient_dual_uniform_high_sign
     ActualWreathAffineCapacity.ambientRepresentation,
     initialState, localTranslationChart, elementaryChart,
     ActualWreathAffineCapacity.E,
-    PermutationalWreathProduct.Compression.kernelElementaryChart] using hpull
+    PermutationalWreathProduct.Compression.kernelElementaryChart] using! hpull
 
 end PrimitiveAffineImprimitiveBlockTransfer
 end Non2UnipotentPrefixFiniteMenu

@@ -10,6 +10,7 @@ Neither the116-row correspondence nor the stronger half-degree bound is a
 premise. Original minimal blocks and their literal wreath quotient survive
 the imprimitive branch. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
@@ -34,8 +35,8 @@ def primitiveComponentExhaustion_of_composition_and_margin
         let C : PreE7PrimitiveLocalMarginData w U := {
           width_lower := hw
           compression := by
-            simpa only [Nat.card_fin] using
-              D.twoThirdsCompression catalogue published8 published16 hindex (by simpa using hw) }
+            simpa only [Nat.card_fin] using!
+              D.twoThirdsCompression catalogue published8 published16 hindex (by simpa using! hw) }
         exact .inr (.inl (C.toSemisimpleMarginData.toRankTailOwnerSource hOuter))
     | inr P => exact .inr (affine.primitive w U hw hp P)
   imprimitive := by

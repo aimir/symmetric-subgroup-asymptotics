@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRootConjugation
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralRealization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRootConjugation
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralRealization
+
+@[expose] public section
 
 /-! Actual rational simple-root adjoint strings at Cartan entries zero
 and minus one. The length-two relation is discharged by the original
@@ -28,7 +32,7 @@ theorem double_lie_of_cartan_neg_one (i j : Fin r) (hij : cartan b s i j= -1) :
         fieldRoot (realizationData A hs hp b s) ℚ false j⁆⁆=0 := by
   simp only [rational_E_eq]
   have hh := serreE b s i j
-  simpa only [hij,neg_neg,Int.toNat_one,pow_one] using hh
+  simpa only [hij,neg_neg,Int.toNat_one,pow_one,LieAlgebra.ad_apply] using hh
 
 theorem lie_of_cartan_zero (i j : Fin r) (hij : cartan b s i j=0) :
     ⁅fieldRoot (realizationData A hs hp b s) ℚ false i,

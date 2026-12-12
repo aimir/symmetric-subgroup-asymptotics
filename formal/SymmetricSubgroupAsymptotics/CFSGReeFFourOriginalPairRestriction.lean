@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalRootCoordinates
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalSignedRootAction
-import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyStabilizer
-import SymmetricSubgroupAsymptotics.CFSGInvariantSubgroupCoordinateImage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalRootCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalSignedRootAction
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyStabilizer
+public import SymmetricSubgroupAsymptotics.CFSGInvariantSubgroupCoordinateImage
+
+@[expose] public section
 
 /-! Actual restrictions of pair-preserving ORIGINAL Ree automorphisms.
 Intrinsic root-label recovery supplies the invariant subgroups, and the
 proved original coordinate equivalences supply the additive outer and
 Suzuki middle actions. No quotient automorphism is lifted to a source. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalPairRestriction
@@ -66,9 +71,9 @@ theorem outerMulRestriction_intertwines (m : ℕ) (hm : 0<m)
   change originalOuterEquiv m hm (outerMulRestriction m hm f a)=
     rootBlockRestriction m hm false f (originalOuterEquiv m hm a) at he
   have hv := congrArg (fun x : originalRootBlock m hm false=>x.val) he
-  simpa only [originalOuterEquiv_val,rootBlockRestriction_val] using hv
+  simpa only [originalOuterEquiv_val,rootBlockRestriction_val] using! hv
 
-private def additiveAut {K : Type*} [AddGroup K] (e : MulAut (Multiplicative K)) : AddAut K where
+def additiveAut {K : Type*} [AddGroup K] (e : MulAut (Multiplicative K)) : AddAut K where
   toFun a := (e (Multiplicative.ofAdd a)).toAdd
   invFun a := (e.symm (Multiplicative.ofAdd a)).toAdd
   left_inv a := congrArg (fun z : Multiplicative K=>z.toAdd) (e.symm_apply_apply (Multiplicative.ofAdd a))
@@ -76,9 +81,9 @@ private def additiveAut {K : Type*} [AddGroup K] (e : MulAut (Multiplicative K))
   map_add' a b := congrArg (fun z : Multiplicative K=>z.toAdd)
     (map_mul e (Multiplicative.ofAdd a) (Multiplicative.ofAdd b))
 
-private def additiveAutHom {K : Type*} [AddGroup K] :
-    MulAut (Multiplicative K) →* AddAut K where
-  toFun := additiveAut
+def additiveAutHom {K : Type*} [AddGroup K] :
+    MulAut (Multiplicative K) →* Multiplicative (AddAut K) where
+  toFun e := Multiplicative.ofAdd (additiveAut e)
   map_one' := by
     apply AddEquiv.ext
     intro a
@@ -88,7 +93,7 @@ private def additiveAutHom {K : Type*} [AddGroup K] :
     intro a
     rfl
 
-def outerRestriction (m : ℕ) (hm : 0<m) : pairStabilizer m hm →* AddAut (Field m) :=
+def outerRestriction (m : ℕ) (hm : 0<m) : pairStabilizer m hm →* Multiplicative (AddAut (Field m)) :=
   (additiveAutHom (K := Field m)).comp (outerMulRestriction m hm)
 
 theorem outerRestriction_apply (m : ℕ) (hm : 0<m) (f : pairStabilizer m hm) (a : Field m) :

@@ -1,8 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGExceptionalCartanConnected
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalCartanConnected
+
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+@[expose] public section
 
 /-! Actual adjacent neighbors in the three pinned exceptional diagrams.
 These discharge the local mixed-A2 rigidity premise at every simple root. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGExceptionalCartanNeighbors
 
 theorem E6_neighbor (j : Fin 6) : ∃ k, CartanMatrix.E₆ j k = -1 := by

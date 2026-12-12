@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.UnitaryBoundedPrimitiveOrdinaryNumerics
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoFrattiniOrdinaryHead
-import SymmetricSubgroupAsymptotics.CFSGUnitaryBinaryRankFourOrdinaryHead
-import SymmetricSubgroupAsymptotics.CFSGUnitaryUpperProductOrdinaryHeads
-import SymmetricSubgroupAsymptotics.CFSGUnitarySmallActualOrdinaryProfiles
+module
+
+public import SymmetricSubgroupAsymptotics.UnitaryBoundedPrimitiveOrdinaryNumerics
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoFrattiniOrdinaryHead
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryBinaryRankFourOrdinaryHead
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryUpperProductOrdinaryHeads
+public import SymmetricSubgroupAsymptotics.CFSGUnitarySmallActualOrdinaryProfiles
+
+@[expose] public section
 
 /-! Literal original-model ordinary plus outer costs for bounded unitary
 one-factor actions. Three scalar field-rank product bands and the genuine
 small parameter reduction suffice. The hard states use actual Frattini
 heads; no action catalogue or desired aggregate premise is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGUnitaryBoundedOrdinaryProfiles
 open PrimitiveSocleRawStructure CFSGTwistedAUnitaryCoordinates
@@ -79,7 +84,7 @@ theorem model_cost_le_ceiling (r : ℕ) (q : CFSG.PrimePower) (hr : 2 ≤ r)
           norm_num at hpow
           omega
         have hhead := CFSGUnitaryUpperProductOrdinaryHeads.binary_rank_five_model_le_twelve q hq2
-        have ho : Nat.card (Outer (CFSG.Models.TwistedA 5 q)) ≤ 12 := by simpa only [he] using hout
+        have ho : Nat.card (Outer (CFSG.Models.TwistedA 5 q)) ≤ 12 := by simpa only [he] using! hout
         have hom := omega_bound 3 12 ho (by decide)
         exact band_ceiling n _ (Or.inl ⟨h32,by omega⟩)
   have hparam := UnitaryBelowThirtyTwoFieldRankParameters.parameters r q.order hr
@@ -92,7 +97,7 @@ theorem model_cost_le_ceiling (r : ℕ) (q : CFSG.PrimePower) (hr : 2 ≤ r)
       norm_num [hq,he] at hh
       exact hh
     have hom := omega_bound 1 2 ho (by decide)
-    have hH : MarkedC4.genRank (CFSG.Models.TwistedA 2 q) ≤ 3 := by simpa only [he] using hhead
+    have hH : MarkedC4.genRank (CFSG.Models.TwistedA 2 q) ≤ 3 := by simpa only [he] using! hhead
     exact small_profile_ceiling n _ (Or.inl ⟨by norm_num [hq] at hdegree; omega,by omega⟩)
   · have he : q.exponent = 2 := (Nat.Prime.pow_inj' q.prime_isPrime Nat.prime_two
       q.exponent_pos.ne' (by decide : (2 : ℕ) ≠ 0)
@@ -103,7 +108,7 @@ theorem model_cost_le_ceiling (r : ℕ) (q : CFSG.PrimePower) (hr : 2 ≤ r)
       norm_num [hq,he] at hh
       exact hh
     have hom := omega_bound 2 4 ho (by decide)
-    have hH : MarkedC4.genRank (CFSG.Models.TwistedA 2 q) ≤ 5 := by simpa only [he] using hhead
+    have hH : MarkedC4.genRank (CFSG.Models.TwistedA 2 q) ≤ 5 := by simpa only [he] using! hhead
     exact small_profile_ceiling n _ (Or.inr (Or.inl ⟨by norm_num [hq] at hdegree; omega,by omega⟩))
   · have he := ClassicalClassEquationCapacity.exponent_eq_one_of_prime_order q (by rw [hq]; decide)
     have hhead := CFSGUnitaryRankTwoFrattiniOrdinaryHead.model_genRank_le q (by omega)
@@ -112,7 +117,7 @@ theorem model_cost_le_ceiling (r : ℕ) (q : CFSG.PrimePower) (hr : 2 ≤ r)
       norm_num [hq,he] at hh
       exact hh
     have hom := omega_bound 2 6 ho (by decide)
-    have hH : MarkedC4.genRank (CFSG.Models.TwistedA 2 q) ≤ 3 := by simpa only [he] using hhead
+    have hH : MarkedC4.genRank (CFSG.Models.TwistedA 2 q) ≤ 3 := by simpa only [he] using! hhead
     exact small_profile_ceiling n _ (Or.inl ⟨by norm_num [hq] at hdegree; omega,by omega⟩)
   · have hhead := CFSGUnitaryBinaryRankThreeFrattiniHead.model_genRank_le_four q hq
     have ho := CFSGUnitaryCoprimeOuterCardinality.binary_rank_three_or_four_outer_card_le_two
@@ -124,8 +129,8 @@ theorem model_cost_le_ceiling (r : ℕ) (q : CFSG.PrimePower) (hr : 2 ≤ r)
       ArithmeticFunction.cardFactors (Nat.card (Outer (CFSG.Models.TwistedA 3 q))) ≤ 5 by omega).trans
         (SmallSharpOuterPairNumerics.five_le_ceiling n (by omega))
   · have he := ClassicalClassEquationCapacity.exponent_eq_one_of_prime_order q (by rw [hq]; decide)
-    have hH : MarkedC4.genRank (CFSG.Models.TwistedA 3 q) ≤ 7 := by simpa only [he] using hraw
-    have ho : Nat.card (Outer (CFSG.Models.TwistedA 3 q)) ≤ 8 := by simpa only [he] using hout
+    have hH : MarkedC4.genRank (CFSG.Models.TwistedA 3 q) ≤ 7 := by simpa only [he] using! hraw
+    have ho : Nat.card (Outer (CFSG.Models.TwistedA 3 q)) ≤ 8 := by simpa only [he] using! hout
     have hom := omega_bound 3 8 ho (by decide)
     exact small_profile_ceiling n _ (Or.inr (Or.inr ⟨by norm_num [hq] at hdegree; omega,by omega⟩))
   · have hhead := CFSGUnitaryBinaryRankFourOrdinaryHead.model_genRank_le_seven q hq

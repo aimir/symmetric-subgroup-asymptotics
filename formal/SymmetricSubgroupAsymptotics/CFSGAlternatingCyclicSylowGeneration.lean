@@ -8,6 +8,9 @@ group on `4*k+1` points, for `k≥2`. The chosen Sylow contains the explicit
 even reflection and the adjacent double transposition. Normalizer
 solubility is a separate obligation and is not asserted here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -28,7 +31,7 @@ theorem adjacentDoubleSwap_commute_reflection (k : ℕ) (hk : 2 ≤ k) :
     Commute (adjacentDoubleSwap k) (reflection k) := by
   have hf := coordinates_injective k hk
   have hd : [coordinates k 0, coordinates k 1, coordinates k 2, coordinates k 3].Nodup := by
-    simpa only [List.map_cons, List.map_nil] using
+    simpa only [List.map_cons, List.map_nil] using!
       (List.Nodup.map hf (by decide : ([0, 1, 2, 3] : List (Fin 7)).Nodup))
   have hs := (Equiv.Perm.disjoint_swap_swap hd).commute
   have hc : reflection k * adjacentDoubleSwap k * (reflection k)⁻¹ =
@@ -88,7 +91,7 @@ theorem exists_sylow_two_conjugates_generate (k : ℕ) (hk : 2 ≤ k) :
     · exact Subtype.ext (reflection_inverts k)
     · apply Subtype.ext
       change rotation k ^ (2 * (2 * k) + 1) = 1
-      simpa only [show 2 * (2 * k) + 1 = 4 * k + 1 by omega] using rotation_odd_power k
+      simpa only [show 2 * (2 * k) + 1 = 4 * k + 1 by omega] using! rotation_odd_power k
   have haK : doubleSwapElement k hk ∈ K := Subgroup.subset_closure (Or.inl ha)
   let L : Subgroup (Equiv.Perm (Cycle k)) := K.map (alternatingGroup (Cycle k)).subtype
   have hfull : alternatingGroup (Cycle k) ≤ L := by

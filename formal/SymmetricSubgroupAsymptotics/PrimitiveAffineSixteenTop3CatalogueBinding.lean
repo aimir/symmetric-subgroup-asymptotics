@@ -8,6 +8,7 @@ Every finite equality below is independently kernel checked. This is
 one action binding, not a catalogue completeness theorem. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineSixteenTop3CatalogueBinding

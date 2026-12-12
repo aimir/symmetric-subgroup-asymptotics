@@ -5,6 +5,9 @@ import Mathlib.GroupTheory.PGroup
 from the5/4 coefficient to coefficient1. The positive central bit is
 proved from the SAME actual nonabelian binary quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 
@@ -32,14 +35,14 @@ theorem unit_packet_of_doubled_joint_card_bounds
       Real.logb 2 (n : ℝ) ≤ k := by
     apply (Real.logb_le_iff_le_rpow (by norm_num : (1 : ℝ) < 2)
       (by exact_mod_cast hn)).mpr
-    simpa only [Real.rpow_natCast, Nat.cast_pow, Nat.cast_ofNat] using
+    simpa only [Real.rpow_natCast, Nat.cast_pow, Nat.cast_ofNat] using!
       (show (n : ℝ) ≤ (2 ^ k : ℕ) by exact_mod_cast hk)
   have hdlog : MarkedC4.ActualNormalFMarkedPeel.commutatorLog (⊤ : Subgroup Q) ≤ d + 1 := by
-    simpa only [Nat.cast_add, Nat.cast_one] using hlog _ (d + 1) Nat.card_pos hd
+    simpa only [Nat.cast_add, Nat.cast_one] using! hlog _ (d + 1) Nat.card_pos hd
   have hzlog : MarkedC4.ActualNormalFMarkedPeel.centralLog (⊤ : Subgroup Q) ≤ z := by
     simpa only [MarkedC4.ActualNormalFMarkedPeel.centralLog,
       MarkedC4.RDTNormalFInterface.targetCentralizer, Subgroup.coe_top,
-      Subgroup.centralizer_univ] using hlog _ z Nat.card_pos hz
+      Subgroup.centralizer_univ] using! hlog _ z Nat.card_pos hz
   have hb : (d : ℝ) + 1 + z ≤ 8 := by exact_mod_cast hbudget
   have hzb : (z : ℝ) ≤ 4 := by exact_mod_cast hzcost
   exact ⟨⊤, inferInstance, by linarith, hzlog.trans hzb⟩

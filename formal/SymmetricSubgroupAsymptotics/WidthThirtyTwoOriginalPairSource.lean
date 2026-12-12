@@ -7,6 +7,9 @@ constructors below consume proved bounds on the actual top and its natural
 module; no finite catalogue completeness or source bound is a literature
 assumption. The split constructor charges binary targets separately. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.WidthThirtyTwoOriginalPairSource
@@ -53,7 +56,7 @@ def data : WidthThirtyTwoBinaryRankTailResidual.Data 32 (preE7SmallPairNonPairAc
       intro J _
       unfold fusionCompleteSourceSum completeQuotientWeight completeQuotientCount
       rw [Nat.cast_sum]
-      exact Finset.sum_le_sum (fun N _ =>
+      convert Finset.sum_le_sum (s := Finset.univ) (fun N _ =>
         fusionSurvivingEpiCount_le_groupEpimorphism_card G P N J)
     have he :
         (∑ J : Subgroup (Equiv.Perm (Fin b)),completeQuotientWeight (R := G) J)=

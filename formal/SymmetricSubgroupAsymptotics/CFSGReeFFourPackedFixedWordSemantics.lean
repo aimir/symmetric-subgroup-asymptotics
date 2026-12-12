@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPackedReflectionConstants
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedAxisPowers
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterCentralizingReflection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPackedReflectionConstants
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedAxisPowers
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterCentralizingReflection
+
+@[expose] public section
 
 /-! Bind the two fixed compact constants to literal original words, for
 all parameters before the binary specialization.  Only whole fixed-group
 words are used.  The middle reflection is Wm*y²*Wm inverse. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourPackedFixedWordSemantics
@@ -38,7 +43,7 @@ theorem reflectionLetters_value (m : ℕ) :
   have hv := congrArg (fun g : originalModelFixed m=>g.val) (reflection_conjugate m)
   change (middleFixedWeyl m).val*((fourCycle m).val*(fourCycle m).val)*
     ((middleFixedWeyl m).val)⁻¹=(reflectionWord m).val
-  simpa only [pow_two] using hv.symm
+  simpa only [pow_two] using! hv.symm
 
 private theorem square_matrix :
     CFSGReeFFourBinarySeedMiddleMatrix.matrix^
@@ -49,7 +54,7 @@ private theorem square_matrix :
   change (axisMatrix 0)^2=backMatrix 0*
     CFSGReeFFourBinarySeedMiddleMatrix.matrix^2*prefixMatrix 0 at ha
   rw [back_zero,prefix_zero,Matrix.one_mul,Matrix.mul_one] at ha
-  exact ha.symm.trans (by simpa only [pow_two] using hb.symm)
+  exact ha.symm.trans (by simpa only [pow_two] using! hb.symm)
 
 theorem reflectionLetters_matrix :
     wordMatrix (ZMod 2) reflectionLetters=decode packedReflection := by
@@ -60,7 +65,7 @@ theorem reflectionLetters_matrix :
   rw [reflectionLetters,wordMatrix_append,wordMatrix_append,wordMatrix_append,
     hi,middle_weyl_seed_matrix,middle_seed_matrix,
     decode_packedReflection]
-  rw [←pow_two,square_matrix]
+  rw [←pow_two CFSGReeFFourBinarySeedMiddleMatrix.matrix,square_matrix]
 
 theorem oppositionLetters_value (m : ℕ) :
     wordValue (Field m) (prefixLetters 8)=(oppositionFixed m).val := by

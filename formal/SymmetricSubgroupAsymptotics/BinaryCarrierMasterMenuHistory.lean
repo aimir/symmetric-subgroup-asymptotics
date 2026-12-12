@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierMasterMenu
-import SymmetricSubgroupAsymptotics.BinaryCarrierMasterMenuEnergy
-import SymmetricSubgroupAsymptotics.BinaryCarrierWordEffectiveEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierMasterMenu
+public import SymmetricSubgroupAsymptotics.BinaryCarrierMasterMenuEnergy
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWordEffectiveEnvelope
+
+@[expose] public section
 
 /-! Envelope choices are made separately at every position of every
 original normal history. Repeated factors and repeated numerical labels
 never identify positions or normal axes. The resulting certificates leave
 all original axis weights explicit. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

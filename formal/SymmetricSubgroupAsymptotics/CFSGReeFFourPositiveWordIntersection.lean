@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylPositivePartMonotonicity
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateWeylPositivePartMonotonicity
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedPositiveCardinality
+
+@[expose] public section
 
 /-! The full positive intersection is the actual recursive residual
 whenever the literal reduced suffixes retain every surviving positive root. The reverse containment uses full positive-part
 root-sign monotonicity and the faithful original word action; the
 one-way residual bound is never treated as equality without this proof. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

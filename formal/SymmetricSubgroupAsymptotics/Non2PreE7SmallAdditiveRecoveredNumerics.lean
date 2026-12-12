@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelNumerics
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveS4
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveA4W2
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveLin
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveTF
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelNumerics
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveS4
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveA4W2
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveLin
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveTF
+
+@[expose] public section
 
 /-!
 # Numerical completion of the recovered small additive owners
@@ -14,13 +18,14 @@ menu-mass envelope are used here.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
 namespace SymmetricSubgroupAsymptotics
 namespace Non2UnipotentPrefixFiniteMenu
 
-private theorem s4_aut_tail_le :
+theorem s4_aut_tail_le :
     (2 : ℝ) * Nat.card (Equiv.Perm (Fin 4) ≃* Equiv.Perm (Fin 4)) ≤
       (2 : ℝ) ^ (144 : ℝ) := by
   let G := Equiv.Perm (Fin 4)
@@ -74,7 +79,7 @@ private theorem a4w2_card : Nat.card A4WreathC2.G = 288 := by
   rw [SemidirectProduct.card, Nat.card_prod, a4_card]
   norm_num
 
-private theorem a4w2_aut_tail_le :
+theorem a4w2_aut_tail_le :
     (Nat.card (A4WreathC2.G ≃* A4WreathC2.G) : ℝ) ≤
       (2 : ℝ) ^ (512 : ℝ) := by
   have h := mulEquiv_card_le_card_pow_log A4WreathC2.G
@@ -182,7 +187,7 @@ noncomputable def preE7_lin_numericalData (w : ℕ)
         calc
           _ ≤ (2 : ℝ) ^ (24 : ℝ) + 1 := by
             rw [show M.mainConstant = 1 by rfl]
-            simpa only [add_comm] using add_le_add_right haxis 1
+            simpa only [add_comm] using! add_le_add_right haxis 1
           _ ≤ (2 : ℝ) ^ (25 : ℝ) := by norm_num
           _ ≤ (2 : ℝ) ^ (64 * (8 : ℝ)) := by
             apply Real.rpow_le_rpow_of_exponent_le (by norm_num)
@@ -212,27 +217,27 @@ private def xsPairBlockEquiv : TwoFourDiagonal.Xs ≃
       simp
 
 private theorem xsPairs_card : TwoFourDiagonal.xsPairs.card = 96 := by
-  native_decide
+  set_option maxRecDepth 10000 in decide +kernel
 
 private theorem xs_card : Nat.card TwoFourDiagonal.Xs = 192 := by
   rw [Nat.card_congr xsPairBlockEquiv, Nat.card_prod, Nat.card_eq_fintype_card]
   simp [xsPairs_card]
 
-private theorem xc_card_le : Nat.card TwoFourDiagonal.Xc ≤ 192 := by
+theorem xc_card_le : Nat.card TwoFourDiagonal.Xc ≤ 192 := by
   calc
     Nat.card TwoFourDiagonal.Xc ≤ Nat.card TwoFourDiagonal.Xs :=
       Nat.card_le_card_of_injective (Subgroup.inclusion TwoFourDiagonal.Xc_le_Xs)
         (Subgroup.inclusion_injective _)
     _ = 192 := xs_card
 
-private theorem xg_card_le : Nat.card TwoFourDiagonal.Xg ≤ 192 := by
+theorem xg_card_le : Nat.card TwoFourDiagonal.Xg ≤ 192 := by
   calc
     Nat.card TwoFourDiagonal.Xg ≤ Nat.card TwoFourDiagonal.Xs :=
       Nat.card_le_card_of_injective (Subgroup.inclusion TwoFourDiagonal.Xg_le_Xs)
         (Subgroup.inclusion_injective _)
     _ = 192 := xs_card
 
-private theorem tf_aut_tail_le (G : Type*) [Group G] [Finite G]
+theorem tf_aut_tail_le (G : Type*) [Group G] [Finite G]
     (hcard : Nat.card G ≤ 192) :
     (Nat.card (G ≃* G) : ℝ) ≤ (2 : ℝ) ^ (512 : ℝ) := by
   have hlog : Nat.log 2 (Nat.card G) ≤ 7 :=

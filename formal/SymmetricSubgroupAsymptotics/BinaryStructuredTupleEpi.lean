@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryStructuredEpiFibre
-import SymmetricSubgroupAsymptotics.PGroupDerivedNormalSubgroupCount
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryStructuredEpiFibre
+public import SymmetricSubgroupAsymptotics.PGroupDerivedNormalSubgroupCount
+
+@[expose] public section
 
 /-! The structured epimorphism estimate for one fixed original source
 tuple. We sum its exact normal-kernel fibres inside the original derived
@@ -8,6 +12,7 @@ The tuple need not generate the source, and its length only affects a
 target-dependent constant. Source tuple selection is a separate step.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

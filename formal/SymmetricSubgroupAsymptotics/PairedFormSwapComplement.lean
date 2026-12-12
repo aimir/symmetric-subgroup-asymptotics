@@ -8,6 +8,7 @@ whose normal-generator bound is the local bound plus one. The pairing
 need not be presented through matrices or a named classical group. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -31,7 +32,7 @@ def graph : Subgroup (R × R) where
     intro g hg x y
     have h := hg ((ρ g.1)⁻¹ x) ((ρ g.2)⁻¹ y)
     change B (ρ g.1⁻¹ x) (ρ g.2⁻¹ y) = B x y
-    simpa only [map_inv, Equiv.Perm.inv_def, Equiv.apply_symm_apply] using h.symm
+    simpa only [map_inv, Equiv.Perm.inv_def, Equiv.apply_symm_apply] using! h.symm
 
 def first : graph ρ B →* R := (MonoidHom.fst R R).comp (graph ρ B).subtype
 
@@ -46,7 +47,7 @@ theorem first_injective (hρ : Function.Injective ρ)
     intro y
     apply hsep
     intro x
-    simpa only [hfirst, map_one, Equiv.Perm.one_apply] using g.property x y
+    simpa only [hfirst, map_one, Equiv.Perm.one_apply] using! g.property x y
   apply Subtype.ext
   exact Prod.ext hfirst (hρ (hsecond.trans ρ.map_one.symm))
 

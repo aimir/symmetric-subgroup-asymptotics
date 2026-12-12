@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleDerivedFiveRootWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleDerivedFiveRootWords
+
+@[expose] public section
 
 /-! ONE constant seed's26 sparse basis columns. No chart or centralizer
 conclusion. Every finite equality is checked by the Lean kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySeedMiddleWeylMatrix
 open CFSGFFourNormPrimeFieldWords CFSGReeFFourMiddleDerivedFiveRootWords

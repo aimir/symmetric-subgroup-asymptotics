@@ -38,19 +38,19 @@ theorem degreeEighteenTernaryHeadBound_from_composition
       Classical.choice (originalMinimalBlock_nonempty ω₀ hp)
     let r := Nat.card D.Fibre
     let s := Nat.card D.Points
-    have hr : 2 ≤ r := by simpa only [r] using D.degrees_ge_two.1
-    have hs : 2 ≤ s := by simpa only [s] using D.degrees_ge_two.2
+    have hr : 2 ≤ r := by simpa only [r] using! D.degrees_ge_two.1
+    have hs : 2 ≤ s := by simpa only [s] using! D.degrees_ge_two.2
     have hrs : r * s = 18 := by
-      simpa only [r, s, hDegree] using D.degree_product
+      simpa only [r, s, hDegree] using! D.degree_product
     have hrle : r ≤ 18 := Nat.le_of_dvd (by decide) ⟨s, hrs.symm⟩
     have hsle : s ≤ 18 := Nat.le_of_dvd (by decide) ⟨r, by
-      simpa [Nat.mul_comm] using hrs.symm⟩
+      simpa [Nat.mul_comm] using! hrs.symm⟩
     have hfactors :
         (r = 2 ∧ s = 9) ∨ (r = 3 ∧ s = 6) ∨
           (r = 6 ∧ s = 3) ∨ (r = 9 ∧ s = 2) := by
       interval_cases r <;> interval_cases s <;> omega
     letI : Nontrivial D.Fibre :=
-      Finite.one_lt_card_iff_nontrivial.mp (by simpa only [r] using hr)
+      Finite.one_lt_card_iff_nontrivial.mp (by change 1 < r; omega)
     letI : Finite D.Component :=
       Finite.of_surjective
         (originalBlockFibreAction D.map D.map_equivariant D.base).rangeRestrict
@@ -64,30 +64,30 @@ theorem degreeEighteenTernaryHeadBound_from_composition
     · let c := actualChiefSeries D.Component
       have hc : actualChiefSeriesTernaryWeight c = 0 :=
         permutationChiefWeight_eq_zero_of_card_le_two D.Component c (by
-          simpa only [r] using h29.1.le)
+          simpa only [r] using! h29.1.le)
       have ht := transitive_degreeNine_ternaryHead_le_two hPrimitive T (by
-        simpa only [s] using h29.2)
+        simpa only [s] using! h29.2)
       have hd := D.head_bound_nat N c
       have ht' : Module.finrank (ZMod 3)
           (primeRelativeCharacters 3 (originalNormalRange D.topMap N)) ≤ 2 := by
-        simpa only [T] using ht
-      exact hd.trans (by simpa only [hc, zero_mul, zero_add] using ht')
+        simpa only [T] using! ht
+      exact hd.trans (by simpa only [hc, zero_mul, zero_add] using! ht')
     · exact D.degreeEighteen_threeBySix_ternaryHead_le_two
-        hPrimitive N (by simpa only [r] using h36.1)
-          (by simpa only [s] using h36.2)
+        hPrimitive N (by simpa only [r] using! h36.1)
+          (by simpa only [s] using! h36.2)
     · obtain ⟨c, hc⟩ := primitiveDegreeSix_chiefWeight_eq_zero
-        h6 D.Component D.Fibre (by simpa only [r] using h63.1)
+        h6 D.Component D.Fibre (by simpa only [r] using! h63.1)
       have ht := transitive_degreeThree_ternaryHead_le_one T (by
-        simpa only [s] using h63.2)
+        simpa only [s] using! h63.2)
       have hd := D.head_bound_nat N c
       have ht' : Module.finrank (ZMod 3)
           (primeRelativeCharacters 3 (originalNormalRange D.topMap N)) ≤ 1 := by
-        simpa only [T] using ht
-      have hone := hd.trans (by simpa only [hc, zero_mul, zero_add] using ht')
+        simpa only [T] using! ht
+      have hone := hd.trans (by simpa only [hc, zero_mul, zero_add] using! ht')
       omega
     · exact D.degreeEighteen_nineByTwo_ternaryHead_le_two
-        hPrimitive N (by simpa only [r] using h92.1)
-          (by simpa only [s] using h92.2)
+        hPrimitive N (by simpa only [r] using! h92.1)
+          (by simpa only [s] using! h92.2)
 
 end SymmetricSubgroupAsymptotics
 

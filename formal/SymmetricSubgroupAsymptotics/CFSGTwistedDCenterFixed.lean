@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDImageTwist
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDCenterCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDImageTwist
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDCenterCardinality
+
+@[expose] public section
 
 /-! Every actual elementary D central element is fixed by the natural
 fork/field twist. Its scalar is literally 1 or -1, in every field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDCenterFixed

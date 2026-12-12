@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryMixtureCentralComparison
-import SymmetricSubgroupAsymptotics.BinaryTargetOrderEnvelope
-import Mathlib.Algebra.Group.Equiv.TypeTags
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryMixtureCentralComparison
+public import SymmetricSubgroupAsymptotics.BinaryTargetOrderEnvelope
+public import Mathlib.Algebra.Group.Equiv.TypeTags
+
+@[expose] public section
 
 /-! Replacing a finite binary group by the elementary abelian group of the
 same order can only increase subgroup counts, even with an arbitrary finite
@@ -9,6 +13,7 @@ Each induction step uses an actual central subgroup of order two. There is
 no group embedding from the original binary group into the comparison group.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryPGroupExteriorComparison
@@ -151,7 +156,8 @@ theorem filtered_subgroup_card_le (E B : Type*) [Group E] [Finite E]
         (eC.trans (projectionKernel E B C)) (projection_surjective E B C)
         (projectionKernel_central E B C hC)
         (fun L => P (L.map (MonoidHom.fst E (B ⧸ C))))
-      simpa only [Subgroup.map_map] using h
+      simp only [Subgroup.map_map] at h
+      exact h
     have hassoc :
         Nat.card {H : Subgroup (Bit × (E × (B ⧸ C))) //
           P (H.map ((MonoidHom.fst E (B ⧸ C)).comp

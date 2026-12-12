@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.CFSGOrthogonalDPositiveSimpleUnipotent
 defining-characteristic Sylow with soluble normalizer. The initial
 p-subgroup is the literal intersection with the standard D unipotent. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDSubgroupSylowNormalizer
@@ -23,7 +26,7 @@ theorem testRoot_mem_unipotent (i : Fin (s + 2) ⊕ Unit) :
 
 theorem exists_sylow_soluble_normalizer (p : ℕ) [Fact p.Prime] [CharP K p]
     (H : Subgroup (elementaryRootGroup K (s + 4))) (hT : ∀ i, testRoot K s i ∈ H) :
-    ∃ Q : Sylow p H, IsSolvable (Subgroup.normalizer (Q : Set H)) := by
+    ∃ Q : Sylow p H, Group.IsSolvable (Subgroup.normalizer (Q : Set H)) := by
   let I := (unipotent K (s + 4)).subgroupOf H
   have hI : IsPGroup p I :=
     (unipotent_isPGroup K (s + 4) p).comap_of_injective H.subtype Subtype.val_injective
@@ -36,7 +39,7 @@ theorem exists_sylow_soluble_normalizer (p : ℕ) [Fact p.Prime] [CharP K p]
     exact hIQ (testRoot_mem_unipotent K s i)
   let N := Subgroup.normalizer (Q : Set H)
   let M := Subgroup.normalizer (P : Set (elementaryRootGroup K (s + 4)))
-  letI : IsSolvable M := normalizer_soluble K s p P hP hTP
+  letI : Group.IsSolvable M := normalizer_soluble K s p P hP hTP
   let f : N →* M :=
     { toFun := fun g => ⟨g.val.val,
         (Q : Subgroup H).le_normalizer_map H.subtype ⟨g.val, g.property, rfl⟩⟩

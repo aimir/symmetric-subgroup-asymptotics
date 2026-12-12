@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.IntertwiningProjectorRank
 import SymmetricSubgroupAsymptotics.SurjectiveProjectorRank
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.AlternatingEdgeActualProjectorRanks
 open AlternatingEdgeBinaryProjectors

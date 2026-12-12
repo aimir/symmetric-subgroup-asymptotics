@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryPairFrameTransport
-import SymmetricSubgroupAsymptotics.Non2TransitiveActionClasses
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairFrameTransport
+public import SymmetricSubgroupAsymptotics.Non2TransitiveActionClasses
+
+@[expose] public section
 
 /-!
 # The fixed nonbinary unipotent-prefix pair menu
@@ -13,6 +17,7 @@ choices create no counted multiplicity.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Pointwise
 

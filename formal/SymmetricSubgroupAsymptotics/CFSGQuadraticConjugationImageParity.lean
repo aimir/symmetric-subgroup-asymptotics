@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalWeyl
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRootFixed
-import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearEvenOrder
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalWeyl
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRootFixed
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearEvenOrder
+
+@[expose] public section
 
 /-! A selected actual root/Weyl action proves parity for the same action
 range modulo its centre. It does not require any statement about other
 roots or any recognition/faithfulness assertion for the source group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped TensorProduct
@@ -47,7 +52,7 @@ theorem image_word_four : (f.rangeRestrict u)^4=1 := by
   intro y
   apply Subtype.ext
   have hh := action_power D K f u v i hu hv hfour hne 4 y
-  simpa only [hfour,map_one] using hh
+  simpa only [hfour,map_one] using! hh
 
 theorem image_word_not_center : f.rangeRestrict u∉Subgroup.center f.range := by
   intro hc

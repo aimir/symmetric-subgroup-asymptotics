@@ -6,6 +6,9 @@ residual. Its rank-two small guard is used exactly as stated by the
 classifier; every higher rank includes all prime powers, including2.
 Every other previously remaining model is retained explicitly. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 

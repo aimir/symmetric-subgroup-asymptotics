@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.BinaryNormalHeadOrderGap
 /-! Original relative heads for an order32 group with small center and a
 literal two-cyclic cover of its abelianization. No normal menu is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OrderThirtyTwoBinaryRelativeHeads
 local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
@@ -23,7 +24,7 @@ local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
       have hr : Module.finrank (ZMod 2) (PrimeCharacters 2 M)≤2 :=
         (Nat.pow_le_pow_iff_right (by decide : 1<(2:ℕ))).mp h
       exact (Submodule.finrank_le _).trans hr
-    · have hm := binaryNormalHeadMax_le_of_not_le_center M 2 (by simpa using hsmall) hc
+    · have hm := binaryNormalHeadMax_le_of_not_le_center M 2 (by simpa using! hsmall) hc
       exact (primeNormalHeadMax_le_iff 2 M 2).mp hm M le_rfl
   by_cases ht : M=⊤
   · subst M

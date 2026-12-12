@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticLinearSimilitudes
-import SymmetricSubgroupAsymptotics.CFSGSymplecticFullGroup
-import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearPointAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticLinearSimilitudes
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticFullGroup
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearPointAction
+
+@[expose] public section
 
 /-! The actual alternating similitude group, with an explicit multiplier
 splitting. The original form-preserving group is its literal unit-multiplier
 fibre. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticSimilitudeGroup
 open CFSGSymplecticSerreMatrices CFSGSymplecticTransvectionGeometry
@@ -22,7 +27,7 @@ def isometries (n : ℕ) : Subgroup (LinearGroup (K := K) n) where
   inv_mem' := by
     intro e he v w
     have h := he (e.symm v) (e.symm w)
-    simpa only [LinearEquiv.apply_symm_apply] using h.symm
+    simpa only [LinearEquiv.apply_symm_apply] using! h.symm
 
 def similitudes (n : ℕ) : Subgroup (LinearGroup (K := K) n) where
   carrier := {e | ∃ c : K, c ≠ 0 ∧ ∀ v w, pairing n (e v) (e w) = c * pairing n v w}
@@ -70,7 +75,7 @@ theorem multiplier_unique (n : ℕ) (hn : 0 < n) (e : LinearGroup (K := K) n)
   let i : Fin n := ⟨0, hn⟩
   have h := (hc (Pi.single (Sum.inl i) 1) (Pi.single (Sum.inr i) 1)).symm.trans
     (hd (Pi.single (Sum.inl i) 1) (Pi.single (Sum.inr i) 1))
-  simpa only [pairing_neg_basis, Pi.single_eq_same, mul_one] using h
+  simpa only [pairing_neg_basis, Pi.single_eq_same, mul_one] using! h
 
 def multiplier (n : ℕ) (e : similitudes (K := K) n) : Kˣ :=
   Units.mk0 (Classical.choose e.property) (Classical.choose_spec e.property).1

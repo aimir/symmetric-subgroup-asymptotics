@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalChainStar
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateChainStarReverseRows
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSignedSimple
-import SymmetricSubgroupAsymptotics.CFSGSLAdjacentRootParameterAction
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalRootFamily
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalChainStar
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateChainStarReverseRows
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalSignedSimple
+public import SymmetricSubgroupAsymptotics.CFSGSLAdjacentRootParameterAction
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalRootFamily
+
+@[expose] public section
 
 /-! Adjacent elementary rows of the chain star are realized by literal
 original-group words. Combined with the proved positive-chart injection,
 this gives the field-power lower bound on EVERY proper original index.
 There is no row-action, source-kernel or SL-lifting hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalChainStarRows
@@ -59,7 +64,7 @@ theorem adjacent_rows [IsSimpleGroup (Projective (cartan b₀ s₀) K)] (i j : F
   rcases hadj with hadj|hadj
   · have hindices : ∃k:Fin n,i=k.castSucc ∧ j=k.succ := by
       refine ⟨⟨i.val,by omega⟩,Fin.ext rfl,Fin.ext ?_⟩
-      simpa only [Fin.val_succ] using hadj.symm
+      simpa only [Fin.val_succ] using! hadj.symm
     obtain ⟨k,hi,hj⟩ := hindices
     subst i
     subst j
@@ -80,7 +85,7 @@ theorem adjacent_rows [IsSimpleGroup (Projective (cartan b₀ s₀) K)] (i j : F
     exact ht v
   · have hindices : ∃k:Fin n,i=k.succ ∧ j=k.castSucc := by
       refine ⟨⟨j.val,by omega⟩,Fin.ext ?_,Fin.ext rfl⟩
-      simpa only [Fin.val_succ] using hadj.symm
+      simpa only [Fin.val_succ] using! hadj.symm
     obtain ⟨k,hi,hj⟩ := hindices
     subst i
     subst j

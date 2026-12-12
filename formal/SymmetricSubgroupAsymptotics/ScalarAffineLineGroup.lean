@@ -1,9 +1,13 @@
-import Mathlib.GroupTheory.SemidirectProduct
-import Mathlib.Algebra.Module.Equiv.Basic
-import Mathlib.Algebra.Group.TypeTags.Finite
-import Mathlib.Data.Fintype.Units
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.GroupTheory.SemidirectProduct
+public import Mathlib.Algebra.Module.Equiv.Basic
+public import Mathlib.Algebra.Group.TypeTags.Finite
+public import Mathlib.Data.Fintype.Units
+public import Mathlib.Tactic.Group
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Literal scalar affine-line coordinates. The additive translation
 kernel, multiplicative scalar quotient and their actual conjugation
@@ -11,6 +15,7 @@ formula are proved inside the same semidirect product, over any field.
 These coordinates will be specialized to a prime field at the ordinary
 normal-generation boundary. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.ScalarAffineLineGroup
@@ -67,12 +72,12 @@ theorem pointAction_injective : Function.Injective (pointAction k) := by
   intro g h he
   have hzero := Equiv.congr_fun he (0:k)
   have hleft : g.left = h.left := Multiplicative.toAdd.injective
-    (by simpa only [pointAction_apply,mul_zero,add_zero] using hzero)
+    (by simpa only [pointAction_apply,mul_zero,add_zero] using! hzero)
   have hone := Equiv.congr_fun he (1:k)
   have hright : g.right = h.right := by
     apply Units.ext
     have hh : g.left.toAdd+(g.right:k) = g.left.toAdd+(h.right:k) := by
-      simpa only [pointAction_apply,mul_one,hleft] using hone
+      simpa only [pointAction_apply,mul_one,hleft] using! hone
     exact add_left_cancel hh
   exact SemidirectProduct.ext hleft hright
 

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckImagePositiveSylow
-import SymmetricSubgroupAsymptotics.CFSGDisjointSylowProjectiveOrderStrict
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckImagePositiveSylow
+public import SymmetricSubgroupAsymptotics.CFSGDisjointSylowProjectiveOrderStrict
+
+@[expose] public section
 
 /-! The two actual opposite image Sylows survive the central quotient.
 Their nontriviality yields a strict square-order margin for the ORIGINAL
 twisted E6 model, without an exact unipotent order or root census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

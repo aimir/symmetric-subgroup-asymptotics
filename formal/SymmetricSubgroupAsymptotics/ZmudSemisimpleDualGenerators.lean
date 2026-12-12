@@ -8,6 +8,8 @@ its ordinary module-generator bound.  The field may have modular
 characteristic; no Maschke assumption is made. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra
 
@@ -34,7 +36,7 @@ def coannihilator (S : Subrepresentation rho.dual) : Subrepresentation rho where
     intro l hl
     have he := hv (rho.dual g⁻¹ l) (S.apply_mem_toSubmodule g⁻¹ hl)
     change l (rho (g⁻¹)⁻¹ v) = 0 at he
-    simpa only [inv_inv] using he
+    simpa only [inv_inv] using! he
 
 /-- Annihilation is the actual order-reversing duality of invariant
 subspaces; its inverse is the original coannihilator. -/

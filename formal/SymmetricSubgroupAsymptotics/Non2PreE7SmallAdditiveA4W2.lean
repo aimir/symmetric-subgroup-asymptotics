@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7A4WreathC2Group
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelRelabel
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7A4WreathC2Group
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelRelabel
+
+@[expose] public section
 
 /-!
 # A4W2: natural `A₄ ≀ C₂` on eight points (D0386)
@@ -18,6 +22,7 @@ At `w = 8` the comparator degree `6` and the slope `1/2` meet the
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

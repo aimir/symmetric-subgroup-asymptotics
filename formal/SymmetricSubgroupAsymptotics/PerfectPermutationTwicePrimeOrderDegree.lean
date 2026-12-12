@@ -5,6 +5,7 @@ import Mathlib.GroupTheory.IsPerfect
 Injectivity preserves the selected original element's order, so the
 sign-aware cycle-support bound applies without a model-order assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PerfectPermutationTwicePrimeOrderDegree
 

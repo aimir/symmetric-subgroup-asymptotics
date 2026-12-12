@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGFiniteDisjointSubgroupFactor
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNegativeRootContainment
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootSupportCardinality
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveCardinality
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWeylAction
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOppositeIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFiniteDisjointSubgroupFactor
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNegativeRootContainment
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootSupportCardinality
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveCardinality
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWeylAction
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOppositeIntersection
+
+@[expose] public section
 
 /-! Actual U factors uniquely into its intersections with the inverse
 Weyl conjugates of U and U-. The proof counts independent literal root
@@ -91,7 +95,7 @@ theorem word_parts_product_bijective (K : Type) [Field K] [Finite K] (w : List (
     exact parameter_mem_part A hd hs hp ho K w true k.val
       (negative_root_subgroup_le A hd hs hp ho K _ hneg) a
   have hsum : S.card + T.card = Nat.card (PositiveRoot A) := by
-    simpa only [S, T, Finset.card_univ, Nat.card_eq_fintype_card] using
+    simpa only [S, T, Finset.card_univ, Nat.card_eq_fintype_card] using!
       Finset.card_filter_add_card_filter_not (s := Finset.univ) P
   apply CFSGFiniteDisjointSubgroupFactor.product_bijective _ _ (wordSignPart_inf A hd hs hp ho K w)
   calc

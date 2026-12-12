@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateExcludedHeight
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingHom
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateExcludedHeight
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingHom
+
+@[expose] public section
 
 /-! The literal positive complement at node i is exactly the vanishing
 locus of the i-th actual first coordinate. The proof uses its genuine

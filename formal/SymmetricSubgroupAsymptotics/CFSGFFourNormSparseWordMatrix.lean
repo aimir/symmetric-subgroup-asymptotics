@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourNormPrimeFieldWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourNormPrimeFieldWords
+
+@[expose] public section
 
 /-! A matrix for the SAME sparse word evaluation. Basis-column certificates
 bind literal finite row data to arbitrary-vector action; no action table,
 finite group enumeration or classification premise is involved. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourNormSparseWordMatrix

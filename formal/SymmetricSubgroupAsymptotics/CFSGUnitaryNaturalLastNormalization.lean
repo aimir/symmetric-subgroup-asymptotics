@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoTorus
 natural vector to (a,0,...,0,1). No isometry extension or transitivity
 premise is used, and the natural vector dimension is at least three. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -33,7 +34,7 @@ theorem exists_natural_first_line_scale (q : CFSG.PrimePower) (s : ℕ)
     intro i
     have he := pairedTorus_first_axis q t a 1 ha
     rw [Matrix.mulVec_single_one, mul_one] at he
-    simpa only [Pi.single_apply] using congrFun he i
+    simpa only [Pi.single_apply] using! congrFun he i
 
 theorem natural_first_line_inverse_last (q : CFSG.PrimePower) (r : ℕ)
     (g : naturalFixed r q) (a : q.Extension 2)

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+module
+
+public import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+
+@[expose] public section
 
 /-! Three scalar intervals for a ONE strict-coset head in local degrees
 32..127. The intervals control only real logarithms and square roots;
 there are no finite actions, model rows or fitted group hypotheses. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.NonaffineSmallDegreeOneHeadMargins
 
@@ -48,15 +53,15 @@ theorem margin_bounds (r : ℕ) (hr : 32 ≤ r) (hsmall : r < 128) :
   · by_cases h64 : r < 64
     · have hLU : L ≤ 6 := by
         have hh := IntegerLogSquareRootCeilingCertificate.log_upper r 1 6 (by omega) (by decide)
-          (by simpa only [pow_one] using (show r ≤ 2^6 by omega))
-        simpa only [Nat.cast_one,div_one] using hh
+          (by simpa only [pow_one] using! (show r ≤ 2^6 by omega))
+        simpa only [Nat.cast_one,div_one] using! hh
       exact of_band r 40 L 6 (8/3) (16/5) (by omega) hL hLU
         (by norm_num) (by norm_num) (by norm_num) (by norm_num)
         (by norm_num) (by norm_num) (by norm_num)
     · have hLU : L ≤ 7 := by
         have hh := IntegerLogSquareRootCeilingCertificate.log_upper r 1 7 (by omega) (by decide)
-          (by simpa only [pow_one] using (show r ≤ 2^7 by omega))
-        simpa only [Nat.cast_one,div_one] using hh
+          (by simpa only [pow_one] using! (show r ≤ 2^7 by omega))
+        simpa only [Nat.cast_one,div_one] using! hh
       exact of_band r 64 L 7 3 (10/3) (by omega) hL hLU
         (by norm_num) (by norm_num) (by norm_num) (by norm_num)
         (by norm_num) (by norm_num) (by norm_num)

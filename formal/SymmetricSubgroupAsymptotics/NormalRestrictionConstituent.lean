@@ -84,7 +84,7 @@ noncomputable def choose
       Representation.IndV.mk] at hmap
     change tau (⟨1, by simp⟩ : H) x = tau (⟨1, by simp⟩ : H) y at hmap
     simpa only [show (⟨1, by simp⟩ : H) = 1 by ext; simp,
-      map_one, Module.End.one_apply] using hmap
+      map_one, Module.End.one_apply] using! hmap
   letI : Nontrivial (Representation.IndV H.subtype tau) := hmk.nontrivial
   letI : Nontrivial I.asModule := I.asModuleEquiv.toEquiv.nontrivial
   letI : NeZero (Nat.card Q : ℂ) :=
@@ -132,7 +132,7 @@ noncomputable def choose
     have happ := LinearMap.congr_fun hp x
     rw [hp0] at happ
     exact hx (by simpa only [idT, LinearMap.zero_comp,
-      LinearMap.zero_apply, LinearMap.id_coe, id_eq] using happ.symm)
+      LinearMap.zero_apply, LinearMap.id_coe, id_eq] using! happ.symm)
   let inclusion : tau.IntertwiningMap
       (T.toRepresentation.comp H.subtype) :=
     inducedHomRestrictionEquiv H tau T.toRepresentation pRep
@@ -209,7 +209,7 @@ def conjugateFixedSubrepresentation (x : K) : Subrepresentation rho where
                 (q * (x : Q) * q⁻¹) * g =
                   g * ((g⁻¹ * q) * (x : Q) * (g⁻¹ * q)⁻¹) := by
               group
-            simpa only [map_mul, Module.End.mul_apply] using
+            simpa only [map_mul, Module.End.mul_apply] using!
               congrArg (fun h : Q ↦ rho h v) heq
       _ = rho g v := by rw [h]
 
@@ -246,13 +246,13 @@ theorem action_eq_one_of_conjugates_mem_constituent_kernel
     intro hbot
     have hvW : C.inclusion v ∈ W := hC v
     rw [hbot] at hvW
-    have hz : C.inclusion v = 0 := by simpa using hvW
+    have hz : C.inclusion v = 0 := by simpa using! hvW
     exact hv (C.inclusion_injective (hz.trans C.inclusion.map_zero.symm))
   have hWtop : W = ⊤ := (eq_bot_or_eq_top W).resolve_left hWne
   ext v
   have hv : v ∈ W := by rw [hWtop]; exact Submodule.mem_top
   simpa only [W, conjugateFixedSubrepresentation, one_mul, inv_one,
-    mul_one, Module.End.one_apply] using hv (1 : Q)
+    mul_one, Module.End.one_apply] using! hv (1 : Q)
 
 /-- Exact kernel-core formula for one chosen normal constituent. -/
 theorem action_eq_one_iff_conjugates_mem_constituent_kernel
@@ -281,7 +281,7 @@ theorem action_eq_one_iff_conjugates_mem_constituent_kernel
             rho q * rho (x : Q) * rho q⁻¹ := by rw [map_mul, map_mul]
         _ = rho q * 1 * rho q⁻¹ := by rw [hx]
         _ = rho (q * q⁻¹) := by
-          simpa only [mul_one] using (map_mul rho q q⁻¹).symm
+          simpa only [mul_one] using! (map_mul rho q q⁻¹).symm
         _ = 1 := by simp
     rw [hconj, Module.End.one_apply]
   · exact C.action_eq_one_of_conjugates_mem_constituent_kernel x

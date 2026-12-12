@@ -1,13 +1,17 @@
-import SymmetricSubgroupAsymptotics.TernaryFullFactorSmall
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Lean.Elab.Tactic.Omega
+module
+
+public import SymmetricSubgroupAsymptotics.TernaryFullFactorSmall
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-!
 # Unconditional ternary full-subspace growth
@@ -20,6 +24,7 @@ The final repeat bound keeps L3(1)=1 exactly; only the linear error is loose.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 attribute [local instance] Fintype.ofFinite
@@ -33,11 +38,11 @@ abbrev Space (a : ℕ) := Fin a → ZMod 3
 abbrev RankSubspace (a d : ℕ) :=
   {S : Submodule (ZMod 3) (Space a) // Module.finrank (ZMod 3) S=d}
 
-private instance submoduleFinite (a : ℕ) : Finite (Submodule (ZMod 3) (Space a)) :=
+local instance submoduleFinite (a : ℕ) : Finite (Submodule (ZMod 3) (Space a)) :=
   Finite.of_injective (fun S : Submodule (ZMod 3) (Space a) => (S : Set (Space a)))
     SetLike.coe_injective
 
-private instance fullSubmoduleFinite (a : ℕ) :
+local instance fullSubmoduleFinite (a : ℕ) :
     Finite (FullSubmodule (k := ZMod 3) (Fin a)) :=
   Finite.of_injective (fun S : FullSubmodule (k := ZMod 3) (Fin a) => S.val)
     Subtype.val_injective
@@ -258,7 +263,7 @@ theorem full_factor_product_le {Q : Type*} [Fintype Q]
   rw [hs] at hsq
   calc
     _ ≤ ∏ q, (3:ℝ)^(((a q:ℝ)-1)^2/4+15*((a q:ℝ)-1)/4) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro q _
         exact Nat.cast_nonneg _
       · intro q _

@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.CFSGPermutationOrbitRestriction
 cutoff. Thus only fixed-cutoff nilpotent counting is needed for the ordinary
 upper theorem; no global nilpotent counting theorem is a prerequisite. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -78,7 +81,7 @@ theorem supported_bounded_card_le {C : ℕ} {X : Type} [Finite X] (T : Set X) :
   apply Subtype.ext
   have he := congrArg (fun R : Subgroup (Equiv.Perm ↥(Tᶜ)) => R.map f) (congrArg Subtype.val h)
   change (J.val.comap f).map f=(L.val.comap f).map f at he
-  simpa only [Subgroup.map_comap_eq_self (hrange J),Subgroup.map_comap_eq_self (hrange L)] using he
+  simpa only [Subgroup.map_comap_eq_self (hrange J),Subgroup.map_comap_eq_self (hrange L)] using! he
 
 theorem bounded_card_eq_of_equiv {C : ℕ} {X Y : Type} [Finite X] [Finite Y] (e : X ≃ Y) :
     Nat.card (BoundedNilpotent C X)=Nat.card (BoundedNilpotent C Y) := by
@@ -122,13 +125,13 @@ theorem bounded_fixed_card_le (C b m : ℕ) :
     letI : Fintype T.val := Fintype.ofFinite _
     have hc : Fintype.card ↥(T.valᶜ)=b-m := by
       rw [Fintype.card_compl_set]
-      simpa only [Fintype.card_fin,Nat.card_eq_fintype_card] using congrArg (fun a : ℕ => b-a) T.property
+      simpa only [Fintype.card_fin,Nat.card_eq_fintype_card] using! congrArg (fun a : ℕ => b-a) T.property
     let e : ↥(T.valᶜ) ≃ Fin (b-m) :=
       (Fintype.equivFin ↥(T.valᶜ)).trans (Equiv.cast (congrArg Fin hc))
     exact (supported_bounded_card_le T.val).trans_eq (bounded_card_eq_of_equiv e)
   have hI : Nat.card I≤2^b := by
     have h := Nat.card_le_card_of_injective (fun T : I => T.val) Subtype.val_injective
-    simpa only [Nat.card_eq_fintype_card,Fintype.card_set,Fintype.card_fin] using h
+    simpa only [Nat.card_eq_fintype_card,Fintype.card_set,Fintype.card_fin] using! h
   calc
     _ ≤ Nat.card (Σ T : I,P T) := Nat.card_le_card_of_injective code hinj
     _ = ∑ T : I,Nat.card (P T) := Nat.card_sigma

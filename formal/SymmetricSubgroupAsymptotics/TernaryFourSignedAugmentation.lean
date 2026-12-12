@@ -160,7 +160,7 @@ theorem translation_mem_of_irreducible (H : Subgroup (Equiv.Perm (Fin 12)))
     rintro r ⟨g,rfl⟩ w hw
     have he : blockPerm g * t (Multiplicative.ofAdd w) * (blockPerm g)⁻¹ =
         t (Multiplicative.ofAdd (twistedHom g w)) := by
-      simpa only [map_mul,map_inv,action_inl,action_inr,SemidirectProduct.right_inr] using
+      simpa only [map_mul,map_inv,action_inl,action_inr,SemidirectProduct.right_inr] using!
         congrArg action (LinearSemidirectCoprimeSocleBounds.conjugate_translation
           twistedHom (inr g) (Multiplicative.ofAdd w))
     change t (Multiplicative.ofAdd (twistedHom g w)) ∈ H

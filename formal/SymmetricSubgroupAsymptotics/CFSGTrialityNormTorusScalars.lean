@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGCubicNormTorusScalars
-import SymmetricSubgroupAsymptotics.CFSGTrialityFixedField
-import Mathlib.Algebra.Ring.Parity
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCubicNormTorusScalars
+public import SymmetricSubgroupAsymptotics.CFSGTrialityFixedField
+public import Mathlib.Algebra.Ring.Parity
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! The actual cubic Frobenius norm gives every pair of torus scalar
 coordinates over the literal triality fixed field. Oddness of q²+q+1
@@ -9,6 +13,7 @@ supplies a norm-one square correction, including q=2. No group-order
 formula or surjectivity of a fixed-point functor is used. The action of
 literal torus words must still be matched with this scalar map. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityNormTorusScalars

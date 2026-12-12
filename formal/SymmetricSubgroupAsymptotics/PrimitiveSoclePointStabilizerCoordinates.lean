@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleSubdirectDegree
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleSubdirectDegree
+public import Mathlib.GroupTheory.GroupAction.Quotient
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! The stabilizer is retained from the original faithful transitive
 action. In homogeneous coordinates it contains no whole simple factor. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleONanScottHelpers
@@ -41,8 +46,8 @@ theorem coordinate_factor_not_in_stabilizer
       _ = y := by rw [hv,hu]
       _ = (1 : E) • y := (one_smul E y).symm
   have he : (Pi.mulSingle i t : Fin k → T)=1 := by
-    simpa only [h,MulEquiv.apply_symm_apply,map_one] using congrArg e hone
-  exact ht (by simpa only [Pi.mulSingle_eq_same,Pi.one_apply] using congrFun he i)
+    simpa only [h,MulEquiv.apply_symm_apply,map_one] using! congrArg e hone
+  exact ht (by simpa only [Pi.mulSingle_eq_same,Pi.one_apply] using! congrFun he i)
 
 /-- Literal homogeneous coordinates on the original point stabilizer. -/
 def pointStabilizerCoordinates
@@ -61,7 +66,7 @@ theorem pointStabilizerCoordinates_no_factor
   obtain ⟨u,hu,he⟩ := hall t
   have heq : e.symm (Pi.mulSingle i t)=u := by
     apply e.injective
-    simpa only [MulEquiv.apply_symm_apply] using he.symm
+    simpa only [MulEquiv.apply_symm_apply] using! he.symm
   exact heq.symm ▸ hu
 
 theorem pointStabilizerCoordinates_index

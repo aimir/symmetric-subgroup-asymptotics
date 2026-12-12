@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalAdjointTriple
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterUnipotentGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalAdjointTriple
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterUnipotentGeneration
+
+@[expose] public section
 
 /-! The literal signed original outer Ree word restricts to the
 coefficient-one adjoint triple at E6 node zero. Its other two factors
 fix this triple integrally, before any characteristic-two reduction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix Classical

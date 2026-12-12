@@ -15,6 +15,7 @@ nonzero pair kernel.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -74,7 +75,7 @@ noncomputable def degreeThreeFourBlockNonbinaryGrowthNumerics
   let G := degreeTwoFourPairLiteralGrowthPackage hZmud lit published
     C.action hnonbinary C.pretransitive C.frame
   refine FourPairGrowthNumerics.comapEquiv C.sourceEquiv G.package ?_
-  simpa only [G, degreeTwoFourPairLiteralGrowthPackage_package] using
+  simpa only [G, degreeTwoFourPairLiteralGrowthPackage_package] using!
     (degreeTwoFourPairLiteralGrowthNumerics hgen hZmud lit published
       C.action hnonbinary C.pretransitive C.frame)
 

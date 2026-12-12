@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.BinaryDegree16PhysicalAnalyticClosure
-import SymmetricSubgroupAsymptotics.BinaryDegreeEightCarrierSourceBridge
-import SymmetricSubgroupAsymptotics.BinaryMenuSmallCoverage
-import SymmetricSubgroupAsymptotics.CriticalOrbitCriterion
-import SymmetricSubgroupAsymptotics.SmallOriginalOrbitCharts
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryDegree16PhysicalAnalyticClosure
+public import SymmetricSubgroupAsymptotics.BinaryDegreeEightCarrierSourceBridge
+public import SymmetricSubgroupAsymptotics.BinaryMenuSmallCoverage
+public import SymmetricSubgroupAsymptotics.CriticalOrbitCriterion
+public import SymmetricSubgroupAsymptotics.SmallOriginalOrbitCharts
+
+@[expose] public section
 
 /-!
 # The canonical retained-background profile below width sixteen
@@ -26,6 +30,7 @@ certificates.  Thus the final dichotomy has no classification premise.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 
@@ -205,7 +210,7 @@ theorem v4_relabel_eq_registry :
       calc
         _ = Nat.card (criticalActionSubgroup .v4) :=
           (Nat.card_congr E.toEquiv).symm
-        _ = 4 := by simpa [criticalActionOrder] using
+        _ = 4 := by simpa [criticalActionOrder] using!
           criticalAction_group_card .v4
     rw [hleft,BinaryMenuCayley4T2.exact_card]
 
@@ -228,7 +233,7 @@ theorem d8_relabel_eq_registry :
       calc
         _ = Nat.card (criticalActionSubgroup .d8) :=
           (Nat.card_congr E.toEquiv).symm
-        _ = 8 := by simpa [criticalActionOrder] using
+        _ = 8 := by simpa [criticalActionOrder] using!
           criticalAction_group_card .d8
     rw [hleft,BinaryMenuCayley4T3.exact_card]
 
@@ -254,11 +259,11 @@ def smallRegistryMixtureEquations : SmallRegistryMixtureEquations where
   image4 := by
     intro k
     fin_cases k
-    · simpa [BinaryMenuSmallCoverage.actions4] using
+    · simpa [BinaryMenuSmallCoverage.actions4] using!
         cyclicFour_relabel_eq_registry
-    · simpa [BinaryMenuSmallCoverage.actions4] using
+    · simpa [BinaryMenuSmallCoverage.actions4] using!
         v4_relabel_eq_registry
-    · simpa [BinaryMenuSmallCoverage.actions4] using
+    · simpa [BinaryMenuSmallCoverage.actions4] using!
         d8_relabel_eq_registry
 
 /-! ## Complete physical models on small actual orbits -/
@@ -372,7 +377,7 @@ theorem criticalOrbit_of_relabel_quotient (i : CriticalActionKind)
       relabelSubgroup c (criticalActionSubgroup i) =
         OrbitProfileFromOrbits.orbitImage H
           (Quotient.mk'' W.point : OrbitProfileFromOrbits.Orbit H) := by
-  simpa only [MulAction.orbitRel.Quotient.orbit_mk] using
+  simpa only [MulAction.orbitRel.Quotient.orbit_mk] using!
     W.criticalOrbit_of_relabel i e he
 
 end SmallOrbitWitness
@@ -441,20 +446,21 @@ theorem orbit_card_cases (hbinary : IsPGroup 2 H)
     exact hk
   have hone : Nat.card o.orbit ≠ 1 := by
     intro hcard
+    letI : Fintype (MulAction.orbit H o.out) := Fintype.ofFinite _
     have hfixed : o.out ∈ MulAction.fixedPoints H (Fin n) :=
-      MulAction.mem_fixedPoints_iff_card_orbit_eq_one.mpr (by
+      (MulAction.mem_fixedPoints_iff_card_orbit_eq_one (M := H) (a := o.out)).mpr (by
         simpa only [Fintype.card_eq_nat_card, ← o.orbit_eq_orbit_out Quotient.out_eq']
-          using hcard)
+          using! hcard)
     obtain ⟨g,hg⟩ := hnofixed o.out
     exact hg (MulAction.mem_fixedPoints.mp hfixed g)
   have hkpos : 1 ≤ k := by
     by_contra h
     have : k = 0 := by omega
     subst k
-    exact hone (by simpa using horbit)
+    exact hone (by simpa using! horbit)
   have hkfour : k ≤ 4 := by
     apply (Nat.pow_le_pow_iff_right (by decide : 1 < (2 : ℕ))).mp
-    simpa only [horbit, show (2:ℕ)^4 = 16 from rfl] using hle
+    simpa only [horbit, show (2:ℕ)^4 = 16 from rfl] using! hle
   interval_cases k <;> simp_all
 
 /-! ## Quotient-identity routes in widths two and four -/
@@ -634,7 +640,7 @@ theorem exists_realization (B : SmallRegistryMixtureEquations)
       have hpoint : Quotient.mk'' W.point = o := by
         dsimp [W,witness8]
         exact Quotient.out_eq' o
-      simpa only [hpoint] using (show ∃ c : OrbitColor, Realizes H
+      simpa only [hpoint] using! (show ∃ c : OrbitColor, Realizes H
         (Quotient.mk'' W.point) c from ⟨.e8,Realizes.e8 e he⟩)
   · let W := witness16 H hH.binary o h16
     have hres : H ∈ D16.carrierResidualFamily n := ⟨⟨W⟩,hH.noDirect16⟩

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonality
-import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonality
+public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
+
+@[expose] public section
 
 /-! Actual linear isometries and similitudes of an invertible signed
 Hermitian matrix. Their unique multiplier belongs to the literal fixed
 unit group; its unit fibre is the actual isometry group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianSimilitudeGroup
@@ -22,7 +27,7 @@ def isometries (sigma : K ≃+* K) (H : (Matrix I I K)ˣ) :
   inv_mem' := by
     intro e he v w
     have h := he (e.symm v) (e.symm w)
-    simpa only [LinearEquiv.apply_symm_apply] using h.symm
+    simpa only [LinearEquiv.apply_symm_apply] using! h.symm
 
 def similitudes (sigma : K ≃+* K) (H : (Matrix I I K)ˣ) :
     Subgroup (LinearGroup (K := K) (I := I)) where
@@ -53,7 +58,7 @@ theorem multiplier_unique (sigma : K ≃+* K) (H : (Matrix I I K)ˣ)
     simp [v] at hh
   obtain ⟨w, hw⟩ := hermitianPair_surjective sigma H v hv 1
   have hh := (hc v w).symm.trans (hd v w)
-  simpa only [hw, mul_one] using hh
+  simpa only [hw, mul_one] using! hh
 
 def multiplier (sigma : K ≃+* K) (H : (Matrix I I K)ˣ)
     (e : similitudes sigma H) : Kˣ :=

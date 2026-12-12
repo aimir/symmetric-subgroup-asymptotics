@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalSingletonA2
-import SymmetricSubgroupAsymptotics.CFSGE6GeckPairedMixedA2
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalSingletonA2
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckPairedMixedA2
+
+@[expose] public section
 
 /-! Literal opposite-simple A2 identities in the ORIGINAL twisted E6
 model. Both the extension-parameter paired edge and fixed-subfield
 singleton edge retain coefficient one and independent parameters. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical commutatorElement
@@ -40,7 +45,7 @@ theorem original_paired_mixed_commutator (q : CFSG.PrimePower)
       rawPairedHom (q.Extension 2) (definingFieldAutomorphism q 2) false j (Multiplicative.ofAdd (a*b))
     rw [hw]
     exact paired_mixed_adjacent (q.Extension 2) (definingFieldAutomorphism q 2) i j hij a b
-  simpa only [map_commutatorElement,map_mul,map_inv] using congrArg (generatedToOriginal q) hJ
+  simpa only [map_commutatorElement,map_mul,map_inv] using! congrArg (generatedToOriginal q) hJ
 
 theorem original_singleton_mixed_commutator (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.TwistedE6 q)] (i j : Fin 2) (hij : i≠j)
@@ -70,6 +75,6 @@ theorem original_singleton_mixed_commutator (q : CFSG.PrimePower)
     rw [hw]
     exact mixed_adjacent_word CartanMatrix.E₆ CartanMatrix.E₆_transpose E6_positive_definite
       E6Base E6Index (q.Extension 2) (node i) (node j) hcartan hcartan' a b
-  simpa only [map_commutatorElement,map_mul,map_inv] using congrArg (generatedToOriginal q) hJ
+  simpa only [map_commutatorElement,map_mul,map_inv] using! congrArg (generatedToOriginal q) hJ
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalMixedA2

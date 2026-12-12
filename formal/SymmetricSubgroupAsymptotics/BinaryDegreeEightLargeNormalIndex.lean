@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairCoordinateSubgroups
 branches have literal index two. The order comparison uses the normal
 subgroup itself; there is no enlargement to an arbitrary maximal normal. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -33,7 +36,7 @@ theorem transitive_degree_eight_card_thirty_two_normal_index_two
   have hlarge : 8 < Nat.card N := by
     by_contra hsmall
     have hb := twoGroup_transitive_proper_normalGen_lt_exponent_of_card_le_degree
-      hG 3 (by simpa only [show (2 : ℕ) ^ 3 = 8 from rfl] using hdegree)
+      hG 3 (by simpa only [show (2 : ℕ) ^ 3 = 8 from rfl] using! hdegree)
       N hproper (by omega)
     omega
   have hindex : 2 ≤ N.index := N.one_lt_index_of_ne_top hproper
@@ -58,7 +61,7 @@ theorem normal_index_eq_actual_image_index
     N.index = (N.map F.top.rangeRestrict).index := by
   apply Eq.symm
   apply Subgroup.index_map_eq N F.top.rangeRestrict_surjective
-  simpa only [MonoidHom.ker_rangeRestrict] using hker
+  simpa only [MonoidHom.ker_rangeRestrict] using! hker
 
 end BinaryPairFrame
 end SymmetricSubgroupAsymptotics

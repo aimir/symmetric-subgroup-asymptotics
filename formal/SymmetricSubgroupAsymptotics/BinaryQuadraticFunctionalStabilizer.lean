@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.FieldFunctionalMultiplicationDuality
 quadratic isometry group. All extension-field multiples of rank-one
 matrices are tested, rather than a single value of the functional. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -84,7 +85,7 @@ theorem preserver_isometry (f : Module.Dual F K) (hf : f ≠ 0) (a b c : K)
     functional_scaled_rankOne, functional_scaled_rankOne] at he
   change f (BinaryQuadraticIsometryLeadingCardinality.vectorEval a b c (A.val.val *ᵥ v) * t) =
     f (BinaryQuadraticIsometryLeadingCardinality.vectorEval a b c v * t)
-  simpa only [mul_comm] using he
+  simpa only [mul_comm] using! he
 
 /-- The actual functional-preserver group has order at most 4q. -/
 theorem card_preservers_le_four_mul_card [Finite K] [CharP K 2]

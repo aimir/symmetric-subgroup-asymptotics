@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalMiddleTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalMiddleTorus
+
+@[expose] public section
 
 /-! Actual images of the two middle factors under an ORIGINAL Aut.
 Signed A2 parameter data determines its Weyl images; literal torus
 scaling then gives both higher-root parameter actions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalMiddleFieldAction

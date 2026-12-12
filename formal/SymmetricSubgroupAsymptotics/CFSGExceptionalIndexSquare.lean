@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalRootIndexSquare
-import SymmetricSubgroupAsymptotics.CFSGExceptionalUniformCommutingRoots
-import SymmetricSubgroupAsymptotics.CFSGExceptionalRootCountBound
-import SymmetricSubgroupAsymptotics.CFSGExceptionalNormalizerWordIdentity
-import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalRootIndexSquare
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalUniformCommutingRoots
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalRootCountBound
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalNormalizerWordIdentity
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
+
+@[expose] public section
 
 /-! The strict minimum-index-square bound for the ORIGINAL E6/E7/E8
 models. One common root census (at most512) and ten commuting positive
 roots suffice in every field, including two elements. No published
 minimum-index theorem or group-order formula is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGExceptionalIndexSquare

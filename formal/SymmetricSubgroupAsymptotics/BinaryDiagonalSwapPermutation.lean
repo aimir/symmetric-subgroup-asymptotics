@@ -5,6 +5,7 @@ The embedding into the ordinary two-block wreath product retains both
 translation coordinates and the common local linear coordinate. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

@@ -7,6 +7,7 @@ Constants are selected ONCE from the exact unmarked RDT4.6 hypothesis, using
 only the fixed factor-order cutoff. All ranks and target invariants below
 refer to the actual source and the actual F selected by Theorem 5.7. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualNormalFMarkedPeel

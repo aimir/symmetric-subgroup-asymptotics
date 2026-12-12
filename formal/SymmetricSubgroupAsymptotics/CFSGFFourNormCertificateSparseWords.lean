@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourNormCertificateSparseAction
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightWordTemplates
-import Mathlib.Data.List.Fold
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourNormCertificateSparseAction
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFieldEightWordTemplates
+public import Mathlib.Data.List.Fold
+
+@[expose] public section
 
 /-! Ordered sparse root words define genuine linear endomorphisms and
 commute with a coefficient-field homomorphism. No finite action table
 or word matrix is constructed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourNormCertificateSparseWords

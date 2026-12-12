@@ -11,6 +11,7 @@ missing transfer used by the historical `fiveExc` owner.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -68,11 +69,12 @@ theorem fusionPhysical_statistic_normalized_bound
     rw [Finset.sum_comm]
     unfold fusionSurvivingEpiCount
     dsimp [point, growingQuotientNormalizedPointing, A]
-    ring
+    ring_nf
+    congr!
   apply hnormalized.trans
   dsimp [A, point]
   exact mul_le_mul_of_nonneg_left (by
-    simpa only [subgroupCount] using hsum) hpoint
+    simpa only [subgroupCount] using! hsum) hpoint
 
 /-- The statistic transfer with a source-independent additive tail.  The
 tail remains a separate cold row and is never inserted into the statistic's
@@ -133,7 +135,7 @@ theorem fusionPhysical_statistic_additiveTail_normalized_bound
         have hm : (∑ J : Subgroup (Equiv.Perm (Fin b)), D * W J) ≤
             D / t ^ (q - 1) * (subgroupCount (b + q * v) : ℝ) +
               (subgroupCount b : ℝ) * D * t := by
-          simpa only [subgroupCount] using hmain
+          simpa only [subgroupCount] using! hmain
         linarith
   have hphysical := fusionPhysical_original_weight U P hP
   simp only [Fintype.card_fin, Nat.add_comm w b] at hphysical
@@ -151,7 +153,8 @@ theorem fusionPhysical_statistic_additiveTail_normalized_bound
     rw [Finset.sum_comm]
     unfold fusionSurvivingEpiCount
     dsimp [point, growingQuotientNormalizedPointing, A]
-    ring
+    ring_nf
+    congr!
   apply hnormalized.trans
   dsimp [A, point]
   exact mul_le_mul_of_nonneg_left hsum hpoint
@@ -198,7 +201,7 @@ theorem fusionPhysical_statistic_kernel_bound
         (D / growingQuotientThreshold c b ^ (q - 1) *
             (subgroupCount (b + q * v) : ℝ) +
           (subgroupCount b : ℝ) * D * growingQuotientThreshold c b) := by
-      simpa only [q, A] using hbound
+      simpa only [q, A] using! hbound
     _ = growingQuotientHotKernel (fun n => (subgroupCount n : ℝ))
           b w v D A 0 delta c +
         fusionWidthColdKernel b w D A c * ordinarySubgroupRatio b := by
@@ -209,14 +212,14 @@ theorem fusionPhysical_statistic_kernel_bound
           growingQuotientHotKernel (fun n => (subgroupCount n : ℝ))
             b w v D A 0 delta c by
         simpa only [q, growingQuotientGraphDegree, zero_mul,
-          Real.rpow_zero, mul_one] using
+          Real.rpow_zero, mul_one] using!
           growingQuotient_hot_identity
             (fun n => (subgroupCount n : ℝ)) b w v D A 0 delta c]
       rw [show growingQuotientNormalizedPointing b w A *
           ((subgroupCount b : ℝ) * D * growingQuotientThreshold c b) =
           fusionWidthColdKernel b w D A c * ordinarySubgroupRatio b by
         simpa only [ordinarySubgroupRatio, zero_add, zero_mul,
-          Real.rpow_zero, mul_one] using
+          Real.rpow_zero, mul_one] using!
           (growingQuotient_cold_identity (subgroupCount b : ℝ)
             b w D A 0 c)]
 
@@ -272,7 +275,7 @@ theorem fusionPhysical_statistic_additiveTail_kernel_bound
           (subgroupCount b : ℝ) * D * growingQuotientThreshold c b +
           (subgroupCount b : ℝ) *
             (T * (2 : ℝ) ^ (theta * b))) := by
-      simpa only [q, A] using hbound
+      simpa only [q, A] using! hbound
     _ = growingQuotientHotKernel (fun n => (subgroupCount n : ℝ))
           b w v D A 0 delta c +
         fusionWidthColdKernel b w D A c * ordinarySubgroupRatio b +
@@ -284,21 +287,21 @@ theorem fusionPhysical_statistic_additiveTail_kernel_bound
           growingQuotientHotKernel (fun n => (subgroupCount n : ℝ))
             b w v D A 0 delta c by
         simpa only [q, growingQuotientGraphDegree, zero_mul,
-          Real.rpow_zero, mul_one] using
+          Real.rpow_zero, mul_one] using!
           growingQuotient_hot_identity
             (fun n => (subgroupCount n : ℝ)) b w v D A 0 delta c]
       rw [show growingQuotientNormalizedPointing b w A *
           ((subgroupCount b : ℝ) * D * growingQuotientThreshold c b) =
           fusionWidthColdKernel b w D A c * ordinarySubgroupRatio b by
         simpa only [ordinarySubgroupRatio, zero_add, zero_mul,
-          Real.rpow_zero, mul_one] using
+          Real.rpow_zero, mul_one] using!
           (growingQuotient_cold_identity (subgroupCount b : ℝ)
             b w D A 0 c)]
       rw [show growingQuotientNormalizedPointing b w A *
           ((subgroupCount b : ℝ) * (T * (2 : ℝ) ^ (theta * b))) =
           fusionWidthColdKernel b w T A theta * ordinarySubgroupRatio b by
         simpa only [ordinarySubgroupRatio, growingQuotientThreshold,
-          zero_add, add_zero, zero_mul, Real.rpow_zero, mul_one, mul_assoc] using
+          zero_add, add_zero, zero_mul, Real.rpow_zero, mul_one, mul_assoc] using!
           (growingQuotient_cold_identity (subgroupCount b : ℝ)
             b w T A theta 0)]
 

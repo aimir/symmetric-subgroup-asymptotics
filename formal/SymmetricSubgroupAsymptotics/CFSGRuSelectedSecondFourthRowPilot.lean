@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixGroups.Ru
 /-! ONE selected row of the literal second Ru matrix's fourth power.
 No whole-matrix order or generated-group claim is made. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 open scoped Matrix BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGRuSelectedSecondFourthRowPilot

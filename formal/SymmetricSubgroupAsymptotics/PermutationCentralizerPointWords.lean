@@ -5,6 +5,9 @@ import Mathlib.Algebra.BigOperators.Group.List.Basic
 one point image. Literal point-orbit words recover every other image;
 only the degree-many candidate functions need scalar checks. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 namespace SymmetricSubgroupAsymptotics
 variable {X J : Type} (generators : J → Equiv.Perm X)
 

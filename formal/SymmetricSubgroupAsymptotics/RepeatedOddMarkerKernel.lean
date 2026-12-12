@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.OddMarkerBinaryContraction
+module
+
+public import SymmetricSubgroupAsymptotics.OddMarkerBinaryContraction
+
+@[expose] public section
 
 /-!
 # The actual kernel of all repeated marker signs
@@ -10,6 +14,7 @@ diagonal kernels across repeated signs remain possible.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.RepeatedOddMarkerKernel

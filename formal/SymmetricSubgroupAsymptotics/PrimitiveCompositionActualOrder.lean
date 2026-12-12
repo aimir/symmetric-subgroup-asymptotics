@@ -5,6 +5,7 @@ import Mathlib.GroupTheory.Perm.Finite
 row order. Natural rows are transported using their actual group isomorphism
 and the factorial cardinality formula; no order-only recognition is inferred. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -49,7 +50,7 @@ private theorem natural_order_receipt (i : Fin 336) :
       primitiveCompositionBoundRow i∈primitiveCompositionBoundRows21To27.toList ∨
       primitiveCompositionBoundRow i∈primitiveCompositionBoundRows28To36.toList ∨
       primitiveCompositionBoundRow i∈primitiveCompositionBoundRows37To44.toList := by
-    simpa only [primitiveCompositionBoundRows,Array.toList_append,List.mem_append,or_assoc] using hm
+    simpa only [primitiveCompositionBoundRows,Array.toList_append,List.mem_append,or_assoc] using! hm
   rcases hc with h|h|h|h|h
   · exact natural_order_receipt_0 _ h
   · exact natural_order_receipt_1 _ h

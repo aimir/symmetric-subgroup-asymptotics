@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PermutationalWreathQuotient
-import Mathlib.GroupTheory.PGroup
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationalWreathQuotient
+public import Mathlib.GroupTheory.PGroup
+
+@[expose] public section
 
 /-! A p-group compression kernel vanishes if its actual local kernel
 has no normal p-subgroups. Exact-component fullness proves normality of
 each literal coordinate image; faithfulness then kills the correlated
 global kernel. No independent coordinate product is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.WreathCompressionNormalPTrivial
 open PermutationalWreathProduct
@@ -36,7 +41,7 @@ theorem kernel_eq_bot (p : ℕ) (hrho : Function.Injective rho)
         (Compression.kernelCoordinate rho phi i).range := ⟨⟨a,ha⟩,rfl⟩
     rw [coordinate_range_eq_bot rho phi p hfull hlocal hK i] at hm
     have heq : Compression.kernelCoordinate rho phi i ⟨a,ha⟩ = 1 := hm
-    simpa only [map_one] using heq
+    simpa only [map_one] using! heq
   change a = 1
   exact congrArg Subtype.val hu
 

@@ -7,6 +7,7 @@ one nonzero-vector stabilizer. SAME-linear-part affine inertia
 domination therefore bounds every actual affine point stabilizer.
 The point-orbit cover is proved, rather than supplied as a class bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -78,7 +79,7 @@ theorem linear_inertia_card_le [Finite G] (v : V)
     Finite.of_surjective ConjClasses.mk ConjClasses.mk_surjective
   have h := Nat.card_le_card_of_surjective (twoOrbitClassMap (G := G) v)
     (twoOrbitClassMap_surjective v htrans)
-  simpa only [Nat.card_sum] using h
+  simpa only [Nat.card_sum] using! h
 
 theorem stabilizer_class_card_le {X : Type*} [MulAction G X]
     [Finite G] [Finite X] [Finite V]

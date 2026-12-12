@@ -1,10 +1,15 @@
-import Mathlib.Algebra.Group.Subgroup.Pointwise
-import Mathlib.Tactic.Group
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Conjugation of an intersection with a central layer by the SAME join.
 Only centralization of the normal subgroup is required; no complement or
 linear action on the layer is chosen. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CentralizingJoinIntersection
 variable {G : Type*} [Group G]

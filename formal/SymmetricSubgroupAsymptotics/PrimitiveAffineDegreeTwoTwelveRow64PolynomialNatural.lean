@@ -8,6 +8,7 @@ chains and an explicit inverse matrix reconstruct all twelve coordinates,
 so the polynomial/PID theorem covers every invariant subrepresentation. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics

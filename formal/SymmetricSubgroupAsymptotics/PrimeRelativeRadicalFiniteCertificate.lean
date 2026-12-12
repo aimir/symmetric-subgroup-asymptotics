@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalFiniteGenerators
-import SymmetricSubgroupAsymptotics.FiniteGeneratorNormality
-import SymmetricSubgroupAsymptotics.FiniteGroupCertificates
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalFiniteGenerators
+public import SymmetricSubgroupAsymptotics.FiniteGeneratorNormality
+public import SymmetricSubgroupAsymptotics.FiniteGroupCertificates
+
+@[expose] public section
 
 /-! Small finite certificates for the relative radical in the original
 ambient group. Candidate generators must actually lie in the radical;
 whole-ambient normality and the finite power/commutator tests give the
 reverse containment. No ambient or normal-subgroup enumeration is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 

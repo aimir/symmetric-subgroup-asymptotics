@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.BinaryS16DirectPhysicalTarget
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryS16DirectPhysicalTarget
+
+@[expose] public section
 
 /-! # Numeric cast accessors for the direct S16 target -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

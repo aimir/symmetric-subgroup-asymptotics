@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineThreeComplementInterval
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineFiveComplementInterval
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineSevenComplementInterval
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineBinaryDominantFrontier
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineArbitraryTopTail
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineThreeComplementInterval
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineFiveComplementInterval
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineSevenComplementInterval
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineBinaryDominantFrontier
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineArbitraryTopTail
+
+@[expose] public section
 
 /-! A small-primary frontier for the literal original binary affine
 block action. Every large-primary case is discharged by proved actual
@@ -10,6 +14,7 @@ costs, retaining only the genuine smaller-top coarse ceiling. The
 remaining small-primary condition is a conclusion, not a certificate
 or an assumed scalar fitting bound. This is not a full Tracey proof. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineSmallPrimaryFrontier
 open OriginalAffineBlockCharacteristicHead

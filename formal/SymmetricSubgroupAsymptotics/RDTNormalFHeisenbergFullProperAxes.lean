@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.BinaryHeisenbergFullProperAxisConstant
 subgroups. The original quotient normal N remains arbitrary and identical
 in both factors; no kernel-normal specialization is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryHeisenbergFullSplitModel
 open BinaryHeisenbergEightNaturalHeads

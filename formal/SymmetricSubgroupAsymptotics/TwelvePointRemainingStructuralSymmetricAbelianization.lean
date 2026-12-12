@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.TwelvePointRemainingStructuralSymmetricTop
 at most two. The finite witness tests only individual even permutations
 as single commutators; it does not enumerate subgroups or normal states. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 namespace SymmetricSubgroupAsymptotics.TwelvePointRemainingStructural
@@ -23,7 +24,7 @@ theorem alternating_le_symmetric_commutator :
 theorem symmetric_abelianization_card_le_two :
     Nat.card (Equiv.Perm (Fin 4) ⧸ commutator (Equiv.Perm (Fin 4))) ≤ 2 := by
   have hd : (commutator (Equiv.Perm (Fin 4))).index ∣ 2 := by
-    simpa only [alternatingGroup.index_eq_two] using
+    simpa only [alternatingGroup.index_eq_two] using!
       Subgroup.index_dvd_of_le alternating_le_symmetric_commutator
   change (commutator (Equiv.Perm (Fin 4))).index ≤ 2
   exact Nat.le_of_dvd (by decide : 0 < 2) hd

@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.ScalarFourRepeatedHeadModel
 and only original-generator transitions. The target is the existing actual
 A4 fiber product; no second graph/group closure or normal census is built. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FourPairY1RepeatedHeadMap

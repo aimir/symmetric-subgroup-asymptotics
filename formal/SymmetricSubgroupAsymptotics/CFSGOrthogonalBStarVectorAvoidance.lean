@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBThreeTangents
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootProductOrthogonality
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBThreeTangents
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootProductOrthogonality
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! At an actual original singular point, three actual singular-plane
 directions admit one further singular direction nonorthogonal to all
 three. The tail is the SAME smaller original B space, including its
 middle coordinate; no polar-space recognition premise is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBStarVectorAvoidance
 open CFSGOrthogonalBSerreMatrices CFSGOrthogonalBTailCoordinates
@@ -64,7 +69,7 @@ theorem exists_avoiding_at_axis (h2 : (2 : K) ≠ 0) (s : ℕ)
       have hv := vector_eq_first_of_tail_zero K (s+2) (e v) ht hn
       apply iv ((e v) (pos (s+3) 0))
       apply e.injective
-      simpa only [map_smul,hgu] using hv
+      simpa only [map_smul,hgu] using! hv
     · exact (gram_norm_tail_of_negative_head_zero K (s+2) (e v) hn).symm.trans
         ((he v v).trans zv)
   obtain ⟨n₁,h₁,t₁⟩ := hdata v₁ z₁ p₁ i₁
@@ -87,7 +92,7 @@ theorem exists_avoiding_at_axis (h2 : (2 : K) ≠ 0) (s : ℕ)
       (gram K (s+3)).toBilin' v w≠0 := by
     intro v hn hv
     rw [←he v w,hew,pairing_tail_of_negative_heads_zero K h2 (s+2) (e v) w' hn hns]
-    simpa only [w',tail_cons] using hv
+    simpa only [w',tail_cons] using! hv
   have hw₁ := hpair v₁ n₁ a₁
   refine ⟨w,?_,hzw,hpu,hw₁,hpair v₂ n₂ a₂,hpair v₃ n₃ a₃⟩
   intro hzero

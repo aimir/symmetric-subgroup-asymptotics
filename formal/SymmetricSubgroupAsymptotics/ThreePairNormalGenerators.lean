@@ -10,6 +10,7 @@ an original action gives quotient-socle bound three from original natural
 capacity one, even when the six-pair image has no six-cycle. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.ThreePairNormalGenerators

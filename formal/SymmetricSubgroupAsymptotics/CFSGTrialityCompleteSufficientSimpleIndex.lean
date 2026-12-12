@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityCompleteOuterBudget
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6CompleteSufficientSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityCompleteOuterBudget
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6CompleteSufficientSimpleIndex
+
+@[expose] public section
 
 /-! ORIGINAL triality now leaves the sufficient-simple-index residual
 completely, preserving the completed original twisted E6 branch. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

@@ -1,17 +1,22 @@
-import SymmetricSubgroupAsymptotics.BinaryNormalSparseRegistry
-import SymmetricSubgroupAsymptotics.GeneratedCarrierNormal8T27.States
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryNormalSparseRegistry
+public import SymmetricSubgroupAsymptotics.GeneratedCarrierNormal8T27.States
+
+@[expose] public section
 
 /-! Selected original J=8T27 normal-registry pilot. Finite source data
 are untrusted until these kernel proofs pass. No six-field profile or
 energy/counting assertion is made by this registry stage. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierNormal8T27
 local instance : Group Source := BinaryMenuCayley8T27.group
 
-private def childRows0 (j : Fin 1) : N0.state.Row := ⟨(51 : Fin 64)⟩
-private def childIndex0 (j : Fin 1) : Fin 13 := (1 : Fin 13)
+def childRows0 (j : Fin 1) : N0.state.Row := ⟨(51 : Fin 64)⟩
+def childIndex0 (j : Fin 1) : Fin 13 := (1 : Fin 13)
 
 private theorem covers0 : ∀ z : Fin 64,
     N0.state.centralRowTests generators_full ⟨z⟩ →
@@ -19,14 +24,14 @@ private theorem covers0 : ∀ z : Fin 64,
   unfold BinaryNormalState.centralRowTests
   exact (Fin.addCases (m := 32) (n := 32) (Fin.addCases (m := 16) (n := 16) (by decide +kernel) (by decide +kernel)) (Fin.addCases (m := 16) (n := 16) (by decide +kernel) (by decide +kernel)))
 
-private theorem child0_generators : ∀ j : Fin 1, ∀ k,
+theorem child0_generators : ∀ j : Fin 1, ∀ k,
     N0.normalGenerators k ∈ (states (childIndex0 j)).kernel := by
   intro j
   fin_cases j
   · intro k
     exact Fin.elim0 k
 
-private theorem child0_lift : ∀ j : Fin 1,
+theorem child0_lift : ∀ j : Fin 1,
     N0.cosets.representatives (childRows0 j).index ∈
       (states (childIndex0 j)).kernel := by
   intro j
@@ -37,14 +42,14 @@ private theorem child0_lift : ∀ j : Fin 1,
     rw [he]
     exact binaryNormalRow_mem N1.normalCertificate _
 
-private theorem child0_card : ∀ j : Fin 1,
+theorem child0_card : ∀ j : Fin 1,
     Nat.card (states (childIndex0 j)).kernel = Nat.card N0.kernel * 2 := by
   intro j
   fin_cases j
   · change Nat.card N1.kernel = Nat.card N0.kernel * 2
     norm_num [N1.kernel_card, N0.kernel_card]
 
-private def children0 : BinaryNormalChildren generators_full (states 0) states where
+def children0 : BinaryNormalChildren generators_full (states 0) states where
   count := 1
   rows := childRows0
   covers := by
@@ -55,8 +60,8 @@ private def children0 : BinaryNormalChildren generators_full (states 0) states w
   lift_mem := child0_lift
   child_card := child0_card
 
-private def childRows1 (j : Fin 1) : N1.state.Row := ⟨(26 : Fin 32)⟩
-private def childIndex1 (j : Fin 1) : Fin 13 := (2 : Fin 13)
+def childRows1 (j : Fin 1) : N1.state.Row := ⟨(26 : Fin 32)⟩
+def childIndex1 (j : Fin 1) : Fin 13 := (2 : Fin 13)
 
 private theorem covers1 : ∀ z : Fin 32,
     N1.state.centralRowTests generators_full ⟨z⟩ →
@@ -64,7 +69,7 @@ private theorem covers1 : ∀ z : Fin 32,
   unfold BinaryNormalState.centralRowTests
   exact (Fin.addCases (m := 16) (n := 16) (by decide +kernel) (by decide +kernel))
 
-private theorem child1_generators : ∀ j : Fin 1, ∀ k,
+theorem child1_generators : ∀ j : Fin 1, ∀ k,
     N1.normalGenerators k ∈ (states (childIndex1 j)).kernel := by
   intro j
   fin_cases j
@@ -75,7 +80,7 @@ private theorem child1_generators : ∀ j : Fin 1, ∀ k,
     rw [he]
     exact binaryNormalRow_mem N2.normalCertificate _
 
-private theorem child1_lift : ∀ j : Fin 1,
+theorem child1_lift : ∀ j : Fin 1,
     N1.cosets.representatives (childRows1 j).index ∈
       (states (childIndex1 j)).kernel := by
   intro j
@@ -86,14 +91,14 @@ private theorem child1_lift : ∀ j : Fin 1,
     rw [he]
     exact binaryNormalRow_mem N2.normalCertificate _
 
-private theorem child1_card : ∀ j : Fin 1,
+theorem child1_card : ∀ j : Fin 1,
     Nat.card (states (childIndex1 j)).kernel = Nat.card N1.kernel * 2 := by
   intro j
   fin_cases j
   · change Nat.card N2.kernel = Nat.card N1.kernel * 2
     norm_num [N2.kernel_card, N1.kernel_card]
 
-private def children1 : BinaryNormalChildren generators_full (states 1) states where
+def children1 : BinaryNormalChildren generators_full (states 1) states where
   count := 1
   rows := childRows1
   covers := by
@@ -104,8 +109,8 @@ private def children1 : BinaryNormalChildren generators_full (states 1) states w
   lift_mem := child1_lift
   child_card := child1_card
 
-private def childRows2 (j : Fin 3) : N2.state.Row := ⟨((if j.val < 1 then 5 else (if j.val < 2 then 10 else 15)) : Fin 16)⟩
-private def childIndex2 (j : Fin 3) : Fin 13 := ((if j.val < 1 then 7 else (if j.val < 2 then 3 else 4)) : Fin 13)
+def childRows2 (j : Fin 3) : N2.state.Row := ⟨((if j.val < 1 then 5 else (if j.val < 2 then 10 else 15)) : Fin 16)⟩
+def childIndex2 (j : Fin 3) : Fin 13 := ((if j.val < 1 then 7 else (if j.val < 2 then 3 else 4)) : Fin 13)
 
 private theorem covers2 : ∀ z : Fin 16,
     N2.state.centralRowTests generators_full ⟨z⟩ →
@@ -113,7 +118,7 @@ private theorem covers2 : ∀ z : Fin 16,
   unfold BinaryNormalState.centralRowTests
   exact (by decide +kernel)
 
-private theorem child2_generators : ∀ j : Fin 3, ∀ k,
+theorem child2_generators : ∀ j : Fin 3, ∀ k,
     N2.normalGenerators k ∈ (states (childIndex2 j)).kernel := by
   intro j
   fin_cases j
@@ -136,7 +141,7 @@ private theorem child2_generators : ∀ j : Fin 3, ∀ k,
     rw [he]
     exact binaryNormalRow_mem N4.normalCertificate _
 
-private theorem child2_lift : ∀ j : Fin 3,
+theorem child2_lift : ∀ j : Fin 3,
     N2.cosets.representatives (childRows2 j).index ∈
       (states (childIndex2 j)).kernel := by
   intro j
@@ -157,7 +162,7 @@ private theorem child2_lift : ∀ j : Fin 3,
     rw [he]
     exact binaryNormalRow_mem N4.normalCertificate _
 
-private theorem child2_card : ∀ j : Fin 3,
+theorem child2_card : ∀ j : Fin 3,
     Nat.card (states (childIndex2 j)).kernel = Nat.card N2.kernel * 2 := by
   intro j
   fin_cases j
@@ -168,7 +173,7 @@ private theorem child2_card : ∀ j : Fin 3,
   · change Nat.card N4.kernel = Nat.card N2.kernel * 2
     norm_num [N4.kernel_card, N2.kernel_card]
 
-private def children2 : BinaryNormalChildren generators_full (states 2) states where
+def children2 : BinaryNormalChildren generators_full (states 2) states where
   count := 3
   rows := childRows2
   covers := by
@@ -179,8 +184,8 @@ private def children2 : BinaryNormalChildren generators_full (states 2) states w
   lift_mem := child2_lift
   child_card := child2_card
 
-private def childRows3 (j : Fin 1) : N3.state.Row := ⟨(5 : Fin 8)⟩
-private def childIndex3 (j : Fin 1) : Fin 13 := (8 : Fin 13)
+def childRows3 (j : Fin 1) : N3.state.Row := ⟨(5 : Fin 8)⟩
+def childIndex3 (j : Fin 1) : Fin 13 := (8 : Fin 13)
 
 private theorem covers3 : ∀ z : Fin 8,
     N3.state.centralRowTests generators_full ⟨z⟩ →
@@ -188,7 +193,7 @@ private theorem covers3 : ∀ z : Fin 8,
   unfold BinaryNormalState.centralRowTests
   exact (by decide +kernel)
 
-private theorem child3_generators : ∀ j : Fin 1, ∀ k,
+theorem child3_generators : ∀ j : Fin 1, ∀ k,
     N3.normalGenerators k ∈ (states (childIndex3 j)).kernel := by
   intro j
   fin_cases j
@@ -199,7 +204,7 @@ private theorem child3_generators : ∀ j : Fin 1, ∀ k,
     rw [he]
     exact binaryNormalRow_mem N8.normalCertificate _
 
-private theorem child3_lift : ∀ j : Fin 1,
+theorem child3_lift : ∀ j : Fin 1,
     N3.cosets.representatives (childRows3 j).index ∈
       (states (childIndex3 j)).kernel := by
   intro j
@@ -210,14 +215,14 @@ private theorem child3_lift : ∀ j : Fin 1,
     rw [he]
     exact binaryNormalRow_mem N8.normalCertificate _
 
-private theorem child3_card : ∀ j : Fin 1,
+theorem child3_card : ∀ j : Fin 1,
     Nat.card (states (childIndex3 j)).kernel = Nat.card N3.kernel * 2 := by
   intro j
   fin_cases j
   · change Nat.card N8.kernel = Nat.card N3.kernel * 2
     norm_num [N8.kernel_card, N3.kernel_card]
 
-private def children3 : BinaryNormalChildren generators_full (states 3) states where
+def children3 : BinaryNormalChildren generators_full (states 3) states where
   count := 1
   rows := childRows3
   covers := by
@@ -228,8 +233,8 @@ private def children3 : BinaryNormalChildren generators_full (states 3) states w
   lift_mem := child3_lift
   child_card := child3_card
 
-private def childRows4 (j : Fin 3) : N4.state.Row := ⟨((if j.val < 1 then 1 else (if j.val < 2 then 4 else 5)) : Fin 8)⟩
-private def childIndex4 (j : Fin 3) : Fin 13 := ((if j.val < 1 then 6 else (if j.val < 2 then 8 else 5)) : Fin 13)
+def childRows4 (j : Fin 3) : N4.state.Row := ⟨((if j.val < 1 then 1 else (if j.val < 2 then 4 else 5)) : Fin 8)⟩
+def childIndex4 (j : Fin 3) : Fin 13 := ((if j.val < 1 then 6 else (if j.val < 2 then 8 else 5)) : Fin 13)
 
 private theorem covers4 : ∀ z : Fin 8,
     N4.state.centralRowTests generators_full ⟨z⟩ →
@@ -237,7 +242,7 @@ private theorem covers4 : ∀ z : Fin 8,
   unfold BinaryNormalState.centralRowTests
   exact (by decide +kernel)
 
-private theorem child4_generators : ∀ j : Fin 3, ∀ k,
+theorem child4_generators : ∀ j : Fin 3, ∀ k,
     N4.normalGenerators k ∈ (states (childIndex4 j)).kernel := by
   intro j
   fin_cases j
@@ -260,7 +265,7 @@ private theorem child4_generators : ∀ j : Fin 3, ∀ k,
     rw [he]
     exact binaryNormalRow_mem N5.normalCertificate _
 
-private theorem child4_lift : ∀ j : Fin 3,
+theorem child4_lift : ∀ j : Fin 3,
     N4.cosets.representatives (childRows4 j).index ∈
       (states (childIndex4 j)).kernel := by
   intro j
@@ -281,7 +286,7 @@ private theorem child4_lift : ∀ j : Fin 3,
     rw [he]
     exact binaryNormalRow_mem N5.normalCertificate _
 
-private theorem child4_card : ∀ j : Fin 3,
+theorem child4_card : ∀ j : Fin 3,
     Nat.card (states (childIndex4 j)).kernel = Nat.card N4.kernel * 2 := by
   intro j
   fin_cases j
@@ -292,7 +297,7 @@ private theorem child4_card : ∀ j : Fin 3,
   · change Nat.card N5.kernel = Nat.card N4.kernel * 2
     norm_num [N5.kernel_card, N4.kernel_card]
 
-private def children4 : BinaryNormalChildren generators_full (states 4) states where
+def children4 : BinaryNormalChildren generators_full (states 4) states where
   count := 3
   rows := childRows4
   covers := by
@@ -303,8 +308,8 @@ private def children4 : BinaryNormalChildren generators_full (states 4) states w
   lift_mem := child4_lift
   child_card := child4_card
 
-private def childRows5 (j : Fin 1) : N5.state.Row := ⟨(1 : Fin 4)⟩
-private def childIndex5 (j : Fin 1) : Fin 13 := (10 : Fin 13)
+def childRows5 (j : Fin 1) : N5.state.Row := ⟨(1 : Fin 4)⟩
+def childIndex5 (j : Fin 1) : Fin 13 := (10 : Fin 13)
 
 private theorem covers5 : ∀ z : Fin 4,
     N5.state.centralRowTests generators_full ⟨z⟩ →
@@ -312,7 +317,7 @@ private theorem covers5 : ∀ z : Fin 4,
   unfold BinaryNormalState.centralRowTests
   exact (by decide +kernel)
 
-private theorem child5_generators : ∀ j : Fin 1, ∀ k,
+theorem child5_generators : ∀ j : Fin 1, ∀ k,
     N5.normalGenerators k ∈ (states (childIndex5 j)).kernel := by
   intro j
   fin_cases j
@@ -323,7 +328,7 @@ private theorem child5_generators : ∀ j : Fin 1, ∀ k,
     rw [he]
     exact binaryNormalRow_mem N10.normalCertificate _
 
-private theorem child5_lift : ∀ j : Fin 1,
+theorem child5_lift : ∀ j : Fin 1,
     N5.cosets.representatives (childRows5 j).index ∈
       (states (childIndex5 j)).kernel := by
   intro j
@@ -334,14 +339,14 @@ private theorem child5_lift : ∀ j : Fin 1,
     rw [he]
     exact binaryNormalRow_mem N10.normalCertificate _
 
-private theorem child5_card : ∀ j : Fin 1,
+theorem child5_card : ∀ j : Fin 1,
     Nat.card (states (childIndex5 j)).kernel = Nat.card N5.kernel * 2 := by
   intro j
   fin_cases j
   · change Nat.card N10.kernel = Nat.card N5.kernel * 2
     norm_num [N10.kernel_card, N5.kernel_card]
 
-private def children5 : BinaryNormalChildren generators_full (states 5) states where
+def children5 : BinaryNormalChildren generators_full (states 5) states where
   count := 1
   rows := childRows5
   covers := by
@@ -352,8 +357,8 @@ private def children5 : BinaryNormalChildren generators_full (states 5) states w
   lift_mem := child5_lift
   child_card := child5_card
 
-private def childRows6 (j : Fin 1) : N6.state.Row := ⟨(2 : Fin 4)⟩
-private def childIndex6 (j : Fin 1) : Fin 13 := (10 : Fin 13)
+def childRows6 (j : Fin 1) : N6.state.Row := ⟨(2 : Fin 4)⟩
+def childIndex6 (j : Fin 1) : Fin 13 := (10 : Fin 13)
 
 private theorem covers6 : ∀ z : Fin 4,
     N6.state.centralRowTests generators_full ⟨z⟩ →
@@ -361,7 +366,7 @@ private theorem covers6 : ∀ z : Fin 4,
   unfold BinaryNormalState.centralRowTests
   exact (by decide +kernel)
 
-private theorem child6_generators : ∀ j : Fin 1, ∀ k,
+theorem child6_generators : ∀ j : Fin 1, ∀ k,
     N6.normalGenerators k ∈ (states (childIndex6 j)).kernel := by
   intro j
   fin_cases j
@@ -372,7 +377,7 @@ private theorem child6_generators : ∀ j : Fin 1, ∀ k,
     rw [he]
     exact binaryNormalRow_mem N10.normalCertificate _
 
-private theorem child6_lift : ∀ j : Fin 1,
+theorem child6_lift : ∀ j : Fin 1,
     N6.cosets.representatives (childRows6 j).index ∈
       (states (childIndex6 j)).kernel := by
   intro j
@@ -383,14 +388,14 @@ private theorem child6_lift : ∀ j : Fin 1,
     rw [he]
     exact binaryNormalRow_mem N10.normalCertificate _
 
-private theorem child6_card : ∀ j : Fin 1,
+theorem child6_card : ∀ j : Fin 1,
     Nat.card (states (childIndex6 j)).kernel = Nat.card N6.kernel * 2 := by
   intro j
   fin_cases j
   · change Nat.card N10.kernel = Nat.card N6.kernel * 2
     norm_num [N10.kernel_card, N6.kernel_card]
 
-private def children6 : BinaryNormalChildren generators_full (states 6) states where
+def children6 : BinaryNormalChildren generators_full (states 6) states where
   count := 1
   rows := childRows6
   covers := by
@@ -401,8 +406,8 @@ private def children6 : BinaryNormalChildren generators_full (states 6) states w
   lift_mem := child6_lift
   child_card := child6_card
 
-private def childRows7 (j : Fin 1) : N7.state.Row := ⟨(7 : Fin 8)⟩
-private def childIndex7 (j : Fin 1) : Fin 13 := (8 : Fin 13)
+def childRows7 (j : Fin 1) : N7.state.Row := ⟨(7 : Fin 8)⟩
+def childIndex7 (j : Fin 1) : Fin 13 := (8 : Fin 13)
 
 private theorem covers7 : ∀ z : Fin 8,
     N7.state.centralRowTests generators_full ⟨z⟩ →
@@ -410,7 +415,7 @@ private theorem covers7 : ∀ z : Fin 8,
   unfold BinaryNormalState.centralRowTests
   exact (by decide +kernel)
 
-private theorem child7_generators : ∀ j : Fin 1, ∀ k,
+theorem child7_generators : ∀ j : Fin 1, ∀ k,
     N7.normalGenerators k ∈ (states (childIndex7 j)).kernel := by
   intro j
   fin_cases j
@@ -421,7 +426,7 @@ private theorem child7_generators : ∀ j : Fin 1, ∀ k,
     rw [he]
     exact binaryNormalRow_mem N8.normalCertificate _
 
-private theorem child7_lift : ∀ j : Fin 1,
+theorem child7_lift : ∀ j : Fin 1,
     N7.cosets.representatives (childRows7 j).index ∈
       (states (childIndex7 j)).kernel := by
   intro j
@@ -432,14 +437,14 @@ private theorem child7_lift : ∀ j : Fin 1,
     rw [he]
     exact binaryNormalRow_mem N8.normalCertificate _
 
-private theorem child7_card : ∀ j : Fin 1,
+theorem child7_card : ∀ j : Fin 1,
     Nat.card (states (childIndex7 j)).kernel = Nat.card N7.kernel * 2 := by
   intro j
   fin_cases j
   · change Nat.card N8.kernel = Nat.card N7.kernel * 2
     norm_num [N8.kernel_card, N7.kernel_card]
 
-private def children7 : BinaryNormalChildren generators_full (states 7) states where
+def children7 : BinaryNormalChildren generators_full (states 7) states where
   count := 1
   rows := childRows7
   covers := by
@@ -450,8 +455,8 @@ private def children7 : BinaryNormalChildren generators_full (states 7) states w
   lift_mem := child7_lift
   child_card := child7_card
 
-private def childRows8 (j : Fin 3) : N8.state.Row := ⟨((if j.val < 1 then 1 else (if j.val < 2 then 2 else 3)) : Fin 4)⟩
-private def childIndex8 (j : Fin 3) : Fin 13 := ((if j.val < 1 then 10 else (if j.val < 2 then 11 else 9)) : Fin 13)
+def childRows8 (j : Fin 3) : N8.state.Row := ⟨((if j.val < 1 then 1 else (if j.val < 2 then 2 else 3)) : Fin 4)⟩
+def childIndex8 (j : Fin 3) : Fin 13 := ((if j.val < 1 then 10 else (if j.val < 2 then 11 else 9)) : Fin 13)
 
 private theorem covers8 : ∀ z : Fin 4,
     N8.state.centralRowTests generators_full ⟨z⟩ →
@@ -459,7 +464,7 @@ private theorem covers8 : ∀ z : Fin 4,
   unfold BinaryNormalState.centralRowTests
   exact (by decide +kernel)
 
-private theorem child8_generators : ∀ j : Fin 3, ∀ k,
+theorem child8_generators : ∀ j : Fin 3, ∀ k,
     N8.normalGenerators k ∈ (states (childIndex8 j)).kernel := by
   intro j
   fin_cases j
@@ -482,7 +487,7 @@ private theorem child8_generators : ∀ j : Fin 3, ∀ k,
     rw [he]
     exact binaryNormalRow_mem N9.normalCertificate _
 
-private theorem child8_lift : ∀ j : Fin 3,
+theorem child8_lift : ∀ j : Fin 3,
     N8.cosets.representatives (childRows8 j).index ∈
       (states (childIndex8 j)).kernel := by
   intro j
@@ -503,7 +508,7 @@ private theorem child8_lift : ∀ j : Fin 3,
     rw [he]
     exact binaryNormalRow_mem N9.normalCertificate _
 
-private theorem child8_card : ∀ j : Fin 3,
+theorem child8_card : ∀ j : Fin 3,
     Nat.card (states (childIndex8 j)).kernel = Nat.card N8.kernel * 2 := by
   intro j
   fin_cases j
@@ -514,7 +519,7 @@ private theorem child8_card : ∀ j : Fin 3,
   · change Nat.card N9.kernel = Nat.card N8.kernel * 2
     norm_num [N9.kernel_card, N8.kernel_card]
 
-private def children8 : BinaryNormalChildren generators_full (states 8) states where
+def children8 : BinaryNormalChildren generators_full (states 8) states where
   count := 3
   rows := childRows8
   covers := by
@@ -525,8 +530,8 @@ private def children8 : BinaryNormalChildren generators_full (states 8) states w
   lift_mem := child8_lift
   child_card := child8_card
 
-private def childRows9 (j : Fin 1) : N9.state.Row := ⟨(1 : Fin 2)⟩
-private def childIndex9 (j : Fin 1) : Fin 13 := (12 : Fin 13)
+def childRows9 (j : Fin 1) : N9.state.Row := ⟨(1 : Fin 2)⟩
+def childIndex9 (j : Fin 1) : Fin 13 := (12 : Fin 13)
 
 private theorem covers9 : ∀ z : Fin 2,
     N9.state.centralRowTests generators_full ⟨z⟩ →
@@ -534,7 +539,7 @@ private theorem covers9 : ∀ z : Fin 2,
   unfold BinaryNormalState.centralRowTests
   exact (by decide +kernel)
 
-private theorem child9_generators : ∀ j : Fin 1, ∀ k,
+theorem child9_generators : ∀ j : Fin 1, ∀ k,
     N9.normalGenerators k ∈ (states (childIndex9 j)).kernel := by
   intro j
   fin_cases j
@@ -545,7 +550,7 @@ private theorem child9_generators : ∀ j : Fin 1, ∀ k,
     rw [he]
     exact binaryNormalRow_mem N12.normalCertificate _
 
-private theorem child9_lift : ∀ j : Fin 1,
+theorem child9_lift : ∀ j : Fin 1,
     N9.cosets.representatives (childRows9 j).index ∈
       (states (childIndex9 j)).kernel := by
   intro j
@@ -556,14 +561,14 @@ private theorem child9_lift : ∀ j : Fin 1,
     rw [he]
     exact binaryNormalRow_mem N12.normalCertificate _
 
-private theorem child9_card : ∀ j : Fin 1,
+theorem child9_card : ∀ j : Fin 1,
     Nat.card (states (childIndex9 j)).kernel = Nat.card N9.kernel * 2 := by
   intro j
   fin_cases j
   · change Nat.card N12.kernel = Nat.card N9.kernel * 2
     norm_num [N12.kernel_card, N9.kernel_card]
 
-private def children9 : BinaryNormalChildren generators_full (states 9) states where
+def children9 : BinaryNormalChildren generators_full (states 9) states where
   count := 1
   rows := childRows9
   covers := by
@@ -574,8 +579,8 @@ private def children9 : BinaryNormalChildren generators_full (states 9) states w
   lift_mem := child9_lift
   child_card := child9_card
 
-private def childRows10 (j : Fin 1) : N10.state.Row := ⟨(1 : Fin 2)⟩
-private def childIndex10 (j : Fin 1) : Fin 13 := (12 : Fin 13)
+def childRows10 (j : Fin 1) : N10.state.Row := ⟨(1 : Fin 2)⟩
+def childIndex10 (j : Fin 1) : Fin 13 := (12 : Fin 13)
 
 private theorem covers10 : ∀ z : Fin 2,
     N10.state.centralRowTests generators_full ⟨z⟩ →
@@ -583,7 +588,7 @@ private theorem covers10 : ∀ z : Fin 2,
   unfold BinaryNormalState.centralRowTests
   exact (by decide +kernel)
 
-private theorem child10_generators : ∀ j : Fin 1, ∀ k,
+theorem child10_generators : ∀ j : Fin 1, ∀ k,
     N10.normalGenerators k ∈ (states (childIndex10 j)).kernel := by
   intro j
   fin_cases j
@@ -594,7 +599,7 @@ private theorem child10_generators : ∀ j : Fin 1, ∀ k,
     rw [he]
     exact binaryNormalRow_mem N12.normalCertificate _
 
-private theorem child10_lift : ∀ j : Fin 1,
+theorem child10_lift : ∀ j : Fin 1,
     N10.cosets.representatives (childRows10 j).index ∈
       (states (childIndex10 j)).kernel := by
   intro j
@@ -605,14 +610,14 @@ private theorem child10_lift : ∀ j : Fin 1,
     rw [he]
     exact binaryNormalRow_mem N12.normalCertificate _
 
-private theorem child10_card : ∀ j : Fin 1,
+theorem child10_card : ∀ j : Fin 1,
     Nat.card (states (childIndex10 j)).kernel = Nat.card N10.kernel * 2 := by
   intro j
   fin_cases j
   · change Nat.card N12.kernel = Nat.card N10.kernel * 2
     norm_num [N12.kernel_card, N10.kernel_card]
 
-private def children10 : BinaryNormalChildren generators_full (states 10) states where
+def children10 : BinaryNormalChildren generators_full (states 10) states where
   count := 1
   rows := childRows10
   covers := by
@@ -623,8 +628,8 @@ private def children10 : BinaryNormalChildren generators_full (states 10) states
   lift_mem := child10_lift
   child_card := child10_card
 
-private def childRows11 (j : Fin 1) : N11.state.Row := ⟨(1 : Fin 2)⟩
-private def childIndex11 (j : Fin 1) : Fin 13 := (12 : Fin 13)
+def childRows11 (j : Fin 1) : N11.state.Row := ⟨(1 : Fin 2)⟩
+def childIndex11 (j : Fin 1) : Fin 13 := (12 : Fin 13)
 
 private theorem covers11 : ∀ z : Fin 2,
     N11.state.centralRowTests generators_full ⟨z⟩ →
@@ -632,7 +637,7 @@ private theorem covers11 : ∀ z : Fin 2,
   unfold BinaryNormalState.centralRowTests
   exact (by decide +kernel)
 
-private theorem child11_generators : ∀ j : Fin 1, ∀ k,
+theorem child11_generators : ∀ j : Fin 1, ∀ k,
     N11.normalGenerators k ∈ (states (childIndex11 j)).kernel := by
   intro j
   fin_cases j
@@ -643,7 +648,7 @@ private theorem child11_generators : ∀ j : Fin 1, ∀ k,
     rw [he]
     exact binaryNormalRow_mem N12.normalCertificate _
 
-private theorem child11_lift : ∀ j : Fin 1,
+theorem child11_lift : ∀ j : Fin 1,
     N11.cosets.representatives (childRows11 j).index ∈
       (states (childIndex11 j)).kernel := by
   intro j
@@ -654,14 +659,14 @@ private theorem child11_lift : ∀ j : Fin 1,
     rw [he]
     exact binaryNormalRow_mem N12.normalCertificate _
 
-private theorem child11_card : ∀ j : Fin 1,
+theorem child11_card : ∀ j : Fin 1,
     Nat.card (states (childIndex11 j)).kernel = Nat.card N11.kernel * 2 := by
   intro j
   fin_cases j
   · change Nat.card N12.kernel = Nat.card N11.kernel * 2
     norm_num [N12.kernel_card, N11.kernel_card]
 
-private def children11 : BinaryNormalChildren generators_full (states 11) states where
+def children11 : BinaryNormalChildren generators_full (states 11) states where
   count := 1
   rows := childRows11
   covers := by
@@ -672,8 +677,8 @@ private def children11 : BinaryNormalChildren generators_full (states 11) states
   lift_mem := child11_lift
   child_card := child11_card
 
-private def childRows12 (j : Fin 0) : N12.state.Row := Fin.elim0 j
-private def childIndex12 (j : Fin 0) : Fin 13 := Fin.elim0 j
+def childRows12 (j : Fin 0) : N12.state.Row := Fin.elim0 j
+def childIndex12 (j : Fin 0) : Fin 13 := Fin.elim0 j
 
 private theorem covers12 : ∀ z : Fin 1,
     N12.state.centralRowTests generators_full ⟨z⟩ →
@@ -681,23 +686,23 @@ private theorem covers12 : ∀ z : Fin 1,
   unfold BinaryNormalState.centralRowTests
   exact (by decide +kernel)
 
-private theorem child12_generators : ∀ j : Fin 0, ∀ k,
+theorem child12_generators : ∀ j : Fin 0, ∀ k,
     N12.normalGenerators k ∈ (states (childIndex12 j)).kernel := by
   intro j
   exact Fin.elim0 j
 
-private theorem child12_lift : ∀ j : Fin 0,
+theorem child12_lift : ∀ j : Fin 0,
     N12.cosets.representatives (childRows12 j).index ∈
       (states (childIndex12 j)).kernel := by
   intro j
   exact Fin.elim0 j
 
-private theorem child12_card : ∀ j : Fin 0,
+theorem child12_card : ∀ j : Fin 0,
     Nat.card (states (childIndex12 j)).kernel = Nat.card N12.kernel * 2 := by
   intro j
   exact Fin.elim0 j
 
-private def children12 : BinaryNormalChildren generators_full (states 12) states where
+def children12 : BinaryNormalChildren generators_full (states 12) states where
   count := 0
   rows := childRows12
   covers := by
@@ -708,7 +713,7 @@ private def children12 : BinaryNormalChildren generators_full (states 12) states
   lift_mem := child12_lift
   child_card := child12_card
 
-private def children : (i : Fin 13) →
+def children : (i : Fin 13) →
     BinaryNormalChildren generators_full (states i) states :=
   (Fin.cases children0 (Fin.cases children1 (Fin.cases children2 (Fin.cases children3 (Fin.cases children4 (Fin.cases children5 (Fin.cases children6 (Fin.cases children7 (Fin.cases children8 (Fin.cases children9 (Fin.cases children10 (Fin.cases children11 (Fin.cases children12 (fun i => Fin.elim0 i))))))))))))))
 

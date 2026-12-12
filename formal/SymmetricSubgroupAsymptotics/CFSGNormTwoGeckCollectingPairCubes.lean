@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalWeylCollecting
-import SymmetricSubgroupAsymptotics.CFSGUnitConjugationNilpotence
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalWeylCollecting
+public import SymmetricSubgroupAsymptotics.CFSGUnitConjugationNilpotence
+
+@[expose] public section
 
 /-! Actual commuting cubic-nilpotent pairs for adjacent positive-root
 collecting. Every cube vanishes in the SAME Geck matrix algebra: the

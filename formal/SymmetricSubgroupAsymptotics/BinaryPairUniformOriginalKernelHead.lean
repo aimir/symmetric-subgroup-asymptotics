@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.RepresentationGeneratorHead
 /-! Any actual normal subgroup of a physical six-pair kernel has one
 relative binary head position from the actual pair-top permutation-module uniform-one bound. Correlated flip subspaces are retained separately. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairUniformOriginalKernelHead
 

@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Group.Subgroup.Lattice
-import Mathlib.Algebra.Group.Subgroup.Map
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Tactic.Group
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Lattice
+public import Mathlib.Algebra.Group.Subgroup.Map
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! One genuine opposed-subgroup peel. A smaller residual subgroup is
 intersected with the next conjugate of the original positive group.
@@ -9,6 +13,7 @@ An available inversion block gives a bijective product, provided it is
 contained in the current residual. No normality or group order formula
 is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOpposedSubgroupPeeling
@@ -20,7 +25,7 @@ def inversionPart (U V : Subgroup G) (w : G) : Subgroup G :=
 def remainderPart (U R : Subgroup G) (w : G) : Subgroup G :=
   U ⊓ R.map (MulAut.conj w).toMonoidHom
 
-private theorem inverse_conjugate_mem (R : Subgroup G) (w r : G)
+theorem inverse_conjugate_mem (R : Subgroup G) (w r : G)
     (hr : r ∈ R.map (MulAut.conj w).toMonoidHom) : w⁻¹*r*w ∈ R := by
   obtain ⟨x,hx,he⟩ := hr
   change w*x*w⁻¹=r at he
@@ -64,7 +69,7 @@ theorem peelProduct_bijective (U V R : Subgroup G) (w : G)
   obtain ⟨p,hp,b,hb,hprod,hconj⟩ := hfactor x.val (hRU x.property)
   have hpR : p∈R := by
     have h := R.mul_mem x.property (R.inv_mem (hBR hb))
-    simpa only [hprod,mul_inv_cancel_right] using h
+    simpa only [hprod,mul_inv_cancel_right] using! h
   let r : remainderPart U R w := ⟨w*p*w⁻¹,⟨hconj,⟨p,hpR,rfl⟩⟩⟩
   refine ⟨(r,⟨b,hb⟩),?_⟩
   apply Subtype.ext

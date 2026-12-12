@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalOuterBound
 give a uniform degree-twenty component ceiling. No proper-index or
 group-order formula is supplied as a hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckSharpComponentOrderBudget

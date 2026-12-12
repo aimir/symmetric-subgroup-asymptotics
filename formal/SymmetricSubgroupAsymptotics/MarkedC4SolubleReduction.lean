@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.MarkedC4WeightedEncoding
-import SymmetricSubgroupAsymptotics.MarkedC4MomentGraphs
-import Mathlib.GroupTheory.Solvable
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4WeightedEncoding
+public import SymmetricSubgroupAsymptotics.MarkedC4MomentGraphs
+public import Mathlib.GroupTheory.Solvable
+
+@[expose] public section
 
 /-!
 # The marked one-generator reduction to soluble sources
@@ -16,6 +20,7 @@ proved here, rather than included in a marked-moment hypothesis.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -26,7 +31,7 @@ abbrev PermutationGroup (b : ℕ) := Equiv.Perm (Fin b)
 
 /-- Soluble subgroups of the literal symmetric group. -/
 abbrev SolublePermutationSubgroup (b : ℕ) :=
-  {J : Subgroup (PermutationGroup b) // IsSolvable J}
+  {J : Subgroup (PermutationGroup b) // Group.IsSolvable J}
 
 /-- The marked moment restricted to soluble sources. -/
 def solubleMarkedC4Moment (b r : ℕ) : ℝ :=
@@ -53,7 +58,7 @@ the marked characters. -/
 structure OneGeneratorSolubleWitness {b : ℕ}
     (J : Subgroup (PermutationGroup b)) where
   K : Subgroup J
-  K_solvable : IsSolvable K
+  K_solvable : Group.IsSolvable K
   x : J
   generates : Subgroup.closure (({x} : Set J) ∪ K) = ⊤
   recover : Subgroup.closure
@@ -75,8 +80,8 @@ variable {b : ℕ} {J : Subgroup (PermutationGroup b)}
 def ambientCore : Subgroup (PermutationGroup b) :=
   W.K.map J.subtype
 
-theorem ambientCore_solvable : IsSolvable W.ambientCore := by
-  letI : IsSolvable W.K := W.K_solvable
+theorem ambientCore_solvable : Group.IsSolvable W.ambientCore := by
+  letI : Group.IsSolvable W.K := W.K_solvable
   let e : W.K ≃* W.ambientCore :=
     W.K.equivMapOfInjective J.subtype J.subtype_injective
   exact solvable_of_solvable_injective
@@ -136,7 +141,7 @@ theorem markedC4Moment_le_factorial_mul_solubleMoment
     1 (2 * r) (fun J => by
       have hmark := card_hom_cyclicFour_pow_le_real
         (W J).K ({(W J).x} : Finset J) (by
-          simpa only [Finset.coe_singleton] using (W J).generates) r
+          simpa only [Finset.coe_singleton] using! (W J).generates) r
       calc
         (Nat.card (J →* Multiplicative (ZMod 4)) : ℝ) ^ r ≤
             (Nat.card ((W J).K →* Multiplicative (ZMod 4)) : ℝ) ^ r *
@@ -181,7 +186,7 @@ theorem markedC4Moment_le_factorial_mul_solubleMoment
         ≤ (1 : ℝ) * (2 : ℝ) ^ (2 * r) *
           ∑ z : SolublePermutationSubgroup b × PermutationGroup b,
             (Nat.card (z.1.1 →* Multiplicative (ZMod 4)) : ℝ) ^ r := by
-      simpa only [Nat.cast_one] using hsum
+      simpa only [Nat.cast_one] using! hsum
     _ = (Nat.factorial b : ℝ) * (2 : ℝ) ^ (2 * r) *
           solubleMarkedC4Moment b r := by
       rw [one_mul, hproduct]

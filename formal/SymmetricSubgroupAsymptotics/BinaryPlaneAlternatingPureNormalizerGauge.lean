@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.BinaryPlaneAlternatingNormalizerGauge
 /-! After actual local cubic normalization, the normalizer acts by its
 literal block permutation in the SAME regular-V4 chart. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneAlternatingPureNormalizerGauge
@@ -30,7 +33,7 @@ theorem action (C : Subgroup Frame) (l : R →* C) [l.range.Normal]
   have he := congrArg (fun z : C => (z : Frame).right (label 1)) hh
   have hi : (g : Frame).right (label r)=label t := by
     simpa only [Subgroup.coe_mul,PermutationalWreathProduct.mul_right,
-      ht,Equiv.Perm.mul_apply,regular_apply,mul_one,hb] using he
+      ht,Equiv.Perm.mul_apply,regular_apply,mul_one,hb] using! he
   have hlabel : (g : Frame).right (label r)=label s := by
     dsimp only [r]
     rw [label.apply_symm_apply]

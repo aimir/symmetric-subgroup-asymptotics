@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalA2PairStabilizer
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCanonicalSimpleRootLine
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalA2PairStabilizer
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCanonicalSimpleRootLine
+
+@[expose] public section
 
 /-! Injective parameters for the literal original simple-root lines,
 and actual common-field recognition on every adjacent pair. All image

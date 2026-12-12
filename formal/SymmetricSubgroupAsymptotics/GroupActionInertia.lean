@@ -7,6 +7,7 @@ Conjugation moves a while the original action moves x. Conjugacy
 classes of every actual point stabilizer inject into the orbit quotient
 of this action, with no transitivity or normality assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

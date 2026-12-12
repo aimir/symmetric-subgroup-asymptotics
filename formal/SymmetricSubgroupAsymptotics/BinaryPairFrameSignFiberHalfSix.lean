@@ -60,7 +60,7 @@ theorem signFiber_uniformSubrepresentationGeneratorBound_three_of_card_six
   have hind := hTraceyHalf 3 A H (by omega) (ZMod 3) localRep
   have hind3 : UniformSubrepresentationGeneratorBound
       (Representation.ind H.subtype localRep) 3 := by
-    simpa [hHindex] using hind
+    simpa [hHindex] using! hind
   have htop : Function.Surjective
       ((rightHom (D := Multiplicative (ZMod 2)) (Q := A) (I := J)).comp rho) := by
     intro u
@@ -69,7 +69,7 @@ theorem signFiber_uniformSubrepresentationGeneratorBound_three_of_card_six
     (FunctionCoinduced.toInduced rho sigma i0J)
     (FunctionCoinduced.toInduced_injective rho sigma i0J htop)
   simpa only [FunctionCoinduced.fullRepresentation, rho, sigma, A, J,
-    signFiberRepresentation] using hfull
+    signFiberRepresentation] using! hfull
 
 end BinaryPairFrame
 end SymmetricSubgroupAsymptotics

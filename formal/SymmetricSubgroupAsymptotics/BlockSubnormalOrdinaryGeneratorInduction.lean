@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.SubnormalCoordinateOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.BlockLocalOrderOrdinaryGeneratorInduction
+module
+
+public import SymmetricSubgroupAsymptotics.SubnormalCoordinateOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.BlockLocalOrderOrdinaryGeneratorInduction
+
+@[expose] public section
 
 /-! The actual block kernel is bounded using ordinary ranks of
 subnormal subgroups of its literal component. Fullness of the original
@@ -7,6 +11,7 @@ wreath embedding proves normality of each original coordinate image;
 the subsequent kernel filtration retains all coordinate correlations.
 No numerical budget for a small component is asserted here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.BlockSubnormalOrdinaryGeneratorInduction
@@ -56,7 +61,7 @@ theorem kernel_genRank_le_subnormal_budget (c : ℕ)
     (fun x => (kernelCoordinate_range_normal b hb x₀ x).isSubnormal)
     (fun _ => hc) (kernelCoordinates_injective b hb x₀)
   simpa only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,
-    ←Nat.card_eq_fintype_card] using h
+    ←Nat.card_eq_fintype_card] using! h
 
 /-- A genuinely proved strict subnormal budget would suffice for the
 ordinary half-degree step, even with a full S3 top. -/
@@ -70,7 +75,7 @@ theorem half_degree (c : ℕ)
   let t := Nat.card X
   have hproduct : r*t = Nat.card Ω := by
     have h := Nat.card_congr (ActualBlockWreathEmbedding.productEquiv b hb x₀)
-    simpa only [Nat.card_prod] using h
+    simpa only [Nat.card_prod] using! h
   have ht' : 2 ≤ t := ht
   have hmargin' : 2*c+2 ≤ r := hmargin
   have hr : 2 ≤ r := by omega
@@ -112,9 +117,9 @@ theorem subgroup_half_degree_generators (n : ℕ) (J : Subgroup (Equiv.Perm (Fin
         ∃ S : Finset L, Subgroup.closure (S : Set L) = ⊤ ∧ 2 * S.card ≤ k) :
     ∃ S : Finset J, Subgroup.closure (S : Set J) = ⊤ ∧ 2 * S.card ≤ n := by
   have hbase : SmallerActionBound (Nat.card (Fin n)) := by
-    simpa only [Nat.card_fin] using smallerActionBound_of_subgroup_generators n hbelow
+    simpa only [Nat.card_fin] using! smallerActionBound_of_subgroup_generators n hbelow
   have h := exists_half_degree_generators D.map D.map_equivariant D.base c
     hc hmargin D.degrees_ge_two.2 hbase
-  simpa only [Nat.card_fin] using h
+  simpa only [Nat.card_fin] using! h
 
 end SymmetricSubgroupAsymptotics.BlockSubnormalOrdinaryGeneratorInduction

@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4InvariantRoots
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4FixedWeylPilot
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLatticeWord
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCartanDiagramWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4InvariantRoots
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4FixedWeylPilot
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLatticeWord
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCartanDiagramWords
+
+@[expose] public section
 
 /-! Literal Weyl words satisfy the two mod-two invariants in their
 actual integral linear action. When that root action commutes with
 triality, its first column satisfies the selected stabilizer pilot's
 explicit discriminant conditions; no such condition is a new input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix

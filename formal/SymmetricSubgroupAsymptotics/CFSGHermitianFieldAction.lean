@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianSemilinearPiece
-import SymmetricSubgroupAsymptotics.CFSGProjectiveFieldAction
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldSemilinearDimension
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianSemilinearPiece
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveFieldAction
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldSemilinearDimension
+
+@[expose] public section
 
 /-! Coordinate field automorphisms preserving the literal form matrix
 and commuting with its involution act on its actual singular lines.
 No polar-space extension theorem is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

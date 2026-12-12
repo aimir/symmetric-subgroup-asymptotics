@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckWeylChamber
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeRootGenerated
-import SymmetricSubgroupAsymptotics.CFSGCentralTwistedCommutatorLift
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNegativeRootWordMembership
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortOrbitCommutator
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckWeylChamber
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeRootGenerated
+public import SymmetricSubgroupAsymptotics.CFSGCentralTwistedCommutatorLift
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNegativeRootWordMembership
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortOrbitCommutator
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! An overgroup containing genuine fixed positive words and a
 nonidentity relative Weyl word contains one of the two literal simple
@@ -113,7 +117,7 @@ theorem orbit_word_parameter (K : Type) [Field K] (sigma : K ≃+* K) (a : Bool)
       simp only [map_one,CFSGNormTwoGeckWeylSquareTorus.parameterWeyl_one,
         shortWeyl,canonicalWord,mul_one,mul_assoc]
       rfl
-    simpa only [shortWeylWord,Units.val_one,inv_one] using he.symm
+    simpa only [shortWeylWord,Units.val_one,inv_one] using! he.symm
   · change canonicalWord rawData K [1] = _
     simp only [canonicalWord,canonicalWeyl,mul_one,orbitParameter,if_true]
 
@@ -157,7 +161,7 @@ theorem exists_negative_orbit_mem (K : Type) [Field K] (sigma : K ≃+* K)
   have hWfix : unitTwist K sigma W = W := by
     change unitTwist K sigma (wordUnit A hs hp Base Index K (expandRelative r)) =
       wordUnit A hs hp Base Index K (expandRelative r)
-    simpa only [word_eq_canonicalWord] using relative_word_fixed K sigma r
+    simpa only [word_eq_canonicalWord] using! relative_word_fixed K sigma r
   have hxfix : unitTwist K sigma x = x := by
     change unitTwist K sigma (W⁻¹ * orbitParameter K sigma true a 1 * W) = _
     rw [map_mul,map_mul,map_inv,hWfix,orbitParameter_one_fixed]

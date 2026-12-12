@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6OddCharacteristicParity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6OddCharacteristicParity
+
+@[expose] public section
 
 /-! Exact literal-prime guard for the proved original twisted E6 parity
 branch. Prime two remains an explicit mathematical obligation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedA2

@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedArrayNondegeneracy
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.BilinearMap
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedArrayNondegeneracy
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.BilinearMap
+
+@[expose] public section
 
 /-! The literal descended X/Y arrays are dual ten-dimensional vector
 spaces.  The central coordinate is measured in a retained nonzero signed
 central vector delta.  Its nondegeneracy comes from actual trace test
 vectors, with no fixed-quotient lifting or form-recognition input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

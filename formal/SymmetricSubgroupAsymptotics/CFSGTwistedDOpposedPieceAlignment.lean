@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticPieceRanges
-import SymmetricSubgroupAsymptotics.CFSGQuadraticSimilitudeGeometry
-import SymmetricSubgroupAsymptotics.CFSGTwistedDOpposedPieceExtension
-import SymmetricSubgroupAsymptotics.CFSGTwistedDOpposedPairAlignment
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticPieceRanges
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticSimilitudeGeometry
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDOpposedPieceExtension
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDOpposedPairAlignment
+
+@[expose] public section
 
 /-! The ranges of the two actual local pieces are simultaneously
 aligned by ONE literal relative-root word. Postcomposition retains their
 exact point equations and puts their images in the standard positive
 and negative spaces. No independent alignment choices are identified. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDOpposedPieceAlignment

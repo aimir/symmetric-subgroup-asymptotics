@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOppositeSpace
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarPoints
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOppositeSpace
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarPoints
+
+@[expose] public section
 
 /-! The two literal singular coordinate halves pair nondegenerately.
 Both implications use actual coordinate vectors and the signed form,
 including characteristic two and a possible unused middle coordinate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
@@ -45,7 +50,7 @@ theorem unitaryStandard_pair_opposite_nondegenerate (q : CFSG.PrimePower) (r : �
   by_cases hi : r < 2 * i.val + 1
   · exact hx i hi
   · have hm : Pi.single i.rev (1 : q.Extension 2) ∈ unitaryOppositeSingularSpace q r :=
-      unitaryOpposite_single_mem q r i.rev (by simpa only [Fin.rev_rev] using Nat.le_of_not_gt hi)
+      unitaryOpposite_single_mem q r i.rev (by simpa only [Fin.rev_rev] using! Nat.le_of_not_gt hi)
     have hp := hzero (Pi.single i.rev 1) hm
     have hs := (unitaryNaturalPair_zero_swap q r x (Pi.single i.rev 1)).mp hp
     rw [unitaryNaturalPair_basis, Fin.rev_rev] at hs

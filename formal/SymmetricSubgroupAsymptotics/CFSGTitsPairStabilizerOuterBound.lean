@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGTitsAmbientPairAlignment
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOuterSaving
-import SymmetricSubgroupAsymptotics.OuterAutomorphismOvergroupNormalization
-import SymmetricSubgroupAsymptotics.CFSGTitsLeastIndexFourteen
-import SymmetricSubgroupAsymptotics.CFSGSufficientSimpleIndexBounds
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTitsAmbientPairAlignment
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOuterSaving
+public import SymmetricSubgroupAsymptotics.OuterAutomorphismOvergroupNormalization
+public import SymmetricSubgroupAsymptotics.CFSGTitsLeastIndexFourteen
+public import SymmetricSubgroupAsymptotics.CFSGSufficientSimpleIndexBounds
+
+@[expose] public section
 
 /-! Actual Tits outer classes are bounded by twice the cardinality of
 the literal opposed-Sylow pair stabilizer. Ambient conjugation is charged
 through the proved derived index at most two. The pair stabilizer's
 rigidity is NOT proved or installed as a T1 assumption here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTitsPairStabilizerOuterBound
@@ -44,13 +49,13 @@ theorem outer_budget_of_pairStabilizer_card_le_four
   have h14 := CFSGTitsLeastIndexFourteen.least_index_fourteen_le ell hell
   have hout : Nat.card (Outer CFSG.Models.Tits) ≤ 8 :=
     outer_card_le_twice_pairStabilizer.trans
-      (by simpa only [show (2:ℕ)*4=8 by decide] using Nat.mul_le_mul_left 2 hS)
+      (by simpa only [show (2:ℕ)*4=8 by decide] using! Nat.mul_le_mul_left 2 hS)
   have h8R : (8:ℝ) ≤ (ell:ℝ) := by exact_mod_cast (show 8 ≤ ell by omega)
   have hlog := Real.logb_le_logb_of_le (by norm_num : (1:ℝ) < 2)
     (by norm_num : (0:ℝ) < 8) h8R
   have hthree : (3:ℝ) ≤ Real.logb 2 (ell:ℝ) := by
     simpa only [show (8:ℝ)=(2:ℝ)^3 by norm_num, Real.logb_pow,
-      Real.logb_self_eq_one (by norm_num : (1:ℝ)<2), mul_one] using hlog
+      Real.logb_self_eq_one (by norm_num : (1:ℝ)<2), mul_one] using! hlog
   apply SufficientOuterOrderBudget.of_sharp (by omega)
   have houtR : (Nat.card (Outer CFSG.Models.Tits):ℝ) ≤ 8 := by exact_mod_cast hout
   linarith

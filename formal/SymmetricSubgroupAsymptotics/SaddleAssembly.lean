@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.SaddleKernel
-import SymmetricSubgroupAsymptotics.AsymptoticTransfer
-import SymmetricSubgroupAsymptotics.SaddleTails
-import SymmetricSubgroupAsymptotics.SaddleCentral
+module
+
+public import SymmetricSubgroupAsymptotics.SaddleKernel
+public import SymmetricSubgroupAsymptotics.AsymptoticTransfer
+public import SymmetricSubgroupAsymptotics.SaddleTails
+public import SymmetricSubgroupAsymptotics.SaddleCentral
+
+@[expose] public section
 
 /-! Normalization and assembly of the saddle integral estimates. -/
 

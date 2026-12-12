@@ -18,6 +18,7 @@ that its acting top is still binary.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -123,7 +124,7 @@ theorem degreeThreeFourBlockTwoSignSectionModule_nontrivial
     intro h
     apply hy
     apply Multiplicative.toAdd.injective
-    simpa using h⟩⟩
+    simpa using! h⟩⟩
 
 /-- Conjugation on the retained ternary section, factored through the
 literal acting top `U / (E ⊔ N)`. -/
@@ -186,9 +187,9 @@ theorem degreeThreeFourBlockTwoSignSectionKernel_isPGroup
         (DegreeThreeFourBlockTwoSignSectionModule block P N)) by
         simpa only [DegreeThreeFourBlockTwoSignSectionModule,
           OriginalKernelModuleChart.sectionModule, elementaryChart, W]
-          using hmodule).of_equiv
+          using! hmodule).of_equiv
       (degreeThreeFourBlockTwoSignSectionQuotientChart block P N).equiv
-  simpa only [hp] using hkernel
+  simpa only [hp] using! hkernel
 
 /-- The acting top of every literal proper section remains a two-group. -/
 theorem degreeThreeFourBlockTwoSignSectionTop_isPGroup
@@ -299,7 +300,7 @@ theorem degreeThreeFourBlockTwoSignSectionComplementTopHom_injective
           degreeThreeFourBlockTwoSignSectionBase block P N
             (y : G ⧸ degreeThreeFourBlockTwoSignSectionAxis block P N) := by
       simpa only [degreeThreeFourBlockTwoSignSectionComplementTopHom,
-        MonoidHom.comp_apply] using hxy
+        MonoidHom.comp_apply] using! hxy
     rw [hxy', inv_mul_cancel]
   have hmemH :
       (x : G ⧸ degreeThreeFourBlockTwoSignSectionAxis block P N)⁻¹ *

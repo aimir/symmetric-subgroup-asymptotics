@@ -1,16 +1,21 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierDisplayedPairsChunk000
-import SymmetricSubgroupAsymptotics.BinaryCarrierDisplayedPairsChunk001
-import SymmetricSubgroupAsymptotics.BinaryCarrierDisplayedPairsChunk002
-import SymmetricSubgroupAsymptotics.BinaryCarrierDisplayedPairsChunk003
-import SymmetricSubgroupAsymptotics.BinaryCarrierDisplayedPairsChunk004
-import SymmetricSubgroupAsymptotics.BinaryCarrierDisplayedPairsChunk005
-import SymmetricSubgroupAsymptotics.BinaryCarrierDisplayedPairsChunk006
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDisplayedPairsChunk000
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDisplayedPairsChunk001
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDisplayedPairsChunk002
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDisplayedPairsChunk003
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDisplayedPairsChunk004
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDisplayedPairsChunk005
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDisplayedPairsChunk006
+
+@[expose] public section
 
 /-! The complete 41-by-41 literal displayed scalar table, with the
 original physical masses, colors and two mark coefficients. The pair
 proof assembles separately checked row declarations. This does not
 identify or count any actual group, normal subgroup, owner or weight. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

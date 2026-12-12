@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticCenterScalarTests
-import SymmetricSubgroupAsymptotics.CFSGTwoWeightAdditiveSubgroups
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticCenterScalarTests
+public import SymmetricSubgroupAsymptotics.CFSGTwoWeightAdditiveSubgroups
+
+@[expose] public section
 
 /-! Every actual Borel-normalized subgroup of the actual
 characteristic-two centre has only the four coordinate possibilities.
 This is a theorem about its literal coordinate preimage, not a new
 classification input or a replacement definition of the source group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent
 open CFSGSymplecticSerreMatrices

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
+
+@[expose] public section
 
 /-! An orthogonality-preserving permutation of the literal singular
 point lines acts on every maximal totally isotropic subspace. Point
 incidence is recovered exactly; no semilinear realization is presumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
@@ -16,7 +21,7 @@ def PreservesOrthogonality (f : Equiv.Perm (SingularPoint sigma H)) : Prop :=
 theorem preservesOrthogonality_symm (f : Equiv.Perm (SingularPoint sigma H))
     (hf : PreservesOrthogonality sigma H f) : PreservesOrthogonality sigma H f.symm := by
   intro P Q
-  simpa only [f.apply_symm_apply] using (hf (f.symm P) (f.symm Q)).symm
+  simpa only [f.apply_symm_apply] using! (hf (f.symm P) (f.symm Q)).symm
 
 theorem image_isClique (f : Equiv.Perm (SingularPoint sigma H))
     (hf : PreservesOrthogonality sigma H f)
@@ -88,7 +93,7 @@ def maximalIsotropicEquiv (f : Equiv.Perm (SingularPoint sigma H))
   left_inv := maximalIsotropicMap_symm sigma H f hf
   right_inv := by
     intro S
-    simpa only [Equiv.symm_symm] using maximalIsotropicMap_symm sigma H f.symm
+    simpa only [Equiv.symm_symm] using! maximalIsotropicMap_symm sigma H f.symm
       (preservesOrthogonality_symm sigma H f hf) S
 
 theorem maximalIsotropicEquiv_incidence (f : Equiv.Perm (SingularPoint sigma H))

@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryPlaneWreathActualOddKernelStructure
 fixes a nonzero binary vector. The binary alternative is proved by the
 p-group fixed-point theorem, not a subgroup catalogue. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneCubicOrFixedVector
@@ -23,11 +26,11 @@ theorem dichotomy (L : Subgroup Linear) :
       rcases square_or_cube (toThree (g : Linear)) with h | h
       · apply Subtype.ext
         apply toThree_injective
-        simpa only [Subgroup.coe_pow,Subgroup.coe_one,map_pow,map_one] using h
+        simpa only [Subgroup.coe_pow,Subgroup.coe_one,map_pow,map_one] using! h
       · have hg : g^3=1 := by
           apply Subtype.ext
           apply toThree_injective
-          simpa only [Subgroup.coe_pow,Subgroup.coe_one,map_pow,map_one] using h
+          simpa only [Subgroup.coe_pow,Subgroup.coe_one,map_pow,map_one] using! h
         have hg1 : g=1 := by
           by_contra hn
           exact hc ⟨g,hg,hn⟩

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7RankTailNumericalCatalogue
-import SymmetricSubgroupAsymptotics.Non2PreE7Sns2NumericalRows
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7RankTailNumericalCatalogue
+public import SymmetricSubgroupAsymptotics.Non2PreE7Sns2NumericalRows
+
+@[expose] public section
 
 /-!
 # Local rows for the complete numerical rank-tail catalogue
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -205,7 +210,7 @@ theorem preE7NumericalRankTail_local_bound :
         preE7NumericalRankTailA, preE7NumericalRankTailV,
         preE7NumericalRankTailEta, preE7NumericalRankTailDelta,
         preE7NumericalRankTailCutoff, preE7NumericalRankTailAlpha,
-        preE7NumericalRankTailTheta] using h
+        preE7NumericalRankTailTheta] using! h
   | b6 a =>
       let C := PreE7EarlierLocalCertificate.ofB6
         (preE7B6MenuCertificate lit (preE7B6OwnedMenuIndex a))
@@ -225,7 +230,7 @@ theorem preE7NumericalRankTail_local_bound :
         preE7NumericalRankTailTheta, preE7B6MenuCoefficient,
         preE7B6MenuExceptional, preE7B6OwnedMenuIndex,
         growingQuotientHotKernel,
-        fusionWidthColdKernel] using h
+        fusionWidthColdKernel] using! h
   | y1 a =>
       let C := PreE7EarlierLocalCertificate.ofY1
         (preE7Y1MenuCertificate lit (preE7Y1OwnedMenuIndex a))
@@ -245,7 +250,7 @@ theorem preE7NumericalRankTail_local_bound :
         preE7NumericalRankTailTheta, preE7Y1MenuCoefficient,
         preE7Y1MenuExceptional, preE7Y1OwnedMenuIndex,
         growingQuotientHotKernel,
-        fusionWidthColdKernel] using h
+        fusionWidthColdKernel] using! h
   | sns2 a =>
       let C := PreE7EarlierLocalCertificate.ofSns2
         (preE7Sns2OwnedCertificate a)
@@ -265,7 +270,7 @@ theorem preE7NumericalRankTail_local_bound :
         preE7NumericalRankTailTheta, preE7Sns2OwnedCertificate,
         preE7Sns2MenuCoefficient, preE7Sns2MenuSlope,
         preE7Sns2MenuExceptional, growingQuotientHotKernel,
-        fusionWidthColdKernel] using h
+        fusionWidthColdKernel] using! h
   | terminal t =>
       have h := (Residual j.1.1 t).local_bound (n - j.1.1)
       simpa [Nat.sub_add_cancel hwn, preE7NumericalRankTailAction,
@@ -274,7 +279,7 @@ theorem preE7NumericalRankTail_local_bound :
         preE7NumericalRankTailA, preE7NumericalRankTailV,
         preE7NumericalRankTailEta, preE7NumericalRankTailDelta,
         preE7NumericalRankTailCutoff, preE7NumericalRankTailAlpha,
-        preE7NumericalRankTailTheta, fusionWidthColdKernel] using h
+        preE7NumericalRankTailTheta, fusionWidthColdKernel] using! h
 
 end Non2UnipotentPrefixFiniteMenu
 end SymmetricSubgroupAsymptotics

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.ChiefTernaryWeights
-import SymmetricSubgroupAsymptotics.NormalImageQuotient
-import Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.ChiefTernaryWeights
+public import SymmetricSubgroupAsymptotics.NormalImageQuotient
+public import Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! Symbolic actual chief chains for all nonabelian simple groups and
 for their original index-two extensions. Natural alternating and symmetric

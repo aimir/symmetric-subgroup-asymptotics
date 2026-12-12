@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CoprimeSplitCharacterLabel
+module
+
+public import SymmetricSubgroupAsymptotics.CoprimeSplitCharacterLabel
+
+@[expose] public section
 
 /-!
 # Orbit-injective characters on sign and Frobenius quotient targets
@@ -18,6 +22,7 @@ literal conjugation action.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical commutatorElement
 

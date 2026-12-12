@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotentShortRoots
 root to its opposite. Both subgroups are in the same original elementary
 matrix group. No abstract longest-Weyl or generation input is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticOppositeUnipotent
 open CFSGSymplecticSerreMatrices CFSGSymplecticUnipotent
@@ -92,7 +95,7 @@ theorem positive_mem_unipotent (n : ℕ) (i : Fin n) (t : K) :
           · simp [hk]
       simp [Matrix.add_apply, Matrix.smul_apply, hd]
   · have hE : (positive K n i).BlockTriangular (flagEquiv n) := by
-      simpa only [positive, dif_neg hi] using
+      simpa only [positive, dif_neg hi] using!
         (Matrix.blockTriangular_single (flag_pos_lt_neg n i i).le (1:K))
     refine ⟨?_, ?_⟩
     · intro x y hyx
@@ -113,6 +116,6 @@ theorem two_unipotents_generate (n : ℕ) :
   | true =>
     refine Or.inr ⟨elementaryRoot K n false i (-t), positive_mem_unipotent K n i (-t), ?_⟩
     simpa only [MulEquiv.toMonoidHom_eq_coe, MonoidHom.coe_coe, MulAut.conj_apply,
-      neg_neg] using opposition_conjugates_positive K n i (-t)
+      neg_neg] using! opposition_conjugates_positive K n i (-t)
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticOppositeUnipotent

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGAlternatingPairOperator
-import SymmetricSubgroupAsymptotics.CFSGSkewDisjointRangeRank
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingPairOperator
+public import SymmetricSubgroupAsymptotics.CFSGSkewDisjointRangeRank
+
+@[expose] public section
 
 /-! Characteristic-free operator facts for the intrinsic root-product
 test. Commutation and disjoint images kill the mixed product directly;
 no factor two is cancelled. The existing skew-range rank theorem is
 reused unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexOperatorProduct
 open CFSGAlternatingPairOperator

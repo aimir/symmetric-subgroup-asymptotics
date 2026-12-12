@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.CFSGMathieuTwentyFourOuterBudgetOfSwapCapaci
 capacity. No capacity premise is added to this model consumer or T1.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyFourOuterComplete
 open PrimitiveSocleRawStructure CFSG.Models.Presentations.M24
@@ -13,11 +16,11 @@ open CFSGMathieuTwentyFourSwapFibreOuterReduction
 variable [Finite Model] [IsSimpleGroup Model]
 
 theorem swapFibre_card_le_one : Nat.card SwapFibre ≤ 1 := by
-  simpa only [CFSGMathieuTwentyFourCompleteWhitelistCapacity.computedTotal] using
+  simpa only [CFSGMathieuTwentyFourCompleteWhitelistCapacity.computedTotal] using!
     CFSGMathieuTwentyFourCompleteWhitelistCapacity.swap_card_le_total
 
 theorem outer_card_le_two : Nat.card (Outer Model) ≤ 2 := by
-  simpa only [CFSGMathieuTwentyFourCompleteWhitelistCapacity.computedTotal, Nat.mul_one] using
+  simpa only [CFSGMathieuTwentyFourCompleteWhitelistCapacity.computedTotal, Nat.mul_one] using!
     CFSGMathieuTwentyFourCompleteWhitelistCapacity.outer_card_le_twice_total
 
 theorem swapFibre_card_le_six : Nat.card SwapFibre ≤ 6 :=

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoDerivedCenter
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoIndexPointUpper
-import SymmetricSubgroupAsymptotics.CFSGSquareScalarPermutationDegree
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoDerivedCenter
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoIndexPointUpper
+public import SymmetricSubgroupAsymptotics.CFSGSquareScalarPermutationDegree
+
+@[expose] public section
 
 /-! A literal central root line in the derived original fixed group
 has all square scalar conjugations there. Since q is three modulo four,
@@ -8,6 +12,7 @@ inversion fills the other scalar class for fixed-point counts. Thus
 every proper subgroup of the simple pinned original Ree model has
 index at least q, without assuming the full fixed group is perfect. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoPermutationDegree
@@ -49,9 +54,9 @@ theorem squareTorusDerived_action (m : ℕ) (hm : 1≤m) (t : (Field m)ˣ) (a : 
     (fixedTorusHom m (t^2))⁻¹=
     (centralHom m (Multiplicative.ofAdd (a*(t:Field m)^2))).val
   have h := congrArg (fun u:fixedPositiveGroup m=>u.val) (torusAction_centralHom m (t^2) a)
-  dsimp only at h
+  dsimp -failIfUnchanged only at h
   rw [fixedPositiveTorusAut_val] at h
-  simpa only [Units.val_pow_eq_pow_val] using h
+  simpa only [Units.val_pow_eq_pow_val] using! h
 
 def originalCentralHom (m : ℕ) (hm : 1≤m) : Multiplicative (Field m)→*CFSG.Models.ReeG2 m :=
   (originalReeEquivDerived m hm).symm.toMonoidHom.comp (centralDerivedHom m hm)
@@ -68,8 +73,9 @@ theorem originalSquareTorus_action (m : ℕ) (hm : 1≤m) (t : (Field m)ˣ) (a :
       (originalSquareTorus m hm t)⁻¹=
     originalCentralHom m hm (Multiplicative.ofAdd (a*(t:Field m)^2)) := by
   have h := congrArg (originalReeEquivDerived m hm).symm (squareTorusDerived_action m hm t a)
-  simpa only [map_mul,map_inv] using h
+  simpa only [map_mul,map_inv] using! h
 
+set_option synthInstance.maxHeartbeats 200000 in
 theorem field_card_le_proper_index (m : ℕ) (hm : 1≤m)
     [IsSimpleGroup (CFSG.Models.ReeG2 m)] (H : Subgroup (CFSG.Models.ReeG2 m)) (hH : H≠⊤) :
     3^(2*m+1)≤H.index := by

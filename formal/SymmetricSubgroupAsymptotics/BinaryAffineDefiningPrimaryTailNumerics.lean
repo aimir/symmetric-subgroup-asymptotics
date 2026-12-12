@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryChainCentralBinomialBudget
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryChainCentralBinomialBudget
+
+@[expose] public section
 
 /-! A uniform scalar tail for a binary defining-primary affine fibre.
 The coefficient is the genuine triangular defining-prime valuation,
@@ -7,6 +11,7 @@ explicitly: this file proves no top generator theorem and assumes no
 Tracey or McIver--Neumann input. The finite window
 `e < 20` or `e < 12*d` is deliberately left outside the conclusion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryAffineDefiningPrimaryTailNumerics
 

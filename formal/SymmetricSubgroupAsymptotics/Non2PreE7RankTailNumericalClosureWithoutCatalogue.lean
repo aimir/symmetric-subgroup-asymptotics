@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.Non2PreE7C3PartitionWithoutCatalogue
 /-! Actual-consumer adapter without the composition catalogue. The original
 physical families, rank caps, normal axes and numerical kernels are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical

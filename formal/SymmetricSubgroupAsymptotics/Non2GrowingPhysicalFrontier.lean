@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2OutsideFrontierAdapter
-import SymmetricSubgroupAsymptotics.GrowingQuotientPhysicalAssembly
+module
+
+public import SymmetricSubgroupAsymptotics.Non2OutsideFrontierAdapter
+public import SymmetricSubgroupAsymptotics.GrowingQuotientPhysicalAssembly
+
+@[expose] public section
 
 /-!
 # Literal growing non-2 physical frontier
@@ -12,6 +16,7 @@ the whole complement and all correlations with the selected orbit.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped Classical

@@ -14,6 +14,8 @@ two-sign source boundary used by the degree-three dispatcher.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 800000
 noncomputable section
 open scoped Classical
 
@@ -45,12 +47,13 @@ noncomputable def degreeThreeFourBlockTwoSignComparisonSource :
         degreeThreeFourBlockTwoSignSection_bundledWeight_le
           block P hr hs hcomponent hbinary htwo N J)
       (fun J => by
-        simpa only [zero_mul, add_zero] using
-          degreeThreeFourBlockTwoSignBottom_epimorphism_card_le
-            block P hr hs hcomponent hbinary htwo hfin J)
-      (twoSign_uniform_mainCoefficient_le (E block P)
+        have h := degreeThreeFourBlockTwoSignBottom_epimorphism_card_le
+            block P hr hs hcomponent hbinary htwo hfin J
+        simp only [zero_mul, add_zero] at h ⊢
+        convert h)
+      (by convert (twoSign_uniform_mainCoefficient_le (E block P)
         (degreeThreeFourBlock_twoSign_order_le
-          block P hr hs hcomponent hbinary htwo))
+          block P hr hs hcomponent hbinary htwo)))
       (by norm_num)
   · have hfin : Module.finrank (ZMod P.p)
         (TranslationSubmodule block P) = 4 :=
@@ -82,7 +85,7 @@ noncomputable def degreeThreeFourBlockTwoSignComparisonSource :
               (preE7NonPairAction w U)) : ℝ) ≤
               tailCoefficient *
                 (2 : ℝ) ^ ((Real.logb 2 3 / 3) * _) := by
-            simpa only [tailCoefficient] using htail
+            simpa only [tailCoefficient] using! htail
           _ ≤ (2 ^ 200 : ℝ) *
                 completeQuotientWeight
                   (R := DegreeThreeFourBlockTwoSignComparator.QStar) J +
@@ -91,11 +94,11 @@ noncomputable def degreeThreeFourBlockTwoSignComparisonSource :
             exact le_add_of_nonneg_left
               (mul_nonneg (by positivity)
                 (completeQuotientWeight_nonneg J)))
-      (twoSign_uniform_mainCoefficient_le (E block P)
+      (by convert (twoSign_uniform_mainCoefficient_le (E block P)
         (degreeThreeFourBlock_twoSign_order_le
-          block P hr hs hcomponent hbinary htwo))
+          block P hr hs hcomponent hbinary htwo)))
       (by
-        simpa only [tailCoefficient] using
+        simpa only [tailCoefficient] using!
           degreeThreeFourBlock_twoSign_fullTranslation_aut_le
             block P hr hs hcomponent hbinary htwo hfin)
 

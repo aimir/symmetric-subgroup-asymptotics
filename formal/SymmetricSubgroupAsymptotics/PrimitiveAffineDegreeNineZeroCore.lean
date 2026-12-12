@@ -19,6 +19,7 @@ the translation image after the zero-kernel branch has been selected.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -59,7 +60,7 @@ theorem degreeNineTranslationImage_isPGroup
     IsPGroup 3 (degreeNineTranslationImage block P N) := by
   intro x
   refine ⟨1, ?_⟩
-  simpa using degreeNineTranslationImage_pow_three block P hr N x
+  simpa using! degreeNineTranslationImage_pow_three block P hr N x
 
 /-- Prime-power subgroups of coprime characteristics intersect trivially. -/
 private theorem primePowerSubgroups_inf_eq_bot_of_coprime
@@ -102,10 +103,10 @@ private theorem normalGen_map_mulEquiv_eq
       ext x
       constructor
       · rintro ⟨y, ⟨z, hz, rfl⟩, rfl⟩
-        simpa using hz
+        simpa using! hz
       · intro hx
         exact ⟨e x, ⟨x, hx, rfl⟩, e.symm_apply_apply x⟩
-    simpa only [hreturn] using hback
+    simpa only [hreturn] using! hback
 
 /-- One nonternary prime-primary piece of the degree-nine socle. -/
 abbrev degreeNineNonTernaryPrimeSoclePart
@@ -256,7 +257,7 @@ theorem degreeNineTranslationPreimage_map_eq
     obtain ⟨e, heE, he⟩ := hyF
     refine ⟨e, ⟨?_, heE⟩, he⟩
     change QuotientGroup.mk' N.1 e ∈ H
-    simpa only [he] using hy
+    simpa only [he] using! hy
 
 /-- Tracey's published half-dimension theorem gives `s` module generators
 for every invariant subspace of the actual correlated translation module:
@@ -275,7 +276,7 @@ theorem degreeNineTranslationAmbient_uniform
   let C := localTranslationChart block P
   have hindex : 2 ≤ (S.topPointStabilizer i₀).index := by
     rw [S.topPointStabilizer_index i₀]
-    simpa only [Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have hlocal := hTraceyHalf C.p S.A (S.topPointStabilizer i₀)
     hindex C.V
     (ActualWreathAffineCapacity.localRepresentation S
@@ -287,12 +288,12 @@ theorem degreeNineTranslationAmbient_uniform
       (localMap block P) C i₀)
   have hdim : Module.finrank (ZMod C.p) C.V = 2 := by
     simpa only [C, localTranslationChart, chart,
-      PrimitiveAffineProfile.ElementaryChart.d] using
+      PrimitiveAffineProfile.ElementaryChart.d] using!
       (degreeNine_translationParameters block P hr).2
   have hbudget : 2 * Nat.card block.Points / 2 =
       Nat.card block.Points := by omega
   simpa only [S, C, hdim, S.topPointStabilizer_index i₀,
-    Fintype.card_eq_nat_card, hbudget] using hambient
+    Fintype.card_eq_nat_card, hbudget] using! hambient
 
 /-- Every translation-carried ambient socle part has the sharp `s`-slot
 normal-generator bound.  The proof applies Tracey to its exact pullback in
@@ -326,7 +327,7 @@ theorem degreeNineTranslationCarried_normalGen_le
       initialState, localTranslationChart, elementaryChart,
       ActualWreathAffineCapacity.E,
       PermutationalWreathProduct.Compression.kernelElementaryChart,
-      M, M₀] using hM
+      M, M₀] using! hM
   rw [← degreeNineTranslationPreimage_map_eq block P N H hH]
   exact (MarkedC4.normalGen_map_le (QuotientGroup.mk' N.1)
     (QuotientGroup.mk'_surjective N.1) L).trans hLgen

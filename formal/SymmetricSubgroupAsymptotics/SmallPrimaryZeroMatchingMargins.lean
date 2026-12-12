@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.BinaryAffineSevenComplementMargins
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryAffineSevenComplementMargins
+
+@[expose] public section
 
 /-! One dimension-uniform zero-matching margin on small primary powers
 at least eleven. This is a polynomial induction and a monotone primary
 denominator comparison, not a list of affine dimensions or top degrees. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SmallPrimaryZeroMatchingMargins
 

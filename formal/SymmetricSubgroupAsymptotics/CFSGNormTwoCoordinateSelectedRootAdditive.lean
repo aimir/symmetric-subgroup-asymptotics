@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSelectedRootElement
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSelectedRootElement
+
+@[expose] public section
 
 /-! Exact additive parameter law for the selected literal root words.
 This is valid over every coefficient ring, and includes the equal-root

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiPairRestriction
-import SymmetricSubgroupAsymptotics.CFSGSuzukiTorusNormalizerCard
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiPairRestriction
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiTorusNormalizerCard
+
+@[expose] public section
 
 /-! The faithful restriction of the actual opposite-pair stabilizer lies
 in the actual intrinsic torus normalizer. Torus parameters are transported
 through their proved original/normalized charts, not through group orders. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

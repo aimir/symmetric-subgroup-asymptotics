@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianLineIsometry
-import SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSumEquiv
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianLineIsometry
+public import SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSumEquiv
+
+@[expose] public section
 
 /-! Extend a concrete pairing-preserving map on a nondegenerate
 codimension-one subspace. Its image complement is derived from the
 literal pairing; the remaining line is matched using norm surjectivity.
 Every ambient equivalence in the conclusion is explicitly constructed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

@@ -11,6 +11,7 @@ The generic structural theorem retains both actual kernels and images.
 Historical profiles remain unchanged for alternate capacity-three exports. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

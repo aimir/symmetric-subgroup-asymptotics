@@ -8,6 +8,9 @@ Only the columns at or below the original leading index matter. Thus an
 arbitrary lower-layer affine error is allowed when the desired leading
 term remains in the upper layer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.LeadingOperatorColumns

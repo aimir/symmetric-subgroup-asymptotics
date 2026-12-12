@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiBorelIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiBorelIntersection
+
+@[expose] public section
 
 /-! Original-group automorphisms can be inner-adjusted to preserve
 the actual U, opposite U and diagonal torus simultaneously. These are
 subgroup-map equalities, suitable for restriction to the literal U. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Pointwise

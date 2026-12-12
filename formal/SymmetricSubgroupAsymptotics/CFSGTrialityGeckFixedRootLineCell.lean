@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootLineBruhatCover
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckCentralTwistedCellFactors
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootLineBruhatCover
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckCentralTwistedCellFactors
+
+@[expose] public section
 
 /-! The tracked U/diagonal/inversion coordinates of a genuinely fixed
 matrix are themselves fixed. The proof uses the two already proved
 injective actual product charts and retains the root-line property. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -39,16 +44,16 @@ theorem exists_fixed_rootLine_cell (K : Type) [Field K] [Finite K]
       (diagonalNormalizer_le_envelope K hdD)
   have hW : unitTwist K sigma (wordUnit A hs hp Base Index K (expandRelative r)) =
       wordUnit A hs hp Base Index K (expandRelative r) := by
-    simpa only [word_eq_canonicalWord] using relative_word_fixed K sigma r
+    simpa only [word_eq_canonicalWord] using! relative_word_fixed K sigma r
   have hf : unitTwist K sigma ((u*d)*wordUnit A hs hp Base Index K (expandRelative r)*
       inversionEmbedding K (expandRelative r) v) =
       (1 : MatrixGroup K).val * ((u*d)*wordUnit A hs hp Base Index K (expandRelative r)*
         inversionEmbedding K (expandRelative r) v) := by
-    simpa only [←he,Subgroup.coe_one,one_mul] using hfixed
+    simpa only [←he,Subgroup.coe_one,one_mul] using! hfixed
   have hh := central_twisted_cell_coordinates K sigma (expandRelative r) hW 1
     (Subgroup.one_mem _) ⟨u*d,hb⟩ v hf
   have hbf : unitTwist K sigma (u*d) = u*d := by
-    simpa only [Subgroup.coe_one,one_mul] using hh.1
+    simpa only [Subgroup.coe_one,one_mul] using! hh.1
   have htu : unitTwist K sigma u ∈ Positive K := by
     have hm : unitTwist K sigma u ∈ (Positive K).map (unitTwist K sigma).toMonoidHom :=
       ⟨u,hu,rfl⟩

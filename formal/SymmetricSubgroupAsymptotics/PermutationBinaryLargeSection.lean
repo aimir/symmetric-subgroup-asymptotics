@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PermutationBinaryOrbitSection
-import SymmetricSubgroupAsymptotics.NormalSubgroupOrbitIndex
-import SymmetricSubgroupAsymptotics.BinaryZeroCutWideParameters
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationBinaryOrbitSection
+public import SymmetricSubgroupAsymptotics.NormalSubgroupOrbitIndex
+public import SymmetricSubgroupAsymptotics.BinaryZeroCutWideParameters
+
+@[expose] public section
 
 /-! A section larger than half the original transitive binary permutation
 degree has faithful action. The proof uses the actual normal action kernel
@@ -73,7 +77,7 @@ theorem permutationSection_twice_finrank_le_of_normal_trivial
   have hb' : Module.finrank k A≤
       Nat.card (MulAction.orbitRel.Quotient K X)*a.choose (a/2) := by
     simpa only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,
-      Fintype.card_eq_nat_card] using hb
+      Fintype.card_eq_nat_card,Nat.cast_id] using hb
   have hc := normal_orbit_card_mul_classes K x
   rw [ha] at hc
   calc

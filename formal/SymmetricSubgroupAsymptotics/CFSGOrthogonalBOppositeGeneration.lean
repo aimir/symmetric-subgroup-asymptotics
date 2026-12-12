@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.CFSGOrthogonalBOppositeRootLines
 original natural B elementary group. No abstract opposite-Borel or
 orthogonal-group generation premise is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBCoordinateFlip
 open CFSGOrthogonalBSerreMatrices CFSGOrthogonalBUnipotent
@@ -25,6 +28,6 @@ theorem two_unipotents_generate (r : ℕ) :
     have he : rootScale K r i*(rootScale K r i*a)=a := by
       rw [← mul_assoc, rootScale_square, one_mul]
     simpa only [MulEquiv.toMonoidHom_eq_coe, MonoidHom.coe_coe, MulAut.conj_apply, he]
-      using opposition_conjugates_positive K r i (rootScale K r i*a)
+      using! opposition_conjugates_positive K r i (rootScale K r i*a)
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalBCoordinateFlip

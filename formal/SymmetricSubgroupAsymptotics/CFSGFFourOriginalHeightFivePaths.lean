@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreFiniteRootActionTable
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalHeightFourLowering
-import SymmetricSubgroupAsymptotics.CFSGSerreDividedPowers
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreFiniteRootActionTable
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalHeightFourLowering
+public import SymmetricSubgroupAsymptotics.CFSGSerreDividedPowers
+
+@[expose] public section
 
 /-! The three genuine parent paths into height five, including the
 coefficient two supplied by the original divided-power multiplication

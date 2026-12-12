@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
 The marker is abelian and global. Injectivity on each relevant normal
 subgroup is DERIVED from its trivial marker and physical coordinates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualMarkZeroNormalRank
@@ -18,7 +19,7 @@ theorem normalGen_map_eq {G L : Type} [Group G] [Finite G] [Group L] [Finite L]
     (fun x hx he => Subgroup.mem_bot.mpr (hker x hx he)) S hs hcl
   have hc : Subgroup.normalClosure (T : Set G)=U := by
     apply le_antisymm (Subgroup.normalClosure_le_normal ht)
-    simpa only [sup_bot_eq] using hgen
+    simpa only [sup_bot_eq] using! hgen
   exact (normalGen_le ht hc).trans (hT.trans_eq hS)
 
 variable {B M : Type} [Group B] [Finite B] [CommGroup M] [Finite M]

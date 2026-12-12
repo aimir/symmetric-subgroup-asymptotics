@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.GrowingQuotientAdditiveExceptional
-import SymmetricSubgroupAsymptotics.Non2PreE7NoPairNoC3AdditiveTailInterface
+module
+
+public import SymmetricSubgroupAsymptotics.GrowingQuotientAdditiveExceptional
+public import SymmetricSubgroupAsymptotics.Non2PreE7NoPairNoC3AdditiveTailInterface
+
+@[expose] public section
 
 /-!
 # Exceptional source-summed interface for the final pre-E7 residual
@@ -12,6 +16,7 @@ every local term.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical

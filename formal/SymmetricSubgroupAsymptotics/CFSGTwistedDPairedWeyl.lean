@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDDerivedNegativePairedRoots
-import SymmetricSubgroupAsymptotics.CFSGCommutingPairedWord
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDOrthogonalRootCommutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDDerivedNegativePairedRoots
+public import SymmetricSubgroupAsymptotics.CFSGCommutingPairedWord
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDOrthogonalRootCommutation
+
+@[expose] public section
 
 /-! The actual relative terminal Weyl word belongs to the same original
 Derived preimage and separates into the two original orthogonal node
 Weyl words. No fixed-group presentation is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDPairedWeyl
@@ -48,6 +53,6 @@ theorem pairedWeyl_eq_nodes (s : ℕ) (q : CFSG.PrimePower) :
     (rootElement K (s + 4) false (pen (s + 2)) (-1) *
       rootElement K (s + 4) false (last (s + 2)) ((-1 : K) ^ q.order)) = _
   rw [hm, one_pow]
-  simpa [a, b, e, t, simpleWeyl] using hword
+  simpa [a, b, e, t, simpleWeyl] using! hword
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedDPairedWeyl

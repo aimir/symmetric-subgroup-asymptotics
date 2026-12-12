@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.ActualWreathSixOrderJointLogCost
-import SymmetricSubgroupAsymptotics.ActualWreathSixOrderDivisorCost
-import SymmetricSubgroupAsymptotics.OrderSixJointCoarseCeilingNumerics
-import SymmetricSubgroupAsymptotics.SmallMatchingDominantPrimaryDegrees
-import SymmetricSubgroupAsymptotics.OrderSixTinyCoarseCeilingCertificates
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathSixOrderJointLogCost
+public import SymmetricSubgroupAsymptotics.ActualWreathSixOrderDivisorCost
+public import SymmetricSubgroupAsymptotics.OrderSixJointCoarseCeilingNumerics
+public import SymmetricSubgroupAsymptotics.SmallMatchingDominantPrimaryDegrees
+public import SymmetricSubgroupAsymptotics.OrderSixTinyCoarseCeilingCertificates
+
+@[expose] public section
 
 /-! An independent coarse ordinary-generator recurrence for actual
 correlated wreath states whose local order divides6. Every prime regime
 and all top degrees are paid. Only the genuine top coarse ceiling is
 assumed; no global Tracey/MN bound or fitted numerical field occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ActualWreathSixOrderCoarseOrdinaryStep
 open ActualWreathOrdinaryChiefRecurrence OrderSixTinyCoarseCeilingCertificates
@@ -33,7 +38,7 @@ private theorem tiny_cost {S : ActualWreathCompressionState Q I} {i : I} {c : �
       show (4 : ℕ) ≠ 3 by decide,show (6 : ℕ) ≠ 2 by decide,
       show (6 : ℕ) ≠ 3 by decide,show (6 : ℕ) ≠ 4 by decide,
       show (12 : ℕ) ≠ 2 by decide,show (12 : ℕ) ≠ 3 by decide,
-      show (12 : ℕ) ≠ 4 by decide,show (12 : ℕ) ≠ 6 by decide] using hcn
+      show (12 : ℕ) ≠ 4 by decide,show (12 : ℕ) ≠ 6 by decide] using! hcn
   · have hd : 3^1 ∣ Fintype.card I := by rw [hdeg]; decide
     have hh := ActualWreathSixOrderDivisorCost.cost_le_divisor_rates hc hI horder
       3 1 (by decide) hd
@@ -48,7 +53,7 @@ private theorem tiny_cost {S : ActualWreathCompressionState Q I} {i : I} {c : �
       show (4 : ℕ) ≠ 3 by decide,show (6 : ℕ) ≠ 2 by decide,
       show (6 : ℕ) ≠ 3 by decide,show (6 : ℕ) ≠ 4 by decide,
       show (12 : ℕ) ≠ 2 by decide,show (12 : ℕ) ≠ 3 by decide,
-      show (12 : ℕ) ≠ 4 by decide,show (12 : ℕ) ≠ 6 by decide] using hcn
+      show (12 : ℕ) ≠ 4 by decide,show (12 : ℕ) ≠ 6 by decide] using! hcn
   · have hd : 2^2 ∣ Fintype.card I := by rw [hdeg]; decide
     have hh := ActualWreathSixOrderDivisorCost.cost_le_divisor_rates hc hI horder
       2 2 (by decide) hd
@@ -61,7 +66,7 @@ private theorem tiny_cost {S : ActualWreathCompressionState Q I} {i : I} {c : �
       show (4 : ℕ) ≠ 3 by decide,show (6 : ℕ) ≠ 2 by decide,
       show (6 : ℕ) ≠ 3 by decide,show (6 : ℕ) ≠ 4 by decide,
       show (12 : ℕ) ≠ 2 by decide,show (12 : ℕ) ≠ 3 by decide,
-      show (12 : ℕ) ≠ 4 by decide,show (12 : ℕ) ≠ 6 by decide] using hcn
+      show (12 : ℕ) ≠ 4 by decide,show (12 : ℕ) ≠ 6 by decide] using! hcn
   · have hd : 3^1 ∣ Fintype.card I := by rw [hdeg]; decide
     have hh := ActualWreathSixOrderDivisorCost.cost_le_divisor_rates hc hI horder
       3 1 (by decide) hd
@@ -74,7 +79,7 @@ private theorem tiny_cost {S : ActualWreathCompressionState Q I} {i : I} {c : �
       show (4 : ℕ) ≠ 3 by decide,show (6 : ℕ) ≠ 2 by decide,
       show (6 : ℕ) ≠ 3 by decide,show (6 : ℕ) ≠ 4 by decide,
       show (12 : ℕ) ≠ 2 by decide,show (12 : ℕ) ≠ 3 by decide,
-      show (12 : ℕ) ≠ 4 by decide,show (12 : ℕ) ≠ 6 by decide] using hcn
+      show (12 : ℕ) ≠ 4 by decide,show (12 : ℕ) ≠ 6 by decide] using! hcn
   · have hd : 2^2 ∣ Fintype.card I := by rw [hdeg]; decide
     have hh := ActualWreathSixOrderDivisorCost.cost_le_divisor_rates hc hI horder
       2 2 (by decide) hd
@@ -87,7 +92,7 @@ private theorem tiny_cost {S : ActualWreathCompressionState Q I} {i : I} {c : �
       show (4 : ℕ) ≠ 3 by decide,show (6 : ℕ) ≠ 2 by decide,
       show (6 : ℕ) ≠ 3 by decide,show (6 : ℕ) ≠ 4 by decide,
       show (12 : ℕ) ≠ 2 by decide,show (12 : ℕ) ≠ 3 by decide,
-      show (12 : ℕ) ≠ 4 by decide,show (12 : ℕ) ≠ 6 by decide] using hcn
+      show (12 : ℕ) ≠ 4 by decide,show (12 : ℕ) ≠ 6 by decide] using! hcn
 
 private theorem rank_ceiling_of_real (S : ActualWreathCompressionState Q I)
     (hI : 2 ≤ Fintype.card I)
@@ -131,7 +136,7 @@ theorem genRank_le_ceiling (S : ActualWreathCompressionState Q I) (i : I)
   have hs : Real.logb 2 (3 : ℝ) ≤ 8/5 := by
     have hh := IntegerLogSquareRootCeilingCertificate.log_upper 3 5 8
       (by decide) (by decide) (by decide)
-    simpa only [Nat.cast_ofNat] using hh
+    simpa only [Nat.cast_ofNat] using! hh
   by_cases hM8 : 8 ≤ M
   · apply rank_ceiling_of_real S hI
     apply OrderSixJointCoarseCeilingNumerics.large_primary_aggregate t (by omega)
@@ -141,7 +146,7 @@ theorem genRank_le_ceiling (S : ActualWreathCompressionState Q I) (i : I)
   · have hM7 : M ≤ 7 := by omega
     by_cases hq23 : q = 2 ∨ q = 3
     · have hsmall : q^t.factorization q < 8 := by
-        simpa only [M,a] using (show M < 8 by omega)
+        simpa only [M,a] using! (show M < 8 by omega)
       have htiny := SmallMatchingDominantPrimaryDegrees.degree_eq t q hI hq hmax hsmall hq23
       have hbody := tiny_cost hc hI horder htiny
       have htopCut : MarkedC4.genRank Q ≤ topCut t :=
@@ -159,12 +164,12 @@ theorem genRank_le_ceiling (S : ActualWreathCompressionState Q I) (i : I)
         dsimp only [a]
         omega
       have hqM : q ≤ M := by
-        simpa only [pow_one] using Nat.pow_le_pow_right hqprime.pos ha
+        simpa only [pow_one] using! Nat.pow_le_pow_right hqprime.pos ha
       have hM5 : 5 ≤ M := hq5.trans hqM
       have hlocal := ActualWreathSixOrderDivisorCost.cost_le_two_primeTo hc hI horder
         q a hqprime hdiv hq2 hq3
       have hlocal' : (c : ℝ) ≤ 2*(t : ℝ)/(M : ℝ) := by
-        simpa only [t,M,Nat.cast_pow] using hlocal
+        simpa only [t,M,Nat.cast_pow] using! hlocal
       have hcost : (c : ℝ) ≤ (2/5)*(t : ℝ) := by
         apply hlocal'.trans
         apply (div_le_iff₀ hMpos).mpr
@@ -175,11 +180,11 @@ theorem genRank_le_ceiling (S : ActualWreathCompressionState Q I) (i : I)
         (by decide) (fun p hp => (hmax p hp).trans hM7)
       have ht420 : t ≤ 420 := by
         have hh := Nat.le_of_dvd (Nat.lcmUpto_pos 7) hd
-        simpa only [show Nat.lcmUpto 7 = 420 by decide] using hh
+        simpa only [show Nat.lcmUpto 7 = 420 by decide] using! hh
       have hL9 : Real.logb 2 (t : ℝ) ≤ 9 := by
         have hh := IntegerLogSquareRootCeilingCertificate.log_upper t 1 9 (by omega)
-          (by decide) (by simpa only [pow_one] using (show t ≤ 2^9 by omega))
-        simpa only [Nat.cast_ofNat,Nat.cast_one,div_one] using hh
+          (by decide) (by simpa only [pow_one] using! (show t ≤ 2^9 by omega))
+        simpa only [Nat.cast_ofNat,Nat.cast_one,div_one] using! hh
       apply rank_ceiling_of_real S hI
       exact OrderSixJointCoarseCeilingNumerics.small_nonmatching_aggregate t (by omega)
         (Real.logb 2 (3 : ℝ)) (MarkedC4.genRank S.A : ℝ) hs0 hs hL9

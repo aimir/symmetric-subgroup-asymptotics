@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6RootSeeds
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeWordTwist
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRootCoordinateLifts
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6RootSeeds
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeWordTwist
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRootCoordinateLifts
+
+@[expose] public section
 
 /-! Every singleton root line, and every paired diagram-orbit product,
 has a literal folded F4 matrix witness. All parameters are in K and the

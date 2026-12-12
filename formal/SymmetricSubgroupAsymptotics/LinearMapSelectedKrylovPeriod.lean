@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.LinearMapSelectedAnnihilatorPeriod
-import Mathlib.Algebra.Polynomial.BigOperators
+module
+
+public import SymmetricSubgroupAsymptotics.LinearMapSelectedAnnihilatorPeriod
+public import Mathlib.Algebra.Polynomial.BigOperators
+
+@[expose] public section
 
 /-! A finite consecutive vector certificate supplies an annihilator and
 hence a period for the SAME endomorphism. No independence, dimension or
 minimal-polynomial assertion is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.LinearMapSelectedKrylovPeriod
 open Polynomial

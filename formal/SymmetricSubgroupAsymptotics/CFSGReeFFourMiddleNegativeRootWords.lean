@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeWeylPositiveWords
-import SymmetricSubgroupAsymptotics.CFSGNonpositiveCoordinateCone
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeWeylPositiveWords
+public import SymmetricSubgroupAsymptotics.CFSGNonpositiveCoordinateCone
+
+@[expose] public section
 
 /-! The literal middle relative Weyl word sends the selected middle
 positive root factors into the ambient negative subgroup. Only its three
 middle simple columns are evaluated; the higher roots follow by the
 integer nonpositive-coordinate cone, before field reduction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix

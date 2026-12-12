@@ -1,10 +1,14 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorOrdinaryRecurrence
-import SymmetricSubgroupAsymptotics.PrimitiveSocleLeastIndexDegreeComparison
-import SymmetricSubgroupAsymptotics.CFSGSufficientSimpleIndexBounds
-import SymmetricSubgroupAsymptotics.ActualWreathUniformLocalOrderCost
-import SymmetricSubgroupAsymptotics.CFSGCoarsePrimitiveNumerics
-import SymmetricSubgroupAsymptotics.LinearLogOrdinaryGeneratorTail
-import SymmetricSubgroupAsymptotics.External.CFSG.Parameters
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorOrdinaryRecurrence
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleLeastIndexDegreeComparison
+public import SymmetricSubgroupAsymptotics.CFSGSufficientSimpleIndexBounds
+public import SymmetricSubgroupAsymptotics.ActualWreathUniformLocalOrderCost
+public import SymmetricSubgroupAsymptotics.CFSGCoarsePrimitiveNumerics
+public import SymmetricSubgroupAsymptotics.LinearLogOrdinaryGeneratorTail
+public import SymmetricSubgroupAsymptotics.External.CFSG.Parameters
+
+@[expose] public section
 
 /-! A one-factor ordinary tail from literal root generators and a genuine
 root-star proper-index bound on the SAME simple factor. There is no
@@ -13,6 +17,7 @@ two-generation assumption. Actual model consumers must supply their
 displayed finite root generator set and proved proper-index theorem;
 neither hypothesis is a desired aggregate bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorRootStarOrdinaryTail
 open PrimitiveSocleRawStructure
@@ -32,7 +37,7 @@ theorem genRank_le_linear_log (hk : D.factorCount = 1)
   have hell0 : 0 < ell := by
     have hh := H.one_lt_index_of_ne_top hH
     omega
-  have hstarEll : q.order^(r-1) ≤ ell := by simpa only [hindex] using hstar H hH
+  have hstarEll : q.order^(r-1) ≤ ell := by simpa only [hindex] using! hstar H hH
   have hellDegree := PrimitiveSocleLeastIndexDegreeComparison.least_index_le_degree D ell hell
   have hfield : 2^q.exponent ≤ q.order :=
     Nat.pow_le_pow_left q.prime_isPrime.two_le q.exponent
@@ -48,7 +53,7 @@ theorem genRank_le_linear_log (hk : D.factorCount = 1)
       (by positivity : (0 : ℝ) < (2 : ℝ)^(q.exponent*(r-1)))
       (show (2 : ℝ)^(q.exponent*(r-1)) ≤ (Nat.card X : ℝ) by exact_mod_cast hpow)
     simpa only [Real.logb_pow,Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),
-      mul_one] using hh
+      mul_one] using! hh
   have hcount : (2*r)*q.exponent ≤ 4*(q.exponent*(r-1)) := by
     have hh : r ≤ 2*(r-1) := by omega
     nlinarith only [Nat.mul_le_mul_right q.exponent hh]
@@ -72,7 +77,7 @@ theorem genRank_le_linear_log (hk : D.factorCount = 1)
       rw [show (8 : ℝ) = (2 : ℝ)^3 by norm_num,Real.logb_pow,
         Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)]
       norm_num
-    simpa only [h8] using hh
+    simpa only [h8] using! hh
   have hOmega := (ActualWreathUniformLocalOrderCost.cardFactors_le_logb
     (Nat.card (Outer D.Simple)) (Nat.card_pos (α := Outer D.Simple)).ne').trans houtLog
   have hrec : (MarkedC4.genRank G : ℝ) ≤ (MarkedC4.genRank D.Simple : ℝ)+

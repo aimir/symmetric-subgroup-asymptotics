@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootNormalizerEnvelope
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartanKernel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootNormalizerEnvelope
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartanKernel
+
+@[expose] public section
 
 /-! The actual simultaneous positive/opposite normalizer fixes every
 Cartan column. Retaining the torus/identity-word factors in Bruhat
 reduction proves this without identifying that normalizer with a torus.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -34,7 +39,7 @@ def cartanFixer (K:Type) [Field K] : Subgroup (Matrix J₀ J₀ K)ˣ where
   inv_mem':=by
     intro g hg j
     have he:=congrArg (fun v:J₀→K=>(↑(g⁻¹):Matrix J₀ J₀ K)*ᵥv) (hg j)
-    dsimp only at he
+    dsimp (config := { failIfUnchanged := false }) only at he
     rw [Matrix.mulVec_mulVec,←Units.val_mul,inv_mul_cancel,Units.val_one,Matrix.one_mulVec] at he
     exact he.symm
 
@@ -81,7 +86,7 @@ theorem diagonalNormalizer_le_cartanFixer (K:Type) [Field K]
     rw [heq,mul_inv_cancel_right] at hh
     exact hh
   have hup1:=positive_mem_negative_normalizer_eq_one A hd hs hp ho K ε hε hA hidentity hr up hup hupV
-  have hgdp:g=dp := by simpa only [hup1,one_mul] using heq
+  have hgdp:g=dp := by simpa only [hup1,one_mul] using! heq
   have hnC:n∈cartanFixer A hd hs hp ho K:=
     word_fixes_cartan_of_lattice_identity A hd hs hp ho K ε hε hA w hw
   rw [hgdp]

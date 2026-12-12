@@ -22,13 +22,14 @@ trivial-sign branch, are proved in Lean in the imported modules.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
 namespace SymmetricSubgroupAsymptotics
 namespace Non2UnipotentPrefixFiniteMenu
 
-private abbrev C2 := Multiplicative (ZMod 2)
+private abbrev C2Local := Multiplicative (ZMod 2)
 
 /-- The four literal group models in the nontrivial-sign three-by-two slice
 of the published transitive degree-six catalogue. -/
@@ -36,7 +37,7 @@ inductive PublishedDegreeSixThreeByTwoAffineModel
     (U : PreE7NonPairActionClass 6) : Type
   | s3c2
       (equiv : preE7NonPairAction 6 U ≃*
-        Equiv.Perm (Fin 3) × C2)
+        Equiv.Perm (Fin 3) × C2Local)
   | s3Product
       (data : PreE7DegreeSixS3ProductSource U)
   | threeSquaredC4

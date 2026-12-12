@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalHighCoefficientBlock
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalHighCoefficientBlock
+
+@[expose] public section
 
 /-! The remaining selected high-root integer mixed certificates.
 Each reduction checks one root and four-by-four node choices, evaluated

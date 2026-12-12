@@ -7,6 +7,9 @@ and their checked faithful24-point images. Every valid code has one of22
 first and21 second addresses. Literal whitelist lengths may vary freely;
 no uniform per-prefix bound or aggregate capacity is assumed here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -69,7 +72,7 @@ theorem card_le_sum_of_injective [IsSimpleGroup Model]
     exact congrArg (fun p : (i : I) × accepted i => p.2.val) he
   have hc := Nat.card_le_card_of_injective encode hinj
   simpa only [Nat.card_sigma,Nat.card_eq_fintype_card,
-    Fintype.card_sigma,Fintype.card_coe] using hc
+    Fintype.card_sigma,Fintype.card_coe] using! hc
 
 theorem swapFibre_card_le_sum [IsSimpleGroup Model]
     {I : Type} [Fintype I] (accepted : I → Finset (Equiv.Perm (Fin 24)))
@@ -97,7 +100,7 @@ theorem prefixSwapFibre_card_le_length [IsSimpleGroup Model]
     exact congrArg (fun q : acceptedElements i j whitelist => q.val) he
   have hc := Nat.card_le_card_of_injective embed hinj
   have hs : Nat.card (prefixSwapFibre i j) ≤ (acceptedElements i j whitelist).card := by
-    simpa only [Nat.card_eq_fintype_card,Fintype.card_coe] using hc
+    simpa only [Nat.card_eq_fintype_card,Fintype.card_coe] using! hc
   exact hs.trans (acceptedElements_card_le_length i j whitelist)
 
 /-- A genuine subfibre specified by the first address of the original chart.
@@ -143,7 +146,7 @@ theorem swapFibre_card_le_whitelist_sum [IsSimpleGroup Model]
         swapFibre_card_le_sum (fun p : Prefix => acceptedElements p.1 p.2 (whitelist p.1 p.2)) hcover
       _ ≤ ∑ p : Prefix, (whitelist p.1 p.2).length :=
         Finset.sum_le_sum (fun p _ => acceptedElements_card_le_length p.1 p.2 (whitelist p.1 p.2))
-  simpa only [Prefix,Fintype.sum_prod_type] using hsum
+  simpa only [Prefix,Fintype.sum_prod_type] using! hsum
 
 theorem outer_card_le_twice_whitelist_sum [Finite Model] [IsSimpleGroup Model]
     (failure : First → Second → Selector) (whitelist : First → Second → List RawTail)

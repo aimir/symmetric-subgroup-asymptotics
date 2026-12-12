@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.BinaryPlaneWreathActualOddKernel
-import Mathlib.GroupTheory.PGroup
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPlaneWreathActualOddKernel
+public import Mathlib.GroupTheory.PGroup
+
+@[expose] public section
 
 /-! Nonbinary actual images have a nonzero odd kernel; a transitive actual
 block image makes all of its local projections nonzero. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -74,6 +79,6 @@ theorem all_local_nontrivial (C : Subgroup (W (R := R) (I := I)))
     ((h : W (R := R) (I := I)).left j)⁻¹ * x *
       (h : W (R := R) (I := I)).left j) hc
   apply hi
-  simpa [mul_assoc] using hc'.symm
+  simpa [mul_assoc] using! hc'.symm
 
 end SymmetricSubgroupAsymptotics.BinaryPlaneWreathActualOddKernel

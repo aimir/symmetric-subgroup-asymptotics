@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.BinaryPermutationOrder
 actions. Commuting pairs across two original halves supply the transitive
 step; the original restriction image and kernel supply the other step. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPermutationClassFourthBound
 open PermutationCharacterRankSplit BinaryHalfPointBlocks
@@ -36,7 +37,7 @@ private theorem transitive_step
     (MulAction.stabilizer G x₀) ⊤ le_top
   have hdegree : Nat.card X = 2 ^ s.length := by
     simpa only [Subgroup.relIndex_top_right,
-      MulAction.index_stabilizer_of_transitive G x₀] using s.relIndex
+      MulAction.index_stabilizer_of_transitive G x₀] using! s.relIndex
   have hk : 3 < s.length := by
     by_contra h
     have hp := Nat.pow_le_pow_right (by decide : 0 < 2)
@@ -53,7 +54,7 @@ private theorem transitive_step
     rw [pow_succ]
     omega
   have hdegree' : Nat.card X = 2 ^ (r + 1) := by
-    simpa only [show r + 1 = s.length by dsimp [r]; omega] using hdegree
+    simpa only [show r + 1 = s.length by dsimp [r]; omega] using! hdegree
   obtain ⟨D⟩ := primePowerPointBlock_nonempty x₀ 2 r hG (by
     rw [hdegree']
     exact Nat.pow_lt_pow_right (by decide : 1 < 2) (by omega))
@@ -76,10 +77,10 @@ private theorem transitive_step
     rw [hdegree']
     exact Nat.pow_lt_pow_right (by decide : 1 < 2) (by omega)
   have hN : Nat.card (ConjClasses N) ^ 4 ≤ 5 ^ (2 ^ r) := by
-    simpa only [hS] using ih N S (kernel_isPGroup (Sᶜ) 2 (hG.to_subgroup K))
+    simpa only [hS] using! ih N S (kernel_isPGroup (Sᶜ) 2 (hG.to_subgroup K))
       (by rw [hS]; exact hsmaller)
   have hH : Nat.card (ConjClasses H) ^ 4 ≤ 5 ^ (2 ^ r) := by
-    simpa only [hC] using ih H ↥(Sᶜ) (image_isPGroup (Sᶜ) 2 (hG.to_subgroup K))
+    simpa only [hC] using! ih H ↥(Sᶜ) (image_isPGroup (Sᶜ) 2 (hG.to_subgroup K))
       (by rw [hC]; exact hsmaller)
   have hprod : Nat.card (ConjClasses N) * Nat.card (ConjClasses H) ≤ 5 ^ t := by
     apply (Nat.pow_le_pow_iff_left (by decide : 4 ≠ 0)).mp

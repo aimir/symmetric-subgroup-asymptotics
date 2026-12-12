@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierActualDecoratedProducer
-import SymmetricSubgroupAsymptotics.BinaryCarrierOriginalLabelPhysicalTarget
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierActualDecoratedProducer
+public import SymmetricSubgroupAsymptotics.BinaryCarrierOriginalLabelPhysicalTarget
+
+@[expose] public section
 
 /-!
 # Retained word targets on a supplied original-label chart
@@ -15,6 +19,7 @@ target and it contributes no counting factor.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterStarMiddleCoordinates
-import SymmetricSubgroupAsymptotics.CFSGConjugationActionGraph
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterStarMiddleCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGConjugationActionGraph
+
+@[expose] public section
 
 /-! Literal short-word conjugation on the selected E6 root subgroup.
 An intertwining pair keeps each actual root/Weyl unit together with its
 proved coordinate action, so no single-column equality is promoted to
 a group identity. The other head pieces remain separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix
@@ -15,25 +20,25 @@ open CFSGReeFFourOuterStarColumns CFSGReeFFourOuterStarConjugation
 open CFSGReeFFourOuterStarMiddleCoordinates CFSGConjugationActionGraph
 
 private abbrev tagAction (K : Type) [Field K] :
-    AddAut (Fin 4 → K) →* MulAut (Multiplicative (Fin 4 → K)) :=
+    Multiplicative (AddAut (Fin 4 → K)) →* MulAut (Multiplicative (Fin 4 → K)) :=
   (MulAutMultiplicative (Fin 4 → K)).symm.toMonoidHom
 
 private abbrev graph (K : Type) [Field K] :=
   intertwiningPairs (tagAction K) (starHom K)
 
 private def simplePair (K : Type) [Field K] [CharP K 2] (j : Fin 3) : graph K :=
-  ⟨(shearCoordinates K j 1,canonicalRoot rawData K false (leftStar.step j) 1),by
+  ⟨(Multiplicative.ofAdd (shearCoordinates K j 1),canonicalRoot rawData K false (leftStar.step j) 1),by
     intro p
     exact mul_inv_eq_iff_eq_mul.mp (simple_conjugate K j 1 p.toAdd)⟩
 
 private def weylPair (K : Type) [Field K] [CharP K 2] (j : Fin 3) : graph K :=
-  ⟨(swapCoordinates K j,canonicalWeyl rawData K (leftStar.step j)),by
+  ⟨(Multiplicative.ofAdd (swapCoordinates K j),canonicalWeyl rawData K (leftStar.step j)),by
     intro p
     exact mul_inv_eq_iff_eq_mul.mp (weyl_conjugate K j p.toAdd)⟩
 
-private abbrev U (K : Type) [Field K] (j : Fin 3) :=
+abbrev U (K : Type) [Field K] (j : Fin 3) :=
   canonicalRoot rawData K false (leftStar.step j) 1
-private abbrev W (K : Type) [Field K] (j : Fin 3) :=
+abbrev W (K : Type) [Field K] (j : Fin 3) :=
   canonicalWeyl rawData K (leftStar.step j)
 
 def rawY (K : Type) [Field K] : (Matrix GeckIndex GeckIndex K)ˣ :=
@@ -54,12 +59,12 @@ private def wPair (K : Type) [Field K] [CharP K 2] : graph K :=
 
 private theorem pair_conjugate (K : Type) [Field K] (p : graph K)
     (e : AddAut (Fin 4 → K)) (g : (Matrix GeckIndex GeckIndex K)ˣ)
-    (he : p.val.1=e) (hg : p.val.2=g) (v : Fin 4 → K) :
+    (he : p.val.1.toAdd=e) (hg : p.val.2=g) (v : Fin 4 → K) :
     g*starHom K (Multiplicative.ofAdd v)*g⁻¹=
       starHom K (Multiplicative.ofAdd (e v)) := by
   have hp := p.property (Multiplicative.ofAdd v)
   change p.val.2*starHom K (Multiplicative.ofAdd v)=
-    starHom K (Multiplicative.ofAdd (p.val.1 v))*p.val.2 at hp
+    starHom K (Multiplicative.ofAdd (p.val.1.toAdd v))*p.val.2 at hp
   rw [he,hg] at hp
   exact mul_inv_eq_iff_eq_mul.mpr hp
 

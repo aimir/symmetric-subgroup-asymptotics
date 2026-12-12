@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.CFSGPrimitiveAffineOrderTraceMargins
 /-! Actual original-normal affine owner sources at49/128/256 from order
 prime-factor budgets. No primitive composition-length premise is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.CFSGPrimitiveAffineOrderTraceSources
 
@@ -10,7 +13,7 @@ noncomputable def source49
     (U : PreE7NonPairActionClass 49)
     (hp : MulAction.IsPreprimitive (preE7NonPairAction 49 U) (Fin 49))
     (P : PrimitiveAffineProfile (preE7NonPairAction 49 U) (Fin 49))
-    (hn : ¬ IsSolvable (P.complement ⟨0,by decide⟩)) :
+    (hn : ¬ Group.IsSolvable (P.complement ⟨0,by decide⟩)) :
     PreE7RankTailOwnerSourceData 49 U := by
   let x : Fin 49 := ⟨0,by decide⟩
   let C := P.elementaryChart hp
@@ -23,7 +26,7 @@ noncomputable def source128
     (U : PreE7NonPairActionClass 128)
     (hp : MulAction.IsPreprimitive (preE7NonPairAction 128 U) (Fin 128))
     (P : PrimitiveAffineProfile (preE7NonPairAction 128 U) (Fin 128))
-    (hn : ¬ IsSolvable (P.complement ⟨0,by decide⟩)) :
+    (hn : ¬ Group.IsSolvable (P.complement ⟨0,by decide⟩)) :
     PreE7RankTailOwnerSourceData 128 U := by
   let x : Fin 128 := ⟨0,by decide⟩
   let C := P.elementaryChart hp
@@ -36,7 +39,7 @@ noncomputable def source256
     (U : PreE7NonPairActionClass 256)
     (hp : MulAction.IsPreprimitive (preE7NonPairAction 256 U) (Fin 256))
     (P : PrimitiveAffineProfile (preE7NonPairAction 256 U) (Fin 256))
-    (hn : ¬ IsSolvable (P.complement ⟨0,by decide⟩)) :
+    (hn : ¬ Group.IsSolvable (P.complement ⟨0,by decide⟩)) :
     PreE7RankTailOwnerSourceData 256 U := by
   let x : Fin 256 := ⟨0,by decide⟩
   let C := P.elementaryChart hp

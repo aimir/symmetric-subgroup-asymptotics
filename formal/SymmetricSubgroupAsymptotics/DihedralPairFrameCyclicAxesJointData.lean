@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.TwoAxisAbelianizationCover
 actual canonical dihedral image, and actual two original abelian axes.
 No relative-head or generator-capacity premise is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.DihedralPairFrameCyclicAxesJointData
 open Non2UnipotentPrefixFiniteMenu

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeightDiameter
-import SymmetricSubgroupAsymptotics.CFSGNormTwoOrthogonalOrbitNorms
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeightDiameter
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoOrthogonalOrbitNorms
+
+@[expose] public section
 
 /-! Products of a second-root degree and an orthogonal first/second
 degree vanish on the literal Geck Cartan/root module, over every ring.

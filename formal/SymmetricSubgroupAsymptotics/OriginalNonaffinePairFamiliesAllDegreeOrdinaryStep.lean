@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.OriginalNonaffineTinyPairBlockOrdinaryStep
-import SymmetricSubgroupAsymptotics.OriginalNonaffineSmallPairFamiliesBlockOrdinaryStep
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalNonaffineTinyPairBlockOrdinaryStep
+public import SymmetricSubgroupAsymptotics.OriginalNonaffineSmallPairFamiliesBlockOrdinaryStep
+
+@[expose] public section
 
 /-! Original nonaffine imprimitive ordinary induction for EVERY local
 degree in the proved pair families. The optional classification corollary
 retains exact same-factor model witnesses for the genuinely unpaid branch.
 It is not a proof of the global permutation-generator input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalNonaffinePairFamiliesAllDegreeOrdinaryStep
 open PrimitiveSocleRawStructure TraceyStrictlySmallerTransitiveActions

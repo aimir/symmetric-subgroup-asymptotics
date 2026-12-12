@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRootAdditive
-import SymmetricSubgroupAsymptotics.CFSGQuadraticRootDividedPowers
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRootAdditive
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticRootDividedPowers
+
+@[expose] public section
 
 /-! Rational conjugation on an ACTUAL length-three adjoint string.
 The fourth matrix coefficient is retained until its divided-power
@@ -9,6 +13,7 @@ set_option Elab.async false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrix
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {r : ℕ} {A : Matrix (Fin r) (Fin r) ℤ}
     {I : Type*} [Fintype I] [DecidableEq I] (D : Data A I)
 

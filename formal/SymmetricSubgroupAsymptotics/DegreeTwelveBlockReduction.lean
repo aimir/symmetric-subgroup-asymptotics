@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.TernaryHighImprimitiveDegrees
+module
+
+public import SymmetricSubgroupAsymptotics.TernaryHighImprimitiveDegrees
+
+@[expose] public section
 
 /-!
 # Structural reduction of the high degree-twelve branch
@@ -17,6 +21,7 @@ blind scan through all 301 transitive actions.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -61,7 +66,7 @@ theorem degreeTwelve_high_minimalBlock_data
   have hrs : r * s = 12 := by
     rw [D.degree_product, hDegree]
   letI : Nontrivial D.Fibre :=
-    Finite.one_lt_card_iff_nontrivial.mp (by simpa only [r] using hr)
+    Finite.one_lt_card_iff_nontrivial.mp (by change 1 < r; omega)
   letI : Finite D.Component :=
     Finite.of_surjective
       (originalBlockFibreAction D.map D.map_equivariant D.base).rangeRestrict

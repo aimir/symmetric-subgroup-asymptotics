@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.SmallPrimaryZeroMatchingMargins
+module
+
+public import SymmetricSubgroupAsymptotics.SmallPrimaryZeroMatchingMargins
+
+@[expose] public section
 
 /-! A dimension-uniform margin for a small dominant primary and a
 complementary primary at least five. The SAME two-divisor estimate gives
@@ -7,6 +11,7 @@ ceiling error remains 1/v^2, since the two coprime primary powers both
 divide the actual degree. Polynomial doubling pays every dimension at
 least four; this is not a table of top degrees or actions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SmallPrimaryLargeComplementMargins
 
@@ -57,7 +62,7 @@ theorem envelope_le (v : ℝ) (d : ℕ) (hv : 5 ≤ v) (hd : 4 ≤ d)
   have hroot : Real.sqrt ((d : ℝ)+L)/v ≤ ((d : ℝ)+13)/20 :=
     (div_le_div_of_nonneg_right (Real.sqrt_le_sqrt
       (add_le_add (le_rfl : (d : ℝ) ≤ d) hentropy)) hv0.le).trans
-        (by simpa only [add_assoc] using root_div_le v d hv hd)
+        (by simpa only [add_assoc] using! root_div_le v d hv hd)
   have hinv : 1/v ≤ (1/5 : ℝ) := by
     exact one_div_le_one_div_of_le (by norm_num) hv
   have hmain : (C/v+1/v^2)*Real.sqrt ((d : ℝ)+L) ≤

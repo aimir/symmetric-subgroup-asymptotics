@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CharacteristicChiefPrimePowerCosts
+module
+
+public import SymmetricSubgroupAsymptotics.CharacteristicChiefPrimePowerCosts
+
+@[expose] public section
 
 /-! Automatic order control on the ACTUAL characteristic profile.
 The selected q-dimension retains its q-power; every other prime is at
 least two, and genuine simple-rank charges keep their proved 2-powers.
 No numerical budget is supplied by the caller. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CharacteristicChiefOrderProductBound
 open ActualWreathCharacteristicChiefProfile CharacteristicChiefFilteredDimensions
@@ -65,6 +70,6 @@ theorem other_dimensions_rank_le_log_order {t cost localOrder : ℕ}
   have hl := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
     (pow_pos (by norm_num : (0 : ℝ) < 2) _) hp
   simpa only [Real.logb_pow, Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),
-    mul_one, Nat.cast_add] using hl
+    mul_one, Nat.cast_add] using! hl
 
 end SymmetricSubgroupAsymptotics.CharacteristicChiefOrderProductBound

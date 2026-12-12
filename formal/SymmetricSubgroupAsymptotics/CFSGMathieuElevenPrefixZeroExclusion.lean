@@ -5,6 +5,7 @@ witnesses. Each encoded value is11*failedRelator+failedPoint. One moved
 point contradicts the corresponding WHOLE relator identity. No other
 prefix or accepted-code completeness is asserted by this source. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuElevenPrefixZeroExclusion

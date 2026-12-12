@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineChooseWeightedCost
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineDominantDivisorCost
-import Mathlib.Data.Nat.Choose.Bounds
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineChooseWeightedCost
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineDominantDivisorCost
+public import Mathlib.Data.Nat.Choose.Bounds
+
+@[expose] public section
 
 /-! Exact choose-on-divisor ordinary costs on the ORIGINAL block action.
 Both displayed primary powers divide the actual top degree. The matching
@@ -8,6 +12,7 @@ coefficient and all remaining prime multiplicities belong to the SAME
 literal binary GL order. The complementary-empty export uses the scalar
 one only, never a fictitious prime or coordinate chart of order one. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineExactChooseDivisorCost
 open OriginalAffineBlockCharacteristicHead OriginalBinaryAffineChooseWeightedCost
@@ -45,7 +50,7 @@ theorem primaryRate_le_one (q a : ℕ) : primaryRate q a ≤ 1 := by
   apply (div_le_iff₀ (by positivity : (0 : ℝ) < (2 : ℝ)^(a*(q-1)))).mpr
   have hh : (((a*(q-1)).choose ((a*(q-1))/2)) : ℝ) ≤ (2 : ℝ)^(a*(q-1)) := by
     exact_mod_cast Nat.choose_le_two_pow (a*(q-1)) ((a*(q-1))/2)
-  simpa only [one_mul] using hh
+  simpa only [one_mul] using! hh
 
 variable {n : ℕ} (J : Subgroup (Equiv.Perm (Fin n)))
     [MulAction.IsPretransitive J (Fin n)] {x₀ : Fin n}
@@ -70,12 +75,12 @@ theorem genRank_le_two_divisor_rates (hp : P.p = 2) (i : block.Points)
   let M := Nat.card (Matrix.GeneralLinearGroup (Fin d) (ZMod 2))
   let weight : ℕ → ℝ := fun p => min (divisorWeight t q e p) (divisorWeight t r f p)
   have ht : 2 ≤ t := by
-    simpa only [t,Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [t,Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have ht0 : (0 : ℝ) ≤ t := by positivity
   have hprimary : weight q ≤ (t : ℝ)*min (primaryRate q e) (1/(r : ℝ)^f) := by
     rw [mul_min_of_nonneg _ _ ht0]
     simpa only [weight,divisorRate,if_pos rfl,if_neg hqr,primaryRate,
-      div_eq_mul_inv,one_mul] using
+      div_eq_mul_inv,one_mul] using!
       min_le_min (divisorWeight_le_divisorRate t q e q (by omega : 0 < t) hq hqd)
         (divisorWeight_le_divisorRate t r f q (by omega : 0 < t) hr hrd)
   have hother (p : ℕ) (hpq : p ≠ q) : weight p ≤ (t : ℝ)/(q : ℝ)^e := by
@@ -89,7 +94,7 @@ theorem genRank_le_two_divisor_rates (hp : P.p = 2) (i : block.Points)
   have hrank := genRank_le_min_divisorWeights J block P hp i q e r f hq hqd hr hrd
   have hcombined := hrank.trans (add_le_add hcost le_rfl)
   simpa only [twoDivisorCost,totalMultiplicity,matchingMultiplicity,
-    Nat.cast_add,Nat.cast_ite,Nat.cast_zero,mul_assoc,mul_div_assoc,d,M,t,weight] using hcombined
+    Nat.cast_add,Nat.cast_ite,Nat.cast_zero,mul_assoc,mul_div_assoc,d,M,t,weight] using! hcombined
 
 
 theorem genRank_le_single_divisor_rates (hp : P.p = 2) (i : block.Points)
@@ -102,12 +107,12 @@ theorem genRank_le_single_divisor_rates (hp : P.p = 2) (i : block.Points)
   let M := Nat.card (Matrix.GeneralLinearGroup (Fin d) (ZMod 2))
   let weight := divisorWeight t q a
   have ht : 2 ≤ t := by
-    simpa only [t,Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [t,Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have hprimary : weight q ≤ (t : ℝ)*primaryRate q a := by
-    simpa only [weight,divisorRate,if_pos rfl,primaryRate] using
+    simpa only [weight,divisorRate,if_pos rfl,primaryRate] using!
       divisorWeight_le_divisorRate t q a q (by omega : 0 < t) hq hqd
   have hother (p : ℕ) (hpq : p ≠ q) : weight p ≤ (t : ℝ)/(q : ℝ)^a := by
-    simpa only [weight,divisorRate,if_neg hpq] using
+    simpa only [weight,divisorRate,if_neg hpq] using!
       divisorWeight_le_divisorRate t q a p (by omega : 0 < t) hq hqd
   have hcost := head_weighted_le d M q weight ((t : ℝ)*primaryRate q a)
     ((t : ℝ)/(q : ℝ)^a) hprimary hother
@@ -115,7 +120,7 @@ theorem genRank_le_single_divisor_rates (hp : P.p = 2) (i : block.Points)
   have hcombined := hrank.trans (add_le_add hcost le_rfl)
   simpa only [twoDivisorCost,totalMultiplicity,matchingMultiplicity,
     Nat.cast_add,Nat.cast_ite,Nat.cast_zero,Nat.cast_one,one_pow,div_one,
-    min_eq_left (primaryRate_le_one q a),mul_assoc,mul_div_assoc,d,M,t,weight] using hcombined
+    min_eq_left (primaryRate_le_one q a),mul_assoc,mul_div_assoc,d,M,t,weight] using! hcombined
 
 
 end SymmetricSubgroupAsymptotics.OriginalBinaryAffineExactChooseDivisorCost

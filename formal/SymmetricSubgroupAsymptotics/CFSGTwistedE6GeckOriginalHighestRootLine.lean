@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRootLineNontrivial
-import SymmetricSubgroupAsymptotics.CFSGFFourE6CentralizerRootPilot
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRootLineNontrivial
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6CentralizerRootPilot
+
+@[expose] public section
 
 /-! The shared literal dominant E6 root gives a nontrivial proper root
 line of the ORIGINAL twisted model, and an unconditional original-group
 conjugate-family cover with at most 512 seed labels. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianPlanePairingValues
-import Mathlib.Tactic.Abel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianPlanePairingValues
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! A mixed orthogonal test ray detects the relative components of a
 point not already on an orthogonal mixed ray. The test is constructed by
 two actual pairing values in the opposite plane, uniformly in all fields. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -48,7 +53,7 @@ theorem exists_hermitian_plane_mixed_test
     · exact hx
     · exact huP
   have hdspan : Module.finrank K (Submodule.span K (Set.range ![x,u])) = 2 := by
-    simpa only [Fintype.card_fin] using finrank_span_eq_card hli
+    simpa only [Fintype.card_fin] using! finrank_span_eq_card hli
   have hspan : Submodule.span K (Set.range ![x,u]) = P :=
     Submodule.eq_of_le_of_finrank_le hle (by rw [hdP, hdspan])
   have hND : ∀ z ∈ Z, (∀ v ∈ P, hermitianPair sigma H v z = 0) → z = 0 := by

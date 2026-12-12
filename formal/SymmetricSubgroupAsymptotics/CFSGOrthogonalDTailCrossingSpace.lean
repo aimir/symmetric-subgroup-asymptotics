@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexCrossingSpaces
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailVectorAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexCrossingSpaces
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailVectorAction
+
+@[expose] public section
 
 /-! Actual tail identity extension transports the one-crossed positive
 space to the successor crossed space. No determinant/component shortcut
 is used, and the calculation remains valid in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

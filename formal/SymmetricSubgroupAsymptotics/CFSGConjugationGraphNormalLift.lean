@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGConjugationActionGraph
-import Mathlib.Algebra.Group.Subgroup.Ker
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGConjugationActionGraph
+public import Mathlib.Algebra.Group.Subgroup.Ker
+
+@[expose] public section
 
 /-! A normal subgroup in the literal conjugation graph. Faithfulness is
 required only for the displayed parameter action and its actual embedding;
 surjectivity onto an abstract automorphism group is never assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -48,7 +53,7 @@ def normalLiftHom (N : Subgroup G)
   toFun n := ⟨⟨(1, (n : G)), by
     intro b
     change (n : G) * ψ b = ψ (ρ 1 b) * n
-    simpa only [map_one, MulAut.one_apply] using hcentral n b⟩, n.property⟩
+    simpa only [map_one, MulAut.one_apply] using! hcentral n b⟩, n.property⟩
   map_one' := by
     apply Subtype.ext
     apply Subtype.ext

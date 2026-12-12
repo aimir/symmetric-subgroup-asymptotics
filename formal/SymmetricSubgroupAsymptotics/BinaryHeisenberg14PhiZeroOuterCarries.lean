@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryHeisenberg14PhiZeroOuterCarriesSquare3
 import SymmetricSubgroupAsymptotics.BinaryHeisenberg14PhiZeroOuterCarriesSquare4
 import SymmetricSubgroupAsymptotics.BinaryHeisenberg14PhiZeroOuterCarriesSquare5
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -30,11 +33,11 @@ theorem square_carry (x : Offsets)
     | inl ij =>
       have hh := hsquare ij.1
       simp only [wideState,annihilatorSpace,Submodule.mem_iInf,LinearMap.mem_ker] at hh
-      simpa only [inputActual,hsrc,LinearMap.comp_apply] using hh ij.2
+      simpa only [inputActual,hsrc,LinearMap.comp_apply] using! hh ij.2
     | inr ij =>
       have hh := hrelator ij.1
       simp only [lowerRadical,annihilatorSpace,Submodule.mem_iInf,LinearMap.mem_ker] at hh
-      simpa only [inputActual,hsrc,LinearMap.comp_apply] using hh ij.2
+      simpa only [inputActual,hsrc,LinearMap.comp_apply] using! hh ij.2
   intro i
   simp only [lowerRadical,annihilatorSpace,Submodule.mem_iInf,LinearMap.mem_ker]
   intro j

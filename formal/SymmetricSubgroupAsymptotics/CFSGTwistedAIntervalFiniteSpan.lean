@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAIntervalSpan
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAIntervalSpan
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+
+@[expose] public section
 
 /-! A finite spanning family in the ORIGINAL rational type-A Serre
 quotient: r Cartan vectors and the two signed intervals indexed by pairs

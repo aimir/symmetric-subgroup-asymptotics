@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDIndexSquare
-import SymmetricSubgroupAsymptotics.CFSGUnitarySquareSufficientSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDIndexSquare
+public import SymmetricSubgroupAsymptotics.CFSGUnitarySquareSufficientSimpleIndex
+
+@[expose] public section
 
 /-! The proved original twisted-D index square removes its numerical
 premise from the model callback. Both remaining twisted classical
 branches request only the outer-order budget. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

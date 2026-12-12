@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentArray
-import SymmetricSubgroupAsymptotics.CFSGSuzukiFieldParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentArray
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiFieldParameters
+
+@[expose] public section
 
 /-! The actual Suzuki norm and its anisotropy. The argument uses only
 characteristic two and theta squared equal to Frobenius; no group order,
 BN-pair, or model-recognition theorem is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical CharTwo
@@ -38,10 +43,10 @@ theorem twistedNorm_eq_zero_iff (t : K →+* K) (ht : ∀ x,t (t x)=x^2) (a b : 
     have hb : b*(b+a*t a)=0 := by rw [norm_discriminant t ht,hz,map_zero,mul_zero,zero_add]
     have haProduct : a^2*t a=0 := by
       rcases mul_eq_zero.mp hb with hb|hb
-      · simpa only [twistedNorm,hb,map_zero,mul_zero,add_zero] using hz
+      · simpa only [twistedNorm,hb,map_zero,mul_zero,add_zero] using! hz
       · have hba : b=a*t a := by
           have he := eq_neg_of_add_eq_zero_left hb
-          simpa using he
+          simpa using! he
         rw [hba,norm_diagonal t ht] at hz
         exact hz
     have ha : a=0 := by
@@ -50,11 +55,11 @@ theorem twistedNorm_eq_zero_iff (t : K →+* K) (ht : ∀ x,t (t x)=x^2) (a b : 
         intro he
         apply h
         apply t.injective
-        simpa only [map_zero] using he
+        simpa only [map_zero] using! he
       exact (mul_ne_zero (pow_ne_zero 2 h) hta) haProduct
     refine ⟨ha,?_⟩
     apply t.injective
-    simpa only [ha,twistedNorm,zero_pow (by decide : 2≠0),map_zero,zero_mul,zero_add] using hz
+    simpa only [ha,twistedNorm,zero_pow (by decide : 2≠0),map_zero,zero_mul,zero_add] using! hz
   · rintro ⟨rfl,rfl⟩
     simp [twistedNorm]
 

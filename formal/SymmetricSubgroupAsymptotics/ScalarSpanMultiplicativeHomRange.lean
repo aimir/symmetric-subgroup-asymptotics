@@ -1,11 +1,16 @@
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.Algebra.Group.TypeTags.Hom
-import Mathlib.Algebra.Group.Subgroup.Basic
+module
+
+public import Mathlib.LinearAlgebra.Span.Basic
+public import Mathlib.Algebra.Group.TypeTags.Hom
+public import Mathlib.Algebra.Group.Subgroup.Basic
+
+@[expose] public section
 
 /-! A linear spanning set gives membership in an actual subgroup under
 an additive-parameter group hom, provided every scalar multiple of each
 spanning generator is realized. No scalar action on the target group is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 
 namespace SymmetricSubgroupAsymptotics.ScalarSpanMultiplicativeHomRange
@@ -30,7 +35,7 @@ def scalarSaturatedPreimage (h : Multiplicative W →* G) (S : Subgroup G) : Sub
     exact S.mul_mem (hz a) (ht a)
   smul_mem' := by
     intro b z hz a
-    simpa only [smul_smul] using hz (a * b)
+    simpa only [smul_smul] using! hz (a * b)
 
 theorem mem_of_span (h : Multiplicative W →* G) (S : Subgroup G) (A : Set W)
     (hA : ∀ z ∈ A, ∀ a : K, h (Multiplicative.ofAdd (a • z)) ∈ S)
@@ -38,7 +43,7 @@ theorem mem_of_span (h : Multiplicative W →* G) (S : Subgroup G) (A : Set W)
   have hle : Submodule.span K A ≤ scalarSaturatedPreimage h S :=
     Submodule.span_le.mpr hA
   have h := hle hz (1 : K)
-  simpa only [one_smul] using h
+  simpa only [one_smul] using! h
 
 theorem mem_of_span_eq_top (h : Multiplicative W →* G) (S : Subgroup G) (A : Set W)
     (hA : ∀ z ∈ A, ∀ a : K, h (Multiplicative.ofAdd (a • z)) ∈ S)

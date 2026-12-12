@@ -16,6 +16,7 @@ in the degree-nine primitive-affine owner.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -56,7 +57,7 @@ def kernelMap : pi.ker →* (map pi hpi M).ker where
   toFun k := ⟨QuotientGroup.mk' M.1 k.1, by
     rw [MonoidHom.mem_ker]
     apply (QuotientGroup.eq_one_iff _).mpr
-    exact ⟨1, M.1.one_mem, by simpa using k.2.symm⟩⟩
+    exact ⟨1, M.1.one_mem, by simpa using! k.2.symm⟩⟩
   map_one' := by
     apply Subtype.ext
     simp

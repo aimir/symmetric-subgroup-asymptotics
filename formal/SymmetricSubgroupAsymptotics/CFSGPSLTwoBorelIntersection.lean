@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGPSLTwoGeometry
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPSLTwoGeometry
+
+@[expose] public section
 
 /-! The diagonal torus is exactly the original pair-Borel intersection
 in PSL2. Passing through the centre quotient uses its actual kernel;

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.Non2OriginalFusionFaithfulCover
-import SymmetricSubgroupAsymptotics.Non2OriginalFusionOwnerBridge
-import SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
+module
+
+public import SymmetricSubgroupAsymptotics.Non2OriginalFusionFaithfulCover
+public import SymmetricSubgroupAsymptotics.Non2OriginalFusionOwnerBridge
+public import SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
+
+@[expose] public section
 
 /-!
 # Recognition by the earlier unipotent-prefix owner
@@ -15,6 +19,7 @@ second nonbinary recurrence is introduced.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

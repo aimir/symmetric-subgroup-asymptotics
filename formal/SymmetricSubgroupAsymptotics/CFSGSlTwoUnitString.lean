@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Lie.Basic
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Algebra.Module.Torsion.Field
+module
+
+public import Mathlib.Algebra.Lie.Basic
+public import Mathlib.Algebra.Field.Basic
+public import Mathlib.Algebra.Module.Torsion.Field
+
+@[expose] public section
 
 /-! The Jacobi calculation that makes a length-one root string have
 inverse coefficients. Actual root-degree vanishing and Cartan weights

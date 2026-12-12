@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.TernaryFourScalarAugmentation
-import SymmetricSubgroupAsymptotics.TernaryFourFullModuleCoordinates
-import SymmetricSubgroupAsymptotics.CyclicKernelNormalGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.TernaryFourScalarAugmentation
+public import SymmetricSubgroupAsymptotics.TernaryFourFullModuleCoordinates
+public import SymmetricSubgroupAsymptotics.CyclicKernelNormalGenerators
+
+@[expose] public section
 
 /-! The original scalar permutation action descends along the actual
 projection from the full four-coordinate ternary module to augmentation.

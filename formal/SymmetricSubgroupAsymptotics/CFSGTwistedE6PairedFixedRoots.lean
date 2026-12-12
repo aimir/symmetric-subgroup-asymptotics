@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSerrePairedFixedRoots
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedA2
-import SymmetricSubgroupAsymptotics.CFSGTwistedAPairedFixedRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerrePairedFixedRoots
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedA2
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAPairedFixedRoots
+
+@[expose] public section
 
 /-! The two actual orthogonal E6 node pairs supply root words in the
 ORIGINAL pinned fixed subgroup for every quadratic-extension parameter.

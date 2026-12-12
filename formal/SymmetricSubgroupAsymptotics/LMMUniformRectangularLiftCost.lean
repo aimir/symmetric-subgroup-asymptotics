@@ -6,6 +6,7 @@ permutation order contributes at most r*log₂r per block. Their complete
 lift exponent is o((rt)^2), uniformly as rt grows. No subgroup-kernel
 count or global LMM conclusion is asserted here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open Filter
@@ -19,7 +20,7 @@ theorem uniform_rectangle (C : ℝ) (hC : 0 ≤ C) (ε : ℝ) (hε : 0 < ε) :
     ∃ N : ℕ, ∀ r t : ℕ, 2 ≤ r → 2 ≤ t → N ≤ r * t → liftRate C r t ≤ ε := by
   have hlim : Tendsto (fun r : ℕ => C * (Real.logb 2 (r : ℝ) / (r : ℝ)))
       atTop (𝓝 0) := by
-    simpa only [pow_one,one_mul,add_zero,mul_zero] using
+    simpa only [pow_one,one_mul,add_zero,mul_zero] using!
       ((Real.tendsto_pow_logb_div_mul_add_atTop (b := 2) 1 0 1 one_ne_zero).comp
         tendsto_natCast_atTop_atTop).const_mul C
   obtain ⟨R₀,hR₀⟩ := eventually_atTop.mp (hlim.eventually (eventually_lt_nhds hε))
@@ -38,7 +39,7 @@ theorem uniform_rectangle (C : ℝ) (hC : 0 ≤ C) (ε : ℝ) (hε : 0 < ε) :
   have htl : 1 ≤ Real.logb 2 (t : ℝ) := by
     have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
       (by norm_num : (0 : ℝ) < 2) htR
-    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using hh
+    simpa only [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using! hh
   have hs : 1 ≤ Real.sqrt (Real.logb 2 (t : ℝ)) := Real.one_le_sqrt.mpr htl
   have hspos : 0 < Real.sqrt (Real.logb 2 (t : ℝ)) := by linarith only [hs]
   by_cases hlarge : R ≤ r
@@ -56,12 +57,12 @@ theorem uniform_rectangle (C : ℝ) (hC : 0 ≤ C) (ε : ℝ) (hε : 0 < ε) :
       hT₀ t ((le_max_right _ _).trans hlargeT)
     have hsmall : C / Real.sqrt (Real.logb 2 (t : ℝ)) ≤ ε := by
       apply (div_le_iff₀ hspos).mpr
-      simpa only [mul_comm] using (div_le_iff₀ hε).mp hden
+      simpa only [mul_comm] using! (div_le_iff₀ hε).mp hden
     have hlogr := BinaryAffineDominantPrimeSwitchNumerics.logb_nat_le_sub_one r hr
     have hratio : Real.logb 2 (r : ℝ) / (r : ℝ) ≤ 1 :=
       (div_le_one₀ (by linarith only [hrR] : (0 : ℝ) < r)).mpr (by linarith only [hlogr])
     exact (div_le_div_of_nonneg_right
-      (by simpa only [mul_one] using mul_le_mul_of_nonneg_left hratio hC) hspos.le).trans hsmall
+      (by simpa only [mul_one] using! mul_le_mul_of_nonneg_left hratio hC) hspos.le).trans hsmall
 
 theorem whole_base_lift_exponent (C : ℝ) (hC : 0 ≤ C) (ε : ℝ) (hε : 0 < ε) :
     ∃ N : ℕ, ∀ r t : ℕ, 2 ≤ r → 2 ≤ t → N ≤ r * t →

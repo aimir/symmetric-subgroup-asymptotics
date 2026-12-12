@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.ProductBlockFrameTransitiveTop
 action has A4 in its actual coarse top. No assumption on local independence,
 primitive components or a finite degree-sixteen locator is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ProductBlockFrame
 open BinaryPlanePermutationAffineEquiv BinaryPlaneWreathActualOddKernel

@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Algebra.Group.Units.Hom
+module
+
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.Algebra.Group.Units.Hom
+
+@[expose] public section
 
 /-! A genuine coinvariant criterion for literal matrix actions. If the
 matrix action is closed under transpose and has no common fixed vector,

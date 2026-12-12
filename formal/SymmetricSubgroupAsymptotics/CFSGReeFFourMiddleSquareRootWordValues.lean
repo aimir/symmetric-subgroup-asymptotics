@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareBracketRootRelations
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareSelectedWordTransport
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareBracketRootRelations
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareSelectedWordTransport
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Literal canonical E6 word values of the three sides of the proposed
 middle-square relation. The equalities use checked integral root transport,
 not the separate finite-matrix diagnostic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -15,13 +20,13 @@ open CFSGReeFFourMiddleSquareSelectedWordTransport CFSGFFourE6PositiveRootUnits
 open CFSGSerreQuadraticMatrix CFSGSerreQuadraticWeylWord CFSGNormTwoRootPairing
 open CFSGNormTwoCoordinateWordRootElementSign
 local notation "A" => CartanMatrix.E₆
-private def w : List (Fin 6) := [0,5,1,2,4,3,2,4,3]
-private def v : List (Fin 6) := [2,4,3,2,4,3,0,5,1]
+def w : List (Fin 6) := [0,5,1,2,4,3,2,4,3]
+def v : List (Fin 6) := [2,4,3,2,4,3,0,5,1]
 
 variable (K : Type) [CommRing K] [CharP K 2]
 
-private abbrev C (i : Fin 6) := canonicalRoot e6Data K false i 1
-private abbrev W (s : List (Fin 6)) := canonicalWord e6Data K s
+abbrev C (i : Fin 6) := canonicalRoot e6Data K false i 1
+abbrev W (s : List (Fin 6)) := canonicalWord e6Data K s
 
 private theorem word_append (s t : List (Fin 6)) :
     canonicalWord e6Data K (s++t) = canonicalWord e6Data K s*canonicalWord e6Data K t := by
@@ -52,7 +57,7 @@ theorem uWord_eq : uWord K = uParameter K 0 1*uParameter K 1 1*uParameter K 2 1 
     _ = (W K (w++w)*C K 0*(W K (w++w))⁻¹)*
         (W K (w++w)*C K 5*(W K (w++w))⁻¹)*
         (W K (w++w)*C K 1*(W K (w++w))⁻¹) := by dsimp only [uWord]; group
-    _ = _ := by rw [h0,h1,h2]; rfl
+    _ = _ := by rw [h0,h1,h2]
 
 theorem squareWord_eq : squareWord K =
     bracketParameter K 0 1*bracketParameter K 1 1*bracketParameter K 2 1 := by
@@ -69,7 +74,6 @@ theorem squareWord_eq : squareWord K =
         ((W K v*W K [3])*C K 4*(W K v*W K [3])⁻¹) := by dsimp only [squareWord]; group
     _ = bracketParameter K 2 1*bracketParameter K 0 1*bracketParameter K 1 1 := by
       rw [h2,h0,h1]
-      rfl
     _ = _ := by
       calc
         _ = bracketParameter K 2 1*(bracketParameter K 0 1*bracketParameter K 1 1) := mul_assoc _ _ _

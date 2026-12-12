@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGInvolutionNormImageAction
-import SymmetricSubgroupAsymptotics.CFSGFFourE6DiagramFixed
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6DiagramRootOrthogonality
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGInvolutionNormImageAction
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6DiagramFixed
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6DiagramRootOrthogonality
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+
+@[expose] public section
 
 /-! The actual folded F4 matrices act on the image of 1+P in the
 78-coordinate E6 Geck module, where P is the pinned diagram permutation.

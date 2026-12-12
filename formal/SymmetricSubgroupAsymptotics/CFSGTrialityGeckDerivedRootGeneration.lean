@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedRangeFactor
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDerivedLiftMembership
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedRangeFactor
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckDerivedLiftMembership
+
+@[expose] public section
 
 /-! Every action of the DERIVED ORIGINAL triality fixed group has an
 actual matrix lift in the genuine fixed-root-generated subgroup. The
 retained preimage-commutator membership, rather than fixed-point
 surjectivity, is what makes the full-preimage factor theorem applicable. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

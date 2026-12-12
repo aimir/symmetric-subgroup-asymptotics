@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckRootUnits
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckImageAdjoint
-import SymmetricSubgroupAsymptotics.CFSGSerreCubicMatrixActions
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckRootUnits
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckImageAdjoint
+public import SymmetricSubgroupAsymptotics.CFSGSerreCubicMatrixActions
+
+@[expose] public section
 
 /-! The ORIGINAL G2 model and the literal folded D4 simple units act
 on the SAME base-changed integral matrix image. All cubic coefficients,
@@ -8,10 +12,12 @@ higher-coefficient vanishing and unit polynomial formulas are discharged.
 No source faithfulness, kernel centrality or projective equivalence is
 asserted by this action-range comparison. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckImageRealization
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 open CFSGGTwoD4GeckGenerators CFSGGTwoD4GeckSerreRepresentation
 open CFSGGTwoD4GeckIntegralCoefficients CFSGGTwoD4GeckIntegralRealization
 open CFSGGTwoD4GeckRootUnits CFSGGTwoD4GeckImageAdjoint

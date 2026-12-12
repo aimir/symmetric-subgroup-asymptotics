@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffinePublishedSmallStructuralInput
 and the standard PGL2(F5)=S5 isomorphism. Both legacy capacity fields are
 proved from the SAME actual complement embedding and projective map. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.DegreeTwentyFiveActualProjectiveData
 open Non2UnipotentPrefixFiniteMenu StandardGLTwoFiveProjective
@@ -39,7 +42,7 @@ private theorem central_kernel (h : PublishedProjectiveIsomorphism)
   exact (Subgroup.mem_center_iff.mp hc (phi x)).symm
 
 def solubleDatum (h : PublishedProjectiveIsomorphism)
-    (phi : G →* LinearFive) (hphi : Function.Injective phi) (hG : IsSolvable G) :
+    (phi : G →* LinearFive) (hphi : Function.Injective phi) (hG : Group.IsSolvable G) :
     CentralFourQuotientDatum G :=
   CentralFourS5ProjectiveChiefData.solubleDatum (projectiveMap h phi)
     (central_kernel h phi hphi) ((kernelCharacter h).comp (kernelMap h phi))
@@ -47,7 +50,7 @@ def solubleDatum (h : PublishedProjectiveIsomorphism)
 
 theorem nonsolubleTrace (B : PublishedBurnsideTwoPrimeSolvabilityInput)
     (h : PublishedProjectiveIsomorphism) (phi : G →* LinearFive)
-    (hphi : Function.Injective phi) (hG : ¬ IsSolvable G)
+    (hphi : Function.Injective phi) (hG : ¬ Group.IsSolvable G)
     (T : FixedTargetCompositionTrace G) : T.envelope.abelianLength ≤ 3 := by
   have hc : Nat.card G ∣ 480 := by
     rw [← card_linearFive]

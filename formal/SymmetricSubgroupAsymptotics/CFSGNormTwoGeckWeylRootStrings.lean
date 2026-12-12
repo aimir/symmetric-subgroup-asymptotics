@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylBasic
-import SymmetricSubgroupAsymptotics.CFSGNormTwoRootNeighbors
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylBasic
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoRootNeighbors
+
+@[expose] public section
 
 /-! The remaining actual root columns of a norm-two Geck Weyl word.
 All strings are constructed in the original integer lattice. -/

@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.BinaryOriginalNoncriticalPhysical
-import SymmetricSubgroupAsymptotics.BinaryDegreeEightNormalizerSaturatedDirect
-import SymmetricSubgroupAsymptotics.BinaryDegree16NormalizerSaturatedDirect
-import SymmetricSubgroupAsymptotics.BinaryS16PositiveResidualEstimate
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryOriginalNoncriticalPhysical
+public import SymmetricSubgroupAsymptotics.BinaryDegreeEightNormalizerSaturatedDirect
+public import SymmetricSubgroupAsymptotics.BinaryDegree16NormalizerSaturatedDirect
+public import SymmetricSubgroupAsymptotics.BinaryS16PositiveResidualEstimate
+
+@[expose] public section
 
 /-!
 # Intrinsic four-owner partition of the binary error family
@@ -14,6 +18,7 @@ excluded complete critical family.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite
@@ -43,7 +48,7 @@ private theorem orbitImage_binary {N : ℕ} (H : NoncriticalBinarySubgroups N)
     (PermutationCharacterRankSplit.restrictionHom
       (FusionActualOrbitCharts.orbitSet H.1 x)).rangeRestrict_surjective
 
-private theorem orbit_le_sixteen_of_not_wide {N : ℕ}
+theorem orbit_le_sixteen_of_not_wide {N : ℕ}
     (H : NoncriticalBinarySubgroups N)
     (hwide : H.1 ∉ BinaryOriginalNoncriticalPhysical.physicalFamily (2*N))
     (o : OrbitProfileFromOrbits.Orbit H.1) : Nat.card o.orbit ≤ 16 := by
@@ -56,7 +61,7 @@ private theorem orbit_le_sixteen_of_not_wide {N : ℕ}
     BinaryOriginalLargePhysical.orbit_card_eq_two_pow H.1 o.out hP
   have hk5 : k<5 := by
     apply (Nat.pow_lt_pow_iff_right (by decide : 1<2)).mp
-    simpa only [hk,show (2:ℕ)^5=32 from rfl] using hlt
+    simpa only [hk,show (2:ℕ)^5=32 from rfl] using! hlt
   have horbit : Nat.card o.orbit = Nat.card (MulAction.orbit H.1 o.out) := by
     rw [o.orbit_eq_orbit_out Quotient.out_eq']
   rw [horbit,hk]

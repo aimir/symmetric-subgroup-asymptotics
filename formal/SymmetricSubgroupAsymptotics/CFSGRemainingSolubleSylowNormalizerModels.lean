@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.SolubleSylowNormalizerModelReduction
 GoodSylow branch coerces to the weaker normalizer-pair property. This file
 does not yet delete an unchecked native J3/McL/HS branch. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SolubleSylowNormalizerGeneration
 open CFSGReduction

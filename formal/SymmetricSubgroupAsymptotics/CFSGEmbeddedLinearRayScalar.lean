@@ -1,9 +1,14 @@
-import Mathlib.LinearAlgebra.Center
+module
+
+public import Mathlib.LinearAlgebra.Center
+
+@[expose] public section
 
 /-! A linear map whose rays agree with those of a fixed embedding is
 one scalar multiple of that embedding. This works with a proper ambient
 codomain and does not assume a projective recognition theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGEmbeddedLinearRayScalar
 variable {K V W : Type*} [Field K] [AddCommGroup V] [Module K V]

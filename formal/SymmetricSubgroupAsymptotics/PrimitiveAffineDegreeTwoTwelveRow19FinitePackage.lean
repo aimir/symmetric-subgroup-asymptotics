@@ -7,6 +7,7 @@ times four-cycle is a twelve-cycle, and its top is an explicit epi image
 of the row-131 affine model. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

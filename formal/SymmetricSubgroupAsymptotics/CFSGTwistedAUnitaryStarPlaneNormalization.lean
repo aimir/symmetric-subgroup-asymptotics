@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalIncidenceCompatibility
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarStandardPlane
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMaximalSubspaceAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalIncidenceCompatibility
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarStandardPlane
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryMaximalSubspaceAction
+
+@[expose] public section
 
 /-! Any ORIGINAL automorphism and any literal maximal singular plane
 in natural dimensions4/5 can be normalized to the canonical star
 stabilizer using actual original inner words on source and target.
 The stabilizer condition is proved from exact point incidence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -37,7 +42,7 @@ private theorem normalized_predicate {G X : Type*} [Group G]
   intro x
   rw [permutationHom_normalized_apply, hh, hf]
   have he := hg ((rho g).symm x)
-  simpa only [Equiv.apply_symm_apply] using he.symm
+  simpa only [Equiv.apply_symm_apply] using! he.symm
 
 private theorem incidence_target_eq {V : Type*} [LE V] (P S T : V) (h : S = T)
     (B : Prop) (hb : P ≤ S ↔ B) : P ≤ T ↔ B := by

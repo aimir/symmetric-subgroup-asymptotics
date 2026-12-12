@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorRootStarOrdinaryTail
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorRootStarOrdinaryTail
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+
+@[expose] public section
 
 /-! Transport actual root-generator, root-star, and outer-order model
 facts along the literal classification isomorphism. This is a shared
 model adapter, not a declaration that any model satisfies those facts.
 Named-family consumers supply all three from their proved theorems. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleModelRootStarOrdinaryTail

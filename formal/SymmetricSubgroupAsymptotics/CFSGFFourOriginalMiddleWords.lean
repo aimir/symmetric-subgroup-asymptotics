@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalFoldedEquivalence
-import SymmetricSubgroupAsymptotics.CFSGFFourE6RelativeWords
-import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddlePairedCollecting
-import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleFactorInjective
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalFoldedEquivalence
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6RelativeWords
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddlePairedCollecting
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleFactorInjective
+
+@[expose] public section
 
 /-! Literal original F4 middle B2 words and their already-checked E6
 values. The original Model correspondence is faithful, without ordinary
@@ -50,7 +54,7 @@ theorem rawHom_middleLong (t:K):rawHom K (middleLong K t)=highestMiddle K t:=by
       canonicalWeyl rawData K 2*canonicalWeyl rawData K 4:=by
     have h := foldedWeyl_eq_orbitWord K 1
     change canonicalWeyl realizationData K 1 = canonicalWord rawData K [2,4] at h
-    simpa only [canonicalWord,mul_one] using h
+    simpa only [canonicalWord,mul_one] using! h
   have hr:canonicalRoot realizationData K false 2 t=canonicalRoot rawData K false 3 t:=by
     rw [CFSGFFourE6FixedGeneratedGroup.folded_root_eq_orbitParameter]
     rfl
@@ -61,7 +65,7 @@ theorem rawHom_middleShort (t:K):
   have hw:canonicalWeyl realizationData K 2=canonicalWeyl rawData K 3:=by
     have h := foldedWeyl_eq_orbitWord K 2
     change canonicalWeyl realizationData K 2 = canonicalWord rawData K [3] at h
-    simpa only [canonicalWord,mul_one] using h
+    simpa only [canonicalWord,mul_one] using! h
   have hr:canonicalRoot realizationData K false 1 t=
       rawPairedHom K (RingEquiv.refl K) false 1 (Multiplicative.ofAdd t):=by
     rw [CFSGFFourE6FixedGeneratedGroup.folded_root_eq_orbitParameter]
@@ -79,6 +83,6 @@ theorem middle_commutator (a b:K):
   have h:=middle_paired_commutator K (RingEquiv.refl K) a b rfl
   change ⁅rawPairedHom K (RingEquiv.refl K) false 1 (Multiplicative.ofAdd a),
     rawSingletonHom K false 1 (Multiplicative.ofAdd b)⁆=_
-  simpa only [RingEquiv.refl_apply,CharTwo.neg_eq,pow_two,middlePair] using h
+  simpa only [RingEquiv.refl_apply,CharTwo.neg_eq,pow_two,middlePair] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGFFourOriginalMiddleWords

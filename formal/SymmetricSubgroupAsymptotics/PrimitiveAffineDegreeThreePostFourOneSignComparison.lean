@@ -18,6 +18,7 @@ applies without a finite row census at six, twelve, and eighteen blocks.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -115,7 +116,7 @@ theorem degreeThreePostFourOneSignProjectiveMap_central_kernel
     degreeThreeSignedQuotientRangeEquiv block P x *
       degreeThreeSignedQuotientRangeEquiv block P z at hcomm
   apply (degreeThreeSignedQuotientRangeEquiv block P).injective
-  simpa only [map_mul] using hcomm
+  simpa only [map_mul] using! hcomm
 
 /-- Relabel the actual block top by its finite cardinality. -/
 def degreeThreePostFourOneSignTopAction

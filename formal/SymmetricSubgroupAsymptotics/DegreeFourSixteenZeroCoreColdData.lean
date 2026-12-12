@@ -41,11 +41,11 @@ theorem degreeFourSixteen_translation_dual_uniform
   let C := localTranslationChart block Q
   let D := ActualWreathAffineCapacity.refinedCapacityData S (localMap block Q) C
     traceyRefinedInducedModuleInput_proved
-    (by simpa only [Fintype.card_eq_nat_card] using block.degrees_ge_two.2) block.base
+    (by simpa only [Fintype.card_eq_nat_card] using! block.degrees_ge_two.2) block.base
   have hd : Module.finrank (ZMod C.p) C.V=2 := by
     simpa only [C,localTranslationChart,chart,PrimitiveAffineProfile.ElementaryChart.d]
-      using (degreeFour_translationDimension block Q hr).2
-  have hc : Fintype.card block.Points=16 := by simpa only [Fintype.card_eq_nat_card] using hs
+      using! (degreeFour_translationDimension block Q hr).2
+  have hc : Fintype.card block.Points=16 := by simpa only [Fintype.card_eq_nat_card] using! hs
   have hb := D.bounds.primePower 2 4 Nat.prime_two (by decide) (by rw [hc]; norm_num)
   change (D.H : ℝ) ≤ (Module.finrank (ZMod C.p) C.V : ℝ)*
     (Fintype.card block.Points : ℝ)*(Nat.choose 4 (4/2) : ℝ)/(2 : ℝ)^4 at hb
@@ -69,7 +69,7 @@ theorem degreeFourSixteen_zeroCore_order_budgets
     (hQ.trans_eq hperm).trans (by norm_num)
   have hE : Nat.card (E block P) ≤ 2^32 := by
     have hh := translationIntersection_card_le block P
-    simpa only [hr,hs,show (4 : ℕ)^16=2^32 by norm_num] using hh
+    simpa only [hr,hs,show (4 : ℕ)^16=2^32 by norm_num] using! hh
   refine ⟨?_,hQ'⟩
   rw [←(E block P).card_mul_index,Subgroup.index_eq_card]
   exact (Nat.mul_le_mul hE hQ').trans_eq (by rw [←pow_add])

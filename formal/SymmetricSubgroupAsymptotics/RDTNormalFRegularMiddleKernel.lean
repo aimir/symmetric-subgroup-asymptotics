@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.RDTNormalFRegularFortyFiveUnit
 six. Only the small invariant denominator's linear centre envelope varies;
 large denominators leave an actual quotient of order at most64. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 variable {X : Type} [Finite X] {U : Subgroup (Equiv.Perm X)}
@@ -48,7 +51,7 @@ theorem regular_middle_kernel_unit_normalF_packet
   let e : H ≃* F.top.range := (MulEquiv.subgroupCongr hH).symm
   have hpow (g : F.top.range) : g^2=1 := by
     apply e.symm.injective
-    simpa only [map_pow,map_one] using
+    simpa only [map_pow,map_one] using!
       BinaryEightTopAbelianizationCards.regular_pow_two (e.symm g)
   letI : IsMulCommutative F.top.range :=
     ⟨⟨fun a b => (Commute.of_orderOf_dvd_two
@@ -80,7 +83,7 @@ theorem regular_middle_kernel_unit_normalF_packet
     obtain ⟨x,rfl⟩ := QuotientGroup.mk'_surjective N a
     obtain ⟨y,rfl⟩ := QuotientGroup.mk'_surjective N b
     have hh := congrArg q (hcomm ((QuotientGroup.mk' L) x) ((QuotientGroup.mk' L) y))
-    simpa only [map_mul] using hh
+    simpa only [map_mul] using! hh
   have hz : Nat.card (Subgroup.center (U ⧸ N)) ≤ 16 := by
     apply (quotient_center_card_le_derived_intersection N).trans
     by_cases hsmall : Module.finrank (ZMod 2) A.toSubmodule ≤ k-4
@@ -95,9 +98,9 @@ theorem regular_middle_kernel_unit_normalF_packet
           apply hnonabL
           intro a b
           apply eq.injective
-          simpa only [map_mul] using hcomm (eq a) (eq b)
+          simpa only [map_mul] using! hcomm (eq a) (eq b)
         have hdegree : Nat.card X = 16 := by
-          simpa only [Nat.card_fin] using F.card_points
+          simpa only [Nat.card_fin] using! F.card_points
         obtain ⟨x⟩ := (Nat.card_pos_iff.mp (by rw [hdegree]; decide : 0 < Nat.card X)).1
         have hcent := (transitive_nonabelian_center_card_lt x hnG).le
         rw [hdegree] at hcent
@@ -121,6 +124,6 @@ theorem regular_middle_kernel_unit_normalF_packet
       nlinarith
   exact normalF_unit_top_packet_of_card_bounds 4 4
     ((SmallDerivedNormalFBounds.quotient_derived_card_le N).trans hd)
-    (by simpa using hz) (by decide) (by decide)
+    (by simpa using! hz) (by decide) (by decide)
 
 end SymmetricSubgroupAsymptotics.BinaryPairFrame

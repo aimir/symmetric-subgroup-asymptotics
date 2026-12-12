@@ -1,10 +1,14 @@
-import SymmetricSubgroupAsymptotics.Non2SchurPermutationBranch
-import SymmetricSubgroupAsymptotics.Non2SchurFaithfulDegree
-import SymmetricSubgroupAsymptotics.Non2SchurDegreeEightOrder
-import SymmetricSubgroupAsymptotics.Non2SchurScalarOrbit
-import SymmetricSubgroupAsymptotics.TraceyBinaryOrbitInput
-import SymmetricSubgroupAsymptotics.TraceyBinaryFormulaInput
-import SymmetricSubgroupAsymptotics.PermutationBinaryLargeSection
+module
+
+public import SymmetricSubgroupAsymptotics.Non2SchurPermutationBranch
+public import SymmetricSubgroupAsymptotics.Non2SchurFaithfulDegree
+public import SymmetricSubgroupAsymptotics.Non2SchurDegreeEightOrder
+public import SymmetricSubgroupAsymptotics.Non2SchurScalarOrbit
+public import SymmetricSubgroupAsymptotics.TraceyBinaryOrbitInput
+public import SymmetricSubgroupAsymptotics.TraceyBinaryFormulaInput
+public import SymmetricSubgroupAsymptotics.PermutationBinaryLargeSection
+
+@[expose] public section
 
 /-!
 # Installing the binary transitive-module input in a Schur row

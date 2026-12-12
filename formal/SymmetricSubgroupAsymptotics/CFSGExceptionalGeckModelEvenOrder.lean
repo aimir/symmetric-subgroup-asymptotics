@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckModelEvenOrder
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckModelEvenOrder
+
+@[expose] public section
 
 /-! Even order for the ORIGINAL simple pinned E6/E7/E8 projective models,
 over every field. All lattice/base/sign conditions are proved internally. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGExceptionalGeckModelEvenOrder

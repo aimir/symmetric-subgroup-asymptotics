@@ -1,17 +1,22 @@
-import Mathlib.GroupTheory.Goursat
-import Mathlib.Algebra.Group.Subgroup.Finite
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Finite.Sigma
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+module
+
+public import Mathlib.GroupTheory.Goursat
+public import Mathlib.Algebra.Group.Subgroup.Finite
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Finite.Sigma
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Real.Basic
+
+@[expose] public section
 
 /-! A full subdirect subgroup over one fixed complete tail has a literal
 normal axis and one actual epimorphism from that same tail. The decoding
 identity proves injectivity before any bound or physical weight is used.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

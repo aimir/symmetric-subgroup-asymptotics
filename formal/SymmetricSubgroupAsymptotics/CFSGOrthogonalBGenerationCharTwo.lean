@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCharTwoEquivalence
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryGeneration
-import SymmetricSubgroupAsymptotics.CFSGSymplecticTernaryGeneration
-import SymmetricSubgroupAsymptotics.CFSGSymplecticLargeFieldGeneration
-import SymmetricSubgroupAsymptotics.CFSGTwoGenerationBasic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCharTwoEquivalence
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryGeneration
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticTernaryGeneration
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticLargeFieldGeneration
+public import SymmetricSubgroupAsymptotics.CFSGTwoGenerationBasic
+
+@[expose] public section
 
 /-! Actual natural B two-generation in characteristic two and every
 rank at least three, transported through the proved literal restriction
 equivalence. This does not identify the original projective Serre model
 with a classical group by its name. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -21,7 +26,7 @@ theorem symplectic_twoGenerated (r : ℕ) (hr : 3 ≤ r) :
   suffices hp : ∃ x y : CFSGSymplecticSerreMatrices.elementaryRootGroup K r,
       Subgroup.closure ({x, y} : Set (CFSGSymplecticSerreMatrices.elementaryRootGroup K r)) = ⊤ by
     obtain ⟨x, y, hxy⟩ := hp
-    exact ⟨{x, y}, by simpa only [Finset.coe_insert, Finset.coe_singleton] using hxy,
+    exact ⟨{x, y}, by simpa only [Finset.coe_insert, Finset.coe_singleton] using! hxy,
       Finset.card_le_two⟩
   by_cases htwo : Nat.card K = 2
   · obtain ⟨s, rfl⟩ : ∃ s : ℕ, r = s + 3 := ⟨r - 3, by omega⟩

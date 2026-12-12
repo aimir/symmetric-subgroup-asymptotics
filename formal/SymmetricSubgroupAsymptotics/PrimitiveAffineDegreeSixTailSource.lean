@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.C3DegreeSixAlignedLocal
-import SymmetricSubgroupAsymptotics.Non2PreE7UniformQuotientTailSource
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelNumerics
-import SymmetricSubgroupAsymptotics.FiniteGroupPaddedGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.C3DegreeSixAlignedLocal
+public import SymmetricSubgroupAsymptotics.Non2PreE7UniformQuotientTailSource
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelNumerics
+public import SymmetricSubgroupAsymptotics.FiniteGroupPaddedGenerators
+
+@[expose] public section
 
 /-!
 # A complete cold source for aligned degree-six actions
@@ -14,6 +18,7 @@ systems whose ambient action has degree six.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -69,9 +74,9 @@ theorem degreeSix_oddIndex_uniformQuotientBound
   have hUorder := (degreeSix_subgroup_and_quotient_order_le U N).1
   have hQorder := (degreeSix_subgroup_and_quotient_order_le U N).2
   have hAutU : Nat.card (U ≃* U) ≤ 2 ^ 100 := by
-    simpa using mulEquiv_card_le_two_pow_sq_of_order 10 hUorder
+    simpa using! mulEquiv_card_le_two_pow_sq_of_order 10 hUorder
   have hAutQ : Nat.card ((U ⧸ N) ≃* (U ⧸ N)) ≤ 2 ^ 100 := by
-    simpa using mulEquiv_card_le_two_pow_sq_of_order 10 hQorder
+    simpa using! mulEquiv_card_le_two_pow_sq_of_order 10 hQorder
   have hbound := W.quotientEpimorphism_bound hKP (by simp) N b J
   apply hbound.trans
   apply mul_le_mul_of_nonneg_right _ (by positivity)
@@ -95,13 +100,13 @@ theorem degreeSix_alignedAction_uniformQuotientBound
   letI := hN0
   have hHigh' : 3 * Nat.card (Fin 6) <
       20 * Module.finrank (ZMod 3) (primeRelativeCharacters 3 N0) := by
-    simpa using hHigh
+    simpa using! hHigh
   have hUorder := (degreeSix_subgroup_and_quotient_order_le U N).1
   have hQorder := (degreeSix_subgroup_and_quotient_order_le U N).2
   have hAutU : Nat.card (U ≃* U) ≤ 2 ^ 100 := by
-    simpa using mulEquiv_card_le_two_pow_sq_of_order 10 hUorder
+    simpa using! mulEquiv_card_le_two_pow_sq_of_order 10 hUorder
   have hAutQ : Nat.card ((U ⧸ N) ≃* (U ⧸ N)) ≤ 2 ^ 100 := by
-    simpa using mulEquiv_card_le_two_pow_sq_of_order 10 hQorder
+    simpa using! mulEquiv_card_le_two_pow_sq_of_order 10 hQorder
   rcases degreeSix_high_oddIndexOwner_or_binaryBlock hPrimitive
       (A := U) (Ω := Fin 6) N0 (by simp) hHigh' with hOdd |
       ⟨omega0, D, hFibre, hPoints⟩
@@ -134,7 +139,7 @@ theorem degreeSix_alignedAction_uniformQuotientBound
       exact hQorder
     have hAut : Nat.card ((D.originalPermutationImage ⧸ M) ≃*
         (D.originalPermutationImage ⧸ M)) ≤ 2 ^ 100 := by
-      simpa using mulEquiv_card_le_two_pow_sq_of_order 10 hcardQ
+      simpa using! mulEquiv_card_le_two_pow_sq_of_order 10 hcardQ
     have hsum : Nat.card ((D.originalPermutationImage ⧸ M) ≃*
         (D.originalPermutationImage ⧸ M)) + 1 ≤ 2 ^ 102 := by omega
     exact_mod_cast hsum
@@ -168,7 +173,7 @@ theorem coefficient_total_le :
     exact h720.trans (by norm_num)
   have hnormal : Nat.card
       {N : Subgroup (preE7NonPairAction 6 U) // N.Normal} ≤ 2 ^ 100 := by
-    simpa using normalSubgroup_card_le_two_pow_sq 10 horder
+    simpa using! normalSubgroup_card_le_two_pow_sq 10 horder
   have hmenuNat : Nat.card
       {N : Subgroup (preE7NonPairAction 6 U) // N.Normal} * 2 ^ 102 ≤
       2 ^ 202 := by

@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.GoodSylowPrimeOrderOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorPairOrdinaryTail
-import SymmetricSubgroupAsymptotics.QuadraticLogOrdinaryGeneratorTail
-import SymmetricSubgroupAsymptotics.External.CFSG.Parameters
+module
+
+public import SymmetricSubgroupAsymptotics.GoodSylowPrimeOrderOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorPairOrdinaryTail
+public import SymmetricSubgroupAsymptotics.QuadraticLogOrdinaryGeneratorTail
+public import SymmetricSubgroupAsymptotics.External.CFSG.Parameters
+
+@[expose] public section
 
 /-! Actual upper/opposite generation and a selected source-Sylow order
 pay a one-factor ordinary tail from a fixed linear ratio between the Sylow exponent and the field-index exponent. The original surjection to the SAME
 simple factor is retained, so derived/central-quotient models need no
 unproved generating-pair theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorLinearSylowTail
 open PrimitiveSocleRawStructure
@@ -44,7 +49,7 @@ theorem genRank_le_linear_log (hk : D.factorCount = 1)
       (by positivity : (0 : ℝ) < (2 : ℝ) ^ (q.exponent * r))
       (show (2 : ℝ) ^ (q.exponent * r) ≤ (Nat.card X : ℝ) by exact_mod_cast hpow)
     simpa only [Real.logb_pow,Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),
-      mul_one] using hh
+      mul_one] using! hh
   have hsimpleN : MarkedC4.genRank D.Simple ≤ 20 * (q.exponent * r) + 1 :=
     hsimple.trans (Nat.add_le_add_right hcount 1)
   have hsimpleR : (MarkedC4.genRank D.Simple : ℝ) ≤ 20 * L + 1 := by
@@ -77,7 +82,7 @@ theorem genRank_le_ceiling (hk : D.factorCount = 1)
       rw [show (1024 : ℝ) = 2^10 by norm_num, Real.logb_pow,
         Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)]
       norm_num
-    simpa only [hlog1024] using hh
+    simpa only [hlog1024] using! hh
   have hquad : (MarkedC4.genRank G : ℝ) ≤
       2 * (Real.logb 2 (Nat.card X : ℝ))^2 + Real.logb 2 (Nat.card X : ℝ) + 4 := by
     have hL0 := (by norm_num : (0 : ℝ) ≤ 10).trans hL

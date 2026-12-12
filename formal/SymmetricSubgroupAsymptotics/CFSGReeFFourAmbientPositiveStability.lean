@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalAmbientHom
-import SymmetricSubgroupAsymptotics.CFSGRegularSylowPreimageUniqueness
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedAmbientHom
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalAmbientHom
+public import SymmetricSubgroupAsymptotics.CFSGRegularSylowPreimageUniqueness
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedAmbientHom
+
+@[expose] public section
 
 /-! The exceptional automorphism preserves the WHOLE original F4
 positive preimage. It fixes the genuine regular witness, and that
 witness lies in a unique Sylow preimage. This works also for m=0 and
 uses neither ordinary F4 simplicity nor four-simple-root generation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourAmbientPositiveStability
@@ -18,11 +23,11 @@ open CFSGRegularElementSylowPreimage CFSGRegularSylowPreimageUniqueness
 open CFSGReeFFourFixedPositiveFamilies
 local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
 
-private theorem regular_positive (m : ℕ) :
+theorem regular_positive (m : ℕ) :
     modelAmbientHom (Field m) (regularFixed m).val∈AmbientPositive (Field m) :=
   fixedAmbientHom_regular_positive m
 
-private theorem regular_unique (m : ℕ) (g : AmbientGroup (Field m))
+theorem regular_unique (m : ℕ) (g : AmbientGroup (Field m))
     (hg : g⁻¹*modelAmbientHom (Field m) (regularFixed m).val*g∈AmbientPositive (Field m)) :
     g∈Subgroup.normalizer (AmbientPositive (Field m) : Set (AmbientGroup (Field m))) :=
   fixedAmbientHom_regular_unique m g hg

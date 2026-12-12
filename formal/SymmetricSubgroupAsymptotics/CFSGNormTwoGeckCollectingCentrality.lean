@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGAdditiveCollectingCentrality
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterizedCollecting
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRootAdditive
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGAdditiveCollectingCentrality
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterizedCollecting
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRootAdditive
+
+@[expose] public section
 
 /-! The actual simple root centralizes its adjacent positive Weyl
 conjugate. This follows from the proved two-parameter collecting words

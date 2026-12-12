@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.SemisimpleOuterFibre
-import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailSource
-import SymmetricSubgroupAsymptotics.BinaryRankTailFiftyOne
+module
+
+public import SymmetricSubgroupAsymptotics.SemisimpleOuterFibre
+public import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailSource
+public import SymmetricSubgroupAsymptotics.BinaryRankTailFiftyOne
+
+@[expose] public section
 
 /-!
 # SNS2: the weighted fibre of a semisimple normal layer with a binary top
@@ -22,6 +26,7 @@ This weighted bound keeps the factor `2^(l d₂(J))`; the cold bound at
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -122,7 +127,7 @@ theorem completeSource_weighted {b : ℕ}
   have hΨ : C.chart.outerFactor (Real.logb 2 (Nat.card J)) ≤ C.outerFactor b := by
     change C.chart.outerFactor _ ≤ C.chart.outerFactor _
     unfold SemisimpleNormalChart.outerFactor
-    apply Finset.prod_le_prod
+    apply Finset.prod_le_prod₀
     · intro i _
       have := C.chart.factorWeight_nonneg (Real.logb_nonneg (b := 2) (by norm_num)
         (by exact_mod_cast Nat.card_pos : (1 : ℝ) ≤ Nat.card J)) i
@@ -134,6 +139,10 @@ theorem completeSource_weighted {b : ℕ}
         (Nat.card (GroupEpimorphism J (U ⧸ N.1)) : ℝ) :=
     Finset.sum_le_sum (fun N _ => fusionSurvivingEpiCount_le_groupEpimorphism_card U P N J)
   have houter := C.chart.outerSum_le (J := J)
+  rw [show Fintype.ofFinite (Subgroup U) = (inferInstance : Fintype (Subgroup U))
+    from Subsingleton.elim _ _,
+    show Fintype.ofFinite (Subgroup (U ⧸ C.E)) =
+      (inferInstance : Fintype (Subgroup (U ⧸ C.E))) from Subsingleton.elim _ _] at houter
   have hR := C.quotientSum_le J
   have hΨ0 : 0 ≤ C.chart.outerFactor (Real.logb 2 (Nat.card J)) :=
     C.chart.outerFactor_nonneg (Real.logb_nonneg (by norm_num)

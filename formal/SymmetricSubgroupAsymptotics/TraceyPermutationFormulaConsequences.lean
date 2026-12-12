@@ -24,7 +24,7 @@ theorem traceyRefinedCapacity_binaryFormula {s H d : ℕ} (hs : 2 ≤ s)
   · left
     let a := s.factorization 2
     have hseq : s = 2 ^ a := by
-      simpa only [ho1, mul_one] using
+      simpa only [ho1, mul_one] using!
         (Nat.ordProj_mul_ordCompl_eq_self s 2).symm
     have ha : 1 ≤ a := by
       by_contra hn
@@ -34,18 +34,18 @@ theorem traceyRefinedCapacity_binaryFormula {s H d : ℕ} (hs : 2 ≤ s)
     have hK : traceyBinaryK s = a := by
       rw [hseq, traceyBinaryK_two_pow]
     refine ⟨?_, ?_⟩
-    · simpa only [hseq, Nat.ordProj_self_pow Nat.prime_two] using hdcard
+    · simpa only [hseq, Nat.ordProj_self_pow Nat.prime_two] using! hdcard
     · have hbound := hb.primePower 2 a Nat.prime_two ha hseq
       dsimp only at hbound
       have hreal : (H : ℝ) * (2 : ℝ) ^ a ≤
           (s : ℝ) * (a.choose (a / 2) : ℝ) := by
-        simpa only [Nat.reduceSub, Nat.mul_one, Nat.cast_one, one_mul] using
+        simpa only [Nat.reduceSub, Nat.mul_one, Nat.cast_one, one_mul] using!
           (le_div_iff₀ (by positivity : (0 : ℝ) < 2 ^ (a * (2 - 1)))).mp hbound
       have hH : H * 2 ^ a ≤ s * a.choose (a / 2) := by
         exact_mod_cast hreal
       rw [hK]
       exact (Nat.mul_le_mul_left (2 ^ a) hd).trans (by
-        simpa only [Nat.mul_comm] using hH)
+        simpa only [Nat.mul_comm] using! hH)
   · right
     refine ⟨ho1, ?_⟩
     rw [largestPrimePower, max_mul, one_mul, Finset.sup_mul₀]
@@ -69,13 +69,13 @@ theorem traceyRefinedCapacity_binaryFormula {s H d : ℕ} (hs : 2 ≤ s)
       hprime hq2 (by omega) hdiv
     have hqpos : (0 : ℝ) < q := by exact_mod_cast hprime.pos
     have hreal : (H : ℝ) * (q : ℝ) ^ (ordCompl[2] s).factorization q ≤ s := by
-      simpa only [Nat.cast_one, one_mul] using
+      simpa only [Nat.cast_one, one_mul] using!
         (le_div_iff₀ (by positivity :
           (0 : ℝ) < (q : ℝ) ^ (ordCompl[2] s).factorization q)).mp hbound
     have hH : H * q ^ (ordCompl[2] s).factorization q ≤ s := by
       exact_mod_cast hreal
     exact (Nat.mul_le_mul_left _ hd).trans (by
-      simpa only [Nat.mul_comm] using hH)
+      simpa only [Nat.mul_comm] using! hH)
 
 /-- Refined generation of the actual stabilizer's trivial line controls
 all subrepresentations of the original permutation module. -/
@@ -92,10 +92,10 @@ theorem TraceyRefinedInducedModuleInput.permutation
   have hindex : (MulAction.stabilizer G x).index = Nat.card X :=
     MulAction.index_stabilizer_of_transitive G x
   obtain ⟨H, hb, hgen⟩ := hTracey 2 G (MulAction.stabilizer G x)
-    (by simpa only [hindex] using hs) (ZMod 2)
+    (by simpa only [hindex] using! hs) (ZMod 2)
     (Representation.trivial (ZMod 2) (MulAction.stabilizer G x) (ZMod 2))
   refine ⟨H, ?_, ?_⟩
-  · simpa only [Module.finrank_self, hindex] using hb
+  · simpa only [Module.finrank_self, hindex] using! hb
   · exact hgen.of_injective (PermutationStabilizerInduced.toInduced x)
       (PermutationStabilizerInduced.toInduced_injective x)
 
@@ -128,6 +128,6 @@ theorem TraceyRefinedInducedModuleInput.binaryFormula
       rw [hone]
       left
       have hd1 : d ≤ 1 := by omega
-      simpa [traceyBinaryK] using And.intro hd1 hd1
+      simpa [traceyBinaryK] using! And.intro hd1 hd1
 
 end SymmetricSubgroupAsymptotics

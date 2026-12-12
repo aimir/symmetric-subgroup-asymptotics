@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.WeightedCriticalAssembly
-import SymmetricSubgroupAsymptotics.PerturbedQuartic
-import SymmetricSubgroupAsymptotics.CriticalCanonicalProfiles
+module
+
+public import SymmetricSubgroupAsymptotics.WeightedCriticalAssembly
+public import SymmetricSubgroupAsymptotics.PerturbedQuartic
+public import SymmetricSubgroupAsymptotics.CriticalCanonicalProfiles
+
+@[expose] public section
 
 /-!
 # Exponentially accurate even critical-family count

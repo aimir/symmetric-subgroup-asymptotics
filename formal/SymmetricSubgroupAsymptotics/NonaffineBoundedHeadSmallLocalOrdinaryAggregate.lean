@@ -7,6 +7,7 @@ coefficient and the rounded strictly-smaller top ceiling. The public
 bounds state head/coefficient budgets, not an assumed fitting inequality.
 No simple-generation, outer-order, or permutation-generator input is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.NonaffineBoundedHeadSmallLocalOrdinaryAggregate
 open ActualWreathChiefUnitMinimumRate
@@ -53,8 +54,8 @@ private theorem cost_of_constants (r t lo : ℕ) (hr : 2 ≤ r) (ht : 2 ≤ t) (
 private theorem log_degree_le_five (r : ℕ) (hr : 2 ≤ r) (hsmall : r < 32) :
     Real.logb 2 (r : ℝ) ≤ 5 := by
   have hh := IntegerLogSquareRootCeilingCertificate.log_upper r 1 5 (by omega) (by decide)
-    (by simpa only [pow_one] using (show r ≤ 2^5 by omega))
-  simpa only [Nat.cast_one,div_one] using hh
+    (by simpa only [pow_one] using! (show r ≤ 2^5 by omega))
+  simpa only [Nat.cast_one,div_one] using! hh
 
 /-- Ten genuine ordinary head generators pay every top in local degrees
 20..31. In degrees20..21 the actual outer coefficient must be at most
@@ -66,10 +67,10 @@ theorem ten_generator_cost_le (r t : ℕ) (hr : 20 ≤ r) (hsmall : r < 32) (ht 
       (r : ℝ)*(t : ℝ)/Real.sqrt (Real.logb 2 ((r : ℝ)*(t : ℝ))) := by
   have hLU := log_degree_le_five r (by omega) hsmall
   by_cases hl : r < 22
-  · have hb3 : b ≤ 3 := by simpa only [if_pos hl] using hb
+  · have hb3 : b ≤ 3 := by simpa only [if_pos hl] using! hb
     exact cost_of_constants r t 20 (by omega) ht hr H b 5 10 3 (5/2) 3
       hH0 hb0 hH hb3 hLU (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  · have hb4 : b ≤ 4 := by simpa only [if_neg hl] using hb
+  · have hb4 : b ≤ 4 := by simpa only [if_neg hl] using! hb
     exact cost_of_constants r t 22 (by omega) ht (by omega) H b 5 10 4 (5/2) 3
       hH0 hb0 hH hb4 hLU (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 

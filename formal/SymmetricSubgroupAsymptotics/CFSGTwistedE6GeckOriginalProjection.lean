@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckProjectiveSylowOrder
-import Mathlib.Tactic.Linarith
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckProjectiveSylowOrder
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! Literal surjections from J and its SAME Derived action range to the
 ORIGINAL twisted E6 model. The named positive Sylow restriction is
 injective after the central quotient, by the proved disjoint Sylow pair. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

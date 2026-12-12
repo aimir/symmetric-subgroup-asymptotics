@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianPairTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianPairTransport
+
+@[expose] public section
 
 /-! Exact matrix pullback and coefficient recovery for the literal
 sigma(v) dot H*w pairing. These identities hold in characteristic two

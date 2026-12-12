@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexMiddlePlane
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexMiddlePlane
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! The actual last-plane action of the U-normalizer is multiplicative.
 Both flags used to construct it were reconstructed from the SAME U.
 The action is not assumed to be orientation preserving. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -35,9 +40,9 @@ theorem middle_basis_perp (s : ℕ) (i : Fin 2) :
       positivePerpendicular K (s + 4) (s + 3) := by
   by_cases hi : i = 0
   · simpa only [middleIndex, if_pos hi, middleCoordinate, Bool.false_eq_true, if_false]
-      using middle_basis_perpendicular K s false
+      using! middle_basis_perpendicular K s false
   · simpa only [middleIndex, if_neg hi, middleCoordinate, if_true]
-      using middle_basis_perpendicular K s true
+      using! middle_basis_perpendicular K s true
 
 theorem middleMatrix_mul (s : ℕ) (A B : elementaryRootGroup K (s + 4))
     (hA : A ∈ Subgroup.normalizer

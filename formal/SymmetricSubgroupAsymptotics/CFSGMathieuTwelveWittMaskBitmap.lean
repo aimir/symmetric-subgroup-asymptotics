@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.CFSGMathieuTwelveYRawPointMaskCoding
 /-! Necessary bitmap coding for the132 SAME original Witt hexads. A false
 bit excludes membership. No converse or collision-free encoding is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators Classical
@@ -39,7 +40,7 @@ private theorem chunk_sound (start : ℕ) (h : chunk start = true)
     change (start+(k.val-start))%132 = k.val
     have hk := k.isLt
     omega
-  simpa only [he] using ht
+  simpa only [he] using! ht
 
 theorem original_witt_bits (k : Fin 132) :
     bitmap.testBit (blockMask (wittBlockAt k)) = true := by

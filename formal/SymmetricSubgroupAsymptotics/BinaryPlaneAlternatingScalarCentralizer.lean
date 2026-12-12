@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryCubicScalarLinearRepresentation
 representation needed for the polynomial witness. All operators are
 restrictions of the actual linear image in its constructed chart. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneAlternatingScalarCentralizer

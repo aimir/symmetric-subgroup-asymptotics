@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineOrdinaryGeneratorRank
-import SymmetricSubgroupAsymptotics.PermutationAutomorphismPuncturedAction
-import SymmetricSubgroupAsymptotics.TernaryFourBlockPermutationGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineOrdinaryGeneratorRank
+public import SymmetricSubgroupAsymptotics.PermutationAutomorphismPuncturedAction
+public import SymmetricSubgroupAsymptotics.TernaryFourBlockPermutationGenerators
+
+@[expose] public section
 
 /-! The sole four-point affine base uses the actual complement on
 three nonidentity translations. Its order divides six; the large case
 is the full faithful S4 action, whose two generators are already proved.
 No list of subgroups or affine catalogue is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineFourOrdinaryGenerators
@@ -15,10 +20,10 @@ theorem symmetric_four_genRank_le_two : MarkedC4.genRank (Equiv.Perm (Fin 4)) �
   let S : Finset (Equiv.Perm (Fin 4)) :=
     {TernaryFourBlockPermutationGenerators.c,TernaryFourBlockPermutationGenerators.s}
   have hgen : Subgroup.closure (S:Set (Equiv.Perm (Fin 4)))=⊤ := by
-    simpa only [S,Finset.coe_insert,Finset.coe_singleton] using
+    simpa only [S,Finset.coe_insert,Finset.coe_singleton] using!
       TernaryFourBlockPermutationGenerators.symmetric_generated
   have hcard : S.card ≤ 2 := by
-    simpa only [S,Finset.card_singleton] using
+    simpa only [S,Finset.card_singleton] using!
       Finset.card_insert_le TernaryFourBlockPermutationGenerators.c
         ({TernaryFourBlockPermutationGenerators.s} : Finset (Equiv.Perm (Fin 4)))
   exact (MarkedC4.genRank_le hgen).trans hcard
@@ -32,7 +37,7 @@ theorem genRank_le_two {G : Type} [Group G] [Finite G]
     have h := PermutationAutomorphismPuncturedAction.card_dvd_punctured_factorial
       (P.complementAction x) (P.complementAction_injective x)
     simpa only [P.card_eq x,Nat.card_fin,Nat.reduceSub,
-      show Nat.factorial 3=6 by decide] using h
+      show Nat.factorial 3=6 by decide] using! h
   by_cases hsmall : Nat.card (P.complement x) ≤ 3
   · have hr : MarkedC4.genRank (P.complement x) ≤ 1 := by
       by_contra h
@@ -52,7 +57,7 @@ theorem genRank_le_two {G : Type} [Group G] [Finite G]
         norm_num at hd
       · exact h
     have hfactor : Nat.card G=Nat.card (Fin 4)*Nat.card (P.complement x) := by
-      simpa only [P.card_eq x] using (P.isComplement'_complement x).card_mul.symm
+      simpa only [P.card_eq x] using! (P.isComplement'_complement x).card_mul.symm
     let f : G →* Equiv.Perm (Fin 4) := MulAction.toPermHom G (Fin 4)
     have hf : Function.Injective f := MulAction.toPerm_injective
     have hcard : Nat.card G=Nat.card (Equiv.Perm (Fin 4)) := by

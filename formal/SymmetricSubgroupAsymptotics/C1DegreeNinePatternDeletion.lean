@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.C1DegreeNineRankBudget
-import SymmetricSubgroupAsymptotics.FusionComplementOrbits
-import SymmetricSubgroupAsymptotics.TernaryHighOwnerCapacity
+module
+
+public import SymmetricSubgroupAsymptotics.C1DegreeNineRankBudget
+public import SymmetricSubgroupAsymptotics.FusionComplementOrbits
+public import SymmetricSubgroupAsymptotics.TernaryHighOwnerCapacity
+
+@[expose] public section
 
 /-!
 # The one-C3 source pattern survives deletion of a nonmarker orbit
@@ -13,6 +17,7 @@ to the displayed chart.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

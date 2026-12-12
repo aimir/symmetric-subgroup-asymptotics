@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryClearingParameters
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalFixedSpace
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryClearingParameters
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRadicalFixedSpace
+
+@[expose] public section
 
 /-! A literal signed-isotropic hyperbolic column with nonzero last
 coordinate is cleared by one actual radical array. The central radical

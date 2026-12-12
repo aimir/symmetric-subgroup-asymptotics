@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6RelativeWeylOrbits
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6RelativeWeylOrbits
+
+@[expose] public section
 
 /-! Every literal E6 Weyl action commuting with the pinned diagram
 involution is the action of an actual word in the four folded orbit

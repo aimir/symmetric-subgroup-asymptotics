@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.AffineComponentWidthCost
-import SymmetricSubgroupAsymptotics.GrowingMenuMassSubquadraticLogSquared
+module
+
+public import SymmetricSubgroupAsymptotics.AffineComponentWidthCost
+public import SymmetricSubgroupAsymptotics.GrowingMenuMassSubquadraticLogSquared
+
+@[expose] public section
 
 /-!
 # Subquadratic menu growth of the imprimitive affine coefficient
@@ -10,6 +14,7 @@ linear source logarithm.  This file proves that the width-only cost is
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped Classical
@@ -42,7 +47,7 @@ private theorem eventually_log_four_le_sqrt
   have hlogbound : Real.log ((n : ℝ) + 2) ≤
       δ * ((n : ℝ) + 2) ^ (1 / 8 : ℝ) := by
     simpa only [Real.norm_eq_abs, abs_of_nonneg hlog0,
-      abs_of_nonneg hrpow0] using hn
+      abs_of_nonneg hrpow0] using! hn
   have hpow := pow_le_pow_left₀ hlog0 hlogbound 4
   have hrpow : (((n : ℝ) + 2) ^ (1 / 8 : ℝ)) ^ (4 : ℕ) =
       Real.sqrt ((n : ℝ) + 2) := by
@@ -63,7 +68,7 @@ private theorem eventually_log_four_le_sqrt
     have hCle : C ≤ C + 1 := by linarith
     have hden : 0 < 4 * (C + 1) := by positivity
     have hδε' : 4 * (C + 1) * δ ≤ ε :=
-      by simpa [mul_comm] using (le_div_iff₀ hden).mp hδε
+      by simpa [mul_comm] using! (le_div_iff₀ hden).mp hδε
     nlinarith [mul_nonneg hC hδ.le]
   calc
     C * Real.log ((n : ℝ) + 2) ^ 4 ≤
@@ -91,7 +96,7 @@ private theorem natLogSucc_four_le_log_four (w : ℕ) (hw : 1 ≤ w) :
   have hbase : (1 : ℝ) ≤ Real.logb 2 ((w : ℝ) + 2) := by
     have := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
       (by norm_num : (0 : ℝ) < 2) (show (2 : ℝ) ≤ (w : ℝ) + 2 by linarith)
-    simpa [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using this
+    simpa [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using! this
   have hsum : ((Nat.log 2 w + 1 : ℕ) : ℝ) ≤
       2 * Real.logb 2 ((w : ℝ) + 2) := by
     calc
@@ -150,7 +155,7 @@ theorem eventually_affineComponentWidthCost_le
   have hfirst : 100 * X * Real.sqrt X * L ^ 2 ≤
       (ε / 3) * X ^ 2 := by
     have hsqrtMul : Real.sqrt X * Real.sqrt X = X := by
-      simpa only [pow_two] using hsqrtSq
+      simpa only [pow_two] using! hsqrtSq
     calc
       100 * X * Real.sqrt X * L ^ 2 =
           X * Real.sqrt X * (100 * L ^ 2) := by ring
@@ -159,10 +164,10 @@ theorem eventually_affineComponentWidthCost_le
       _ = (ε / 3) * X ^ 2 := by rw [hsqrtMul]; ring
   have hdenpos : 0 < q := by
     have : 0 < 300 / ε := div_pos (by norm_num) hε
-    exact this.trans_le (by simpa [q, X] using hdenw)
+    exact this.trans_le (by simpa [q, X] using! hdenw)
   have hthree : 300 ≤ ε * q := by
     have := (div_le_iff₀ hε).mp (show 300 / ε ≤ q by
-      simpa [q, X] using hdenw)
+      simpa [q, X] using! hdenw)
     nlinarith
   have hfrac : 100 / q ≤ ε / 3 := by
     apply (div_le_iff₀ hdenpos).2
@@ -221,7 +226,7 @@ theorem affineComponentWidthCost_rpow_envelope
         _ ≤ K := by dsimp [K]; linarith
     have hexp0 : 0 ≤ ε * (w : ℝ) ^ 2 := mul_nonneg hε.le (sq_nonneg _)
     have hpow1 : 1 ≤ (2 : ℝ) ^ (ε * (w : ℝ) ^ 2) := by
-      simpa only [Real.one_rpow] using
+      simpa only [Real.one_rpow] using!
         (Real.rpow_le_rpow (by norm_num : (0 : ℝ) ≤ 1)
           (by norm_num : (1 : ℝ) ≤ 2) hexp0)
     calc

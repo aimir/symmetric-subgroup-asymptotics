@@ -12,6 +12,7 @@ translation intersection.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
@@ -39,7 +40,7 @@ theorem translationIntersection_le_blockKernel :
     MonoidHom.mem_ker.mp ha
   have hright := congrArg PermutationalWreathProduct.right hcompressed
   simpa only [PermutationalWreathProduct.mapBase_right,
-    PermutationalWreathProduct.one_right] using congrArg Subtype.val hright
+    PermutationalWreathProduct.one_right] using! congrArg Subtype.val hright
 
 /-- Vanishing of the selected affine translation coordinate forces
 vanishing of the original evaluation on the selected block. -/
@@ -70,7 +71,7 @@ theorem translationCoordinate_ker_le_originalBlockEvaluation_ker :
       PermutationalWreathProduct.Compression.kernelCoordinate
           (ambientEmbedding block) (localMap block P) block.base a = 1 := by
     apply (localKernelEquiv block P).symm.injective
-    simpa only [coordinate, MonoidHom.comp_apply, map_one] using
+    simpa only [coordinate, MonoidHom.comp_apply, map_one] using!
       MonoidHom.mem_ker.mp ha
   have hlocal :
       ActualBlockWreathEmbedding.localCoordinate block.map
@@ -92,7 +93,7 @@ theorem translationCoordinate_ker_le_originalBlockEvaluation_ker :
     have haInvFix : a.1⁻¹ • block.base = block.base := by
       exact congrArg (fun z : Equiv.Perm block.Points => z block.base) htopInv
     rw [haInvFix] at hh
-    simpa only [mul_smul, smul_inv_smul, inv_smul_smul] using hh
+    simpa only [mul_smul, smul_inv_smul, inv_smul_smul] using! hh
   exact hfix
 
 /-- One literal affine translation coordinate separates the whole

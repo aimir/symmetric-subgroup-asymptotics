@@ -6,6 +6,7 @@ exhaustion directly. This only removes an unused intermediate catalogue
 representation; every source, normal quotient weight and residual choice is
 passed through the same checked conversion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
 

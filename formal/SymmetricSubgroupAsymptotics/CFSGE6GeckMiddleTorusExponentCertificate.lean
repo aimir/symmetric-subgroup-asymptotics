@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorusWeylAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorusWeylAction
+
+@[expose] public section
 
 /-! A bounded six-by-six cocharacter certificate for middle torus
 inversion. Six separate reflection steps avoid reduction of a nested
 matrix product. The final monomial identity holds in every commutative
 group, independently of a field or a group-realization assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -13,10 +18,10 @@ open CFSGIntegerMatrixPowerHom CFSGIntegerReflectionPowerHom
 open CFSGE6GeckProductTorusWeylAction
 local notation "A" => CartanMatrix.E₆
 
-private def twoColumns (v w : Fin 6→ℤ) : Matrix (Fin 6) (Fin 6) ℤ :=
+def twoColumns (v w : Fin 6→ℤ) : Matrix (Fin 6) (Fin 6) ℤ :=
   fun i j=>if j=2 then v i else if j=3 then w i else 0
 
-private def stages : Fin 7→Matrix (Fin 6) (Fin 6) ℤ := ![
+def stages : Fin 7→Matrix (Fin 6) (Fin 6) ℤ := ![
   twoColumns ![0,0,1,0,1,0] ![0,0,0,1,0,0],
   twoColumns ![0,0,1,2,1,0] ![0,0,0,-1,0,0],
   twoColumns ![0,0,1,2,1,0] ![0,0,0,-1,-1,0],

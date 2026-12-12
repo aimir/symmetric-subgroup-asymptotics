@@ -11,6 +11,7 @@ nonidentity complement element fixes a proper subgroup of order at most
 three. The full-intersection and proper-intersection counts are combined
 without assuming subgroup class monotonicity or a supplied splitting. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.NineElementSemidirectSubgroupClassGap

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierOriginalCyclicFourHall
-import SymmetricSubgroupAsymptotics.BinaryNoncriticalActionRankGap
-import SymmetricSubgroupAsymptotics.BinaryTerminalPermutationRank
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierOriginalCyclicFourHall
+public import SymmetricSubgroupAsymptotics.BinaryNoncriticalActionRankGap
+public import SymmetricSubgroupAsymptotics.BinaryTerminalPermutationRank
+
+@[expose] public section
 
 /-! Rank and terminal-defect bounds for the same thirteen original
 noncritical colors used by the physical Hall consumer. The C4 color here
@@ -8,6 +12,7 @@ is its actual translation range on ZMod4; no identification with a separate
 Fin4 generator tuple or with that tuple's normalizer is made.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierOriginalCyclicFourHall

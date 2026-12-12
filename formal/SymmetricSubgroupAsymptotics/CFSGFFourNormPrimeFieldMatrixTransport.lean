@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourNormSparseWordMatrix
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourNormSparseWordMatrix
+
+@[expose] public section
 
 /-! One-way original-word equality and commutation transfer to the SAME
 prime-field norm matrix. No faithfulness of the norm representation is
 assumed: coefficient-ring injectivity alone transfers the equality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourNormPrimeFieldMatrixTransport
@@ -41,6 +46,6 @@ theorem wordMatrix_commute_of_wordValue_commute (s t : List Letter)
   have hm := wordMatrix_eq_of_wordValue_eq K (s++t) (t++s) hw
   change wordMatrix (ZMod 2) s*wordMatrix (ZMod 2) t=
     wordMatrix (ZMod 2) t*wordMatrix (ZMod 2) s
-  simpa only [wordMatrix_append] using hm
+  simpa only [wordMatrix_append] using! hm
 
 end SymmetricSubgroupAsymptotics.CFSGFFourNormPrimeFieldMatrixTransport

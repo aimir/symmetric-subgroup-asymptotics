@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOddMiddleConstancy
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOddMiddleScale
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOddMiddleConstancy
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOddMiddleScale
+
+@[expose] public section
 
 /-! Uniform odd-dimensional reconstruction in the literal signed unitary coordinates. The finite field may have order two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
@@ -20,7 +25,7 @@ theorem unitaryOdd_middle_chart_norm_one (q : CFSG.PrimePower) (m : ℕ)
   have hp : hermitianPair sig H p p = -d := by
     have hh := unitaryOddProjection_norm q m (unitaryOddOutsideVector q m R)
     simpa only [unitaryOddOutsideVector_norm,unitaryOddOutsideVector_middle,
-      map_one,mul_one,one_mul,zero_sub] using hh
+      map_one,mul_one,one_mul,zero_sub] using! hh
   have hn : hermitianPair sig H (p + c • unitaryOddMiddle q m) (p + c • unitaryOddMiddle q m) = 0 :=
     Q.property.2 _ hc
   have he := hermitian_orthogonal_sum_self sig H p (unitaryOddMiddle q m) c

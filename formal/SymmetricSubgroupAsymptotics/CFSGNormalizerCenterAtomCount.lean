@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGNormalizerCenterAtoms
-import Mathlib.Algebra.Group.Subgroup.Finite
-import Mathlib.Data.Fintype.Card
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormalizerCenterAtoms
+public import Mathlib.Algebra.Group.Subgroup.Finite
+public import Mathlib.Data.Fintype.Card
+
+@[expose] public section
 
 /-! Distinct actual normalizer-centre atoms have disjoint nonidentity
 elements. Hence there are at most |Z(P)|-1 intrinsic local choices,
 without classifying a group of order four or enumerating subgroups. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormalizerCenterAtoms
 variable {G : Type*} [Group G]

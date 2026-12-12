@@ -7,6 +7,7 @@ import Mathlib.Tactic.Group
 A symmetric centralizer contained in A_n forces a distinct-odd FULL
 partition, including the fixed-point parts of length one. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.AlternatingConjugacyPartitionFibres
@@ -64,7 +65,7 @@ theorem centralizer_implies_distinct_odd (g:Perm I)
     · subst a
       rw [Multiset.count_eq_zero.mpr h1,Multiset.count_replicate_self,zero_add]
       exact hk
-    · simpa only [Multiset.count_replicate,if_neg (Ne.symm ha),add_zero] using hcount a
+    · simpa only [Multiset.count_replicate,if_neg (Ne.symm ha),add_zero] using! hcount a
   · intro a ha
     rw [Perm.parts_partition,Multiset.mem_add] at ha
     rcases ha with ha|ha

@@ -8,6 +8,9 @@ import SymmetricSubgroupAsymptotics.BinaryTwistedQuartetLoewyAugmentations
 chart, with actual two regular involutions belonging to the SAME normal
 Klein lift. All section head inputs can therefore be bound together. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneZeroOddOriginalCubicChart
 open BinaryPlanePermutationAffineEquiv
@@ -77,7 +80,7 @@ theorem exists_chart (U : Subgroup (Equiv.Perm (Fin 16)))
     have hq : q^3=1 := Subtype.ext hac
     have hh := congrArg (BinaryPlaneZeroOddDichotomy.localStabilizer C) hq
     simpa only [map_pow,map_one,BinaryPlaneZeroOddDichotomy.localStabilizer,
-      q,L,base_zero] using hh
+      q,L,base_zero] using! hh
   obtain ⟨E,hE⟩ := BinaryPlaneCubicBinaryChart.exists_chart L hLc hLn
   let F : Space ≃ₗ[ZMod 2] Space :=
     (BinaryPlaneActualRegularBinaryGauge.chart C l).trans

@@ -1,17 +1,23 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckIntegralCoefficients
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOrthogonalTripleAdjoint
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSingleRootAdjoint
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckGeneratedLieInvariance
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckIntegralCoefficients
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOrthogonalTripleAdjoint
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSingleRootAdjoint
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckGeneratedLieInvariance
+
+@[expose] public section
 
 /-! The actual folded short generator has adjoint fourth power zero on
 the SAME original G2 rational image inside the D4 Geck Lie algebra.
 The cubic coefficient is retained; no ambient matrix-cube assertion or
 field reduction of a rational vector space is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckImageAdjoint
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 open CFSGGTwoD4GeckGenerators CFSGGTwoD4GeckSerreRepresentation
 open CFSGGTwoD4GeckIntegralCoefficients CFSGTrialityD4NormTwo
 open CFSGTrialityGeckDiagramCovariance CFSGTrialityFixedWeylWords

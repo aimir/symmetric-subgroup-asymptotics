@@ -1,11 +1,16 @@
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Fintype.Card
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Fintype.Card
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Three bounded subsets sharing a point cannot cover a finite set of
 size at least three times their bound. The shared point supplies the
 strict saving at the smallest field order. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGThreeSetAvoidance
 variable {S : Type*} [Fintype S]
 

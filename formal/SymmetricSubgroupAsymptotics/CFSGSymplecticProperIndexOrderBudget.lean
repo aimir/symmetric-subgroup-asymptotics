@@ -9,6 +9,7 @@ ORIGINAL C model. The stronger original root-star bound pays the full
 matrix space uniformly in rank; the actual outer reconstruction is
 bounded separately. No order, index or automorphism callback remains. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticProperIndexOrderBudget

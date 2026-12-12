@@ -1,10 +1,15 @@
-import Mathlib.Logic.Equiv.Defs
-import Mathlib.Logic.Equiv.Basic
-import Mathlib.GroupTheory.Perm.Basic
+module
+
+public import Mathlib.Logic.Equiv.Defs
+public import Mathlib.Logic.Equiv.Basic
+public import Mathlib.GroupTheory.Perm.Basic
+
+@[expose] public section
 
 /-! An explicit permutation sends one ordered distinct pair to another.
 Only two literal swaps are used; no finite permutation census is needed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPairPermutation
 variable {I : Type*} [DecidableEq I]
 

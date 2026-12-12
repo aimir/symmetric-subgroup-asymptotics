@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7CompleteSourceComparator
-import SymmetricSubgroupAsymptotics.Non2PreE7SemisimpleTemplate
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7CompleteSourceComparator
+public import SymmetricSubgroupAsymptotics.Non2PreE7SemisimpleTemplate
+
+@[expose] public section
 
 /-!
 # Existing semisimple sources as direct complete-source certificates
@@ -11,18 +15,19 @@ every literal normal subgroup.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 
 namespace SymmetricSubgroupAsymptotics
 namespace Non2UnipotentPrefixFiniteMenu
 
-private theorem coefficient_le_axis_total
+theorem coefficient_le_axis_total
     {w : ℕ} (U : Subgroup (Equiv.Perm (Fin w))) (c : ℝ) (hc : 0 ≤ c) :
     c ≤ fusionAxisEnvelopeTotal U (fun _ => c) := by
   unfold fusionAxisEnvelopeTotal
   let N : {N : Subgroup U // N.Normal} := ⟨⊥, inferInstance⟩
-  simpa only using Finset.single_le_sum
+  simpa only using! Finset.single_le_sum
     (f := fun _ : {N : Subgroup U // N.Normal} => c)
     (fun _ _ => hc) (Finset.mem_univ N)
 

@@ -8,6 +8,9 @@ are the proved25/81/5 outputs. Degree8 uses proved actual facts, while every
 degree16 branch stops at an actual elementary translation-kernel source.
 The original finite catalogue APIs and their certificates remain unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
 open PrimitiveAffineImprimitiveBlockTransfer

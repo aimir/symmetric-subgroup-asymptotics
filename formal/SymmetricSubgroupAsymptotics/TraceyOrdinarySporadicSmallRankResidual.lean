@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.TraceyOrdinarySporadicPairResidual
-import SymmetricSubgroupAsymptotics.CFSGJ4Generation
-import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorTripleOrdinaryTail
+module
+
+public import SymmetricSubgroupAsymptotics.TraceyOrdinarySporadicPairResidual
+public import SymmetricSubgroupAsymptotics.CFSGJ4Generation
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorTripleOrdinaryTail
+
+@[expose] public section
 
 /-! The actual three-generator J4 presentation also pays the original
 primitive coarse ordinary bound from degree32. Together with the twenty
@@ -8,6 +12,7 @@ proved sporadic pairs, only Tits and five sporadic tags remain above32.
 Small original actions and block fibres remain explicit, and the same
 retained numerical callback is used throughout. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.TraceyOrdinarySporadicSmallRankResidual
@@ -76,8 +81,8 @@ theorem actual_residual_of_failed_coarse
         subst i
         obtain ⟨e⟩ := he
         have hh := j4_genRank_le_ceiling remaining D hk e
-          (by simpa only [Nat.card_fin] using (show 32 ≤ n by omega))
-        exact not_lt_of_ge (by simpa only [Nat.card_fin] using hh) hbad
+          (by simpa only [Nat.card_fin] using! (show 32 ≤ n by omega))
+        exact not_lt_of_ge (by simpa only [Nat.card_fin] using! hh) hbad
   · exact Or.inr hr
 
 include remaining in

@@ -7,6 +7,7 @@ p-group congruence, and its action on either fixed binary fibre is trivial.
 No transitivity, kernel independence, or catalogue hypothesis is needed. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

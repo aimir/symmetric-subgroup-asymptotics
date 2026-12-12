@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.AlternatingFourTernaryActualSubgroupNormalGe
 normal generators on every original normal subgroup. The exact image in
 the signed affine model retains every sign/translation correlation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ProductBlockFrame
 

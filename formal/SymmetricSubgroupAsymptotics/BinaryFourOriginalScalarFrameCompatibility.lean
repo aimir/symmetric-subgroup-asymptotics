@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.BinaryFourCanonicalTopScalarEnvelope
 representation and the same actual original quotient map. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryFourBlockAugmentation

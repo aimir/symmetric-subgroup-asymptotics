@@ -1,21 +1,26 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeEightThreeImages
-import SymmetricSubgroupAsymptotics.GeneralThreeTwoRowGenerators
-import SymmetricSubgroupAsymptotics.DerivedGeneratorWords
-import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeEightThreeImages
+public import SymmetricSubgroupAsymptotics.GeneralThreeTwoRowGenerators
+public import SymmetricSubgroupAsymptotics.DerivedGeneratorWords
+public import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
+
+@[expose] public section
 
 /-! The three surviving actual degree-eight complement models already
 have checked ordinary row generators. Their third displayed generator is
 the identity, so two ordinary generators suffice. No new coverage or
 subgroup census is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
 namespace SymmetricSubgroupAsymptotics.GeneralThreeTwoSurvivingOrdinaryGenerators
 
-private def rowIndex : Fin 3 → Fin 15 := ![4,14,7]
+def rowIndex : Fin 3 → Fin 15 := ![4,14,7]
 
-private def triple (i : Fin 3) : Fin 3 → GeneralThreeTwoMatrixEncoding.Ambient :=
+def triple (i : Fin 3) : Fin 3 → GeneralThreeTwoMatrixEncoding.Ambient :=
   GeneralThreeTwoRowGenerators.generators (rowIndex i)
 
 private theorem triple_last (i : Fin 3) : triple i 2 = 1 := by

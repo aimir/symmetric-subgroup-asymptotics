@@ -6,6 +6,7 @@ uses `3 = 3⁻¹` modulo four; its conjugation formula is checked on the
 displayed ternary matrices, without enumerating the wreath group. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

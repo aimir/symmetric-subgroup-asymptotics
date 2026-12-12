@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticInitialTori
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticInitialTori
+
+@[expose] public section
 
 /-! The first two positive long-root groups are actual conjugates of
 the original terminal negative root. These are genuine elements of the
@@ -22,7 +26,7 @@ theorem coxeter_transvection_conjugation (K : Type) [Field K] (r : ℕ)
       using coxeterSign_ne_zero K r j)
   rw [← he] at h
   have hv := congrArg Units.val h
-  simpa only [Units.val_mul,
+  simpa only [Subgroup.coe_mul, Subgroup.coe_inv, Units.val_mul,
     CFSGMonomialUnitRootAction.transvectionUnit_val, Equiv.symm_symm,
     Function.comp_apply, Equiv.symm_apply_apply] using hv
 

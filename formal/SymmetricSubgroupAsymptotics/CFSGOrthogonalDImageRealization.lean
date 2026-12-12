@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIntegralRealization
-import SymmetricSubgroupAsymptotics.CFSGSerreSquareZeroMatrixActions
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryCenter
-import SymmetricSubgroupAsymptotics.CFSGUnitConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIntegralRealization
+public import SymmetricSubgroupAsymptotics.CFSGSerreSquareZeroMatrixActions
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryCenter
+public import SymmetricSubgroupAsymptotics.CFSGUnitConjugation
+
+@[expose] public section
 
 /-! The original D model and literal natural root group act on the SAME
 actual integral matrix image. Its action kernel is the actual centre. -/

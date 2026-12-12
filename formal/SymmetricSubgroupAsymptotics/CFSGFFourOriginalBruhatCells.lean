@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalWeylWords
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalAmbientHom
-import SymmetricSubgroupAsymptotics.CFSGFFourE6FiniteFixedBruhatCover
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalWeylWords
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalAmbientHom
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6FiniteFixedBruhatCover
+
+@[expose] public section
 
 /-! Actual U-diagonal-word-U cells in the SAME original F4 Model in
 characteristic two, before any projective/simple-group quotient. The
 enlarged-envelope block uniqueness likewise transports through the
 proved injective original representation; no D=T is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

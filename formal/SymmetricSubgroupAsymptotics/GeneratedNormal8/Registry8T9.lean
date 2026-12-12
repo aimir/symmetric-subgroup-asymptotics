@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.GeneratedNormal8.States8T9
+module
+
+public import SymmetricSubgroupAsymptotics.GeneratedNormal8.States8T9
+
+@[expose] public section
 
 /-! All original normal subgroups of 8T9, by checked central-involution
 closure in the complete literal quotient rows. Acceptance is separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 set_option linter.unusedVariables false
@@ -10,7 +15,7 @@ noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryNormal8T9
 local instance : Group Source := BinaryMenuCayley8T9.group
 
-private def child0 (z : N0.state.Row) : Fin 19 :=
+def child0 (z : N0.state.Row) : Fin 19 :=
   ((if z.index.val < 8 then (if z.index.val < 4 then (if z.index.val < 2 then (if z.index.val < 1 then 0 else 3) else (if z.index.val < 3 then 2 else 0)) else (if z.index.val < 6 then (if z.index.val < 5 then 0 else 1) else (if z.index.val < 7 then 0 else 0))) else (if z.index.val < 12 then (if z.index.val < 10 then (if z.index.val < 9 then 0 else 0) else (if z.index.val < 11 then 0 else 0)) else (if z.index.val < 14 then (if z.index.val < 13 then 0 else 0) else (if z.index.val < 15 then 0 else 0)))) : Fin 19)
 
 private theorem child0_generator_mem (z : N0.state.Row)
@@ -139,7 +144,7 @@ private theorem child0_card (z : N0.state.Row)
   · have hf : ¬N0.state.centralRowTests generators_full ⟨(15 : Fin 16)⟩ := by unfold BinaryNormalState.centralRowTests; decide +kernel
     exact False.elim (hf ht)
 
-private def child1 (z : N1.state.Row) : Fin 19 :=
+def child1 (z : N1.state.Row) : Fin 19 :=
   ((if z.index.val < 4 then (if z.index.val < 2 then (if z.index.val < 1 then 0 else 14) else (if z.index.val < 3 then 0 else 0)) else (if z.index.val < 6 then (if z.index.val < 5 then 0 else 0) else (if z.index.val < 7 then 0 else 0))) : Fin 19)
 
 private theorem child1_generator_mem (z : N1.state.Row)
@@ -218,7 +223,7 @@ private theorem child1_card (z : N1.state.Row)
   · have hf : ¬N1.state.centralRowTests generators_full ⟨(7 : Fin 8)⟩ := by unfold BinaryNormalState.centralRowTests; decide +kernel
     exact False.elim (hf ht)
 
-private def child2 (z : N2.state.Row) : Fin 19 :=
+def child2 (z : N2.state.Row) : Fin 19 :=
   ((if z.index.val < 4 then (if z.index.val < 2 then (if z.index.val < 1 then 0 else 14) else (if z.index.val < 3 then 0 else 0)) else (if z.index.val < 6 then (if z.index.val < 5 then 0 else 0) else (if z.index.val < 7 then 0 else 0))) : Fin 19)
 
 private theorem child2_generator_mem (z : N2.state.Row)
@@ -297,7 +302,7 @@ private theorem child2_card (z : N2.state.Row)
   · have hf : ¬N2.state.centralRowTests generators_full ⟨(7 : Fin 8)⟩ := by unfold BinaryNormalState.centralRowTests; decide +kernel
     exact False.elim (hf ht)
 
-private def child3 (z : N3.state.Row) : Fin 19 :=
+def child3 (z : N3.state.Row) : Fin 19 :=
   ((if z.index.val < 4 then (if z.index.val < 2 then (if z.index.val < 1 then 0 else 14) else (if z.index.val < 3 then 9 else 7)) else (if z.index.val < 6 then (if z.index.val < 5 then 8 else 6) else (if z.index.val < 7 then 5 else 4))) : Fin 19)
 
 private theorem child3_generator_mem (z : N3.state.Row)
@@ -418,7 +423,7 @@ private theorem child3_card (z : N3.state.Row)
   · change Nat.card N4.kernel=Nat.card N3.kernel*2
     rw [N4.kernel_card,N3.kernel_card]
 
-private def child4 (z : N4.state.Row) : Fin 19 :=
+def child4 (z : N4.state.Row) : Fin 19 :=
   ((if z.index.val < 2 then (if z.index.val < 1 then 0 else 15) else (if z.index.val < 3 then 11 else 12)) : Fin 19)
 
 private theorem child4_generator_mem (z : N4.state.Row)
@@ -487,7 +492,7 @@ private theorem child4_card (z : N4.state.Row)
   · change Nat.card N12.kernel=Nat.card N4.kernel*2
     rw [N12.kernel_card,N4.kernel_card]
 
-private def child5 (z : N5.state.Row) : Fin 19 :=
+def child5 (z : N5.state.Row) : Fin 19 :=
   ((if z.index.val < 2 then (if z.index.val < 1 then 0 else 15) else (if z.index.val < 3 then 13 else 10)) : Fin 19)
 
 private theorem child5_generator_mem (z : N5.state.Row)
@@ -556,7 +561,7 @@ private theorem child5_card (z : N5.state.Row)
   · change Nat.card N10.kernel=Nat.card N5.kernel*2
     rw [N10.kernel_card,N5.kernel_card]
 
-private def child6 (z : N6.state.Row) : Fin 19 :=
+def child6 (z : N6.state.Row) : Fin 19 :=
   ((if z.index.val < 2 then (if z.index.val < 1 then 0 else 16) else (if z.index.val < 3 then 11 else 10)) : Fin 19)
 
 private theorem child6_generator_mem (z : N6.state.Row)
@@ -625,7 +630,7 @@ private theorem child6_card (z : N6.state.Row)
   · change Nat.card N10.kernel=Nat.card N6.kernel*2
     rw [N10.kernel_card,N6.kernel_card]
 
-private def child7 (z : N7.state.Row) : Fin 19 :=
+def child7 (z : N7.state.Row) : Fin 19 :=
   ((if z.index.val < 2 then (if z.index.val < 1 then 0 else 16) else (if z.index.val < 3 then 13 else 12)) : Fin 19)
 
 private theorem child7_generator_mem (z : N7.state.Row)
@@ -694,7 +699,7 @@ private theorem child7_card (z : N7.state.Row)
   · change Nat.card N12.kernel=Nat.card N7.kernel*2
     rw [N12.kernel_card,N7.kernel_card]
 
-private def child8 (z : N8.state.Row) : Fin 19 :=
+def child8 (z : N8.state.Row) : Fin 19 :=
   ((if z.index.val < 2 then (if z.index.val < 1 then 0 else 17) else (if z.index.val < 3 then 12 else 10)) : Fin 19)
 
 private theorem child8_generator_mem (z : N8.state.Row)
@@ -763,7 +768,7 @@ private theorem child8_card (z : N8.state.Row)
   · change Nat.card N10.kernel=Nat.card N8.kernel*2
     rw [N10.kernel_card,N8.kernel_card]
 
-private def child9 (z : N9.state.Row) : Fin 19 :=
+def child9 (z : N9.state.Row) : Fin 19 :=
   ((if z.index.val < 2 then (if z.index.val < 1 then 0 else 17) else (if z.index.val < 3 then 13 else 11)) : Fin 19)
 
 private theorem child9_generator_mem (z : N9.state.Row)
@@ -832,7 +837,7 @@ private theorem child9_card (z : N9.state.Row)
   · change Nat.card N11.kernel=Nat.card N9.kernel*2
     rw [N11.kernel_card,N9.kernel_card]
 
-private def child10 (z : N10.state.Row) : Fin 19 :=
+def child10 (z : N10.state.Row) : Fin 19 :=
   ((if z.index.val < 1 then 0 else 18) : Fin 19)
 
 private theorem child10_generator_mem (z : N10.state.Row)
@@ -875,7 +880,7 @@ private theorem child10_card (z : N10.state.Row)
   · change Nat.card N18.kernel=Nat.card N10.kernel*2
     rw [N18.kernel_card,N10.kernel_card]
 
-private def child11 (z : N11.state.Row) : Fin 19 :=
+def child11 (z : N11.state.Row) : Fin 19 :=
   ((if z.index.val < 1 then 0 else 18) : Fin 19)
 
 private theorem child11_generator_mem (z : N11.state.Row)
@@ -918,7 +923,7 @@ private theorem child11_card (z : N11.state.Row)
   · change Nat.card N18.kernel=Nat.card N11.kernel*2
     rw [N18.kernel_card,N11.kernel_card]
 
-private def child12 (z : N12.state.Row) : Fin 19 :=
+def child12 (z : N12.state.Row) : Fin 19 :=
   ((if z.index.val < 1 then 0 else 18) : Fin 19)
 
 private theorem child12_generator_mem (z : N12.state.Row)
@@ -961,7 +966,7 @@ private theorem child12_card (z : N12.state.Row)
   · change Nat.card N18.kernel=Nat.card N12.kernel*2
     rw [N18.kernel_card,N12.kernel_card]
 
-private def child13 (z : N13.state.Row) : Fin 19 :=
+def child13 (z : N13.state.Row) : Fin 19 :=
   ((if z.index.val < 1 then 0 else 18) : Fin 19)
 
 private theorem child13_generator_mem (z : N13.state.Row)
@@ -1004,7 +1009,7 @@ private theorem child13_card (z : N13.state.Row)
   · change Nat.card N18.kernel=Nat.card N13.kernel*2
     rw [N18.kernel_card,N13.kernel_card]
 
-private def child14 (z : N14.state.Row) : Fin 19 :=
+def child14 (z : N14.state.Row) : Fin 19 :=
   ((if z.index.val < 2 then (if z.index.val < 1 then 0 else 17) else (if z.index.val < 3 then 16 else 15)) : Fin 19)
 
 private theorem child14_generator_mem (z : N14.state.Row)
@@ -1073,7 +1078,7 @@ private theorem child14_card (z : N14.state.Row)
   · change Nat.card N15.kernel=Nat.card N14.kernel*2
     rw [N15.kernel_card,N14.kernel_card]
 
-private def child15 (z : N15.state.Row) : Fin 19 :=
+def child15 (z : N15.state.Row) : Fin 19 :=
   ((if z.index.val < 1 then 0 else 18) : Fin 19)
 
 private theorem child15_generator_mem (z : N15.state.Row)
@@ -1116,7 +1121,7 @@ private theorem child15_card (z : N15.state.Row)
   · change Nat.card N18.kernel=Nat.card N15.kernel*2
     rw [N18.kernel_card,N15.kernel_card]
 
-private def child16 (z : N16.state.Row) : Fin 19 :=
+def child16 (z : N16.state.Row) : Fin 19 :=
   ((if z.index.val < 1 then 0 else 18) : Fin 19)
 
 private theorem child16_generator_mem (z : N16.state.Row)
@@ -1159,7 +1164,7 @@ private theorem child16_card (z : N16.state.Row)
   · change Nat.card N18.kernel=Nat.card N16.kernel*2
     rw [N18.kernel_card,N16.kernel_card]
 
-private def child17 (z : N17.state.Row) : Fin 19 :=
+def child17 (z : N17.state.Row) : Fin 19 :=
   ((if z.index.val < 1 then 0 else 18) : Fin 19)
 
 private theorem child17_generator_mem (z : N17.state.Row)
@@ -1202,7 +1207,7 @@ private theorem child17_card (z : N17.state.Row)
   · change Nat.card N18.kernel=Nat.card N17.kernel*2
     rw [N18.kernel_card,N17.kernel_card]
 
-private def child18 (z : N18.state.Row) : Fin 19 :=
+def child18 (z : N18.state.Row) : Fin 19 :=
   (0 : Fin 19)
 
 private theorem child18_generator_mem (z : N18.state.Row)
@@ -1232,7 +1237,7 @@ private theorem child18_card (z : N18.state.Row)
   · have hf : ¬N18.state.centralRowTests generators_full ⟨(0 : Fin 1)⟩ := by unfold BinaryNormalState.centralRowTests; decide +kernel
     exact False.elim (hf ht)
 
-private def child : (i : Fin 19) → (states i).Row → Fin 19 :=
+def child : (i : Fin 19) → (states i).Row → Fin 19 :=
   (Fin.cases child0 (Fin.cases child1 (Fin.cases child2 (Fin.cases child3 (Fin.cases child4 (Fin.cases child5 (Fin.cases child6 (Fin.cases child7 (Fin.cases child8 (Fin.cases child9 (Fin.cases child10 (Fin.cases child11 (Fin.cases child12 (Fin.cases child13 (Fin.cases child14 (Fin.cases child15 (Fin.cases child16 (Fin.cases child17 (Fin.cases child18 (fun i => Fin.elim0 i))))))))))))))))))))
 
 def registry : BinaryNormalRegistry generators generators_full states where

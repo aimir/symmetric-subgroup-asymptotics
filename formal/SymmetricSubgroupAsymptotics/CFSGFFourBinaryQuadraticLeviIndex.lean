@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryGraphStabilizerIndex
-import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
-import Mathlib.Algebra.CharP.CharAndCard
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryGraphStabilizerIndex
+public import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+public import Mathlib.Algebra.CharP.CharAndCard
+
+@[expose] public section
 
 /-! The surviving actual central root moves an original simple F4 coset.
 Restricting that SAME coset action to the actual conjugation graph gives
 index128. Its faithful fifteen-coordinate radical also gives the order
 lower bound used in both primitive degree forms. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourBinaryQuadraticLeviIndex
@@ -42,7 +47,7 @@ theorem binary_radical_card_le_original_order :
     Nat.card K^15 ≤ Nat.card (Projective CartanMatrix.F₄ K) := by
   letI : Finite (Projective CartanMatrix.F₄ K) := original_finite K
   have h := Nat.card_le_card_of_injective (originalHom K) (originalHom_injective K)
-  simpa only [radical_card] using h
+  simpa only [radical_card] using! h
 
 include hK in
 theorem binary_levi_le_proper_index
@@ -63,7 +68,7 @@ theorem binary_levi_le_proper_index
   letI : MulAction (Graph K hK) (Projective CartanMatrix.F₄ K ⧸ H) :=
     MulAction.compHom _ (graphToOriginal K hK)
   have hb := degree_of_central_motion K hK x hx
-  simpa only [Subgroup.index_eq_card] using hb
+  simpa only [Subgroup.index_eq_card] using! hb
 
 theorem typeFFour_binary_order_fifteen_le (q : CFSG.PrimePower) (hq : q.order=2)
     [IsSimpleGroup (CFSG.Models.F4 q)] : 2^15 ≤ Nat.card (CFSG.Models.F4 q) := by
@@ -71,9 +76,9 @@ theorem typeFFour_binary_order_fifteen_le (q : CFSG.PrimePower) (hq : q.order=2)
   letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   have hc : Nat.card q.Field=2 := q.card_field.trans hq
   letI : CharP q.Field 2 := charP_of_card_eq_prime
-    (by simpa only [Nat.card_eq_fintype_card] using hc)
+    (by simpa only [Nat.card_eq_fintype_card] using! hc)
   have h := binary_radical_card_le_original_order q.Field
-  simpa only [hc] using h
+  simpa only [hc] using! h
 
 theorem typeFFour_binary_levi_le_proper_index (q : CFSG.PrimePower) (hq : q.order=2)
     [IsSimpleGroup (CFSG.Models.F4 q)]
@@ -82,7 +87,7 @@ theorem typeFFour_binary_levi_le_proper_index (q : CFSG.PrimePower) (hq : q.orde
   letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   have hc : Nat.card q.Field=2 := q.card_field.trans hq
   letI : CharP q.Field 2 := charP_of_card_eq_prime
-    (by simpa only [Nat.card_eq_fintype_card] using hc)
+    (by simpa only [Nat.card_eq_fintype_card] using! hc)
   exact binary_levi_le_proper_index q.Field hc H hH
 
 end SymmetricSubgroupAsymptotics.CFSGFFourBinaryQuadraticLeviIndex

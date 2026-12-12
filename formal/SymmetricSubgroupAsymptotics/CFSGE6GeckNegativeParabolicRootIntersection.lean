@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckNegativeOrbitRootGroups
-import SymmetricSubgroupAsymptotics.CFSGE6GeckSimpleChartWeyl
-import SymmetricSubgroupAsymptotics.CFSGE6GeckGeneratedParabolics
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckNegativeOrbitRootGroups
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckSimpleChartWeyl
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckGeneratedParabolics
+
+@[expose] public section
 
 /-! The negative counterpart of actual simple-root recovery: the fixed
 negative group meets a positive rank-one parabolic in exactly its full
 negative singleton/paired chart, including in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

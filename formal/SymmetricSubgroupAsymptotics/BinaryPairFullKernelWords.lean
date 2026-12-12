@@ -5,6 +5,7 @@ sharing hypotheses. One kernel element and prescribed transitive
 transports certify every individual pair flip in the original group. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame

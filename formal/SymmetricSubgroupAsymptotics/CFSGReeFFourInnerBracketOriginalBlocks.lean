@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourInnerBracketFixedBlocks
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryMiddleSquareSaving
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourInnerBracketFixedBlocks
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryMiddleSquareSaving
+
+@[expose] public section
 
 /-! Literal original fixed-group versions of the five designated blocks.
 Fixedness is intrinsic to these conjugates. The square corrections are
 proved derived using the checked actual middle-square commutator, rather
 than any membership assertion about individual selected E6 parameters. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -19,7 +24,7 @@ open CFSGReeFFourFixedPositiveFamilies CFSGFFourOriginalMiddleWords
 open CFSGReeFFourOuterFixedRoot CFSGReeFFourMiddleFixedWords
 open CFSGFFourE6PositiveRootUnits CFSGSerreQuadraticMatrix CFSGSerreQuadraticWeylWord
 
-private abbrev W (m : ℕ) (s : List (Fin 6)) := canonicalWord e6Data (Field m) s
+abbrev W (m : ℕ) (s : List (Fin 6)) := canonicalWord e6Data (Field m) s
 private abbrev R (m : ℕ) (i : Fin 6) := canonicalRoot e6Data (Field m) false i 1
 
 private theorem word_append (m : ℕ) (s t : List (Fin 6)) :
@@ -133,7 +138,7 @@ theorem middle_square_mem_derived (m : ℕ) (b : Fin 2) :
   rw [actualMiddleBlock,conjugate_pow_two]
   have h := (inferInstance : (commutator (originalModelFixed m)).Normal).conj_mem'
     _ (square_mem_derived m) ((middleConjugator m b)⁻¹)
-  simpa only [inv_inv] using h
+  simpa only [inv_inv] using! h
 
 private theorem abelian_conjugate {G B : Type*} [Group G] [CommGroup B]
     (f : G →* B) (a b : G) : f ((MulAut.conj a) b)=f b := by

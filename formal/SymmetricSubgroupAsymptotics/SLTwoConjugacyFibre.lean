@@ -9,6 +9,7 @@ The determinant kernel is identified with the literal special linear
 group. Scalar GL2 units centralize every matrix, and their determinants
 are precisely squares, so the centralizer join has index at most two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SLTwoConjugacyFibre
@@ -36,7 +37,7 @@ theorem determinant_surjective : Function.Surjective
   intro u
   let P := Matrix.GeneralLinearGroup.mkOfDetNeZero
     (!![(u:K),0;0,1] : Matrix (Fin 2) (Fin 2) K)
-    (by simpa only [Matrix.det_fin_two_of, mul_one, mul_zero, sub_zero] using u.ne_zero)
+    (by simpa only [Matrix.det_fin_two_of, mul_one, mul_zero, sub_zero] using! u.ne_zero)
   refine ⟨P, ?_⟩
   apply Units.ext
   change Matrix.det (!![(u:K),0;0,1] : Matrix (Fin 2) (Fin 2) K)=(u:K)
@@ -65,7 +66,7 @@ theorem join_centralizer_index_le_two [Finite K] (x : specialLinearKernel K) :
     · exact (show Subgroup.centralizer ({x.val} : Set _)≤J from le_sup_right)
         (scalar_mem_centralizer K u x.val)
     · change Matrix.GeneralLinearGroup.det (Matrix.GeneralLinearGroup.scalar (Fin 2) u)=u^2
-      simpa only [Fintype.card_fin] using
+      simpa only [Fintype.card_fin] using!
         (Matrix.GeneralLinearGroup.det_scalar (n:=Fin 2) u)
   have hidx : (J.map D).index=J.index :=
     Subgroup.index_map_eq (H:=J) (determinant_surjective K) le_sup_left
@@ -108,7 +109,7 @@ theorem class_fibre_card_le_two [Finite K] (A : Matrix.SpecialLinearGroup (Fin 2
       ConjClasses.map E.symm.toMonoidHom (ConjClasses.map E.toMonoidHom d.val) at hh
     rw [←hg, ←hh'] at hh ⊢
     change ConjClasses.mk (E.symm (E g))=ConjClasses.mk (E.symm (E h)) at hh
-    simpa only [E.symm_apply_apply] using hh
+    simpa only [E.symm_apply_apply] using! hh
   exact (Nat.card_le_card_of_injective embed hinj).trans
     ((NormalSubgroupConjugacyFibre.fibre_card_le_join_centralizer_index
       (specialLinearKernel K) (E A)).trans (join_centralizer_index_le_two K (E A)))

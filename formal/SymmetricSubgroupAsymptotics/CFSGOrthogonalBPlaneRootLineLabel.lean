@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootPairOperator
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootLinePlaneLabel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootPairOperator
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootLinePlaneLabel
+
+@[expose] public section
 
 /-! The original natural two-plane determines its whole original long
 root subgroup. This is the reverse of the checked displacement-image
 label and uses the literal bilinear pair operator, not a recognition
 hypothesis about abstract automorphisms or polar points. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -51,11 +56,11 @@ theorem conjugate_root_element_of_plane_eq (h2 : (2 : K) ≠ 0) (s : ℕ)
       (((h * highestRoot s (a * d) * h⁻¹).val : Mat K (s + 3)) - 1) := by
     ext i j
     have hx := congrFun (LinearMap.congr_fun he (Pi.single j 1)) i
-    simpa only [Matrix.mulVecLin_apply, Matrix.mulVec_single_one] using hx
+    simpa only [Matrix.mulVecLin_apply, Matrix.mulVec_single_one] using! hx
   apply Subtype.ext
   apply Units.ext
   have hm' := congrArg (fun M : Mat K (s + 3) => M + 1) hm
-  simpa only [sub_add_cancel] using hm'
+  simpa only [sub_add_cancel] using! hm'
 
 private theorem conjugateRootLine_le_of_plane_eq (h2 : (2 : K) ≠ 0) (s : ℕ)
     (g h : elementaryRootGroup K (s + 3))

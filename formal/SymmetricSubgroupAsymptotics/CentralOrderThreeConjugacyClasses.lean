@@ -10,6 +10,7 @@ are precisely these orbits. Burnside gives an exact identity; the full
 centre quotient is reached by a surjection, without identifying the
 whole centre with the displayed cyclic subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -133,7 +134,7 @@ theorem three_class_card_eq [Finite G] (f : G →* Q) (hf : Function.Surjective 
     change translate ((e 2 : N):G) _ c=c ↔ translate z hz c=c
     rw [translate_congr _ ((Subgroup.center G).pow_mem hz 2) (he (2 : Fin 3)) c]
     exact square_translate_fixed_iff z hz
-      (by simpa only [horder] using pow_orderOf_eq_one z) c
+      (by simpa only [horder] using! pow_orderOf_eq_one z) c
   have hsum : (∑ a : N, Nat.card (MulAction.fixedBy (ConjClasses G) a))=
       Nat.card (ConjClasses G)+2*Nat.card {c : ConjClasses G // translate z hz c=c} := by
     rw [←e.sum_comp (fun a : N => Nat.card (MulAction.fixedBy (ConjClasses G) a)),
@@ -176,7 +177,7 @@ theorem central_quotient_class_bound [Finite G] (z : G) (hz : z∈Subgroup.cente
   have hN : N≤Subgroup.center G := Subgroup.zpowers_le.mpr hz
   letI : N.Normal := ⟨fun a ha g => by
     have hc := Subgroup.mem_center_iff.mp (hN ha) g
-    simpa only [hc,mul_assoc,mul_inv_cancel,mul_one] using ha⟩
+    simpa only [hc,mul_assoc,mul_inv_cancel,mul_one] using! ha⟩
   let f := QuotientGroup.mk' (Subgroup.center G)
   have hn : N≤f.ker := by
     intro a ha

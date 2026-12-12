@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFiveSelectedNoncommutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFiveSelectedNoncommutation
+
+@[expose] public section
 
 /-! The actual order-five derived word moves an actual positive derived
 commutator, so it survives the FULL centre quotient. This includes the
 Tits parameter without any perfectness, order, or simplicity hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleDerivedFiveSurvival
@@ -38,7 +43,7 @@ theorem fiveWord_positiveCommutator_ne (m : ℕ) :
       ((positiveCommutator m).val * (fiveWord m).val)) v = _
     rw [← positiveCommutatorLetters_value, ← fiveLetters_value, ← wordValue_append]
     exact wordValue_action (Field m) _ v
-  dsimp only at he
+  dsimp -failIfUnchanged only at he
   rw [hleft, hright] at he
   exact hn he
 

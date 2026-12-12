@@ -1,12 +1,17 @@
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Data.Real.Sqrt
-import Mathlib.Order.Interval.Finset.Nat
+module
+
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Order.Interval.Finset.Nat
+
+@[expose] public section
 
 /-! Elementary arithmetic connecting all retained prime-power ceilings to
 the logarithmic ceiling. Only the exact characteristic-primary exponent
 and a bound on the other prime powers are used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.TraceyElementaryLogBudget
 
@@ -31,9 +36,9 @@ theorem degree_le_two_pow_budget (p s v : ℕ) (hp : 1≤p) (hs : s≠0)
         omega
       have hqp : q≠p := (Finset.mem_erase.mp hq).1
       have hqpow : q≤q^s.factorization q := by
-        simpa only [pow_one] using Nat.pow_le_pow_right hqprime.pos he
+        simpa only [pow_one] using! Nat.pow_le_pow_right hqprime.pos he
       exact Finset.mem_Icc.mpr ⟨hqprime.pos,hqpow.trans (hpower q hqS hqp)⟩
-    simpa using Finset.card_le_card hsub
+    simpa using! Finset.card_le_card hsub
   have hprod : (∏ q ∈ s.primeFactors, q^s.factorization q)=s := by
     exact Nat.prod_factorization_pow_eq_self hs
   have hsplit : p^s.factorization p*(∏ q ∈ T,q^s.factorization q)=s := by
@@ -42,10 +47,10 @@ theorem degree_le_two_pow_budget (p s v : ℕ) (hp : 1≤p) (hs : s≠0)
     · have he : s.factorization p=0 := by
         by_contra hne
         exact hpm (Finsupp.mem_support_iff.mpr hne)
-      simpa only [he,pow_zero,one_mul,T,Finset.erase_eq_self.mpr hpm] using hprod
+      simpa only [he,pow_zero,one_mul,T,Finset.erase_eq_self.mpr hpm] using! hprod
   have hT : (∏ q ∈ T,q^s.factorization q)≤v^v := by
     calc
-      _ ≤ ∏ _q ∈ T,v := Finset.prod_le_prod (fun _ _ => Nat.zero_le _) (fun q hq =>
+      _ ≤ ∏ _q ∈ T,v := Finset.prod_le_prod₀ (fun _ _ => Nat.zero_le _) (fun q hq =>
         hpower q (Finset.mem_of_mem_erase hq) (Finset.mem_erase.mp hq).1)
       _ = v^T.card := by simp
       _ ≤ v^v := Nat.pow_le_pow_right hv hcard
@@ -69,7 +74,7 @@ theorem log_budget (p s v : ℕ) (hp : 1≤p) (hs : s≠0) (hv : 1≤v)
   have hsreal : (0 : ℝ)<(s : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero hs
   have hl := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ)<2) hsreal hbr
   rw [Real.logb_pow,Real.logb_self_eq_one (by norm_num),mul_one] at hl
-  simpa only [Nat.cast_add,Nat.cast_pow] using hl
+  simpa only [Nat.cast_add,Nat.cast_pow] using! hl
 
 theorem cap_le_logarithmic (H A u v L : ℝ)
     (hH : 0≤H) (hA : 0≤A) (hv : 0≤v) (hL : 0<L)

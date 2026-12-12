@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.RefinedElementaryLayerEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.RefinedElementaryLayerEnvelope
+
+@[expose] public section
 
 /-!
 # Joint elementary-layer envelope over a fixed top axis
@@ -17,6 +21,7 @@ cohomology vanishing is used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -28,6 +33,9 @@ the canonical subtype enumerator, so keep this theorem on that same finite
 enumeration.  The two enumerators have the same elements, but mixing their
 `Finset.univ`s obscures the literal fixed-top regrouping below. -/
 attribute [-instance] originalNormalFintype
+
+local instance finiteSubgroupFintype (X : Type*) [Group X] [Finite X] :
+    Fintype (Subgroup X) := Fintype.ofFinite _
 
 private def quotientEquivOfKernelLe {U R : Type*} [Group U] [Group R]
     (f : U →* R) (hf : Function.Surjective f)
@@ -45,7 +53,7 @@ private def quotientEquivOfKernelLe {U R : Type*} [Group U] [Group R]
     · rintro ⟨n, hn, hnx⟩
       have hx : n⁻¹ * x ∈ f.ker := by
         rw [MonoidHom.mem_ker, map_mul, map_inv, hnx, inv_mul_cancel]
-      simpa using N.mul_mem hn (hker hx)
+      simpa using! N.mul_mem hn (hker hx)
     · intro hx
       exact ⟨x, hx, rfl⟩
   exact (QuotientGroup.quotientMulEquivOfEq hqker.symm).trans
@@ -130,7 +138,7 @@ noncomputable def ofSectionBound
     have hle : (∑ N : {N : {N : Subgroup G // N.Normal} // P N}, c N.1) ≤
         ∑ N : {N : Subgroup G // N.Normal}, c N :=
       (le_add_of_nonneg_right hrest).trans hsplit.le
-    simpa only [P, c] using hle
+    simpa only [P, c] using! hle
 
 /-- Forgetting the fixed-top fibre still gives the section-capacity datum
 used by the one-axis Schur estimate. -/
@@ -211,7 +219,7 @@ theorem completeQuotientWeight_le
             (elementaryLayerAxisCoefficient p π A E N.1 *
               (p : ℝ) ^ (H.capacity * ((b : ℝ) / p))) := by
       symm
-      simpa only [Subtype.forall, Subtype.coe_eta] using
+      simpa only [Subtype.forall, Subtype.coe_eta] using!
         (Fintype.sum_fiberwise
           (elementaryLayerTopAxis π hπ)
           (fun N : {N : Subgroup G // N.Normal} =>

@@ -1,5 +1,6 @@
 import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveRow67CornerInstalledJoint
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer
@@ -11,7 +12,7 @@ open DegreeTwoTwelvePairFiniteCatalogue DegreeTwoTwelveFlexibleProfiles
       Finset.mem_filter.mpr ⟨Finset.mem_univ j,hbranch,hnot⟩
     have he := Finset.card_eq_zero.mp DegreeTwoTwelveRow67CornerInstalledJoint.remainingIndices_card
     rw [he] at hj
-    have hfalse : False := by simpa using hj
+    have hfalse : False := by simpa using! hj
     exact hfalse.elim
  def resolution
     (socle : PublishedPrimitiveSocleDichotomyInput)

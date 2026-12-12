@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreFieldDiagram
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreFieldDiagram
+
+@[expose] public section
 
 /-! The genuine original diagram--field ambient automorphism intertwines
 the SAME original tensor-space action, on every vector and every group
 element. No fixed or derived-group recognition is involved. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSerreFieldDiagramCovariance
 open CFSG.Models.Chevalley

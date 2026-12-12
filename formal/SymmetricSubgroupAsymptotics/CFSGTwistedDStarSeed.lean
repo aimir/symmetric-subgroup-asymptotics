@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDStarPlaneBridge
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativePlaneTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDStarPlaneBridge
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativePlaneTransport
+
+@[expose] public section
 
 /-! Every actual nonzero fixed-field singular axis lies in an actual
 R11 seed. A literal hyperbolic pair in its smaller fixed tail supplies
 the standard seed, then an actual relative word transports it. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDStarSeed
@@ -85,7 +90,7 @@ theorem exists_axis_seed (s : ℕ) (q : CFSG.PrimePower)
     (u : fixedSpace (s + 2) q) (hu : u ≠ 0) (huQ : fixedQuadraticForm (s + 2) q u = 0) :
     ∃ P Q : SingularPlanes s q, u ∈ P.val ∧ u ∈ Q.val ∧ IntersectingNonadjacent s q P Q := by
   have hraw := congrArg (fun a : fixedField q => (a : q.Extension 2)) huQ
-  dsimp only at hraw
+  dsimp -failIfUnchanged only at hraw
   rw [fixedQuadraticForm_apply] at hraw
   obtain ⟨g, hg⟩ := CFSGTwistedDAllRankSingularOrbit.exists_normalize_all (s + 2) q
     u.val u.property hraw (fun he => hu (Subtype.ext he))
@@ -96,7 +101,7 @@ theorem exists_axis_seed (s : ℕ) (q : CFSG.PrimePower)
   have hi : fixedLinearHom (s + 2) q g⁻¹ (firstAxis (s + 2) q) = u := by
     have he := congrArg (fixedLinearHom (s + 2) q g).symm hgu
     rw [LinearEquiv.symm_apply_apply] at he
-    simpa only [map_inv] using he.symm
+    simpa only [map_inv] using! he.symm
   obtain ⟨P, Q, huP, huQ', hPQ⟩ := standard_axis_seed s q
   let f := singularActionHom s q (MulAut.conj (projection s q g⁻¹))
   refine ⟨f P, f Q, ?_, ?_, (singularAction_preserves_R11 s q _ P Q).mpr hPQ⟩

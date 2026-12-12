@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PermutationPairOrbitMarks
-import SymmetricSubgroupAsymptotics.OrbitProfileProduct
+module
+
+public import SymmetricSubgroupAsymptotics.PermutationPairOrbitMarks
+public import SymmetricSubgroupAsymptotics.OrbitProfileProduct
+
+@[expose] public section
 
 /-!
 # Actual pair-orbit marks in a full original profile
@@ -12,6 +16,7 @@ on the same original subgroup.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite

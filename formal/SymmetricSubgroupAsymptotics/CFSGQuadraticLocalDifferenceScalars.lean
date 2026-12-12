@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticMaximalPieceRestriction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticMaximalPieceRestriction
+
+@[expose] public section
 
 /-! A local linear representative on a genuine singular plane couples
 the scalars of two image rays and their fixed difference ray. This
 generic statement keeps concrete fixed-space elaboration out of the
 linear scalar argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGQuadraticLocalDifferenceScalars

@@ -10,6 +10,7 @@ import Mathlib.Tactic.Linarith
 faithful. Their degree is the sum of the indices, without a group model or
 normality assumption on either subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CoprimeCosetPermutationCompression

@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualCaseIPhysicalWord
 Original labels and physical degrees are retained under the split. Only
 the genuinely nonabelian factors will receive the quarter hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualAbelianFactorSplit
@@ -83,7 +84,7 @@ theorem abelian_order_cap (weight : Fin t → ℕ)
   rw [Nat.card_pi,Nat.cast_prod]
   calc
     _≤∏ i : AbelianLabels F,(2 : ℝ)^((weight i.val : ℝ)/2) := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro i hi
         exact Nat.cast_nonneg _
       · intro i hi

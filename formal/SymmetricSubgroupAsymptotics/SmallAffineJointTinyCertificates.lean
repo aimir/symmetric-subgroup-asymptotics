@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.ActualWreathBoundedOrderDivisorCost
-import SymmetricSubgroupAsymptotics.NaturalSquareRootQuotientCeiling
-import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
-import Mathlib.NumberTheory.Divisors
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathBoundedOrderDivisorCost
+public import SymmetricSubgroupAsymptotics.NaturalSquareRootQuotientCeiling
+public import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+public import Mathlib.NumberTheory.Divisors
+
+@[expose] public section
 
 /-! A single finite scalar domain: all nontrivial divisors of lcm(1,...,7).
 The selected prime divisor is allowed to vary, but the actual chief cost
 will stay fixed. Certificates use only exact natural arithmetic and
 integer logarithm brackets at denominator64; no actions are enumerated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SmallAffineJointTinyCertificates
 open ActualWreathBoundedOrderDivisorCost
@@ -56,7 +61,7 @@ theorem cuts_le_target (r N t q : ℕ) (hr : 1 ≤ r) (ht : t ∈ topDegrees)
   have ht2 := (top_certificates t ht).1
   have hrt : 2 ≤ r*t := by
     have hh := Nat.mul_le_mul hr ht2
-    simpa only [one_mul] using hh
+    simpa only [one_mul] using! hh
   exact IntegerLogSquareRootCeilingCertificate.le_ceil_of_square (r*t) 64
     (upperLog r t) (integerCut t N q (t.factorization q)+topCut t)
     hrt (by decide) hK hpow hsquare

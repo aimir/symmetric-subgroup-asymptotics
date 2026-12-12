@@ -4,6 +4,9 @@ import Mathlib.Tactic.Linarith
 /-! The actual subgroup retained in the normal and in the derived group
 pays the derived-quotient order. No unrelated denominator is substituted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 variable {G : Type*} [Group G] [Finite G]

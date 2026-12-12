@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePairCollecting
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootPairCommute
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSelectedRootAdditive
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePairCollecting
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootPairCommute
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSelectedRootAdditive
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! Kernel-replayable elementary collection steps for constant selected
 root parameters in characteristic two. A raised root is kept as the SAME
 sumRoot supplied by the proved Chevalley relation. No word normal form,
 finite-field action data, or group enumeration is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCharTwoRootWordCollectionStep
@@ -44,7 +49,7 @@ theorem adjacent_swap (k l : Roots A) (hk : ∀ i,0≤k.val i) (hl : ∀ i,0≤l
   let z := selectedRootElement A hd hs hp ho K (sumRoot A hs k l hpair) 1
   obtain ⟨e,he,h⟩ := positive_pair_commutator_sign A hd hs hp ho k l hk hl hpair
   have hc : x*y*x⁻¹*y⁻¹ = z := by
-    simpa only [sign_cast_one K e he,one_mul] using h K 1 1
+    simpa only [sign_cast_one K e he,one_mul] using! h K 1 1
   have hi : z⁻¹ = z := by
     dsimp only [z]
     rw [selectedRootElement_inverse,CharTwo.neg_eq]

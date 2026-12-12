@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGlobalField
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularSubspaceAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGlobalField
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularSubspaceAction
+
+@[expose] public section
 
 /-! The SAME actual original projective B automorphism has a unique
 global field component on every maximal singular space. All incidence,
 orthogonality and field coherence are discharged internally. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBGlobalField
 open CFSGOrthogonalBSerreMatrices CFSGOrthogonalBPositiveSubspace

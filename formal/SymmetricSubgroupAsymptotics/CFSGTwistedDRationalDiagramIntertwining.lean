@@ -1,15 +1,21 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalFieldTwist
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreRepresentation
-import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorExt
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalFieldTwist
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreRepresentation
+public import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorExt
+
+@[expose] public section
 
 /-! The actual natural D representation intertwines the genuine diagram
 automorphism of the original rational Serre quotient with the literal
 coordinate-pair flip. This is proved on generators and their universal
 quotient; injectivity of the representation is neither used nor claimed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDRationalDiagramIntertwining
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDGenerationForkTorus
 open CFSGTwistedDNaturalFork CFSGTwistedDNaturalFieldTwist CFSGSerreDiagram
 open CFSG.Models.Chevalley

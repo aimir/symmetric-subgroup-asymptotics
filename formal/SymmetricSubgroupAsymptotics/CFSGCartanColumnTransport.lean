@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSignedCartanReflections
-import Mathlib.LinearAlgebra.Matrix.ToLin
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSignedCartanReflections
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+@[expose] public section
 
 /-! Literal Cartan-column transport for products of matrix units. The only
 generator input is its explicit original Cartan column formula. -/

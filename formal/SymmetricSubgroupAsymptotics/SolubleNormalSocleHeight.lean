@@ -5,6 +5,8 @@ subgroup of a finite soluble group. Socles are retained as actual normal
 subgroups; there is no choice of an unrelated semisimple series. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical IsMulCommutative MonoidAlgebra
 
@@ -62,7 +64,7 @@ private theorem minimalNormal_le_normalSubgroupSocle
 
 /-- A normal subgroup's intersection with the original soluble socle lies
 in its own literal socle. The submodule argument retains all primes. -/
-theorem socle_intersection_le_normalSubgroupSocle [IsSolvable G]
+theorem socle_intersection_le_normalSubgroupSocle [Group.IsSolvable G]
     (N : Subgroup G) [N.Normal] :
     (finiteGroupSocle G).subgroupOf N ≤ finiteGroupSocle N := by
   let S := finiteGroupSocle G
@@ -86,11 +88,11 @@ theorem socle_intersection_le_normalSubgroupSocle [IsSolvable G]
     n.property
   obtain ⟨m, hm, he⟩ := hVT hv
   have hmn : m = n := Subtype.ext he
-  simpa only [hmn] using hm
+  simpa only [hmn] using! hm
 
 /-- Normal subgroups of finite soluble groups have no greater literal
 upper socle height. -/
-theorem height_normal {n : ℕ} [IsSolvable G]
+theorem height_normal {n : ℕ} [Group.IsSolvable G]
     (N : Subgroup G) [N.Normal] (h : Height n G) : Height n N := by
   induction n generalizing G with
   | zero =>

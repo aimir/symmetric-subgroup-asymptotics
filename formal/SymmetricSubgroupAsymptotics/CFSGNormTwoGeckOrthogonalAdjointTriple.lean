@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterTripleColumns
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalRootColumn
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalColumns
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterTripleColumns
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalRootColumn
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalColumns
+
+@[expose] public section
 
 /-! A root unit orthogonal to a selected simple root fixes its entire
 adjoint triple. This is a literal matrix-column statement in every
 characteristic, suitable for products of orthogonal rank-one factors. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -41,11 +46,11 @@ theorem orthogonal_root_fixes_adjoint_triple (K : Type*) [Field K] (j i : Fin r)
   cases neg
   · refine ⟨?_,positive_fixes_orthogonal_column A hs hp b s K j _ hji t,
       positive_fixes_orthogonal_column A hs hp b s K j _ hn t⟩
-    simpa only [hc,abs_zero,Int.cast_zero,mul_zero,zero_smul,add_zero] using
+    simpa only [hc,abs_zero,Int.cast_zero,mul_zero,zero_smul,add_zero] using!
       positive_cartan_general A hs hp b s K j (s i) t
   · refine ⟨?_,negative_fixes_orthogonal_column A hs hp b s K j _ hji t,
       negative_fixes_orthogonal_column A hs hp b s K j _ hn t⟩
-    simpa only [hc,abs_zero,Int.cast_zero,mul_zero,zero_smul,add_zero] using
+    simpa only [hc,abs_zero,Int.cast_zero,mul_zero,zero_smul,add_zero] using!
       negative_cartan_general A hs hp b s K j (s i) t
 
 end SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalAdjointTriple

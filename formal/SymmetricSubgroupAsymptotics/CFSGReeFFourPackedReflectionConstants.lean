@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPackedOrderedBitMatrices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPackedOrderedBitMatrices
+
+@[expose] public section
 
 /-! Two fixed constants for the selected tail predicate. Opposition is
 an existing flat checked prefix table. The negative middle square is
@@ -6,16 +10,17 @@ a PERMUTATION of the already checked positive-square entries; two flat
 single-product checks bind it to Wm*T*Wm. No new tuple or root-word
 computation is used. These constants do not classify the tail. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourPackedReflectionConstants
 open BinaryPackedMatrix CFSGReeFFourPackedOrderedBitMatrices
 open CFSGReeFFourBinaryOrderedMatrixData
 
-private def middleIndex : Fin 26→Fin 26 :=
+def middleIndex : Fin 26→Fin 26 :=
   ![0,1,2,6,5,4,3,10,9,8,7,11,17,15,19,13,18,12,16,14,20,24,23,22,21,25]
 
-private def oppositionIndex : Fin 26→Fin 26 :=
+def oppositionIndex : Fin 26→Fin 26 :=
   ![0,1,25,24,23,22,21,19,18,16,14,20,17,15,10,13,9,12,8,7,11,6,5,4,3,2]
 
 private def leftSquare : Mat := fun i j=>bitMatrix 1 (middleIndex i) j

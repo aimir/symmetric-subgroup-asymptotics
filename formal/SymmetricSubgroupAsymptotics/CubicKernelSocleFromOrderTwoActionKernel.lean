@@ -34,7 +34,7 @@ private theorem normalGen_le_one_of_card_le_two
       · rintro ⟨y,_,rfl⟩; exact y.property
       · intro hx; exact ⟨⟨x,hx⟩,Subgroup.mem_top _,rfl⟩
     rw [hS,htop] at h
-    simpa only [T,Finset.coe_image] using h.symm
+    simpa only [T,Finset.coe_image] using! h.symm
   have hncl : Subgroup.normalClosure (T : Set G)=N :=
     le_antisymm (Subgroup.normalClosure_le_normal hTN)
       (hcl ▸ Subgroup.closure_le_normalClosure)

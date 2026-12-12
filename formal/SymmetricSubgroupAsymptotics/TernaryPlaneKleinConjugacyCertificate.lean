@@ -9,6 +9,7 @@ Klein four.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -73,9 +74,9 @@ theorem pair_conjugate_standardKleinFinset_certificate :
   have haM : (a : M2) ≠ 1 := fun h => ha (Units.ext h)
   have hbM : (b : M2) ≠ 1 := fun h => hb (Units.ext h)
   have ha2M : (a : M2) * (a : M2) = 1 := by
-    simpa only [pow_two, Units.val_mul, Units.val_one] using congrArg Units.val ha2
+    simpa only [pow_two, Units.val_mul, Units.val_one] using! congrArg Units.val ha2
   have hb2M : (b : M2) * (b : M2) = 1 := by
-    simpa only [pow_two, Units.val_mul, Units.val_one] using congrArg Units.val hb2
+    simpa only [pow_two, Units.val_mul, Units.val_one] using! congrArg Units.val hb2
   obtain ⟨i, hi⟩ := matrix_involution_mem_kleinInvFamily
     (a : M2) (coe_mem_glSet a) haM ha2M
   obtain ⟨j, hj⟩ := matrix_involution_mem_kleinInvFamily
@@ -89,27 +90,27 @@ theorem pair_conjugate_standardKleinFinset_certificate :
   · exact (hbad ⟨ha, hb, hab, ha2, hb2, hcomm⟩).elim
   · refine ⟨kleinConj0, ?_⟩
     simpa only [conjugatedKleinFourElements, h,
-      standardKleinFourElements_eq_representative] using
+      standardKleinFourElements_eq_representative] using!
         kleinRepresentative0_conjugate
   · refine ⟨kleinConj1, ?_⟩
     simpa only [conjugatedKleinFourElements, h,
-      standardKleinFourElements_eq_representative] using
+      standardKleinFourElements_eq_representative] using!
         kleinRepresentative1_conjugate
   · refine ⟨kleinConj2, ?_⟩
     simpa only [conjugatedKleinFourElements, h,
-      standardKleinFourElements_eq_representative] using
+      standardKleinFourElements_eq_representative] using!
         kleinRepresentative2_conjugate
   · refine ⟨kleinConj3, ?_⟩
     simpa only [conjugatedKleinFourElements, h,
-      standardKleinFourElements_eq_representative] using
+      standardKleinFourElements_eq_representative] using!
         kleinRepresentative3_conjugate
   · refine ⟨kleinConj4, ?_⟩
     simpa only [conjugatedKleinFourElements, h,
-      standardKleinFourElements_eq_representative] using
+      standardKleinFourElements_eq_representative] using!
         kleinRepresentative4_conjugate
   · refine ⟨kleinConj5, ?_⟩
     simpa only [conjugatedKleinFourElements, h,
-      standardKleinFourElements_eq_representative] using
+      standardKleinFourElements_eq_representative] using!
         kleinRepresentative5_conjugate
 
 /-- Structural bridge from the finite four-element certificate to the

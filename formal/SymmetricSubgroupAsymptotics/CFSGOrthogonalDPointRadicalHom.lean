@@ -6,6 +6,7 @@ import Mathlib.GroupTheory.QuotientGroup.Defs
 elementary group and its literal central quotient. Actual root words
 realize every parameter; natural-vector action proves the group law. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -25,7 +26,7 @@ private theorem element_ext (s : ℕ) (g h : elementaryRootGroup K (s + 3))
   apply Matrix.ext
   intro i j
   have h := congrFun (he (Pi.single j 1)) i
-  simpa only [Matrix.mulVec_single_one, Matrix.col_apply] using h
+  simpa only [Matrix.mulVec_single_one, Matrix.col_apply] using! h
 
 def radicalElement (s : ℕ) (z : Index (s + 2) → K) : elementaryRootGroup K (s + 3) :=
   Classical.choose (poleShear_has_element K (s + 2) (by omega) z)
@@ -66,7 +67,7 @@ theorem parameter_zero_of_central (s : ℕ)
     (radicalHom K s z)).mp hz
   have he := congrArg (fun A : Mat K (s + 3) =>
     coordinates K (s + 2) (A *ᵥ (Pi.single (Sum.inr 0) 1))) hc
-  dsimp only at he
+  dsimp -failIfUnchanged only at he
   rw [radicalHom_apply, coordinates_poleShear, coordinates_negative_axis] at he
   have ht := congrArg (fun x : K × ((Index (s + 2) → K) × K) => x.2.1) he
   change (0 : Index (s + 2) → K) + (1 : K) • z.toAdd = _ at ht
@@ -75,7 +76,7 @@ theorem parameter_zero_of_central (s : ℕ)
     have hi := congrFun ht i
     cases i <;> simpa [Matrix.smul_mulVec, Matrix.one_mulVec, coordinates,
       CFSGOrthogonalDIndexTailCoordinates.tailIndex, Function.comp_def,
-      Pi.single_apply] using hi
+      Pi.single_apply] using! hi
   exact hz0
 
 def projectiveRadicalHom (s : ℕ) :

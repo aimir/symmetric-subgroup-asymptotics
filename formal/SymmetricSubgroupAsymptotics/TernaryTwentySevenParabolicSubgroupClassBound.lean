@@ -10,6 +10,7 @@ intersection is an actual line or plane and its projected complement
 retains the scalar quotient; a trivial intersection keeps the original
 linear-group order bound. No subgroup splitting or subgroup census is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -38,14 +39,14 @@ omit [Module (ZMod 3) (Additive N)] in
 private theorem proper_subgroup_card_le_nine (hN : Nat.card N=27)
     (C : Subgroup N) (hC : C≠⊤) : Nat.card C≤9 := by
   have hd : Nat.card C∣(3:ℕ)^3 := by
-    simpa only [hN,show (3:ℕ)^3=27 by decide] using C.card_subgroup_dvd_card
+    simpa only [hN,show (3:ℕ)^3=27 by decide] using! C.card_subgroup_dvd_card
   obtain ⟨i,hi,he⟩ := (Nat.dvd_prime_pow Nat.prime_three).mp hd
   have hi2 : i≤2 := by
     by_contra h
     have hi3 : i=3 := by omega
     apply hC
     apply C.eq_top_of_card_eq
-    simpa only [he,hi3,show (3:ℕ)^3=27 by decide] using hN.symm
+    simpa only [he,hi3,show (3:ℕ)^3=27 by decide] using! hN.symm
   exact he.le.trans (by
     calc
       (3:ℕ)^i≤3^2 := Nat.pow_le_pow_right (by decide) hi2
@@ -68,7 +69,7 @@ theorem class_card_le_seventyEight_of_invariant_proper_subgroup
     right_inv := fun _ => rfl }
   have hcardW : Nat.card W=Nat.card C := Nat.card_congr eW
   have hd : Nat.card C∣(3:ℕ)^3 := by
-    simpa only [hN,show (3:ℕ)^3=27 by decide] using C.card_subgroup_dvd_card
+    simpa only [hN,show (3:ℕ)^3=27 by decide] using! C.card_subgroup_dvd_card
   obtain ⟨i,hi,he⟩ := (Nat.dvd_prime_pow Nat.prime_three).mp hd
   have hi0 : i≠0 := by
     intro hz
@@ -78,7 +79,7 @@ theorem class_card_le_seventyEight_of_invariant_proper_subgroup
     intro hz
     apply hCt
     apply C.eq_top_of_card_eq
-    simpa only [he,hz,show (3:ℕ)^3=27 by decide] using hN.symm
+    simpa only [he,hz,show (3:ℕ)^3=27 by decide] using! hN.symm
   have hdimW : Module.finrank (ZMod 3) W=i := by
     have hh := Module.natCard_eq_pow_finrank (K:=ZMod 3) (V:=W)
     rw [Nat.card_zmod] at hh

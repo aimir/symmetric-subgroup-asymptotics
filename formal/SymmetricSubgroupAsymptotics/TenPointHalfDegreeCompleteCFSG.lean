@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.TenPointGlobalCounterexampleCompleteCFSG
 from the actual natural S3 exception. The independently closed global
 counterexample supplies the finite reduction internally. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TenPointHalfDegreeCompleteCFSG
@@ -36,7 +37,7 @@ theorem subgroup_genRank_le_fixedBudget (hCFSG : CFSG.CFSGClassification)
   by_cases h3 : n=3
   · subst n
     have hc : Nat.card J ≤ 6 := by
-      simpa only [Nat.card_perm,Nat.card_fin] using
+      simpa only [Nat.card_perm,Nat.card_fin] using!
         Nat.card_le_card_of_injective (Subtype.val : J → Equiv.Perm (Fin 3))
           Subtype.val_injective
     have hr : MarkedC4.genRank J ≤ 2 := by
@@ -45,10 +46,10 @@ theorem subgroup_genRank_le_fixedBudget (hCFSG : CFSG.CFSGClassification)
         (show 3 ≤ MarkedC4.genRank J by omega)).trans
         ((FiniteGroupBinaryOrderGenerators.two_pow_genRank_le_card J).trans hc)
       norm_num at hp
-    simpa only [fixedBudget,if_pos rfl] using hr
+    simpa only [fixedBudget,if_pos rfl] using! hr
   · have hh := subgroup_half_degree hCFSG n hn J (fun h => (h3 h).elim)
     have hr : MarkedC4.genRank J ≤ n/2 := by omega
-    simpa only [fixedBudget,if_neg h3] using hr
+    simpa only [fixedBudget,if_neg h3] using! hr
 
 theorem faithful_genRank_le_fixedBudget (hCFSG : CFSG.CFSGClassification)
     {G X : Type} [Group G] [Finite G] [Finite X] [MulAction G X] [FaithfulSMul G X]
@@ -61,7 +62,7 @@ theorem faithful_genRank_le_fixedBudget (hCFSG : CFSG.CFSGClassification)
 
 theorem ten_genRank_le_five (hCFSG : CFSG.CFSGClassification)
     (J : Subgroup (Equiv.Perm (Fin 10))) : MarkedC4.genRank J ≤ 5 := by
-  simpa only [fixedBudget,if_neg (by decide : (10 : ℕ)≠3),Nat.reduceDiv] using
+  simpa only [fixedBudget,if_neg (by decide : (10 : ℕ)≠3),Nat.reduceDiv] using!
     subgroup_genRank_le_fixedBudget hCFSG 10 (by decide) J
 
 end SymmetricSubgroupAsymptotics.TenPointHalfDegreeCompleteCFSG

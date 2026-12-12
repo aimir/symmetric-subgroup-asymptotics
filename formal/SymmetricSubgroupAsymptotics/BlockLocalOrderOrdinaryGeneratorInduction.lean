@@ -1,16 +1,21 @@
-import SymmetricSubgroupAsymptotics.ActualBlockWreathEmbedding
-import SymmetricSubgroupAsymptotics.WreathNormalBaseCoordinates
-import SymmetricSubgroupAsymptotics.FiniteCoordinateOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.FiniteGroupBinaryOrderGenerators
-import SymmetricSubgroupAsymptotics.PermutationOrdinarySmallerActions
-import SymmetricSubgroupAsymptotics.OriginalMinimalBlock
-import Mathlib.Tactic.Linarith
+module
+
+public import SymmetricSubgroupAsymptotics.ActualBlockWreathEmbedding
+public import SymmetricSubgroupAsymptotics.WreathNormalBaseCoordinates
+public import SymmetricSubgroupAsymptotics.FiniteCoordinateOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.FiniteGroupBinaryOrderGenerators
+public import SymmetricSubgroupAsymptotics.PermutationOrdinarySmallerActions
+public import SymmetricSubgroupAsymptotics.OriginalMinimalBlock
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! A strict order budget for the actual local component pays for any
 smaller top action, including full S3. Coordinates of the actual kernel
 come from its faithful original wreath embedding; independent base
 factors or an affine splitting are not assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.BlockLocalOrderOrdinaryGeneratorInduction
@@ -21,7 +26,7 @@ variable {G Ω X : Type} [Group G] [Finite G] [Finite Ω] [Finite X]
     [FaithfulSMul G Ω]
     (b : Ω → X) (hb : ∀ (g : G) (ω : Ω), b (g • ω) = g • b ω) (x₀ : X)
 
-private theorem kernel_le_wreath_top_kernel :
+theorem kernel_le_wreath_top_kernel :
     Kernel (A := G) (X := X) ≤
       (PermutationalWreathProduct.rightHom.comp
         (ActualBlockWreathEmbedding.embedding b hb x₀)).ker := by
@@ -66,7 +71,7 @@ theorem kernel_genRank_le_of_component_order (c : ℕ)
     (Kernel (A := G) (X := X)) (kernelCoordinate b hb x₀)
     (kernelCoordinates_injective b hb x₀)
   simpa only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,
-    ←Nat.card_eq_fintype_card] using h
+    ←Nat.card_eq_fintype_card] using! h
 
 /-- A two-position margin in the actual fibre pays the rounded top
 bound, without excluding a full three-point top image. -/
@@ -79,7 +84,7 @@ theorem half_degree (c : ℕ)
   let t := Nat.card X
   have hproduct : r*t = Nat.card Ω := by
     have h := Nat.card_congr (ActualBlockWreathEmbedding.productEquiv b hb x₀)
-    simpa only [Nat.card_prod] using h
+    simpa only [Nat.card_prod] using! h
   have ht' : 2 ≤ t := ht
   have hmargin' : 2*c+2 ≤ r := hmargin
   have hr : 2 ≤ r := by omega
@@ -119,9 +124,9 @@ theorem subgroup_half_degree_generators (n : ℕ) (J : Subgroup (Equiv.Perm (Fin
         ∃ S : Finset L, Subgroup.closure (S : Set L) = ⊤ ∧ 2 * S.card ≤ k) :
     ∃ S : Finset J, Subgroup.closure (S : Set J) = ⊤ ∧ 2 * S.card ≤ n := by
   have hbase : SmallerActionBound (Nat.card (Fin n)) := by
-    simpa only [Nat.card_fin] using smallerActionBound_of_subgroup_generators n hbelow
+    simpa only [Nat.card_fin] using! smallerActionBound_of_subgroup_generators n hbelow
   have h := exists_half_degree_generators D.map D.map_equivariant D.base c
     hcard hmargin D.degrees_ge_two.2 hbase
-  simpa only [Nat.card_fin] using h
+  simpa only [Nat.card_fin] using! h
 
 end SymmetricSubgroupAsymptotics.BlockLocalOrderOrdinaryGeneratorInduction

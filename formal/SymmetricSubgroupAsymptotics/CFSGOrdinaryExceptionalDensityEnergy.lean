@@ -5,6 +5,9 @@ row by its worst rank. Applied to active C3 diagonals, this leaves a strict
 quadratic gap below the binary coefficient1/16. No finite group census is
 part of this numerical argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators

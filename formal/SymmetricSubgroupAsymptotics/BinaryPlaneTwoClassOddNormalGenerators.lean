@@ -8,6 +8,7 @@ an actual block transporter swaps those two kernels, so one normal seed
 suffices in the SAME original ambient subgroup. No independent product
 or externally chosen cubic action is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneTwoClassOddNormalGenerators
@@ -77,7 +78,7 @@ theorem normalGen_le_one_of_two_classes
   letI : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
   obtain ⟨h,hh⟩ := htrans i j
   have hfg : (localKernel C i).map (MulAut.conjNormal h).toMonoidHom = localKernel C j := by
-    simpa only [hh] using BinaryPlaneOddKernelMultiplicityUniform.kernel_map C h i
+    simpa only [hh] using! BinaryPlaneOddKernelMultiplicityUniform.kernel_map C h i
   have hgf : (localKernel C j).map (MulAut.conjNormal h).toMonoidHom = localKernel C i := by
     have hm := BinaryPlaneOddKernelMultiplicityUniform.kernel_map C h j
     rcases hcover ((h : W (R := R) (I := I)).right • j) with hk | hk
@@ -89,8 +90,8 @@ theorem normalGen_le_one_of_two_classes
   apply PrimeTwoKernelOrbitNormalGeneration.normalGen_le_one_of_two_kernel_orbit
     (oddKernel C) 3 (coordinate C i) (coordinate C j)
     (two_coordinates_injective C i j hcover) h
-  · simpa only [coordinate_ker] using hne
-  · simpa only [coordinate_ker] using hfg
-  · simpa only [coordinate_ker] using hgf
+  · simpa only [coordinate_ker] using! hne
+  · simpa only [coordinate_ker] using! hfg
+  · simpa only [coordinate_ker] using! hgf
 
 end SymmetricSubgroupAsymptotics.BinaryPlaneTwoClassOddNormalGenerators

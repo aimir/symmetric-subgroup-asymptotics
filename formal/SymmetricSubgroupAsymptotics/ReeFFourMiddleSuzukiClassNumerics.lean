@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.ReeFFourOrderCubeTailNumerics
 component order cube uniformly from m=2. The induction keeps that same
 index, rather than substituting a field-only exponent budget. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.ReeFFourMiddleSuzukiClassNumerics
 open ReeFFourOrderCubeTailNumerics

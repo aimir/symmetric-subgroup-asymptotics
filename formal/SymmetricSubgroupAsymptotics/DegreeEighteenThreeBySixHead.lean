@@ -54,7 +54,7 @@ theorem topRange_kernel_le_stabilizer (x : D.Points) :
   change a • x = x
   have h := congrArg (fun q : D.Top => (q : Equiv.Perm D.Points) x)
     (MonoidHom.mem_ker.mp ha)
-  simpa using h
+  simpa using! h
 
 /-- A degree-six top with relative head one supplies exactly the owner form
 needed by the sharp abelian-kernel recurrence. -/
@@ -135,7 +135,7 @@ theorem threeBySix_allEven_kernelIntersection_head_le_one
   let T := originalNormalRange D.topMap N
   letI : T.Normal := originalNormalRange_normal D.topMap N
   have hT : Module.finrank (ZMod 3) (primeRelativeCharacters 3 T) = 1 := by
-    simpa only [T] using hTop
+    simpa only [T] using! hTop
   have hOwner := D.degreeSix_top_cosetOwner_or_cyclic hPrimitive T hPoints hT
   have hSharp := actualLocalChiefHead_le_weight_of_owners
     π D.topMap.rangeRestrict_surjective P H hP hKH
@@ -178,7 +178,7 @@ theorem degreeEighteen_threeBySix_ternaryHead_le_two
     have h := D.head_bound_nat N c
     rw [show Module.finrank (ZMod 3)
       (primeRelativeCharacters 3 (originalNormalRange D.topMap N)) = 0 by
-        simpa only [T] using hTopZero] at h
+        simpa only [T] using! hTopZero] at h
     rw [hPoints, ternaryIndexWidth_six, add_zero] at h
     omega
   · have hTopOne : Module.finrank (ZMod 3)
@@ -187,7 +187,7 @@ theorem degreeEighteen_threeBySix_ternaryHead_le_two
     by_cases hSigns : DegreeThreeBlockInversionHead.coordinateSigns
         D.map D.map_equivariant = 1
     · have hKernel := D.threeBySix_allEven_kernelIntersection_head_le_one
-        hPrimitive N hFibre hPoints (by simpa only [T] using hTopOne) hSigns
+        hPrimitive N hFibre hPoints (by simpa only [T] using! hTopOne) hSigns
       have hchain := primeRelativeHead_chain_le (N ⊓ D.topMap.ker) N 3 inf_le_left
       rw [primeRelativeHead_second_isomorphism 3 N D.topMap.ker,
         primeRelativeHead_original_range 3 D.topMap N] at hchain
@@ -208,7 +208,7 @@ theorem degreeEighteen_threeBySix_ternaryHead_le_two
         have hx := congrArg (fun f :
           DegreeThreeBlockInversionHead.Kernel (A := A) (X := D.Points) →*
             Multiplicative (ZMod 2) => f k) (h x)
-        simpa only [map_one] using hx
+        simpa only [map_one] using! hx
       obtain ⟨x, hx⟩ := hx
       have hInv := DegreeThreeBlockInversionHead.originalNormal_primeRelativeHead_le_top
         (hb := D.map_equivariant) D.map N e x hx

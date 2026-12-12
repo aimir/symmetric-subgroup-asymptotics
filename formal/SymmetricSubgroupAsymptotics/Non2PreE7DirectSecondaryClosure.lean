@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7NoPairNoC3ExceptionalInterface
-import SymmetricSubgroupAsymptotics.GrowingQuotientSecondaryForwardEstimate
-import SymmetricSubgroupAsymptotics.T1RelativeClosure
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7NoPairNoC3ExceptionalInterface
+public import SymmetricSubgroupAsymptotics.GrowingQuotientSecondaryForwardEstimate
+public import SymmetricSubgroupAsymptotics.T1RelativeClosure
+
+@[expose] public section
 
 /-!
 # Direct secondary closure for the final pre-E7 catalogue
@@ -13,6 +17,7 @@ proved direct-secondary transfer at the exact pre-`E7` interface.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators
@@ -60,7 +65,7 @@ noncomputable def
       tailError 3 D.T D.A D.theta N.rho_pos N.rho_le_eighth (by omega)
         D.T_nonneg D.A_pos N.tail_gap N.tail_menu htailPhysical
     let Eexceptional := N.exceptional.toForwardEstimate
-    simpa only [growingQuotientSecondaryError, tailError] using
+    simpa only [growingQuotientSecondaryError, tailError] using!
       OrdinaryFrontierClosure.ExponentialForwardEstimate.add
         Ecold Eexceptional
 

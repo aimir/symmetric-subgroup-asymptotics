@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6PositiveRootRelativeOrbit
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLatticeWord
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6PositiveRootRelativeOrbit
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLatticeWord
+
+@[expose] public section
 
 /-! Every positive E6 root has a relative-word witness based at a
 NEGATIVE simple root. This orientation matches the literal root-word
@@ -7,6 +11,7 @@ parameter charts used by the checked integral normal form, and keeps
 all source conjugators in the original fixed relative subgroup. -/
 set_option autoImplicit false
 set_option Elab.async false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedE6NegativeSimpleSectionWitness

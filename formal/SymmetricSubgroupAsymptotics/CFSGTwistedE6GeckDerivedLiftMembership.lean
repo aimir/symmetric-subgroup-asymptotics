@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckActionRangeTwist
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6DerivedRootImages
-import SymmetricSubgroupAsymptotics.CFSGCentralTwistedCommutatorLiftMembership
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckActionRangeTwist
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6DerivedRootImages
+public import SymmetricSubgroupAsymptotics.CFSGCentralTwistedCommutatorLiftMembership
+
+@[expose] public section
 
 /-! An action of the ORIGINAL derived pinned fixed E6 group admits an
 actual twist-fixed matrix lift inside the commutator of the exact action
@@ -8,6 +12,7 @@ preimage. The proof uses the proved central kernel, not source faithfulness
 or pointwise fixedness of the kernel. Whole fixed-root generation remains
 separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

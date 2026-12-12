@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.BinaryPlanePermutationAffineEquiv
-import SymmetricSubgroupAsymptotics.PermutationalWreathAffineCoordinates
-import SymmetricSubgroupAsymptotics.FunctionBlockProjectionIrreducibility
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPlanePermutationAffineEquiv
+public import SymmetricSubgroupAsymptotics.PermutationalWreathAffineCoordinates
+public import SymmetricSubgroupAsymptotics.FunctionBlockProjectionIrreducibility
+
+@[expose] public section
 
 /-! Independent local order-three binary-plane actions and a transitive
 actual block image force irreducibility on all binary translation blocks.
 The actual block lifts may carry arbitrary local linear maps. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -44,7 +49,7 @@ theorem singer_irreducible : IrreducibleAbelianSemidirect.Irreducible singerActi
   apply top_unique
   intro w _
   by_cases hw : w = 1
-  · simpa only [hw] using S.one_mem
+  · simpa only [hw] using! S.one_mem
   obtain ⟨n,hn⟩ := singer_nonzero_orbit v.toAdd w.toAdd hv1 hw
   have h := hS ⟨singer^n.val,Subgroup.npow_mem_zpowers singer n.val⟩ v hv
   change Multiplicative.ofAdd ((singer^n.val) v.toAdd) ∈ S at h

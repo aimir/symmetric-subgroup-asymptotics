@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCommonOpposite
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedLocalFields
-import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalCrossPairing
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCommonOpposite
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedLocalFields
+public import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalCrossPairing
+
+@[expose] public section
 
 /-! A single quadratic-field component works on every actual maximal
 singular plane in natural dimensions four and five, over every field.
@@ -8,6 +12,7 @@ The original root-word common-opposite construction compares adjacent
 planes, and the proved maximal-isotropic gallery propagates equality.
 This is field coherence, not yet a global ambient vector extension. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

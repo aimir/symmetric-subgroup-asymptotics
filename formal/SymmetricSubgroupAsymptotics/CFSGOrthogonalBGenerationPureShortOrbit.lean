@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCoxeterShortAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationCoxeterShortAction
+
+@[expose] public section
 
 /-! Once the actual pure B Coxeter word is recovered, its literal
 signed coordinate cycle carries the full terminal short-root line to
 every positive and negative coordinate, in every rank and characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationPureShortOrbit
@@ -34,7 +39,7 @@ private theorem side_coverage (r : ℕ) (H : Subgroup (Mat K (r + 1))ˣ)
         · exact CFSGSymplecticSerreMatrices.coxeterCycle_inr_of_lt r j (by omega)
       have hh := full_short_line_transfer K r H hW
         (point side (⟨j, by omega⟩ : Fin (r + 1))) hprev
-      simpa only [hcy] using hh
+      simpa only [hcy] using! hh
   intro i
   exact aux i.val (by omega)
 
@@ -44,11 +49,11 @@ theorem all_short_lines_of_weyl (r : ℕ) (H : Subgroup (Mat K (r + 1))ˣ)
     ∀ (b : Fin (r + 1) ⊕ Fin (r + 1)) (a : K), shortUnit K (r + 1) b a ∈ H := by
   have hneg0 : ∀ a, shortUnit K (r + 1) (Sum.inr (0 : Fin (r + 1))) a ∈ H := by
     have hh := full_short_line_transfer K r H hW (Sum.inl (Fin.last r)) hLast
-    simpa only [CFSGSymplecticSerreMatrices.coxeterCycle_inl_last] using hh
+    simpa only [CFSGSymplecticSerreMatrices.coxeterCycle_inl_last] using! hh
   have hneg := side_coverage K r H hW true hneg0
   have hpos0 : ∀ a, shortUnit K (r + 1) (Sum.inl (0 : Fin (r + 1))) a ∈ H := by
     have hh := full_short_line_transfer K r H hW (Sum.inr (Fin.last r)) (hneg (Fin.last r))
-    simpa only [CFSGSymplecticSerreMatrices.coxeterCycle_inr_last] using hh
+    simpa only [CFSGSymplecticSerreMatrices.coxeterCycle_inr_last] using! hh
   have hpos := side_coverage K r H hW false hpos0
   rintro (i | i) a
   · exact hpos i a

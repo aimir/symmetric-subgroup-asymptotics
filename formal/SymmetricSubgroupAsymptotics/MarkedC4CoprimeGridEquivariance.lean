@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4CoprimePhysicalGrid
 /-! Explicit representative formulas and equivariance of the constructed
 physical grid. These are the recovery link to the original action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.MarkedC4.CoprimeGridEquivariance
 variable {P O X : Type} [Group P] [Group O] [Finite P] [Finite O]

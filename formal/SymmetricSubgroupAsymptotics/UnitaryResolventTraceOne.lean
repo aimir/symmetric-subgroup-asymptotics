@@ -4,6 +4,7 @@ import Mathlib.Algebra.Star.Basic
 resolvent. These identities hold in a possibly noncommutative star ring;
 no field, finite-group or automorphism theorem is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 
 namespace SymmetricSubgroupAsymptotics.UnitaryResolventTraceOne

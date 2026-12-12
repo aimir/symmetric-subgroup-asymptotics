@@ -7,6 +7,7 @@ group. This gives the coarse half-degree bound needed for binary pair
 kernels without a transitive-subgroup catalogue or a generator hypothesis. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -44,8 +45,8 @@ theorem binaryEight_permutationSubrepresentationHead_le_four
     Module.finrank (ZMod 2)
       (M.toRepresentation.IntertwiningMap
         (Representation.trivial (ZMod 2) G (ZMod 2))) ≤ 4 := by
-  have hpow : Nat.card X = 2 ^ 3 := by simpa only [hcard] using (by decide : 8 = 2 ^ 3)
-  simpa only [hcard] using
+  have hpow : Nat.card X = 2 ^ 3 := by simpa only [hcard] using! (by decide : 8 = 2 ^ 3)
+  simpa only [hcard] using!
     primePower_permutationSubrepresentationHead_le_div (p := 2) hpow M
 
 end SymmetricSubgroupAsymptotics

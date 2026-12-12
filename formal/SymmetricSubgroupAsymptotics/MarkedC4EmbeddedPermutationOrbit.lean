@@ -5,6 +5,7 @@ import Mathlib.SetTheory.Cardinal.Finite
 /-! Orbit cutoff is preserved when an actual permutation action is
 embedded into a larger label alphabet and passed to its actual image. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.EmbeddedPermutationOrbit

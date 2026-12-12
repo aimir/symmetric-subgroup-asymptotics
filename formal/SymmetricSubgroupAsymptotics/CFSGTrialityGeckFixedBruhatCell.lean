@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckBorelTwist
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckBruhatBlockUniqueness
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralWord
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBruhatCover
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckBorelTwist
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckBruhatBlockUniqueness
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckIntegralWord
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateBruhatCover
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! A fixed element of the actual Geck group lies in a triality-stable
 Weyl block cell. Only the checked ambient cover, Borel stability and
 actual block uniqueness are used; no fixed-factor exactness is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -47,7 +52,7 @@ theorem unitTwist_wordUnit (K : Type) [Field K] (sigma : K ≃+* K)
       D4_positive_definite Base Index K w) =
       wordUnit (CartanMatrix.D 4) (CartanMatrix.D_transpose 4)
         D4_positive_definite Base Index K (w.map trialityPermutation) := by
-  simpa only [word_eq_canonicalWord] using unitTwist_word K sigma w
+  simpa only [word_eq_canonicalWord] using! unitTwist_word K sigma w
 
 private theorem fixed_cell_rearrange {G : Type*} [Group G]
     (tau : G →* G) (g b c w w' : G)

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineProfileStructure
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineProfileStructure
+
+@[expose] public section
 
 /-!
 # The large-degree affine order cutoff
@@ -10,6 +14,7 @@ catalogue-free order bound is at most `2^(w/8)`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -43,7 +48,7 @@ theorem domain_pow_log_le_two_pow_eighth {w : ℕ} (hw : 1024 ≤ w) :
     (eight_mul_succ_sq_le_two_pow hl10).trans hpowLower
   have hsquare : (l + 1) ^ 2 ≤ w / 8 := by
     rw [Nat.le_div_iff_mul_le (by norm_num : 0 < 8)]
-    simpa [Nat.mul_comm] using hsquareMul
+    simpa [Nat.mul_comm] using! hsquareMul
   have hwUpper : w ≤ 2 ^ (l + 1) :=
     (Nat.lt_pow_succ_log_self (by norm_num : 1 < 2) w).le
   calc

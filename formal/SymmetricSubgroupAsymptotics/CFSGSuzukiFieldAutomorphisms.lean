@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiZeroFirstBruhat
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsBounds
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiZeroFirstBruhat
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsBounds
+
+@[expose] public section
 
 /-! Every automorphism of the original finite field acts entrywise on the
 literal Suzuki matrix model. This constructs a faithful actual subgroup
 of model automorphisms; identifying all outer automorphisms with this
 subgroup is a separate structural obligation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGAxiomMonsterY443BinaryFacts
-import SymmetricSubgroupAsymptotics.FiniteModelPrimitiveOrdinaryBudget
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGAxiomMonsterY443BinaryFacts
+public import SymmetricSubgroupAsymptotics.FiniteModelPrimitiveOrdinaryBudget
+
+@[expose] public section
 
 /-! Concrete new-M generation and a finite-menu primitive budget. These
 statements use actual literal carrier generation and generic finite-family
@@ -7,6 +11,7 @@ constants, without old classification, source orders or outer callbacks.
 They do not assert that the enlarged catalogue classifies simple groups.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGAxiomMonsterY443FiniteBudgets

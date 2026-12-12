@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalFirstLoweringComparison
-import SymmetricSubgroupAsymptotics.CFSGRationalLieDoubleDerivation
-import SymmetricSubgroupAsymptotics.CFSGSerreCrossNodeCommutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalFirstLoweringComparison
+public import SymmetricSubgroupAsymptotics.CFSGRationalLieDoubleDerivation
+public import SymmetricSubgroupAsymptotics.CFSGSerreCrossNodeCommutation
+
+@[expose] public section
 
 /-! All simple raises on the three original height-three paths, with
 integer coefficients in the displayed height-four paths. The one

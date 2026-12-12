@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPoleShearRelative
-import SymmetricSubgroupAsymptotics.QuadraticSingularSpanPairing
-import SymmetricSubgroupAsymptotics.QuadraticHyperbolicRadicalClearing
-import SymmetricSubgroupAsymptotics.CFSGSplitQuadraticBasisParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPoleShearRelative
+public import SymmetricSubgroupAsymptotics.QuadraticSingularSpanPairing
+public import SymmetricSubgroupAsymptotics.QuadraticHyperbolicRadicalClearing
+public import SymmetricSubgroupAsymptotics.CFSGSplitQuadraticBasisParameters
+
+@[expose] public section
 
 /-! Actual all-norm vector normalization in every twisted-D natural
 rank at least three. A singular vector is scaled to pairing one BEFORE
 the actual relative word acts. The whole anisotropic tail is then
 cleared by an actual full pole radical, in every characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.TraceyExceptionalSolubleNumerics
 /-! The actual mixed-prime coset-grid rank is exactly K of its actual
 original degree, including repeated primes and rank-zero steps. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -30,7 +33,7 @@ theorem SolubleOrderedCosetChart.degree_eq_index
   calc
     D.shape.degree=Nat.card D.shape.Carrier := by
       have h := Nat.card_congr D.shape.code
-      simpa only [Nat.card_fin] using h.symm
+      simpa only [Nat.card_fin] using! h.symm
     _ = Nat.card (G⧸H) := Nat.card_congr
       (Equiv.ofBijective (fun a => (((D.data.repr a)⁻¹ : G) : G⧸H)) D.data.quotient_bijective)
     _ = H.index := rfl

@@ -7,6 +7,7 @@ are independently kernel checked before raw computation can imply anything
 about the original group. Raw evaluation carries no Fin or subtype proofs;
 the generic encoding induction supplies its typed shadow afterward. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyTwoRawPointMaps
 open SignedPermutationWordPointEvaluation SignedPermutationWordPointEncoding

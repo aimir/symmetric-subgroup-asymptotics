@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRelations
-import Mathlib.Algebra.Lie.Ideal
-import Mathlib.LinearAlgebra.Quotient.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRelations
+public import Mathlib.Algebra.Lie.Ideal
+public import Mathlib.LinearAlgebra.Quotient.Basic
+
+@[expose] public section
 
 /-! Universal representation of the literal rational Serre quotient from
 genuine target generator identities. The six defining relator families are

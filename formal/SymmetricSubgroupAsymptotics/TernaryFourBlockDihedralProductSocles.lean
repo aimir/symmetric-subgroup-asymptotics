@@ -97,7 +97,7 @@ theorem complement_mem (v : Vector) (h : Complement) :
     rw [← hc, map_pow]
     exact K.pow_mem (Subgroup.subset_closure (Set.mem_range_self (3 : Fin 4))) _
   have hm := K.mul_mem (hdihedral h.1) (hsign h.2)
-  simpa only [← map_mul, Prod.mk_mul_mk, mul_one, one_mul] using hm
+  simpa only [← map_mul, Prod.mk_mul_mk, mul_one, one_mul] using! hm
 
 def literalAction : Model →* Equiv.Perm (Fin 12) :=
   PrimitiveAffineDegreeTwoTwelveMetacyclicImages.centeredPointEquiv.symm.permCongrHom.toMonoidHom.comp

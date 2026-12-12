@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.LMMPrimitiveSocleWreathEnvelopeNumerics
 as the LOCAL degree grows, at every top degree. Every arithmetic premise
 of the scalar envelope is discharged using the SAME actual D. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGActualNonaffineWreathLargeLocal
 open PrimitiveSocleRawStructure
@@ -39,15 +42,15 @@ theorem uniform_large_local (hCFSG : CFSG.CFSGClassification) (ε : ℝ) (hε : 
     (Nat.card (D.Simple ≃* D.Simple)) hlarge hr ht
     (Nat.card_pos) (Nat.card_pos) (Nat.card_pos)
     (ActualPrimitiveSocleLogSizeBounds.factorCount_le_log D) ha
-    (by simpa only [Nat.cast_add,Nat.cast_one] using hslog) hblog (hauto D hr)
-    (by simpa only [mul_div_assoc] using hq)
+    (by simpa only [Nat.cast_add,Nat.cast_one] using! hslog) hblog (hauto D hr)
+    (by simpa only [mul_div_assoc] using! hq)
   have hc : Nat.card (ActualFullWreathFamily.Family R Q (Fin t))≤
       LMMPrimitiveSocleWreathEnvelopeNumerics.wholeCount t D.factorCount
         (Nat.log 2 (Nat.card (R ⧸ finiteGroupSocle R))+1) (MarkedC4.genRank Q)
         (Nat.card (R ⧸ finiteGroupSocle R)) (Nat.card D.Simple)
         (Nat.card (D.Simple ≃* D.Simple)) := by
     simpa only [LMMPrimitiveSocleWreathEnvelopeNumerics.wholeCount,
-      LMMHomogeneousSupportNumerics.supportCount,pow_two] using hcount
+      LMMHomogeneousSupportNumerics.supportCount,pow_two] using! hcount
   have hcR : (Nat.card (ActualFullWreathFamily.Family R Q (Fin t)) : ℝ)≤
       (LMMPrimitiveSocleWreathEnvelopeNumerics.wholeCount t D.factorCount
         (Nat.log 2 (Nat.card (R ⧸ finiteGroupSocle R))+1) (MarkedC4.genRank Q)

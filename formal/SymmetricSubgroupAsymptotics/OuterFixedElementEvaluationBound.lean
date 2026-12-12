@@ -8,6 +8,7 @@ quotient kernel with the original centralizer, provided conjugation is
 injective. Generation by u,v then bounds these automorphisms by their
 literal accepted images of u. No simple-model facts are assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -95,7 +96,7 @@ theorem outer_mul_centralizer_eq_fixedAutomorphisms
     rw [← Subgroup.index_ker,q.ker.card_mul_index]
   have hrange : q.range = ⊤ := MonoidHom.range_eq_top.mpr hq
   rw [hrange,Subgroup.card_top,← hker] at hprod
-  simpa only [Nat.mul_comm] using hprod
+  simpa only [Nat.mul_comm] using! hprod
 
 theorem fixedAutomorphisms_card_le_accepted
     (u v : G) (hgen : Subgroup.closure ({u,v} : Set G) = ⊤)
@@ -116,7 +117,7 @@ theorem fixedAutomorphisms_card_le_accepted
       · exact f.property.trans h.property.symm
     exact DFunLike.congr_fun hmaps n
   have hc := Nat.card_le_card_of_injective eval hinj
-  simpa only [Nat.card_eq_fintype_card,Fintype.card_coe] using hc
+  simpa only [Nat.card_eq_fintype_card,Fintype.card_coe] using! hc
 
 theorem outer_mul_centralizer_le_accepted
     (u v : G) (hgen : Subgroup.closure ({u,v} : Set G) = ⊤)

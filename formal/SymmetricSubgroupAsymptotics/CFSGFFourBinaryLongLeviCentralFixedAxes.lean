@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryCentralCoordinateWords
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootSubgroupCommute
-import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveRootUnits
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryCentralCoordinateWords
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootSubgroupCommute
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveRootUnits
+
+@[expose] public section
 
 /-! The remaining central axes fixed by the actual positive long Levi
 parameter. Together with the nontrivial quadratic correction, these are
 literal generator identities, before any binary linear-action claim. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

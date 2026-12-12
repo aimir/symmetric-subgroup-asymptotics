@@ -7,6 +7,8 @@ quartet branch. Actual chart, actual monolith and actual original section
 maps are assembled without operator or numerical-capacity premises. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneZeroOddOriginalSectionHeads
 open BinaryPlanePermutationAffineEquiv

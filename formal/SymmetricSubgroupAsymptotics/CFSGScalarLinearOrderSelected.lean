@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineLinearOrderDivisor
 linear kernel. The selected binary dimension-six scalar degrees have
 prime-factor budgets thirteen, eight and five. No subgroup census is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

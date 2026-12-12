@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualExcessHistoryUniversal
 It depends only on G,N and the finite selected priority, so applies
 uniformly to every source in one fixed history fibre. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualNormalPriorityTarget

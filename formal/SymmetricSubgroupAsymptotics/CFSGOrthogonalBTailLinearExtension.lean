@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailGram
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootPairOperator
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailGram
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootPairOperator
+
+@[expose] public section
 
 /-! Explicit extension by a zero hyperbolic pair, and its literal
 left inverse. The middle coordinate is retained. This is a linear map
 on the original natural spaces, not a classical-model identification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBTailCoordinates

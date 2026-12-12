@@ -7,6 +7,8 @@ import SymmetricSubgroupAsymptotics.FiniteModulePaddedGenerators
 The additional top shear and every original lift offset are retained. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame

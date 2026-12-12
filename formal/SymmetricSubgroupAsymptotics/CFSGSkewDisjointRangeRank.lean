@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGSkewOrthogonalKernels
-import Mathlib.LinearAlgebra.Dimension.RankNullity
-import Mathlib.Tactic.Linarith
-import Lean.Elab.Tactic.Omega
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSkewOrthogonalKernels
+public import Mathlib.LinearAlgebra.Dimension.RankNullity
+public import Mathlib.Tactic.Linarith
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! Over a nondegenerate symmetric form, skew maps with disjoint actual
 ranges have additive ranks. This supplies the intersection test needed
 when a product of long roots still has displacement rank at most two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSkewOrthogonalKernels
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
@@ -29,7 +34,7 @@ theorem disjoint_skew_ranges_rank_add (B : LinearMap.BilinForm K V)
         rw [map_neg]
         exact he.symm
       have haz : A x = 0 := hd.le_bot ha
-      have hcz : C x = 0 := by simpa only [haz, zero_add] using hx
+      have hcz : C x = 0 := by simpa only [haz, zero_add] using! hx
       exact ⟨haz, hcz⟩
     · rintro ⟨ha, hc⟩
       change A x + C x = 0

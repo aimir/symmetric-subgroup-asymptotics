@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4StarMaximalCliques
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4GlobalTypeCoherence
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4StarMaximalCliques
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4GlobalTypeCoherence
+
+@[expose] public section
 
 /-! Actual point/maximal-space stars are in PROVED bijection with
 ALL non-top original global maximal cliques. Neither direction is a
 model-identification or recognition premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace
@@ -37,7 +42,7 @@ theorem every_non_top_clique_is_star (T : Set (SingularPlanes K 0))
   have hr : originalRootPlane K ∈ T0 := ⟨P, hP, by rw [← hg, naturalPlaneImage_inv_cancel]⟩
   have he : T = naturalCliqueImage K g T0 := by
     have hc : naturalCliqueImage K g T0 = T := by
-      simpa only [inv_inv] using naturalCliqueImage_inv_cancel K g⁻¹ T
+      simpa only [inv_inv] using! naturalCliqueImage_inv_cancel K g⁻¹ T
     exact hc.symm
   have htype := naturalImage_type_of_root_maximal_clique K g T0 hm hr
   rw [← he] at htype

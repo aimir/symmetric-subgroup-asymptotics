@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormPairRepresentatives
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Data.Fintype.Card
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormPairRepresentatives
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.Data.Fintype.Card
+
+@[expose] public section
 
 /-! The selected 26 labels used by the one-vector certificate are
 identified with the actual norm-basis labels. Only the existing24 root
 representatives are listed; no matrix or group elements are enumerated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourNormCertificateCoordinates

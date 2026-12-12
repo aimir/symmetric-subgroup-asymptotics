@@ -8,6 +8,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticUniformBlockBasis
+attribute [local instance 100] LieRing.ofAssociativeRing
 open CFSGSymplecticSerreMatrices CFSGSymplecticOriginalRootCandidates
 open CFSGSymplecticUniformRootCoordinates CFSGSymplecticUniformBlockCoordinates
 open CFSGSymplecticUniformBlockLie

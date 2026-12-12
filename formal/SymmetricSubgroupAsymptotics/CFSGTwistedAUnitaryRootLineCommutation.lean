@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRootOrthogonality
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveRootLabels
-import SymmetricSubgroupAsymptotics.CFSGSubgroupPairCommutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRootOrthogonality
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveRootLabels
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupPairCommutation
+
+@[expose] public section
 
 /-! Intrinsic commutation of whole central-root subgroups is exactly
 signed-Hermitian orthogonality of their actual natural centre labels. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

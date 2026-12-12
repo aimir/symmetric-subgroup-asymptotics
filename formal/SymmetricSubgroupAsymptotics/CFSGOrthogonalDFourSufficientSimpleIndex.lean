@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSufficientSimpleIndexBounds
-import SymmetricSubgroupAsymptotics.CFSGFieldFactorPermutationBudget
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSquare
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSufficientSimpleIndexBounds
+public import SymmetricSubgroupAsymptotics.CFSGFieldFactorPermutationBudget
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSquare
+
+@[expose] public section
 
 /-! The actual D4 minimum-index star is enough for the sufficient hybrid.
 The only intermediate premises are explicit ACTUAL outer cardinality
@@ -8,6 +12,7 @@ bounds,24f in general and6f in characteristic two. They are not assertions
 of those unfinished automorphism theorems and are not public T1 inputs.
 No stronger minimum-degree or coefficient-three statement is inferred. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction
 open PrimitiveSocleRawStructure CFSGFiniteFieldAutomorphisms
@@ -38,7 +43,7 @@ theorem typeD_four_sufficientSimpleIndexBudget_of_outer (q : CFSG.PrimePower)
     ell ^ 2 < Nat.card (CFSG.Models.D 4 q) ∧
       SufficientOuterOrderBudget ell (Nat.card (Outer (CFSG.Models.D 4 q))) := by
   have hd : q.order ^ 3 ≤ ell := by
-    simpa using typeD_order_power_le_leastProperIndex 4 (by decide) q ell hell
+    simpa using! typeD_order_power_le_leastProperIndex 4 (by decide) q ell hell
   have ho := typeD_leastProperIndex_square_lt_card 4 q (by decide) ell hell
   refine ⟨ho, ?_⟩
   by_cases hp2 : q.prime = 2
@@ -54,7 +59,7 @@ theorem typeD_four_sufficientSimpleIndexBudget_of_outer (q : CFSG.PrimePower)
         (by have := q.prime_isPrime.two_le; omega) (by have := q.exponent_pos; omega)
       _ = q.order := rfl
     have he5 : 5 ≤ ell := by
-      have hh : 8 ≤ ell := (by simpa using Nat.pow_le_pow_left hq2 3 : 8 ≤ q.order ^ 3).trans hd
+      have hh : 8 ≤ ell := (by simpa using! Nat.pow_le_pow_left hq2 3 : 8 ≤ q.order ^ 3).trans hd
       omega
     exact SufficientOuterOrderBudget.of_sharp he5 hb
   · have hp3 : 3 ≤ q.prime := by have := q.prime_isPrime.two_le; omega
@@ -65,7 +70,7 @@ theorem typeD_four_sufficientSimpleIndexBudget_of_outer (q : CFSG.PrimePower)
         (by have := q.exponent_pos; omega)
       _ = q.order := rfl
     have he27 : 27 ≤ ell :=
-      (by simpa using Nat.pow_le_pow_left hq3 3 : 27 ≤ q.order ^ 3).trans hd
+      (by simpa using! Nat.pow_le_pow_left hq3 3 : 27 ≤ q.order ^ 3).trans hd
     have h12 := CFSGFieldFactorPermutationBudget.field_factor_le_log_of_power q 12 3 ell hd
       ((by decide : (2 : ℕ) ^ 12 ≤ 3 ^ 9).trans (Nat.pow_le_pow_left hp3 9))
     norm_num at h12
@@ -76,6 +81,6 @@ theorem typeD_four_sufficientSimpleIndexBudget_of_outer (q : CFSG.PrimePower)
     have he := odd_small_exponent_one q hp3 hd hs
     have hf : Nat.card (q.Field ≃+* q.Field) = 1 :=
       (primePower_card_ringAut q).trans he
-    simpa only [hf, mul_one] using hOuter
+    simpa only [hf, mul_one] using! hOuter
 
 end SymmetricSubgroupAsymptotics.CFSGReduction

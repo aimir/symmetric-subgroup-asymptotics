@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.TwoLetterWordRewrite
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCharTwoRootWordCollectionStep
+module
+
+public import SymmetricSubgroupAsymptotics.TwoLetterWordRewrite
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCharTwoRootWordCollectionStep
+
+@[expose] public section
 
 /-! Arithmetic validation of syntactic root-word rules, followed by actual
 selected-root semantics. Every raised label must be the literal sum of the
 same roots in the checked Chevalley relation. No collected normal form,
 exceptional fixedness or derived membership is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCharTwoRootWordRewrite
@@ -40,10 +45,10 @@ theorem rule_sound (hpos : ∀ i : I, ∀ t : Fin r, 0≤(R i).val t)
   cases s with
   | cancel a =>
     simpa only [Rule.before,Rule.after,value,List.map_cons,List.map_nil,
-      List.prod_cons,List.prod_nil,mul_one] using root_cancel A hd hs hp ho K (R a)
+      List.prod_cons,List.prod_nil,mul_one] using! root_cancel A hd hs hp ho K (R a)
   | swap a b =>
     simpa only [Rule.before,Rule.after,value,List.map_cons,List.map_nil,
-      List.prod_cons,List.prod_nil,mul_one] using
+      List.prod_cons,List.prod_nil,mul_one] using!
         commuting_swap A hd hs hp ho K (R b) (R a) h
   | raise a b c =>
     rcases h with ⟨hpair,hc⟩
@@ -56,7 +61,7 @@ theorem rule_sound (hpos : ∀ i : I, ∀ t : Fin r, 0≤(R i).val t)
       (hpos b) (hpos a) hpair
     rw [he] at hh
     simpa only [Rule.before,Rule.after,value,List.map_cons,List.map_nil,
-      List.prod_cons,List.prod_nil,mul_one,mul_assoc] using hh
+      List.prod_cons,List.prod_nil,mul_one,mul_assoc] using! hh
 
 theorem run_sound [DecidableEq I]
     (hpos : ∀ i : I, ∀ t : Fin r, 0≤(R i).val t)

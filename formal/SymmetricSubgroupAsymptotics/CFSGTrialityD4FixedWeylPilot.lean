@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4RelativeComplementRoots
-import SymmetricSubgroupAsymptotics.CFSGD4WeylDiscriminant
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4RelativeComplementRoots
+public import SymmetricSubgroupAsymptotics.CFSGD4WeylDiscriminant
+
+@[expose] public section
 
 /-! A selected finite pilot for fixed Weyl-word recognition: when the
 central simple root is fixed, pairing and the actual mod-two Weyl
@@ -7,6 +11,7 @@ invariants leave exactly two possible outer-root images. Both are
 realized by relative short/long words. This is not yet the reduction of
 an arbitrary fixed ambient group element to a relative Weyl word. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityD4FixedWeylPilot

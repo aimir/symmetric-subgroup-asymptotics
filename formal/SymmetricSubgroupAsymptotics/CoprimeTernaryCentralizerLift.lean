@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.Sylow
-import Mathlib.GroupTheory.Subgroup.Centralizer
+module
+
+public import Mathlib.GroupTheory.Sylow
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+
+@[expose] public section
 
 /-!
 # Centralizers of actual ternary Sylow subgroups lift through binary kernels
@@ -17,6 +21,7 @@ or cohomological input is assumed, and `P` need not have order three.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -120,7 +125,7 @@ theorem map_centralizer_eq
   letI : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
   apply le_antisymm
   · rintro _ ⟨g, hg, rfl⟩ q ⟨x, hx, rfl⟩
-    simpa only [map_mul] using congrArg pi (hg x hx)
+    simpa only [map_mul] using! congrArg pi (hg x hx)
   · intro q hq
     have hqn : q ∈ (Subgroup.normalizer (P : Set G)).map pi := by
       rw [sylow_map_normalizer_eq pi hpi P]
@@ -142,7 +147,7 @@ def centralizerMap
     (Subgroup.centralizer (P.map pi : Set Q)) (by
       intro g q hq
       obtain ⟨x, hx, rfl⟩ := hq
-      simpa only [map_mul] using congrArg pi (g.property x hx))
+      simpa only [map_mul] using! congrArg pi (g.property x hx))
 
 @[simp] theorem centralizerMap_apply
     {G Q : Type*} [Group G] [Group Q]

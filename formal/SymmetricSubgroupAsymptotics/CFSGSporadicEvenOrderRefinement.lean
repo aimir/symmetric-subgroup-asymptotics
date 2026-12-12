@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGEvenOrderRemainingModels
-import SymmetricSubgroupAsymptotics.CFSGPresentedSporadicEvenOrder
-import SymmetricSubgroupAsymptotics.CFSGAdditionalSporadicEvenOrder
-import SymmetricSubgroupAsymptotics.CFSGYSectionEvenOrder
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGEvenOrderRemainingModels
+public import SymmetricSubgroupAsymptotics.CFSGPresentedSporadicEvenOrder
+public import SymmetricSubgroupAsymptotics.CFSGAdditionalSporadicEvenOrder
+public import SymmetricSubgroupAsymptotics.CFSGYSectionEvenOrder
+
+@[expose] public section
 
 /-! Seventeen concrete sporadic parity branches are discharged by common
 involution/presentation arguments. The eight matrix models and Monster
 remain explicit. This is a refined reduction, not a CFSG-only proof of
 odd-order solvability. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction
 
@@ -61,7 +66,7 @@ theorem odd_order_solvable_of_cfsg_and_remaining_models_with_sporadics
     (remaining : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
       ¬ IsMulCommutative i.Model → RemainingEvenOrderModelWithSporadics i →
         Even (Nat.card i.Model))
-    (G : Type) [Group G] [Finite G] (hG : Odd (Nat.card G)) : IsSolvable G := by
+    (G : Type) [Group G] [Finite G] (hG : Odd (Nat.card G)) : Group.IsSolvable G := by
   apply odd_order_solvable_of_cfsg_even_models hCFSG ?_ G hG
   intro i _ _ hn
   rcases evenOrder_model_or_remaining_with_sporadics i hn with h | h

@@ -7,6 +7,7 @@ prime-rank bound. Every test subgroup uses its own image and literal kernel;
 no fullness of a projection or normality of the test subgroup is assumed. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMinimalOvergroups
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootGeneratedPGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMinimalOvergroups
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootGeneratedPGroup
+
+@[expose] public section
 
 /-! Internal-J versions of the actual two minimal overgroups and the
 literal positive normalizer. These are genuine subgroup equalities,
 ready for passage through the original projective quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -67,7 +72,7 @@ theorem parabolicGenerated_injective : Function.Injective (parabolicGenerated K 
   intro a b he
   apply simpleParabolic_injective K J
   have hh := congrArg (fun P : Subgroup J=>P.map (J).subtype) he
-  simpa only [parabolicGenerated_map] using hh
+  simpa only [parabolicGenerated_map] using! hh
 
 theorem exists_parabolicGenerated_le (H : Subgroup J) (hBH : upperGenerated K sigma<H) :
     ∃a : Bool,parabolicGenerated K sigma a≤H := by

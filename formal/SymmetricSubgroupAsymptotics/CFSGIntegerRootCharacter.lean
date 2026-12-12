@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixPairing
-import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixPowerHom
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixPairing
+public import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixPowerHom
+
+@[expose] public section
 
 /-! Root characters of a product torus, on the integral root lattice.
 These identities concern only bilinear pairings and commutative groups. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators

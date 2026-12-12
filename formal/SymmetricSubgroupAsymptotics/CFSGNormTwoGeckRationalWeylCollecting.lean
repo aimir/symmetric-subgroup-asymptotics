@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalAdjointStrings
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterizedWeyl
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticAdjointWeylString
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalAdjointStrings
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterizedWeyl
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticAdjointWeylString
+
+@[expose] public section
 
 /-! Actual adjacent Weyl collecting, with three opaque Lie identities
 separated from the abstract adjoint-string calculation. The original
@@ -10,6 +14,7 @@ set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalWeylCollecting
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 open CFSGIntegerMatrixPairing CFSGNormTwoRootPairing CFSGGeckSerreRepresentation
 open CFSGNormTwoGeckIntegralRealization CFSGSerreQuadraticMatrix
 open CFSGNormTwoGeckRationalAdjointStrings CFSGNormTwoGeckParameterizedWeyl

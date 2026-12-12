@@ -5,6 +5,7 @@ literal faithful action. The exceptional primitive sporadic action is an
 actual point relabeling of this source, not an unrelated failed action.
 No rank-four action is mislabeled as a failed half-degree witness. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.ElementarySylowEightFaithfulActionOrdinary
@@ -47,11 +48,11 @@ theorem genRank_le_three_or_actual_sporadic (hCFSG : CFSG.CFSGClassification)
     obtain ⟨g,hg⟩ := MulAction.exists_smul_eq G (e.symm i) (e.symm j)
     refine ⟨rho.rangeRestrict g,?_⟩
     change e (g • e.symm i) = j
-    simpa only [Equiv.apply_symm_apply] using congrArg e hg
+    simpa only [Equiv.apply_symm_apply] using! congrArg e hg
   rcases ElementarySylowEightOrdinaryCFSGReduction.genRank_le_three_or_actual_sporadic
     rho.range hCFSG R hR with hh | hbad
   · exact Or.inl (by
-      simpa only [←CoprimeNilpotentProductGenerators.genRank_mulEquiv f] using hh)
+      simpa only [←CoprimeNilpotentProductGenerators.genRank_mulEquiv f] using! hh)
   · obtain ⟨w⟩ := hbad
     exact Or.inr ⟨⟨e,R,w⟩⟩
 

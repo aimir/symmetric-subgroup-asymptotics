@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalHighestRootLine
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalRootCentralizer
-import SymmetricSubgroupAsymptotics.CFSGFFourE6RestrictedCentralizerCapacity
-import SymmetricSubgroupAsymptotics.CFSGHomRootFamilyCoverCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalHighestRootLine
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalRootCentralizer
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6RestrictedCentralizerCapacity
+public import SymmetricSubgroupAsymptotics.CFSGHomRootFamilyCoverCardinality
+
+@[expose] public section
 
 /-! The least proper subgroup index of the ORIGINAL simple F4 model
 has square strictly below its order. The actual fixed-upper family has
 at most 512 seeds, each with nine independent field parameters in its
 literal centralizer. The full upper cardinal remains symbolic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalIndexSquare

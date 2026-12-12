@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalMiddleTorus
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalMiddleTorus
+public import Mathlib.Tactic.Group
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Signed end-edge field data gives the actual higher-root actions on
 both original middle factors, via proved Weyl images and actual tori. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalMiddleFieldAction

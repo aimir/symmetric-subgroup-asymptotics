@@ -6,6 +6,7 @@ and its contragredient. In particular their point stabilizers coincide
 inside the SAME group, and nonzero-vector transitivity transfers to the
 dual. This assumes no class-count bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -63,12 +64,12 @@ theorem dual_nonzero_transitive
     intro h
     apply hf₀
     have he := congrArg e h
-    simpa only [e.apply_symm_apply, map_zero] using he
+    simpa only [e.apply_symm_apply, map_zero] using! he
   have hv : e.symm f ≠ 0 := by
     intro h
     apply hf
     have he := congrArg e h
-    simpa only [e.apply_symm_apply, map_zero] using he
+    simpa only [e.apply_symm_apply, map_zero] using! he
   obtain ⟨g, hg⟩ := htrans (e.symm f₀) (e.symm f) hv₀ hv
   refine ⟨g, ?_⟩
   have he := toDual_equivariant B hB ρ hρ g (e.symm f₀)

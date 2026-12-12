@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreMatrices
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDSerreMatrices
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! Literal coordinates for adjoining the LAST hyperbolic pair to a
 split D space. The retained smaller space uses castSucc on both halves. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDHyperbolicBlockCoordinates
 open CFSGOrthogonalDSerreMatrices
@@ -12,11 +17,11 @@ def blockIndex (n : ℕ) : Index n → Index (n + 1)
   | .inl i => .inl i.castSucc
   | .inr i => .inr i.castSucc
 
-private def joinIndex (n : ℕ) : Index n ⊕ Fin 2 → Index (n + 1)
+def joinIndex (n : ℕ) : Index n ⊕ Fin 2 → Index (n + 1)
   | .inl i => blockIndex n i
   | .inr j => if j = 0 then .inl (Fin.last n) else .inr (Fin.last n)
 
-private def splitIndex (n : ℕ) : Index (n + 1) → Index n ⊕ Fin 2
+def splitIndex (n : ℕ) : Index (n + 1) → Index n ⊕ Fin 2
   | .inl i => Fin.lastCases (.inr 0) (fun j => .inl (.inl j)) i
   | .inr i => Fin.lastCases (.inr 1) (fun j => .inl (.inr j)) i
 

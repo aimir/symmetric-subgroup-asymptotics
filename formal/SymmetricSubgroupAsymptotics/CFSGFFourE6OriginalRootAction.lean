@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalOppositeParabolics
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalPairAlignment
-import SymmetricSubgroupAsymptotics.CFSGMinimalOvergroupAutomorphismAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalOppositeParabolics
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalPairAlignment
+public import SymmetricSubgroupAsymptotics.CFSGMinimalOvergroupAutomorphismAction
+
+@[expose] public section
 
 /-! Any automorphism of ORIGINAL simple F4 admits an inner adjustment
 preserving the opposed Sylows and permuting the actual four simple root
@@ -8,6 +12,7 @@ charts. Intrinsic opposite-parabolic intersections provide the charts.
 This does not assume that the automorphism lifts to the matrix source,
 or that it preserves root lengths in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

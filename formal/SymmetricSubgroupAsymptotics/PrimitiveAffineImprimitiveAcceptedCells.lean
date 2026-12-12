@@ -9,6 +9,7 @@ prime-power or mixed-divisor Tracey rates.  No action census is used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -58,12 +59,12 @@ noncomputable def of_degreeFive_even_threePrimary
     Finite.one_lt_card_iff_nontrivial.mp block.degrees_ge_two.1
   apply of_traceyPrimary hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm
     block P 3 1 20 (by norm_num) (by norm_num)
-      (by simpa using hdiv) (by simpa using hmax) (by norm_num)
+      (by simpa using! hdiv) (by simpa using! hmax) (by norm_num)
   · have hprime : (Nat.card block.Fibre).Prime := by rw [hr]; norm_num
     have h := component_card_dvd_prime_mul_pred block P hprime
-    simpa only [hr] using h
+    simpa only [hr] using! h
   · apply smallAffine_even_budget_margin 5 (blocks block) w
-      (by simpa only [hr] using width_eq block)
+      (by simpa only [hr] using! width_eq block)
       (by
         have hw := width_eq block
         rw [hr] at hw
@@ -98,16 +99,16 @@ private theorem degreeFive_primePower_sixteen_budget :
 noncomputable def of_degreeFive_eightBlocks
     (hr : Nat.card block.Fibre = 5) (hs : blocks block = 8) :
     ComponentSource hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P := by
-  have hs' : Nat.card block.Points = 8 := by simpa only [blocks] using hs
+  have hs' : Nat.card block.Points = 8 := by simpa only [blocks] using! hs
   letI : Nontrivial block.Fibre :=
     Finite.one_lt_card_iff_nontrivial.mp block.degrees_ge_two.1
   apply of_traceyPrimePower hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm
     block P 2 3 20 (by norm_num) (by norm_num) hs (by norm_num)
   · have hprime : (Nat.card block.Fibre).Prime := by rw [hr]; norm_num
     have h := component_card_dvd_prime_mul_pred block P hprime
-    simpa only [hr] using h
+    simpa only [hr] using! h
   · apply smallAffine_even_budget_margin 5 (blocks block) w
-      (by simpa only [hr] using width_eq block)
+      (by simpa only [hr] using! width_eq block)
       (by
         have hw := width_eq block
         rw [hr, hs'] at hw
@@ -123,16 +124,16 @@ noncomputable def of_degreeFive_eightBlocks
 noncomputable def of_degreeFive_sixteenBlocks
     (hr : Nat.card block.Fibre = 5) (hs : blocks block = 16) :
     ComponentSource hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P := by
-  have hs' : Nat.card block.Points = 16 := by simpa only [blocks] using hs
+  have hs' : Nat.card block.Points = 16 := by simpa only [blocks] using! hs
   letI : Nontrivial block.Fibre :=
     Finite.one_lt_card_iff_nontrivial.mp block.degrees_ge_two.1
   apply of_traceyPrimePower hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm
     block P 2 4 20 (by norm_num) (by norm_num) hs (by norm_num)
   · have hprime : (Nat.card block.Fibre).Prime := by rw [hr]; norm_num
     have h := component_card_dvd_prime_mul_pred block P hprime
-    simpa only [hr] using h
+    simpa only [hr] using! h
   · apply smallAffine_even_budget_margin 5 (blocks block) w
-      (by simpa only [hr] using width_eq block)
+      (by simpa only [hr] using! width_eq block)
       (by
         have hw := width_eq block
         rw [hr, hs'] at hw
@@ -159,14 +160,14 @@ private theorem degreeNine_primePower_eight_budget :
 noncomputable def of_degreeNine_eightBlocks
     (hr : Nat.card block.Fibre = 9) (hs : blocks block = 8) :
     ComponentSource hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P := by
-  have hs' : Nat.card block.Points = 8 := by simpa only [blocks] using hs
+  have hs' : Nat.card block.Points = 8 := by simpa only [blocks] using! hs
   letI : Nontrivial block.Fibre :=
     Finite.one_lt_card_iff_nontrivial.mp block.degrees_ge_two.1
   apply of_traceyPrimePower hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm
     block P 2 3 432 (by norm_num) (by norm_num) hs (by norm_num)
   · exact component_card_dvd_432 block P hr
   · apply smallAffine_even_budget_margin 9 (blocks block) w
-      (by simpa only [hr] using width_eq block)
+      (by simpa only [hr] using! width_eq block)
       (by
         have hw := width_eq block
         rw [hr, hs'] at hw
@@ -207,7 +208,7 @@ private theorem degreeNine_twentyFour_budget :
 noncomputable def of_degreeNine_twentyFourBlocks
     (hr : Nat.card block.Fibre = 9) (hs : blocks block = 24) :
     ComponentSource hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P := by
-  have hs' : Nat.card block.Points = 24 := by simpa only [blocks] using hs
+  have hs' : Nat.card block.Points = 24 := by simpa only [blocks] using! hs
   letI : Nontrivial block.Fibre :=
     Finite.one_lt_card_iff_nontrivial.mp block.degrees_ge_two.1
   apply of_twoTraceyPrimary hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm
@@ -219,7 +220,7 @@ noncomputable def of_degreeNine_twentyFourBlocks
       (by change ¬ 9 ∣ Nat.card block.Points; rw [hs']; norm_num)
       (by norm_num) (component_card_dvd_432 block P hr)
   apply smallAffine_even_budget_margin 9 (blocks block) w
-    (by simpa only [hr] using width_eq block)
+    (by simpa only [hr] using! width_eq block)
     (by
       have hw := width_eq block
       rw [hr, hs'] at hw
@@ -227,7 +228,7 @@ noncomputable def of_degreeNine_twentyFourBlocks
       decide) (665 / 768) _
   · unfold preE7CharacterRho
     norm_num
-  · simpa only [blocks, hs', degreeNine_twentyFourRate] using
+  · simpa only [blocks, hs', degreeNine_twentyFourRate] using!
       degreeNine_twentyFour_budget
 
 end ComponentSource

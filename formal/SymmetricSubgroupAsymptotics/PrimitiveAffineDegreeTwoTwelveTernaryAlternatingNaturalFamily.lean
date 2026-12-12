@@ -9,6 +9,7 @@ and one additional realization of the four-block-cycle template.
 All four conclusions retain the original natural module and stored cap1. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

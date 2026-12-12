@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CriticalActions
-import SymmetricSubgroupAsymptotics.LabelledOrbitProfiles
-import SymmetricSubgroupAsymptotics.QuadraticRealization
+module
+
+public import SymmetricSubgroupAsymptotics.CriticalActions
+public import SymmetricSubgroupAsymptotics.LabelledOrbitProfiles
+public import SymmetricSubgroupAsymptotics.QuadraticRealization
+
+@[expose] public section
 
 /-! Four concrete colours and their original quadratic quotient charts. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

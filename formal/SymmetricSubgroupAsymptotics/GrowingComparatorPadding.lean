@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.GrowingQuotientDegreeBounds
+module
+
+public import SymmetricSubgroupAsymptotics.GrowingQuotientDegreeBounds
+
+@[expose] public section
 
 /-!
 # Controlled padding of a growing comparator action
@@ -11,6 +15,7 @@ estimates; the trivial comparator is handled separately.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

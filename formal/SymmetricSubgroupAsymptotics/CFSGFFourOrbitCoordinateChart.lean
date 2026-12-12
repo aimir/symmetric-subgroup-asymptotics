@@ -1,14 +1,19 @@
-import Mathlib.GroupTheory.NoncommPiCoprod
-import Mathlib.Algebra.Group.Pi.Lemmas
-import Mathlib.Algebra.BigOperators.Group.List.Basic
-import Mathlib.Data.Finset.Dedup
-import Mathlib.Data.Fintype.Basic
+module
+
+public import Mathlib.GroupTheory.NoncommPiCoprod
+public import Mathlib.Algebra.Group.Pi.Lemmas
+public import Mathlib.Algebra.BigOperators.Group.List.Basic
+public import Mathlib.Data.Finset.Dedup
+public import Mathlib.Data.Fintype.Basic
+
+@[expose] public section
 
 /-! Disjoint singleton/paired orbit factors have independent actual
 group coordinates. Products are ordered LIST products, so no abelian
 instance is imposed on the groups. Evaluation at each chosen orbit
 representative recovers its input, independently of the ordering. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGFFourOrbitCoordinateChart
@@ -50,7 +55,7 @@ theorem orbitChart_eval (c : ∀j,G (r j)) (k : J) :
   have hmap : orbitChart G p T r c (r k)=(l.map F).prod := by
     have he := (Pi.evalMonoidHom G (r k)).map_list_prod
       (l.map (fun j=>orbitCoordinate G p T r j (c j)))
-    simpa only [orbitChart,l,List.map_map,Function.comp_apply,Pi.coe_evalMonoidHom] using he
+    simpa only [orbitChart,l,List.map_map,Function.comp_apply,Pi.coe_evalMonoidHom] using! he
   rw [hmap,List.prod_map_eq_pow_single k F (fun j hj _=>
     orbitCoordinate_other G p T r hdisj j k hj (c j))]
   have hcount : l.count k=1 := List.count_eq_one_of_mem (Finset.nodup_toList _)

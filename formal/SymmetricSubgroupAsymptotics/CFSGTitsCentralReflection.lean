@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGTitsNegativeCentralRoot
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryCentralReflection
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleDerivedFiveSurvival
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedDerivedInversionFacts
-import SymmetricSubgroupAsymptotics.OddInvolutionConjugateRecovery
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTitsNegativeCentralRoot
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryCentralReflection
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleDerivedFiveSurvival
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedDerivedInversionFacts
+public import SymmetricSubgroupAsymptotics.OddInvolutionConjugateRecovery
+
+@[expose] public section
 
 /-! Recover an ACTUAL Tits reflection from the two intrinsic opposed
 centre involutions. Its odd product survives the FULL derived-centre
 quotient by the checked five-word theorem. No target automorphism is
 lifted, and no ambient cyclic-four block is declared characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTitsCentralReflection
@@ -19,13 +24,20 @@ open CFSGReeFFourOriginalPositiveSylow CFSGReeFFourAmbientCentralQuotientAction
 open CFSGReeFFourMiddleDerivedFiveWord CFSGReeFFourMiddleDerivedFiveSurvival
 open CFSGReeFFourFixedDerivedInversionFacts CFSGReeFFourRelativePositiveSubgroups
 open CFSGReeFFourOppositionFixedPositiveNegative
-private abbrev D := commutator (originalModelFixed 0)
-private def rSource : D := ⟨centralReflection,centralReflection_mem_derived⟩
+abbrev D := commutator (originalModelFixed 0)
+local instance derivedMulOne : MulOne D :=
+  (inferInstance : Group D).toDivInvMonoid.toMonoid.toMulOneClass.toMulOne
+
+def rSource : D := ⟨centralReflection,centralReflection_mem_derived⟩
 private def zSource : D := ⟨centralWord,centralWord_mem_derived⟩
 
 private theorem map_period {G H : Type*} [Group G] [Group H]
     (f : G →* H) (x : G) (n : ℕ) (h : x^n=1) : (f x)^n=1 :=
   (map_pow f x n).symm.trans ((congrArg f h).trans (map_one f))
+
+private theorem map_conjugate {G H : Type*} [Group G] [Group H]
+    (f : G →* H) (x y : G) : f (x*y*x⁻¹) = f x*f y*(f x)⁻¹ := by
+  simp only [map_mul, map_inv]
 
 private theorem conjugate_product {G : Type*} [Group G] (k w s : G) :
     (k*w*k⁻¹)*(k*s*k⁻¹)=k*(w*s)*k⁻¹ := by group
@@ -59,7 +71,7 @@ theorem negativeRoot_eq_reflection_conjugate :
       negativeRoot_eq_image
     _=derivedReeHom 0 (rSource*zSource*rSource⁻¹) := congrArg (derivedReeHom 0) hs
     _=reflectionRoot*positiveRoot*reflectionRoot⁻¹ := by
-      rw [map_mul,map_mul,map_inv,←positiveRoot_eq_image]
+      rw [map_conjugate (derivedReeHom 0),←positiveRoot_eq_image]
       rfl
 
 theorem reflection_positive_product_order : orderOf (reflectionRoot*positiveRoot)=5 := by
@@ -67,13 +79,16 @@ theorem reflection_positive_product_order : orderOf (reflectionRoot*positiveRoot
     apply Subtype.ext
     change centralReflection*centralWord=centralConjugator*fiveWord 0*centralConjugator⁻¹
     rw [centralWord_eq_conjugate]
-    simpa only [centralReflection,fiveWord] using
+    simpa only [centralReflection,fiveWord] using!
       conjugate_product centralConjugator (middleFixedWeyl 0) ((fourCycle 0)^2)
   have he : reflectionRoot*positiveRoot=
       ambientAction 0 centralConjugator (originalFiveWord 0) := by
     calc
       _=derivedReeHom 0 (rSource*zSource) := by
-        rw [map_mul,←positiveRoot_eq_image]
+        have hmul : derivedReeHom 0 (rSource*zSource) =
+            derivedReeHom 0 rSource * derivedReeHom 0 zSource :=
+          (derivedReeHom 0).map_mul' _ _
+        rw [hmul,←positiveRoot_eq_image]
         rfl
       _=derivedReeHom 0 (MulAut.conjNormal centralConjugator (derivedFiveWord 0)) :=
         congrArg (derivedReeHom 0) hs
@@ -93,7 +108,7 @@ theorem reflectionRoot_recovery :
   have hi : reflectionRoot⁻¹=reflectionRoot := inv_eq_of_mul_eq_one_right
     ((pow_two reflectionRoot).symm.trans reflectionRoot_square)
   have hn : reflectionRoot*positiveRoot*reflectionRoot=negativeRoot := by
-    simpa only [hi] using negativeRoot_eq_reflection_conjugate.symm
+    simpa only [hi] using! negativeRoot_eq_reflection_conjugate.symm
   have hr := OddInvolutionConjugateRecovery.recovery reflectionRoot positiveRoot 2
     reflectionRoot_square positiveRoot_square hp
   rw [hn] at hr

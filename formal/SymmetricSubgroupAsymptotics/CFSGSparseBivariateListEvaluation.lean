@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGCharacteristicTwoListParity
-import Mathlib.Algebra.BigOperators.Ring.List
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCharacteristicTwoListParity
+public import Mathlib.Algebra.BigOperators.Ring.List
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 /-! Evaluation of explicit exponent lists. Repetition is retained,
 so finite parity certificates transport directly to characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGSparseBivariateListEvaluation
 variable {K : Type*} [CommSemiring K]
@@ -51,6 +56,6 @@ theorem evaluate_eq_of_parity {L : Type*} [CommRing L] [CharP L 2]
     (h : ∀e ∈ l.toFinset∪r.toFinset,l.count e%2=r.count e%2) :
     evaluate c d l=evaluate c d r := by
   apply CFSGCharacteristicTwoListParity.sum_map_eq_of_count_mod_two l r (monomialValue c d)
-  simpa only [List.count_eq_countP,beq_eq_decide] using h
+  simpa only [List.count_eq_countP,beq_eq_decide] using! h
 
 end SymmetricSubgroupAsymptotics.CFSGSparseBivariateListEvaluation

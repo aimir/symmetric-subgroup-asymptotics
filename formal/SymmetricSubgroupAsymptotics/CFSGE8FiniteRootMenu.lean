@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
 digit minus six. All simple reflections retain explicit row indices, avoiding
 a search through equal functions. Coverage is proved by the root-word orbit. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGE8FiniteRootMenu
 open CFSGIntegerMatrixPairing CFSGNormTwoRootPairing
@@ -165,7 +166,7 @@ noncomputable section
 local instance : DecidableEq (Roots CartanMatrix.E₈) := Classical.decEq _
 
 theorem roots_card_le : Nat.card (Roots CartanMatrix.E₈)≤240 := by
-  simpa only [Nat.card_fin] using CFSGNormTwoCoordinateIndexedRootMenu.roots_card_le
+  simpa only [Nat.card_fin] using! CFSGNormTwoCoordinateIndexedRootMenu.roots_card_le
     CartanMatrix.E₈ CartanMatrix.E₈_diag CartanMatrix.E₈_transpose E8_positive_definite
     CartanMatrix.E₈_off_diag_nonpos row negative step negative_simple_row reflection_row
 

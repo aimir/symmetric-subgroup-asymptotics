@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGFiniteLayerCollection
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeightLayerFactorization
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightBound
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootElementRange
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFiniteLayerCollection
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeightLayerFactorization
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightBound
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootElementRange
+
+@[expose] public section
 
 /-! SURJECTIVE finite ordered-height collection for the literal Geck
 MATRIX image-U. Every parameter is an actual selected root parameter.

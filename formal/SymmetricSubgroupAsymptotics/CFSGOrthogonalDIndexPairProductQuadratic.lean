@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPairProduct
-import Mathlib.LinearAlgebra.QuadraticForm.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPairProduct
+public import Mathlib.LinearAlgebra.QuadraticForm.Basic
+
+@[expose] public section
 
 /-! The exact quadratic obstruction in a product of two root operators
 sharing a singular axis. Unlike the square of the displacement, this
 obstruction survives in characteristic two. No geometry classification
 or group-recognition premise is involved. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPairProductQuadratic
 open CFSGAlternatingPairOperator CFSGOrthogonalDIndexPairProduct

@@ -73,7 +73,7 @@ theorem capacity_le_two (sigma : Representation (ZMod 2) H V) (a : H)
     let v := sigma.asModuleEquiv (y : sigma.asModule)
     have hv : F v=v := by
       have hh : v+F v=0 := by
-        simpa only [E,F,LinearMap.add_apply,Module.End.one_apply,add_assoc] using hxzero
+        simpa only [E,F,LinearMap.add_apply,Module.End.one_apply,add_assoc] using! hxzero
       exact add_left_cancel (hh.trans (add_self v).symm)
     exact ⟨v,hv⟩
   let f : (P.restrictScalars (ZMod 2)) →ₗ[ZMod 2] V :=

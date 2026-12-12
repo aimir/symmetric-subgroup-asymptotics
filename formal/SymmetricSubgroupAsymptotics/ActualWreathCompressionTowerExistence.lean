@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.ActualWreathCompressionTower
-import SymmetricSubgroupAsymptotics.NormalChiefSeries
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathCompressionTower
+public import SymmetricSubgroupAsymptotics.NormalChiefSeries
+
+@[expose] public section
 
 /-!
 # Existence of the actual wreath-compression tower
@@ -17,6 +21,7 @@ change to local degree two and to local components which are 2-groups.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical IsMulCommutative
@@ -95,8 +100,8 @@ private theorem firstChief_minimal
   refine ⟨hne, ?_⟩
   intro K hK hKE
   have h := s.chief i0 K hK (by rw [hlow]; exact bot_le)
-    (by simpa [hE] using hKE)
-  simpa [hlow, hE] using h
+    (by simpa [hE] using! hKE)
+  simpa [hlow, hE] using! h
 
 /-- Every faithful full-component wreath state admits an actual local-chief
 compression tower, provided the published elementary induced-module
@@ -133,14 +138,14 @@ theorem nonempty_of_capacity
         obtain ⟨next⟩ := ih (Nat.card D') (by omega)
           (S₀.quotient D' phi hphi) rfl
         have hker : phi.ker = E := QuotientGroup.ker_mk' E
-        have hker_ne : phi.ker ≠ ⊥ := by simpa [hker] using hfirst.1
+        have hker_ne : phi.ker ≠ ⊥ := by simpa [hker] using! hfirst.1
         have hker_min : ∀ K : Subgroup S₀.D,
             K.Normal → K ≤ phi.ker → K = ⊥ ∨ K = phi.ker := by
           intro K hK hle
-          have hleE : K ≤ E := by simpa [hker] using hle
+          have hleE : K ≤ E := by simpa [hker] using! hle
           rcases hfirst.2 K hK hleE with hbot | htop
           · exact Or.inl hbot
-          · exact Or.inr (by simpa [hker] using htop)
+          · exact Or.inr (by simpa [hker] using! htop)
         by_cases hcomm : IsMulCommutative phi.ker
         · obtain ⟨C⟩ := elementaryMinimalNormalChart_nonempty
             phi.ker hker_ne hcomm hker_min

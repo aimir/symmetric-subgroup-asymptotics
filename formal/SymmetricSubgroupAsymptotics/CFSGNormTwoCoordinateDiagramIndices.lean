@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCartanDiagramRoots
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartan
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckStepMatrices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCartanDiagramRoots
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartan
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckStepMatrices
+
+@[expose] public section
 
 /-! The actual coordinate-base and root-index permutations belonging to
 a Cartan diagram symmetry. These preserve every test and coefficient

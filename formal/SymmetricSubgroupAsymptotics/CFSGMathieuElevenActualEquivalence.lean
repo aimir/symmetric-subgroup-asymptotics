@@ -7,6 +7,7 @@ then upgrades it to an equivalence and gives exact order7920. The primary
 selected-word diagnostic is data only; the whole11-point equality below
 supplies the recovery obligation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuElevenActualEquivalence
@@ -27,7 +28,7 @@ theorem representation_surjective : Function.Surjective representation := by
     refine ⟨recoverAWord (PresentedGroup.of (0 : Fin 2))
       (PresentedGroup.of (1 : Fin 2)),?_⟩
     simpa only [recoverAWord,map_mul,map_inv,map_pow,representation_of_zero,representation_of_one]
-      using recoverAWord_eq_originalA
+      using! recoverAWord_eq_originalA
   have hb : originalB∈R := ⟨PresentedGroup.of (1 : Fin 2),representation_of_one⟩
   have hmap : M11Subgroup≤R.map M11Subgroup.subtype := by
     change Subgroup.closure ({m11a,m11b} : Set _)≤R.map M11Subgroup.subtype

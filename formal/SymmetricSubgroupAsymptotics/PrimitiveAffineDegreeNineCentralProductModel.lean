@@ -12,6 +12,7 @@ by `DegreeNineCentralProductModel`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -98,7 +99,7 @@ private theorem axes_ne :
   have hc1 : c = 1 := by
     have hpeq : productMap P hprimitive x M (e.symm q) = 1 := hproduct
     have := congrArg Prod.snd hpeq
-    simpa [q, e, productAxis, productMap] using this
+    simpa [q, e, productAxis, productMap] using! this
   exact hc hc1
 
 private def quotientKernelBinaryEmbedding :

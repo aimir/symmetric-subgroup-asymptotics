@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CanonicalLifts
-import SymmetricSubgroupAsymptotics.ElementaryClassical
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.FieldTheory.Finiteness
+module
+
+public import SymmetricSubgroupAsymptotics.CanonicalLifts
+public import SymmetricSubgroupAsymptotics.ElementaryClassical
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.FieldTheory.Finiteness
+
+@[expose] public section
 
 /-!
 # The finite full-projection deficit

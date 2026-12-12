@@ -1,9 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootGenerators
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSelectedRootAdditive
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePairCollecting
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePairCommute
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootElementRange
-import SymmetricSubgroupAsymptotics.CFSGParameterCommutatorNormalizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootGenerators
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSelectedRootAdditive
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePairCollecting
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositivePairCommute
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootElementRange
+public import SymmetricSubgroupAsymptotics.CFSGParameterCommutatorNormalizer
+
+@[expose] public section
 
 /-! Genuine normal height tails inside the literal Geck MATRIX image-U.
 All root commutators are discharged using the checked actual collecting
@@ -31,7 +35,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
 
 local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "s₀" => coordinateIndexEquiv A hd hs hp ho
-private abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
+abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
 
 def heightRootGenerators (K : Type) [Field K] (h : ℤ) : Set (CoordMat A hd hs hp ho K)ˣ :=
   {x | ∃k : PositiveRoot A,h≤height k.val.val ∧ ∃a : K,

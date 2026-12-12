@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6Generators
-import Mathlib.LinearAlgebra.Matrix.Notation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6Generators
+public import Mathlib.LinearAlgebra.Matrix.Notation
+
+@[expose] public section
 
 /-! Literal diagram-folded E6 matrices in the pinned F4 node order.
 The E6 orbits are {0,5}, {2,4}, {3}, {1}. -/

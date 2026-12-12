@@ -9,6 +9,7 @@ representative or is met by the literal point stabilizer. A fusion
 criterion then embeds the fixed-free classes into ambient conjugacy
 classes. No bound on either class family is assumed here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -55,7 +56,7 @@ theorem class_card_le_stabilizer_add_free [Finite G] (x₀ : X)
       Nat.card (FreeClasses (G := G) (X := X)) := by
   have h := Nat.card_le_card_of_surjective (coverMap (G := G) x₀)
     (coverMap_surjective x₀ htrans)
-  simpa only [Nat.card_sum] using h
+  simpa only [Nat.card_sum] using! h
 
 def freeClassMap {A : Type*} [Group A] (f : G →* A) :
     FreeClasses (G := G) (X := X) → ConjClasses A :=
@@ -69,7 +70,7 @@ theorem freeClassMap_injective {A : Type*} [Group A] (f : G →* A)
   obtain ⟨k, hk, _⟩ := d.2
   have hm : ConjClasses.mk (f g) = ConjClasses.mk (f k) := by
     change ConjClasses.map f c.1 = ConjClasses.map f d.1 at h
-    simpa only [←hg, ←hk] using h
+    simpa only [←hg, ←hk] using! h
   apply Subtype.ext
   exact hg.symm.trans ((ConjClasses.mk_eq_mk_iff_isConj.mpr
     (hfuse g k hfree (ConjClasses.mk_eq_mk_iff_isConj.mp hm))).trans hk)

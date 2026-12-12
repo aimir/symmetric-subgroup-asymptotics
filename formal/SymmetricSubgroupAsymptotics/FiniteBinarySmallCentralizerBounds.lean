@@ -8,6 +8,7 @@ automorphism centralizers bounded by8 and288 respectively. The only
 branches are the proved independent-triple and two quadratic identities;
 all bases and constrained evaluation charts are constructed internally. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteBinarySmallCentralizerBounds
 open BinaryLinearQuadraticDichotomy
@@ -75,7 +76,7 @@ theorem centralizer_card_le_eight (hK : Nat.card K=2) (hV : Nat.card V=8)
     (e : V ≃ₗ[K] V) (he : e ≠ 1) :
     Nat.card {a : V ≃ₗ[K] V // Commute e a} ≤ 8 := by
   letI : FiniteDimensional K V := Module.Finite.of_finite
-  have hd : Module.finrank K V=3 := finrank_eq_of_card_pow hK 3 (by simpa using hV)
+  have hd : Module.finrank K V=3 := finrank_eq_of_card_pow hK 3 (by simpa using! hV)
   rcases independent_triple_or_quadratic hK e with ⟨v,hv⟩ | hinv | hquad
   · have hb := LinearCentralizerTripleEvaluation.card_le_of_independent_triple e v hv
     rw [hV,hd] at hb
@@ -94,14 +95,14 @@ theorem centralizer_card_le_eight (hK : Nat.card K=2) (hV : Nat.card V=8)
       rw [Module.natCard_eq_pow_finrank (K := K) (V := N.ker),hK,hkdim]
       decide
     have hb := RankOneSquareZeroCentralizer.card_le hK N hN hr e heN
-    simpa only [hk,hkdim] using hb
+    simpa only [hk,hkdim] using! hb
   · exact False.elim (BinaryIrreducibleQuadraticBases.not_finrank_three hK e hquad hd)
 
 theorem centralizer_card_le_twoEightyEight (hK : Nat.card K=2) (hV : Nat.card V=16)
     (e : V ≃ₗ[K] V) (he : e ≠ 1) :
     Nat.card {a : V ≃ₗ[K] V // Commute e a} ≤ 288 := by
   letI : FiniteDimensional K V := Module.Finite.of_finite
-  have hd : Module.finrank K V=4 := finrank_eq_of_card_pow hK 4 (by simpa using hV)
+  have hd : Module.finrank K V=4 := finrank_eq_of_card_pow hK 4 (by simpa using! hV)
   rcases independent_triple_or_quadratic hK e with ⟨v,hv⟩ | hinv | hquad
   · have hb := LinearCentralizerTripleEvaluation.card_le_of_independent_triple e v hv
     rw [hV,hd] at hb
@@ -123,7 +124,7 @@ theorem centralizer_card_le_twoEightyEight (hK : Nat.card K=2) (hV : Nat.card V=
         rw [Module.natCard_eq_pow_finrank (K := K) (V := N.ker),hK,hkdim]
         decide
       have hb := RankOneSquareZeroCentralizer.card_le hK N hN hr e heN
-      simpa only [hk,hkdim] using hb
+      simpa only [hk,hkdim] using! hb
     · obtain ⟨b,hb0,hb2⟩ := SquareZeroLinearBasisPairs.exists_basis_difference_pairs N hN hr hd e heN
       have hb := LinearCentralizerTwoPairEvaluation.card_le_of_basis_difference_pairs b e hb0 hb2
       rw [hV] at hb

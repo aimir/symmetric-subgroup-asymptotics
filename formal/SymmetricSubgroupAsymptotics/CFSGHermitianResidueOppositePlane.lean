@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianHyperbolicCompression
-import SymmetricSubgroupAsymptotics.CFSGHermitianIsotropicExtension
-import SymmetricSubgroupAsymptotics.CFSGPolarCommonPointPlanes
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianHyperbolicCompression
+public import SymmetricSubgroupAsymptotics.CFSGHermitianIsotropicExtension
+public import SymmetricSubgroupAsymptotics.CFSGPolarCommonPointPlanes
+
+@[expose] public section
 
 /-! The literal common-opposite construction in a hyperbolic block:
 the last axis plus a singular middle ray is disjoint from any head
 space whose compressed residue does not contain that ray. No polar
 building, residue census or ambient group recognition is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -81,7 +86,7 @@ theorem residueOppositePlane_disjoint (S : Submodule K (Index J → K))
   · rw [hb, zero_smul]
   · have hm := S.smul_mem b⁻¹ hxS
     have hvS : middleVector v ∈ S := by
-      simpa only [smul_smul, inv_mul_cancel₀ hb, one_smul] using hm
+      simpa only [smul_smul, inv_mul_cancel₀ hb, one_smul] using! hm
     exact (hv hvS).elim
 
 end SymmetricSubgroupAsymptotics.CFSGHermitianHyperbolicCompression

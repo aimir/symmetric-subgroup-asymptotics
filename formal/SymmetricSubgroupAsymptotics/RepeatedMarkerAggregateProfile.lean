@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.RepeatedMarkerCompleteProfile
-import SymmetricSubgroupAsymptotics.RepeatedMarkerMergedProfileSum
-import SymmetricSubgroupAsymptotics.RepeatedMarkerOrdinaryTarget
-import SymmetricSubgroupAsymptotics.MarkerMergedFactorial
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedMarkerCompleteProfile
+public import SymmetricSubgroupAsymptotics.RepeatedMarkerMergedProfileSum
+public import SymmetricSubgroupAsymptotics.RepeatedMarkerOrdinaryTarget
+public import SymmetricSubgroupAsymptotics.MarkerMergedFactorial
+
+@[expose] public section
 
 /-!
 # Original fixed-parameter marker families and one ordinary target per width
@@ -15,6 +19,7 @@ subgroup-cardinality estimate is supplied as a hypothesis.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

@@ -9,6 +9,7 @@ original C model. Simplicity produces a moved actual coset for one
 literal nontrivial offdiagonal shear; its actual same-M index bound
 then applies. The literal theorem does not assume original-C simplicity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -48,7 +49,7 @@ theorem projective_two_frame_le_two_mul_proper_index (m : ℕ) (hm : 0 < m)
   letI : MulAction (Siegel K m) (elementaryProjective K (m + 1) ⧸ H) :=
     MulAction.compHom _ (projectiveExtensionHom K m hm)
   have hb := degree_bound_of_offDiagonal_motion K m hm x i j 1 hx
-  simpa only [Subgroup.index_eq_card] using hb
+  simpa only [Subgroup.index_eq_card] using! hb
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticBinaryHigherSiegelIndex
 
@@ -75,7 +76,7 @@ theorem typeC_binary_higher_siegel_numerator_le_two_mul_proper_index
     q.Field m (by omega) (H.map e.toMonoidHom) hmap
   have hi : (H.map e.toMonoidHom).index = H.index := H.index_map_equiv e
   have hexp : m + 1 - 2 = m - 1 := by omega
-  simpa only [q.card_field, hexp, hi] using hb
+  simpa only [q.card_field, hexp, hi] using! hb
 
 theorem typeC_binary_higher_siegel_numerator_le_two_mul_leastProperIndex
     (r : ℕ) (hr : 3 ≤ r) (q : CFSG.PrimePower) (hprime : q.prime = 2)

@@ -1,8 +1,13 @@
-import Mathlib.GroupTheory.Abelianization.Defs
+module
+
+public import Mathlib.GroupTheory.Abelianization.Defs
+
+@[expose] public section
 
 /-! Literal involution, braid-cube and Singer-seven words force an actual
 root into the derived subgroup. No perfectness or named A2 group is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGA2SingerDerivedRoot
 variable {G : Type*} [Group G]

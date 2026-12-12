@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7SemisimpleInstances
-import SymmetricSubgroupAsymptotics.Non2PreE7PaddedCertificateNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7SemisimpleInstances
+public import SymmetricSubgroupAsymptotics.Non2PreE7PaddedCertificateNumerics
+
+@[expose] public section
 
 /-!
 # Entry numerics for the ordinary semisimple owners
@@ -14,6 +18,7 @@ and is aggregated by `Non2PreE7Sns2Forward`, outside the pointwise menu.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -28,9 +33,9 @@ theorem entryParameters (C : PreE7SsActionCertificate w i) :
       C.cutoff C.cutoff 0 := by
   have hmargin : preE7CharacterRho * w ≤
       ((evenWidth w : ℝ) - (2 : ℕ)) / 8 - 0 := by
-    simpa using C.degree_margin
+    simpa using! C.degree_margin
   simpa [PreE7SsActionCertificate.degree,
-    PreE7SsActionCertificate.delta, PreE7SsActionCertificate.cutoff] using
+    PreE7SsActionCertificate.delta, PreE7SsActionCertificate.cutoff] using!
     (preE7Padded_entryParameters (w := w) (v0 := 2) (eta := 0)
       (by norm_num) (by norm_num) hmargin)
 
@@ -44,7 +49,7 @@ theorem entryParameters (D : PreE7SoOrderSourceData w i) :
     PreE7CharacterEntryParameters preE7CharacterRho w D.degree D.eta D.delta
       D.cutoff D.alpha 0 := by
   simpa [PreE7SoOrderSourceData.degree, PreE7SoOrderSourceData.delta,
-    PreE7SoOrderSourceData.cutoff, PreE7SoOrderSourceData.alpha] using
+    PreE7SoOrderSourceData.cutoff, PreE7SoOrderSourceData.alpha] using!
     (preE7Padded_entryParameters (w := w) (v0 := 2) (eta := D.eta)
       D.eta_nonneg (by norm_num) D.degree_margin)
 
@@ -62,7 +67,7 @@ theorem entryParameters (C : PreE7SnsActionCertificate w i) :
     PreE7CharacterEntryParameters preE7CharacterRho w C.degree C.eta C.delta
       C.cutoff (C.eta + C.cutoff) 0 := by
   simpa [PreE7SnsActionCertificate.degree,
-    PreE7SnsActionCertificate.delta, PreE7SnsActionCertificate.cutoff] using
+    PreE7SnsActionCertificate.delta, PreE7SnsActionCertificate.cutoff] using!
     (preE7Padded_entryParameters (w := w) (v0 := 2) (eta := C.eta)
       C.eta_nonneg (by norm_num) C.degree_margin)
 
@@ -77,7 +82,7 @@ theorem entryParameters (C : PreE7NsaprimActionCertificate w i) :
       C.cutoff (C.eta + C.cutoff) 0 := by
   simpa [PreE7NsaprimActionCertificate.degree,
     PreE7NsaprimActionCertificate.delta,
-    PreE7NsaprimActionCertificate.cutoff] using
+    PreE7NsaprimActionCertificate.cutoff] using!
     (preE7Padded_entryParameters (w := w) (v0 := 2) (eta := C.eta)
       C.eta_nonneg (by norm_num) C.exponent_margin)
 

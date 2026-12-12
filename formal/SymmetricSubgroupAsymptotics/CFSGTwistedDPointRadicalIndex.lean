@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPointRadicalStabilizerIndex
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeProjectiveModel
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
-import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
-import Mathlib.Algebra.CharP.Lemmas
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPointRadicalStabilizerIndex
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeProjectiveModel
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+public import SymmetricSubgroupAsymptotics.CFSGConjugateSubgroupDegree
+public import Mathlib.Algebra.CharP.Lemmas
+
+@[expose] public section
 
 /-! Every original twisted-D proper coset action has a moved actual
 point-radical element. The SAME pulled-back stabilizer pays the genuine
 fixed-space natural-orbit bound, including the natural-rank-three tail. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -43,7 +48,7 @@ theorem projective_natural_slice_le_proper_index (s : ℕ) (q : CFSG.PrimePower)
       ((relativeRootGroup (s + 2) q ⧸ Subgroup.center (relativeRootGroup (s + 2) q)) ⧸ H) :=
     MulAction.compHom _ (projectiveExtensionHom (s + 1) q)
   have hb := degree_bound_of_radical_motion s q p x z hx
-  simpa only [Subgroup.index_eq_card] using hb
+  simpa only [Subgroup.index_eq_card] using! hb
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedDPointRadicalIndex
 
@@ -70,7 +75,7 @@ theorem typeTwistedD_point_radical_le_proper_index (r : ℕ) (hr : 4 ≤ r) (q :
   have hi : (H.map e.toMonoidHom).index = H.index := H.index_map_equiv e
   have h1 : s + 4 - 1 = s + 3 := by omega
   have h2 : s + 4 - 2 = s + 2 := by omega
-  simpa only [h1, h2, hi] using hb
+  simpa only [h1, h2, hi] using! hb
 
 theorem typeTwistedD_point_radical_le_leastProperIndex (r : ℕ) (hr : 4 ≤ r) (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.TwistedD r q)] (ell : ℕ)

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveSquareConstraints
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryConjugateOuterColumns
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveSquareConstraints
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryConjugateOuterColumns
+
+@[expose] public section
 
 /-! Final literal bit constraint from the SAME three whole derived probes.
 Commutation with y² determines the needed e6 entry from the proved e4
 column; the selected yxy^-1 row/column then kills bit5. No new polynomial
 column, finite tuple census or representation-faithfulness claim occurs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryPositiveFinalConstraint
@@ -30,7 +35,7 @@ private theorem selected_row_apply (A : Mat) (i : Fin 26) (S : Finset (Fin 26))
 
 theorem conjugate_outer_apply_one (v : Fin 26 → ZMod 2) :
     (conjugateOuterMatrix.mulVec v) 1=v 1+v 3+v 5+v 6+v 9+v 11 := by
-  simpa [add_assoc] using selected_row_apply conjugateOuterMatrix 1
+  simpa [add_assoc] using! selected_row_apply conjugateOuterMatrix 1
     {1,3,5,6,9,11} conjugate_outer_row_one v
 
 theorem conjugate_outer_apply_two :
@@ -58,7 +63,7 @@ theorem chart_one_six_of_square_commute (b : Fin 12 → ZMod 2)
   simp only [Pi.add_apply,middle_square_apply_one] at hr
   have he : ((chartMatrix b).mulVec (Pi.single 6 1)) 1=columnFour b 12 :=
     add_left_cancel hr
-  simpa only [Matrix.mulVec_single_one,Matrix.col_apply] using he
+  simpa only [Matrix.mulVec_single_one,Matrix.col_apply] using! he
 
 private theorem bool_scalar_zero (p : Bool)
     (h : ((if p then 1 else 0) : ZMod 2)=0) : p=false := by
@@ -90,7 +95,7 @@ theorem bit_five_zero_of_matrix_commute (b : Fin 12 → Bool)
   have hb11 := hcode 11 (by decide) (by decide)
   have he : bitValues b 7=bitValues b 7+bitValues b 5 := by
     simpa [columnTwo,columnThree,columnFour,bitValues,
-      hb0,hb1,hb2,hb3,hb4,hb6,hb8,hb9,hb10,hb11] using hr
+      hb0,hb1,hb2,hb3,hb4,hb6,hb8,hb9,hb10,hb11] using! hr
   have hv : bitValues b 5=0 := add_eq_left.mp he.symm
   exact bool_scalar_zero (b 5) hv
 
@@ -102,7 +107,8 @@ theorem chart_conjugate_commute (u : originalModelFixed 0) (b : Fin 12 → Bool)
       (wordValue (Field 0) (orderedLetters (exponentFunction b) 8))
       (wordValue (Field 0) (probeLetters 1)) := by
     rw [hb,probe_letters_value]
-    exact hconj.map (originalModelFixed 0).subtype
+    change u.val * (probes 0 1).val = (probes 0 1).val * u.val
+    exact congrArg (fun z : originalModelFixed 0 => z.val) hconj.eq
   have hm := wordMatrix_commute_of_wordValue_commute (Field 0) _ _ hv
   rw [encoded_word_matrix,probe_one_matrix] at hm
   exact hm

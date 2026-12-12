@@ -80,7 +80,7 @@ def ofBinaryPlane
     (fun i ↦ (binaryCoordinate_isPGroup f i).to_le (by
       rintro z ⟨q, rfl⟩
       exact ⟨pi q, rfl⟩)) Fin.elim0 Fin.elim0 _ hkernel
-    (by simpa using hcap)
+    (by simpa using! hcap)
   ext q
   simp only [Subgroup.mem_inf, Subgroup.mem_iInf, MonoidHom.mem_ker]
   constructor
@@ -93,7 +93,7 @@ def ofBinaryPlane
     apply hf
     ext i
     have hi : binaryCoordinate f i (pi q) = 1 := hbinary i
-    simpa only [map_one, Pi.one_apply] using
+    simpa only [map_one, Pi.one_apply] using!
       (binaryCoordinate_eq_one_iff f i (pi q)).mp hi
 
 variable {s t : ℕ} {D : DegreeTwoPairTopFiniteInterface t}
@@ -113,7 +113,7 @@ def ordinary (hZmud : ZmudFaithfulCharacterTupleInput)
     hZmud (R.rawQuotientMap N) (R.rawQuotientMap_surjective N) htop
     (R.rawQuotientMap_kernel_isPGroup N)
     (by
-      simpa using DegreeTwoPairTowerCyclicCapacity.omegaSocle_capacity_le_three
+      simpa using! DegreeTwoPairTowerCyclicCapacity.omegaSocle_capacity_le_three
         uniform R N)
 
 include uniform in

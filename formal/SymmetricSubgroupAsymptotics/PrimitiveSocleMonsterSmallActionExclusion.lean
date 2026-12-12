@@ -8,6 +8,7 @@ assumed System or index callback. Actual nonaffine Monster simple factors
 have original degree≥27. This excludes only actions of degree<27, including
 original minimal-block fibres, and does not assert whole generation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleMonsterSmallActionExclusion
 open PrimitiveSocleRawStructure CFSGReduction

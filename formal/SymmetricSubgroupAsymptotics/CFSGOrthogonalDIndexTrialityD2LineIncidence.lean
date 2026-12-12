@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2ProjectiveLines
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD2ProjectiveLines
+
+@[expose] public section
 
 /-! A nonzero residual rank-one ray lies in exactly one column ruling
 and one row ruling. Both parameters are recovered from actual linear
 map ranges, rather than postulated incidence coordinates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization
@@ -41,7 +46,7 @@ theorem segreLine_le_columnPlane_iff (p q u : RulingParameters K) :
       Submodule.eq_of_le_of_finrank_le hh (by
         rw [finrank_span_singleton p.rep_nonzero, finrank_span_singleton u.rep_nonzero])
     apply Projectivization.submodule_injective
-    simpa only [Projectivization.submodule_eq] using he
+    simpa only [Projectivization.submodule_eq] using! he
   · rintro rfl
     exact (Submodule.span_singleton_le_iff_mem _ _).mpr ⟨q.rep, rfl⟩
 
@@ -57,7 +62,7 @@ theorem segreLine_le_rowPlane_iff (p q v : RulingParameters K) :
       Submodule.eq_of_le_of_finrank_le hh (by
         rw [finrank_span_singleton q.rep_nonzero, finrank_span_singleton v.rep_nonzero])
     apply Projectivization.submodule_injective
-    simpa only [Projectivization.submodule_eq] using he
+    simpa only [Projectivization.submodule_eq] using! he
   · rintro rfl
     apply (Submodule.span_singleton_le_iff_mem _ _).mpr
     refine ⟨p.rep, ?_⟩

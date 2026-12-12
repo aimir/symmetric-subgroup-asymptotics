@@ -1,13 +1,18 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.BigOperators.Pi
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Algebra.Group.Equiv.Basic
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.BigOperators.Pi
+public import Mathlib.Algebra.Field.Basic
+public import Mathlib.Algebra.Group.Equiv.Basic
+
+@[expose] public section
 
 /-! A nontrivial finite scalar character has zero sum. Consequently a
 finite diagonal action with no trivial coordinate character has zero
 orbit average over every field, including characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators

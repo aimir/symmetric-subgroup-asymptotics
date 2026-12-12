@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckTorusConjugation
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylUnits
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOffDiagonalCollecting
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRootAdditive
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckTorusConjugation
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylUnits
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOffDiagonalCollecting
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRootAdditive
+
+@[expose] public section
 
 /-! The actual square Weyl word is the actual rank-one torus at -1.
 Its adjacent simple-root action is therefore the parameter sign,

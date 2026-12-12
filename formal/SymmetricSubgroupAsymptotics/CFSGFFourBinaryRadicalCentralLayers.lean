@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourBinaryFixedRadicalEmbedding
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourBinaryFixedRadicalEmbedding
+
+@[expose] public section
 
 /-! Literal central/kernel coordinates for the same fixed F4 radical.
 The seven central coordinates and the eight-dimensional quotient are
 actual homomorphism data. These statements do not identify a Levi
 representation or assume an orbit lower bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

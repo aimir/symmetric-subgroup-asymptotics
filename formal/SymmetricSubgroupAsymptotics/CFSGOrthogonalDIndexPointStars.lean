@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexStarSeed
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexStarPlaneBridge
-import SymmetricSubgroupAsymptotics.CFSGSingularPlaneTriangle
-import SymmetricSubgroupAsymptotics.CFSGIncidenceStarAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexStarSeed
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexStarPlaneBridge
+public import SymmetricSubgroupAsymptotics.CFSGSingularPlaneTriangle
+public import SymmetricSubgroupAsymptotics.CFSGIncidenceStarAction
+
+@[expose] public section
 
 /-! Original quadratic singular points are recovered from the original
 R11 plane relation in ranks>=5. The bridge uses the actual quadratic
 shell and the exact not-both-R11 premise, so the proof includes F2.
 Rank-four triality is not included in this endpoint. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPlaneFamilyAction

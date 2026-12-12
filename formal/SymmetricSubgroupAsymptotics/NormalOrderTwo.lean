@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimeNormalHeadOrder
-import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalPresentation
-import Mathlib.GroupTheory.OrderOfElement
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeNormalHeadOrder
+public import SymmetricSubgroupAsymptotics.PrimeRelativeRadicalPresentation
+public import Mathlib.GroupTheory.OrderOfElement
+
+@[expose] public section
 
 /-! An order-two subgroup normal in the ORIGINAL ambient group is
 central. Its original relative binary radical, head, and complete normal
 head maximum follow without replacing the ambient conjugation action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryPlaneCyclicWreathUniform
-import SymmetricSubgroupAsymptotics.BinaryPlaneNontrivialCubicFixedFree
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPlaneCyclicWreathUniform
+public import SymmetricSubgroupAsymptotics.BinaryPlaneNontrivialCubicFixedFree
+
+@[expose] public section
 
 /-! The literal odd kernel of an actual binary-plane linear wreath subgroup.
 All maps retain the subgroup inclusion, rather than replacing its image by
 an abstract order-compatible group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBOpposedGraphShear
-import SymmetricSubgroupAsymptotics.CFSGPolarSubspacePoints
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBNonzeroMiddleCommonNeighbour
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBOpposedGraphShear
+public import SymmetricSubgroupAsymptotics.CFSGPolarSubspacePoints
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBNonzeroMiddleCommonNeighbour
+
+@[expose] public section
 
 /-! The literal paired-minus, middle-fixed isometry, on the original
 natural space and its singular points. On the middle-one slice this is
 exactly the antipode. On every zero-middle point it is projectively the
 identity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBMiddleFlip

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalExceptionalModel
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoFieldParameters
-import SymmetricSubgroupAsymptotics.CFSGSerreFieldDiagram
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalExceptionalModel
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoFieldParameters
+public import SymmetricSubgroupAsymptotics.CFSGSerreFieldDiagram
+
+@[expose] public section
 
 /-! The prescribed ORIGINAL ReeG2 root powers are an actual involutive
 model automorphism. The exceptional G2 quotient action is composed with
@@ -14,7 +18,7 @@ open CFSG.Models.Chevalley CFSGSerreLocalNilpotence CFSGSerreModelRootGeneration
 open CFSGReeGTwoFieldParameters CFSGGTwoOriginalExceptionalModel
 local notation "A" => CartanMatrix.G₂
 
-private def betaModel (m : ℕ) : MulAut (Model A (Field m)) :=
+def betaModel (m : ℕ) : MulAut (Model A (Field m)) :=
   CFSGSerreFieldDiagram.modelAutomorphism A (Field m) (Equiv.refl (Fin 2))
     (fun _ _ => rfl) (alphaEquiv m).symm
 

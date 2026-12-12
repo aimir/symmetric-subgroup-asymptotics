@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FusionPhysicalCount
-import SymmetricSubgroupAsymptotics.FusionNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.FusionPhysicalCount
+public import SymmetricSubgroupAsymptotics.FusionNumerics
+
+@[expose] public section
 
 /-!
 # Actual finite-menu fusion from local same-source certificates
@@ -11,8 +15,10 @@ below concern actual physical subgroups, not abstract surrogate counts.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
+attribute [local instance] Fintype.ofFinite
 
 namespace SymmetricSubgroupAsymptotics
 

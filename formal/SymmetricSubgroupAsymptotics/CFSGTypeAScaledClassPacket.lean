@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.CFSGTypeAProperIndexOrderBudget
 bound pay scaled packets on the SAME original A model. All bounds are
 proved metadata for literal proper subgroups, not action-row premises. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeAScaledClassPacket

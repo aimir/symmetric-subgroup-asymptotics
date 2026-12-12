@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGExceptionalNormTwoFinite
-import SymmetricSubgroupAsymptotics.CFSGExceptionalCartanConnected
-import SymmetricSubgroupAsymptotics.CFSGNormTwoRootPairingIrreducible
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartan
-import SymmetricSubgroupAsymptotics.CFSGGeckSerreRepresentation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalNormTwoFinite
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalCartanConnected
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoRootPairingIrreducible
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCartan
+public import SymmetricSubgroupAsymptotics.CFSGGeckSerreRepresentation
+
+@[expose] public section
 
 /-! Actual finite based reduced irreducible root pairings for the pinned E
 tables, and their rational Serre representations. These definitions assert
@@ -11,6 +15,7 @@ set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGExceptionalNormTwoBases
+attribute [local instance 100] LieRing.ofAssociativeRing
 open CFSGNormTwoRootPairing CFSGExceptionalCartanPositiveDefinite
 open CFSGExceptionalCartanConnected
 
@@ -24,6 +29,20 @@ local instance rootsE8_decidableEq : DecidableEq (Roots CartanMatrix.E₈) := Cl
 abbrev E6Pairing := rootPairing CartanMatrix.E₆ CartanMatrix.E₆_transpose E6_positive_definite
 abbrev E7Pairing := rootPairing CartanMatrix.E₇ CartanMatrix.E₇_transpose E7_positive_definite
 abbrev E8Pairing := rootPairing CartanMatrix.E₈ CartanMatrix.E₈_transpose E8_positive_definite
+
+instance E6_crystallographic : E6Pairing.IsCrystallographic :=
+  rootPairing_isCrystallographic CartanMatrix.E₆ CartanMatrix.E₆_transpose E6_positive_definite
+instance E7_crystallographic : E7Pairing.IsCrystallographic :=
+  rootPairing_isCrystallographic CartanMatrix.E₇ CartanMatrix.E₇_transpose E7_positive_definite
+instance E8_crystallographic : E8Pairing.IsCrystallographic :=
+  rootPairing_isCrystallographic CartanMatrix.E₈ CartanMatrix.E₈_transpose E8_positive_definite
+
+instance E6_reduced : E6Pairing.IsReduced :=
+  rootPairing_isReduced CartanMatrix.E₆ CartanMatrix.E₆_transpose E6_positive_definite
+instance E7_reduced : E7Pairing.IsReduced :=
+  rootPairing_isReduced CartanMatrix.E₇ CartanMatrix.E₇_transpose E7_positive_definite
+instance E8_reduced : E8Pairing.IsReduced :=
+  rootPairing_isReduced CartanMatrix.E₈ CartanMatrix.E₈_transpose E8_positive_definite
 
 instance E6_irreducible : E6Pairing.IsIrreducible :=
   rootPairing_isIrreducible_of_connected CartanMatrix.E₆ CartanMatrix.E₆_diag
@@ -56,7 +75,7 @@ theorem E8_cartan : CFSGGeckSerreRepresentation.cartan E8Base E8Index=CartanMatr
   ext i j
   exact coordinate_cartan_transpose _ _ _ _ _ i j
 
-private def transportRationalSource {d : ℕ} {A B : Matrix (Fin d) (Fin d) ℤ}
+def transportRationalSource {d : ℕ} {A B : Matrix (Fin d) (Fin d) ℤ}
     {L : Type*} [LieRing L] [LieAlgebra ℚ L]
     (h : A=B) (f : CFSG.Models.Chevalley.RationalLie A→ₗ⁅ℚ⁆L) :
     CFSG.Models.Chevalley.RationalLie B→ₗ⁅ℚ⁆L := by

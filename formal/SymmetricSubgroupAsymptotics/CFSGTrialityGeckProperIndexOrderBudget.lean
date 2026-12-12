@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.CFSGTrialityGeckPermutationDegree
 
 /-! An actual bounded component budget at EVERY original proper index. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckProperIndexOrderBudget

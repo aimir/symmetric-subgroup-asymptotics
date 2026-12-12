@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSLDouble
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveCentralizer
-import Mathlib.Algebra.Ring.Commute
-import Mathlib.Tactic.Abel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSLDouble
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveCentralizer
+public import Mathlib.Algebra.Ring.Commute
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! Coefficient-one sparse products generate the positive D chain and
 paired directions. These are universal matrix identities, not a finite
 root-system census or an assumed unipotent presentation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDPositiveDirectionProducts

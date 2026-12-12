@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalGeneration
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryWholeUpperDerived
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPullbackTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalGeneration
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryWholeUpperDerived
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPullbackTransport
+
+@[expose] public section
 
 /-! The literal original fixed-source derived group is the join of its
 actual U and its conjugate by the SAME original signed reversal. The

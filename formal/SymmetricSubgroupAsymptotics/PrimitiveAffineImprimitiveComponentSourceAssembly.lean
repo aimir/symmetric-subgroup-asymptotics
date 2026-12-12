@@ -19,6 +19,7 @@ action or its source.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -105,7 +106,7 @@ noncomputable def consume
       exact .inl (ComponentSource.of_degreeThree_eighteenBlocks_cyclic hTraceyHalf
         hTraceyLog hTraceyRefined hTraceyPerm block P hr hs18 hcomponent)
   · exact .inr (D.residualSource w U hw basePoint block P
-      ⟨h, by simpa only [not_or] using And.intro h38 h54, h3cyclic⟩)
+      ⟨h, by simpa only [not_or] using! And.intro h38 h54, h3cyclic⟩)
 
 end PreE7PrimitiveAffineExceptionalCellConsumerData
 

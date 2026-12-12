@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.PermutationHeadSubgroupRestriction
 raw published soluble-module formulae and Corollary 3.12 orbit geometry.
 No fractional head estimate is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped BigOperators Classical
 attribute [local instance] Fintype.ofFinite
@@ -15,7 +18,7 @@ namespace SymmetricSubgroupAsymptotics
 theorem tracey_soluble_subgroup_head_le_binary_parts
     (hsol : TraceySolublePermutationFormulaRawInput)
     {G X : Type} [Group G] [Finite G] [Finite X] [MulAction G X]
-    (N : Subgroup G) [IsSolvable N]
+    (N : Subgroup G) [Group.IsSolvable N]
     (M : Subrepresentation (permutationFunctionRepresentation (ZMod 2) G X)) :
     Module.finrank (ZMod 2) (M.toRepresentation.IntertwiningMap
       (Representation.trivial (ZMod 2) G (ZMod 2))) ≤
@@ -37,34 +40,34 @@ theorem traceyBinaryExceptionalThree_of_raw
   intro G _ _ X _ _ _ _ M hs ho
   let m := (Nat.card X).factorization 2
   have hsize : Nat.card X = 3 * 2 ^ m := by
-    simpa only [ho, m, Nat.mul_comm] using
+    simpa only [ho, m, Nat.mul_comm] using!
       (Nat.ordProj_mul_ordCompl_eq_self (Nat.card X) 2).symm
   by_cases htrans : ∃ N : Subgroup G,
-      IsSolvable N ∧ MulAction.IsPretransitive N X
+      Group.IsSolvable N ∧ MulAction.IsPretransitive N X
   · obtain ⟨N, hNsol, hNtrans⟩ := htrans
-    letI : IsSolvable N := hNsol
+    letI : Group.IsSolvable N := hNsol
     letI : MulAction.IsPretransitive N X := hNtrans
     have hf := traceySolublePermutation_head_formula hsol N X
       (permutationSubrepresentationRestrict N M)
     rw [hsize] at hf
     have hnum := traceySolubleFormula_three_five_sixteenths
-      (by simpa only [← hsize] using hs) hf
+      (by simpa only [← hsize] using! hs) hf
     exact (Nat.mul_le_mul_left 16
       (permutationHead_finrank_le_subgroup N M)).trans
-      (by simpa only [← hsize] using hnum)
+      (by simpa only [← hsize] using! hnum)
   · have hnone : HasNoSolubleTransitiveSubgroup G X := by
       intro N hN hh
       exact htrans ⟨N, hN, hh⟩
     obtain ⟨a, e, t₁, t, N, ha, he, ht, hm, hp, hNsol,
       hcount, index, hcards⟩ := horbit G X hnone m hsize
-    letI : IsSolvable N := hNsol
+    letI : Group.IsSolvable N := hNsol
     have hp2 : 2 ^ a - 1 ≠ 2 := by
       have hpow := Nat.pow_le_pow_right (by decide : 1 ≤ (2 : ℕ)) ha
       norm_num at hpow
       omega
     have hpodd : ¬2 ∣ 2 ^ a - 1 := by
       have hh := hp.eq_two_or_odd.resolve_left hp2
-      simpa only [Nat.dvd_iff_mod_eq_zero] using (by omega :
+      simpa only [Nat.dvd_iff_mod_eq_zero] using! (by omega :
         ¬ (2 ^ a - 1) % 2 = 0)
     have hpart : ∀ o : MulAction.orbitRel.Quotient N X,
         ordProj[2] (Nat.card o.orbit) = 2 ^ (t - t₁) := by
@@ -89,7 +92,7 @@ theorem traceyBinaryExceptionalThree_of_raw
     rw [hsum] at hhead
     have hnum := tracey_binomial_orbit_capacity_five_sixteenths a e t ha he
     have hsize' : Nat.card X = 3 * 2 ^ (e * a + t) := by
-      simpa only [hm] using hsize
+      simpa only [hm] using! hsize
     rw [hsize']
     nlinarith
 

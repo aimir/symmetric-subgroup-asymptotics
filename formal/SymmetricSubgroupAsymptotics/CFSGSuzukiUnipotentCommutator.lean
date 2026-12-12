@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentGroup
-import SymmetricSubgroupAsymptotics.CFSGSuzukiFieldParameterMaps
-import Mathlib.GroupTheory.Commutator.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentGroup
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiFieldParameterMaps
+public import Mathlib.GroupTheory.Commutator.Basic
+
+@[expose] public section
 
 /-! Actual commutators in the pinned Suzuki unipotent group. For m>=1,
 every central unipotent is a single commutator of actual unipotents. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical CharTwo commutatorElement
 namespace SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotent
@@ -27,7 +32,7 @@ theorem exists_twist_difference_ne_zero (m : ℕ) (hm : 1 ≤ m) :
     rcases hall a with rfl | rfl <;> rcases hall b with rfl | rfl <;> simp_all
   have hc := Nat.card_le_card_of_injective _ hi
   have hc' : 2 ^ (2 * m + 1) ≤ 2 := by
-    simpa only [field_card, Nat.card_eq_fintype_card, Fintype.card_bool] using hc
+    simpa only [field_card, Nat.card_eq_fintype_card, Fintype.card_bool] using! hc
   have hl : 4 ≤ 2 ^ (2 * m + 1) := by
     exact Nat.pow_le_pow_right (by decide : 0 < 2) (by omega : 2 ≤ 2 * m + 1)
   omega

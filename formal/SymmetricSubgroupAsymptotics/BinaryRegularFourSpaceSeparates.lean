@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.BinaryRegularEightNaturalRegistryCharts
 /-! One selected, point-separating four-space:64 point pairs, tested
 against four actual basis vectors. No permutation/group table is generated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryRegularFourSpaceSeparates
 

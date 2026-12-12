@@ -7,6 +7,9 @@ The exact existing Good13 and numerical21 callbacks are retained.
 The literal J2 frame and same-factor exclusion supply the final bounded
 sharp case. No sharp-generator or model-recognition hypothesis is added. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu

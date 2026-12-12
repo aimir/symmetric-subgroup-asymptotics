@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.RepresentationDualSubquotientGenerators
-import SymmetricSubgroupAsymptotics.InducedTernaryWidthGenerators
-import Mathlib.Algebra.MonoidAlgebra.MapDomain
-import Mathlib.Algebra.Group.Subgroup.Pointwise
+module
+
+public import SymmetricSubgroupAsymptotics.RepresentationDualSubquotientGenerators
+public import SymmetricSubgroupAsymptotics.InducedTernaryWidthGenerators
+public import Mathlib.Algebra.MonoidAlgebra.MapDomain
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+
+@[expose] public section
 
 /-!
 # Generator bounds under a surjective change of acting group
@@ -74,25 +78,27 @@ theorem representationGeneratedBy_comp_of_surjective
     | mem y hy =>
         obtain ⟨i, rfl⟩ := hy
         exact Submodule.subset_span (Set.mem_range_self i)
-    | zero => simpa using W.zero_mem
+    | zero => simpa using! W.zero_mem
     | add y z _hy _hz iy iz =>
-        simpa using W.add_mem iy iz
+        simpa using! W.add_mem iy iz
     | smul r y _hy iy =>
-        obtain ⟨s, hs⟩ := Finsupp.mapDomain_surjective hphi r
+        obtain ⟨s₀, hs⟩ := Finsupp.mapDomain_surjective hphi r.coeff
+        let s : k[G] := MonoidAlgebra.ofCoeff s₀
         have hmap : (MonoidAlgebra.mapDomainRingHom k phi) s = r := by
-          simpa only [MonoidAlgebra.mapDomainRingHom_apply] using hs
+          apply MonoidAlgebra.coeff_injective
+          exact hs
         have hsame :
             rho.asModuleEquiv.symm
                 (sigma.asModuleEquiv (r • y)) =
               (inferInstance : SMul k[G] rho.asModule).smul s
                 (rho.asModuleEquiv.symm (sigma.asModuleEquiv y)) := by
           apply rho.asModuleEquiv.injective
-          simpa only [LinearEquiv.apply_symm_apply, hmap] using
+          simpa only [LinearEquiv.apply_symm_apply, hmap] using!
             (haction s (sigma.asModuleEquiv y)).symm
         rw [hsame]
         exact W.smul_mem s iy
   have := htransport xH hxH
-  simpa only [xH, LinearEquiv.apply_symm_apply] using this
+  simpa only [xH, LinearEquiv.apply_symm_apply] using! this
 
 /-- Uniform subrepresentation generator bounds are unchanged by pullback
 along a surjective homomorphism of acting groups. -/
@@ -111,7 +117,7 @@ theorem UniformSubrepresentationGeneratorBound.comp_of_surjective
   have hN := hgen N
   have hpull := representationGeneratedBy_comp_of_surjective
     N.toRepresentation phi hphi hN
-  simpa only [N, Subrepresentation.toRepresentation] using hpull
+  simpa only [N, Subrepresentation.toRepresentation] using! hpull
 
 /-- In particular, a change by a group equivalence preserves every uniform
 subrepresentation generator bound. -/
@@ -135,7 +141,7 @@ theorem UniformSubrepresentationGeneratorBound.of_subgroup_restriction
       apply_mem_toSubmodule := fun g x hx ↦
         M.apply_mem_toSubmodule g.1 hx }
   apply representationGeneratedBy_of_subgroup_restriction P M.toRepresentation
-  simpa only [MP, Subrepresentation.toRepresentation] using hgen MP
+  simpa only [MP, Subrepresentation.toRepresentation] using! hgen MP
 
 /-- Conjugating the subgroup of restriction preserves a uniform generator
 bound.  The linear equivalence is the action of the conjugating element

@@ -7,6 +7,7 @@ import Mathlib.Algebra.Ring.Parity
 all original-group conjugators. No ambient extension of automorphisms,
 class count, or model recognition is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.CharacterConjugacySeparation
 
 theorem character_eq_one_of_odd_card {G : Type*} [Group G] [Finite G]
@@ -29,7 +30,7 @@ theorem not_isConj_of_nontrivial_character_coset
   obtain ⟨g,hg⟩ := isConj_iff.mp hab
   have hg' : rho g * rho a = rho b * rho g := by
     apply mul_inv_eq_iff_eq_mul.mp
-    simpa only [map_mul,map_inv] using congrArg rho hg
+    simpa only [map_mul,map_inv] using! congrArg rho hg
   have hs : sigma⁻¹ * rho b = rho a * sigma⁻¹ := by
     rw [←hconjugate]
     simp only [mul_assoc,inv_mul_cancel_left]
@@ -42,8 +43,8 @@ theorem not_isConj_of_nontrivial_character_coset
       _ = _ := mul_assoc _ _ _
   have hc' := hcentral (sigma⁻¹ * rho g) hc
   have hinv : (chi sigma)⁻¹ = 1 := by
-    simpa only [map_mul,map_inv,hsource,mul_one] using hc'
+    simpa only [map_mul,map_inv,hsource,mul_one] using! hc'
   apply hcharacter
-  simpa only [inv_inv,inv_one] using congrArg Inv.inv hinv
+  simpa only [inv_inv,inv_one] using! congrArg Inv.inv hinv
 
 end SymmetricSubgroupAsymptotics.CharacterConjugacySeparation

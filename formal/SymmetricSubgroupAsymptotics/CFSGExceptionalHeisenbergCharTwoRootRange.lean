@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergRootRange
-import Mathlib.Algebra.CharP.Two
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergRootRange
+public import Mathlib.Algebra.CharP.Two
+
+@[expose] public section
 
 /-! In characteristic two the normalized Y parameters coincide with the
 literal selected-root parameters. Consequently the actual chart range is
 the join indexed by the displayed X/Y/central root labels. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergCharTwoRootRange
@@ -18,7 +23,7 @@ variable {r m : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀ i,A i i=2)
   [Fintype (Roots A)] [DecidableEq (Roots A)]
   [(rootPairing A hs hp).IsReduced] [(rootPairing A hs hp).IsIrreducible]
   (C : RootConfig A m)
-private abbrev Label (m : ℕ) := Fin m ⊕ (Fin m ⊕ Unit)
+abbrev Label (m : ℕ) := Fin m ⊕ (Fin m ⊕ Unit)
 
 def rootFamily : Label m → Roots A
   | .inl i => (C.xRoot i).val

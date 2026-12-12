@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSLDouble
-import SymmetricSubgroupAsymptotics.CFSGMatrixPairRotation
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryCenter
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSLDouble
+public import SymmetricSubgroupAsymptotics.CFSGMatrixPairRotation
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDElementaryCenter
+
+@[expose] public section
 
 /-! A characteristic-independent two-coordinate witness in the literal
 D elementary matrix group. Its Weyl word has fourth power one, and its
 commutator with the positive root has off-diagonal entry minus one.
 This proves noncentrality without a group-name identification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -50,7 +55,7 @@ theorem slWeyl_conjugates (i j : Fin r) (hij : i ≠ j) (a : K) :
     simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.single_apply]
     split_ifs <;> ring
   have hc := congrArg (fun X : NaturalSL K r => X * (slWeyl K r i j hij)⁻¹) hm
-  simpa only [mul_assoc, mul_inv_cancel, mul_one] using hc
+  simpa only [mul_assoc, mul_inv_cancel, mul_one] using! hc
 
 theorem slWeyl_commutator_entry (i j : Fin r) (hij : i ≠ j) :
     (⁅slWeyl K r i j hij, elementary hij (1 : K)⁆).val i j = -1 := by

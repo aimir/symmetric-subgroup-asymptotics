@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6HeisenbergLeviRootClosure
-import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergCharTwoRootRange
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCharTwoSimpleConjugation
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootSubgroupCommute
-import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveRootUnits
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6HeisenbergLeviRootClosure
+public import SymmetricSubgroupAsymptotics.CFSGExceptionalHeisenbergCharTwoRootRange
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCharTwoSimpleConjugation
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootSubgroupCommute
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveRootUnits
+
+@[expose] public section
 
 /-! Actual positive-Levi conjugation preserves each displayed root
 parameter inside the SAME full Heisenberg chart range. The root closure
 certificate is paid by checked selected lattice identities; no subgroup
 recognition or parabolic membership is supplied as a hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -26,13 +31,13 @@ local notation "hd" => CartanMatrix.E₆_diag
 local notation "hs" => CartanMatrix.E₆_transpose
 local notation "hp" => E6_positive_definite
 local notation "ho" => CartanMatrix.E₆_off_diag_nonpos
-private abbrev Label := Fin 10 ⊕ (Fin 10 ⊕ Unit)
-private abbrev U (K : Type) [CommRing K] := (Matrix Index Index K)ˣ
-private abbrev parameterHom (K : Type) [CommRing K] (b : Label) : Multiplicative K →* U K :=
+abbrev Label := Fin 10 ⊕ (Fin 10 ⊕ Unit)
+abbrev U (K : Type) [CommRing K] := (Matrix Index Index K)ˣ
+abbrev parameterHom (K : Type) [CommRing K] (b : Label) : Multiplicative K →* U K :=
   selectedRootHom A hd hs hp ho K (radicalRoot b)
-private abbrev parameter (K : Type) [CommRing K] (b : Label) (t : K) : U K :=
+abbrev parameter (K : Type) [CommRing K] (b : Label) (t : K) : U K :=
   selectedRootElement A hd hs hp ho K (radicalRoot b) t
-private abbrev simple (K : Type) [CommRing K] (j : Fin 6) (a : K) : U K :=
+abbrev simple (K : Type) [CommRing K] (j : Fin 6) (a : K) : U K :=
   canonicalRoot e6Data K false j a
 
 def fullHeisenberg (K : Type) [Field K] : Subgroup (U K) :=
@@ -43,7 +48,7 @@ theorem fullHeisenberg_eq_join (K : Type) [Field K] [CharP K 2] :
   have hroots : rootFamily A configuration = radicalRoot := by
     funext b
     rcases b with b | (b | b) <;> rfl
-  simpa only [fullHeisenberg,parameterHom,hroots] using
+  simpa only [fullHeisenberg,parameterHom,hroots] using!
     rawHom_range_eq_selected_join A hd hs hp ho configuration K
 
 theorem selected_parameter_mem (K : Type) [Field K] [CharP K 2]

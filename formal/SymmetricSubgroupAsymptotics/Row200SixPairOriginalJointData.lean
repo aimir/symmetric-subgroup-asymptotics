@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveRow17NaturalFa
 The six blocks and reference words were selected using unordered point-pair
 orbits; all action claims below are checked on the retained original points. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Row200SixPairOriginalJointData
 open Non2UnipotentPrefixFiniteMenu

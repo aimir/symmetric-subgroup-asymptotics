@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryFourPairFrameModel
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryFourPairFrameModel
+
+@[expose] public section
 
 /-!
 # Merge the new E8 coordinate with all existing E8 occurrences
@@ -11,6 +15,7 @@ unchanged.  No product-fullness assumption is introduced.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite
@@ -118,21 +123,37 @@ theorem mergeChart_family_iff (n e : ℕ) (P : Subgroup D → Prop)
   constructor
   · rintro ⟨hp,h8,hD⟩
     refine ⟨?_,?_,?_,?_⟩
-    · simpa only [Subgroup.map_map] using h8 0
+    · have h := h8 0
+      simp only [Subgroup.map_map] at h ⊢
+      exact h
     · intro j
-      simpa only [Subgroup.map_map] using hp j
+      have h := hp j
+      simp only [Subgroup.map_map] at h ⊢
+      exact h
     · intro j
-      simpa only [Subgroup.map_map] using h8 j.succ
-    · simpa only [Subgroup.map_map] using hD
+      have h := h8 j.succ
+      simp only [Subgroup.map_map] at h ⊢
+      exact h
+    · have h := hD
+      simp only [Subgroup.map_map] at h ⊢
+      exact h
   · rintro ⟨hnew,hp,hold,hD⟩
     refine ⟨?_,?_,?_⟩
     · intro j
-      simpa only [Subgroup.map_map] using hp j
+      have h := hp j
+      simp only [Subgroup.map_map] at h ⊢
+      exact h
     · intro j
       refine Fin.cases ?_ (fun k => ?_) j
-      · simpa only [Subgroup.map_map] using hnew
-      · simpa only [Subgroup.map_map] using hold k
-    · simpa only [Subgroup.map_map] using hD
+      · have h := hnew
+        simp only [Subgroup.map_map] at h ⊢
+        exact h
+      · have h := hold k
+        simp only [Subgroup.map_map] at h ⊢
+        exact h
+    · have h := hD
+      simp only [Subgroup.map_map] at h ⊢
+      exact h
 
 /-- Exact family equivalence; in particular, no extra pointing choice is
 introduced when the new E8 coordinate joins the old occurrences. -/
@@ -140,8 +161,8 @@ def familyEquiv (n e : ℕ) (P : Subgroup D → Prop) :
     CoverFamily (D := D) n e P ≃ MergedFamily n e P :=
   (mergeChart n e).mapSubgroup.toEquiv.subtypeEquiv
     (fun K => by
-      simpa only [MulEquiv.coe_mapSubgroup] using
-        (mergeChart_family_iff n e P K).symm)
+      have h := (mergeChart_family_iff n e P K).symm
+      exact h)
 
 theorem family_card (n e : ℕ) (P : Subgroup D → Prop) :
     Nat.card (CoverFamily (D := D) n e P) = Nat.card (MergedFamily n e P) :=

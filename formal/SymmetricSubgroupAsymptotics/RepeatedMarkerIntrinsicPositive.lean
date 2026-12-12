@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.RepeatedMarkerOrbitProfiles
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedMarkerOrbitProfiles
+
+@[expose] public section
 
 /-!
 # The intrinsic positive-defect original marker family
@@ -15,6 +19,7 @@ orbit images. It makes no claim about other odd actions or zero defect.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

@@ -163,9 +163,9 @@ theorem linearPerm_mem {r : LinearGroup} (hr : r ∈ linearGroup) :
     obtain ⟨i, rfl⟩ := hr
     rw [show linearGenerators i = cycle from rfl, linearPerm_cycle]
     exact Subgroup.subset_closure (Set.mem_range_self 0)
-  | one => simpa only [map_one] using Top.one_mem
-  | mul r s _ _ hr hs => simpa only [map_mul] using Top.mul_mem hr hs
-  | inv r _ hr => simpa only [map_inv] using Top.inv_mem hr
+  | one => simpa only [map_one] using! Top.one_mem
+  | mul r s _ _ hr hs => simpa only [map_mul] using! Top.mul_mem hr hs
+  | inv r _ hr => simpa only [map_inv] using! Top.inv_mem hr
 
 /-- The faithful affine action still uses the original sixteen labels. -/
 def affineAction : AffineModel.Aff linearGroup →* Equiv.Perm (Fin 16) :=
@@ -240,7 +240,8 @@ theorem linearGroup_isSimpleGroup : IsSimpleGroup linearGroup := by
 theorem linear_normal_total (A B : Subgroup linearGroup)
     (hA : A.Normal) (_hB : B.Normal) : A ≤ B ∨ B ≤ A := by
   letI : IsSimpleGroup linearGroup := linearGroup_isSimpleGroup
-  rcases IsSimpleGroup.eq_bot_or_eq_top_of_normal A hA with h | h
+  letI : A.Normal := hA
+  rcases IsSimpleGroup.eq_bot_or_eq_top_of_normal A with h | h
   · left
     rw [h]
     exact bot_le

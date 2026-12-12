@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryFourPairProfileIncidence
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryFourPairProfileIncidence
+
+@[expose] public section
 
 /-!
 # Common-label unions for the four-pair/E8 profile move
@@ -10,6 +14,7 @@ labelled point set counts every actual subgroup exactly once on either side.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 attribute [local instance] Fintype.ofFinite

@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoFourPairsRetainedCha
 /-! The existing TF Xs projection supplies Y5's lower retained interval.
 No new lower normal menu or numerical assumption is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TFXsRetainedCharacterModel
 open Non2UnipotentPrefixFiniteMenu TwoFourDiagonal

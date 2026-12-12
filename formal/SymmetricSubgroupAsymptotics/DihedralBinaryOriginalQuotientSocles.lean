@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.TwelvePointRemainingStructuralOriginalQuotie
 one top position. Full top images use the actual two-cyclic abelianization
 cover. Both feed the existing original faithful twelve-point socle theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.DihedralBinaryOriginalQuotientSocles
 local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
@@ -28,7 +29,7 @@ theorem relative_head_le_two (M : Subgroup G) [M.Normal] :
   by_cases hfull : I=⊤
   · have hsup : pi.ker ⊔ M=⊤ := by
       have h := congrArg (Subgroup.comap pi) hfull
-      simpa only [I,Subgroup.comap_map_eq,Subgroup.comap_top,sup_comm] using h
+      simpa only [I,Subgroup.comap_map_eq,Subgroup.comap_top,sup_comm] using! h
     exact relativeHead_le_two_of_abelianSupplement_cyclicCover_compatible 2 cover hcover pi.ker M hsup hK
   · let e := QuotientGroup.quotientKerEquivOfSurjective pi hpi
     have he : (normalChainQuotient pi.ker M).map e.toMonoidHom=I := by
@@ -49,7 +50,7 @@ theorem quotientSocle {X : Type} [Finite X]
     (hKtwo : IsPGroup 2 pi.ker) (N : Subgroup G) [N.Normal] :
     SocleNormalGeneratorBound (G ⧸ N) 2 := by
   have hb : Function.Surjective (beta.comp pi) := hbeta.comp hpi
-  have ht : IsPGroup 2 beta.ker := IsPGroup.of_card (n := 1) (by simpa using hker)
+  have ht : IsPGroup 2 beta.ker := IsPGroup.of_card (n := 1) (by simpa using! hker)
   have hk : IsPGroup 2 (beta.comp pi).ker := ht.comap_of_ker_isPGroup pi hKtwo
   exact TwelvePointRemainingStructural.quotientSocle_two_of_original_symmetricThree hX
     (beta.comp pi) hb hk

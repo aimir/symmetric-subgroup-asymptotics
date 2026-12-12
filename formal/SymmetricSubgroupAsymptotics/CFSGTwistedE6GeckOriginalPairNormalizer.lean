@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckDiagonalSimpleScalars
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalUpperNormalizer
-import SymmetricSubgroupAsymptotics.CFSGCentralKernelPSubgroupReflection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckDiagonalSimpleScalars
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalUpperNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGCentralKernelPSubgroupReflection
+
+@[expose] public section
 
 /-! Six literal ambient scalar actions for the ORIGINAL twisted E6
 opposed-pair normalizer. The SAME central quotient reflects the actual

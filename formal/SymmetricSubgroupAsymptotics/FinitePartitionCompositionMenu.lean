@@ -6,6 +6,7 @@ Adjoining one or increasing the first part generates the 128 degree-eight
 compositions directly, avoiding dependent casts in the cut-set equivalence.
 No group or action is enumerated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.FinitePartitionCompositionMenu
 
@@ -62,8 +63,8 @@ theorem mem_menu (n : ℕ) (p : Nat.Partition n) : p.parts ∈ menu n := by
     induction m using Quotient.inductionOn with
     | _ l =>
       intro hp hs
-      have hpl : ∀ i ∈ l, 0 < i := by simpa only [Multiset.mem_coe] using hp
-      have hsl : l.sum = n := by simpa only [Multiset.sum_coe] using hs
+      have hpl : ∀ i ∈ l, 0 < i := by simpa only [Multiset.mem_coe] using! hp
+      have hsl : l.sum = n := by simpa only [Multiset.sum_coe] using! hs
       exact Finset.mem_image.mpr ⟨l, mem_listMenu n l hpl hsl, rfl⟩
   exact h p.parts (fun _ hi => p.parts_pos hi) p.parts_sum
 
@@ -74,7 +75,7 @@ theorem partition_card_le_menu_card (n : ℕ) :
     intro p q he
     exact Nat.Partition.ext (congrArg Subtype.val he)
   have hc := Nat.card_le_card_of_injective f hf
-  simpa only [Nat.card_eq_finsetCard] using hc
+  simpa only [Nat.card_eq_finsetCard] using! hc
 
 theorem menu_eight_card : (menu 8).card = 22 := by decide +kernel
 

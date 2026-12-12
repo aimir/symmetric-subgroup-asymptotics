@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.GeneratedSplitTopNormals.SelectedElementaryAxes
-import SymmetricSubgroupAsymptotics.PermutationBinaryTwoOrbitSplit
+module
+
+public import SymmetricSubgroupAsymptotics.GeneratedSplitTopNormals.SelectedElementaryAxes
+public import SymmetricSubgroupAsymptotics.PermutationBinaryTwoOrbitSplit
+
+@[expose] public section
 
 /-!
 # Canonical augmentation modules for the selected degree-eight axes
@@ -11,6 +15,7 @@ which those two classes were returned.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 attribute [local instance] Fintype.ofFinite
@@ -68,7 +73,7 @@ theorem orbitSum_eq_boolean_side {G X : Type} [Group G] [MulAction G X]
   classical
   unfold booleanSideSum
   change (∑ x : o.orbit,a x)=∑ x : {x : X // side x=b},a x
-  simpa using Equiv.sum_comp (orbitBooleanSideEquiv H o side b hmem)
+  simpa using! Equiv.sum_comp (orbitBooleanSideEquiv H o side b hmem)
     (fun x : {x : X // side x=b} => a x.val)
 
 /-- Interchanging the two orbit equations does not change their joint kernel. -/

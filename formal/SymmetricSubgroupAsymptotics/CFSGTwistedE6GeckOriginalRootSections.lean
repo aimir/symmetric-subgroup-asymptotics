@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSourceWordAction
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6NegativeSimpleSectionWitness
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSourceWordAction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6NegativeSimpleSectionWitness
+
+@[expose] public section
 
 /-! Every positive E6 root receives an actual ORIGINAL fixed conjugator.
 Singleton and paired root sections are built in the original pinned fixed

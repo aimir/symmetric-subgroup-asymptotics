@@ -7,6 +7,7 @@ point stabilizer acts on inverse pairs of nonidentity translations;
 its literal kernel has rank at most one. Rounded smaller-action bounds
 then give the exact half-degree bound whenever the degree is at least nine. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineOddOrdinaryInduction
@@ -39,7 +40,7 @@ theorem two_mul_genRank_le_degree (hprimitive : MulAction.IsPreprimitive G X)
   letI : Finite Q := Finite.of_surjective F.rangeRestrict F.rangeRestrict_surjective
   have hpair : 2*Nat.card (PairCarrier P.V)≤Nat.card X-1 := by
     have hh := two_mul_pairCard_le (V:=P.V) (translation_inverse_ne_self P hp)
-    simpa only [P.card_eq x] using hh
+    simpa only [P.card_eq x] using! hh
   have hQ : 2*MarkedC4.genRank Q≤Nat.card (PairCarrier P.V)+1 :=
     rounded_rank_of_smaller (Nat.card X) hbelow Q (PairCarrier P.V) (by omega)
   have hK : MarkedC4.genRank F.ker≤1 := kernel_genRank_le_one φ hφ

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CubicBinaryQuotientCoordinates
-import SymmetricSubgroupAsymptotics.ScalarFourHeadCount
+module
+
+public import SymmetricSubgroupAsymptotics.CubicBinaryQuotientCoordinates
+public import SymmetricSubgroupAsymptotics.ScalarFourHeadCount
+
+@[expose] public section
 
 /-! Convert simultaneous vector coordinates to actual group-kernel maps.
 The retained chart and conjugation identity bind every coordinate to the
 original denominator. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreSignedRootWeights
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreSignedRootWeights
+
+@[expose] public section
 
 /-! Exact opposite lowering and Cartan weight of a bracket of two
 signed original simple generators. These are quotient identities proved

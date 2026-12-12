@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortDerivedImage
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortDerivedImage
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveGeneration
+
+@[expose] public section
 
 /-! The entire fixed natural positive group acts through the DERIVED
 original triality fixed subgroup, uniformly for every prime power. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

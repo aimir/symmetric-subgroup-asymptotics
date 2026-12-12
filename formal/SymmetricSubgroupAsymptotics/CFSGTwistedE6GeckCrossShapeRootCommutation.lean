@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleRootNoncommutation
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRankOneWitness
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalWeyl
-import Mathlib.GroupTheory.Subgroup.Centralizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleRootNoncommutation
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRankOneWitness
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalWeyl
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+
+@[expose] public section
 
 /-! The unique positive commutation edge between paired and singleton
 simple labels is detected in the ORIGINAL model. The noncommuting
 middle witness survives by the proved positive restriction injection;
 all other cross-shape groups commute by orthogonal root relations. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -70,7 +75,7 @@ private theorem reflect_commute {G Q : Type*} [Group G] [Group Q]
     (f : G→*Q) (U : Subgroup G) (hf : Function.Injective (f.comp U.subtype))
     (u v : U) (hc : Commute (f u.val) (f v.val)) : Commute u.val v.val := by
   have hm : (f.comp U.subtype) (u*v)=(f.comp U.subtype) (v*u) := by
-    simpa only [MonoidHom.comp_apply,Subgroup.coe_mul,map_mul] using hc.eq
+    simpa only [MonoidHom.comp_apply,Subgroup.coe_mul,map_mul] using! hc.eq
   exact congrArg Subtype.val (hf hm)
 
 theorem original_middle_not_commute (q : CFSG.PrimePower)

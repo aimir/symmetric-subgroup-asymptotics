@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.FiniteCompositionWitness
-import SymmetricSubgroupAsymptotics.ChiefSeriesTransport
-import Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteCompositionWitness
+public import SymmetricSubgroupAsymptotics.ChiefSeriesTransport
+public import Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-!
 # Uniform zero ternary weight for natural alternating and symmetric groups
@@ -109,9 +113,11 @@ private theorem alternating_card_ne_three (n : ℕ) (hn : 5 ≤ n) :
   rw [nat_card_alternatingGroup]
   simp only [Nat.card_fin]
   have hfac : 120 ≤ n.factorial := by
-    simpa using Nat.factorial_le hn
+    have h := Nat.factorial_le hn
+    norm_num only [Nat.factorial] at h
+    exact h
   have hmul : 60 * 2 ≤ n.factorial := by
-    simpa using hfac
+    exact hfac
   have h60 : 60 ≤ n.factorial / 2 :=
     (Nat.le_div_iff_mul_le (by omega : 0 < 2)).2 hmul
   omega

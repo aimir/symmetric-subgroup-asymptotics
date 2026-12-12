@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierOriginalLabelEmbedding
-import SymmetricSubgroupAsymptotics.BinaryCarrierFusionNaturalPointChart
-import SymmetricSubgroupAsymptotics.BinaryCarrierFusionNaturalCellRange
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierOriginalLabelEmbedding
+public import SymmetricSubgroupAsymptotics.BinaryCarrierFusionNaturalPointChart
+public import SymmetricSubgroupAsymptotics.BinaryCarrierFusionNaturalCellRange
+
+@[expose] public section
 
 /-!
 # The literal action behind a fusion-natural carrier chart
@@ -12,6 +16,7 @@ carrier on its own displayed cells, followed by the supplied block assembly.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -129,7 +134,7 @@ theorem originalColorDisplay_apply_literalCell
   simpa [BinaryCarrierFusionNaturalCellRange.literalOccurrenceIndex,
     originalColorDisplay, display, assignedProfileDisplay,
     cellToProfileOccurrence,
-    cellToOccurrence, occurrenceToCell, Equiv.sigmaCongrRight] using h
+    cellToOccurrence, occurrenceToCell, Equiv.sigmaCongrRight] using! h
 
 /-- After the fusion-natural chart is installed, the abstract ambient
 embedding is exactly the literal carrier action on the assembled blocks. -/

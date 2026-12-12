@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoRootUnits
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoRootUnits
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Eight sparse coordinate formulas for each actual short-root unit.
 Staging each root action avoids expanding a triple product of dense

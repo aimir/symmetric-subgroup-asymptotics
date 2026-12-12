@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckGeneratedRootIntersection
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalSimpleParameters
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalCentralKernel
-import SymmetricSubgroupAsymptotics.CFSGKernelControlledIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckGeneratedRootIntersection
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalSimpleParameters
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalCentralKernel
+public import SymmetricSubgroupAsymptotics.CFSGKernelControlledIntersection
+
+@[expose] public section
 
 /-! Literal singleton/paired simple-root groups in the ORIGINAL twisted
 E6 model are positive-Sylow intersections with the actual opposite
 parabolics. Kernel containment, proved from actual centrality, justifies
 the intersection image; global source faithfulness is not assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRootIntersection
@@ -56,7 +61,7 @@ theorem original_positive_inf_oppositeParabolic (q : CFSG.PrimePower)
         S.map (generatedToOriginal q))
     (rootPart_inf_oppositeParabolicGenerated (q.Extension 2)
       (definingFieldAutomorphism q 2) (coefficient_involutive q) a)
-  dsimp only at h
+  dsimp -failIfUnchanged only at h
   rw [map_inf_eq_of_kernel_le_right (generatedToOriginal q) _ _
     (original_kernel_le_oppositeParabolicGenerated q a),rootPart_positive_original_image,
       orbitRootGenerated_map_original] at h

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDHigherRankSimpleIndex
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSimpleIndexReduction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDHigherRankSimpleIndex
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSimpleIndexReduction
+
+@[expose] public section
 
 /-! All original type-D ranks at least five leave the exact simple-index
 residual. The D4 triality case remains literally present, as do all other
 previously open models. No conditional automorphism-recognition input is
 substituted for a removed family. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction
 open PrimitiveSocleRawStructure

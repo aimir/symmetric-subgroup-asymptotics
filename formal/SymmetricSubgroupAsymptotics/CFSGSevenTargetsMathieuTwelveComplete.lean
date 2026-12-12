@@ -6,6 +6,9 @@ fixed-generator count. Its tag is removed from the remaining numerical
 callback. All M24 refinements and the21-sporadic good-Sylow guard remain;
 four published bundles and pinned CFSG are still explicit. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

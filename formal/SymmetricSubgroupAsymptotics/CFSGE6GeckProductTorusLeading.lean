@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDiagonalLeadingAction
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelFactorization
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootLineNormalizers
-import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDiagonalLeadingAction
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelFactorization
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootLineNormalizers
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorus
+
+@[expose] public section
 
 /-! The literal E6 product torus normalizes U, and scales every leading
 coordinate by its already proved simple-root Cartan scalar. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

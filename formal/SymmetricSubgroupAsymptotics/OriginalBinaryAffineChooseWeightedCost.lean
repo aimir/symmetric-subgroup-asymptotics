@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.ActualWreathChiefChooseDivisorWeights
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineWeightedOrderCost
+module
+
+public import SymmetricSubgroupAsymptotics.ActualWreathChiefChooseDivisorWeights
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineWeightedOrderCost
+
+@[expose] public section
 
 /-! Exact choose-on-divisor weights on the ORIGINAL binary affine block
 embedding. The head is the actual translation chart and the tail is the
@@ -7,6 +11,7 @@ SAME actual complement chief trace, whose order divides the literal GL
 order. All local capacity obligations are discharged by the actual
 induced-module divisor theorem in the concrete exports. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineChooseWeightedCost
 open OriginalAffineBlockCharacteristicHead ActualWreathChiefWeightedPrimeBudget
@@ -58,7 +63,7 @@ theorem genRank_le_divisorWeight (hp : P.p = 2) (i : block.Points)
         (Nat.card (Matrix.GeneralLinearGroup
           (Fin (translationDimension J block P)) (ZMod 2))) + MarkedC4.genRank block.Top := by
   have hI : 2 ≤ Fintype.card block.Points := by
-    simpa only [Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   apply genRank_le_weightedCost J block P hp i _ (one_le_divisorWeight _ q e)
   intro T D' _ _ phi C
   exact layerCapacity_le_divisorWeight T phi C i hI q e hq hd
@@ -74,7 +79,7 @@ theorem genRank_le_min_divisorWeights (hp : P.p = 2) (i : block.Points)
         (Nat.card (Matrix.GeneralLinearGroup
           (Fin (translationDimension J block P)) (ZMod 2))) + MarkedC4.genRank block.Top := by
   have hI : 2 ≤ Fintype.card block.Points := by
-    simpa only [Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   apply genRank_le_weightedCost J block P hp i
     (fun p => min (divisorWeight (Fintype.card block.Points) q e p)
       (divisorWeight (Fintype.card block.Points) r f p))

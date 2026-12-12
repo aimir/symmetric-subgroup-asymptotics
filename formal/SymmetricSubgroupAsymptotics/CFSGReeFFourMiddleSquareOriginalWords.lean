@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareRootWordValues
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleDerivedFiveRootWords
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeWeylRawWords
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterThreeWord
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareRootWordValues
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleDerivedFiveRootWords
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRelativeWeylRawWords
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterThreeWord
+
+@[expose] public section
 
 /-! Actual original fixed-group word values for the middle-square
 commutator. Every map is the faithful original F4-to-E6 map, for all m,
 including zero; no positive-parameter recognition theorem is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

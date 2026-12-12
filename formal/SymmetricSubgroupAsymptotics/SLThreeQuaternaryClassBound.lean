@@ -9,6 +9,7 @@ may split into three classes; all other actual fibres cost one. The
 exceptional keys are the injective image of field units, not a table.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -97,7 +98,7 @@ theorem class_card_le_twentyEight [CharP K 2] (hK : Nat.card K=4) :
       Nat.card_units,hK]
   have hkey : Fintype.card (Key K)=22 := by
     have hh := key_card K
-    simpa only [hK,Nat.card_eq_fintype_card] using hh
+    simpa only [hK,Nat.card_eq_fintype_card] using! hh
   have hcompl : badᶜ.card=19 := by
     have hh := Finset.card_add_card_compl bad
     rw [hbad,hkey] at hh
@@ -105,13 +106,13 @@ theorem class_card_le_twentyEight [CharP K 2] (hK : Nat.card K=4) :
   let F : Key K → ℕ := fun k =>
     Nat.card {c : ConjClasses (Matrix.SpecialLinearGroup (Fin 3) K) // classKey K c=k}
   have hthree (k : Key K) : F k ≤ 3 := by
-    simpa only [F,hK] using key_fibre_card_le_gcd K k
+    simpa only [F,hK] using! key_fibre_card_le_gcd K k
   have hone (k : Key K) (hk : k∉bad) : F k ≤ 1 := by
     rcases k with ⟨s,t⟩ | a
     · apply noncubic_key_fibre_card_le_one K hK s t
       by_cases he : s=t^2
       · by_cases ht : t=0
-        · exact Or.inl ⟨by simpa only [ht,zero_pow (by decide : (2:ℕ)≠0)] using he,ht⟩
+        · exact Or.inl ⟨by simpa only [ht,zero_pow (by decide : (2:ℕ)≠0)] using! he,ht⟩
         · exfalso
           apply hk
           refine Finset.mem_image.mpr ⟨Units.mk0 t ht,Finset.mem_univ _,?_⟩

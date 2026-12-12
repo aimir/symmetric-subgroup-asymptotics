@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGA2MixedCommutator
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterizedCollecting
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckAdjacentCartanSign
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSelfRootConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGA2MixedCommutator
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckParameterizedCollecting
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckAdjacentCartanSign
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSelfRootConjugation
+
+@[expose] public section
 
 /-! Actual mixed-sign A2 collecting over the SAME integral Geck root
 words. The third positive root is the literal Weyl conjugate, and the
 output coefficient is one in every characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped commutatorElement
@@ -33,7 +38,7 @@ theorem mixed_adjacent_word (K : Type) [CommRing K] (i j : Fin r)
     (fun t=>canonicalRoot (realizationData A hs hp b s) K true i t)
     (canonicalWeyl (realizationData A hs hp b s) K i)
   · intro t u
-    simpa only [mul_comm u t] using adjacent_word A hs hp b s K i j hij t u
+    simpa only [mul_comm u t] using! adjacent_word A hs hp b s K i j hij t u
   · exact self_root_word A hs hp b s K i
   · exact adjacent_cartan_square_sign A hs hp b s i j hji K false
 

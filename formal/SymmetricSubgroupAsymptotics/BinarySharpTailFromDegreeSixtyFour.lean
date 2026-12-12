@@ -7,6 +7,8 @@ The actual original normal top image is retained at every induction step.
 Neither the published excess proposition nor its conclusion is an input. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -30,7 +32,7 @@ theorem twoGroup_transitive_normalGen_le_quarter_of_degree_sixtyfour
     intro X _ U _ hU hn hlarge N hN
     letI := hN
     by_cases hbase : Nat.card X = 64
-    · simpa only [hbase] using h64 X U hU hbase N hN
+    · simpa only [hbase] using! h64 X U hU hbase N hN
     · have hbig : 64 < Nat.card X := by omega
       letI : Nontrivial X := Finite.one_lt_card_iff_nontrivial.mp (by omega)
       let x : X := Classical.choice inferInstance
@@ -41,7 +43,7 @@ theorem twoGroup_transitive_normalGen_le_quarter_of_degree_sixtyfour
         (MulAction.stabilizer U D.base) ⊤ le_top
       have hcard : Nat.card D.Points = 2 ^ s.length := by
         simpa only [Subgroup.relIndex_top_right,
-          MulAction.index_stabilizer_of_transitive U D.base] using s.relIndex
+          MulAction.index_stabilizer_of_transitive U D.base] using! s.relIndex
       have hk : 6 ≤ s.length := by
         by_contra he
         have hp := Nat.pow_le_pow_right (by decide : 0 < 2)

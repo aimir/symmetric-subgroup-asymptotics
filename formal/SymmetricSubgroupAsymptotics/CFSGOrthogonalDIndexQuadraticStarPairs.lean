@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticNeighborPlane
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPairProductQuadratic
-import SymmetricSubgroupAsymptotics.CFSGTwoPlaneIntersectionPartition
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticNeighborPlane
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPairProductQuadratic
+public import SymmetricSubgroupAsymptotics.CFSGTwoPlaneIntersectionPartition
+
+@[expose] public section
 
 /-! Quadratic, characteristic-free local star relations. Nonzero
 polar pairing of two companions forces an intersecting nonsingular
 plane pair; conversely zero pairing makes their common-axis sum
 quadratically singular. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticStarPairs
 open CFSGOrthogonalDIndexQuadraticNeighborPlane CFSGOrthogonalDIndexPairProductQuadratic
@@ -25,7 +30,7 @@ theorem intersecting_nonsingular_of_pairing (Q : QuadraticForm K V)
     intro hd
     have hz : u ∈ (⊥ : Submodule K V) :=
       (disjoint_iff.mp hd) ▸ (show u ∈ P ⊓ R from ⟨huP, huR⟩)
-    exact hu (by simpa only [Submodule.mem_bot] using hz)
+    exact hu (by simpa only [Submodule.mem_bot] using! hz)
   refine ⟨CFSGTwoPlaneIntersectionPartition.inf_finrank_eq_one_of_not_disjoint
     P R hP hR hne hnd, ?_⟩
   intro hs

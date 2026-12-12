@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearEquivalence
-import Mathlib.LinearAlgebra.Pi
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearEquivalence
+public import Mathlib.LinearAlgebra.Pi
+
+@[expose] public section
 
 /-! Coordinatewise field automorphisms give literal projective
 collineations fixing the standard frame. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped LinearAlgebra.Projectivization
 namespace SymmetricSubgroupAsymptotics.CFSGProjectiveFieldAction
@@ -49,7 +54,7 @@ theorem pointEquiv_mk (s : F ≃+* F) (v : n → F) (hv : v ≠ 0) :
         apply hv
         funext i
         apply s.injective
-        simpa only [Function.comp_apply, Pi.zero_apply, map_zero] using congrFun hz i) := rfl
+        simpa only [Function.comp_apply, Pi.zero_apply, map_zero] using! congrFun hz i) := rfl
 
 theorem pointEquiv_submodule (s : F ≃+* F) (p : Points (F := F) (n := n)) :
     (pointEquiv s p).submodule = p.submodule.map (coordinateEquiv s).toLinearMap := by

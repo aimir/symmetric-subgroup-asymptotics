@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDPairedWeylMonomial
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDPairedWeylMonomial
+
+@[expose] public section
 
 /-! Exact coordinate and coefficient action of the actual relative
 terminal Weyl word. Its permutation flips the last two paired positions;
 all four moved coordinates have coefficient minus one. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDPairedWeylCoordinates

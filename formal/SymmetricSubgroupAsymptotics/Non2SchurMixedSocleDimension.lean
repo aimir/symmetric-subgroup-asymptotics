@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2SchurActionKernel
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import SymmetricSubgroupAsymptotics.Non2SchurActionKernel
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+@[expose] public section
 
 /-!
 # The literal dimension of the mixed Schur socle

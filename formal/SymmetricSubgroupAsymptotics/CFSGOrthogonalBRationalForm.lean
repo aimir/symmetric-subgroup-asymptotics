@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreRepresentation
-import Mathlib.Algebra.Lie.SkewAdjoint
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreRepresentation
+public import Mathlib.Algebra.Lie.SkewAdjoint
+
+@[expose] public section
 
 /-! The SAME original rational B representation preserves an explicit
 orthogonal form. This proves the missing fourth root-conjugation
@@ -7,6 +11,7 @@ coefficient vanishes on its actual image, rather than on all matrices. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreMatrices
 open CFSG.Models.Chevalley
 

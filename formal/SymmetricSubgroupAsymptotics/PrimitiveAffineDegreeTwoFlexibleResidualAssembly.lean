@@ -6,6 +6,7 @@ paired-eight, natural-top and exceptional count-twelve resolutions are
 retained. The outstanding finite data remains explicit. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

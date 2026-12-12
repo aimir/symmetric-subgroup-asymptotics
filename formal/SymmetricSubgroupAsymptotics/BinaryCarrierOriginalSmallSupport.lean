@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierOriginalCyclicFourRankGap
-import SymmetricSubgroupAsymptotics.BinaryMarkedInvariantsCongr
-import SymmetricSubgroupAsymptotics.BinaryTerminalFullTailCount
-import SymmetricSubgroupAsymptotics.BinaryPGroupSubgroupCount
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierOriginalCyclicFourRankGap
+public import SymmetricSubgroupAsymptotics.BinaryMarkedInvariantsCongr
+public import SymmetricSubgroupAsymptotics.BinaryTerminalFullTailCount
+public import SymmetricSubgroupAsymptotics.BinaryPGroupSubgroupCount
+
+@[expose] public section
 
 /-! Small-support attachment for the thirteen literal noncritical colors.
 The character and H² marks are measured on each original full tail. Only
@@ -9,6 +13,7 @@ the number of such tails is bounded by inverse images in the master
 product. Repeated original colors, their points, and arbitrary predicates
 on the complete original subgroup remain distinct throughout. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

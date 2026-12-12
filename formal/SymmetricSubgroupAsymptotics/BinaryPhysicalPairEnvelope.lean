@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.BinaryPhysicalPairMoments
-import SymmetricSubgroupAsymptotics.BinaryPairPrefixChart
-import SymmetricSubgroupAsymptotics.PermutationTwoGroupRank
-import SymmetricSubgroupAsymptotics.FusionFiniteMenu
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPhysicalPairMoments
+public import SymmetricSubgroupAsymptotics.BinaryPairPrefixChart
+public import SymmetricSubgroupAsymptotics.PermutationTwoGroupRank
+public import SymmetricSubgroupAsymptotics.FusionFiniteMenu
+
+@[expose] public section
 
 /-! The physical pair envelope on each complete original exterior subgroup.
 The permutation two-group rank theorem supplies the actual Sylow-kernel
@@ -10,6 +14,7 @@ all survival predicates are retained. The canonical weight is the same
 weight whose shared-source moments are proved in BinaryPhysicalPairMoments.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPhysicalPairCertificate
 

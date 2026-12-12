@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGInvolutionOrder
-import SymmetricSubgroupAsymptotics.ConnectedInvolutionDerivedGeneration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGInvolutionOrder
+public import SymmetricSubgroupAsymptotics.ConnectedInvolutionDerivedGeneration
+
+@[expose] public section
 
 /-! A common even-order argument for quotients of derived Coxeter groups.
 If all involutions have the same abelianization image, and the graph of
@@ -7,6 +11,7 @@ involutory pair-products is connected, every odd-order quotient of the
 actual derived subgroup is trivial. This retains the literal quotient
 map, rather than transferring parity through a possibly even kernel. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -49,7 +54,7 @@ theorem even_card_of_derived_involution_quotient
         _ = g base * (g i * g i) * g j := by group
         _ = _ := by rw [hsq i, mul_one]
     have hh := congrArg q hmul
-    simpa only [map_mul, hqij, mul_one] using hh
+    simpa only [map_mul, hqij, mul_one] using! hh
   have hpath : ∀ {i j}, Relation.ReflTransGen R i j → q (p base i) = q (p base j) := by
     intro i j h
     induction h with

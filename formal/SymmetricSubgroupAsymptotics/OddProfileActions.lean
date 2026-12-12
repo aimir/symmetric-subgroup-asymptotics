@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.OddMarker
-import SymmetricSubgroupAsymptotics.CriticalProfileAssembly
+module
+
+public import SymmetricSubgroupAsymptotics.OddMarker
+public import SymmetricSubgroupAsymptotics.CriticalProfileAssembly
+
+@[expose] public section
 
 /-!
 # Original actions and weights for the two odd critical markers

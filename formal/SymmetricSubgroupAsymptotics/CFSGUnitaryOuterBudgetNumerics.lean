@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryAdmissibleIndexLower
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsParameters
-import SymmetricSubgroupAsymptotics.CFSGSufficientSimpleIndexBounds
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryAdmissibleIndexLower
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsParameters
+public import SymmetricSubgroupAsymptotics.CFSGSufficientSimpleIndexBounds
+
+@[expose] public section
 
 /-! The uniform numerical installation of a proved unitary raw outer
 bound. The actual model automorphism bound is deliberately an argument
@@ -8,6 +12,7 @@ here; this lemma does not assert or install that unproved structural fact.
 The field-power index lower bound is already proved for every admissible
 unitary rank, including q=2 in higher ranks. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.PrimeCharacterKernelOrbits
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeCharacterKernelOrbits
+
+@[expose] public section
 
 /-! Exact double-annihilator detection for a retained subspace of the
 original scalar characters. The kernel is the actual common group kernel,
 not a selected generating subset or an abstract quotient replacement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -29,8 +34,10 @@ theorem primeCharacter_mem_iff_vanishes_retained_kernel
       χ (Additive.ofMul g)=0 := by
   constructor
   · intro hχ g hg
-    exact (mem_retainedCharacterEvaluation_ker_iff p (G := G) (V := W)
-      (primeCharacterSubspaceEmbedding p (G := G) W) g).mp hg ⟨χ,hχ⟩
+    change retainedCharacterEvaluation p (G := G) (V := W)
+      (primeCharacterSubspaceEmbedding p (G := G) W) g = 1 at hg
+    exact congrArg (fun y : Multiplicative (Module.Dual (ZMod p) W) =>
+      y.toAdd (⟨χ, hχ⟩ : W)) hg
   · intro hχ
     apply (Subspace.forall_mem_dualAnnihilator_apply_eq_zero_iff W χ).mp
     intro ℓ hℓ

@@ -3,6 +3,7 @@ import Mathlib.Tactic.FinCases
 
 /-! Fixed Co2 positive products; every whole matrix entry checked. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix BigOperators
@@ -421,12 +422,12 @@ private abbrev A := CFSGCoTwoNativeTwentyTwoBaseCaches.matrixA
 private abbrev B := CFSGCoTwoNativeTwentyTwoBaseCaches.matrixB
 
 theorem wholeA_square : A^2=1 := by
-  simpa only [pow_two] using
+  simpa only [pow_two] using!
     (show A*A=1 from cache_A2.trans CFSGCoTwoNativeTwentyTwoBaseCaches.identity_binding)
 
 theorem wholeB_fifth : B^5=1 := by
   have h2 : B^2=matrix_B2 := by
-    simpa only [pow_two] using (show B*B=matrix_B2 from rfl)
+    simpa only [pow_two] using! (show B*B=matrix_B2 from rfl)
   have h4 : B^4=matrix_B4 := by
     calc
       B^4=B^2*B^2 := pow_add B 2 2
@@ -434,7 +435,7 @@ theorem wholeB_fifth : B^5=1 := by
       _=matrix_B4 := rfl
   have h5 : B^5=matrix_B5 := by
     calc
-      B^5=B^4*B := by simpa only [pow_one] using (pow_add B 4 1)
+      B^5=B^4*B := by simpa only [pow_one] using! (pow_add B 4 1)
       _=matrix_B4*B := congrArg (fun x => x*B) h4
       _=matrix_B5 := rfl
   exact h5.trans (cache_B5.trans CFSGCoTwoNativeTwentyTwoBaseCaches.identity_binding)

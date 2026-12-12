@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordDegree
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRootSignSteps
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateReflectionSigns
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordDegree
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRootSignSteps
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateReflectionSigns
+
+@[expose] public section
 
 /-! Simultaneous positive/negative membership for EVERY actual finite
 Weyl-word conjugate of an original simple root unit. The sign is the

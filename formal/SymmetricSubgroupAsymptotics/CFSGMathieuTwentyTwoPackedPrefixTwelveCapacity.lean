@@ -7,6 +7,7 @@ Exactly21 fixed-second960 Boolean certificates are kernel checked separately.
 All actual-original semantic/cardinality proofs use the shared template.
 No assertion is made for another first prefix or uniform/global capacity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyTwoPackedPrefixTwelveCapacity

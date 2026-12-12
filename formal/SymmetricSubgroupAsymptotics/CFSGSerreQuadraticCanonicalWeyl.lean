@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRoots
-import SymmetricSubgroupAsymptotics.CFSGQuadraticWeylStrings
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRoots
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticWeylStrings
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.Tactic.Module
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! The canonical integral Weyl word and its rational operator. A rational
 fourth-power identity transfers through the integer polynomial to every

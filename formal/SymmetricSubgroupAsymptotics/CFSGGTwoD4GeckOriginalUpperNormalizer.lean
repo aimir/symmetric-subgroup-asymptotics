@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalProjection
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedParabolics
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedSylow
-import SymmetricSubgroupAsymptotics.CoprimeTernaryCentralizerLift
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalProjection
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedParabolics
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedSylow
+public import SymmetricSubgroupAsymptotics.CoprimeTernaryCentralizerLift
+
+@[expose] public section
 
 /-! The literal identity-twist upper normalizer maps onto the actual
 original G2 positive Sylow normalizer. The proved original central

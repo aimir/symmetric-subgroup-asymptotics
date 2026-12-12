@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalRootFamilyProfile
-import SymmetricSubgroupAsymptotics.CFSGIntegralRootActionEntries
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalRootFamilyProfile
+public import SymmetricSubgroupAsymptotics.CFSGIntegralRootActionEntries
+
+@[expose] public section
 
 /-! One selected integral coefficient block for the whole-family source
 certificate. It contains raises on height-three/four roots and lowerings

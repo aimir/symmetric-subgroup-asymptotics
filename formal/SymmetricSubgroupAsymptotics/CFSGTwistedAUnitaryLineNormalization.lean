@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOuterWeyl
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalColumnClearing
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOuterWeyl
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalColumnClearing
+
+@[expose] public section
 
 /-! Actual upper/opposite words send the first column of EVERY defining-
 fixed matrix to a nonzero multiple of the first basis vector. The word

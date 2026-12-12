@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.OrdinaryRemainderNaturality
-import SymmetricSubgroupAsymptotics.BinaryFiniteEntryFusion
-import SymmetricSubgroupAsymptotics.FusionPhysicalUnion
-import SymmetricSubgroupAsymptotics.FusionPhysicalFilters
+module
+
+public import SymmetricSubgroupAsymptotics.OrdinaryRemainderNaturality
+public import SymmetricSubgroupAsymptotics.BinaryFiniteEntryFusion
+public import SymmetricSubgroupAsymptotics.FusionPhysicalUnion
+public import SymmetricSubgroupAsymptotics.FusionPhysicalFilters
+
+@[expose] public section
 
 /-! First ownership is a predicate of the complete physical subgroup. Its
 pullback supplies original-normalizer naturality to the checked binary
 finite-menu bound. Literal ownership-to-local-family coverage and all
 remaining branch envelopes and moments are explicit inputs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

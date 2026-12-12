@@ -9,6 +9,7 @@ group. The charts contain physical pair frames or literal point-conjugate
 model inclusions, never a normal-generator/capacity premise. Recognition
 of an arbitrary two-triple frame into these charts is a separate leaf. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise Classical
 namespace SymmetricSubgroupAsymptotics.TransitiveSixNormalGeneratorCharts

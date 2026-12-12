@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationInitialRootMatrices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationInitialRootMatrices
+
+@[expose] public section
 
 /-! Parameter-sensitive D root arrays and their sparse commutators.
 These are matrix identities over every field; no root-sign cancellation

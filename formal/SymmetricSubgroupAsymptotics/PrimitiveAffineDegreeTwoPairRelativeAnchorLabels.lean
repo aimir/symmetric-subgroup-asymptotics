@@ -19,6 +19,7 @@ the latter by a quotient census.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -73,7 +74,7 @@ private theorem product_card_le_two_rpow {n : ℕ}
   push_cast
   calc
     ∏ i, (c i : ℝ) ≤ ∏ _i : Fin n, (2 : ℝ) ^ (s * b) :=
-      Finset.prod_le_prod (fun i _ => Nat.cast_nonneg _) (fun i _ => hc i)
+      Finset.prod_le_prod₀ (fun i _ => Nat.cast_nonneg _) (fun i _ => hc i)
     _ = ((2 : ℝ) ^ (s * b)) ^ n := by simp
     _ = (2 : ℝ) ^ (((n : ℝ) * s) * b) := by
       rw [← Real.rpow_mul_natCast (by norm_num)]

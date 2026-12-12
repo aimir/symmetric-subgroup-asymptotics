@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.PGroupOriginalSocleRelativeHeads
 Its finite certificate import must be emitted and checked by the primary.
 The original signed image is proved onto using literal g2 and g3. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Row246SignedTopProfile
 open Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer

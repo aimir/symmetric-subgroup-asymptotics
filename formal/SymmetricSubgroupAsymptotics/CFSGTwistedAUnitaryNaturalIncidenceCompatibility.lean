@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalPointCompatibility
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryNaturalPointCompatibility
+
+@[expose] public section
 
 /-! The exact original inner point action transports incidence by
 the SAME invertible natural matrix. This supplies both directions of
 the normalization step for arbitrary maximal singular planes. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

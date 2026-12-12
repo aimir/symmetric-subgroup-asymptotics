@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.SignedPermutationWordPointEncoding
 under an automorphism fixing a=x*y. Recovered y is u^-1*a. No converse,
 automorphism extension or accepted-capacity premise is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyFourFixedProductRelations
@@ -35,13 +38,13 @@ theorem relationValue_map {G H : Type*} [Group G] [Group H]
 
 theorem original_pair_relations (r : Fin 7) : relationValue r (x*y) x=1 := by
   fin_cases r
-  · simpa only [relationValue] using relator_zero
-  · simpa only [relationValue,inv_mul_cancel_left] using relator_one
-  · simpa only [relationValue,inv_mul_cancel_left] using relator_two
-  · simpa only [relationValue,inv_mul_cancel_left] using relator_three
-  · simpa only [relationValue,inv_mul_cancel_left] using relator_four
-  · simpa only [relationValue,inv_mul_cancel_left] using relator_five
-  · simpa only [relationValue,inv_mul_cancel_left] using relator_six
+  · simpa only [relationValue] using! relator_zero
+  · simpa only [relationValue,inv_mul_cancel_left] using! relator_one
+  · simpa only [relationValue,inv_mul_cancel_left] using! relator_two
+  · simpa only [relationValue,inv_mul_cancel_left] using! relator_three
+  · simpa only [relationValue,inv_mul_cancel_left] using! relator_four
+  · simpa only [relationValue,inv_mul_cancel_left] using! relator_five
+  · simpa only [relationValue,inv_mul_cancel_left] using! relator_six
 
 theorem pinned_pair_relations [IsSimpleGroup CFSG.Models.Presentations.M24.Model]
     (r : Fin 7) : relationValue r product pinnedX=1 := by

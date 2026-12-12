@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryDerivedCover
-import SymmetricSubgroupAsymptotics.CFSGUpperProjectiveFirstPoint
-import SymmetricSubgroupAsymptotics.CFSGQuotientActionIndexUpper
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryDerivedCover
+public import SymmetricSubgroupAsymptotics.CFSGUpperProjectiveFirstPoint
+public import SymmetricSubgroupAsymptotics.CFSGQuotientActionIndexUpper
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
+
+@[expose] public section
 
 /-! A proper subgroup of the ORIGINAL unitary central quotient, with
 index at most the number of natural projective points. The actual
 surjective matrix cover and its central kernel are retained. Full point
 transitivity and named-unitary recognition are unnecessary. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization Matrix
@@ -44,7 +49,7 @@ theorem reversal_moves_first_point (q : CFSG.PrimePower) (r : ℕ) (hr : 1 ≤ r
     omega
   have hz : (-1 : q.Extension 2) ^ r = 0 := by
     simpa [Matrix.col, signedReversalUnit_apply, Fin.rev, signWeight,
-      Pi.single_apply, hn] using he.symm
+      Pi.single_apply, hn] using! he.symm
   exact (pow_ne_zero r (neg_ne_zero.mpr one_ne_zero)) hz
 
 theorem twistedA_shifted_exists_proper_subgroup_point_index (q : CFSG.PrimePower) (s : ℕ) :

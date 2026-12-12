@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.AbelianSemidirectDualClassIdentity
 product by its actual dual stabilizers. Splitting off zero requires no
 transitivity on nonzero functionals and no enlargement of the complement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators

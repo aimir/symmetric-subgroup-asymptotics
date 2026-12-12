@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveDerived
-import Mathlib.GroupTheory.SemidirectProduct
-import Mathlib.GroupTheory.Nilpotent
-import Mathlib.GroupTheory.Index
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveDerived
+public import Mathlib.GroupTheory.SemidirectProduct
+public import Mathlib.GroupTheory.Nilpotent
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! The actual positive group and fixed torus form a faithful semidirect
 product inside the original Ree fixed group. Its order is q^3(q-1), and
 it is soluble. No normalizer equality or Bruhat theorem is presumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalBorel
@@ -63,7 +68,7 @@ theorem borelHom_injective (m : ℕ) : Function.Injective (borelHom m) := by
   have hlone : x.left.val=1 := hm
   have hrone : x.right=1 := by
     apply fixedTorusHom_injective m
-    simpa only [hlone,one_mul,map_one] using he
+    simpa only [hlone,one_mul,map_one] using! he
   apply Subgroup.mem_bot.mpr
   apply SemidirectProduct.ext
   · exact Subtype.ext hlone
@@ -77,7 +82,7 @@ theorem borelGroup_card (m : ℕ) :
     Nat.card_congr (Equiv.ofInjective (borelHom m) (borelHom_injective m))
   rw [←hc,SemidirectProduct.card,fixedPositiveGroup_card,Nat.card_units,field_card]
 
-theorem borelSource_soluble (m : ℕ) : IsSolvable (BorelSource m) := by
+theorem borelSource_soluble (m : ℕ) : Group.IsSolvable (BorelSource m) := by
   letI : Finite (fixedPositiveGroup m) :=
     Finite.of_equiv (Fin 3 → Field m) (fixedPositiveEquiv m)
   letI : Fact (Nat.Prime 3) := ⟨by decide⟩
@@ -92,8 +97,8 @@ theorem borelSource_soluble (m : ℕ) : IsSolvable (BorelSource m) := by
   · rfl
   · exact hx.symm
 
-theorem borelGroup_soluble (m : ℕ) : IsSolvable (borelGroup m) := by
-  letI : IsSolvable (BorelSource m) := borelSource_soluble m
+theorem borelGroup_soluble (m : ℕ) : Group.IsSolvable (borelGroup m) := by
+  letI : Group.IsSolvable (BorelSource m) := borelSource_soluble m
   apply solvable_of_surjective (f := (borelHom m).rangeRestrict)
   rintro ⟨g,⟨x,rfl⟩⟩
   exact ⟨x,rfl⟩

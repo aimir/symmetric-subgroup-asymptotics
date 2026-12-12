@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianLocalFieldCoherence
-import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalGallery
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianLocalFieldCoherence
+public import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalGallery
+
+@[expose] public section
 
 /-! A single field component works on all maximal isotropic spaces of
 dimension at least three. The common-plane comparisons are propagated
 through the proved gallery, not an assumed geometric connectedness. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
@@ -14,7 +19,7 @@ variable (sigma : K ≃+* K) (H : Matrix I I K)
 theorem exists_plane_le_of_two_le_finrank (S : Submodule K (I → K))
     (hS : 2 ≤ Module.finrank K S) :
     ∃ W : Submodule K (I → K), W ≤ S ∧ Module.finrank K W = 2 := by
-  have hd : Module.finrank K (Fin 2 → K) ≤ Module.finrank K S := by simpa using hS
+  have hd : Module.finrank K (Fin 2 → K) ≤ Module.finrank K S := by simpa using! hS
   obtain ⟨e, he⟩ := finrank_le_iff_exists_linearMap.mp hd
   let F : (Fin 2 → K) →ₗ[K] (I → K) := S.subtype.comp e
   refine ⟨F.range, ?_, ?_⟩
@@ -22,7 +27,7 @@ theorem exists_plane_le_of_two_le_finrank (S : Submodule K (I → K))
     exact (e x).property
   · have hF : Function.Injective F := S.subtype_injective.comp he
     have hdF := LinearMap.finrank_range_of_inj hF
-    simpa using hdF
+    simpa using! hdF
 
 theorem semilinearPiece_fields_eq_of_two_le_intersection
     (f : Equiv.Perm (SingularPoint sigma H))

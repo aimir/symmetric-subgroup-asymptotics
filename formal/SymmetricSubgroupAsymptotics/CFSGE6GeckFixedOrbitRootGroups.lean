@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckOrbitRootIntersection
-import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedPairChart
-import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedSimpleParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckOrbitRootIntersection
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedPairChart
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedSimpleParameters
+
+@[expose] public section
 
 /-! Fixed points of the orbit-zero positive root groups are precisely
 the already constructed singleton/paired fixed parameter charts. This

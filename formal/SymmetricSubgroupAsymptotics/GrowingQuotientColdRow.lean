@@ -1,4 +1,9 @@
-import SymmetricSubgroupAsymptotics.GrowingQuotientColdAggregate
+module
+
+public import Mathlib.Algebra.Order.Field.GeomSum
+public import SymmetricSubgroupAsymptotics.GrowingQuotientColdAggregate
+
+@[expose] public section
 
 /-!
 # The growing comparator cold forward row
@@ -10,6 +15,7 @@ in the exponent.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

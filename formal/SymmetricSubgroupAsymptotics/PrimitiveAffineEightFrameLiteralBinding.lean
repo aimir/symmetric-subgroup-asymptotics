@@ -22,6 +22,7 @@ For a selected row, the handwritten transport has two parts:
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 noncomputable section
 open scoped Classical Pointwise

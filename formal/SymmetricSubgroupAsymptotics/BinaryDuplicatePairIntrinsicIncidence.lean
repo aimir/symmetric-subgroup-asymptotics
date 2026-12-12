@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryFourPairIntrinsicIncidence
-import SymmetricSubgroupAsymptotics.BinaryDuplicatePairProfileUnion
-import SymmetricSubgroupAsymptotics.BinaryCarrierMixtureRelabel
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryFourPairIntrinsicIncidence
+public import SymmetricSubgroupAsymptotics.BinaryDuplicatePairProfileUnion
+public import SymmetricSubgroupAsymptotics.BinaryCarrierMixtureRelabel
+
+@[expose] public section
 
 /-!
 # Intrinsic duplicate-pair incidence
@@ -11,6 +15,7 @@ same occupied noncritical residual orbit.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 attribute [local instance] Fintype.ofFinite
@@ -192,9 +197,8 @@ def sourceOfMarked (N : ℕ) (z : MarkedFamily N) : SourceFamily N := by
     (sourceOfMarked N z).val = z.1.val := rfl
 
 def sourceDuplicate (N : ℕ) (z : MarkedFamily N) :
-    PermutationPairOrbitMarks.DuplicateMark (sourceOfMarked N z).val := by
-  rw [sourceOfMarked_val]
-  exact z.2
+    PermutationPairOrbitMarks.DuplicateMark (sourceOfMarked N z).val :=
+  z.2
 
 def sourceMarkedEmbedding (N : ℕ) :
     MarkedFamily N ↪
@@ -359,8 +363,10 @@ theorem selected_normalized_incidence (N : ℕ) (hN : 1 ≤ N) :
           (Nat.card (PermutationPairOrbitMarks.DuplicateMark H.val) : ℚ) := by
     apply (Fintype.sum_equiv es _ _ ?_).symm
     intro H
-    simpa only [es,assembledOrbitProfilesRelabelEquiv_val,
-      PermutationPairOrbitMarks.duplicateMark_card_relabel]
+    change (Nat.card (PermutationPairOrbitMarks.DuplicateMark H.val) : ℚ) =
+      (Nat.card (PermutationPairOrbitMarks.DuplicateMark
+        (relabelSubgroup (finCongr heq) H.val)) : ℚ)
+    rw [PermutationPairOrbitMarks.duplicateMark_card_relabel]
   have ht :
       (∑ H : TargetFamily N,
           (Nat.card (PermutationPairOrbitMarks.PairOrbit H.val) : ℚ)) =

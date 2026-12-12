@@ -69,7 +69,7 @@ omit [Finite Q] in
     have h := congrArg (fun x : normalKernelCentralOmega pi ↦ (x : Q))
       (e.apply_symm_apply y)
     simpa only [binaryKernelOmegaConjugate,
-      binaryKernelOmegaConjugateOmega, e, z', y] using h
+      binaryKernelOmegaConjugateOmega, e, z', y] using! h
 
 omit [Finite Q] in
 @[simp] theorem binaryKernelOmegaConjugateOmega_one
@@ -173,9 +173,9 @@ theorem orbit_span_eq_top_of_representationGeneratedBy
               simp only [map_mul, Module.End.mul_apply]
             rw [heq]
             exact Submodule.subset_span ⟨(i, g * h), rfl⟩
-        | zero => simpa only [map_zero] using W.zero_mem
-        | add x y _ _ hx hy => simpa only [map_add] using W.add_mem hx hy
-        | smul a x _ hx => simpa only [map_smul] using W.smul_mem a hx }
+        | zero => simpa only [map_zero] using! W.zero_mem
+        | add x y _ _ hx hy => simpa only [map_add] using! W.add_mem hx hy
+        | smul a x _ hx => simpa only [map_smul] using! W.smul_mem a hx }
   have hgenerator (i : Fin r) : code i ∈ S.asSubmodule := by
     change representative i ∈ W
     apply Submodule.subset_span
@@ -198,7 +198,7 @@ theorem orbit_span_eq_top_of_representationGeneratedBy
   have hx' : rho.asModuleEquiv (rho.asModuleEquiv.symm x) ∈
       S.toSubmodule := by
     exact hx
-  simpa only [LinearEquiv.apply_symm_apply] using hx'
+  simpa only [LinearEquiv.apply_symm_apply] using! hx'
 
 /-- The module-theoretic socle of a representation: the sum of all simple
 submodules of its group-algebra module. -/
@@ -256,7 +256,7 @@ theorem invariants_le_finiteRepresentationSocle
       · intro hbot
         have hvmem : v ∈ L := Submodule.mem_span_singleton_self v
         rw [hbot] at hvmem
-        exact hv0 (by simpa using hvmem)
+        exact hv0 (by simpa using! hvmem)
       · intro W hWbot hWL
         have hWsub : W.toSubmodule ≠ ⊥ := by
           intro h
@@ -443,7 +443,7 @@ noncomputable def representationDualCoannihilator
     have h := hx (rho.dual g⁻¹ f)
       (T.apply_mem_toSubmodule g⁻¹ hf)
     simpa only [Representation.dual_apply,
-      Module.Dual.transpose_apply, inv_inv] using h
+      Module.Dual.transpose_apply, inv_inv] using! h
 
 /-- Finite-dimensional duality reverses the invariant-subspace lattice. -/
 noncomputable def subrepresentationDualOrderIso
@@ -585,7 +585,7 @@ theorem finiteRepresentationSocle_essential
     intro hbot
     have hx : x ∈ W.toSubmodule := binaryOrbitSpan_point rho x
     rw [hbot] at hx
-    exact hx0 (by simpa only [Submodule.mem_bot] using hx)
+    exact hx0 (by simpa only [Submodule.mem_bot] using! hx)
   obtain ⟨S, hS, hSW⟩ :=
     (eq_bot_or_exists_atom_le W).resolve_left hW
   obtain ⟨y, hyS, hyBot⟩ := SetLike.exists_of_lt hS.bot_lt
@@ -755,12 +755,12 @@ def toLinearOrbits : BinaryKernelOmegaLinearOrbits pi r where
         f (Additive.ofMul z) = 0 := by
       intro f
       have hf := LinearMap.congr_fun hevaluation f
-      simpa only [evaluation, LinearMap.zero_apply] using hf
+      simpa only [evaluation, LinearMap.zero_apply] using! hf
     have hz0 : Additive.ofMul z = 0 :=
       (Module.forall_dual_apply_eq_zero_iff
         (ZMod 2) (Additive.ofMul z)).mp hall
     apply Additive.ofMul.injective
-    simpa only [ofMul_one] using hz0
+    simpa only [ofMul_one] using! hz0
 
 end BinaryKernelOmegaDualOrbitSpan
 
@@ -812,7 +812,7 @@ noncomputable def ofEssentialDualGenerated
           | mem x hx =>
               obtain ⟨q, rfl⟩ := hx
               simpa only [rho,
-                binaryKernelOmegaConjugationRepresentation_apply] using
+                binaryKernelOmegaConjugationRepresentation_apply] using!
                   hz i q
           | zero => simp only [map_zero]
           | add x y _ _ hx hy => simp only [map_add, hx, hy, add_zero]
@@ -834,11 +834,11 @@ noncomputable def ofEssentialDualGenerated
               rho (Additive.ofMul z)).apply_mem_toSubmodule q⁻¹ hyOrbit
           have hv := hvanish i yq hyqOrbit
           change representative i yq = 0
-          simpa only [functional, Subspace.dualLift_of_subtype] using hv
+          simpa only [functional, Subspace.dualLift_of_subtype] using! hv
         have hall : ∀ f : Module.Dual (ZMod 2) S.toSubmodule, f y = 0 := by
           intro f
           have hf := LinearMap.congr_fun hevaluation f
-          simpa only [evaluation, LinearMap.zero_apply] using hf
+          simpa only [evaluation, LinearMap.zero_apply] using! hf
         have hyzero : y = 0 :=
           (Module.forall_dual_apply_eq_zero_iff (ZMod 2) y).mp hall
         exact hy0 hyzero }
@@ -910,10 +910,10 @@ noncomputable def toOrbitCharacters :
         (binaryKernelOmegaConjugateOmega pi q z) = 1 := by
       apply (binaryScalarSign_eq_one (k := ℂ) _).mp
       simpa only [binaryOmegaLinearScalarCharacter, MonoidHom.comp_apply,
-        MulEquiv.coe_toMonoidHom, MulEquiv.symm_apply_apply] using h
+        MulEquiv.coe_toMonoidHom, MulEquiv.symm_apply_apply] using! h
     have hadd := congrArg Multiplicative.toAdd hsign
     simpa only [binaryOmegaLinearFunctional_apply,
-      toAdd_one] using hadd
+      toAdd_one] using! hadd
 
 end BinaryKernelOmegaLinearOrbits
 
@@ -949,7 +949,7 @@ noncomputable def all
     let j : Fin r := Fin.cast h.symm i
     have hj := hz j 1
     simpa only [j, Fin.cast_cast, Fin.cast_eq_self,
-      binaryKernelOmegaConjugateOmega_one] using hj
+      binaryKernelOmegaConjugateOmega_one] using! hj
 
 /-- A trivial prefix kernel needs no relative coordinate. -/
 noncomputable def empty
@@ -963,7 +963,7 @@ noncomputable def empty
     have hz : ((binaryCentralOmegaEmbedding z : pi.ker) : Q) ∈ pi.ker :=
       (binaryCentralOmegaEmbedding z).property
     have hz1 := hker.le hz
-    simpa only [Subgroup.mem_bot, map_one, Subgroup.coe_one] using hz1
+    simpa only [Subgroup.mem_bot, map_one, Subgroup.coe_one] using! hz1
 
 /-- Turn the checked coordinate-orbit certificate into literal complex
 central characters. -/
@@ -978,7 +978,7 @@ noncomputable def toOrbitCharacters :
     let omega := binaryKernelOmegaConjugateOmega pi q z
     have h := hz i q
     simpa only [binaryOmegaScalarCharacter, MonoidHom.comp_apply,
-      MulEquiv.coe_toMonoidHom, omega, MulEquiv.symm_apply_apply] using h
+      MulEquiv.coe_toMonoidHom, omega, MulEquiv.symm_apply_apply] using! h
 
 end BinaryKernelOmegaCoordinateOrbits
 
@@ -1018,7 +1018,7 @@ noncomputable def toOrbitIrreducibles :
         obtain ⟨v, hv⟩ := exists_ne (0 : (fibre i).Space)
         have hscalar : C.character i h = 1 :=
           (smul_left_injective ℂ hv) (by
-            simpa only [ha, Module.End.one_apply, one_smul] using (hs v).symm)
+            simpa only [ha, Module.End.one_apply, one_smul] using! (hs v).symm)
         exact hscalar }
 
 end BinaryKernelOmegaOrbitCharacters

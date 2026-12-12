@@ -63,7 +63,7 @@ private theorem physical_head
   have hcommute (y : Fin 16) :
       (z : preE7NonPairAction 16 U) • (s • y) =
         s • ((z : preE7NonPairAction 16 U) • y) := by
-    simpa only [mul_smul] using congrArg
+    simpa only [mul_smul] using! congrArg
       (fun g : preE7NonPairAction 16 U => g • y) (hz s hsS).symm
   have hsi : s • d.symm 0 = d.symm 0 := by
     apply d.injective

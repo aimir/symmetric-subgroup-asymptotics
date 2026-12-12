@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
+module
+
+public import SymmetricSubgroupAsymptotics.MarkedC4GeneratorNumbers
+
+@[expose] public section
 
 /-! If a normal subgroup `E` normalizes `A` and is the normal closure of
 `A`, ordinary generators of `A` together with lifts of generators of `G/E`
@@ -6,6 +10,7 @@ generate `G`. This uses the normalizer hypothesis explicitly; it does not
 replace ordinary generation of a general normal kernel by normal generation.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.NormalizerSharedOrdinaryGenerators

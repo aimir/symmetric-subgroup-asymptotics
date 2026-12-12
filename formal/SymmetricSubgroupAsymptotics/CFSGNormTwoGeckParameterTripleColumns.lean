@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldRootSteps
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldOppositionColumns
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldRootSteps
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldOppositionColumns
+
+@[expose] public section
 
 /-! Every parameter of the actual simple-root quadratic units on the
 Cartan/root/opposite-root triple. No characteristic restriction or half

@@ -9,6 +9,7 @@ faithfulness is inferred. -/
 set_option autoImplicit false
 noncomputable section
 open scoped TensorProduct
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDOriginalRootNilpotence
 open CFSG.Models.Chevalley CFSGSerreDiagram CFSGOrthogonalDSerreMatrices
 open CFSGOrthogonalDOriginalRootCandidates

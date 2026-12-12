@@ -1,7 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGProjectiveFrameCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveFrameCoordinates
+
+@[expose] public section
 
 /-! The literal affine chart [1:v] in the original coordinate projective space. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical LinearAlgebra.Projectivization
@@ -28,11 +33,11 @@ theorem point_injective : Function.Injective (point (F:=F) (n:=n)) := by
   intro v w he
   obtain ⟨c,hc⟩ := (Projectivization.mk_eq_mk_iff F _ _ _ _).mp he
   have hc1 : (c:F)=1 := by
-    simpa only [Pi.smul_apply,Units.smul_def,smul_eq_mul,vector_zeroCoord,mul_one] using
+    simpa only [Pi.smul_apply,Units.smul_def,smul_eq_mul,vector_zeroCoord,mul_one] using!
       congrArg (fun x : Vector (F:=F) (n:=n) => x (Sum.inl ())) hc
   funext i
   have hi := congrArg (fun x : Vector (F:=F) (n:=n) => x (Sum.inr i)) hc
-  simpa only [Pi.smul_apply,Units.smul_def,smul_eq_mul,vector_coord,hc1,one_mul] using hi.symm
+  simpa only [Pi.smul_apply,Units.smul_def,smul_eq_mul,vector_coord,hc1,one_mul] using! hi.symm
 
 def infinity : Submodule F (Vector (F:=F) (n:=n)) :=
   LinearMap.ker (LinearMap.proj (Sum.inl ()))

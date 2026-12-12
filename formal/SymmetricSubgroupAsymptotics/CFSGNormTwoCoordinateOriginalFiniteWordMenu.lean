@@ -7,6 +7,7 @@ actual ORIGINAL word values. Equal labels preserve the negative lines
 as well, so positive-parameter rigidity kills the ratio conjugation.
 No raw action faithfulness or generated-torus recognition is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -46,7 +47,7 @@ private theorem eq_of_ratio_conj_one {G:Type*} [Group G] [IsSimpleGroup G]
     have hh : (y⁻¹*x)*a*(y⁻¹*x)⁻¹=a := congrArg (fun f:MulAut G=>f a) he
     have hc := congrArg (fun b=>b*(y⁻¹*x)) hh
     have hd : (y⁻¹*x)*a=a*(y⁻¹*x) := by
-      simpa only [mul_assoc,inv_mul_cancel,mul_one] using hc
+      simpa only [mul_assoc,inv_mul_cancel,mul_one] using! hc
     exact hd.symm
   rw [hcenter] at hz
   exact (inv_mul_eq_one.mp (Subgroup.mem_bot.mp hz)).symm
@@ -75,8 +76,8 @@ private theorem exists_positive_signature
         (Multiplicative.ofAdd ((if b then (-1:K) else 1)*a)) := by
   obtain ⟨epsilon,hepsilon,h⟩ := originalWord_root_parameter_sign A hd hs hp ho K i w (s₀ j)
   rcases hepsilon with rfl|rfl
-  · exact ⟨false,fun a=>by simpa only [rootParameterHom_simple_apply,Int.cast_one] using h a⟩
-  · exact ⟨true,fun a=>by simpa only [rootParameterHom_simple_apply,Int.cast_neg,Int.cast_one] using h a⟩
+  · exact ⟨false,fun a=>by simpa only [rootParameterHom_simple_apply,Int.cast_one] using! h a⟩
+  · exact ⟨true,fun a=>by simpa only [rootParameterHom_simple_apply,Int.cast_neg,Int.cast_one] using! h a⟩
 
 private def positiveSign [IsSimpleGroup (Projective (cartan b₀ s₀) K)]
     (i:Fin r) (w:List (Fin r)) (j:Fin r) : Bool :=

@@ -7,6 +7,7 @@ ambient six-involution family need not generate its ambient group, and
 that group need not be finite or simple. This is designed for the actual
 Bimonster node centralizer C, whose derived group is the Monster model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.E6BraidSystemDerivedWords
 open InvolutionBraidTrace InvolutionBraidPresentation
@@ -29,8 +30,8 @@ private theorem cube_of_braid {K : Type*} [Group K] (x y : K)
   have edge (j k : Fin 6) (hjk : adjacent j k=true) :
       Abelianization.of (S.generator j)=Abelianization.of (S.generator k) := by
     apply InvolutionEvenWordDerived.abelianization_eq_of_product_cube
-    · simpa only [pow_two] using S.square j
-    · simpa only [pow_two] using S.square k
+    · simpa only [pow_two] using! S.square j
+    · simpa only [pow_two] using! S.square k
     · exact cube_of_braid _ _ (S.square j) (S.square k) (S.braid j k hjk)
   fin_cases i
   · rfl
@@ -43,7 +44,7 @@ private theorem cube_of_braid {K : Type*} [Group K] (x y : K)
  theorem even_value_mem_commutator (w : List (Fin 6)) (hlen : Even w.length) :
     value S.generator w∈commutator G :=
   InvolutionEvenWordDerived.value_mem_commutator S.generator 0
-    (by simpa only [pow_two] using S.square 0) (abelianization_generators_equal S) w hlen
+    (by simpa only [pow_two] using! S.square 0) (abelianization_generators_equal S) w hlen
 
  def derivedWord (w : List (Fin 6)) (hlen : Even w.length) : commutator G :=
   ⟨value S.generator w,even_value_mem_commutator S w hlen⟩

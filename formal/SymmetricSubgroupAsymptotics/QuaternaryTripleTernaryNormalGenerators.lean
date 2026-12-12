@@ -10,6 +10,7 @@ nontrivial ternary types. Outside translations, commutators force the
 plane kernel of the actual map onto the cyclic group `C4 × C3`. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -117,7 +118,7 @@ theorem quotientMap_kernel_cover (N : Subgroup Model) (hN : N.Normal)
   let t : Model := (1, inl (Multiplicative.ofAdd v))
   have hc : g * t * g⁻¹ * t⁻¹ ∈ N := by
     have h := hN.conj_mem g⁻¹ (N.inv_mem hgN) t
-    simpa only [mul_assoc] using N.mul_mem hgN h
+    simpa only [mul_assoc] using! N.mul_mem hgN h
   have hcomm : g * t * g⁻¹ * t⁻¹ = e := by
     apply Prod.ext
     · change g.1 * 1 * g.1⁻¹ * 1⁻¹ = e.1
@@ -129,7 +130,7 @@ theorem quotientMap_kernel_cover (N : Subgroup Model) (hN : N.Normal)
       · apply Multiplicative.toAdd.injective
         change (QuaternaryTernaryNormalChain.action g.2.right
           (Multiplicative.ofAdd v)).toAdd + -v = e.2.left.toAdd
-        simpa only [sub_eq_add_neg] using
+        simpa only [sub_eq_add_neg] using!
           QuaternaryTernaryNormalChain.action_difference_inverse g.2.right hgr e.2.left.toAdd
       · exact he₂.symm
   exact hcomm ▸ hc

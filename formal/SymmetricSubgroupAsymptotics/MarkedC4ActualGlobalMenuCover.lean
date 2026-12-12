@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualWordMenuPartition
 /-! Global actual Hall-family cover by constructed physical order/tableau
 menus. The finite alphabet is independent of the one global marker. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualGlobalMenuCover
@@ -34,7 +35,7 @@ theorem menuMap_injective : Function.Injective (menuMap F weight E) := by
   have hq : q=q' := congrArg Sigma.fst he
   subst q'
   have hz : z=z' := hallFibreMap_injective F weight q E (by
-    simpa only [menuMap,Sigma.mk.inj_iff,heq_eq_eq,true_and] using he)
+    simpa only [menuMap,Sigma.mk.inj_iff,heq_eq_eq,true_and] using! he)
   subst z'
   rfl
 

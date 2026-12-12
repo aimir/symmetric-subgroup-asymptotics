@@ -2,6 +2,7 @@ import SymmetricSubgroupAsymptotics.TetrahedralCutSpaceCoinvariantHead
 import SymmetricSubgroupAsymptotics.AlternatingEdgeOriginalProjectorHeads
 import SymmetricSubgroupAsymptotics.LiteralPolynomialSpanWitness
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped MonoidAlgebra
 namespace SymmetricSubgroupAsymptotics.TetrahedralCutSpaceRepresentation

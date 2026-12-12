@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.GrowingMenuMassEntryCertificate
-import SymmetricSubgroupAsymptotics.Non2PreE7ConcreteInterface
+module
+
+public import SymmetricSubgroupAsymptotics.GrowingMenuMassEntryCertificate
+public import SymmetricSubgroupAsymptotics.Non2PreE7ConcreteInterface
+
+@[expose] public section
 
 /-!
 # Complete original-weight menu aggregation for the pre-E7 frontier
@@ -12,6 +16,7 @@ mass required by `PreE7NumericalCertificate`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical Pointwise
 

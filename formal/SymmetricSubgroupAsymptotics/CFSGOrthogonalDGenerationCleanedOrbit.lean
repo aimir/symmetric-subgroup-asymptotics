@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSignedRootLineTransport
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationCleanedRootCommutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSignedRootLineTransport
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationCleanedRootCommutation
+
+@[expose] public section
 
 /-! The actual cleaned D generator propagates the initial star line to
 negative coordinate zero. Only the last-coordinate sign is existential;
 it is never inferred from a group order or replaced by a parity premise.
 The two endpoint signs are retained for the subsequent recovery argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationCleanedOrbit
@@ -55,7 +60,7 @@ theorem endpoint_line (s : ℕ) (H : Subgroup (Mat K (s + 4))ˣ)
       have hn := cleaned_coxeter_line_transfer K (s + 2) H
         (initialShortRoot K s 1).val hY _ _ hc hline
       refine ⟨!side, ?_⟩
-      simpa only [hm, cycle_lastColumn, Nat.succ_eq_add_one, Nat.add_assoc] using hn
+      simpa only [hm, cycle_lastColumn, Nat.succ_eq_add_one, Nat.add_assoc] using! hn
   obtain ⟨side, hline⟩ := hlines (s + 1) (by omega)
   have hm : cyclePerm (s + 2) (Sum.inl (⟨s + 1 + 1, by omega⟩ : Fin (s + 4))) =
       Sum.inr 0 := cyclePerm_positive_penultimate (s + 2)
@@ -67,6 +72,6 @@ theorem endpoint_line (s : ℕ) (H : Subgroup (Mat K (s + 4))ˣ)
     exact initial_commutes_endpoint K s (!side) 1 t
   have hn := cleaned_coxeter_line_transfer K (s + 2) H
     (initialShortRoot K s 1).val hY _ _ hc hline
-  exact ⟨!side, by simpa only [hm, cycle_lastColumn] using hn⟩
+  exact ⟨!side, by simpa only [hm, cycle_lastColumn] using! hn⟩
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationCleanedOrbit

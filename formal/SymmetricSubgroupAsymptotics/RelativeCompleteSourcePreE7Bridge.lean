@@ -12,6 +12,7 @@ The broad survival predicate only decreases that complete sum.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -101,7 +102,7 @@ theorem parameters :
         ((paddedComparatorDegree preE7CharacterRho E.v w : ℝ) / 8 +
           paddedComparatorDelta preE7CharacterRho E.eta E.v w / 2))
       0 := by
-  simpa only [preE7Pad, pad] using
+  simpa only [preE7Pad, pad] using!
     (preE7Padded_entryParameters
       (w := w) (v0 := E.v) (eta := E.eta)
       M.eta_nonneg M.seedDegree_two_le M.margin)
@@ -118,10 +119,11 @@ theorem broad_source_le_completeQuotientWeight
       completeQuotientWeight (R := preE7NonPairAction w U) J := by
   unfold fusionCompleteSourceSum completeQuotientWeight completeQuotientCount
   rw [Nat.cast_sum]
-  exact Finset.sum_le_sum (fun N _ ↦
+  convert Finset.sum_le_sum (s := Finset.univ) (fun N _ ↦
     fusionSurvivingEpiCount_le_groupEpimorphism_card
       (preE7NonPairAction w U)
-      (preE7NoPairNoC3BroadActionPredicate w U b) N J)
+      (preE7NoPairNoC3BroadActionPredicate w U b) N J) using 1 <;>
+    congr 1 <;> ext N <;> simp
 
 /-- Install the exact complete-source transfer furnished by a local-chief
 tower as one ordinary numerical owner. -/
@@ -216,9 +218,9 @@ noncomputable def toRankTailSourceOrYonedaTopOfMargin
               0 * (2 : ℝ) ^ ((0 : ℝ) * b) := by simp }
   let package : PreE7EarlierNumericalPackage family w U :=
     .ofAffinePackage C.localPackage (by
-      simpa only [E', delta, cutoff, alpha] using M.parameters E) (by
+      simpa only [E', delta, cutoff, alpha] using! M.parameters E) (by
       intro b
-      simpa only [E', preE7Pad, pad] using M.coefficient_bound b) (by
+      simpa only [E', preE7Pad, pad] using! M.coefficient_bound b) (by
       intro b
       change (0 : ℝ) ≤ _
       positivity)

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianTransverseCorrection
-import Mathlib.Tactic.Module
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianTransverseCorrection
+public import Mathlib.Tactic.Module
+
+@[expose] public section
 
 /-! The transverse correction parametrizes the ENTIRE joint
 perpendicular when the usual head/middle decomposition is available.
 Its actual coordinate caller proves that decomposition; no dimension or
 perpendicular-lattice hypothesis replaces the range equality. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

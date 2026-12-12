@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPositiveComplement
-import SymmetricSubgroupAsymptotics.CFSGConjugationClosureNormalizer
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRootSubgroup
-import Mathlib.Algebra.Group.Subgroup.Pointwise
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckPositiveComplement
+public import SymmetricSubgroupAsymptotics.CFSGConjugationClosureNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRootSubgroup
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+
+@[expose] public section
 
 /-! Actual collecting decomposition relative to one simple root.
 The complement is normalized by that root subgroup and its Weyl word,

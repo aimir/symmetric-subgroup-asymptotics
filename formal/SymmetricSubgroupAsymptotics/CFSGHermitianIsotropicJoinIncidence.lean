@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianIsotropicSpaceCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianIsotropicSpaceCardinality
+
+@[expose] public section
 
 /-! Order transport of all isotropic spaces preserves every existing
 join. The original point permutation therefore preserves exact
 projective line incidence within each singular subspace. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
@@ -27,16 +32,16 @@ theorem isotropicOrderIso_map_sup (F : IsotropicSpace sigma H ≃o IsotropicSpac
   have hSpre : S ≤ F.symm U := by
     have hh := F.symm.monotone (show F S ≤ U from
       (show (F S).val ≤ (F S).val ⊔ (F T).val from le_sup_left))
-    simpa only [OrderIso.symm_apply_apply] using hh
+    simpa only [OrderIso.symm_apply_apply] using! hh
   have hTpre : T ≤ F.symm U := by
     have hh := F.symm.monotone (show F T ≤ U from
       (show (F T).val ≤ (F S).val ⊔ (F T).val from le_sup_right))
-    simpa only [OrderIso.symm_apply_apply] using hh
+    simpa only [OrderIso.symm_apply_apply] using! hh
   have hpre : J ≤ F.symm U := by
     change S.val ⊔ T.val ≤ (F.symm U).val
     exact sup_le hSpre hTpre
   have hpost := F.monotone hpre
-  have hFU : F J ≤ U := by simpa only [OrderIso.apply_symm_apply] using hpost
+  have hFU : F J ≤ U := by simpa only [OrderIso.apply_symm_apply] using! hpost
   exact (show (F J).val ≤ U.val from hFU).antisymm hsup
 
 variable [Finite K]

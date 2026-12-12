@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.RDTNormalFSixteenExcessTwo
 other than sixteen and thirty-two are already discharged; the excess-two
 sixteen-point clause is also supplied here by its proved theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 open MarkedC4 MarkedC4.RDTExcessStructure MarkedC4.ActualNormalFMarkedPeel
@@ -72,7 +75,7 @@ theorem publishedTheorem57Binary_of_remaining_degree_clauses
     (MulAction.stabilizer G x) ⊤ le_top
   have hcard : n = 2 ^ s.length := by
     simpa only [Subgroup.relIndex_top_right,
-      MulAction.index_stabilizer_of_transitive G x,Nat.card_fin] using s.relIndex
+      MulAction.index_stabilizer_of_transitive G x,Nat.card_fin] using! s.relIndex
   have hlo : 2 ≤ s.length := by
     by_contra hh
     have hp := Nat.pow_le_pow_right (by decide : 0 < (2 : ℕ)) (by omega : s.length ≤ 1)

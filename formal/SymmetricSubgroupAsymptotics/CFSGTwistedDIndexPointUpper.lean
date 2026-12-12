@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeProjectiveModel
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorCardinality
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPointAction
-import SymmetricSubgroupAsymptotics.CFSGQuotientOrbitIndex
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeProjectiveModel
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorCardinality
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPointAction
+public import SymmetricSubgroupAsymptotics.CFSGQuotientOrbitIndex
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+
+@[expose] public section
 
 /-! A moved natural point gives a proper subgroup of the SAME original
 twisted-D model. Its actual orbit injects into the defining-fixed vector
 carrier, yielding the coarse q^(2r) upper bound without a point census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization Matrix
@@ -93,7 +98,7 @@ theorem orbitVector_injective (s : ℕ) (q : CFSG.PrimePower) :
   apply (Projectivization.mk_eq_mk_iff' (q.Extension 2) _ _ _ _).mpr
   refine ⟨1, ?_⟩
   have he := congrArg (fun v : fixedVectors (s + 2) q => v.val) h
-  simpa only [one_smul] using he.symm
+  simpa only [one_smul] using! he.symm
 
 theorem relative_leastProperIndex_le (s : ℕ) (q : CFSG.PrimePower) (ell : ℕ)
     (hell : LeastProperIndex

@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.CFSGUnitaryCoprimeOuterCardinality
 rank-three case uses the coprime projective kernel; every other case
 uses the proved semilinear reconstruction and the actual field exponent. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGUnitaryTenHeadOuter
@@ -23,7 +24,7 @@ theorem outer_card_le (j : Fin 10) (r : ℕ) (q : CFSG.PrimePower)
   · have hr : r=3 := hrank.trans (congrArg Prod.fst hb)
     have hq : q.order=2 := horder.trans (congrArg Prod.snd hb)
     rcases hr with rfl
-    simpa only [outerCeiling,if_pos hb] using
+    simpa only [outerCeiling,if_pos hb] using!
       CFSGUnitaryCoprimeOuterCardinality.binary_rank_three_or_four_outer_card_le_two
         q hq 0 (Or.inl rfl) hn
   · have hp := parameter_admissible j

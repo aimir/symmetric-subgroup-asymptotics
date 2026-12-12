@@ -4,6 +4,7 @@ import Mathlib.GroupTheory.Perm.Centralizer
 The three fixed points contribute3!, the two four-cycles contribute4^2,
 and their interchangeable multiplicity contributes2!. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ElevenPointDoubleFourCentralizerCard

@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryRegular46FullConstantOuterCarriesData
 import SymmetricSubgroupAsymptotics.BinarySplitRegular46FullConstantStabilizerData
 import Mathlib.Data.Fintype.Pi
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxHeartbeats 2000000
 noncomputable section
@@ -70,5 +73,5 @@ theorem allowed_card_le : Nat.card {i : Fin 2 // ∀ j : Fin 12,
     (fun _ : {i : Fin 2 // ∀ j : Fin 12,
       candidateAction i (K.inclusion (Pi.single j 1))-K.inclusion (Pi.single j 1)∈plane.space} => (() : Unit))
     (fun a b _ => Subsingleton.elim a b)
-  simpa only [Nat.card_unique] using hc
+  simpa only [Nat.card_unique] using! hc
 end SymmetricSubgroupAsymptotics.BinaryRegularFullConstantPlaneCode6

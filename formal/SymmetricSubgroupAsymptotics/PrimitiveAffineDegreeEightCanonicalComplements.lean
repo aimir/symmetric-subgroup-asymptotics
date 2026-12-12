@@ -7,6 +7,7 @@ complement catalogue. The other catalogue degrees16 and27 are not claimed
 here. The actual image-conjugacy statement is retained in ThreeImages. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeEightCanonicalComplements

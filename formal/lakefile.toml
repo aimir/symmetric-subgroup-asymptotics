@@ -1,0 +1,20 @@
+name = "symmetricSubgroupAsymptotics"
+defaultTargets = ["SymmetricSubgroupAsymptotics"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+linter.all = false
+
+# AxiomMath's proof of the classification of finite simple groups, pinned (Lean 4.35.0).
+# It brings Mathlib 0740637 and TauCeti 1f9b441.
+[[require]]
+name = "cfsg"
+git = "https://github.com/AxiomMath/CFSG.git"
+rev = "965a0775e82217494217503621b843e1b0e1e337"
+
+[[lean_lib]]
+name = "SymmetricSubgroupAsymptotics"
+
+[[lean_lib]]
+name = "Checks4350"

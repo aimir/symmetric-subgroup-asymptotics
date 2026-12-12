@@ -1,12 +1,17 @@
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-! Exact first-eligible ownership on the original finite objects. The
 predicates may retain all earlier exclusions and arbitrary original weights.
 Coverage is a literal membership hypothesis, never a numerical bound. This
 module does not identify an eligible family for any subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

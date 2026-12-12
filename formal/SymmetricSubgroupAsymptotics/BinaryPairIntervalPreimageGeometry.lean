@@ -7,6 +7,8 @@ cardinality fixed modulo that denominator. The full interval preimage
 has no nontrivial top stabilizer, including arbitrary actual offsets. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -94,6 +96,6 @@ theorem interval_preimage_stabilizer_card_le_one
     apply Subtype.ext
     exact (F.eq_one_of_interval_preimage_displacement hU i A T hsmall hnot a.val a.property).trans
       (F.eq_one_of_interval_preimage_displacement hU i A T hsmall hnot b.val b.property).symm
-  simpa only [Nat.card_unique] using Nat.card_le_card_of_injective f hf
+  simpa only [Nat.card_unique] using! Nat.card_le_card_of_injective f hf
 
 end SymmetricSubgroupAsymptotics.BinaryPairFrame

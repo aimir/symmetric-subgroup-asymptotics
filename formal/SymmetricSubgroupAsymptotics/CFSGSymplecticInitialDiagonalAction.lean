@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticInitialRootLines
-import SymmetricSubgroupAsymptotics.CFSGDiagonalUnitRootAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticInitialRootLines
+public import SymmetricSubgroupAsymptotics.CFSGDiagonalUnitRootAction
+
+@[expose] public section
 
 /-! Diagonal transport for the actual two initial C root lines. The
 only coordinates needed are displayed explicitly, and all subgroup

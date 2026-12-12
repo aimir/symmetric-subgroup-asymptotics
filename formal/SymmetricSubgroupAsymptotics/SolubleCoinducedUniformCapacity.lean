@@ -5,11 +5,13 @@ import SymmetricSubgroupAsymptotics.SolubleGridMiddleBound
 group.  Its chart is constructed from that group, and its width is proved. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra
 namespace SymmetricSubgroupAsymptotics
 
-variable {k G V : Type} [Field k] [Finite k] [Group G] [Finite G] [IsSolvable G]
+variable {k G V : Type} [Field k] [Finite k] [Group G] [Finite G] [Group.IsSolvable G]
     [AddCommGroup V] [Module k V] [Finite V] [Nontrivial V] [FiniteDimensional k V]
 
 /-- The same actual soluble coset chart supplies both a uniform generating

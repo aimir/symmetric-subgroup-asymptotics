@@ -1,7 +1,12 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveNumerics
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelToolkit
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallFactorModel
-import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailSource
+module
+
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveNumerics
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelToolkit
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallFactorModel
+public import SymmetricSubgroupAsymptotics.Non2PreE7B6RankTailSource
+
+@[expose] public section
 
 /-!
 # Numerical totals for the reusable small-family models
@@ -18,13 +23,14 @@ it never has to unfold the quotient construction used by the axis certificate.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
 namespace SymmetricSubgroupAsymptotics
 namespace Non2UnipotentPrefixFiniteMenu
 
-private abbrev NormalAxis {w : ℕ} (i : PreE7NonPairActionClass w) :=
+abbrev SmallModelNormalAxis {w : ℕ} (i : PreE7NonPairActionClass w) :=
   {N : Subgroup (preE7NonPairAction w i) // N.Normal}
 
 /-! ## Uniform finite bounds -/
@@ -137,55 +143,55 @@ variable {w : ℕ} {i : PreE7NonPairActionClass w}
   (M : PreE7NormalComparatorModel w i)
 
 theorem normalAxis_card_le_modelPow :
-    Nat.card (NormalAxis i) ≤ 2 ^ Nat.card M.G := by
+    Nat.card (SmallModelNormalAxis i) ≤ 2 ^ Nat.card M.G := by
   calc
-    Nat.card (NormalAxis i) ≤
+    Nat.card (SmallModelNormalAxis i) ≤
         2 ^ Nat.card (preE7NonPairAction w i) :=
       normalAxis_card_le_two_pow_card _
     _ = 2 ^ Nat.card M.G := by
       rw [Nat.card_congr M.equiv.toEquiv]
 
 theorem normalAxis_card_cast_le_modelRpow :
-    (Nat.card (NormalAxis i) : ℝ) ≤ (2 : ℝ) ^ (Nat.card M.G : ℝ) := by
+    (Nat.card (SmallModelNormalAxis i) : ℝ) ≤ (2 : ℝ) ^ (Nat.card M.G : ℝ) := by
   calc
-    (Nat.card (NormalAxis i) : ℝ) ≤ ((2 ^ Nat.card M.G : ℕ) : ℝ) := by
+    (Nat.card (SmallModelNormalAxis i) : ℝ) ≤ ((2 ^ Nat.card M.G : ℕ) : ℝ) := by
       exact_mod_cast M.normalAxis_card_le_modelPow
     _ = (2 : ℝ) ^ (Nat.card M.G : ℝ) := by
       rw [Real.rpow_natCast]
       norm_num
 
-theorem axis_mainCoefficient (N : NormalAxis i) :
+theorem axis_mainCoefficient (N : SmallModelNormalAxis i) :
     (M.axis N).mainCoefficient = if N.1 = ⊥ then 0 else 1 := by
   by_cases h : N.1 = ⊥ <;>
     simp [axis, h, PreE7SmallAxisCertificate.mainCoefficient]
 
-theorem axis_tailCoefficient (N : NormalAxis i) :
+theorem axis_tailCoefficient (N : SmallModelNormalAxis i) :
     (M.axis N).tailCoefficient = if N.1 = ⊥ then M.tailConstant else 0 := by
   by_cases h : N.1 = ⊥ <;>
     simp [axis, h, PreE7SmallAxisCertificate.tailCoefficient]
 
 theorem main_total_le_card (family : PreE7NoPairNoC3EarlierOwnerFamily) (b : ℕ) :
     fusionAxisEnvelopeTotal (preE7NonPairAction w i)
-        ((M.toData.certificate family).C b) ≤ Nat.card (NormalAxis i) := by
+        ((M.toData.certificate family).C b) ≤ Nat.card (SmallModelNormalAxis i) := by
   unfold fusionAxisEnvelopeTotal
   calc
-    (∑ N : NormalAxis i, (M.toData.certificate family).C b N) ≤
-        ∑ _N : NormalAxis i, (1 : ℝ) := by
+    (∑ N : SmallModelNormalAxis i, (M.toData.certificate family).C b N) ≤
+        ∑ _N : SmallModelNormalAxis i, (1 : ℝ) := by
       apply Finset.sum_le_sum
       intro N _
       change (M.axis N).mainCoefficient ≤ 1
       rw [M.axis_mainCoefficient N]
       split <;> norm_num
-    _ = Nat.card (NormalAxis i) := by simp
+    _ = Nat.card (SmallModelNormalAxis i) := by simp
 
 theorem tail_total_eq (family : PreE7NoPairNoC3EarlierOwnerFamily) (b : ℕ) :
     fusionAxisEnvelopeTotal (preE7NonPairAction w i)
         ((M.toData.certificate family).tailCoefficient b) = M.tailConstant := by
   unfold fusionAxisEnvelopeTotal
-  let B : NormalAxis i := ⟨⊥, inferInstance⟩
+  let B : SmallModelNormalAxis i := ⟨⊥, inferInstance⟩
   calc
-    (∑ N : NormalAxis i, (M.toData.certificate family).tailCoefficient b N) =
-        ∑ N : NormalAxis i, if N = B then M.tailConstant else 0 := by
+    (∑ N : SmallModelNormalAxis i, (M.toData.certificate family).tailCoefficient b N) =
+        ∑ N : SmallModelNormalAxis i, if N = B then M.tailConstant else 0 := by
       apply Finset.sum_congr rfl
       intro N _
       change (M.axis N).tailCoefficient = _
@@ -198,7 +204,7 @@ theorem tail_total_eq (family : PreE7NoPairNoC3EarlierOwnerFamily) (b : ℕ) :
 bottom tail constant fit the common menu-mass scale. -/
 def numericalData (family : PreE7NoPairNoC3EarlierOwnerFamily)
     (hmain : ∀ b,
-      (Nat.card (NormalAxis i) : ℝ) ≤
+      (Nat.card (SmallModelNormalAxis i) : ℝ) ≤
         (2 : ℝ) ^ (16 * (w : ℝ) * Real.log ((w + b + 2 : ℕ) : ℝ) ^ 2))
     (htail : ∀ b,
       M.tailConstant ≤
@@ -216,29 +222,29 @@ variable {w : ℕ} {i : PreE7NonPairActionClass w}
   (M : PreE7FactorComparatorModel w i)
 
 theorem normalAxis_card_le_modelPow :
-    Nat.card (NormalAxis i) ≤ 2 ^ Nat.card M.G := by
+    Nat.card (SmallModelNormalAxis i) ≤ 2 ^ Nat.card M.G := by
   calc
-    Nat.card (NormalAxis i) ≤
+    Nat.card (SmallModelNormalAxis i) ≤
         2 ^ Nat.card (preE7NonPairAction w i) :=
       normalAxis_card_le_two_pow_card _
     _ = 2 ^ Nat.card M.G := by
       rw [Nat.card_congr M.equiv.toEquiv]
 
 theorem normalAxis_card_cast_le_modelRpow :
-    (Nat.card (NormalAxis i) : ℝ) ≤ (2 : ℝ) ^ (Nat.card M.G : ℝ) := by
+    (Nat.card (SmallModelNormalAxis i) : ℝ) ≤ (2 : ℝ) ^ (Nat.card M.G : ℝ) := by
   calc
-    (Nat.card (NormalAxis i) : ℝ) ≤ ((2 ^ Nat.card M.G : ℕ) : ℝ) := by
+    (Nat.card (SmallModelNormalAxis i) : ℝ) ≤ ((2 ^ Nat.card M.G : ℕ) : ℝ) := by
       exact_mod_cast M.normalAxis_card_le_modelPow
     _ = (2 : ℝ) ^ (Nat.card M.G : ℝ) := by
       rw [Real.rpow_natCast]
       norm_num
 
-theorem axis_mainCoefficient (N : NormalAxis i) :
+theorem axis_mainCoefficient (N : SmallModelNormalAxis i) :
     (M.axis N).mainCoefficient = if N.1 = ⊥ then M.mainConstant else 1 := by
   by_cases h : N.1 = ⊥ <;>
     simp [axis, h, PreE7SmallAxisCertificate.mainCoefficient]
 
-theorem axis_tailCoefficient (N : NormalAxis i) :
+theorem axis_tailCoefficient (N : SmallModelNormalAxis i) :
     (M.axis N).tailCoefficient = if N.1 = ⊥ then M.tailConstant else 0 := by
   by_cases h : N.1 = ⊥ <;>
     simp [axis, h, PreE7SmallAxisCertificate.tailCoefficient]
@@ -246,12 +252,12 @@ theorem axis_tailCoefficient (N : NormalAxis i) :
 theorem main_total_le_card_add (family : PreE7NoPairNoC3EarlierOwnerFamily) (b : ℕ) :
     fusionAxisEnvelopeTotal (preE7NonPairAction w i)
         ((M.toData.certificate family).C b) ≤
-      Nat.card (NormalAxis i) + M.mainConstant := by
+      Nat.card (SmallModelNormalAxis i) + M.mainConstant := by
   unfold fusionAxisEnvelopeTotal
-  let B : NormalAxis i := ⟨⊥, inferInstance⟩
+  let B : SmallModelNormalAxis i := ⟨⊥, inferInstance⟩
   calc
-    (∑ N : NormalAxis i, (M.toData.certificate family).C b N) ≤
-        ∑ N : NormalAxis i, ((1 : ℝ) + if N = B then M.mainConstant else 0) := by
+    (∑ N : SmallModelNormalAxis i, (M.toData.certificate family).C b N) ≤
+        ∑ N : SmallModelNormalAxis i, ((1 : ℝ) + if N = B then M.mainConstant else 0) := by
       apply Finset.sum_le_sum
       intro N _
       change (M.axis N).mainCoefficient ≤ _
@@ -266,17 +272,17 @@ theorem main_total_le_card_add (family : PreE7NoPairNoC3EarlierOwnerFamily) (b :
           apply Subtype.ext
           exact hn
         simp [h, hbot]
-    _ = Nat.card (NormalAxis i) + M.mainConstant := by
+    _ = Nat.card (SmallModelNormalAxis i) + M.mainConstant := by
       simp [Finset.sum_add_distrib, B]
 
 theorem tail_total_eq (family : PreE7NoPairNoC3EarlierOwnerFamily) (b : ℕ) :
     fusionAxisEnvelopeTotal (preE7NonPairAction w i)
         ((M.toData.certificate family).tailCoefficient b) = M.tailConstant := by
   unfold fusionAxisEnvelopeTotal
-  let B : NormalAxis i := ⟨⊥, inferInstance⟩
+  let B : SmallModelNormalAxis i := ⟨⊥, inferInstance⟩
   calc
-    (∑ N : NormalAxis i, (M.toData.certificate family).tailCoefficient b N) =
-        ∑ N : NormalAxis i, if N = B then M.tailConstant else 0 := by
+    (∑ N : SmallModelNormalAxis i, (M.toData.certificate family).tailCoefficient b N) =
+        ∑ N : SmallModelNormalAxis i, if N = B then M.tailConstant else 0 := by
       apply Finset.sum_congr rfl
       intro N _
       change (M.axis N).tailCoefficient = _
@@ -289,7 +295,7 @@ theorem tail_total_eq (family : PreE7NoPairNoC3EarlierOwnerFamily) (b : ℕ) :
 constants fit the common menu-mass scale. -/
 def numericalData (family : PreE7NoPairNoC3EarlierOwnerFamily)
     (hmain : ∀ b,
-      (Nat.card (NormalAxis i) : ℝ) + M.mainConstant ≤
+      (Nat.card (SmallModelNormalAxis i) : ℝ) + M.mainConstant ≤
         (2 : ℝ) ^ (16 * (w : ℝ) * Real.log ((w + b + 2 : ℕ) : ℝ) ^ 2))
     (htail : ∀ b,
       M.tailConstant ≤

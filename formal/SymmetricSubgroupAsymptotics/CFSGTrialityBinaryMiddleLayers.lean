@@ -7,6 +7,7 @@ import Mathlib.GroupTheory.GroupAction.ConjAct
 the actual generated source. The quotient conjugation action is the
 canonical intrinsic action, with its actual middle-coordinate formula. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityBinaryMiddleLayers

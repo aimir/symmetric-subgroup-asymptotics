@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.TraceyOrdinarySporadicPairResidual
-import SymmetricSubgroupAsymptotics.PrimitiveSocleSufficientPairAllDegreeOrdinary
-import SymmetricSubgroupAsymptotics.OriginalNonaffineTinyPairBlockOrdinaryStep
+module
+
+public import SymmetricSubgroupAsymptotics.TraceyOrdinarySporadicPairResidual
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleSufficientPairAllDegreeOrdinary
+public import SymmetricSubgroupAsymptotics.OriginalNonaffineTinyPairBlockOrdinaryStep
+
+@[expose] public section
 
 /-! The actual displayed pairs of twenty sporadic models pay EVERY
 primitive degree and EVERY original nonaffine block degree/top, by the
@@ -8,6 +12,7 @@ already checked generic pair installers. The same retained numerical
 callback supplies the actual model packet; no new generator premise or
 large-degree cutoff remains for these twenty models. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SporadicPairAllDegreeOrdinary
 open PrimitiveSocleRawStructure CFSGReduction TraceyStrictlySmallerTransitiveActions

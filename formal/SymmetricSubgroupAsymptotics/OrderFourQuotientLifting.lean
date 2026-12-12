@@ -8,6 +8,7 @@ incompatible with elementary actual Sylow two-subgroups. These statements
 retain the original map and actual element; group-order divisibility alone
 is never used as an order-four existence claim. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OrderFourQuotientLifting
 

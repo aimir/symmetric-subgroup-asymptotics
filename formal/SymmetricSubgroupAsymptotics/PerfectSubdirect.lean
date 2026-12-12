@@ -1,12 +1,17 @@
-import Mathlib.GroupTheory.IsPerfect
-import Mathlib.GroupTheory.Subgroup.Simple
-import Mathlib.Algebra.Group.Pi.Basic
+module
+
+public import Mathlib.GroupTheory.IsPerfect
+public import Mathlib.GroupTheory.Subgroup.Simple
+public import Mathlib.Algebra.Group.Pi.Basic
+
+@[expose] public section
 
 /-! Actual subdirect products of finitely many perfect simple factors
 are perfect. The proof uses original coordinate maps and their joint
 injectivity. It does not assert the false analogous claim for arbitrary
 perfect factors. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
@@ -31,7 +36,7 @@ theorem perfect_of_perfect_projection_simple_kernel
   let K := f.ker.map g
   letI : K.Normal := Subgroup.Normal.map inferInstance g hg
   have hK : Group.IsPerfect K := by
-    rcases Subgroup.Normal.eq_bot_or_eq_top (H := K) inferInstance with h|h
+    rcases Subgroup.Normal.eq_bot_or_eq_top (H := K) with h|h
     · rw [h]; infer_instance
     · rw [h]; infer_instance
   let e := MonoidHom.ofInjective hker
@@ -92,7 +97,7 @@ theorem perfect_of_subdirect_fin :
 
 theorem simple_perfect_of_nonabelian {G : Type*} [Group G] [IsSimpleGroup G]
     (hG : ¬IsMulCommutative G) : Group.IsPerfect G := by
-  rcases Subgroup.Normal.eq_bot_or_eq_top (H := commutator G) inferInstance with h|h
+  rcases Subgroup.Normal.eq_bot_or_eq_top (H := commutator G) with h|h
   · exact False.elim (hG ((commutator_eq_bot_iff G).mp h))
   · exact ⟨h⟩
 

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSignedCommutation
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalCollecting
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSignedCommutation
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOrthogonalCollecting
+
+@[expose] public section
 
 /-! Orthogonal actual simple Weyl WORDS commute, over every coefficient
 ring. All four signed rational brackets are discharged from the original

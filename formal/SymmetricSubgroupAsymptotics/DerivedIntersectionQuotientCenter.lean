@@ -7,6 +7,9 @@ import Mathlib.Algebra.Group.Subgroup.Finite
 Thus quotient-centre estimates only need the actual derived-denominator
 lattice; no enumeration of all normal subgroups is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped commutatorElement
 namespace SymmetricSubgroupAsymptotics
@@ -33,7 +36,7 @@ theorem quotient_center_lift_through_derived_intersection
     Subgroup.commutator_mem_commutator (Subgroup.mem_top k) (Subgroup.mem_top g)
   have hh : (QuotientGroup.mk' (N ⊓ commutator G)) ⁅k,g⁆=1 :=
     (QuotientGroup.eq_one_iff ⁅k,g⁆).mpr ⟨hcN,hcD⟩
-  simpa only [map_commutatorElement] using hh
+  simpa only [map_commutatorElement] using! hh
 
 /-- The original quotient centre is paid by the centre above the SAME
 intersection with the original derived subgroup. -/
@@ -55,7 +58,7 @@ theorem quotient_center_card_le_derived_intersection [Finite G]
     apply Subgroup.mem_center_iff.mpr
     intro x
     obtain ⟨y,rfl⟩ := hq x
-    simpa only [map_mul] using congrArg q (Subgroup.mem_center_iff.mp z.property y)
+    simpa only [map_mul] using! congrArg q (Subgroup.mem_center_iff.mp z.property y)
   let f : Subgroup.center (G ⧸ M) → Subgroup.center (G ⧸ N) :=
     fun z => ⟨q z,hcentral z⟩
   have hf : Function.Surjective f := by

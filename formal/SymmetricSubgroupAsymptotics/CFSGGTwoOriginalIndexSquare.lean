@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalProjection
-import SymmetricSubgroupAsymptotics.CFSGGTwoIndexPointUpper
-import SymmetricSubgroupAsymptotics.CFSGGTwoIndexSquareNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalProjection
+public import SymmetricSubgroupAsymptotics.CFSGGTwoIndexPointUpper
+public import SymmetricSubgroupAsymptotics.CFSGGTwoIndexSquareNumerics
+
+@[expose] public section
 
 /-! The strict least-proper-index square on the ORIGINAL pinned simple
 G2 model. Both the singular-ray upper index and the q^12 lower order
 are proved on that same model; no recognition or order-formula input
 is retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoOriginalIndexSquare

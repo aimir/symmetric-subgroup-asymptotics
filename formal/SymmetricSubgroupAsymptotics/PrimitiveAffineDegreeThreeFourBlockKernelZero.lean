@@ -12,6 +12,7 @@ original-weight margin at physical width twelve.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -51,7 +52,7 @@ noncomputable def degreeThreeFourBlockKernelZeroSource
     div_nonneg (Real.logb_nonneg (by norm_num) (by norm_num)) (by norm_num)
   have hcost : Real.logb 2 3 / 3 * H.capacity ≤
       Real.logb 2 3 / 3 := by
-    simpa only [mul_one] using
+    simpa only [mul_one] using!
       mul_le_mul_of_nonneg_left hcap hrate0
   have hlog : Real.logb 2 3 ≤ 8 / 5 := by
     have hp : (3 : ℝ) ^ (5 : ℕ) < (2 : ℝ) ^ (8 : ℕ) := by norm_num
@@ -60,9 +61,9 @@ noncomputable def degreeThreeFourBlockKernelZeroSource
     simp only [Real.logb_pow,
       Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2), mul_one] at h
     exact (le_div_iff₀ (by norm_num : (0 : ℝ) < 5)).2 (by
-      simpa only [mul_comm] using le_of_lt h)
+      simpa only [mul_comm] using! le_of_lt h)
   have hw12 : w = 12 := by
-    simpa only [hr, hs] using width_eq block
+    simpa only [hr, hs] using! width_eq block
   have hwR : (w : ℝ) = 12 := by exact_mod_cast hw12
   have hsR : (Nat.card block.Points : ℝ) = 4 := by exact_mod_cast hs
   have heven : evenWidth w = 12 := by

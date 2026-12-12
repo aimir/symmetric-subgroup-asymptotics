@@ -7,6 +7,7 @@ Their actual kernel is its fixed subgroup in N. No complement or order-p
 lift is required, and the first cardinality theorem does not assume N
 abelian. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimeIndexOutsideCentralizerCard
@@ -46,7 +47,7 @@ theorem outside_centralizer_card [Finite G] (N : Subgroup G) [N.Normal]
       map_mul' := fun _ _=>rfl }
   have hker : Nat.card q.ker=Nat.card (fixedKernel N x) := Nat.card_congr e.toEquiv
   have hC : Nat.card C=Nat.card q.ker*Nat.card q.range := by
-    simpa only [Subgroup.index_ker] using q.ker.card_mul_index.symm
+    simpa only [Subgroup.index_ker] using! q.ker.card_mul_index.symm
   change Nat.card C=p*Nat.card (fixedKernel N x)
   rw [hC,hker,hqcard]
   exact Nat.mul_comm _ _

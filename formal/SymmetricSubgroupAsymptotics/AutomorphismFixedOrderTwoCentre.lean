@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGInvariantSubgroupCoordinateImage
-import Mathlib.GroupTheory.Subgroup.Center
-import Mathlib.Data.Finite.Card
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGInvariantSubgroupCoordinateImage
+public import Mathlib.GroupTheory.Subgroup.Center
+public import Mathlib.SetTheory.Cardinal.NatCard
+
+@[expose] public section
 
 /-! A subgroup-preserving automorphism fixes the centre pointwise when
 that literal subgroup centre has order two. No ambient innerness or
 extension of an automorphism is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.AutomorphismFixedOrderTwoCentre

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoLongestWeylMonomial
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalExceptionalWeylWords
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalFieldRootWords
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedModelEquivalence
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoLongestWeylMonomial
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalExceptionalWeylWords
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalFieldRootWords
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedModelEquivalence
+
+@[expose] public section
 
 /-! A literal ORIGINAL fixed opposition word. Its order and exceptional
 image are proved before using it in any Bruhat or Sylow argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalOpposition
@@ -27,7 +32,7 @@ theorem longestWord_native : (modelEquivNatural K (longestWord K)).val=longestUn
 theorem longestWord_square : longestWord K*longestWord K=1 := by
   apply (modelEquivNatural K).injective
   apply Subtype.ext
-  simpa only [map_mul,map_one,Subgroup.coe_mul,Subgroup.coe_one,longestWord_native] using
+  simpa only [map_mul,map_one,Subgroup.coe_mul,Subgroup.coe_one,longestWord_native] using!
     longestUnit_square K
 
 theorem longestWord_inv : (longestWord K)⁻¹=longestWord K :=

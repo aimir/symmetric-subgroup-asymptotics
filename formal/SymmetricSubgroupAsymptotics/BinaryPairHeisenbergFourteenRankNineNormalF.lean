@@ -11,6 +11,8 @@ use the actual pure-flip interval packet. Other cases use joint bounds
 with the SAME denominator and the actual correlated kernel image. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -56,12 +58,12 @@ theorem heisenberg14_rank_nine_derived_normalF_packet
     sixteen_rank_six_order_le_256_derived_card_le_four hTop (by omega) hcardH
   have hsourcejoint : Nat.card (commutator F.top.range)*
       Nat.card (Subgroup.center F.top.range)≤2^4 := by
-    simpa using E.sixteen_rank_six_small_order_heisenberg_top_joint_le_sixteen
+    simpa using! E.sixteen_rank_six_small_order_heisenberg_top_joint_le_sixteen
       hTop (by omega) hcardH hH
   have hquotjoint (M : Subgroup F.top.range) [M.Normal] :
       Nat.card (commutator (F.top.range ⧸ M))*
         Nat.card (Subgroup.center (F.top.range ⧸ M))≤2^6 := by
-    simpa using E.sixteen_rank_six_small_derived_all_quotient_joint_le_sixty_four
+    simpa using! E.sixteen_rank_six_small_derived_all_quotient_joint_le_sixty_four
       hTop (by omega) hD M
   have hcardOfDim (k : ℕ) (hd : Module.finrank (ZMod 2) F.kernelSpace≤k) :
       Nat.card F.kernelSpace≤2^k := by
@@ -108,7 +110,7 @@ theorem heisenberg14_rank_nine_derived_normalF_packet
     exact F.large_kernel_normal_image_card_le N hN 4 (2^13) (2^11) hNcard
       (hcardOfDim 13 hKdim.le) (by norm_num)
   · have himage : Nat.card (F.top.ker.map (QuotientGroup.mk' N))≤2^8 := by
-      simpa using F.moving_normal_kernel_image_card_le_half hU (0 : Fin 16) N hN
+      simpa using! F.moving_normal_kernel_image_card_le_half hU (0 : Fin 16) N hN
     exact F.rank_nine_rank_additive_joint_normalF_packet hU hrank hadd 4 8 6 hbound
       hquotjoint (by omega) N hND himage hnonab
 end SymmetricSubgroupAsymptotics.BinaryPairFrame

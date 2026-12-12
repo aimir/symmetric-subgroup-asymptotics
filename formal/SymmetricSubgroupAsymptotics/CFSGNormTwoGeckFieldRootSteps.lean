@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldRootColumns
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckFieldRootColumns
+
+@[expose] public section
 
 /-! Actual arbitrary root-step columns for the integral quadratic unit.
 These are transported from the proved norm-two rational Geck columns,
@@ -42,8 +46,11 @@ theorem root_zero_step (K : Type*) [CommRing K] (i : Fin r) (j : Roots A)
     fieldRoot (realizationData A hs hp b s) K false i*ᵥPi.single (.inr j) 1=0 := by
   have hq : RootPairing.GeckConstruction.e (s i)*ᵥintegerVector ℚ (Pi.single (.inr j) (1:ℤ))=
       integerVector ℚ 0 := by
+    have hzq : integerVector (I:=b.support⊕Roots A) ℚ 0=0 := by
+      ext k
+      simp [integerVector]
     simpa only [integerVector_single,Int.cast_one,RootPairing.GeckConstruction.v,
-      integerVector,Int.cast_zero] using E_v_zero A hs hp b (s i) j hj ha
+      hzq] using E_v_zero A hs hp b (s i) j hj ha
   have hc := root_column A hs hp b s K i _ _ hq
   have hz : integerVector (I:=b.support⊕Roots A) K 0=0 := by
     ext k

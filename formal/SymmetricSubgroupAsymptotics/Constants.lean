@@ -1,4 +1,9 @@
-import SymmetricSubgroupAsymptotics.Statements
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Summable
+public import SymmetricSubgroupAsymptotics.Statements
+
+@[expose] public section
 
 /-!
 # Convergence and positivity of the elementary constants

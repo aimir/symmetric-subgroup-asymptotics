@@ -1,10 +1,14 @@
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.Data.Fintype.Card
-import Mathlib.GroupTheory.Subgroup.Simple
-import Mathlib.GroupTheory.Index
-import Mathlib.GroupTheory.GroupAction.FixedPoints
-import Mathlib.SetTheory.Cardinal.Finite
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.GroupTheory.GroupAction.Quotient
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.GroupTheory.Subgroup.Simple
+public import Mathlib.GroupTheory.Index
+public import Mathlib.GroupTheory.GroupAction.FixedPoints
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! A Burnside degree bound: if all nonidentity members of a subgroup
 are conjugate in the ambient group, any nontrivial permutation action
@@ -74,6 +78,7 @@ def fixedByConjugateEquiv {G X : Type*} [Group G] [MulAction G X]
     simp only [mul_smul,inv_smul_smul]
     exact congrArg (fun z : X => g • z) x.property⟩
   invFun x := ⟨g⁻¹ • x.val,by
+    change a • (g⁻¹ • x.val) = g⁻¹ • x.val
     have hx := congrArg (fun z : X => g⁻¹ • z) x.property
     simpa only [mul_smul,inv_smul_smul] using hx⟩
   left_inv x := Subtype.ext (inv_smul_smul g x.val)

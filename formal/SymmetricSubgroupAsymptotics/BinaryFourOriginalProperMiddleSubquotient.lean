@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.RepresentationCommonKernelSubquotient
 subquotient of the four middle positions in the common S4 envelope. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryFourBlockAugmentation

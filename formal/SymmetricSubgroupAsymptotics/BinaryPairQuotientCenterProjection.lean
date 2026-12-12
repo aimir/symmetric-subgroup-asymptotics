@@ -6,6 +6,9 @@ bounded jointly by the actual fixed kernel vectors and the top elements
 acting trivially on that kernel modulo the SAME original normal axis.
 Arbitrary affine lift errors remain retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 

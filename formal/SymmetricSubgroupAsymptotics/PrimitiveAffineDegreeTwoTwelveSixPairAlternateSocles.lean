@@ -5,6 +5,7 @@ by the same retained physical-pair kernel theorem. These are explicitly
 alternate capacities, rather than claims of their historical capacity one. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

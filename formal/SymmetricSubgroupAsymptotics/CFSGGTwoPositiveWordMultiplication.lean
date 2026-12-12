@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalHigherCollecting
-import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveSixWord
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalHigherCollecting
+public import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveSixWord
+
+@[expose] public section
 
 /-! The literal six-root chart is closed under multiplication in
 characteristic three. The collection is performed in an abstract group
 before specializing to the SAME original Model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoPositiveWordMultiplication

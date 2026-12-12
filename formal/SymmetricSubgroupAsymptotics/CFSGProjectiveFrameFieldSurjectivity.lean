@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGProjectiveFieldAction
-import SymmetricSubgroupAsymptotics.CFSGProjectiveFrameReindex
-import Mathlib.Data.Fintype.EquivFin
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveFieldAction
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveFrameReindex
+public import Mathlib.Data.Fintype.EquivFin
+
+@[expose] public section
 
 /-! The previously bounded frame stabilizer consists exactly of the
 literal coordinate field automorphisms. Surjectivity follows from the
 actual injection and the already-proved finite cardinal bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped LinearAlgebra.Projectivization
 namespace SymmetricSubgroupAsymptotics.CFSGProjectiveFieldAction
@@ -30,10 +35,10 @@ theorem frameMap_injective (b i j : n) (hij : i ≠ j) :
   have hc1 : (c : F) = 1 := by
     have hh := congrFun hc i
     simpa [v, Pi.single_apply, hij, Function.comp_apply, Pi.smul_apply,
-      Units.smul_def] using hh
+      Units.smul_def] using! hh
   have ha := congrFun hc j
   simpa [v, Pi.single_apply, hij.symm, Function.comp_apply, Pi.smul_apply,
-    Units.smul_def, hc1] using ha.symm
+    Units.smul_def, hc1] using! ha.symm
 
 theorem frameMap_surjective [Finite F] (b i j : n)
     (hbi : b ≠ i) (hbj : b ≠ j) (hij : i ≠ j) :
@@ -46,7 +51,7 @@ theorem frameMap_surjective [Finite F] (b i j : n)
   refine ⟨frameMap_injective b i j hij, ?_⟩
   apply le_antisymm
   · exact Fintype.card_le_of_injective _ (frameMap_injective b i j hij)
-  · simpa only [Nat.card_eq_fintype_card] using
+  · simpa only [Nat.card_eq_fintype_card] using!
       frameStabilizer_card_le_of_three_coordinates (F := F) b i j hbi hbj hij
 
 end SymmetricSubgroupAsymptotics.CFSGProjectiveFieldAction

@@ -1,15 +1,20 @@
-import SymmetricSubgroupAsymptotics.InversionSubgroupConjugateMembership
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterThreeWord
-import SymmetricSubgroupAsymptotics.CFSGReeFFourSimpleInversionBlocks
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMinimalParabolics
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareCommutator
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedOuterWeylInvolution
+module
+
+public import SymmetricSubgroupAsymptotics.InversionSubgroupConjugateMembership
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterThreeWord
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourSimpleInversionBlocks
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMinimalParabolics
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleSquareCommutator
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedOuterWeylInvolution
+
+@[expose] public section
 
 /-! Actual all-parameter inversion/derived facts. Every block projection
 and Weyl equality transport takes place in an ABSTRACT Group helper. The
 field parameter remains abstract, and concrete binary consumers apply
 opaque semantic facts without expanding root words or block predicates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourFixedDerivedInversionFacts
@@ -48,7 +53,7 @@ private theorem conjugate_mem_normal_inf {G : Type*} [Group G]
     g * s * g ∈ V ⊓ D := by
   have h : g * s * g⁻¹ ∈ V ⊓ D :=
     ⟨hV, (inferInstance : D.Normal).conj_mem _ hs _⟩
-  simpa only [hi] using h
+  simpa only [hi] using! h
 
 private theorem middle_square_mem_middle (m : ℕ) :
     (fourCycle m) ^ 2 ∈ middleFixedSubgroup m := by
@@ -74,7 +79,7 @@ private theorem middle_square_negative (m : ℕ) :
     (simple_inversion_eq_block m true) (simpleWeyl_true m) (middle_square_mem_inversion m)
 
 private theorem middle_weyl_inv (m : ℕ) : (middleFixedWeyl m)⁻¹ = middleFixedWeyl m :=
-  inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using middleWeyl_square m)
+  inv_eq_of_mul_eq_one_right (by simpa only [pow_two] using! middleWeyl_square m)
 
 theorem outer_positive_derived (m : ℕ)
     (hxD : outerInvolution m ∈ commutator (originalModelFixed m)) :
@@ -104,6 +109,6 @@ theorem middle_square_negative_derived (m : ℕ) :
     (middle_square_negative m) (middle_weyl_inv m)
 
 theorem middle_square_square (m : ℕ) : ((fourCycle m) ^ 2) ^ 2 = 1 := by
-  simpa only [← pow_mul] using fourCycle_four m
+  simpa only [← pow_mul] using! fourCycle_four m
 
 end SymmetricSubgroupAsymptotics.CFSGReeFFourFixedDerivedInversionFacts

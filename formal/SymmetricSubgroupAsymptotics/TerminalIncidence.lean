@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.TerminalIncidenceCohomology
+module
+
+public import SymmetricSubgroupAsymptotics.TerminalIncidenceCohomology
+
+@[expose] public section
 
 /-!
 # Joint quadratic incidence modulo an actual allowable subspace
@@ -9,6 +13,7 @@ outcome fibre has been counted by actual quadratic realization fibres.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

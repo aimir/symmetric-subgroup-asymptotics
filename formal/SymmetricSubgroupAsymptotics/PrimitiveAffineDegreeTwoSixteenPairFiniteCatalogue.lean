@@ -20,6 +20,7 @@ row, and the natural `A_16`/`S_16` character alternative.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

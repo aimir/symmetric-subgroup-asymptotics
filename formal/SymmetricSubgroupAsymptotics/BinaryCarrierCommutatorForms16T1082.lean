@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.PrimeLinearKernelCertificate
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.Prod
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeLinearKernelCertificate
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.Prod
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! Small numerical commutator-form certificates for the proposed 16T1082
 coordinate array. Every nonzero scalar form has kernel dimension at most
@@ -10,6 +14,7 @@ All finite tests concern the displayed linear maps on the complete 64-vector
 space. No identification with an original group or character space is
 asserted here; that is a separate binding obligation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators

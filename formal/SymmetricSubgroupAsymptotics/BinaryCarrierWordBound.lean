@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierWordRecursion
-import SymmetricSubgroupAsymptotics.BinaryCarrierSourceOrder
-import SymmetricSubgroupAsymptotics.BinaryMarkedTrivial
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierWordRecursion
+public import SymmetricSubgroupAsymptotics.BinaryCarrierSourceOrder
+public import SymmetricSubgroupAsymptotics.BinaryMarkedTrivial
+
+@[expose] public section
 
 /-! Whole-word induction from the actual marked family recurrence. A common
 target constant and the order of the original product control only the
 polynomial loss. Every history retains its actual normal axes, quotient
 slopes and prefix marks. No row envelope or global recurrence is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoSerreRepresentation
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixOperators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoSerreRepresentation
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixOperators
+
+@[expose] public section
 
 /-! The actual G₂ rational representation preserves the least original
 integral lattice through the shared quadratic divided-power construction. -/

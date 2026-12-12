@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckNormalizerEnvelope
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPositiveTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckNormalizerEnvelope
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPositiveTwist
+
+@[expose] public section
 
 /-! Both actual normalizer envelopes are preserved by the literal E6
 semilinear twist. The proof uses the checked images of U, V and H. -/

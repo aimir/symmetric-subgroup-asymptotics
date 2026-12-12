@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.C1LowNormalized
-import SymmetricSubgroupAsymptotics.PrimeRelativeCharacters
-import SymmetricSubgroupAsymptotics.FusionPhysicalCount
+module
+
+public import SymmetricSubgroupAsymptotics.C1LowNormalized
+public import SymmetricSubgroupAsymptotics.PrimeRelativeCharacters
+public import SymmetricSubgroupAsymptotics.FusionPhysicalCount
+
+@[expose] public section
 
 /-! Restricting a physical c=1 family to the low cone is automatically
 natural. Only the original survival predicate needs structural invariance;
 no extra conjugacy or numerical premise is imposed on its low part. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

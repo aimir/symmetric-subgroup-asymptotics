@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorus
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorus
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! The literal Cartan scaling of the product torus descends to the
 paired K-parameters and singleton fixed-subfield parameters. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

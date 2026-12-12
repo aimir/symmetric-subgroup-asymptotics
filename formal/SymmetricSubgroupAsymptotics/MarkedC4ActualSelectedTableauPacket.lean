@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualCorrelatedTableauHall
 /-! A selected tableau packet constructed from ONE actual subgroup.
 Every row, diagonal and density below uses its same greedy physical order. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualSelectedTableauPacket
@@ -102,22 +103,22 @@ theorem selected_hall_sum_le
     simp only [weightAt,dif_pos hk]
     exact Nat.cast_nonneg _
   · intro k hk
-    simpa only [densityAt,dif_pos hk] using
+    simpa only [densityAt,dif_pos hk] using!
       ActualBinaryLogDensityBinding.selectedDensity_nonneg F H weight h ⟨k,hk⟩
   · intro k hk
-    simpa only [densityAt,dif_pos hk] using
+    simpa only [densityAt,dif_pos hk] using!
       ActualBinaryLogDensityBinding.selectedDensity_le_one F H weight h hw hcard ⟨k,hk⟩
   · intro j k hjk hk
     have hj : j<l.length := lt_of_le_of_lt hjk hk
     simp only [densityAt,dif_pos hj,dif_pos hk]
     exact selectedDensity_mono F H weight h (show (⟨j,hj⟩ : Fin l.length)≤⟨k,hk⟩ from hjk)
   · intro i j hji
-    simpa only [densityAt,weightAt,dif_pos i.isLt,dif_pos j.isLt] using
+    simpa only [densityAt,weightAt,dif_pos i.isLt,dif_pos j.isLt] using!
       entry_bound F H weight h hw i j hji
   · intro i
-    simpa only [densityAt,weightAt,dif_pos i.isLt] using diagonal_log F H weight h hw i
+    simpa only [densityAt,weightAt,dif_pos i.isLt] using! diagonal_log F H weight h hw i
   · intro i
-    simpa only [densityAt,weightAt,dif_pos i.isLt] using
+    simpa only [densityAt,weightAt,dif_pos i.isLt] using!
       diagonal_clog F H weight h hw hbinary i
   · intro i
     simp only [weightAt,dif_pos i.isLt]

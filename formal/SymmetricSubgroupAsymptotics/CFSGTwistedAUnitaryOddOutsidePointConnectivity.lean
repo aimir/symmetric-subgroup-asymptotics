@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOddOutsidePointCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOddOutsideConnectivity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOddOutsidePointCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOddOutsideConnectivity
+
+@[expose] public section
 
 /-! Uniform odd-dimensional reconstruction in the literal signed unitary coordinates. The finite field may have order two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
@@ -13,7 +18,7 @@ def UnitaryOddOutsidePointAdjacent (q : CFSG.PrimePower) (m : ℕ)
   Orthogonal (definingFieldAutomorphism q 2)
     (signedReversalUnit (q.Extension 2) (2*m+4) : Mat (q.Extension 2) (2*m+4)) R.val.val S.val.val
 
-private theorem outside_nonzero (q : CFSG.PrimePower) (m : ℕ) (R : UnitaryOddOutside q m) : R.val ≠ 0 := by
+theorem unitaryOddOutside_nonzero (q : CFSG.PrimePower) (m : ℕ) (R : UnitaryOddOutside q m) : R.val ≠ 0 := by
   intro h
   exact R.property.2 (h ▸ (unitaryOddHalf q m).zero_mem)
 
@@ -21,7 +26,7 @@ def unitaryOddOutsideRay (q : CFSG.PrimePower) (m : ℕ) (R : UnitaryOddOutside 
     UnitaryOddOutsidePoint q m :=
   ⟨singularRay (definingFieldAutomorphism q 2)
     (signedReversalUnit (q.Extension 2) (2*m+4) : Mat (q.Extension 2) (2*m+4)) R.val
-    (outside_nonzero q m R) R.property.1, by
+    (unitaryOddOutside_nonzero q m R) R.property.1, by
       intro hle
       exact R.property.2 (hle (Submodule.mem_span_singleton_self _))⟩
 
@@ -45,10 +50,11 @@ theorem unitaryOdd_outside_point_connected (q : CFSG.PrimePower) (m : ℕ)
       (signedReversalUnit (q.Extension 2) (2*m+4) : Mat (q.Extension 2) (2*m+4))
       (unitaryOddOutsideRay q m A).val (unitaryOddOutsideRay q m B).val A.val B.val
       (Submodule.mem_span_singleton_self _) (Submodule.mem_span_singleton_self _)
-      (outside_nonzero q m A) (outside_nonzero q m B)).mpr
+      (unitaryOddOutside_nonzero q m A) (unitaryOddOutside_nonzero q m B)).mpr
     exact h
   have hh := Relation.ReflTransGen.lift (unitaryOddOutsideRay q m) he
+    (unitaryOddOutsideVertex q m R) (unitaryOddOutsideVertex q m S)
     (unitaryOdd_outside_connected q m (unitaryOddOutsideVertex q m R) (unitaryOddOutsideVertex q m S))
-  simpa only [unitaryOddOutsideRay_vertex] using hh
+  simpa only [Function.onFun, unitaryOddOutsideRay_vertex] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

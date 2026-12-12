@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.LargeOrbitGeneratorConsequencesPrimitive
 /-! Transport actual point actions to their full images, and bound the
 ordinary kernel supported on one primitive head orbit. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

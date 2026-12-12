@@ -7,6 +7,7 @@ literal kernel of order four. Restricting the original faithful action
 to that same stabilizer gives a faithful action on the four-element
 complement, and hence at most five conjugacy classes. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

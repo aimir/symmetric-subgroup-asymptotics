@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPointMiddleDichotomy
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBMiddleSliceConnected
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPointMiddleDichotomy
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBMiddleSliceConnected
+
+@[expose] public section
 
 /-! The actual orthogonality-permutation kernel fixing all zero-middle
 singular points has at most two elements. The two possibilities are
@@ -7,6 +11,7 @@ identity and the literal paired-minus/middle-fixed isometry. The sign
 is forced globally by the actual three-edge slice connectivity, also
 in F3; no common-neighbour assertion for antipodes is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBZeroMiddleKernel

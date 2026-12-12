@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierVaryingAxisRecovery
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierVaryingAxisRecovery
+
+@[expose] public section
 
 /-!
 # Reconstruction across varying carrier words
@@ -18,6 +22,7 @@ arbitrary nonabelian proper subdirect carriers on changed coordinates.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

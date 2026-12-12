@@ -1,15 +1,20 @@
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Fintype.Fin
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Fintype.Fin
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! A small denominator-cleared root census bound: integer vectors in
 eight coordinates, of energy eight and common coordinate parity, have
 at most 512 possibilities. No exceptional root table is enumerated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -75,10 +80,10 @@ theorem even_pattern_covers (y : Fin 8→ℤ) (hy : (∑i,y i^2)=8)
   funext k
   by_cases hki : k=i
   · subst k
-    simpa [evenPattern,Pi.single_apply,hij,Ne.symm hij] using hs.symm
+    simpa [evenPattern,Pi.single_apply,hij,Ne.symm hij] using! hs.symm
   by_cases hkj : k=j
   · subst k
-    simpa [evenPattern,Pi.single_apply,hij,Ne.symm hij] using ht.symm
+    simpa [evenPattern,Pi.single_apply,hij,Ne.symm hij] using! ht.symm
   have hk : y k=0 := by
     by_contra hk
     have hmem : k∈S := Finset.mem_filter.mpr ⟨Finset.mem_univ _,hk⟩

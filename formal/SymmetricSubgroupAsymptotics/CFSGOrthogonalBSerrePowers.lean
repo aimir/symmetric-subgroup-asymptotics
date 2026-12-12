@@ -1,11 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBMatrixOpposition
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPositiveCommutation
-import SymmetricSubgroupAsymptotics.CFSGCubicRootAdjoint
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBMatrixOpposition
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBPositiveCommutation
+public import SymmetricSubgroupAsymptotics.CFSGCubicRootAdjoint
+
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+@[expose] public section
 
 /-! Actual Serre adjoint powers, with the short-root cube-zero case
 handled separately from the long-root square-zero case. -/
 set_option autoImplicit false
 set_option Elab.async false
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreMatrices
 variable (R : Type*) [CommRing R] (r : ℕ)
 

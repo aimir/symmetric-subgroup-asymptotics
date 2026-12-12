@@ -1,11 +1,16 @@
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.GroupTheory.Index
+module
+
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! A faithful permutation family can be counted by chosen normalizations
 and actual realization images. Neither a canonical representative nor
 uniqueness of the decomposition is needed. The subgroup version retains
 the literal index when passing to the full automorphism group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFinitePermutationEncoding
 
@@ -28,7 +33,7 @@ theorem card_le_normalization_mul_realization
     intro x
     apply (normalization (f a)).injective
     rw [hr a x, he, ← hr b x, hf]
-  simpa only [Nat.card_prod] using Nat.card_le_card_of_injective code hi
+  simpa only [Nat.card_prod] using! Nat.card_le_card_of_injective code hi
 
 theorem card_le_index_mul_normalization_mul_realization
     {G F R X : Type*} [Group G] [Finite G] [Finite F] [Finite R]

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.EpimorphismKernelLabels
-import Mathlib.GroupTheory.Sylow
+module
+
+public import SymmetricSubgroupAsymptotics.EpimorphismKernelLabels
+public import Mathlib.GroupTheory.Sylow
+
+@[expose] public section
 
 /-! Maps to an actual finite p-group are determined by their restriction
 to any one original Sylow subgroup. Surjective maps remain surjective.
@@ -16,7 +20,7 @@ theorem sylow_restrict_surjective (P : Sylow p J) (hQ : IsPGroup p Q)
     (f : J→*Q) (hf : Function.Surjective f) :
     Function.Surjective (f.comp (P:Subgroup J).subtype) := by
   have ht : (⊤:Subgroup Q)=(P:Subgroup J).map f :=
-    (P.mapSurjective hf).is_maximal' (hQ.to_subgroup ⊤) le_top
+    (P.mapSurjective hf).maximal_isPGroup.eq_of_ge (hQ.to_subgroup ⊤) le_top
   intro q
   have hq : q∈(P:Subgroup J).map f := ht ▸ Subgroup.mem_top q
   obtain ⟨x,hx,hfx⟩ := hq

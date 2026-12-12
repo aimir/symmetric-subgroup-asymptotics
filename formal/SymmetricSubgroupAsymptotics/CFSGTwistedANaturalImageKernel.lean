@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalCommutant
-import SymmetricSubgroupAsymptotics.CFSGUnitConjugation
-import Mathlib.GroupTheory.Subgroup.Center
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalCommutant
+public import SymmetricSubgroupAsymptotics.CFSGUnitConjugation
+public import Mathlib.GroupTheory.Subgroup.Center
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+@[expose] public section
 
 /-!
 # The actual natural A-image kernel

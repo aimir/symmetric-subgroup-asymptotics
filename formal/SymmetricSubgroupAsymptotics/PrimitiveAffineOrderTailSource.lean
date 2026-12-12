@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineCyclicSource
-import SymmetricSubgroupAsymptotics.Non2PreE7SaprimOddLargeAffine
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineCyclicSource
+public import SymmetricSubgroupAsymptotics.Non2PreE7SaprimOddLargeAffine
+
+@[expose] public section
 
 /-!
 # A catalogue-free order-tail source for medium affine degree
@@ -13,6 +17,7 @@ hypothesis or a finite catalogue.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -140,7 +145,7 @@ def axis
       (QuotientGroup.quotientMulEquivOfEq hN).trans QuotientGroup.quotientBot
     rw [fusionGroupEpimorphism_card_congr (MulEquiv.refl J) e]
     apply epi_le_twoPowerCeiling hgen J
-    simpa [exponent] using P.card_le_two_pow_logSquare x
+    simpa [exponent] using! P.card_le_two_pow_logSquare x
   · refine .tail ((2 : ℝ) ^ exponent w) (by positivity) ?_
     intro b J
     have hVle : P.V ≤ N.1 :=
@@ -163,7 +168,7 @@ def axis
       _ ≤ Nat.card (preE7NonPairAction w U) :=
         Nat.card_le_card_of_injective Subtype.val Subtype.val_injective
       _ ≤ 2 ^ exponent w := by
-        simpa [exponent] using P.card_le_two_pow_logSquare x
+        simpa [exponent] using! P.card_le_two_pow_logSquare x
 
 private theorem axis_mainCoefficient
     (P : PrimitiveAffineProfile (preE7NonPairAction w U) (Fin w))
@@ -225,7 +230,7 @@ private theorem coefficient_menu
         (16 * (w : ℝ) * Real.log ((w + b + 2 : ℕ) : ℝ) ^ 2) := by
   let m := exponent w
   have horder : Nat.card (preE7NonPairAction w U) ≤ 2 ^ m := by
-    simpa [m, exponent] using P.card_le_two_pow_logSquare x
+    simpa [m, exponent] using! P.card_le_two_pow_logSquare x
   have hnormal :
       Nat.card {N : Subgroup (preE7NonPairAction w U) // N.Normal} ≤
         2 ^ (m * m) := normalSubgroup_card_le_two_pow_sq m horder
@@ -237,7 +242,7 @@ private theorem coefficient_menu
       _ = 2 ^ (m * m + m) := by rw [pow_add]
       _ ≤ 2 ^ (m * m + m + 1) := Nat.pow_le_pow_right (by norm_num) (by omega)
   have hexp : m * m + m + 1 ≤ 64 * w := by
-    simpa [m] using menu_exponent hw343 hw1024
+    simpa [m] using! menu_exponent hw343 hw1024
   calc
     _ ≤ ((2 ^ (m * m + m + 1) : ℕ) : ℝ) := by
       exact_mod_cast hnat

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.InducedSylowMiddleGenerators
-import SymmetricSubgroupAsymptotics.PrimeGridMiddleCapacity
+module
+
+public import SymmetricSubgroupAsymptotics.InducedSylowMiddleGenerators
+public import SymmetricSubgroupAsymptotics.PrimeGridMiddleCapacity
+
+@[expose] public section
 
 /-! The least actual uniform tuple length simultaneously inherits every
 proved route to a generating capacity. No numerical conclusion is assumed. -/
@@ -13,7 +17,7 @@ variable {p : ℕ} [Fact p.Prime] {G V : Type} [Group G] [Finite G]
     [AddCommGroup V] [Module (ZMod p) V] [FiniteDimensional (ZMod p) V]
     (H : Subgroup G) (rho : Representation (ZMod p) H V)
 
-private theorem exists_uniform : ∃ n : ℕ,
+theorem exists_uniform : ∃ n : ℕ,
     UniformSubrepresentationGeneratorBound (Representation.ind H.subtype rho) n := by
   let P : Sylow p G := Classical.choice inferInstance
   letI : Finite (DoubleCoset.Quotient (H : Set G) ((P : Subgroup G) : Set G)) :=

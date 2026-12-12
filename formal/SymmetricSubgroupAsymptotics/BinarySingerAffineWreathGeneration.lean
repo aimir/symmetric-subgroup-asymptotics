@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.BinaryDiagonalSwapAffineGeneration
 retained Singer. It applies to each literal local-affine wreath chart. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

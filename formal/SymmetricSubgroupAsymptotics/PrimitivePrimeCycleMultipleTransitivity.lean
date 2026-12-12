@@ -4,6 +4,7 @@ import Mathlib.GroupTheory.GroupAction.Jordan
 criterion. This does not invoke the unproved general prime-cycle
 alternating-containment declaration at the end of the Mathlib module. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitivePrimeCycleMultipleTransitivity
 open MulAction

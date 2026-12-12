@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRootTorusCharacters
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorus
-import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorusRootAction
-import SymmetricSubgroupAsymptotics.CFSGFFourE6ProductTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRootTorusCharacters
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorus
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorusRootAction
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6ProductTorus
+
+@[expose] public section
 
 /-! The arithmetic two-unit characters are exactly the characters of
 the actual raw E6 torus tuple of the same original fixed F4 torus.
 Rectangular exponent composition uses the proved Cartan embedding;
 there is no replacement of the original torus by an abstract one. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix BigOperators

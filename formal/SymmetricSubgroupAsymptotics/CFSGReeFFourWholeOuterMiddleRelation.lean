@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterStarDiagramMate
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterWedgeMiddleWord
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterStarDiagramMate
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterWedgeMiddleWord
+
+@[expose] public section
 
 /-! The WHOLE original outer involution has the exact same y/r
 conjugate, joining the node-0, diagram-mate node-5 and node-1 wedge
 identities. This is a genuine word-generation reduction, with every
 higher term retained. No intrinsic head dimension is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix
@@ -90,7 +95,7 @@ private theorem raw_whole_relation (m : ℕ) :
 private theorem injective_conjugation_transfer {G H : Type*} [Group G] [Group H]
     (f : G→*H) (hf : Function.Injective f) (y r x : G)
     (h : f y*f x*(f y)⁻¹=f r*f x*(f r)⁻¹) : y*x*y⁻¹=r*x*r⁻¹ :=
-  hf (by simpa only [map_mul,map_inv] using h)
+  hf (by simpa only [map_mul,map_inv] using! h)
 
 private theorem fixed_raw_injective (m : ℕ) : Function.Injective (fixedRawHom m) := by
   intro a b h

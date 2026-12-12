@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeATransvectionProductLift
-import SymmetricSubgroupAsymptotics.CFSGTypeATransvectionProductGeometry
-import SymmetricSubgroupAsymptotics.CFSGTypeATransvectionFamilies
-import SymmetricSubgroupAsymptotics.CFSGTypeAProjectiveTransvectionRecognition
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeATransvectionProductLift
+public import SymmetricSubgroupAsymptotics.CFSGTypeATransvectionProductGeometry
+public import SymmetricSubgroupAsymptotics.CFSGTypeATransvectionFamilies
+public import SymmetricSubgroupAsymptotics.CFSGTypeAProjectiveTransvectionRecognition
+
+@[expose] public section
 
 /-! Concrete projective root families. A rank-one projective product
 lifts to the exact original product and forces a common centre or axis.
 The uniform-family theorem retains the original representative vectors
 and forms; no abstract point geometry or model correspondence is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeAProjectiveRootFamilies
@@ -24,17 +29,17 @@ theorem projective_product_common_centre_or_axis (hn : 3≤n)
       projection (transvectionSL hhu)) :
     (F ∙ v)=(F ∙ w) ∨ LinearMap.ker f=LinearMap.ker g := by
   have hSL := transvection_product_eq_of_projective_eq
-    (by simpa only [Fintype.card_fin] using hn) hfv hgw hhu he
+    (by simpa only [Fintype.card_fin] using! hn) hfv hgw hhu he
   have hlin : (LinearMap.transvection f v).comp (LinearMap.transvection g w)=
       LinearMap.transvection h u := by
     apply LinearMap.ext
     intro x
     have hh := congrArg (fun A : Matrix.SpecialLinearGroup (Fin n) F => A.toLin' x) hSL
-    dsimp only at hh
+    dsimp -failIfUnchanged only at hh
     rw [map_mul] at hh
     change (transvectionSL hfv).toLin' ((transvectionSL hgw).toLin' x)=
       (transvectionSL hhu).toLin' x at hh
-    simpa only [transvectionSL_apply,LinearMap.comp_apply,LinearMap.transvection.apply] using hh
+    simpa only [transvectionSL_apply,LinearMap.comp_apply,LinearMap.transvection.apply] using! hh
   exact product_transvection_common_centre_or_axis hf hg hv hw hlin
 
 theorem common_centre_or_axis_of_projective_products {ι : Type*} (hn : 3≤n)

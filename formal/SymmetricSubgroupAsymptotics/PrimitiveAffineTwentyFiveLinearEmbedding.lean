@@ -5,6 +5,9 @@ import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
 The prime and dimension are derived from the actual translation-module
 cardinal, not supplied as a degree-specific linear/composition datum. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineProfile
@@ -46,7 +49,7 @@ theorem degreeTwentyFive_prime_dimension
         _=Nat.card C.V := Nat.card_congr C.equiv.toEquiv
         _=P.p^Module.finrank (ZMod P.p) C.V := by
           rw [Module.natCard_eq_pow_finrank (K := ZMod P.p) (V := C.V),Nat.card_zmod]
-    simpa [PrimitiveAffineProfile.ElementaryChart.d] using hcard.symm
+    simpa [PrimitiveAffineProfile.ElementaryChart.d] using! hcard.symm
   exact twentyFive_primePower_unique P.p_prime (by norm_num : Nat.Prime 5)
     C.d_pos (by norm_num) hdegree
 
@@ -64,7 +67,7 @@ theorem exists_complementLinearEmbedding_degreeTwentyFive
   have hp_hd := P.degreeTwentyFive_prime_dimension hprimitive x
   have hp : P.p=5 := hp_hd.1
   have hfin : Module.finrank (ZMod P.p) C.V=2 := by
-    simpa [C,PrimitiveAffineProfile.ElementaryChart.d] using hp_hd.2
+    simpa [C,PrimitiveAffineProfile.ElementaryChart.d] using! hp_hd.2
   let basis : Module.Basis (Fin 2) (ZMod P.p) C.V :=
     Module.finBasisOfFinrankEq (ZMod P.p) C.V hfin
   let rho := (P.complementRepresentationCore hprimitive C x).ρ
@@ -76,7 +79,7 @@ theorem exists_complementLinearEmbedding_degreeTwentyFive
     apply P.complementRepresentationCore_injective hprimitive C x
     have hab' : Representation.asGroupHom rho a=Representation.asGroupHom rho b := by
       exact (Matrix.GeneralLinearGroup.toLin' basis).symm.injective (by
-        simpa [phi0] using hab)
+        simpa [phi0] using! hab)
     exact congrArg Units.val hab'
   let e : ZMod P.p ≃+* ZMod 5 := ZMod.ringEquivCongr hp
   let phi : P.complement x →* Matrix.GeneralLinearGroup (Fin 2) (ZMod 5) :=
@@ -88,7 +91,7 @@ theorem exists_complementLinearEmbedding_degreeTwentyFive
   ext i j
   apply e.injective
   have hij := congrArg (fun g : Matrix.GeneralLinearGroup (Fin 2) (ZMod 5) => g i j) hab
-  simpa [phi] using hij
+  simpa [phi] using! hij
 
 noncomputable def complementLinearMap_degreeTwentyFive
     (P : PrimitiveAffineProfile L (Fin 25))

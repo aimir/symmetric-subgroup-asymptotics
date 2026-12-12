@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGCenterQuotientEquiv
-import Mathlib.GroupTheory.IsPerfect
-import Mathlib.GroupTheory.Abelianization.Defs
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCenterQuotientEquiv
+public import Mathlib.GroupTheory.IsPerfect
+public import Mathlib.GroupTheory.Abelianization.Defs
+
+@[expose] public section
 
 /-! Carrier-independent comparison for the ACTUAL derived subgroup modulo
 its own full centre.  A perfect kernel of an abelian-valued homomorphism
 is precisely the derived subgroup; no finiteness or classification is used. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

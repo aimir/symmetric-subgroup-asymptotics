@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterStarColumns
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootStarHom
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateChainStarRootActions
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCharTwoSimpleConjugation
-import SymmetricSubgroupAsymptotics.CFSGAdditiveParameterConjugation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterStarColumns
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootStarHom
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateChainStarRootActions
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCharTwoSimpleConjugation
+public import SymmetricSubgroupAsymptotics.CFSGAdditiveParameterConjugation
+
+@[expose] public section
 
 /-! Literal root-GROUP conjugation on the selected four-root E6 slice.
 The coordinate shears and swaps are bound to actual selected root units
 by the proved A2 and Weyl identities, not inferred from one-column tests.
 No assertion is made about the other head pieces or higher layers. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix
@@ -91,7 +96,7 @@ private theorem swapCoordinates_single (K : Type) [Field K] (j : Fin 3) (k : Fin
     constructor
     · intro h
       have hh := congrArg (Equiv.swap j.castSucc j.succ) h
-      simpa only [Equiv.swap_apply_self] using hh
+      simpa only [Equiv.swap_apply_self] using! hh
     · intro h
       rw [h,Equiv.swap_apply_self]
   by_cases hl : l=Equiv.swap j.castSucc j.succ k

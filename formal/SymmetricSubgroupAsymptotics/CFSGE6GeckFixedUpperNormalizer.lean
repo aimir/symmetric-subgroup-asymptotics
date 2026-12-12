@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckOvergroupCellExtraction
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedPositiveSylow
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckOvergroupCellExtraction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedPositiveSylow
+
+@[expose] public section
 
 /-! The upper envelope inside the actual fixed-action preimage is the
 literal normalizer of the fixed upper subgroup there. The reverse
@@ -62,7 +66,7 @@ theorem fixed_upper_normalizer_inter_preimage_le (K : Type) [Field K] [Finite K]
   have hreg := (Subgroup.mem_normalizer_iff.mp hdInv (regularMatrix K).val).mp
     (regularMatrix_mem_signedFixed K sigma)
   have hpositive : d⁻¹*(regularMatrix K).val*d∈Positive K := by
-    simpa only [inv_inv] using hreg.1
+    simpa only [inv_inv] using! hreg.1
   let g : MatrixGroup K := ⟨d,hdH⟩
   have hg : g⁻¹*regularMatrix K*g∈AmbientPositive K := hpositive
   have hn := regular_unique_positive K g hg

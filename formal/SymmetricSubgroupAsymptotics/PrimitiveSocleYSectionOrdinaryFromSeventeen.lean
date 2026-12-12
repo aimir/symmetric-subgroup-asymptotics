@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorSixOrdinaryFromSeventeen
-import SymmetricSubgroupAsymptotics.PrimitiveSocleYSectionOrdinaryTail
-import SymmetricSubgroupAsymptotics.CFSGYSixDerivedGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleOneFactorSixOrdinaryFromSeventeen
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleYSectionOrdinaryTail
+public import SymmetricSubgroupAsymptotics.CFSGYSixDerivedGenerators
+
+@[expose] public section
 
 /-! Actual four-arm-product generation pays every one-factor primitive
 Y-section model from degree17. Its source is the original derived FULL
 central quotient, and its numerical callback is the existing one. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleYSectionOrdinaryFromSeventeen

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGSerrePairedFixedRoots
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedA2
-import SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalFork
-import SymmetricSubgroupAsymptotics.CFSGTwistedAPairedFixedRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerrePairedFixedRoots
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedA2
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDNaturalFork
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAPairedFixedRoots
+
+@[expose] public section
 
 /-! The exchanged D fork supplies genuine paired fixed root words in
 the ORIGINAL source, for arbitrary extension-field parameters and both
 signs. Derived membership remains a separate word calculation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDPairedFixedRoots

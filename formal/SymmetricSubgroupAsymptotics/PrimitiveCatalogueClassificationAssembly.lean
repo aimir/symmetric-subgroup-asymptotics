@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.PrimitiveCatalogueAffineReduction
-import SymmetricSubgroupAsymptotics.SemisimpleOuterFactorPublished
-import SymmetricSubgroupAsymptotics.PrimitiveTernaryChiefWeightPublished
-import SymmetricSubgroupAsymptotics.MarkedC4RDTAssembly
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallWidthMenu
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveCatalogueAffineReduction
+public import SymmetricSubgroupAsymptotics.SemisimpleOuterFactorPublished
+public import SymmetricSubgroupAsymptotics.PrimitiveTernaryChiefWeightPublished
+public import SymmetricSubgroupAsymptotics.MarkedC4RDTAssembly
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallWidthMenu
+
+@[expose] public section
 
 /-!
 # Literal primitive classification and affine-consumer assembly
@@ -19,6 +23,7 @@ remain separate inputs.  Their assembler is the promised inhabitant of
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

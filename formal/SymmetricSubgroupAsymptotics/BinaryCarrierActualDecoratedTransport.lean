@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierParameterUnion
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierParameterUnion
+
+@[expose] public section
 
 /-!
 # Actual decorated transport for binary carrier profiles
@@ -18,6 +22,7 @@ here.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -75,12 +80,12 @@ abbrev Target (N Cold : ℕ) :=
     PhysicalFamily
       (N - binSupport b.1) b.1.1.1 b.1.1.2 (Fin (2 * N))
 
-private instance physicalFamilyFinite (R a T N : ℕ) :
+local instance physicalFamilyFinite (R a T N : ℕ) :
     Finite (PhysicalFamily R a T (Fin (2 * N))) := by
   unfold PhysicalFamily AssembledOrbitProfilesOn
   infer_instance
 
-private instance targetFinite (N Cold : ℕ) : Finite (Target N Cold) := by
+local instance targetFinite (N Cold : ℕ) : Finite (Target N Cold) := by
   unfold Target
   infer_instance
 

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.PrimeRelativeCharacterCoordinates
-import SymmetricSubgroupAsymptotics.BinaryCarrierDerivedRadical16T1332
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeRelativeCharacterCoordinates
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDerivedRadical16T1332
+
+@[expose] public section
 
 /-! Complete coordinates on the actual whole-original-group invariant
 derived characters. Every relation is certified modulo the original
 relative radical on the original sixteen points. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -13,9 +18,9 @@ namespace SymmetricSubgroupAsymptotics.BinaryCarrierDerivedCharacters16T1332
 abbrev Original := BinaryCarrierDerivedOrder16T1332.Original
 abbrev D := commutator Original
 abbrev Characters := primeRelativeCharacters 2 D
-private abbrev g := BinaryActionData16.node1332Generators
-private abbrev words := BinaryCarrierDerivedOrder16T1332.basisWords
-private abbrev basis := derivedWordGenerators g words
+abbrev g := BinaryActionData16.node1332Generators
+abbrev words := BinaryCarrierDerivedOrder16T1332.basisWords
+abbrev basis := derivedWordGenerators g words
 
 def originalBasis (j : Fin 6) : D :=
   ⟨basis j, (words j).eval_mem_commutator (closureGenerators g)⟩
@@ -35,7 +40,7 @@ theorem originalBasis_full : Subgroup.closure (Set.range originalBasis) = ⊤ :=
 
 def selected : Fin 4 → Fin 6 := ![1,3,4,5]
 def quotientWords : Fin 6 → List (Fin 4) := ![[],[0],[],[1],[2],[3]]
-private def residueRow : Fin 6 → Fin 4 := ![3,0,2,0,0,0]
+def residueRow : Fin 6 → Fin 4 := ![3,0,2,0,0,0]
 
 private theorem relation_pointwise : ∀ (j : Fin 6) (x : Fin 16),
     BinaryCarrierDerivedRadical16T1332.ambientRows (residueRow j) x =

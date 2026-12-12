@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSerrePositiveLowestWeight
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerrePositiveLowestWeight
+
+@[expose] public section
 
 /-! Sparse comparison of genuine original source root expressions.
 Equal positive weights and one equal opposite lowering imply equality.

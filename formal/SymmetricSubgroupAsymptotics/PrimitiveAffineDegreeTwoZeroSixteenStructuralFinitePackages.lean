@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoSixteenOneFrameFinit
 /-! Return the structural socle theorem to the exact original one-frame
 interfaces. Old normal-census drafts are not imported. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 namespace PrimitiveAffineDegreeTwoZeroSixteenStructuralFinitePackages

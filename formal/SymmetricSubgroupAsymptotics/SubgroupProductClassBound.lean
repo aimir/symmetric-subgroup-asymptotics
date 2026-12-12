@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.ConjugacyClassExtension
-import Mathlib.Algebra.Group.Pi.Lemmas
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import SymmetricSubgroupAsymptotics.ConjugacyClassExtension
+public import Mathlib.Algebra.Group.Pi.Lemmas
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 /-! Class bounds for correlated subgroups of finite products.
 The hypothesis bounds every actual subgroup of each coordinate. The proof
@@ -10,6 +14,7 @@ and it does not replace a correlated subgroup by a full product.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

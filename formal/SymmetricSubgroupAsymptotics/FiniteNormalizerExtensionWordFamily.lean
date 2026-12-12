@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.FiniteGeneratorEquivWordCertificate
 Every entry retains ordinary inclusion words, normalizer words, its literal
 power equation and seed nonmembership. No order flag replaces a group witness. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

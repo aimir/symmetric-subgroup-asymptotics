@@ -6,6 +6,9 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 eight shears belong to its original kernel by the exact preimage theorem;
 no scalar graph or outer carry certificate is needed for this width bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics

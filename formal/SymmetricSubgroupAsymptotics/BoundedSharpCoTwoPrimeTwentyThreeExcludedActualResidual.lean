@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.BoundedSharpCoOnePrimeElevenExcludedActualRe
 /-! Refine the SAME original primitive/minimal-block witnesses after Co1.
 Every prior guard is retained. The remaining literal tag is J2 alone. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BoundedSharpCoTwoPrimeTwentyThreeExcludedActualResidual
@@ -58,7 +59,7 @@ theorem refine_primitive (hhi : n ≤ 21)
   intro hs
   subst s
   exact PrimitiveSocleCoTwoPrimeTwentyThreeExclusion.not_coTwo_of_degree_le_twentyOne
-    D (by simpa only [Nat.card_fin] using hhi) e
+    D (by simpa only [Nat.card_fin] using! hhi) e
 
 theorem refine_original_nonaffine
     (h : BoundedSharpCoOnePrimeElevenExcludedActualResidual.OriginalNonaffineSporadicResidual J) :

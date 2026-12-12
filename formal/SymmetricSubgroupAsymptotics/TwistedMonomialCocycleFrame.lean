@@ -44,7 +44,7 @@ theorem twist_one (x : X) : theta 1 x=1 := by
   apply MulEquiv.ext
   intro a
   have h := hcoord 1 (fun _ : X => a) x
-  simpa only [map_one,MulAut.one_apply,one_smul] using h.symm
+  simpa only [map_one,MulAut.one_apply,one_smul] using! h.symm
 
 /-- The root action is the actual twist on the actual point stabilizer. -/
 def rootAction (x0 : X) : MulAction.stabilizer Q x0 →* MulAut A where
@@ -63,7 +63,7 @@ def rootRestriction (x0 : X) (c : Cocycle rho) :
     have hh : (h : Q) • x0=x0 := h.property
     have hc : (rho (h : Q) (c.val (k : Q))) x0=
         theta (h : Q) x0 (c.val (k : Q) x0) := by
-      simpa only [hh] using hcoord (h : Q) (c.val (k : Q)) x0
+      simpa only [hh] using! hcoord (h : Q) (c.val (k : Q)) x0
     change c.val ((h : Q)*(k : Q)) x0=
       c.val (h : Q) x0*theta (h : Q) x0 (c.val (k : Q) x0)
     exact (congrFun (c.property (h : Q) (k : Q)) x0).trans
@@ -102,7 +102,7 @@ theorem recovery (x0 : X) (t : X → Q) (ht : ∀ x : X, t x • x0=x)
       (congrArg (fun a : A => c.val q (q • x)*a) (hcoord q (c.val (t x)) x))
   have hc : (rho (t (q • x)) (c.val (h : Q))) (q • x)=
       theta (t (q • x)) x0 (c.val (h : Q) x0) := by
-    simpa only [ht (q • x)] using hcoord (t (q • x)) (c.val (h : Q)) x0
+    simpa only [ht (q • x)] using! hcoord (t (q • x)) (c.val (h : Q)) x0
   have hright : c.val (t (q • x)*(h : Q)) (q • x)=
       frame rho t c (q • x)*theta (t (q • x)) x0 (c.val (h : Q) x0) :=
     (congrFun (c.property (t (q • x)) (h : Q)) (q • x)).trans
@@ -115,7 +115,7 @@ theorem recovery (x0 : X) (t : X → Q) (ht : ∀ x : X, t x • x0=x)
         congrArg (fun z : Q => c.val z (q • x)) hpath
       _=_ := hright
   have he' := congrArg (fun a : A => a*(theta q x (frame rho t c x))⁻¹) he
-  simpa only [mul_assoc,mul_inv_cancel,mul_one] using he'
+  simpa only [mul_assoc,mul_inv_cancel,mul_one] using! he'
 
 def encode (x0 : X) (t : X → Q) (c : Cocycle rho) :
     (X → A) × Cocycle (rootAction rho theta hcoord x0) :=
@@ -132,7 +132,7 @@ theorem encode_injective (x0 : X) (t : X → Q) (ht : ∀ x : X, t x • x0=x) :
   have hh : c.val q (q • (q⁻¹ • x))=d.val q (q • (q⁻¹ • x)) := by
     rw [recovery rho theta hcoord x0 t ht c q (q⁻¹ • x),
       recovery rho theta hcoord x0 t ht d q (q⁻¹ • x),hu,hr]
-  simpa only [smul_inv_smul] using hh
+  simpa only [smul_inv_smul] using! hh
 
 /-- Finite count requires finiteness of the target root-cocycle set, not
 finiteness of Q itself. The injection above is unrestricted. -/
@@ -143,7 +143,7 @@ theorem card_le_frame_root [Finite X] [Finite A] (x0 : X)
       Nat.card A ^ Nat.card X*Nat.card (Cocycle (rootAction rho theta hcoord x0)) := by
   have h := Nat.card_le_card_of_injective (encode rho theta hcoord x0 t)
     (encode_injective rho theta hcoord x0 t ht)
-  simpa only [Nat.card_prod,Nat.card_fun] using h
+  simpa only [Nat.card_prod,Nat.card_fun] using! h
 
 def transversal [MulAction.IsPretransitive Q X] (x0 : X) (x : X) : Q :=
   Classical.choose (MulAction.exists_smul_eq Q x0 x)

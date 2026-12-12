@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.SingletonExtensionExact
-import SymmetricSubgroupAsymptotics.BinaryFamilies
-import SymmetricSubgroupAsymptotics.MarkerZeroDefect
+module
+
+public import SymmetricSubgroupAsymptotics.SingletonExtensionExact
+public import SymmetricSubgroupAsymptotics.BinaryFamilies
+public import SymmetricSubgroupAsymptotics.MarkerZeroDefect
+
+@[expose] public section
 
 /-!
 # The exact odd singleton branch of the binary error
@@ -11,6 +15,7 @@ freeness makes the choice recoverable, so this is an exact physical count.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

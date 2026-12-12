@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7CharacterCertificateInstances
-import SymmetricSubgroupAsymptotics.GrowingMenuMassLogSquared
-import SymmetricSubgroupAsymptotics.Non2PreE7NonPairMenuMassAggregation
-import SymmetricSubgroupAsymptotics.Non2PreE7NumericalEarlierPackage
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7CharacterCertificateInstances
+public import SymmetricSubgroupAsymptotics.GrowingMenuMassLogSquared
+public import SymmetricSubgroupAsymptotics.Non2PreE7NonPairMenuMassAggregation
+public import SymmetricSubgroupAsymptotics.Non2PreE7NumericalEarlierPackage
+
+@[expose] public section
 
 /-!
 # Complete numerical menu for the character-certificate template
@@ -13,6 +17,7 @@ datum that cannot be recovered from separate worst-case axis bounds.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -162,7 +167,7 @@ theorem preE7CharacterMainEnvelope (lit : PreE7CharacterLiterature) :
     have := (Finset.mem_Ico.mp hw).2
     omega
   simpa only [zero_mul, zero_add, one_mul, hwb, Nat.cast_add,
-    Nat.cast_ofNat] using
+    Nat.cast_ofNat] using!
     (preE7CharacterMainCoefficient_bound lit j (n - w))
 
 theorem preE7CharacterTailEnvelope (lit : PreE7CharacterLiterature) :
@@ -174,7 +179,7 @@ theorem preE7CharacterTailEnvelope (lit : PreE7CharacterLiterature) :
     have := (Finset.mem_Ico.mp hw).2
     omega
   simpa only [zero_mul, zero_add, one_mul, hwb, Nat.cast_add,
-    Nat.cast_ofNat] using
+    Nat.cast_ofNat] using!
     (preE7CharacterTailCoefficient_bound lit j (n - w))
 
 theorem preE7CharacterMainMenuMass

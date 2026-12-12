@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveGeneration
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeOpposition
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOvergroupWeylExtraction
-import SymmetricSubgroupAsymptotics.CFSGTrialityFixedField
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveGeneration
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRelativeOpposition
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOvergroupWeylExtraction
+public import SymmetricSubgroupAsymptotics.CFSGTrialityFixedField
+
+@[expose] public section
 
 /-! The four literal signed simple parameter charts generate the whole
 actual relative-root group J. The proof uses proved fixed-section height
@@ -85,10 +89,10 @@ theorem fixedRootGenerated_le_of_simple_parameters (q : CFSG.PrimePower)
       cases a
       · rw [expandRelative,wordUnit_append]
         apply H.mul_mem _ ih
-        simpa only [word_eq_canonicalWord,CFSGTrialityGeckFixedRootWords.shortWeyl] using hshortW
+        simpa only [word_eq_canonicalWord,CFSGTrialityGeckFixedRootWords.shortWeyl] using! hshortW
       · rw [expandRelative,wordUnit_append]
         apply H.mul_mem _ ih
-        simpa only [word_eq_canonicalWord,longWeyl] using hlongW
+        simpa only [word_eq_canonicalWord,longWeyl] using! hlongW
   have hO : relativeOpposition (q.Extension 3)∈H := hword oppositionRelativeWord
   have hnegative : signedFixed (q.Extension 3) (definingFieldAutomorphism q 3) true≤H := by
     rw [←fixed_positive_image_eq_fixed_negative]

@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBOuterCardinality
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexBounds
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBCharTwoSimpleIndex
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsBounds
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBOuterCardinality
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexBounds
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBCharTwoSimpleIndex
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphismsBounds
+
+@[expose] public section
 
 /-! Both simple-index conclusions for the original B family. Odd
 characteristic uses the checked actual polar reconstruction and SO index;
 characteristic two uses the checked original B-to-C projective equivalence.
 No automorphism-recognition or quantitative classical-group input remains. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

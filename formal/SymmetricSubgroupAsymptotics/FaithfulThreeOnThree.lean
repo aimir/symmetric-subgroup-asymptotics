@@ -12,6 +12,7 @@ permutation image with `A₃`; no classification input is assumed.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -32,7 +33,8 @@ private theorem orderThree_subgroup_perm_finThree_eq_alternating
     rcases Int.units_eq_one_or (Equiv.Perm.sign g) with hsign | hsign
     · exact hsign
     · rw [hsign] at hsignpow
-      norm_num at hsignpow
+      have hc := congrArg (fun u : ℤˣ => (u : ℤ)) hsignpow
+      norm_num at hc
   apply Subgroup.eq_of_le_of_card_ge hle
   rw [nat_card_alternatingGroup, hT]
   norm_num [Nat.card_eq_fintype_card]
@@ -46,7 +48,7 @@ theorem faithful_three_on_three_isPretransitive
     MulAction.IsPretransitive G X := by
   letI : Fintype X := Fintype.ofFinite X
   let e : X ≃ Fin 3 := Fintype.equivOfCardEq (by
-    simpa only [Nat.card_eq_fintype_card, Fintype.card_fin] using hX)
+    simpa only [Nat.card_eq_fintype_card, Fintype.card_fin] using! hX)
   let tau : G →* Equiv.Perm (Fin 3) :=
     e.permCongrHom.toMonoidHom.comp (MulAction.toPermHom G X)
   have htau : Function.Injective tau := by
@@ -55,7 +57,7 @@ theorem faithful_three_on_three_isPretransitive
     intro x
     have hgh' : MulAction.toPermHom G X g =
         MulAction.toPermHom G X h :=
-      e.permCongrHom.injective (by simpa [tau] using hgh)
+      e.permCongrHom.injective (by simpa [tau] using! hgh)
     exact DFunLike.congr_fun hgh' x
   let T : Subgroup (Equiv.Perm (Fin 3)) := tau.range
   have hTcard : Nat.card T = 3 := by

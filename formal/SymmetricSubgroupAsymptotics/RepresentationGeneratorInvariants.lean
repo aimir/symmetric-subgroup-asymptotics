@@ -1,6 +1,10 @@
-import Mathlib.RepresentationTheory.Invariants
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Algebra.Group.Subgroup.Lattice
+module
+
+public import Mathlib.RepresentationTheory.Invariants
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Algebra.Group.Subgroup.Lattice
+
+@[expose] public section
 
 /-! Fixedness under the original generators determines all invariants.
 This algebraic helper is independent of asymptotic counting and capacity. -/

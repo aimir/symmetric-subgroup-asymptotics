@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarOpposedScalarCoherence
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveGraph
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticPolarOpposedScalarCoherence
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveGraph
+
+@[expose] public section
 
 /-! The two literal coordinate halves of the original split quadratic
 space are opposed maximal singular spaces, with nondegenerate cross
 pairing. These coordinate facts hold in every characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDOpposedSpaces
 open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDIndexPositiveSpace
@@ -46,7 +51,7 @@ def negativeEmbedding (r : ℕ) : (Fin r→K)→ₗ[K](Index r→K) :=
   (negativeSpace K r).subtype.comp (negativeEquiv K r).toLinearMap
 
 theorem negativeSpace_finrank (r : ℕ) : Module.finrank K (negativeSpace K r)=r := by
-  simpa using (negativeEquiv K r).finrank_eq.symm
+  simpa using! (negativeEquiv K r).finrank_eq.symm
 
 theorem negativeSpace_singular (r : ℕ) (v : Index r→K) (hv : v∈negativeSpace K r) :
     splitQuadraticForm K r v=0 := by
@@ -90,7 +95,7 @@ theorem cross_positive_nondegenerate (r : ℕ) (y : Index r→K)
     have he := LinearMap.congr_fun hf ⟨Pi.single (Sum.inl i) 1,hp⟩
     change (splitQuadraticForm K r).polarBilin y (Pi.single (Sum.inl i) 1)=0 at he
     rw [splitQuadraticForm_polar] at he
-    simpa [polar,leftPart,rightPart,dotProduct,Pi.single_apply] using he
+    simpa [polar,leftPart,rightPart,dotProduct,Pi.single_apply] using! he
 
 theorem cross_negative_nondegenerate (r : ℕ) (x : Index r→K)
     (hx : x∈positiveSpace K r) (hx0 : x≠0) :
@@ -105,7 +110,7 @@ theorem cross_negative_nondegenerate (r : ℕ) (x : Index r→K)
     have he := LinearMap.congr_fun hf ⟨Pi.single (Sum.inr i) 1,hn⟩
     change (splitQuadraticForm K r).polarBilin x (Pi.single (Sum.inr i) 1)=0 at he
     rw [splitQuadraticForm_polar] at he
-    simpa [polar,leftPart,rightPart,dotProduct,Pi.single_apply] using he
+    simpa [polar,leftPart,rightPart,dotProduct,Pi.single_apply] using! he
 
 theorem exists_common_ratio (s : ℕ)
     (f : Points (splitQuadraticForm K (s+3))≃Points (splitQuadraticForm K (s+3)))

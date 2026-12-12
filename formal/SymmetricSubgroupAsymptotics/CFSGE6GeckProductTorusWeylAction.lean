@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorus
-import SymmetricSubgroupAsymptotics.CFSGIntegerReflectionPowerHom
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylTorusNormalization
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordDegree
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckProductTorus
+public import SymmetricSubgroupAsymptotics.CFSGIntegerReflectionPowerHom
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylTorusNormalization
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordDegree
+
+@[expose] public section
 
 /-! Literal Weyl-word conjugation of the actual six-coordinate E6
 product torus. Each exponent reflection follows from the checked
 matrix torus-generator relation, rather than a torus-recognition premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix

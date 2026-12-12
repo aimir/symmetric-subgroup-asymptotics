@@ -8,6 +8,9 @@ finite25/5 facts and original order/trace estimates. No primitive composition
 length hypothesis, or stronger degree81 soluble-complement order theorem,
 is requested. Degree64 remains an explicit excluded degree here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
@@ -54,12 +57,12 @@ private noncomputable def solubleSource27
     (hprimitive : MulAction.IsPreprimitive
       (preE7NonPairAction 27 U) (Fin 27))
     (P : PrimitiveAffineProfile (preE7NonPairAction 27 U) (Fin 27))
-    (hsolvable : IsSolvable (P.complement ⟨0, by norm_num⟩)) :
+    (hsolvable : Group.IsSolvable (P.complement ⟨0, by norm_num⟩)) :
     PreE7RankTailOwnerSourceData 27 U := by
   let x : Fin 27 := ⟨0, by norm_num⟩
   by_cases hnontrivial : Nontrivial (P.complement x)
   · letI : Nontrivial (P.complement x) := hnontrivial
-    letI : IsSolvable (P.complement x) := hsolvable
+    letI : Group.IsSolvable (P.complement x) := hsolvable
     let D : SolubleDerivedLength (P.complement x) :=
       Classical.choice (SolubleDerivedLength.nonempty _ inferInstance)
     apply PrimitiveAffineSolubleOddOrderSource.toRankTailOwnerSource
@@ -77,7 +80,7 @@ private noncomputable def solubleSource27
       order_le := by
         have hcomp : Nat.card (P.complement x) = 1 :=
           Nat.card_eq_one_iff_unique.mpr ⟨inferInstance, inferInstance⟩
-        have hV : Nat.card P.V = 27 := by simpa using P.card_eq x
+        have hV : Nat.card P.V = 27 := by simpa using! P.card_eq x
         rw [← (P.isComplement'_complement x).card_mul, hcomp, hV]
         norm_num
       slope_window := by
@@ -92,12 +95,12 @@ private noncomputable def solubleSource49
     (hprimitive : MulAction.IsPreprimitive
       (preE7NonPairAction 49 U) (Fin 49))
     (P : PrimitiveAffineProfile (preE7NonPairAction 49 U) (Fin 49))
-    (hsolvable : IsSolvable (P.complement ⟨0, by norm_num⟩)) :
+    (hsolvable : Group.IsSolvable (P.complement ⟨0, by norm_num⟩)) :
     PreE7RankTailOwnerSourceData 49 U := by
   let x : Fin 49 := ⟨0, by norm_num⟩
   by_cases hnontrivial : Nontrivial (P.complement x)
   · letI : Nontrivial (P.complement x) := hnontrivial
-    letI : IsSolvable (P.complement x) := hsolvable
+    letI : Group.IsSolvable (P.complement x) := hsolvable
     let D : SolubleDerivedLength (P.complement x) :=
       Classical.choice (SolubleDerivedLength.nonempty _ inferInstance)
     apply PrimitiveAffineSolubleOddOrderSource.toRankTailOwnerSource
@@ -115,7 +118,7 @@ private noncomputable def solubleSource49
       order_le := by
         have hcomp : Nat.card (P.complement x) = 1 :=
           Nat.card_eq_one_iff_unique.mpr ⟨inferInstance, inferInstance⟩
-        have hV : Nat.card P.V = 49 := by simpa using P.card_eq x
+        have hV : Nat.card P.V = 49 := by simpa using! P.card_eq x
         rw [← (P.isComplement'_complement x).card_mul, hcomp, hV]
         norm_num
       slope_window := by
@@ -131,7 +134,7 @@ private theorem margin8
     (hprimitive : MulAction.IsPreprimitive
       (preE7NonPairAction 8 U) (Fin 8))
     (x : Fin 8) (T : FixedTargetCompositionTrace (P.complement x))
-    (hnonsolvable : ¬ IsSolvable (P.complement x)) :
+    (hnonsolvable : ¬ Group.IsSolvable (P.complement x)) :
     preE7CharacterRho * 8 ≤ ((evenWidth 8 : ℝ) - 2) / 8 -
       (fixedTargetCompositionGamma * T.envelope.abelianLength +
         P.bottomHalfSlope) := by
@@ -146,7 +149,7 @@ private theorem margin25
     (hprimitive : MulAction.IsPreprimitive
       (preE7NonPairAction 25 U) (Fin 25))
     (x : Fin 25) (T : FixedTargetCompositionTrace (P.complement x))
-    (hnonsolvable : ¬ IsSolvable (P.complement x)) :
+    (hnonsolvable : ¬ Group.IsSolvable (P.complement x)) :
     preE7CharacterRho * 25 ≤ ((evenWidth 25 : ℝ) - 2) / 8 -
       (fixedTargetCompositionGamma * T.envelope.abelianLength +
         P.bottomHalfSlope) := by
@@ -161,7 +164,7 @@ private theorem margin27
     (hprimitive : MulAction.IsPreprimitive
       (preE7NonPairAction 27 U) (Fin 27))
     (x : Fin 27) (T : FixedTargetCompositionTrace (P.complement x))
-    (hnonsolvable : ¬ IsSolvable (P.complement x)) :
+    (hnonsolvable : ¬ Group.IsSolvable (P.complement x)) :
     preE7CharacterRho * 27 ≤ ((evenWidth 27 : ℝ) - 2) / 8 -
       (fixedTargetCompositionGamma * T.envelope.abelianLength +
         P.bottomHalfSlope) := by
@@ -175,7 +178,7 @@ private noncomputable def source8
     (hprimitive : MulAction.IsPreprimitive
       (preE7NonPairAction 8 U) (Fin 8))
     (P : PrimitiveAffineProfile (preE7NonPairAction 8 U) (Fin 8))
-    (hnonsolvable : ¬ IsSolvable
+    (hnonsolvable : ¬ Group.IsSolvable
       (P.complement ⟨0, by norm_num⟩)) :
     PreE7RankTailOwnerSourceData 8 U := by
   let x : Fin 8 := ⟨0, by norm_num⟩
@@ -190,7 +193,7 @@ private noncomputable def source8OfDegree
     (hp : MulAction.IsPreprimitive (preE7NonPairAction w U) (Fin w))
     (P : PrimitiveAffineProfile (preE7NonPairAction w U) (Fin w))
     (hw : w = 8)
-    (hn : ¬ IsSolvable (P.complement ⟨0, by omega⟩)) :
+    (hn : ¬ Group.IsSolvable (P.complement ⟨0, by omega⟩)) :
     PreE7RankTailOwnerSourceData w U := by
   subst w
   exact source8 U hp P hn
@@ -200,7 +203,7 @@ private noncomputable def source25
     (hprimitive : MulAction.IsPreprimitive
       (preE7NonPairAction 25 U) (Fin 25))
     (P : PrimitiveAffineProfile (preE7NonPairAction 25 U) (Fin 25))
-    (hnonsolvable : ¬ IsSolvable
+    (hnonsolvable : ¬ Group.IsSolvable
       (P.complement ⟨0, by norm_num⟩)) :
     PreE7RankTailOwnerSourceData 25 U := by
   let x : Fin 25 := ⟨0, by norm_num⟩
@@ -215,7 +218,7 @@ private noncomputable def source27
     (hprimitive : MulAction.IsPreprimitive
       (preE7NonPairAction 27 U) (Fin 27))
     (P : PrimitiveAffineProfile (preE7NonPairAction 27 U) (Fin 27))
-    (hnonsolvable : ¬ IsSolvable
+    (hnonsolvable : ¬ Group.IsSolvable
       (P.complement ⟨0, by norm_num⟩)) :
     PreE7RankTailOwnerSourceData 27 U := by
   let x : Fin 27 := ⟨0, by norm_num⟩
@@ -241,7 +244,7 @@ private noncomputable def source32OfDegree
     (hp : MulAction.IsPreprimitive (preE7NonPairAction w U) (Fin w))
     (P : PrimitiveAffineProfile (preE7NonPairAction w U) (Fin w))
     (hw : w = 32)
-    (hn : ¬ IsSolvable (P.complement ⟨0, by omega⟩)) :
+    (hn : ¬ Group.IsSolvable (P.complement ⟨0, by omega⟩)) :
     PreE7RankTailOwnerSourceData w U := by
   subst w
   exact CFSGPrimitiveAffineBinaryFiveSource.source32 hindex U hp P hn
@@ -251,7 +254,7 @@ private noncomputable def source128OfDegree
     (hp : MulAction.IsPreprimitive (preE7NonPairAction w U) (Fin w))
     (P : PrimitiveAffineProfile (preE7NonPairAction w U) (Fin w))
     (hw : w = 128)
-    (hn : ¬ IsSolvable (P.complement ⟨0, by omega⟩)) :
+    (hn : ¬ Group.IsSolvable (P.complement ⟨0, by omega⟩)) :
     PreE7RankTailOwnerSourceData w U := by
   subst w
   exact CFSGPrimitiveAffineOrderTraceSources.source128 U hp P hn
@@ -261,7 +264,7 @@ private noncomputable def source256OfDegree
     (hp : MulAction.IsPreprimitive (preE7NonPairAction w U) (Fin w))
     (P : PrimitiveAffineProfile (preE7NonPairAction w U) (Fin w))
     (hw : w = 256)
-    (hn : ¬ IsSolvable (P.complement ⟨0, by omega⟩)) :
+    (hn : ¬ Group.IsSolvable (P.complement ⟨0, by omega⟩)) :
     PreE7RankTailOwnerSourceData w U := by
   subst w
   exact CFSGPrimitiveAffineOrderTraceSources.source256 U hp P hn
@@ -296,12 +299,12 @@ noncomputable def primitiveOwnerAwaySixteenAndSixtyFour
   · have hw6 : 6 ≤ w := by
       rcases hweven with ⟨k, hk⟩
       omega
-    by_cases hsolvable : IsSolvable (P.complement x)
+    by_cases hsolvable : Group.IsSolvable (P.complement x)
     · exact primitiveAffineEvenSoluble_rankTailOwnerSourceData
         U hw6 hw1024' hweven hprimitive P hsolvable
     · by_cases hw128 : 128 ≤ w
       · have hp2 : P.p = 2 := P.prime_eq_two_of_even_degree x hweven
-        have htwo : w = 2 ^ d := by simpa [hp2] using hdegree
+        have htwo : w = 2 ^ d := by simpa [hp2] using! hdegree
         have hdlo : 7 ≤ d := by
           by_contra h
           have hd : d ≤ 6 := by omega
@@ -317,18 +320,18 @@ noncomputable def primitiveOwnerAwaySixteenAndSixtyFour
         have hcases : w = 128 ∨ w = 256 := by
           interval_cases d <;> norm_num at htwo ⊢ <;> omega
         by_cases h128 : w = 128
-        · exact source128OfDegree U hprimitive P h128 (by simpa only [x] using hsolvable)
+        · exact source128OfDegree U hprimitive P h128 (by simpa only [x] using! hsolvable)
         · exact source256OfDegree U hprimitive P (hcases.resolve_left h128)
-            (by simpa only [x] using hsolvable)
+            (by simpa only [x] using! hsolvable)
       · have hp2 : P.p = 2 := P.prime_eq_two_of_even_degree x hweven
-        have htwo : w = 2 ^ d := by simpa [hp2] using hdegree
+        have htwo : w = 2 ^ d := by simpa [hp2] using! hdegree
         have hsmall := twoPower_lt128_classification htwo hw5 (by omega)
         by_cases h8 : w = 8
-        · exact source8OfDegree U hprimitive P h8 (by simpa only [x] using hsolvable)
+        · exact source8OfDegree U hprimitive P h8 (by simpa only [x] using! hsolvable)
         by_cases h16 : w = 16
         · exact False.elim (hnot16 h16)
         by_cases h32 : w = 32
-        · exact source32OfDegree hindex U hprimitive P h32 (by simpa only [x] using hsolvable)
+        · exact source32OfDegree hindex U hprimitive P h32 (by simpa only [x] using! hsolvable)
         · have h64 : w = 64 := by
             rcases hsmall with h | h | h | h
             · exact False.elim (h8 h)
@@ -354,19 +357,19 @@ noncomputable def primitiveOwnerAwaySixteenAndSixtyFour
       (P.complement_isSolvable_degreeNine hprimitive ⟨0, by norm_num⟩)
   by_cases h25 : w = 25
   · subst w
-    by_cases hsolvable : IsSolvable (P.complement ⟨0, by norm_num⟩)
+    by_cases hsolvable : Group.IsSolvable (P.complement ⟨0, by norm_num⟩)
     · exact primitiveAffineSolubleSmallCentral_rankTailOwnerSourceData
         solubleCentral hgen hKP
         U hprimitive P (Or.inr rfl) hsolvable
     · exact source25 U hprimitive P hsolvable
   by_cases h27 : w = 27
   · subst w
-    by_cases hsolvable : IsSolvable (P.complement ⟨0, by norm_num⟩)
+    by_cases hsolvable : Group.IsSolvable (P.complement ⟨0, by norm_num⟩)
     · exact solubleSource27 hgen U hprimitive P hsolvable
     · exact source27 U hprimitive P hsolvable
   by_cases h49 : w = 49
   · subst w
-    by_cases hsolvable : IsSolvable (P.complement ⟨0, by norm_num⟩)
+    by_cases hsolvable : Group.IsSolvable (P.complement ⟨0, by norm_num⟩)
     · exact solubleSource49 hgen U hprimitive P hsolvable
     · exact CFSGPrimitiveAffineOrderTraceSources.source49 U hprimitive P hsolvable
   by_cases h81 : w = 81

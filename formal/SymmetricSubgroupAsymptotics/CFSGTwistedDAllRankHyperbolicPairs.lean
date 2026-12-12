@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankCompanionLastClear
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankCompanionBlock
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankSingularOrbit
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRankTwoCompanion
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankCompanionLastClear
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankCompanionBlock
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAllRankSingularOrbit
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRankTwoCompanion
+
+@[expose] public section
 
 /-! Exact all-rank hyperbolic-pair normalization by actual relative-root
 words, including the genuine rank-two base. The defining fixed-vector
 carrier and quadratic form remain literal in every characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

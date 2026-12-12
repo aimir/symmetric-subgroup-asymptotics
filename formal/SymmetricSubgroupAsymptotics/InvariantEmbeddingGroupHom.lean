@@ -5,6 +5,7 @@ representation. In particular, explicit linear witnesses on generators
 produce an actual homomorphism into a linear group. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -40,7 +41,7 @@ def lift : G →* H where
     apply Equiv.ext
     intro i
     apply hf
-    simpa only [map_one, Equiv.Perm.one_apply] using
+    simpa only [map_one, Equiv.Perm.one_apply] using!
       (Classical.choose_spec (h 1) i).symm
   map_mul' g k := by
     apply hη

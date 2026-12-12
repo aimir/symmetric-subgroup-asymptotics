@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.BinaryPairFramePairing
 Only word evaluation on two original points is checked. No group elements,
 normal subgroups, centralizers or involutions are enumerated. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

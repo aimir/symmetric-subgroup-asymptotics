@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7TwoFourDiagonalGroup
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7TwoFourDiagonalGroup
+
+@[expose] public section
 
 /-!
 # The literal normal menus of `Xc`, `Xg`, `Xs`
@@ -18,6 +22,7 @@ and the nonzero vectors of the base generate one of these minimal subgroups.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 
@@ -167,14 +172,14 @@ theorem VW_selfCentralizing (x : W4) (hx : ∀ v ∈ VW, x * v = v * x) : x ∈ 
         have := hx (inl (v, 1)) ⟨rfl, hv, by exact (by decide : (1 : Perm (Fin 4)) ∈ kleinSet)⟩
         rw [eq_inl_of_right x h, inl_mul_inl, inl_mul_inl] at this
         have := congrArg (fun p : Perm (Fin 4) × Perm (Fin 4) => p.1) (inl_injective this)
-        simpa using this
+        simpa using! this
       exact centralizer_kleinSet _ (hc c1 (by decide)) (hc c2 (by decide)) (hc c3 (by decide))
     · have hc : ∀ v (hv : v ∈ kleinSet), x.left.2 * v = v * x.left.2 := by
         intro v hv
         have := hx (inl (1, v)) ⟨rfl, by exact (by decide : (1 : Perm (Fin 4)) ∈ kleinSet), hv⟩
         rw [eq_inl_of_right x h, inl_mul_inl, inl_mul_inl] at this
         have := congrArg (fun p : Perm (Fin 4) × Perm (Fin 4) => p.2) (inl_injective this)
-        simpa using this
+        simpa using! this
       exact centralizer_kleinSet _ (hc c1 (by decide)) (hc c2 (by decide)) (hc c3 (by decide))
   · exfalso
     have hv0 := hx (inl (c1, 1)) ⟨rfl, by decide, by decide⟩
@@ -183,7 +188,7 @@ theorem VW_selfCentralizing (x : W4) (hx : ∀ v ∈ VW, x * v = v * x) : x ∈ 
     simp at this
     exact c1_ne_one (by
       have h2 := congrArg (fun σ => σ * (x.left.1)⁻¹) this
-      simpa using h2.symm)
+      simpa using! h2.symm)
 
 /-- In a group, a normal subgroup meeting a self-centralizing normal
 subgroup trivially is trivial. -/
@@ -200,7 +205,7 @@ theorem inf_ne_bot_of_selfCentralizing {G : Type*} [Group G] (V : Subgroup G) [h
       refine ⟨?_, V.mul_mem (hV.conj_mem v hv x) (V.inv_mem hv)⟩
       have h2 : v * x⁻¹ * v⁻¹ ∈ N := hN.conj_mem x⁻¹ (N.inv_mem hx) v
       have h3 : x * (v * x⁻¹ * v⁻¹) ∈ N := N.mul_mem hx h2
-      simpa [mul_assoc] using h3
+      simpa [mul_assoc] using! h3
     rw [h] at hc
     have h1 : x * v * x⁻¹ * v⁻¹ = 1 := (Subgroup.mem_bot).mp hc
     calc x * v = (x * v * x⁻¹ * v⁻¹) * (v * x) := by group

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionRootLabels
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckHeightTwist
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCanonicalSimpleRootLine
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWeylAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionRootLabels
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckHeightTwist
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateCanonicalSimpleRootLine
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootWeylAction
+
+@[expose] public section
 
 /-! The displayed fixed triality sections lie in the claimed ACTUAL
 positive height tails. Each conjugated factor is first placed in its
 proved original lattice root subgroup, then in the checked height closure. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

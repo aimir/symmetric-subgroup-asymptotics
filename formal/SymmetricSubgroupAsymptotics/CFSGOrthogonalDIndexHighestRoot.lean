@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveChains
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexFlagVectors
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPolarForm
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveChains
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexFlagVectors
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPolarForm
+
+@[expose] public section
 
 /-! The exact actual centre of D flag-unipotent U is its highest
 paired-root line in every characteristic. Reverse centrality uses the
 SAME original quadratic action and the fixed first exterior pair; no
 Sylow or full orthogonal identification is inferred from this result. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -55,7 +60,7 @@ theorem unipotent_commutes_highestDirection (s : ℕ) (g : unipotent K (s + 4)) 
     exact h
   apply Matrix.ext_of_mulVec_single
   intro i
-  simpa only [Matrix.mulVec_mulVec] using hv (Pi.single i 1)
+  simpa only [Matrix.mulVec_mulVec] using! hv (Pi.single i 1)
 
 def highestInU (s : ℕ) (a : K) : unipotent K (s + 4) :=
   pairInU K s 0 (secondIndex s) (zero_ne_second s) a

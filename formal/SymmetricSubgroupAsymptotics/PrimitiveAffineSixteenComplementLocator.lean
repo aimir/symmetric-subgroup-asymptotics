@@ -10,6 +10,8 @@ by the elementary faithful affine order bound. This is a dependency
 reduction, and the retained correspondence keeps its original C scope. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical Pointwise
 attribute [local instance] Fintype.ofFinite
@@ -52,12 +54,12 @@ private theorem affine_card_le_sixteen_fifth
   letI : Finite C.V := Finite.of_injective
     (fun v : C.V => C.equiv.symm (Multiplicative.ofAdd v)) C.equiv.symm.injective
   have hpower : P.p^C.d=2^4 := by
-    simpa only [hX] using (P.degree_eq_prime_pow_finrank C.equiv x).symm
+    simpa only [hX] using! (P.degree_eq_prime_pow_finrank C.equiv x).symm
   have hd : C.d=4 :=
     (prime_pow_positive_injective P.p_prime Nat.prime_two C.d_pos (by decide) hpower).2
   have hb := P.card_le_degree_pow_finrank_succ C.equiv x
   change Nat.card G ≤ Nat.card X^(C.d+1) at hb
-  simpa only [hX,hd] using hb
+  simpa only [hX,hd] using! hb
 
 /-- No new degree16 classification premise: this is deduced from the
 retained actual full primitive-degree correspondence. -/

@@ -1,10 +1,15 @@
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! Coupling a normalized central dual orbit with the same subgroup's
 exact radical-layer cardinal identity. Separate worst-case indices are
 never multiplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 
 namespace SymmetricSubgroupAsymptotics.CentralLayerOrbitCapacityNumerics

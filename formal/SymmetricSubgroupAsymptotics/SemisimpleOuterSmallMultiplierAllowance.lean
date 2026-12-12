@@ -5,6 +5,7 @@ factor2^24 at widths at least six. This is used for the actual automorphism
 coefficient of the residual order-eight quotient, not for a normal-menu
 multiplicity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
@@ -29,12 +30,12 @@ theorem outer_le_coefficient (b : ℕ) (J : Subgroup (Equiv.Perm (Fin b))) :
     rw [Nat.card_perm,Nat.card_fin] at hcard
     exact_mod_cast hcard
   unfold coefficient SemisimpleNormalChart.outerFactor
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · intro k _
     exact add_nonneg zero_le_one (C.factorWeight_nonneg
       (Real.logb_nonneg (by norm_num) (by exact_mod_cast Nat.card_pos)) k)
   · intro k _
-    simpa only [add_comm] using add_le_add_left (C.factorWeight_mono hlog k) 1
+    simpa only [add_comm] using! add_le_add_left (C.factorWeight_mono hlog k) 1
 
 private theorem logb_sq_le_four_log_sq (x : ℝ) :
     (Real.logb 2 x)^2 ≤ 4*(Real.log x)^2 := by

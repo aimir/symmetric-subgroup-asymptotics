@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.InducedElementOrbitCount
-import SymmetricSubgroupAsymptotics.TransitiveDerangement
+module
+
+public import SymmetricSubgroupAsymptotics.InducedElementOrbitCount
+public import SymmetricSubgroupAsymptotics.TransitiveDerangement
+
+@[expose] public section
 
 /-!
 # A derangement bound for induced two-space heads
@@ -89,7 +93,7 @@ theorem inducedTwoSpace_subrepresentationHead_le_index
   have hcycles := cyclicOrbitCount_mul_two_le_of_fixedBy_eq_empty g hg
   rw [(representationCharacterHeadEquiv M.toRepresentation).finrank_eq,
     hdim] at hhead
-  exact hhead.trans (by simpa only [X] using hcycles)
+  exact hhead.trans (by simpa only [X] using! hcycles)
 
 /-- Restricting an original induced representation to a subgroup does not
 invalidate the literal cyclic-orbit head bound.  The subrepresentation need
@@ -114,7 +118,7 @@ theorem inducedRestriction_subrepresentationHead_le_cyclicOrbitCount
     (H : Set G) (Subgroup.zpowers (g : G) : Set G)
   letI : Finite D := Finite.of_surjective
     (DoubleCoset.mk H (Subgroup.zpowers (g : G)))
-    (fun q ↦ ⟨q.out, DoubleCoset.out_eq' _ _ q⟩)
+    (fun q ↦ ⟨q.out, DoubleCoset.out_eq' q⟩)
   letI : Fintype D := Fintype.ofFinite D
   have hhead := subrepresentationHead_le_ambient_elementFixedSpace
     ((Representation.ind H.subtype rho).comp P.subtype) M g
@@ -129,10 +133,10 @@ theorem inducedRestriction_subrepresentationHead_le_cyclicOrbitCount
         (representationElementFixedSpace
           (Representation.ind H.subtype rho) (g : G)) ≤
       Nat.card D * Module.finrank (ZMod p) V
-    simpa only [Nat.card_eq_fintype_card] using hfixed
+    simpa only [Nat.card_eq_fintype_card] using! hfixed
   rw [Nat.card_congr
     (inducedDoubleCosetOrbitEquiv H (Subgroup.zpowers (g : G)))] at hfixed'
-  exact hhead.trans (by simpa only [D] using hfixed')
+  exact hhead.trans (by simpa only [D] using! hfixed')
 
 /-- If the restricting subgroup is transitive on the original cosets, every
 subrepresentation of an induced two-space has head at most the original
@@ -166,10 +170,10 @@ theorem inducedTwoSpace_restricted_subrepresentationHead_le_index
   have hhead := inducedRestriction_subrepresentationHead_le_cyclicOrbitCount
     H P rho g M
   have hcycles := cyclicOrbitCount_mul_two_le_of_fixedBy_eq_empty
-    (g : G) (by simpa only [X] using hg)
+    (g : G) (by simpa only [X] using! hg)
   have hhead' := hhead
   rw [hdim] at hhead'
-  exact hhead'.trans (by simpa only [X] using hcycles)
+  exact hhead'.trans (by simpa only [X] using! hcycles)
 
 end SymmetricSubgroupAsymptotics
 

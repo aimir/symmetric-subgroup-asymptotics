@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialMatrices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialMatrices
+
+@[expose] public section
 
 /-! Literal diagonal conjugation and commuting monomial-torus
 conjugates, used to extract the first root of the actual generating pair. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -32,7 +37,7 @@ theorem diagonal_conjugation (h : SL (n:=n) (F:=F)) (D : n→F)
     rw [hh]
     exact diagonal_mul_transvection D hij a hd
   have hc := congrArg (fun X : SL (n:=n) (F:=F) => X*h⁻¹) hm
-  simpa only [mul_assoc,mul_inv_cancel,mul_one] using hc
+  simpa only [mul_assoc,mul_inv_cancel,mul_one] using! hc
 
 /-- Actual monomial conjugation reindexes the torus's diagonal, even
 when the monomial lift has nontrivial signed row weights. -/

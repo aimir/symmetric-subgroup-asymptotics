@@ -1,9 +1,14 @@
-import Mathlib.GroupTheory.PGroup
-import Mathlib.GroupTheory.Index
+module
+
+public import Mathlib.GroupTheory.PGroup
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 /-! A proper subgroup of an actual finite p-group loses a factor p.
 No elementary-abelian or scalar-module structure is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.FinitePGroupProperSubgroupCardinality
 
@@ -16,7 +21,7 @@ theorem prime_mul_card_le {G : Type*} [Group G] [Finite G]
     have hz : e = 0 := Nat.eq_zero_of_not_pos hn
     apply hC
     apply Subgroup.index_eq_one.mp
-    simpa only [hz,pow_zero] using he
+    simpa only [hz,pow_zero] using! he
   have hp : p ≤ C.index := by
     calc
       p = p^1 := (pow_one p).symm

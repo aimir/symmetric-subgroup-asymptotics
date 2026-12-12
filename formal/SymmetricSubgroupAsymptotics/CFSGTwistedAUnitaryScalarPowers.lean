@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.FieldTheory.Finite.Basic
+module
+
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.FieldTheory.Finite.Basic
+
+@[expose] public section
 
 /-! Scalar rigidity for two actual p-elements in defining characteristic.
 It uses their genuine p-power orders and injectivity of Frobenius, not a

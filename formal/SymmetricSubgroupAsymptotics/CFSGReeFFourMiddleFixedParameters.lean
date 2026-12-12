@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleWordInjective
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleWordInjective
+
+@[expose] public section
 
 /-! The genuine middle fixed-root parameter map is injective, and its
 range inside the pinned original fixed subgroup has exactly q squared
 points. No derived or central-quotient passage is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFixedParameters

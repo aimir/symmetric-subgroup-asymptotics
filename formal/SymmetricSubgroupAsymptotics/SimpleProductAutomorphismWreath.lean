@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.SimpleProductAutomorphismCoordinates
-import SymmetricSubgroupAsymptotics.PermutationalWreathProduct
+module
+
+public import SymmetricSubgroupAsymptotics.SimpleProductAutomorphismCoordinates
+public import SymmetricSubgroupAsymptotics.PermutationalWreathProduct
+
+@[expose] public section
 
 /-! The actual automorphism group of a finite power of a nonabelian simple
 group is its coordinate-automorphism wreath product. All coordinate maps
 are obtained from the original automorphism. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -50,7 +55,7 @@ theorem action_injective [Nontrivial T] :
       Pi.mulSingle_eq_of_ne (Ne.symm hn), map_one] at hi
     exact ht ((a.left i).injective (hi.trans (map_one _).symm))
   have hright : a.right = b.right := by
-    simpa only [Equiv.symm_symm] using congrArg Equiv.symm hrightSymm
+    simpa only [Equiv.symm_symm] using! congrArg Equiv.symm hrightSymm
   apply PermutationalWreathProduct.ext ?_ hright
   funext i
   apply MulEquiv.ext

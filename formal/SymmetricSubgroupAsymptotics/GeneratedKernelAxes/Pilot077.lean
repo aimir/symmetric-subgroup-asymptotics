@@ -1,24 +1,29 @@
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_000
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_001
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_002
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_003
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_004
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_005
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_006
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_007
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_008
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_009
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_010
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_011
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_012
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_013
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_014
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_015
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_016
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_017
-import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_018
+module
+
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_000
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_001
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_002
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_003
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_004
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_005
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_006
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_007
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_008
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_009
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_010
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_011
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_012
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_013
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_014
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_015
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_016
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_017
+public import SymmetricSubgroupAsymptotics.GeneratedKernelAxes.PilotJoin077_018
+
+@[expose] public section
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 set_option linter.unusedVariables false
@@ -26,7 +31,7 @@ noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryKernelAxes077
 local instance pilotRegistryGroup : Group Source := BinaryTopSource046.group
 
-private def child (i : Fin 19) (a : Fin 6 → ZMod 2) : Fin 19 :=
+def child (i : Fin 19) (a : Fin 6 → ZMod 2) : Fin 19 :=
   (if i.val < 9 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then PilotJoin000.child a else PilotJoin001.child a) else (if i.val < 3 then PilotJoin002.child a else PilotJoin003.child a)) else (if i.val < 6 then (if i.val < 5 then PilotJoin004.child a else PilotJoin005.child a) else (if i.val < 7 then PilotJoin006.child a else (if i.val < 8 then PilotJoin007.child a else PilotJoin008.child a)))) else (if i.val < 14 then (if i.val < 11 then (if i.val < 10 then PilotJoin009.child a else PilotJoin010.child a) else (if i.val < 12 then PilotJoin011.child a else (if i.val < 13 then PilotJoin012.child a else PilotJoin013.child a))) else (if i.val < 16 then (if i.val < 15 then PilotJoin014.child a else PilotJoin015.child a) else (if i.val < 17 then PilotJoin016.child a else (if i.val < 18 then PilotJoin017.child a else PilotJoin018.child a)))))
 private theorem le_kernel_basis : ∀ i j,
     (charts i).2.inclusion (Pi.single j 1)∈kernelChart.space := by

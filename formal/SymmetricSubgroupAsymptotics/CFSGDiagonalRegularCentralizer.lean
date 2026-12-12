@@ -1,7 +1,11 @@
-import Mathlib.Data.Matrix.Diagonal
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Data.Fin.Basic
-import Mathlib.Algebra.Field.Defs
+module
+
+public import Mathlib.Data.Matrix.Diagonal
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Data.Fin.Basic
+public import Mathlib.Algebra.Field.Defs
+
+@[expose] public section
 
 /-! A diagonal matrix commuting with one regular upper matrix is
 scalar. This entrywise statement is independent of any group realization. -/
@@ -23,7 +27,6 @@ theorem scalar_of_diagonal_regular (A B : Matrix (Fin (r + 1)) (Fin (r + 1)) K)
   have hstep (i : Fin r) : A i.castSucc i.castSucc = A i.succ i.succ := by
     have hh := congrArg (fun M : Matrix (Fin (r + 1)) (Fin (r + 1)) K =>
       M i.castSucc i.succ) hcomm
-    dsimp only at hh
     rw [hdiag, Matrix.diagonal_mul, Matrix.mul_diagonal] at hh
     change A i.castSucc i.castSucc * B i.castSucc i.succ =
       B i.castSucc i.succ * A i.succ i.succ at hh

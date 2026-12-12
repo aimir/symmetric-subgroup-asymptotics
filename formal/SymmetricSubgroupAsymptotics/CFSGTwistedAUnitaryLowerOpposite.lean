@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOuterWeyl
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOuterWeyl
+
+@[expose] public section
 
 /-! Exact lower-unitriangular characterization in the actual defining-
 fixed group: every such element lies in the SAME signed-reversal

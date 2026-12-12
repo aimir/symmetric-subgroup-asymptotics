@@ -8,6 +8,7 @@ selected original x,y generate, and conjugation is injective under the
 inherited pinned simplicity hypothesis. There is no accepted-image set
 or assumed outer-order bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuElevenOuterNormalization

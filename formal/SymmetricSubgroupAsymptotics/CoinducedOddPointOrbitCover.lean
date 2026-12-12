@@ -35,7 +35,7 @@ theorem head_le_of_coset_cover (H A : Subgroup G)
     exact ⟨j, (Quotient.sound ((MulAction.orbitRel_apply).mpr hj)).symm⟩
   have hcount : Nat.card (DoubleCoset.Quotient (H : Set G) (A : Set G)) ≤ n := by
     rw [Nat.card_congr (inducedDoubleCosetOrbitEquiv H A)]
-    simpa only [Nat.card_fin] using Nat.card_le_card_of_surjective orbitMap honto
+    simpa only [Nat.card_fin] using! Nat.card_le_card_of_surjective orbitMap honto
   letI : Finite (DoubleCoset.Quotient (H : Set G) (A : Set G)) :=
     Finite.of_injective (inducedDoubleCosetToOrbit H A)
       (inducedDoubleCosetToOrbit_injective H A)
@@ -44,7 +44,7 @@ theorem head_le_of_coset_cover (H A : Subgroup G)
     H A rho hodd Finset.univ (by intro q hq; simp at hq) B
   have hc : (Finset.univ : Finset
       (DoubleCoset.Quotient (H : Set G) (A : Set G))).card ≤ n := by
-    simpa only [Finset.card_univ, Nat.card_eq_fintype_card] using hcount
+    simpa only [Finset.card_univ, Nat.card_eq_fintype_card] using! hcount
   exact hhead.trans (Nat.mul_le_mul_right _ hc)
 
 /-- Only orbit equations on the actual original points are used. -/

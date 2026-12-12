@@ -15,6 +15,7 @@ parameterized proved packages; no separate degree-six classification or
 project rank assertion is supplied. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

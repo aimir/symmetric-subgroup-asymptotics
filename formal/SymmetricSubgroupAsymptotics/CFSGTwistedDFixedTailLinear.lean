@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedQuadraticSpace
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorCoordinates
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedQuadraticSpace
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorCoordinates
+
+@[expose] public section
 
 /-! Literal first-pair/tail linear coordinates over the actual fixed
 field. This is a hyperbolic first pair plus the SAME smaller fixed
 quadratic space, without dividing by two or asserting a named form. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators
@@ -15,7 +20,7 @@ open CFSGOrthogonalDIndexTailCoordinates CFSGSplitQuadraticPoleCoordinates
 open CFSGOrthogonalDIndexBundledQuadratic CFSGTwistedDFixedVectorCoordinates
 open CFSGOrthogonalDGenerationForkTorus
 
-private theorem zero_ne_last (n : ℕ) : (0 : Fin (n + 3)) ≠ last (n + 1) := by
+theorem zero_ne_last (n : ℕ) : (0 : Fin (n + 3)) ≠ last (n + 1) := by
   intro h
   have hv := congrArg Fin.val h
   change 0 = n + 2 at hv

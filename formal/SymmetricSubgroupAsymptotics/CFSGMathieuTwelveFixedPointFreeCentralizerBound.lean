@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.CFSGMathieuTwelveFixedPointFreeCommutationPi
 /-! SAME frozen960 completion codes; twelve independent80-code commands.
 Only necessary commutation is checked. No preservation-to-membership converse. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwelveFixedPointFreeCentralizerBound

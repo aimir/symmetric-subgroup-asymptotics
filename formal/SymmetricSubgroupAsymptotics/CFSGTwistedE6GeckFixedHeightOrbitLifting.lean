@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedSourceUpper
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckIntrinsicHeightAction
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootElementRange
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedSourceUpper
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckIntrinsicHeightAction
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootElementRange
+
+@[expose] public section
 
 /-! Every SINGLE orbit factor of an actual fixed E6 height coordinate
 has a representative in the same height tail with an original fixed-source
 action witness. Both singleton and paired representatives are constructed. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

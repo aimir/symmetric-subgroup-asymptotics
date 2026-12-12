@@ -6,6 +6,8 @@ actual scalar-image field. In particular a nontrivial subgroup cannot
 produce only the binary prime field. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical MonoidAlgebra IsMulCommutative
 
@@ -34,7 +36,7 @@ theorem scalarGroupHom_injective (hf : Function.Injective rho) :
   apply Subtype.ext
   apply hf
   have he := congrArg (scalarAction (restriction rho H)) hab
-  simpa only [scalarGroupHom_action] using he
+  simpa only [scalarGroupHom_action] using! he
 
 def scalarUnitHom : H →* (scalarQuotient (restriction rho H))ˣ :=
   (scalarGroupHom rho H).toHomUnits

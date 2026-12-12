@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.PGroupOrderedTransversal
 /-! A cyclic quotient gives one actual ordered chain of right cosets,
 without any primality or splitting assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics
@@ -27,7 +28,7 @@ theorem cyclicQuotient_orderedTransversal :
     obtain ⟨i,hi⟩ := (finEquivZPowers (isOfFinOrder_of_finite z)).surjective
       ⟨QuotientGroup.mk' H y,hz _⟩
     have hp : z^i.val=QuotientGroup.mk' H y := congrArg Subtype.val hi
-    let j : Fin H.index := ⟨i.val,by simpa only [horder] using i.isLt⟩
+    let j : Fin H.index := ⟨i.val,by simpa only [horder] using! i.isLt⟩
     have hh : y*(x^j.val)⁻¹∈H := by
       apply (QuotientGroup.eq_one_iff _).mp
       change QuotientGroup.mk' H (y*(x^j.val)⁻¹)=1
@@ -40,8 +41,8 @@ theorem cyclicQuotient_orderedTransversal :
     change QuotientGroup.mk' H (x^i.val*(x^j.val)⁻¹)=1 at hq
     rw [map_mul,map_inv,map_pow,map_pow,hx,mul_inv_eq_one] at hq
     apply Fin.ext
-    exact pow_injOn_Iio_orderOf (by simpa only [horder] using i.isLt)
-      (by simpa only [horder] using j.isLt) hq
+    exact pow_injOn_Iio_orderOf (by simpa only [horder] using! i.isLt)
+      (by simpa only [horder] using! j.isLt) hq
   · intro a b c hab hbc
     let d : Fin H.index := ⟨a.val+(c.val-b.val),by
       have hc := c.isLt

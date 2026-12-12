@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7DirectSecondaryClosure
-import SymmetricSubgroupAsymptotics.Non2PreE7NumericalEarlierPackage
-import SymmetricSubgroupAsymptotics.Non2PreE7Sns2Forward
-import SymmetricSubgroupAsymptotics.Non2PreE7EmptyCellNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7DirectSecondaryClosure
+public import SymmetricSubgroupAsymptotics.Non2PreE7NumericalEarlierPackage
+public import SymmetricSubgroupAsymptotics.Non2PreE7Sns2Forward
+public import SymmetricSubgroupAsymptotics.Non2PreE7EmptyCellNumerics
+
+@[expose] public section
 
 /-!
 # The numerical ordinary catalogue with the correlated SNS2 sector
@@ -13,6 +17,7 @@ asserted.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -125,14 +130,14 @@ theorem preE7NumericalSns2_physical_cover
   · let k : Fin preE7NoPairNoC3EarlierOwnerCount := ⟨owner.val, ho⟩
     have howner_eq : owner = k.castSucc := by apply Fin.ext; rfl
     have hearlier : Earlier n k H := by
-      simpa only [howner_eq, ownerOrResidualEligible_castSucc] using howner.1
+      simpa only [howner_eq, ownerOrResidualEligible_castSucc] using! howner.1
     obtain ⟨W⟩ := hearlier
     have hw : Nat.card W.orbit.orbit = W.width := by
-      simpa only [Nat.card_fin] using (Nat.card_congr W.chart).symm
+      simpa only [Nat.card_fin] using! (Nat.card_congr W.chart).symm
     have hwn : W.width ≤ n := by
       have hcard := Nat.card_le_card_of_injective
         (Subtype.val : W.orbit.orbit → Fin n) Subtype.val_injective
-      simpa only [hw, Nat.card_fin] using hcard
+      simpa only [hw, Nat.card_fin] using! hcard
     have hmem : W.width ∈ Finset.Ico 3 (n + 1) :=
       Finset.mem_Ico.mpr ⟨W.width_three, Nat.lt_succ_of_le hwn⟩
     have hold := mem_widthCanonicalFamily_preE7NoPairNoC3FirstOwner
@@ -170,7 +175,7 @@ theorem preE7NumericalSns2_physical_cover
             preE7NoPairNoC3EarlierNumericalSns2FamilyAction W.width
               (k.castSucc, W.action) (n - W.width))
       rw [hpredicate]
-      simpa only [preE7NonPairFirstOwnerAction] using hold
+      simpa only [preE7NonPairFirstOwnerAction] using! hold
     · let a : PreE7Sns2OwnedIndex W.width :=
         ⟨k, W.action, hsns2⟩
       let j : GrowingQuotientPhysicalIndex
@@ -198,7 +203,7 @@ theorem preE7NumericalSns2_physical_cover
             preE7NoPairNoC3EarlierNumericalSns2FamilyAction W.width
               (k.castSucc, W.action) (n - W.width))
       rw [hpredicate]
-      simpa only [preE7NonPairFirstOwnerAction] using hold
+      simpa only [preE7NonPairFirstOwnerAction] using! hold
   · have howner_eq : owner = Fin.last preE7NoPairNoC3EarlierOwnerCount :=
       Fin.eq_last_of_not_lt ho
     rw [howner_eq] at howner
@@ -213,7 +218,7 @@ theorem preE7NumericalSns2_physical_cover
     have hwn : w ≤ n := by
       have hcard := Nat.card_le_card_of_injective
         (Subtype.val : o.orbit → Fin n) Subtype.val_injective
-      simpa only [hw, Nat.card_fin] using hcard
+      simpa only [hw, Nat.card_fin] using! hcard
     obtain ⟨i, eO, himage⟩ := Non2TransitiveActionClass.orbit_cover
       H o hw hbad.1
     have hpre : IsPreE7ActionClass w i :=
@@ -235,14 +240,14 @@ theorem preE7NumericalSns2_physical_cover
         (preE7NoPairNoC3EarlierFamilyPredicate_natural _))
       H hH.1.1.1.1 hH.2 (Fin.last preE7NoPairNoC3EarlierOwnerCount)
         howner o hw hwn U eO (by
-        simpa only [U, a, preE7NonPairAction, preE7Action] using himage)
+        simpa only [U, a, preE7NonPairAction, preE7Action] using! himage)
     have hselected : preE7NoPairNoC3SelectedActionEligible
         preE7NoPairNoC3EarlierNumericalSns2FamilyAction w
           (Fin.last preE7NoPairNoC3EarlierOwnerCount, U) :=
       (preE7NoPairNoC3SelectedActionEligible_last _ U).2
         (preE7NoPairNoC3TerminalActionEligible_of_violation
           H o hbad U eO (by
-            simpa only [U, a, preE7NonPairAction, preE7Action] using himage))
+            simpa only [U, a, preE7NonPairAction, preE7Action] using! himage))
     have hpredicate :
         preE7NoPairNoC3CertifiedFirstOwnerPredicate
             preE7NoPairNoC3EarlierNumericalSns2FamilyAction w
@@ -259,7 +264,7 @@ theorem preE7NumericalSns2_physical_cover
           preE7NoPairNoC3EarlierNumericalSns2FamilyAction w
             (Fin.last preE7NoPairNoC3EarlierOwnerCount, U) (n - w))
     rw [hpredicate]
-    simpa only [preE7NonPairFirstOwnerAction] using hold
+    simpa only [preE7NonPairFirstOwnerAction] using! hold
 
 end Non2UnipotentPrefixFiniteMenu
 end SymmetricSubgroupAsymptotics

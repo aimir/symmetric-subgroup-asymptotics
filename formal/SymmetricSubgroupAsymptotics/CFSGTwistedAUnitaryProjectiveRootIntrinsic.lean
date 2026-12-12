@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveRootLabels
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOriginalSylow
-import SymmetricSubgroupAsymptotics.CFSGInjectiveCenterImage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryProjectiveRootLabels
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOriginalSylow
+public import SymmetricSubgroupAsymptotics.CFSGInjectiveCenterImage
+
+@[expose] public section
 
 /-! The projective central-root family is intrinsic: its base subgroup
 is the actual centre of the literal projective Sylow. The natural
 parameter subgroup and the original projective Sylow are related by
 the proved injective map, not by a model-name identification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -23,7 +28,7 @@ theorem unitaryProjectiveUpperHom_injective (q : CFSG.PrimePower) (s : ℕ) :
   have hp (a : naturalUnipotent (s + 3) q) :
       ∃ n : ℕ, upperFixedHom q (s + 3) a ^ (q.prime ^ n) = 1 := by
     obtain ⟨n, hn⟩ := naturalUnipotent_isPGroup (s + 3) q a
-    exact ⟨n, by simpa only [map_pow, map_one] using congrArg (upperFixedHom q (s + 3)) hn⟩
+    exact ⟨n, by simpa only [map_pow, map_one] using! congrArg (upperFixedHom q (s + 3)) hn⟩
   have hh := unitaryProjectiveCover_eq_of_p_powers q s
     (upperFixedHom q (s + 3) u) (upperFixedHom q (s + 3) v) (hp u) (hp v) he
   apply Subtype.ext

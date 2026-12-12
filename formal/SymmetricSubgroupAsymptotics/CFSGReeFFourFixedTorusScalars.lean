@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorus
-import SymmetricSubgroupAsymptotics.CFSGFFourOuterTorusScalars
-import Mathlib.Algebra.CharP.Two
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorus
+public import SymmetricSubgroupAsymptotics.CFSGFFourOuterTorusScalars
+public import Mathlib.Algebra.CharP.Two
+
+@[expose] public section
 
 /-! The genuine fixed torus with second parameter one scales every
 relative simple root nontrivially when its first parameter is not one.
 No assertion is made here about derived membership or the Tits case. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -30,7 +35,7 @@ theorem fixed_torus_scalars (m : ℕ) (a : (Field m)ˣ) :
 private theorem square_ne_one {K : Type*} [Field K] [CharP K 2]
     (a : Kˣ) (ha : a≠1) : ((a^2 : Kˣ) : K)≠1 := by
   intro he
-  have hs : (a : K)^2=1 := by simpa only [Units.val_pow_eq_pow_val] using he
+  have hs : (a : K)^2=1 := by simpa only [Units.val_pow_eq_pow_val] using! he
   have hn : ((a : K)-1)^2=0 := by
     rw [CharTwo.sub_eq_add,CharTwo.add_sq]
     rw [hs,one_pow,CharTwo.add_self_eq_zero]
@@ -44,7 +49,7 @@ theorem fixed_torus_scalars_ne_one (m : ℕ) (a : (Field m)ˣ) (ha : a≠1)
     intro he
     apply ha
     have h := congrArg (unitPower m (CFSG.Models.reverseNode 0)) he
-    simpa only [unitPower_reverse,unitPower_one] using h
+    simpa only [unitPower_reverse,unitPower_one] using! h
   rw [fixed_torus_scalars]
   fin_cases i
   · exact square_ne_one a ha

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveTorusAction
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalWeylTorusAction
-import SymmetricSubgroupAsymptotics.CFSGGTwoSimpleBruhatComplement
-import Mathlib.Algebra.Group.Subgroup.Pointwise
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalPositiveTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalWeylTorusAction
+public import SymmetricSubgroupAsymptotics.CFSGGTwoSimpleBruhatComplement
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+
+@[expose] public section
 
 /-! The actual ordinary rank-two Borel U6*T2 in the SAME original Model.
 Its factorization and simple complements are derived from explicit word
 normalization. No fixed-Ree Borel, Bruhat cover or BN-pair is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Pointwise
@@ -36,7 +41,7 @@ private theorem normalizes_of_square {G : Type*} [Group G] (H : Subgroup G) (s :
     have h2 := hc _ hg
     rw [double_conjugation] at h2
     have h3 := H.mul_mem (H.mul_mem (H.inv_mem hs) h2) hs
-    simpa only [undo_conjugation] using h3
+    simpa only [undo_conjugation] using! h3
 
 def torus : Subgroup (Model A K) := (torusHom K).range
 
@@ -49,7 +54,7 @@ theorem torus_le_borel : torus K≤borel K := le_sup_right
 omit [CharP K 3] in
 private theorem torusPair_inverse (t : Kˣ × Kˣ) :
     torusPair K t⁻¹=(torusPair K t)⁻¹ := by
-  simpa only [torusHom_apply] using map_inv (torusHom K) t
+  simpa only [torusHom_apply] using! map_inv (torusHom K) t
 
 theorem torusPair_conj_positive (t : Kˣ × Kˣ) (g : Model A K)
     (hg : g∈positiveWordGroup K) :
@@ -67,7 +72,7 @@ theorem torus_le_positive_normalizer : torus K≤Subgroup.normalizer (positiveWo
   · intro hg
     have hh := torusPair_conj_positive K t⁻¹ _ hg
     rw [torusPair_inverse] at hh
-    simpa only [inv_inv,undo_conjugation] using hh
+    simpa only [inv_inv,undo_conjugation] using! hh
 
 theorem borel_factor (g : Model A K) (hg : g∈borel K) :
     ∃ u∈positiveWordGroup K,∃ t∈torus K,g=u*t := by
@@ -115,14 +120,14 @@ theorem simple_square_mem_borel (i : Fin 2) : simpleWeyl K i*simpleWeyl K i∈bo
 
 theorem short_torus_normalizer : shortWord K∈Subgroup.normalizer (torus K) := by
   apply normalizes_of_square (torus K) (shortWord K)
-  · simpa only [shortWord_square] using torusNode_mem K 0 (-1)
+  · simpa only [shortWord_square] using! torusNode_mem K 0 (-1)
   · rintro _ ⟨t,rfl⟩
     rw [torusHom_apply,shortWord_torusPair]
     exact ⟨shortTransform K t,torusHom_apply K _⟩
 
 theorem long_torus_normalizer : longWord K∈Subgroup.normalizer (torus K) := by
   apply normalizes_of_square (torus K) (longWord K)
-  · simpa only [longWord_square] using torusNode_mem K 1 (-1)
+  · simpa only [longWord_square] using! torusNode_mem K 1 (-1)
   · rintro _ ⟨t,rfl⟩
     rw [torusHom_apply,longWord_torusPair]
     exact ⟨longTransform K t,torusHom_apply K _⟩

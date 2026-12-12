@@ -5,6 +5,7 @@ import Mathlib.Tactic.FinCases
 /-! Isolated actual degree6/12 normal-consumer route. Original records,
 finite index sets and all certificate declarations are imported unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 

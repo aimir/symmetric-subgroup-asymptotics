@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailQuadratic
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularVectorOrbit
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexFlagVectors
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTailQuadratic
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularVectorOrbit
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexFlagVectors
+
+@[expose] public section
 
 /-! A genuine smaller D root word normalizes the singular tail while
 fixing the same first positive vector. Rank-three tails use their literal
 root definitions, without identifying them with another model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

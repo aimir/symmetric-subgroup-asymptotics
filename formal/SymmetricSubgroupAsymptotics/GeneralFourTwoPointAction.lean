@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.GeneralFourTwoMatrixEncoding
 and the sixteen physical binary points. Conjugators stay actual linear
 maps; an abstract subgroup isomorphism is never treated as a point chart. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.GeneralFourTwoPointAction
@@ -23,7 +24,9 @@ def points : Vector ≃ Fin 16 where
   toFun v := finFunctionFinEquiv (fun i => (ZMod.finEquiv 2).symm (v i))
   invFun x := fun i => ZMod.finEquiv 2 (finFunctionFinEquiv.symm x i)
   left_inv v := by ext i; simp
-  right_inv x := by simp
+  right_inv x := by
+    simp only [Equiv.symm_apply_apply]
+    exact (finFunctionFinEquiv (m := 2) (n := 4)).apply_symm_apply x
 
 private def vectorPerm : Ambient →* Equiv.Perm Vector where
   toFun g := (linearEquiv g).toEquiv

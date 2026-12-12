@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPrefixNormalizer
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPolarForm
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPrefixNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPolarForm
+
+@[expose] public section
 
 /-! The perpendicular half of the same partial natural flag. Quadratic
 polar preservation transports the already intrinsic positive prefixes;
 this does not separate the final hyperbolic pair. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

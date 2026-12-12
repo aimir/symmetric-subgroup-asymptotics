@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRationalRootValues
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRootAdditive
-import SymmetricSubgroupAsymptotics.CFSGUnitConjugationPolynomial
-import SymmetricSubgroupAsymptotics.CFSGUnitConjugationNilpotence
-import SymmetricSubgroupAsymptotics.CFSGPairSubalgebraQuadraticExponentials
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticRationalRootValues
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticCanonicalRootAdditive
+public import SymmetricSubgroupAsymptotics.CFSGUnitConjugationPolynomial
+public import SymmetricSubgroupAsymptotics.CFSGUnitConjugationNilpotence
+public import SymmetricSubgroupAsymptotics.CFSGPairSubalgebraQuadraticExponentials
+
+@[expose] public section
 
 /-! Rational positive-root collecting as an ACTUAL canonical group word.
 All nilpotence inputs are recovered from the original simple root by

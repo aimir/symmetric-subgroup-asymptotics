@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.SchurIsotypicGenerators
 argument. Minimizing a natural weight on a padded generating tuple makes
 every leading-term cancellation by another generator impossible. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.LeadingTermMinimalGenerators
@@ -29,7 +30,7 @@ theorem span_replace (n : ℕ) (v : Fin n → M) (i j : Fin n) (r : R)
         (Submodule.subset_span (Set.mem_range_self i))
         ((Submodule.span R (Set.range v)).smul_mem r
           (Submodule.subset_span (Set.mem_range_self j)))
-    · simpa only [replace,Function.update_of_ne hai] using
+    · simpa only [replace,Function.update_of_ne hai] using!
         (Submodule.subset_span (Set.mem_range_self a) :
           v a∈Submodule.span R (Set.range v))
   · apply Submodule.span_le.mpr
@@ -37,7 +38,7 @@ theorem span_replace (n : ℕ) (v : Fin n → M) (i j : Fin n) (r : R)
     have hj : v j∈Submodule.span R (Set.range (replace n v i j r)) := by
       have h := (Submodule.subset_span (Set.mem_range_self j) :
         replace n v i j r j∈Submodule.span R (Set.range (replace n v i j r)))
-      simpa only [replace,Function.update_of_ne hji] using h
+      simpa only [replace,Function.update_of_ne hji] using! h
     by_cases hai : a=i
     · subst a
       have hi := (Submodule.subset_span (Set.mem_range_self i) :
@@ -45,10 +46,10 @@ theorem span_replace (n : ℕ) (v : Fin n → M) (i j : Fin n) (r : R)
       simp only [replace,Function.update_self] at hi
       have h := (Submodule.span R (Set.range (replace n v i j r))).add_mem hi
         ((Submodule.span R (Set.range (replace n v i j r))).smul_mem r hj)
-      simpa only [sub_add_cancel] using h
+      simpa only [sub_add_cancel] using! h
     · have h := (Submodule.subset_span (Set.mem_range_self a) :
         replace n v i j r a∈Submodule.span R (Set.range (replace n v i j r)))
-      simpa only [replace,Function.update_of_ne hai] using h
+      simpa only [replace,Function.update_of_ne hai] using! h
 
 /-- Any available finite generating length admits a generating tuple with
 minimum total weight. The coefficient ring and module may be infinite. -/
@@ -86,9 +87,9 @@ theorem no_lower_weight_cancellation
     · intro a _
       by_cases hai : a=i
       · subst a
-        simpa only [replace,Function.update_self] using hlt.le
+        simpa only [replace,Function.update_self] using! hlt.le
       · simp only [replace,Function.update_of_ne hai,le_refl]
-    · exact ⟨i,Finset.mem_univ i,by simpa only [replace,Function.update_self] using hlt⟩
+    · exact ⟨i,Finset.mem_univ i,by simpa only [replace,Function.update_self] using! hlt⟩
   exact (Nat.not_lt_of_ge (hmin _ hgen)) hcost
 
 end SymmetricSubgroupAsymptotics.LeadingTermMinimalGenerators

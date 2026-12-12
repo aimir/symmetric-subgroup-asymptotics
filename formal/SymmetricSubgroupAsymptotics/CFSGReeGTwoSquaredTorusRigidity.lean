@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoCentralShear
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoCentralShear
+
+@[expose] public section
 
 /-! An actual U3 automorphism fixing its centre pointwise and commuting
 with every actual squared-torus automorphism is the identity. Both
 coordinate error shears are constructed from genuine homomorphisms and
 eliminated by checked characteristic-three weight identities. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoSquaredTorusRigidity

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PGroupPrimeIndexChain
-import SymmetricSubgroupAsymptotics.TransitiveBlockQuotient
-import SymmetricSubgroupAsymptotics.BlockKernelClassBound
+module
+
+public import SymmetricSubgroupAsymptotics.PGroupPrimeIndexChain
+public import SymmetricSubgroupAsymptotics.TransitiveBlockQuotient
+public import SymmetricSubgroupAsymptotics.BlockKernelClassBound
+
+@[expose] public section
 
 /-! Eight-point blocks on the original transitive binary action.
 A prefix of the actual stabilizer-to-whole-group chain gives relative
@@ -9,6 +13,7 @@ point set has strictly smaller degree. No catalogue input is used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

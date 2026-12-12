@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.SimpleProductOuterWreath
-import SymmetricSubgroupAsymptotics.FullSocleSelfCentralizing
+module
+
+public import SymmetricSubgroupAsymptotics.SimpleProductOuterWreath
+public import SymmetricSubgroupAsymptotics.FullSocleSelfCentralizing
+
+@[expose] public section
 
 /-! An actual self-centralizing normal simple power gives a faithful
 outer-wreath action of the original ambient quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -45,7 +50,7 @@ theorem conjNormal_injective (hC : Subgroup.centralizer (S : Set G) = ⊥) :
     have he := congrArg (fun a : MulAut S => ((a ⟨s, hs⟩ : S) : G)) hg
     change g * s * g⁻¹ = s at he
     have hmul := congrArg (fun x : G => x * g) he
-    simpa only [mul_assoc, inv_mul_cancel, mul_one] using hmul.symm
+    simpa only [mul_assoc, inv_mul_cancel, mul_one] using! hmul.symm
   rwa [hC] at hm
 
 variable {I T : Type} [Fintype I] [Group T] [Finite T] [IsSimpleGroup T]

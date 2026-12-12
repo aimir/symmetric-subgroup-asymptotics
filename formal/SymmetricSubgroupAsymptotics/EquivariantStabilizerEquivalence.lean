@@ -4,6 +4,7 @@ import Mathlib.GroupTheory.GroupAction.Basic
 actual point stabilizers. This retains the chosen point and the SAME
 action, rather than replacing a stabilizer by an unrelated subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

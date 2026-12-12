@@ -143,7 +143,7 @@ theorem toCoinduced_injective
     sigma ((rho a).left i₀)
       (g ((rho a).right⁻¹ • i₀)) at he
   exact (sigma.apply_bijective ((rho a).left i₀)).injective
-    (by simpa only [hpoint] using he)
+    (by simpa only [hpoint] using! he)
 
 section FiniteIndex
 

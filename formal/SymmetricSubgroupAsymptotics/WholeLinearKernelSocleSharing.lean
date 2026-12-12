@@ -16,6 +16,7 @@ coordinate is nontrivial and bound the two resulting socle parts.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

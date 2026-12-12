@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticRootParameters
-import SymmetricSubgroupAsymptotics.CFSGTypeARootTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticRootParameters
+public import SymmetricSubgroupAsymptotics.CFSGTypeARootTorus
+
+@[expose] public section
 
 /-! A genuine terminal long-root torus, displayed as four actual roots
 in the literal elementary symplectic group. Its coordinates and scaling

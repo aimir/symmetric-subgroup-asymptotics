@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2SchurRowDegrees
+module
+
+public import SymmetricSubgroupAsymptotics.Non2SchurRowDegrees
+
+@[expose] public section
 
 /-!
 # The actual action kernel of a Schur row

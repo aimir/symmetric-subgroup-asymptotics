@@ -8,6 +8,7 @@ as their inverse. In characteristic two their determinant is one and
 the characteristic polynomial is literally self-reciprocal. This is a
 matrix identity, not a conjugacy-class or module-type assumption. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -54,6 +55,6 @@ theorem charpoly_reverse [CharP K 2] (A : Matrix.symplecticGroup I K) :
     exact charpoly_inverse_eq A
   apply Eq.symm
   apply hi.symm.trans
-  simpa [←Matrix.reverse_charpoly,det_eq_one A,CharTwo.neg_eq] using h
+  simpa [←Matrix.reverse_charpoly,det_eq_one A,CharTwo.neg_eq] using! h
 
 end SymmetricSubgroupAsymptotics.SymplecticCharacteristicReciprocity

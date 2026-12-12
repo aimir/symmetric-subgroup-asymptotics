@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPairRootRealization
-import SymmetricSubgroupAsymptotics.CFSGTwistedDResidualNeighbourData
-import SymmetricSubgroupAsymptotics.CFSGQuadraticNonorthogonalCompanions
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedPairRootRealization
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDResidualNeighbourData
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticNonorthogonalCompanions
+
+@[expose] public section
 
 /-! Actual relative words normalize every original fixed-field R11
 pair to the e0,e1/w chart. The transverse coefficient is derived from
 nonsingularity of the SAME original sum, rather than assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDR11Frame

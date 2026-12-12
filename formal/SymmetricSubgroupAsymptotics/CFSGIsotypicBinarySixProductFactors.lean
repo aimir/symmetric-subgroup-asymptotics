@@ -10,6 +10,8 @@ it is supplemented by its actual centralizer. A second factor would
 then embed in a proved soluble original linear centralizer. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical IsMulCommutative
 
@@ -47,15 +49,15 @@ theorem factor_index_subsingleton
   have hiso :=
     CFSGCentralizerSupplementIsotypic.restriction_isotypic_of_centralizer_supplement
       rho hrho H (factor_sup_centralizer_eq_top i)
-  letI : IsSolvable (CFSGIrreducibleLinearCentralizer.linearCentralizer sigma) :=
+  letI : Group.IsSolvable (CFSGIrreducibleLinearCentralizer.linearCentralizer sigma) :=
     CFSGIsotypicSimpleCentralizerSix.isotypic_simple_centralizer_soluble
       sigma hsf hHnc hdvd hss hiso
   have hc (c : C) (h : H) : (c : I → S) * h = h * c :=
     ((Subgroup.mem_centralizer_iff.mp c.property) h h.property).symm
-  letI : IsSolvable C := solvable_of_solvable_injective
+  letI : Group.IsSolvable C := solvable_of_solvable_injective
     (f := commutingSubgroupHom rho H C hc)
     (commutingSubgroupHom_injective rho hf H C hc)
-  have hns : ¬ IsSolvable S := by
+  have hns : ¬ Group.IsSolvable S := by
     intro hs
     exact hnc (isMulCommutative_iff.mpr (IsSimpleGroup.comm_iff_isSolvable.mpr hs))
   exact CFSGProductSolubleCentralizer.subsingleton_of_soluble_centralizer i hns

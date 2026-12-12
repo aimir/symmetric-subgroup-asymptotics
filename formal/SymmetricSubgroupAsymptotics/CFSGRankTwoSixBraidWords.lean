@@ -1,11 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGWeylWordBruhatCover
-import Mathlib.Tactic.FinCases
+module
+
+public import Mathlib.Tactic.NormNum
+public import SymmetricSubgroupAsymptotics.CFSGWeylWordBruhatCover
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! A twelve-word reduction from actual simple squares in a normalized
 subgroup and an actual six-letter braid identity. The proof is the
 explicit finite left-multiplication table; no Coxeter presentation or
 faithfulness of an abstract dihedral action is presumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGRankTwoSixBraidWords
 open CFSGWeylWordBruhatCover
@@ -33,63 +39,52 @@ theorem simple_prefix_representative (T : Subgroup G) (simple : Fin 2→G)
     · refine ⟨1,1,T.one_mem,?_⟩
       simp only [representative,menuWord,wordValue,one_mul] <;> rfl
     · refine ⟨0,simple 0*simple 0,hsquare 0,?_⟩
-      simp only [representative,menuWord,wordValue]
-      group <;> rfl
+      norm_num [representative, menuWord, wordValue, mul_assoc]
     · refine ⟨3,1,T.one_mem,?_⟩
       simp only [representative,menuWord,wordValue,one_mul] <;> rfl
     · refine ⟨2,simple 0*simple 0,hsquare 0,?_⟩
-      simp only [representative,menuWord,wordValue]
-      group <;> rfl
+      norm_num [representative, menuWord, wordValue, mul_assoc]
     · refine ⟨5,1,T.one_mem,?_⟩
       simp only [representative,menuWord,wordValue,one_mul] <;> rfl
     · refine ⟨4,simple 0*simple 0,hsquare 0,?_⟩
-      simp only [representative,menuWord,wordValue]
-      group <;> rfl
+      norm_num [representative, menuWord, wordValue, mul_assoc]
     · refine ⟨7,1,T.one_mem,?_⟩
       simp only [representative,menuWord,wordValue,one_mul] <;> rfl
     · refine ⟨6,simple 0*simple 0,hsquare 0,?_⟩
-      simp only [representative,menuWord,wordValue]
-      group <;> rfl
+      norm_num [representative, menuWord, wordValue, mul_assoc]
     · refine ⟨9,1,T.one_mem,?_⟩
       simp only [representative,menuWord,wordValue,one_mul] <;> rfl
     · refine ⟨8,simple 0*simple 0,hsquare 0,?_⟩
-      simp only [representative,menuWord,wordValue]
-      group <;> rfl
+      norm_num [representative, menuWord, wordValue, mul_assoc]
     · refine ⟨11,1,T.one_mem,?_⟩
       simp only [representative,menuWord,wordValue,one_mul] <;> rfl
     · refine ⟨10,simple 0*simple 0,hsquare 0,?_⟩
-      simp only [representative,menuWord,wordValue]
-      group <;> rfl
+      norm_num [representative, menuWord, wordValue, mul_assoc]
   · fin_cases k
     · refine ⟨2,1,T.one_mem,?_⟩
       simp only [representative,menuWord,wordValue,one_mul] <;> rfl
     · refine ⟨4,1,T.one_mem,?_⟩
       simp only [representative,menuWord,wordValue,one_mul] <;> rfl
     · refine ⟨0,simple 1*simple 1,hsquare 1,?_⟩
-      simp only [representative,menuWord,wordValue]
-      group <;> rfl
+      norm_num [representative, menuWord, wordValue, mul_assoc]
     · refine ⟨6,1,T.one_mem,?_⟩
       simp only [representative,menuWord,wordValue,one_mul] <;> rfl
     · refine ⟨1,simple 1*simple 1,hsquare 1,?_⟩
-      simp only [representative,menuWord,wordValue]
-      group <;> rfl
+      norm_num [representative, menuWord, wordValue, mul_assoc]
     · refine ⟨8,1,T.one_mem,?_⟩
       simp only [representative,menuWord,wordValue,one_mul] <;> rfl
     · refine ⟨3,simple 1*simple 1,hsquare 1,?_⟩
-      simp only [representative,menuWord,wordValue]
-      group <;> rfl
+      norm_num [representative, menuWord, wordValue, mul_assoc]
     · refine ⟨10,1,T.one_mem,?_⟩
       simp only [representative,menuWord,wordValue,one_mul] <;> rfl
     · refine ⟨5,simple 1*simple 1,hsquare 1,?_⟩
-      simp only [representative,menuWord,wordValue]
-      group <;> rfl
+      norm_num [representative, menuWord, wordValue, mul_assoc]
     · refine ⟨11,1,T.one_mem,?_⟩
       change wordValue simple [1,0,1,0,1,0]=1*wordValue simple [0,1,0,1,0,1]
       rw [one_mul]
       exact hbraid.symm
     · refine ⟨7,simple 1*simple 1,hsquare 1,?_⟩
-      simp only [representative,menuWord,wordValue]
-      group <;> rfl
+      norm_num [representative, menuWord, wordValue, mul_assoc]
     · refine ⟨9,simple 1*simple 1,hsquare 1,?_⟩
       change simple 1*wordValue simple [0,1,0,1,0,1]=
         (simple 1*simple 1)*wordValue simple [0,1,0,1,0]

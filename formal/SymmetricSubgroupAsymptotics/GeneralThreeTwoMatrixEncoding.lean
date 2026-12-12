@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.FiniteCayleyGroup
-import SymmetricSubgroupAsymptotics.StandardThreeDimensionalLinearGroups
-import Mathlib.Data.Fin.VecNotation
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteCayleyGroup
+public import SymmetricSubgroupAsymptotics.StandardThreeDimensionalLinearGroups
+public import Mathlib.Data.Fin.VecNotation
+
+@[expose] public section
 
 /-!
 # Nine-bit codes for the actual group GL(3,2)
@@ -12,6 +16,7 @@ group, with no abstract recognition or permutation-table premise.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.GeneralThreeTwoMatrixEncoding
@@ -34,7 +39,7 @@ def decode (c : Fin 512) : Mat :=
 
 theorem encode_injective : Function.Injective encode := by
   intro A B h
-  simpa only [decode_encode] using congrArg decode h
+  simpa only [decode_encode] using! congrArg decode h
 
 def generator0 : Ambient where
   val := ![![1, 1, 0], ![0, 1, 0], ![0, 0, 1]]

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.SmallPrimaryLargeComplementCoefficientEnvelope
-import SymmetricSubgroupAsymptotics.SmallPrimaryLargeComplementCeiling
+module
+
+public import SymmetricSubgroupAsymptotics.SmallPrimaryLargeComplementCoefficientEnvelope
+public import SymmetricSubgroupAsymptotics.SmallPrimaryLargeComplementCeiling
+
+@[expose] public section
 
 /-! The natural-ceiling normalization of the literal SAME-order joint
 rate. Product divisibility is retained as M*v<=t. This supplies the
 actual reciprocal error used by the coefficient theorem; no conclusion
 that the scalar bound fits is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SmallPrimaryLargeComplementAllCeiling
 open OriginalBinaryAffineDominantDivisorCost (totalMultiplicity)
@@ -56,7 +61,7 @@ theorem aggregate_le (q a v d t : ℕ) (hq : q.Prime) (hd : 1 ≤ d)
     (Nat.ceil_lt_add_one (div_nonneg ht0.le (Real.sqrt_nonneg _))).le
   have hunit : (1 : ℝ) ≤ (t : ℝ)/((q : ℝ)^a*(v : ℝ)) :=
     (le_div_iff₀ (mul_pos (pow_pos hq0 a) hv0)).mpr
-      (by simpa only [one_mul] using hproductR)
+      (by simpa only [one_mul] using! hproductR)
   have hg : g ≤ (t : ℝ)*rate d q a (v : ℝ)+(t : ℝ)/Real.sqrt L+
       (t : ℝ)/((q : ℝ)^a*(v : ℝ)) := by
     change g ≤ (t : ℝ)*rate d q a (v : ℝ)+(⌈(t : ℝ)/Real.sqrt L⌉₊ : ℝ) at hcost

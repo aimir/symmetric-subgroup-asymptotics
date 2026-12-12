@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7AffineModel
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7AffineModel
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallModelNumerics
+
+@[expose] public section
 
 /-!
 # Binary primitive affine SAPRIM actions
@@ -18,6 +22,7 @@ them.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -26,8 +31,8 @@ namespace AffineModel
 
 variable {d : ℕ}
 
-private abbrev BinaryV (d : ℕ) := V 2 d
-private abbrev BinaryGLV (d : ℕ) := GLV 2 d
+abbrev BinaryV (d : ℕ) := V 2 d
+abbrev BinaryGLV (d : ℕ) := GLV 2 d
 
 /-- The nonzero vectors of the binary affine space. -/
 abbrev NonzeroBinaryV (d : ℕ) := {v : BinaryV d // v ≠ 0}
@@ -101,16 +106,16 @@ namespace PreE7SaprimBinaryAffineSource
 variable {w : ℕ} {i : PreE7NonPairActionClass w}
   (S : PreE7SaprimBinaryAffineSource w i)
 
-private def comparatorAction :
+def comparatorAction :
     S.R →* Equiv.Perm (Fin (w - 1)) :=
   S.nonzeroEquiv.permCongrHom.toMonoidHom.comp (AffineModel.nonzeroAction S.R)
 
-private theorem comparatorAction_injective :
+theorem comparatorAction_injective :
     Function.Injective S.comparatorAction :=
   S.nonzeroEquiv.permCongrHom.injective.comp
     (AffineModel.nonzeroAction_injective S.R)
 
-private theorem affine_epi_le {b : ℕ}
+theorem affine_epi_le {b : ℕ}
     (J : Subgroup (Equiv.Perm (Fin b))) :
     (Nat.card (GroupEpimorphism J (AffineModel.Aff S.R)) : ℝ) ≤
       (Nat.card (AffineModel.Aff S.R ≃* AffineModel.Aff S.R) : ℝ) *
@@ -118,9 +123,9 @@ private theorem affine_epi_le {b : ℕ}
   letI : Fact (Nat.Prime 2) := ⟨by norm_num⟩
   have h := (AffineModel.target S.irreducible S.length S.d_pos).epi_card_le_prime
     (J := J)
-  simpa [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using h
+  simpa [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using! h
 
-private theorem comparator_window (S : PreE7SaprimBinaryAffineSource w i) :
+theorem comparator_window (S : PreE7SaprimBinaryAffineSource w i) :
     preE7CharacterRho * w ≤
       ((evenWidth w : ℝ) - ((max 2 (w - 1) : ℕ) : ℝ)) / 8 := by
   have hw8 := S.width_lower
@@ -138,7 +143,7 @@ private theorem comparator_window (S : PreE7SaprimBinaryAffineSource w i) :
   norm_num
   linarith
 
-private theorem tail_window (S : PreE7SaprimBinaryAffineSource w i) :
+theorem tail_window (S : PreE7SaprimBinaryAffineSource w i) :
     (1 / 2 : ℝ) ≤ preE7CharacterWindow w := by
   have hw8 : (8 : ℝ) ≤ w := by exact_mod_cast S.width_lower
   have hw1024 : (w : ℝ) ≤ 1024 := by exact_mod_cast S.width_upper.le

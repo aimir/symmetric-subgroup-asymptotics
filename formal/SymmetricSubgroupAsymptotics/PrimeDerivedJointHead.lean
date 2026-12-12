@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PrimeDerivedEvaluationPairing
-import SymmetricSubgroupAsymptotics.LinearJointAnnihilator
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeDerivedEvaluationPairing
+public import SymmetricSubgroupAsymptotics.LinearJointAnnihilator
+
+@[expose] public section
 
 /-! Uniform original-normal head bounds above G' from the actual family
 of alternating commutator forms. The subspace W is the actual evaluation
@@ -8,6 +12,7 @@ Only the stated single/pair kernel bounds on those actual forms remain
 for a finite coordinate certificate to discharge.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -15,6 +20,10 @@ namespace SymmetricSubgroupAsymptotics
 variable (p : ℕ) [Fact p.Prime]
 variable {G : Type*} [Group G] [Finite G]
 variable (hker : (primeAbelianizationGroupMap p G).ker = commutator G)
+
+local instance derivedCharacterAddCommGroup :
+    AddCommGroup (primeRelativeCharacters p (commutator G)) :=
+  Submodule.addCommGroup _
 
 /-- The literal normal-chain image in G/G' is equivalent to the actual
 evaluation image W, with the same underlying original elements. -/
@@ -65,7 +74,8 @@ of W for the same original alternating-form family. -/
 theorem retainedCharacters_le_derivedJointAnnihilator
     (N : Subgroup G) [N.Normal] (hDN : commutator G ≤ N) :
     normalChainRetainedCharacters (commutator G) N p hDN ≤
-      linearJointAnnihilator (derivedEvaluationBilinearMap p hker) (primeDerivedImage p N) := by
+      linearJointAnnihilator (k := ZMod p) (L := primeRelativeCharacters p (commutator G))
+      (V := PrimeAbelianization p G) (U := Module.Dual (ZMod p) (PrimeAbelianization p G)) (derivedEvaluationBilinearMap p hker) (primeDerivedImage p N) := by
   intro χ hχ v hv
   ext w
   exact retained_derivedEvaluationBilinear_eq_zero p hker N hDN χ hχ v hv w
@@ -77,7 +87,8 @@ theorem primeRelativeHead_above_derived_le_image_add_joint
     Module.finrank (ZMod p) (primeRelativeCharacters p N) ≤
       Module.finrank (ZMod p) (primeDerivedImage p N) +
         Module.finrank (ZMod p)
-          (linearJointAnnihilator (derivedEvaluationBilinearMap p hker) (primeDerivedImage p N)) := by
+          (linearJointAnnihilator (k := ZMod p) (L := primeRelativeCharacters p (commutator G))
+      (V := PrimeAbelianization p G) (U := Module.Dual (ZMod p) (PrimeAbelianization p G)) (derivedEvaluationBilinearMap p hker) (primeDerivedImage p N)) := by
   have hq : Module.finrank (ZMod p)
       (primeRelativeCharacters p (normalChainQuotient (commutator G) N)) ≤
       Module.finrank (ZMod p) (primeDerivedImage p N) := by
@@ -89,6 +100,7 @@ theorem primeRelativeHead_above_derived_le_image_add_joint
   exact Nat.add_le_add hq
     (Submodule.finrank_mono (retainedCharacters_le_derivedJointAnnihilator p hker N hDN))
 
+set_option backward.isDefEq.respectTransparency true in
 /-- A universal pair-kernel certificate controls every nonzero W at once. -/
 theorem primeRelativeHead_above_derived_le_image_add_one
     (hpair : ∀ v : Fin 2 → primeRelativeCharacters p (commutator G),
@@ -100,7 +112,8 @@ theorem primeRelativeHead_above_derived_le_image_add_one
     Module.finrank (ZMod p) (primeRelativeCharacters p N) ≤
       Module.finrank (ZMod p) (primeDerivedImage p N) + 1 :=
   (primeRelativeHead_above_derived_le_image_add_joint p hker N hDN).trans
-    (Nat.add_le_add_left (linearJointAnnihilator_finrank_le_one
+    (Nat.add_le_add_left (linearJointAnnihilator_finrank_le_one (k := ZMod p) (L := primeRelativeCharacters p (commutator G))
+      (V := PrimeAbelianization p G) (U := Module.Dual (ZMod p) (PrimeAbelianization p G)) 
       (derivedEvaluationBilinearMap p hker) (primeDerivedImage p N) hpair hW) _)
 
 /-- Large actual images have no retained contribution when every nonzero
@@ -114,7 +127,8 @@ theorem primeRelativeHead_above_derived_le_image_of_radical_bounds
     Module.finrank (ZMod p) (primeRelativeCharacters p N) ≤
       Module.finrank (ZMod p) (primeDerivedImage p N) := by
   have h := primeRelativeHead_above_derived_le_image_add_joint p hker N hDN
-  rw [linearJointAnnihilator_finrank_eq_zero_of_radical_bounds
+  rw [linearJointAnnihilator_finrank_eq_zero_of_radical_bounds (k := ZMod p) (L := primeRelativeCharacters p (commutator G))
+      (V := PrimeAbelianization p G) (U := Module.Dual (ZMod p) (PrimeAbelianization p G)) 
     (derivedEvaluationBilinearMap p hker) (primeDerivedImage p N) a hsingle hW, Nat.add_zero] at h
   exact h
 

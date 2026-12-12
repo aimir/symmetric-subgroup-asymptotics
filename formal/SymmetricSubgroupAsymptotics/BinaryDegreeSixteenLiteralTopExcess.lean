@@ -15,6 +15,9 @@ its own index to be two. Full abelianization order saturation and the
 actual lift carries then force six ordinary generators in the original
 whole group. No degree-sixteen action catalogue is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -77,10 +80,10 @@ theorem regular_six_le_genRank_of_proper_normal_five
       exact htransport F.top.ker hk
   have hNindex : N.index = 2 :=
     (F.normal_index_eq_actual_image_index N hker).trans hDindex
-  have hdegree : Nat.card X = 16 := by simpa only [Nat.card_fin] using F.card_points
+  have hdegree : Nat.card X = 16 := by simpa only [Nat.card_fin] using! F.card_points
   have habUpper : Nat.card (Abelianization U) ≤ 64 := by
     have hb := twoGroup_transitive_abelianization_card_le_quarter_add_two U hU
-    simpa only [hdegree] using hb
+    simpa only [hdegree] using! hb
   have habLower : 64 ≤ Nat.card (Abelianization U) := by
     have hb := pGroup_normalGen_prime_index_le_abelianization_card 2 hU N hNindex
     have hp : 32 ≤ 2 ^ MarkedC4.normalGen N :=
@@ -130,7 +133,7 @@ theorem heisenberg_six_le_genRank_of_proper_normal_five
   have hD : MarkedC4.normalGen (N.map f) ≤ 3 := by
     have hb := twoGroup_transitive_proper_normalGen_le_quarter_add_one
       F.top.range hTop (N.map f) hDproper
-    simpa only [Nat.card_fin] using hb
+    simpa only [Nat.card_fin] using! hb
   obtain ⟨heq, hBexact, hDexact⟩ :=
     pGroup_actual_intersection_head_additivity_of_saturation
       2 f hf N hU 2 3 (by omega) hB hD
@@ -157,10 +160,10 @@ theorem heisenberg_six_le_genRank_of_proper_normal_five
       exact htransport F.top.ker hk
   have hNindex : N.index = 2 :=
     (F.normal_index_eq_actual_image_index N hker).trans hDindex
-  have hdegree : Nat.card X = 16 := by simpa only [Nat.card_fin] using F.card_points
+  have hdegree : Nat.card X = 16 := by simpa only [Nat.card_fin] using! F.card_points
   have habUpper : Nat.card (Abelianization U) ≤ 64 := by
     have hb := twoGroup_transitive_abelianization_card_le_quarter_add_two U hU
-    simpa only [hdegree] using hb
+    simpa only [hdegree] using! hb
   have habLower : 64 ≤ Nat.card (Abelianization U) := by
     have hb := pGroup_normalGen_prime_index_le_abelianization_card 2 hU N hNindex
     have hp : 32 ≤ 2 ^ MarkedC4.normalGen N :=

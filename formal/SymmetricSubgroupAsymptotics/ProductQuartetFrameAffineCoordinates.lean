@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryPlanePermutationWreathCoordinates
 binary affine wreath coordinates. This binds the original action and does
 not require a full wreath image. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ProductBlockFrame
 open BinaryPlanePermutationAffineEquiv BinaryPlanePermutationWreathCoordinates
@@ -19,7 +22,7 @@ theorem affineCoordinates_injective : Function.Injective C.affineCoordinates := 
   intro u v h
   apply C.wreathEmbedding_injective
   have hh := congrArg pointWreath h
-  simpa only [affineCoordinates, MonoidHom.comp_apply, pointWreath_coordinates] using hh
+  simpa only [affineCoordinates, MonoidHom.comp_apply, pointWreath_coordinates] using! hh
 
 @[simp] theorem affineCoordinates_top (u : U) :
     (C.affineCoordinates u).right.right = C.top u := rfl

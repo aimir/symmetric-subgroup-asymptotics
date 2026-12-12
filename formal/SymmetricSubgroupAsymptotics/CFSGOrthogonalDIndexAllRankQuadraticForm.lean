@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexAllRankRootLines
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticForm
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexAllRankRootLines
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticForm
+
+@[expose] public section
 
 /-! Original split-Q preservation in every actual D tail of rank>=2.
 The same literal simple-root matrices are used; this supplies the low
 tail geometry without a named D2/D3 group identification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -29,7 +34,7 @@ theorem negative_terminal_root_array (r : ℕ) (hr : 2 ≤ r) (a : K) :
   have h := congrArg Matrix.transpose (terminal_root_array K r hr a)
   change (1 + a • positive K r (⟨r - 1, by omega⟩ : Fin r)).transpose = _ at h
   change 1 + a • (positive K r (⟨r - 1, by omega⟩ : Fin r)).transpose = _
-  simpa only [Matrix.transpose_add, Matrix.transpose_one, Matrix.transpose_smul] using h
+  simpa only [Matrix.transpose_add, Matrix.transpose_one, Matrix.transpose_smul] using! h
 
 theorem root_preserves_splitQ_all_ranks (r : ℕ) (hr : 2 ≤ r)
     (neg : Bool) (i : Fin r) (a : K) (x : Index r → K) :

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarRadicalLine
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitarySingularPointAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarRadicalLine
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitarySingularPointAction
+
+@[expose] public section
 
 /-! Literal points of the first totally isotropic two-plane. Their
 pairing covectors have the displayed signed last-two-coordinate formula,
 and actual root words supply every nonzero vector-line representative.
 This is the same point carrier used by the original Aut action. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -51,14 +56,14 @@ theorem starVector_injective (q : CFSG.PrimePower) (s : ℕ) :
   intro v w h
   ext i
   have hi := congrFun h (starPositive s i)
-  simpa only [starVector_positive] using hi
+  simpa only [starVector_positive] using! hi
 
 theorem starVector_ne_zero (q : CFSG.PrimePower) (s : ℕ)
     (v : Fin 2 → q.Extension 2) (hv : v ≠ 0) : starVector q s v ≠ 0 := by
   intro h
   apply hv
   apply starVector_injective q s
-  simpa only [starVector, Pi.zero_apply, zero_smul, zero_add] using h
+  simpa only [starVector, Pi.zero_apply, zero_smul, zero_add] using! h
 
 theorem starVector_pair (q : CFSG.PrimePower) (s : ℕ)
     (v : Fin 2 → q.Extension 2) (x : Fin (s + 4) → q.Extension 2) :
@@ -116,7 +121,7 @@ theorem exists_starVector_representative (q : CFSG.PrimePower) (s : ℕ)
   have hh := congrArg (fun x : Fin (s + 4) → q.Extension 2 =>
     (↑(h.val.val⁻¹) : Mat (q.Extension 2) (s + 3)) *ᵥ x) he
   have hx : starVector q s v = a • unitaryCentralVector q s h⁻¹ := by
-    simpa only [Matrix.mulVec_mulVec, Units.inv_mul, Matrix.one_mulVec, Matrix.mulVec_smul] using hh
+    simpa only [Matrix.mulVec_mulVec, Units.inv_mul, Matrix.one_mulVec, Matrix.mulVec_smul] using! hh
   refine ⟨h⁻¹, a⁻¹, inv_ne_zero ha, ?_⟩
   calc
     unitaryCentralVector q s h⁻¹ = a⁻¹ • (a • unitaryCentralVector q s h⁻¹) := by

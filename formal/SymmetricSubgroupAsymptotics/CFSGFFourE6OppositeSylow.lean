@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveSylow
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOppositionDegree
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPositiveTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6PositiveSylow
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOppositionDegree
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckPositiveTwist
+
+@[expose] public section
 
 /-! Literal integral Geck opposition is an automorphism of the folded
 F4 matrix group and sends its ACTUAL positive Sylow onto the negative
 intersection. No assertion that the opposition matrix is an inner F4
 word is needed for this Sylow transport. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

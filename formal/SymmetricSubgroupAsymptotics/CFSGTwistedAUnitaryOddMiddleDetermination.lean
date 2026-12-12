@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOddCommonMiddleCoefficient
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOddHalfFixation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOddCommonMiddleCoefficient
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOddHalfFixation
+
+@[expose] public section
 
 /-! In every odd vector dimension at least five, original point incidence determines a single norm-one middle scale. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
@@ -36,7 +41,7 @@ theorem unitaryOdd_point_action_middle_scale (q : CFSG.PrimePower) (m : ℕ)
     · intro x hx
       exact ⟨x,hx,unitaryOddMiddleScale_fix_half q m c x (hQ hx)⟩
     · rintro x ⟨y,hy,rfl⟩
-      simpa only [unitaryOddMiddleScale_fix_half q m c y (hQ hy)] using hy
+      simpa only [unitaryOddMiddleScale_fix_half q m c y (hQ hy)] using! hy
   · let R : UnitaryOddOutsidePoint q m := ⟨Q,hQ⟩
     let v := unitaryOddOutsideVector q m R
     have hv2 : v (unitaryOddMiddleIndex m) = 1 := unitaryOddOutsideVector_middle q m R

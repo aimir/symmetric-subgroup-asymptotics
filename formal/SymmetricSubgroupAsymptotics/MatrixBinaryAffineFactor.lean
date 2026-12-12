@@ -1,11 +1,16 @@
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Data.Bool.Basic
-import Mathlib.Tactic.Abel
+module
+
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Data.Bool.Basic
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! Exact binary interpolation of a constant matrix and its square.
 Every bit is used once, so products of these factors have ordinary
 multiaffine entries. No finite-field table or root-action premise is added. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.MatrixBinaryAffineFactor
 variable {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]

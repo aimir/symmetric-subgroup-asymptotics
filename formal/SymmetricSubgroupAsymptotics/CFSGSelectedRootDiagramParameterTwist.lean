@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDiagramFieldRootTwist
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSelectedRootElement
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDiagramFieldRootTwist
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSelectedRootElement
+
+@[expose] public section
 
 /-! Actual selected root parameters under a Cartan diagram--field twist.
 The parameter sign is obtained once from integral root-word comparison,
 before choosing any coefficient ring or field automorphism.  A root-line
 range equality is not used as a parameter identity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

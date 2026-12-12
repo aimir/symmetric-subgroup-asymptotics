@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckProjectiveOrder
-import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
-import SymmetricSubgroupAsymptotics.CFSGPGeneratedCentralKernel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckProjectiveOrder
+public import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+public import SymmetricSubgroupAsymptotics.CFSGPGeneratedCentralKernel
+
+@[expose] public section
 
 /-! The literal original simple G2 model is the central quotient of
 its SAME cubic integral action image. The resulting surjection from
@@ -8,6 +12,7 @@ J(K,id) has central kernel by actual p-subgroup generation and one
 injective Sylow restriction, without a perfectness premise or an
 original-automorphism lift. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

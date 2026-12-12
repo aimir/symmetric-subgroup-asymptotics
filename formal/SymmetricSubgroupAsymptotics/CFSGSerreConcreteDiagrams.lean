@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreDiagramTwistGraph
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
-import Mathlib.Data.Fin.Rev
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreDiagramTwistGraph
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
+public import Mathlib.Data.Fin.Rev
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! The ordinary diagram permutations in the pinned models preserve their
 literal Cartan matrices. Exceptional long--short isogenies are not ordinary

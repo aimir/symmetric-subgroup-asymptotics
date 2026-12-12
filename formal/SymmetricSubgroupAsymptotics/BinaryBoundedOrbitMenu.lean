@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.OrbitProfileFromOrbits
-import SymmetricSubgroupAsymptotics.BinaryTransitiveActionClasses
+module
+
+public import SymmetricSubgroupAsymptotics.OrbitProfileFromOrbits
+public import SymmetricSubgroupAsymptotics.BinaryTransitiveActionClasses
+
+@[expose] public section
 
 /-!
 # A complete finite menu of original binary orbit actions
@@ -12,6 +16,7 @@ is supplied, and no independence of the original orbit projections is used.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Pointwise
 

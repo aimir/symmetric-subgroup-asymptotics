@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.ImprimitiveMinimumRateScaling
-import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+module
+
+public import SymmetricSubgroupAsymptotics.ImprimitiveMinimumRateScaling
+public import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+
+@[expose] public section
 
 /-! A genuine ordinary head of at most eight generators and quotient
 coefficient at most three fit local degrees24..31 for every top. This
 shared band retains the rounded coarse top ceiling. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.NonaffineEightGeneratorSmallDegreeOrdinaryAggregate
 open ActualWreathChiefUnitMinimumRate
@@ -54,8 +59,8 @@ theorem eight_generator_cost_le (r t : ℕ) (hr : 24 ≤ r) (hsmall : r < 32) (h
       (r : ℝ)*(t : ℝ)/Real.sqrt (Real.logb 2 ((r : ℝ)*(t : ℝ))) := by
   have hLU : Real.logb 2 (r : ℝ) ≤ 5 := by
     have hh := IntegerLogSquareRootCeilingCertificate.log_upper r 1 5 (by omega) (by decide)
-      (by simpa only [pow_one] using (show r ≤ 2^5 by omega))
-    simpa only [Nat.cast_one,div_one] using hh
+      (by simpa only [pow_one] using! (show r ≤ 2^5 by omega))
+    simpa only [Nat.cast_one,div_one] using! hh
   exact cost_of_constants r t 24 (by omega) ht hr H b 5 8 3 (5/2) 3
     hH0 hb0 hH hb hLU (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 

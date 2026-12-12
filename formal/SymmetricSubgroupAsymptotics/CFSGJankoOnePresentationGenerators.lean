@@ -5,6 +5,7 @@ import Mathlib.Tactic.FinCases
 No representation, named-group order, nontriviality or model equivalence
 is assumed. Powers dividing2/3/7 are not asserted to be exact orders. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGJankoOnePresentationGenerators
 open CFSG.Models.Presentations.J1
@@ -19,20 +20,20 @@ theorem pinnedX_square : pinnedX^2=1 := by
   have h := PresentedGroup.one_of_mem
     (rels := {w | w∈relators}) (x := (FreeGroup.of (0 : Fin 2))^2)
     (by change _∈relators; exact List.mem_cons_self)
-  simpa only [pinnedX,map_pow,PresentedGroup.of] using h
+  simpa only [pinnedX,map_pow,PresentedGroup.of] using! h
 
 theorem pinnedY_cube : pinnedY^3=1 := by
   have h := PresentedGroup.one_of_mem
     (rels := {w | w∈relators}) (x := (FreeGroup.of (1 : Fin 2))^3)
     (by change _∈relators; exact List.mem_cons_of_mem _ List.mem_cons_self)
-  simpa only [pinnedY,map_pow,PresentedGroup.of] using h
+  simpa only [pinnedY,map_pow,PresentedGroup.of] using! h
 
 theorem pinnedProduct_seventh : (pinnedX*pinnedY)^7=1 := by
   have h := PresentedGroup.one_of_mem
     (rels := {w | w∈relators})
     (x := ((FreeGroup.of (0 : Fin 2))*(FreeGroup.of (1 : Fin 2)))^7)
     (by change _∈relators; exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self))
-  simpa only [pinnedX,pinnedY,map_pow,map_mul,PresentedGroup.of] using h
+  simpa only [pinnedX,pinnedY,map_pow,map_mul,PresentedGroup.of] using! h
 
 theorem pinnedZ_square : pinnedZ^2=1 := by
   have h := PresentedGroup.one_of_mem
@@ -42,7 +43,7 @@ theorem pinnedZ_square : pinnedZ^2=1 := by
       change _∈relators
       exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _
         (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self))))
-  simpa only [pinnedZ,lastInvolutionWord,pinnedX,pinnedY,map_pow,map_mul,map_inv,PresentedGroup.of] using h
+  simpa only [pinnedZ,lastInvolutionWord,pinnedX,pinnedY,map_pow,map_mul,map_inv,PresentedGroup.of] using! h
 
 theorem presentation_pair_closure : Subgroup.closure ({pinnedX,pinnedY} : Set Model)=⊤ := by
   apply top_unique

@@ -62,7 +62,7 @@ theorem schurSimpleActionKernel_comap_orbit_classes_eq_one_or_three
     rfl
   have hclasses := kernel_orbit_classes_card_eq_image_index
     (G := G) (X := X) x fr (by
-      simpa only [fr] using f.rangeRestrict_surjective)
+      simpa only [fr] using! f.rangeRestrict_surjective)
   have hdvd : ((MulAction.stabilizer G x).map fr).index ∣ 3 := by
     rw [← hcard]
     exact ((MulAction.stabilizer G x).map fr).index_dvd_card
@@ -212,7 +212,7 @@ theorem schurSimpleActionKernel_comap_orbit_classes_eq_one_or_three_generic
     rfl
   have hclasses := kernel_orbit_classes_card_eq_image_index
     (G := G₀) (X := X₀) x fr (by
-      simpa only [fr] using f.rangeRestrict_surjective)
+      simpa only [fr] using! f.rangeRestrict_surjective)
   have hdvd : ((MulAction.stabilizer G₀ x).map fr).index ∣ 3 := by
     rw [← hcard]
     exact ((MulAction.stabilizer G₀ x).map fr).index_dvd_card

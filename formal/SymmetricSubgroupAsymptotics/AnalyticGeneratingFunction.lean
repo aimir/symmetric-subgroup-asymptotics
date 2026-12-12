@@ -1,6 +1,11 @@
-import SymmetricSubgroupAsymptotics.CoefficientBounds
-import SymmetricSubgroupAsymptotics.GeneratingFunction
-import SymmetricSubgroupAsymptotics.SaddleKernel
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import SymmetricSubgroupAsymptotics.CoefficientBounds
+public import SymmetricSubgroupAsymptotics.GeneratingFunction
+public import SymmetricSubgroupAsymptotics.SaddleKernel
+
+@[expose] public section
 
 /-!
 # Analytic evaluation of the critical generating function
@@ -50,7 +55,8 @@ private theorem triple_hasSum (z : ℂ) :
       (s := Complex.exp (z / 2) * Complex.exp (z ^ 2 / 6))
       (t := Complex.exp (z ^ 4 / 384)) hAB hD (summable_mul_of_summable_norm
         (f := fun t : ℕ × ℕ ↦ A t.1 * B t.2) (g := D) hABn hDn)
-  simpa only [A, B, D, tripleTerm, ← Complex.exp_add, criticalComplexPolynomial] using hABD
+  change HasSum (tripleTerm z) _ at hABD
+  simpa only [← Complex.exp_add, criticalComplexPolynomial] using hABD
 
 private theorem triple_fibre (z : ℂ) (r : ℕ) :
     (∑' t : tripleDegree ⁻¹' {r}, tripleTerm z t) =
@@ -119,11 +125,11 @@ private theorem shifted_critical_hasSum (z : ℂ) :
       (if 0 < r + 1 then (criticalCoefficient (r + 1 - 1) : ℂ) / 6 else 0) * z ^ (r + 1))
       ((z / 6) * Complex.exp (criticalComplexPolynomial z)) := by
     refine h.congr_fun fun r ↦ ?_
-    simp only [Nat.zero_lt_succ, if_true, Nat.add_sub_cancel, pow_succ]
+    simp only [Nat.zero_lt_succ, ite_true, Nat.add_sub_cancel, pow_succ]
     ring
   have hbase := (hasSum_nat_add_iff (f := fun r : ℕ ↦
     (if 0 < r then (criticalCoefficient (r - 1) : ℂ) / 6 else 0) * z ^ r) 1).mp hshift
-  simpa only [Finset.sum_range_one, Nat.lt_irrefl, if_false, zero_mul, add_zero] using hbase
+  simpa only [Finset.sum_range_one, Nat.lt_irrefl, ite_false, zero_mul, add_zero] using hbase
 
 /-- Entire evaluation with the exact parity amplitude, for both parities. -/
 theorem analyticParityCoefficient_complex_hasSum (ε : ℕ) (hε : ε ≤ 1) (z : ℂ) :

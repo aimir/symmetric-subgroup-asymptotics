@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGPSLTwoProjectiveScalars
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGPSLTwoProjectiveScalars
+
+@[expose] public section
 
 /-! The constant rank-one Weyl word kills the residual projective torus
 parameter. Its matrix representatives are compared only up to the actual
 square-one scalar supplied by the defining PSL2 quotient. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -33,7 +38,7 @@ theorem projective_weyl_torus_word_rigidity (c : Fˣ)
   rw [hconj] at hword
   have hxy : projection (weyl*torus (by decide : (0 : Fin 2)≠1) c)=
       projection (upper 1*lower (-(c : F)^2)*upper 1) := by
-    simpa only [map_mul,projectiveWeyl,projectiveTorus,projectiveUpper] using hword
+    simpa only [map_mul,projectiveWeyl,projectiveTorus,projectiveUpper] using! hword
   obtain ⟨r,hr,he⟩ := projection_eq_implies_scalar_mul _ _ hxy
   have hrne : r≠0 := by intro hz;rw [hz,zero_pow (by decide : 2≠0)] at hr;exact zero_ne_one hr
   have hentry := congrArg (fun A : Matrix (Fin 2) (Fin 2) F => A 0 0) he

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPlaneFamilyAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveChains
-import SymmetricSubgroupAsymptotics.CFSGInnerActionFaithfulness
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPlaneFamilyAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPositiveChains
+public import SymmetricSubgroupAsymptotics.CFSGInnerActionFaithfulness
+
+@[expose] public section
 
 /-! Faithfulness of the SAME projective D automorphism geometry, when
 the actual quotient is simple. One literal original chain root moves
 the original positive two-plane, so the inner action is nontrivial.
 No full isometry-group equality or automorphism lifting is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -82,7 +87,7 @@ theorem singularActionHom_injective [Finite K] (p : ℕ) [Fact p.Prime] [CharP K
   have hm := singularAction_inner_plane K p s g 1
   rw [he] at hm
   have hp : singularPlane K s 1 = singularPlane K s g := by
-    simpa only [Equiv.Perm.one_apply, mul_one] using hm
+    simpa only [Equiv.Perm.one_apply, mul_one] using! hm
   exact hg hp.symm
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPlaneFamilyAction

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingEdges
-import Mathlib.Logic.Equiv.Defs
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingEdges
+public import Mathlib.Logic.Equiv.Defs
+
+@[expose] public section
 
 /-! An actual Hamming-relation permutation sends each coordinate
 line through an original vertex into one uniquely determined coordinate
 line through its image. Distinct directions remain distinct. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingEdges
 variable {I : Type*} {D : I → Type*} [∀ i, Nontrivial (D i)]
@@ -20,7 +25,7 @@ def coordinateStep (x : ∀ i, D i) (i : I) : ∀ j, D j := Function.update x i 
 
 theorem coordinateStep_edge (x : ∀ i, D i) (i : I) : DirectionEdge i x (coordinateStep x i) := by
   constructor
-  · simpa only [coordinateStep, Function.update_self] using Ne.symm (otherValue_ne x i)
+  · simpa only [coordinateStep, Function.update_self] using! Ne.symm (otherValue_ne x i)
   · intro j hji
     exact (Function.update_of_ne hji (otherValue x i) x).symm
 
@@ -76,13 +81,13 @@ theorem imageDirection_injective (x : ∀ i, D i) : Function.Injective (imageDir
   have hclosed : ClosedAdjacent (f (coordinateStep x i)) (f (coordinateStep x j)) := by
     apply closedAdjacent_of_axis (imageDirection f hf x i)
     intro k hk
-    exact (hi.2 k hk).symm.trans (hj.2 k (by simpa only [← hij] using hk))
+    exact (hi.2 k hk).symm.trans (hj.2 k (by simpa only [← hij] using! hk))
   have hbefore := (hf (coordinateStep x i) (coordinateStep x j)).mp hclosed
   have hdi : coordinateStep x i i ≠ coordinateStep x j i := by
-    simpa only [coordinateStep, Function.update_self, Function.update_of_ne hne] using otherValue_ne x i
+    simpa only [coordinateStep, Function.update_self, Function.update_of_ne hne] using! otherValue_ne x i
   have hdj : coordinateStep x i j ≠ coordinateStep x j j := by
     simpa only [coordinateStep, Function.update_self, Function.update_of_ne (Ne.symm hne)]
-      using Ne.symm (otherValue_ne x j)
+      using! Ne.symm (otherValue_ne x j)
   exact hne (hbefore i j hdi hdj)
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingEdges

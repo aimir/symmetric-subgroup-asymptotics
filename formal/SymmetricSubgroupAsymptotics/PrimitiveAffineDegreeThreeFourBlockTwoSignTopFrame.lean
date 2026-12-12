@@ -18,6 +18,7 @@ chosen.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -146,7 +147,7 @@ noncomputable def fourCoordinateSignRangeHom :
       intro u hu
       apply top_ker_le_fourCoordinateSignTopHom_ker F
       apply MonoidHom.mem_ker.mpr
-      simpa using congrArg Subtype.val (MonoidHom.mem_ker.mp hu)⟩
+      simpa using! congrArg Subtype.val (MonoidHom.mem_ker.mp hu)⟩
 
 @[simp] theorem fourCoordinateSignRangeHom_apply
     (u : G) :
@@ -233,7 +234,7 @@ theorem twoSignBlockMap_fibre_card
       constructor
       · intro h
         apply e.injective
-        simpa using h
+        simpa using! h
       · intro h
         rw [h, e.apply_symm_apply]
     _ = 2 := fourCoordinateSign_fibre_card_eq_two F htrans htwo (e.symm a)
@@ -277,7 +278,7 @@ noncomputable def degreeThreeFourBlockTwoSign_topPairFrame
   have htwo' : Nat.card (BinaryPairFrame.FourCoordinateSign C.frame) = 2 := by
     simpa only [degreeThreeFourBlockSignedIsotypeProfile,
       BinaryPairFrame.fourCoordinateSignedIsotypeProfile,
-      DegreeThreeFourBlockSignedIsotypeProfile.isotypeCount, C] using htwo
+      DegreeThreeFourBlockSignedIsotypeProfile.isotypeCount, C] using! htwo
   exact BinaryPairFrame.twoSignTopPairFrame C.frame C.pretransitive htwo'
 
 end PrimitiveAffineImprimitiveBlockTransfer

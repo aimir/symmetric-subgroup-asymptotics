@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveFunctionalIntersection
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterInversionRoots
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterGradedQuotient
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveFunctionalIntersection
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterInversionRoots
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOuterGradedQuotient
+
+@[expose] public section
 
 /-! A positive root of zero inside height is one of the three orthogonal
 outer simple roots, hence becomes negative under the actual outer word.
 Its full positive remainder therefore belongs to the strict inside-height
 kernel. This is uniform lattice support, without a root census. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

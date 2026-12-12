@@ -36,7 +36,7 @@ theorem rep2A_ambientCentralizer_apply_comm
   have hcomm : g * representativePerm rep2AIndex = representativePerm rep2AIndex * g :=
     Subgroup.mem_centralizer_singleton_iff.mp hg
   have happly := congrArg (fun h : Perm11 => h x) hcomm
-  simpa using happly
+  simpa using! happly
 
 /-- The three fixed points of the 2A representative. -/
 def rep2AFixedPointFinset : Finset (Fin 11) :=
@@ -259,7 +259,7 @@ theorem rep2ACentralizer_param_injective :
     exact hqOnePerm
   have hM11 : g.1 = h.1 := by
     have hm := congrArg (fun z : M11 => h.1 * z) hqOne
-    simpa [q, mul_assoc] using hm
+    simpa [q, mul_assoc] using! hm
   apply Subtype.ext
   exact hM11
 

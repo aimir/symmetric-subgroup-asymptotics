@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryLowRankOpposedRatio
-import SymmetricSubgroupAsymptotics.CFSGHermitianOpposedRatioFixed
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryLowRankOpposedRatio
+public import SymmetricSubgroupAsymptotics.CFSGHermitianOpposedRatioFixed
+
+@[expose] public section
 
 /-! The common mixed ratio of the SAME original rank3/4 unitary action
 lies in the actual involution-fixed field. This is proved from original
 orthogonality, not supplied as a scalar or norm hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates
@@ -40,10 +45,10 @@ theorem unitary_lowRank_opposed_common_fixed_ratio (q : CFSG.PrimePower) (s : ‚Ñ
     fun x hx y hy => unitaryOppositeSingularSpace_pair_zero q (s+3) x y hx hy‚ü©
   have hdP : Module.finrank (q.Extension 2) P.val = 2 := by
     change Module.finrank (q.Extension 2) (unitaryStandardSingularSpace q (s+3)) = 2
-    simpa only [unitaryStandardSingularSpace_finrank] using (show (s+3+1)/2 = 2 by omega)
+    simpa only [unitaryStandardSingularSpace_finrank] using! (show (s+3+1)/2 = 2 by omega)
   have hdZ : Module.finrank (q.Extension 2) Z.val = 2 := by
     change Module.finrank (q.Extension 2) (unitaryOppositeSingularSpace q (s+3)) = 2
-    simpa only [unitaryOppositeSingularSpace_finrank] using (show (s+3+1)/2 = 2 by omega)
+    simpa only [unitaryOppositeSingularSpace_finrank] using! (show (s+3+1)/2 = 2 by omega)
   apply hermitian_opposed_common_ratio_fixed sig H ((-1 : q.Extension 2)^(s+3))
     (pow_ne_zero _ (neg_ne_zero.mpr one_ne_zero)) (unitaryNaturalPair_signed_reciprocal q (s+3))
     (unitaryNaturalPair_zero_swap q (s+3)) P Z hdP hdZ (unitaryStandard_opposite_disjoint q (s+3))

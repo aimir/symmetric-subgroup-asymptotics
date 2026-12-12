@@ -7,6 +7,7 @@ enumerate partitions. The row program is a memoized producer for the
 selected size-sixteen pilot. Larger certificates can be supplied as
 literal rows without re-running a recursive count for every entry. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.RestrictedPartitionFiniteTableCertificate
 open RestrictedPartitionCardinalityRecurrence
@@ -28,12 +29,12 @@ theorem count_eq_entry (N : ℕ) (t : ℕ → ℕ → ℕ) (h : Valid N t)
       cases n with
       | zero =>
         have hz := h.1 ⟨k,by omega⟩
-        simpa only [count] using hz.symm
+        simpa only [count] using! hz.symm
       | succ n =>
         cases k with
         | zero =>
           have hz := h.2.1 ⟨n,by omega⟩
-          simpa only [count] using hz.symm
+          simpa only [count] using! hz.symm
         | succ k =>
           have hni : n+1<N+1 := by omega
           have hki : k<N+1 := by omega

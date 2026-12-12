@@ -1,6 +1,7 @@
 import SymmetricSubgroupAsymptotics.Row181OriginalBlockKernel
 import SymmetricSubgroupAsymptotics.CyclicPointStabilizerPrimitivity
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.Row181OriginalBlockKernel
 abbrev component := (blockFrame.kernelCoordinate 0).range

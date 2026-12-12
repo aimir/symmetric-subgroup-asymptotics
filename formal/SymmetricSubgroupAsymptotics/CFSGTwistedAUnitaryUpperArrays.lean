@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryParameters
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.Block
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryParameters
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.Block
+
+@[expose] public section
 
 /-! Literal three-block upper arrays for the hyperbolic-pair radical.
 Multiplication, inverse and determinant are symbolic in the entire middle
@@ -61,14 +65,28 @@ def upperUnit (w v : J → K) (b : K) : (Matrix (Index J) (Index J) K)ˣ where
 
 theorem upperArray_fromBlocks (w v : J → K) (b : K) :
     upperArray w v b = Matrix.fromBlocks (1 : Matrix Unit Unit K)
-      (fun _ j => match j with | .inl j => w j | .inr _ => b) 0
-      (Matrix.fromBlocks (1 : Matrix J J K) (fun i (_ : Unit) => v i) 0
+      ((fun (_ : Unit) (j : J ⊕ Unit) => match j with | .inl j => w j | .inr _ => b) :
+        Matrix Unit (J ⊕ Unit) K) 0
+      (Matrix.fromBlocks (1 : Matrix J J K) ((fun (i : J) (_ : Unit) => v i) : Matrix J Unit K) 0
         (1 : Matrix Unit Unit K)) := by
-  ext (i | (i | i)) (j | (j | j)) <;> simp [upperArray, Matrix.one_apply]
+  ext (i | (i | i)) (j | (j | j)) <;>
+    simp [upperArray, Matrix.fromBlocks, Matrix.one_apply]
 
 theorem upperArray_det (w v : J → K) (b : K) : Matrix.det (upperArray w v b) = 1 := by
-  rw [upperArray_fromBlocks, Matrix.det_fromBlocks_zero₂₁,
-    Matrix.det_fromBlocks_zero₂₁]
-  simp
+  let U : Matrix Unit (J ⊕ Unit) K :=
+    fun _ j => match j with | .inl j => w j | .inr _ => b
+  let V : Matrix J Unit K := fun i _ => v i
+  have ho := Matrix.det_fromBlocks_zero₂₁ (1 : Matrix Unit Unit K) U
+    (Matrix.fromBlocks (1 : Matrix J J K) V 0 (1 : Matrix Unit Unit K))
+  have hi := Matrix.det_fromBlocks_zero₂₁ (1 : Matrix J J K) V (1 : Matrix Unit Unit K)
+  calc
+    Matrix.det (upperArray w v b) =
+        Matrix.det (Matrix.fromBlocks (1 : Matrix Unit Unit K) U 0
+          (Matrix.fromBlocks (1 : Matrix J J K) V 0 (1 : Matrix Unit Unit K))) :=
+      congrArg Matrix.det (upperArray_fromBlocks w v b)
+    _ = Matrix.det (1 : Matrix Unit Unit K) *
+        Matrix.det (Matrix.fromBlocks (1 : Matrix J J K) V 0 (1 : Matrix Unit Unit K)) := ho
+    _ = 1 := by rw [hi]; simp
+
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperArrays

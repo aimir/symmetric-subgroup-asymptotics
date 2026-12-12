@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoSixWordTwist
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedModelEquivalence
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoSixWordTwist
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoFixedModelEquivalence
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-! Explicit three-parameter fixed elements in the literal ORIGINAL Ree
 fixed subgroup. Every fixed six-root word has exactly this normal form.
 The chart is not presumed to be the full positive subgroup, and no assertion
 that its elements lie in the derived subgroup is made here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalFixedWordChart

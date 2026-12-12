@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingCoherence
-import Mathlib.GroupTheory.Index
-import Mathlib.Data.Fintype.Perm
-import Mathlib.Tactic.NormNum
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingCoherence
+public import Mathlib.GroupTheory.Index
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! The proved coherent coordinate direction gives an ACTUAL group
 homomorphism on Hamming automorphisms. For three coordinates its kernel
 has index at most six. This is the local residue group, not yet an
 assertion about the global original D4 geometry stabilizer. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingEdges
 variable {I : Type*} [DecidableEq I] {D : I → Type*} [∀ i, Nontrivial (D i)]
@@ -21,7 +26,7 @@ def hammingAut : Subgroup (Equiv.Perm (∀ i, D i)) where
   inv_mem' := by
     intro f hf x y
     have hh := hf (f.symm x) (f.symm y)
-    simpa only [Equiv.apply_symm_apply] using hh.symm
+    simpa only [Equiv.apply_symm_apply] using! hh.symm
 
 def directionHom [Finite I] (base : ∀ i, D i) : hammingAut (D := D) →* Equiv.Perm I where
   toFun f := directionPermutation f.val f.property base

@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveSocleElevenPointTitsExclusion
 socle actions. The finite model instance comes only from the actual hit.
 No period, order, external model recognition or new source callback remains. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleCoTwoPrimeTwentyThreeExclusion

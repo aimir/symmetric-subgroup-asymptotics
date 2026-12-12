@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.OddMarkerPairModelEquiv
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.OddMarkerPairModelEquiv
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # The exact one-third natural-marker incidence
@@ -14,6 +18,7 @@ binary subgroups pointed at an actual pair orbit.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -113,8 +118,13 @@ theorem normalized_odd_pair_incidence
         ((∑ H : BinaryPhysical Ω m U p,
           (Nat.card (PairOrbit H.val) : ℚ)) /
             (2*(p+1) + exteriorDegree Ω m).factorial) := by
-  rw [oddPhysical_card Ω m U p hU htrans hsep hdegree,
-    BinaryDuplicatePairProfile.physical_pointed_sum Ω m U (p+1) htrans hdegree,
+  have hpoint : (∑ H : BinaryPhysical Ω m U p,
+      (Nat.card (PairOrbit H.val) : ℚ)) =
+      ((p+1 : ℕ) : ℚ) * Nat.card (BinaryPhysical Ω m U p) := by
+    simp_rw [BinaryDuplicatePairProfile.physical_pair_card Ω m U (p+1) _ htrans hdegree]
+    simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Nat.card_eq_fintype_card]
+    ring
+  rw [oddPhysical_card Ω m U p hU htrans hsep hdegree, hpoint,
     BinaryDuplicatePairProfile.physical_card Ω m U (p+1) htrans hsep hdegree,
     model_card Ω m U p hU]
   have hfodd := factorial_ne_zero (3 + 2*p + exteriorDegree Ω m)

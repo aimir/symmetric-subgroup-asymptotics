@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianThreeRayPencilFixation
-import SymmetricSubgroupAsymptotics.CFSGHermitianMixedTest
-import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalGallery
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianThreeRayPencilFixation
+public import SymmetricSubgroupAsymptotics.CFSGHermitianMixedTest
+public import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalGallery
+
+@[expose] public section
 
 /-! All-rank singular-section determination from an actual signed trace
 pencil. The finite-field caller proves that pencil condition; no point
 map, source group, or geometric connectedness is supplied by a callback. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGHermitianOrthogonalSpan
@@ -24,7 +29,7 @@ private theorem disjoint_components {K V : Type*} [Field K] [AddCommGroup V] [Mo
   have hzero : x - u = 0 := (Submodule.disjoint_def.mp hdis) _ (P.sub_mem hx hu)
     (by rw [hvec]; exact Z.sub_mem hz hy)
   have hxu := sub_eq_zero.mp hzero
-  exact ⟨hxu, add_left_cancel (by simpa only [hxu] using he)⟩
+  exact ⟨hxu, add_left_cancel (by simpa only [hxu] using! he)⟩
 
 theorem hermitian_fixes_singular_section (sig : K ≃+* K) (H : Matrix I I K)
     (P Z : Submodule K (I → K)) (hP : Orthogonal sig H P P) (hZ : Orthogonal sig H Z Z)
@@ -56,12 +61,12 @@ theorem hermitian_fixes_singular_section (sig : K ≃+* K) (H : Matrix I I K)
   · apply hfixZ R
     rw [hRspan]
     apply (Submodule.span_singleton_le_iff_mem _ _).mpr
-    simpa only [hx0, zero_add] using hy
+    simpa only [hx0, zero_add] using! hy
   by_cases hy0 : y = 0
   · apply hfixP R
     rw [hRspan]
     apply (Submodule.span_singleton_le_iff_mem _ _).mpr
-    simpa only [hy0, add_zero] using hx
+    simpa only [hy0, add_zero] using! hx
   by_cases hyx : hermitianPair sig H y x = 0
   · exact hfixMixed x y hx hx0 hy hy0 hyx R hRspan
   obtain ⟨u, hu, z, hz, hu0, hz0, hzu, hyu, hxz⟩ := exists_hermitian_mixed_test sig H
@@ -74,7 +79,7 @@ theorem hermitian_fixes_singular_section (sig : K ≃+* K) (H : Matrix I I K)
     apply (LinearIndependent.pair_iff' hsum0).mpr
     intro a he
     have hc := disjoint_components P Z hdis (a • x) u (a • y) z
-      (P.smul_mem a hx) hu (Z.smul_mem a hy) hz (by simpa only [smul_add] using he)
+      (P.smul_mem a hx) hu (Z.smul_mem a hy) hz (by simpa only [smul_add] using! he)
     have ha : a ≠ 0 := by
       intro ha0
       rw [ha0, zero_smul] at he
@@ -102,7 +107,7 @@ theorem hermitian_fixes_singular_section (sig : K ≃+* K) (H : Matrix I I K)
       intro w hw
       obtain ⟨a, rfl⟩ := Submodule.mem_span_singleton.mp hw
       have hh := hermitianPair_smul sig H 1 a (x + y) (u + z)
-      simpa only [one_smul, map_one, one_mul, hvq, mul_zero] using hh
+      simpa only [one_smul, map_one, one_mul, hvq, mul_zero] using! hh
     have hreverse : Orthogonal sig H (K ∙ (u + z)) (K ∙ (x + y)) :=
       fun a ha b hb => (hswap b a).mp (hcross b hb a ha)
     rw [orthogonal_sup_left_iff, orthogonal_sup_right_iff, orthogonal_sup_right_iff]

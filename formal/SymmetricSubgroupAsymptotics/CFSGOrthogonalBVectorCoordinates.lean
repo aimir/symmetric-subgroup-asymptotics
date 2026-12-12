@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationSLChain
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationShortArrays
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Tactic.Ring
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationSLChain
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationShortArrays
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Literal positive/negative/middle vector coordinates for the SAME B
 SL-chain embedding and quadratic short-root words. These are the
 Gaussian-normalization primitives, with all scalar coefficients retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

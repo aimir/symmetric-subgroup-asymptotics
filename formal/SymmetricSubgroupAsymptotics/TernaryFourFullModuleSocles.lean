@@ -7,6 +7,7 @@ quotient bound. The faithful irreducible augmentation quotient and the
 central prime factor transfer keep every original epimorphism unchanged. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.TernaryFourFullModuleSocles

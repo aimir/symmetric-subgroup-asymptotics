@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.C2WreathNormalCover
 two-block wreath product. No finite group table is needed. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -25,10 +26,10 @@ theorem mem_of_first_and_swap (K : Subgroup (W A))
     have h := K.mul_mem (hfirst v.1) (hsecond v.2)
     change (inl (v.1, 1) : W A) * inl (1, v.2) ∈ K at h
     rw [← map_mul] at h
-    simpa only [Prod.mk_mul_mk, mul_one, one_mul, Prod.eta] using h
+    simpa only [Prod.mk_mul_mk, mul_one, one_mul, Prod.eta] using! h
   have htop (c : Multiplicative (ZMod 2)) : (inr c : W A) ∈ K := by
     rcases cases c with rfl | rfl
-    · simpa only [map_one] using K.one_mem
+    · simpa only [map_one] using! K.one_mem
     · exact hswap
   rw [← inl_left_mul_inr_right g]
   exact K.mul_mem (hbase g.left) (htop g.right)

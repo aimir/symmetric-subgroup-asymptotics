@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveTemplate
-import SymmetricSubgroupAsymptotics.Non2PreE7DerivedHeadBounds
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7SmallAdditiveTemplate
+public import SymmetricSubgroupAsymptotics.Non2PreE7DerivedHeadBounds
+
+@[expose] public section
 
 /-!
 # Literal normal menus through comparator projections
@@ -15,6 +19,7 @@ The typical certificate is a self-centralizing minimal normal subgroup
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

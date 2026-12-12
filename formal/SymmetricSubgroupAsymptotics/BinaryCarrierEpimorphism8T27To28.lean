@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryMenuCayley8T27
-import SymmetricSubgroupAsymptotics.BinaryMenuCayley8T28
-import SymmetricSubgroupAsymptotics.FiniteCayleyMaps
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryMenuCayley8T27
+public import SymmetricSubgroupAsymptotics.BinaryMenuCayley8T28
+public import SymmetricSubgroupAsymptotics.FiniteCayleyMaps
+
+@[expose] public section
 
 /-! A fixed epimorphism from the literal original 8T27 closure to the literal
 original 8T28 closure. The source images are in the checked Lean generator
@@ -8,6 +12,7 @@ order (the reverse of the two-generator order in carrier_master_maps.json).
 Only the existing 64 source rows and three target-generator preimages are
 checked. No target action conjugacy or normalizer identification is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierEpimorphism8T27To28
@@ -15,13 +20,13 @@ namespace SymmetricSubgroupAsymptotics.BinaryCarrierEpimorphism8T27To28
 abbrev Source := Subgroup.closure (Set.range BinaryMenuCayley8T27.generators)
 abbrev Target := Subgroup.closure (Set.range BinaryMenuCayley8T28.generators)
 
-private def image0 : Equiv.Perm (Fin 8) where
+def image0 : Equiv.Perm (Fin 8) where
   toFun x := (#[2,5,0,7,6,1,4,3] : Array (Fin 8))[x.val]!
   invFun x := (#[2,5,0,7,6,1,4,3] : Array (Fin 8))[x.val]!
   left_inv := by decide +kernel
   right_inv := by decide +kernel
 
-private def image1 : Equiv.Perm (Fin 8) where
+def image1 : Equiv.Perm (Fin 8) where
   toFun x := (#[3,6,1,0,7,2,5,4] : Array (Fin 8))[x.val]!
   invFun x := (#[3,2,5,0,7,6,1,4] : Array (Fin 8))[x.val]!
   left_inv := by decide +kernel
@@ -43,13 +48,13 @@ private theorem images_mem : ∀ j : Fin 2, images j ∈ Target := by
     ∀ j : Fin 2, ∃ i : Fin 64,
       BinaryMenuCayley8T28.certificate.rows i = permutationCode (images j)) j
 
-private theorem values_mem (i : Fin 64) : values i ∈ Target := by
+theorem values_mem (i : Fin 64) : values i ∈ Target := by
   apply Subgroup.list_prod_mem
   intro y hy
   obtain ⟨j, _, rfl⟩ := List.mem_map.mp hy
   exact images_mem j
 
-private theorem values_identity :
+theorem values_identity :
     values BinaryMenuCayley8T27.certificate.identity = 1 := by
   simp only [values, EncodedCayleyCertificate.words_identity,
     List.map_nil, List.prod_nil]
@@ -165,7 +170,7 @@ private theorem transitions (i : Fin 64) (j : Fin 2) :
 local instance : Group (FiniteGroupRow 64) := BinaryMenuCayley8T27.group
 
 /-- The existing generator-transition theorem supplies the group law. -/
-private def rowHom : FiniteGroupRow 64 →* Equiv.Perm (Fin 8) where
+def rowHom : FiniteGroupRow 64 →* Equiv.Perm (Fin 8) where
   toFun i := values i.index
   map_one' := values_identity
   map_mul' i j := by
@@ -174,7 +179,7 @@ private def rowHom : FiniteGroupRow 64 →* Equiv.Perm (Fin 8) where
     exact BinaryMenuCayley8T27.certificate.values_walk values images transitions
       i.index (BinaryMenuCayley8T27.certificate.words j.index)
 
-private def permutationHom : Source →* Equiv.Perm (Fin 8) :=
+def permutationHom : Source →* Equiv.Perm (Fin 8) :=
   rowHom.comp BinaryMenuCayley8T27.originalEquiv.symm.toMonoidHom
 
 private theorem permutationHom_row (i : Fin 64) :

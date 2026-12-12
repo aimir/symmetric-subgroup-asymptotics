@@ -9,6 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticUniformPositiveTables
+attribute [local instance 100] LieRing.ofAssociativeRing
 open CFSGSymplecticSerreMatrices CFSGSymplecticOriginalRootCandidates
 open CFSGSymplecticUniformRootCoordinates CFSGSymplecticUniformBlockCoordinates
 open CFSGSymplecticUniformBlockLie CFSGSymplecticUniformBlockBasis
@@ -22,6 +23,10 @@ def positiveCoordinates : Mat ℚ r→ₗ[ℚ](PositiveIndex r→ℚ) where
   toFun M j:=coordinates ℚ r M (fullIndex r j)
   map_add' _ _:=rfl
   map_smul' _ _:=rfl
+
+theorem positiveCoordinates_apply (M : Mat ℚ r) (j : PositiveIndex r) :
+    positiveCoordinates r M j=coordinates ℚ r M (fullIndex r j) := by
+  rfl
 
 def raising (i : Fin r) (j : PositiveIndex r) : PositiveIndex r→ℚ :=
   positiveCoordinates r ⁅positive ℚ r i,positiveMatrix r j⁆
@@ -57,7 +62,7 @@ theorem positive_reconstruction (M : Mat ℚ r) (hB : Block ℚ r M)
   have hz:=negative_coordinate_zero r M g hg hM
   simpa only [Fintype.linearCombination_apply,Fintype.sum_sum_type,
     Fintype.sum_prod_type,Fintype.sum_bool,hz,zero_smul,Finset.sum_const_zero,
-    zero_add,positiveMatrix,positiveCoordinates,fullIndex] using h
+    zero_add,positiveMatrix,positiveCoordinates_apply,fullIndex] using h
 
 private theorem simple_mem (i : Fin r) : Block ℚ r (positive ℚ r i) := by
   by_cases hi : i.val+1<r

@@ -8,6 +8,7 @@ can use the same action conjugacy. This is proved type correspondence,
 not an additional coverage or classification input. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Pointwise
 

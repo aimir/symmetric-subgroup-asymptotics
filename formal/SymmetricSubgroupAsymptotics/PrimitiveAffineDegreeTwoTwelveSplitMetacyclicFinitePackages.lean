@@ -11,6 +11,7 @@ retraction supplies the socle fields and existing literal module proofs
 supply their one-generator natural fields. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

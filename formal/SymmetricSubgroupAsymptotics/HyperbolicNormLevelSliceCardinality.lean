@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGParabolicQuadricCount
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGParabolicQuadricCount
+
+@[expose] public section
 
 /-! A common norm-level slice for split, odd-dimensional and nonsplit
 orthogonal natural modules. The extra coordinates and their norm are
 arbitrary. This is an exact vector count; no group orbit, transitivity,
 proper-index bound or characteristic-prime factor is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.HyperbolicNormLevelSliceCardinality
@@ -44,9 +49,9 @@ theorem card_levelSlice [Finite K] [Finite W] :
     ← Nat.card_eq_fintype_card (α := {x : I → K // x ≠ 0})]
   have hnonzero : Nat.card {x : I → K // x ≠ 0} = Nat.card K^Fintype.card I-1 := by
     have hcard : Nat.card {x : I → K // x ≠ 0} = Nat.card K^Nat.card I-1 := by
-      simpa only [← Nat.card_eq_fintype_card, Nat.card_fun] using
+      simpa only [← Nat.card_eq_fintype_card, Nat.card_fun] using!
         (Set.card_ne_eq (0 : I → K))
-    simpa only [Nat.card_eq_fintype_card (α := I)] using hcard
+    simpa only [Nat.card_eq_fintype_card (α := I)] using! hcard
   rw [hnonzero]
   exact (Nat.mul_assoc _ _ _).symm
 

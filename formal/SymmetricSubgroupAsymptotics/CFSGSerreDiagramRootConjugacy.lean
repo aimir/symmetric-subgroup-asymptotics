@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreDiagramLattice
-import SymmetricSubgroupAsymptotics.CFSGSerreRootOperatorInvertible
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreDiagramLattice
+public import SymmetricSubgroupAsymptotics.CFSGSerreRootOperatorInvertible
+
+@[expose] public section
 
 /-! Base change of the actual integral diagram action intertwines the
 original finite root-operator polynomials and their actual invertible lifts.

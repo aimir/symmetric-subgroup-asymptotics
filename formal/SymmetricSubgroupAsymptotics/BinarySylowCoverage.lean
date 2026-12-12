@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryCoverage
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCoverage
+
+@[expose] public section
 
 /-!
 # Global action coverage from literal local conjugacy edges
@@ -10,6 +14,7 @@ an abstract group isomorphism never substitutes for permutation conjugacy.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 

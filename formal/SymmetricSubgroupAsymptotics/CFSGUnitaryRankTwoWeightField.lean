@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGInvolutiveScalarWeights
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldLargeSubfield
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2TorusAction
-import SymmetricSubgroupAsymptotics.CFSGTwistedAPairedFixedRoots
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGInvolutiveScalarWeights
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldLargeSubfield
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2TorusAction
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAPairedFixedRoots
+
+@[expose] public section
 
 /-! The actual first-layer rank-two torus weights generate the whole
 quadratic field, including q=3. This supplies field reconstruction from
 the literal torus action without a Hermitian-point catalogue. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

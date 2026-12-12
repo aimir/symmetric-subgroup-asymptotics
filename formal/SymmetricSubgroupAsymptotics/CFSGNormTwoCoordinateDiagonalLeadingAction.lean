@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingHom
-import SymmetricSubgroupAsymptotics.CFSGDiagonalMatrixUnits
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingHom
+public import SymmetricSubgroupAsymptotics.CFSGDiagonalMatrixUnits
+
+@[expose] public section
 
 /-! Diagonal conjugation on the actual simple leading coordinates.
 Its scalar is determined by the action on the same simple root at one. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateDiagonalLeadingAction
@@ -38,7 +43,7 @@ private theorem simple_leading_self (K : Type) [Field K] (i : Fin r) (a : K) :
     (leadingHom_positiveRoot A hd hs hp ho K i a)
   change leadingCoordinates A hd hs hp ho K (canonicalRoot D K false i a) i=
     (Pi.single i a : Fin r→K) i at h
-  simpa only [Pi.single_eq_same] using h
+  simpa only [Pi.single_eq_same] using! h
 
 theorem diagonal_leading_of_simple_action (K : Type) [Field K] (d : (b₀).support⊕Roots A→Kˣ)
     (u : (Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K)ˣ) (i : Fin r) (c : K)
@@ -47,7 +52,6 @@ theorem diagonal_leading_of_simple_action (K : Type) [Field K] (d : (b₀).suppo
     leadingCoordinates A hd hs hp ho K (diagonalHom ((b₀).support⊕Roots A) K d*u*(diagonalHom ((b₀).support⊕Roots A) K d)⁻¹) i=
       c*leadingCoordinates A hd hs hp ho K u i := by
   have hc := congrArg (fun z : (Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K)ˣ=>leadingCoordinates A hd hs hp ho K z i) hact
-  dsimp only at hc
   rw [diagonal_conjugate_leading,simple_leading_self,simple_leading_self,mul_one] at hc
   rw [diagonal_conjugate_leading,←hc]
   ring

@@ -19,6 +19,7 @@ explicit order ceiling and the elementary inequality `2*m^2 <= 64*w`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -87,7 +88,7 @@ theorem quotient_mulEquiv_card_le_two_pow_generator
   have hT : Subgroup.closure (T : Set (U ⧸ N)) = ⊤ := by
     have hmap := congrArg (Subgroup.map q) hS
     simpa only [T, Finset.coe_image, MonoidHom.map_closure,
-      Subgroup.map_top_of_surjective q hq] using hmap
+      Subgroup.map_top_of_surjective q hq] using! hmap
   have hquot : Nat.card (U ⧸ N) ≤ 2 ^ m :=
     (Nat.card_le_card_of_surjective (QuotientGroup.mk' N)
       (QuotientGroup.mk'_surjective N)).trans horder
@@ -147,8 +148,11 @@ theorem tailConstant_le_two_pow_of_order
             (Nat.log_pow (by norm_num) m)
         _ = 2 ^ (m * m) := by rw [pow_mul]
     exact_mod_cast haut
-  change (∑ N : Ax,
-      (Nat.card ((U ⧸ N.1.1) ≃* (U ⧸ N.1.1)) : ℝ)) ≤ _
+  have htail : D.tailConstant = (∑ N : Ax,
+      (Nat.card ((U ⧸ N.1.1) ≃* (U ⧸ N.1.1)) : ℝ)) := by
+    unfold tailConstant
+    congr 1 <;> ext N <;> simp
+  rw [htail]
   calc
     (∑ N : Ax,
         (Nat.card ((U ⧸ N.1.1) ≃* (U ⧸ N.1.1)) : ℝ)) ≤
@@ -205,8 +209,11 @@ theorem tailConstant_le_two_pow_of_order_and_generators
     letI : N.1.1.Normal := N.1.2
     exact_mod_cast quotient_mulEquiv_card_le_two_pow_generator
       hgen m horder N.1.1
-  change (∑ N : Ax,
-      (Nat.card ((U ⧸ N.1.1) ≃* (U ⧸ N.1.1)) : ℝ)) ≤ _
+  have htail : D.tailConstant = (∑ N : Ax,
+      (Nat.card ((U ⧸ N.1.1) ≃* (U ⧸ N.1.1)) : ℝ)) := by
+    unfold tailConstant
+    congr 1 <;> ext N <;> simp
+  rw [htail]
   calc
     (∑ N : Ax,
         (Nat.card ((U ⧸ N.1.1) ≃* (U ⧸ N.1.1)) : ℝ)) ≤

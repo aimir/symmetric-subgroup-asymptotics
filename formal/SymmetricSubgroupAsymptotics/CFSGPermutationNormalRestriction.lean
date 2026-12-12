@@ -5,6 +5,9 @@ import Mathlib.GroupTheory.Perm.MaximalSubgroups
 subset. If every permutation supported on that subset normalizes the source,
 the literal restriction image is normal in its full symmetric group. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical Pointwise
 

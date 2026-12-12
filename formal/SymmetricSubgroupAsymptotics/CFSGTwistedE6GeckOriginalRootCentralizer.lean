@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRootFamily
-import Mathlib.GroupTheory.Subgroup.Centralizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalRootFamily
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+
+@[expose] public section
 
 /-! Actual matrix centralizers inside the semilinear fixed upper subgroup
 map into the corresponding centralizers in the ORIGINAL projective group.
 This retains full matrix root-line centralization as a sufficient condition;
 it does not require the original projection to be faithful on all of J. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -24,7 +29,7 @@ private theorem projected_centralizer_mem {G U Q : Type*} [Group G] [Group U] [G
   rintro _ ⟨x,hx,rfl⟩
   have he : x*i u=i u*x := Subtype.ext
     ((Subgroup.mem_centralizer_iff.mp hu) x.val (hS x hx))
-  simpa only [map_mul] using congrArg f he
+  simpa only [map_mul] using! congrArg f he
 
 def matrixRootCentralizer (q : CFSG.PrimePower) (k : Roots CartanMatrix.E₆) :
     Subgroup (signedFixed (q.Extension 2) (definingFieldAutomorphism q 2) false) :=

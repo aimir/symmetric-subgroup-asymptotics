@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDSliceEdgeConstancy
-import SymmetricSubgroupAsymptotics.CFSGHyperbolicNonzeroLevelConnected
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDSliceEdgeConstancy
+public import SymmetricSubgroupAsymptotics.CFSGHyperbolicNonzeroLevelConnected
+
+@[expose] public section
 
 /-! Connectivity now proves actual anisotropic image-tail constancy
 on every nonzero norm slice. Every intermediate normalized image is
 constructed from the actual point permutation; no slice-transitivity
 or constancy premise is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDSliceTailConstancy

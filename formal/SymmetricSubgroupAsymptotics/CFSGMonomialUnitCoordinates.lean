@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGMonomialUnitRootAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGMonomialUnitRootAction
+
+@[expose] public section
 
 /-! Every original matrix coordinate has exact monomial conjugation,
 including its nonzero weight. No determinant or named-group equality

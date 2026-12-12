@@ -1,18 +1,23 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySeedOuterMatrix
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySeedMiddleMatrix
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySeedOuterWeylMatrix
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySeedMiddleWeylMatrix
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySeedOuterMatrix
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySeedMiddleMatrix
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySeedOuterWeylMatrix
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySeedMiddleWeylMatrix
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! Exact36 flat selected constant matrix products. Each coefficient proof
 has literal inputs, avoiding recursive matrix normalization. The Cartan
 shear in the outer Weyl matrix is retained. No original-group claim. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOrderedMatrixData
 abbrev Mat := Matrix (Fin 26) (Fin 26) (ZMod 2)
 
-private def gate0Rows : Fin 26 → Finset (Fin 26) :=
+def gate0Rows : Fin 26 → Finset (Fin 26) :=
   ![{0},
     {1},
     {2},
@@ -39,14 +44,14 @@ private def gate0Rows : Fin 26 → Finset (Fin 26) :=
     {22},
     {21},
     {25} ]
-private def gate0 : Mat := fun i j => if j∈gate0Rows i then 1 else 0
+def gate0 : Mat := fun i j => if j∈gate0Rows i then 1 else 0
 private theorem gate0_entry : ∀i j : Fin 26, gate0 i j=(CFSGReeFFourBinarySeedMiddleWeylMatrix.matrix*(1 : Mat)) i j := by
   decide +kernel
 private theorem gate0_eq : gate0=CFSGReeFFourBinarySeedMiddleWeylMatrix.matrix*(1 : Mat) := by
   funext i j
   exact gate0_entry i j
 
-private def gate1Rows : Fin 26 → Finset (Fin 26) :=
+def gate1Rows : Fin 26 → Finset (Fin 26) :=
   ![{0},
     {1},
     {2},
@@ -73,14 +78,14 @@ private def gate1Rows : Fin 26 → Finset (Fin 26) :=
     {22},
     {21},
     {25} ]
-private def gate1 : Mat := fun i j => if j∈gate1Rows i then 1 else 0
+def gate1 : Mat := fun i j => if j∈gate1Rows i then 1 else 0
 private theorem gate1_entry : ∀i j : Fin 26, gate1 i j=((1 : Mat)*CFSGReeFFourBinarySeedMiddleWeylMatrix.matrix) i j := by
   decide +kernel
 private theorem gate1_eq : gate1=(1 : Mat)*CFSGReeFFourBinarySeedMiddleWeylMatrix.matrix := by
   funext i j
   exact gate1_entry i j
 
-private def gate2Rows : Fin 26 → Finset (Fin 26) :=
+def gate2Rows : Fin 26 → Finset (Fin 26) :=
   ![{0,1},
     {1},
     {6},
@@ -107,14 +112,14 @@ private def gate2Rows : Fin 26 → Finset (Fin 26) :=
     {22},
     {25},
     {21} ]
-private def gate2 : Mat := fun i j => if j∈gate2Rows i then 1 else 0
+def gate2 : Mat := fun i j => if j∈gate2Rows i then 1 else 0
 private theorem gate2_entry : ∀i j : Fin 26, gate2 i j=(CFSGReeFFourBinarySeedOuterWeylMatrix.matrix*gate0) i j := by
   decide +kernel
 private theorem gate2_eq : gate2=CFSGReeFFourBinarySeedOuterWeylMatrix.matrix*gate0 := by
   funext i j
   exact gate2_entry i j
 
-private def gate3Rows : Fin 26 → Finset (Fin 26) :=
+def gate3Rows : Fin 26 → Finset (Fin 26) :=
   ![{0,1},
     {1},
     {3},
@@ -141,14 +146,14 @@ private def gate3Rows : Fin 26 → Finset (Fin 26) :=
     {19},
     {17},
     {24} ]
-private def gate3 : Mat := fun i j => if j∈gate3Rows i then 1 else 0
+def gate3 : Mat := fun i j => if j∈gate3Rows i then 1 else 0
 private theorem gate3_entry : ∀i j : Fin 26, gate3 i j=(gate1*CFSGReeFFourBinarySeedOuterWeylMatrix.matrix) i j := by
   decide +kernel
 private theorem gate3_eq : gate3=gate1*CFSGReeFFourBinarySeedOuterWeylMatrix.matrix := by
   funext i j
   exact gate3_entry i j
 
-private def gate4Rows : Fin 26 → Finset (Fin 26) :=
+def gate4Rows : Fin 26 → Finset (Fin 26) :=
   ![{0,1},
     {1},
     {6},
@@ -175,14 +180,14 @@ private def gate4Rows : Fin 26 → Finset (Fin 26) :=
     {14},
     {12},
     {21} ]
-private def gate4 : Mat := fun i j => if j∈gate4Rows i then 1 else 0
+def gate4 : Mat := fun i j => if j∈gate4Rows i then 1 else 0
 private theorem gate4_entry : ∀i j : Fin 26, gate4 i j=(CFSGReeFFourBinarySeedMiddleWeylMatrix.matrix*gate2) i j := by
   decide +kernel
 private theorem gate4_eq : gate4=CFSGReeFFourBinarySeedMiddleWeylMatrix.matrix*gate2 := by
   funext i j
   exact gate4_entry i j
 
-private def gate5Rows : Fin 26 → Finset (Fin 26) :=
+def gate5Rows : Fin 26 → Finset (Fin 26) :=
   ![{0,1},
     {1},
     {6},
@@ -209,14 +214,14 @@ private def gate5Rows : Fin 26 → Finset (Fin 26) :=
     {14},
     {12},
     {21} ]
-private def gate5 : Mat := fun i j => if j∈gate5Rows i then 1 else 0
+def gate5 : Mat := fun i j => if j∈gate5Rows i then 1 else 0
 private theorem gate5_entry : ∀i j : Fin 26, gate5 i j=(gate3*CFSGReeFFourBinarySeedMiddleWeylMatrix.matrix) i j := by
   decide +kernel
 private theorem gate5_eq : gate5=gate3*CFSGReeFFourBinarySeedMiddleWeylMatrix.matrix := by
   funext i j
   exact gate5_entry i j
 
-private def gate6Rows : Fin 26 → Finset (Fin 26) :=
+def gate6Rows : Fin 26 → Finset (Fin 26) :=
   ![{0},
     {1},
     {17},
@@ -243,14 +248,14 @@ private def gate6Rows : Fin 26 → Finset (Fin 26) :=
     {14},
     {21},
     {12} ]
-private def gate6 : Mat := fun i j => if j∈gate6Rows i then 1 else 0
+def gate6 : Mat := fun i j => if j∈gate6Rows i then 1 else 0
 private theorem gate6_entry : ∀i j : Fin 26, gate6 i j=(CFSGReeFFourBinarySeedOuterWeylMatrix.matrix*gate4) i j := by
   decide +kernel
 private theorem gate6_eq : gate6=CFSGReeFFourBinarySeedOuterWeylMatrix.matrix*gate4 := by
   funext i j
   exact gate6_entry i j
 
-private def gate7Rows : Fin 26 → Finset (Fin 26) :=
+def gate7Rows : Fin 26 → Finset (Fin 26) :=
   ![{0},
     {1},
     {12},
@@ -277,14 +282,14 @@ private def gate7Rows : Fin 26 → Finset (Fin 26) :=
     {10},
     {6},
     {17} ]
-private def gate7 : Mat := fun i j => if j∈gate7Rows i then 1 else 0
+def gate7 : Mat := fun i j => if j∈gate7Rows i then 1 else 0
 private theorem gate7_entry : ∀i j : Fin 26, gate7 i j=(gate5*CFSGReeFFourBinarySeedOuterWeylMatrix.matrix) i j := by
   decide +kernel
 private theorem gate7_eq : gate7=gate5*CFSGReeFFourBinarySeedOuterWeylMatrix.matrix := by
   funext i j
   exact gate7_entry i j
 
-private def gate8Rows : Fin 26 → Finset (Fin 26) :=
+def gate8Rows : Fin 26 → Finset (Fin 26) :=
   ![{0},
     {1},
     {17},
@@ -311,14 +316,14 @@ private def gate8Rows : Fin 26 → Finset (Fin 26) :=
     {7},
     {3},
     {12} ]
-private def gate8 : Mat := fun i j => if j∈gate8Rows i then 1 else 0
+def gate8 : Mat := fun i j => if j∈gate8Rows i then 1 else 0
 private theorem gate8_entry : ∀i j : Fin 26, gate8 i j=(CFSGReeFFourBinarySeedMiddleWeylMatrix.matrix*gate6) i j := by
   decide +kernel
 private theorem gate8_eq : gate8=CFSGReeFFourBinarySeedMiddleWeylMatrix.matrix*gate6 := by
   funext i j
   exact gate8_entry i j
 
-private def gate9Rows : Fin 26 → Finset (Fin 26) :=
+def gate9Rows : Fin 26 → Finset (Fin 26) :=
   ![{0},
     {1},
     {17},
@@ -345,14 +350,14 @@ private def gate9Rows : Fin 26 → Finset (Fin 26) :=
     {7},
     {3},
     {12} ]
-private def gate9 : Mat := fun i j => if j∈gate9Rows i then 1 else 0
+def gate9 : Mat := fun i j => if j∈gate9Rows i then 1 else 0
 private theorem gate9_entry : ∀i j : Fin 26, gate9 i j=(gate7*CFSGReeFFourBinarySeedMiddleWeylMatrix.matrix) i j := by
   decide +kernel
 private theorem gate9_eq : gate9=gate7*CFSGReeFFourBinarySeedMiddleWeylMatrix.matrix := by
   funext i j
   exact gate9_entry i j
 
-private def gate10Rows : Fin 26 → Finset (Fin 26) :=
+def gate10Rows : Fin 26 → Finset (Fin 26) :=
   ![{0,1},
     {1},
     {24},
@@ -379,14 +384,14 @@ private def gate10Rows : Fin 26 → Finset (Fin 26) :=
     {7},
     {12},
     {3} ]
-private def gate10 : Mat := fun i j => if j∈gate10Rows i then 1 else 0
+def gate10 : Mat := fun i j => if j∈gate10Rows i then 1 else 0
 private theorem gate10_entry : ∀i j : Fin 26, gate10 i j=(CFSGReeFFourBinarySeedOuterWeylMatrix.matrix*gate8) i j := by
   decide +kernel
 private theorem gate10_eq : gate10=CFSGReeFFourBinarySeedOuterWeylMatrix.matrix*gate8 := by
   funext i j
   exact gate10_entry i j
 
-private def gate11Rows : Fin 26 → Finset (Fin 26) :=
+def gate11Rows : Fin 26 → Finset (Fin 26) :=
   ![{0,1},
     {1},
     {21},
@@ -413,14 +418,14 @@ private def gate11Rows : Fin 26 → Finset (Fin 26) :=
     {5},
     {2},
     {6} ]
-private def gate11 : Mat := fun i j => if j∈gate11Rows i then 1 else 0
+def gate11 : Mat := fun i j => if j∈gate11Rows i then 1 else 0
 private theorem gate11_entry : ∀i j : Fin 26, gate11 i j=(gate9*CFSGReeFFourBinarySeedOuterWeylMatrix.matrix) i j := by
   decide +kernel
 private theorem gate11_eq : gate11=gate9*CFSGReeFFourBinarySeedOuterWeylMatrix.matrix := by
   funext i j
   exact gate11_entry i j
 
-private def gate12Rows : Fin 26 → Finset (Fin 26) :=
+def gate12Rows : Fin 26 → Finset (Fin 26) :=
   ![{0,1},
     {1},
     {24},
@@ -447,14 +452,14 @@ private def gate12Rows : Fin 26 → Finset (Fin 26) :=
     {4},
     {2},
     {3} ]
-private def gate12 : Mat := fun i j => if j∈gate12Rows i then 1 else 0
+def gate12 : Mat := fun i j => if j∈gate12Rows i then 1 else 0
 private theorem gate12_entry : ∀i j : Fin 26, gate12 i j=(CFSGReeFFourBinarySeedMiddleWeylMatrix.matrix*gate10) i j := by
   decide +kernel
 private theorem gate12_eq : gate12=CFSGReeFFourBinarySeedMiddleWeylMatrix.matrix*gate10 := by
   funext i j
   exact gate12_entry i j
 
-private def gate13Rows : Fin 26 → Finset (Fin 26) :=
+def gate13Rows : Fin 26 → Finset (Fin 26) :=
   ![{0,1},
     {1},
     {24},
@@ -481,14 +486,14 @@ private def gate13Rows : Fin 26 → Finset (Fin 26) :=
     {4},
     {2},
     {3} ]
-private def gate13 : Mat := fun i j => if j∈gate13Rows i then 1 else 0
+def gate13 : Mat := fun i j => if j∈gate13Rows i then 1 else 0
 private theorem gate13_entry : ∀i j : Fin 26, gate13 i j=(gate11*CFSGReeFFourBinarySeedMiddleWeylMatrix.matrix) i j := by
   decide +kernel
 private theorem gate13_eq : gate13=gate11*CFSGReeFFourBinarySeedMiddleWeylMatrix.matrix := by
   funext i j
   exact gate13_entry i j
 
-private def gate14Rows : Fin 26 → Finset (Fin 26) :=
+def gate14Rows : Fin 26 → Finset (Fin 26) :=
   ![{0},
     {1},
     {25},
@@ -515,14 +520,14 @@ private def gate14Rows : Fin 26 → Finset (Fin 26) :=
     {4},
     {3},
     {2} ]
-private def gate14 : Mat := fun i j => if j∈gate14Rows i then 1 else 0
+def gate14 : Mat := fun i j => if j∈gate14Rows i then 1 else 0
 private theorem gate14_entry : ∀i j : Fin 26, gate14 i j=(CFSGReeFFourBinarySeedOuterWeylMatrix.matrix*gate12) i j := by
   decide +kernel
 private theorem gate14_eq : gate14=CFSGReeFFourBinarySeedOuterWeylMatrix.matrix*gate12 := by
   funext i j
   exact gate14_entry i j
 
-private def gate15Rows : Fin 26 → Finset (Fin 26) :=
+def gate15Rows : Fin 26 → Finset (Fin 26) :=
   ![{0},
     {1},
     {25},
@@ -549,7 +554,7 @@ private def gate15Rows : Fin 26 → Finset (Fin 26) :=
     {4},
     {3},
     {2} ]
-private def gate15 : Mat := fun i j => if j∈gate15Rows i then 1 else 0
+def gate15 : Mat := fun i j => if j∈gate15Rows i then 1 else 0
 private theorem gate15_entry : ∀i j : Fin 26, gate15 i j=(gate13*CFSGReeFFourBinarySeedOuterWeylMatrix.matrix) i j := by
   decide +kernel
 private theorem gate15_eq : gate15=gate13*CFSGReeFFourBinarySeedOuterWeylMatrix.matrix := by
@@ -590,7 +595,7 @@ private theorem gate16_eq : gate16=(1 : Mat)*CFSGReeFFourBinarySeedMiddleMatrix.
   funext i j
   exact gate16_entry i j
 
-private def gate17Rows : Fin 26 → Finset (Fin 26) :=
+def gate17Rows : Fin 26 → Finset (Fin 26) :=
   ![{0},
     {1,12,13},
     {2},
@@ -617,7 +622,7 @@ private def gate17Rows : Fin 26 → Finset (Fin 26) :=
     {22,23},
     {21,22,23,24},
     {25} ]
-private def gate17 : Mat := fun i j => if j∈gate17Rows i then 1 else 0
+def gate17 : Mat := fun i j => if j∈gate17Rows i then 1 else 0
 private theorem gate17_entry : ∀i j : Fin 26, gate17 i j=(gate16*(1 : Mat)) i j := by
   decide +kernel
 private theorem gate17_eq : gate17=gate16*(1 : Mat) := by
@@ -658,7 +663,7 @@ private theorem gate18_eq : gate18=gate1*CFSGReeFFourBinarySeedOuterMatrix.outer
   funext i j
   exact gate18_entry i j
 
-private def gate19Rows : Fin 26 → Finset (Fin 26) :=
+def gate19Rows : Fin 26 → Finset (Fin 26) :=
   ![{0,7},
     {1},
     {2},
@@ -685,7 +690,7 @@ private def gate19Rows : Fin 26 → Finset (Fin 26) :=
     {14,23},
     {12,16,20,24},
     {21,25} ]
-private def gate19 : Mat := fun i j => if j∈gate19Rows i then 1 else 0
+def gate19 : Mat := fun i j => if j∈gate19Rows i then 1 else 0
 private theorem gate19_entry : ∀i j : Fin 26, gate19 i j=(gate18*gate0) i j := by
   decide +kernel
 private theorem gate19_eq : gate19=gate18*gate0 := by
@@ -726,7 +731,7 @@ private theorem gate20_eq : gate20=gate3*CFSGReeFFourBinarySeedMiddleMatrix.matr
   funext i j
   exact gate20_entry i j
 
-private def gate21Rows : Fin 26 → Finset (Fin 26) :=
+def gate21Rows : Fin 26 → Finset (Fin 26) :=
   ![{0,3,8},
     {1,3,8},
     {2},
@@ -753,7 +758,7 @@ private def gate21Rows : Fin 26 → Finset (Fin 26) :=
     {7,13,20,23},
     {3,8,18,24},
     {12,14,22,25} ]
-private def gate21 : Mat := fun i j => if j∈gate21Rows i then 1 else 0
+def gate21 : Mat := fun i j => if j∈gate21Rows i then 1 else 0
 private theorem gate21_entry : ∀i j : Fin 26, gate21 i j=(gate20*gate2) i j := by
   decide +kernel
 private theorem gate21_eq : gate21=gate20*gate2 := by
@@ -794,7 +799,7 @@ private theorem gate22_eq : gate22=gate5*CFSGReeFFourBinarySeedOuterMatrix.outer
   funext i j
   exact gate22_entry i j
 
-private def gate23Rows : Fin 26 → Finset (Fin 26) :=
+def gate23Rows : Fin 26 → Finset (Fin 26) :=
   ![{0,4},
     {1},
     {2},
@@ -821,7 +826,7 @@ private def gate23Rows : Fin 26 → Finset (Fin 26) :=
     {1,4,23},
     {2,9,15,24},
     {3,13,16,25} ]
-private def gate23 : Mat := fun i j => if j∈gate23Rows i then 1 else 0
+def gate23 : Mat := fun i j => if j∈gate23Rows i then 1 else 0
 private theorem gate23_entry : ∀i j : Fin 26, gate23 i j=(gate22*gate4) i j := by
   decide +kernel
 private theorem gate23_eq : gate23=gate22*gate4 := by
@@ -862,7 +867,7 @@ private theorem gate24_eq : gate24=gate7*CFSGReeFFourBinarySeedMiddleMatrix.matr
   funext i j
   exact gate24_entry i j
 
-private def gate25Rows : Fin 26 → Finset (Fin 26) :=
+def gate25Rows : Fin 26 → Finset (Fin 26) :=
   ![{0},
     {1,2,11},
     {2},
@@ -889,7 +894,7 @@ private def gate25Rows : Fin 26 → Finset (Fin 26) :=
     {5,9,18,23},
     {6,10,19,24},
     {2,11,20,25} ]
-private def gate25 : Mat := fun i j => if j∈gate25Rows i then 1 else 0
+def gate25 : Mat := fun i j => if j∈gate25Rows i then 1 else 0
 private theorem gate25_entry : ∀i j : Fin 26, gate25 i j=(gate24*gate6) i j := by
   decide +kernel
 private theorem gate25_eq : gate25=gate24*gate6 := by
@@ -930,7 +935,7 @@ private theorem gate26_eq : gate26=gate9*CFSGReeFFourBinarySeedOuterMatrix.outer
   funext i j
   exact gate26_entry i j
 
-private def gate27Rows : Fin 26 → Finset (Fin 26) :=
+def gate27Rows : Fin 26 → Finset (Fin 26) :=
   ![{0,5},
     {1},
     {2},
@@ -957,7 +962,7 @@ private def gate27Rows : Fin 26 → Finset (Fin 26) :=
     {10,23},
     {17,24},
     {6,15,18,25} ]
-private def gate27 : Mat := fun i j => if j∈gate27Rows i then 1 else 0
+def gate27 : Mat := fun i j => if j∈gate27Rows i then 1 else 0
 private theorem gate27_entry : ∀i j : Fin 26, gate27 i j=(gate26*gate8) i j := by
   decide +kernel
 private theorem gate27_eq : gate27=gate26*gate8 := by
@@ -998,7 +1003,7 @@ private theorem gate28_eq : gate28=gate11*CFSGReeFFourBinarySeedMiddleMatrix.mat
   funext i j
   exact gate28_entry i j
 
-private def gate29Rows : Fin 26 → Finset (Fin 26) :=
+def gate29Rows : Fin 26 → Finset (Fin 26) :=
   ![{0,6,9},
     {1,6,9},
     {2},
@@ -1025,7 +1030,7 @@ private def gate29Rows : Fin 26 → Finset (Fin 26) :=
     {19,23},
     {24},
     {17,19,23,25} ]
-private def gate29 : Mat := fun i j => if j∈gate29Rows i then 1 else 0
+def gate29 : Mat := fun i j => if j∈gate29Rows i then 1 else 0
 private theorem gate29_entry : ∀i j : Fin 26, gate29 i j=(gate28*gate10) i j := by
   decide +kernel
 private theorem gate29_eq : gate29=gate28*gate10 := by
@@ -1066,7 +1071,7 @@ private theorem gate30_eq : gate30=gate13*CFSGReeFFourBinarySeedOuterMatrix.oute
   funext i j
   exact gate30_entry i j
 
-private def gate31Rows : Fin 26 → Finset (Fin 26) :=
+def gate31Rows : Fin 26 → Finset (Fin 26) :=
   ![{0,10},
     {1},
     {2},
@@ -1093,14 +1098,14 @@ private def gate31Rows : Fin 26 → Finset (Fin 26) :=
     {23},
     {24},
     {24,25} ]
-private def gate31 : Mat := fun i j => if j∈gate31Rows i then 1 else 0
+def gate31 : Mat := fun i j => if j∈gate31Rows i then 1 else 0
 private theorem gate31_entry : ∀i j : Fin 26, gate31 i j=(gate30*gate12) i j := by
   decide +kernel
 private theorem gate31_eq : gate31=gate30*gate12 := by
   funext i j
   exact gate31_entry i j
 
-private def gate32Rows : Fin 26 → Finset (Fin 26) :=
+def gate32Rows : Fin 26 → Finset (Fin 26) :=
   ![{0},
     {1,12},
     {2},
@@ -1127,14 +1132,14 @@ private def gate32Rows : Fin 26 → Finset (Fin 26) :=
     {21,23},
     {21,22,24},
     {25} ]
-private def gate32 : Mat := fun i j => if j∈gate32Rows i then 1 else 0
+def gate32 : Mat := fun i j => if j∈gate32Rows i then 1 else 0
 private theorem gate32_entry : ∀i j : Fin 26, gate32 i j=(gate17*gate17) i j := by
   decide +kernel
 private theorem gate32_eq : gate32=gate17*gate17 := by
   funext i j
   exact gate32_entry i j
 
-private def gate33Rows : Fin 26 → Finset (Fin 26) :=
+def gate33Rows : Fin 26 → Finset (Fin 26) :=
   ![{0,3},
     {1,3},
     {2},
@@ -1161,14 +1166,14 @@ private def gate33Rows : Fin 26 → Finset (Fin 26) :=
     {7,13,23},
     {0,1,3,8,24},
     {12,14,25} ]
-private def gate33 : Mat := fun i j => if j∈gate33Rows i then 1 else 0
+def gate33 : Mat := fun i j => if j∈gate33Rows i then 1 else 0
 private theorem gate33_entry : ∀i j : Fin 26, gate33 i j=(gate21*gate21) i j := by
   decide +kernel
 private theorem gate33_eq : gate33=gate21*gate21 := by
   funext i j
   exact gate33_entry i j
 
-private def gate34Rows : Fin 26 → Finset (Fin 26) :=
+def gate34Rows : Fin 26 → Finset (Fin 26) :=
   ![{0},
     {1,2},
     {2},
@@ -1195,14 +1200,14 @@ private def gate34Rows : Fin 26 → Finset (Fin 26) :=
     {5,9,23},
     {6,10,24},
     {0,2,11,25} ]
-private def gate34 : Mat := fun i j => if j∈gate34Rows i then 1 else 0
+def gate34 : Mat := fun i j => if j∈gate34Rows i then 1 else 0
 private theorem gate34_entry : ∀i j : Fin 26, gate34 i j=(gate25*gate25) i j := by
   decide +kernel
 private theorem gate34_eq : gate34=gate25*gate25 := by
   funext i j
   exact gate34_entry i j
 
-private def gate35Rows : Fin 26 → Finset (Fin 26) :=
+def gate35Rows : Fin 26 → Finset (Fin 26) :=
   ![{0,6},
     {1,6},
     {2},
@@ -1229,7 +1234,7 @@ private def gate35Rows : Fin 26 → Finset (Fin 26) :=
     {17,23},
     {24},
     {17,19,25} ]
-private def gate35 : Mat := fun i j => if j∈gate35Rows i then 1 else 0
+def gate35 : Mat := fun i j => if j∈gate35Rows i then 1 else 0
 private theorem gate35_entry : ∀i j : Fin 26, gate35 i j=(gate29*gate29) i j := by
   decide +kernel
 private theorem gate35_eq : gate35=gate29*gate29 := by

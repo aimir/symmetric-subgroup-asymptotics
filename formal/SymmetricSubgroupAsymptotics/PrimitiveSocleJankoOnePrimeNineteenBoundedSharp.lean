@@ -6,6 +6,7 @@ J1 presentation supplies prime19 in the SAME original simple factor.
 The existing pair/normalizer theorem pays its bounded primitive branch;
 prime19 excludes a nonaffine component of degree at most10. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleJankoOnePrimeNineteenBoundedSharp

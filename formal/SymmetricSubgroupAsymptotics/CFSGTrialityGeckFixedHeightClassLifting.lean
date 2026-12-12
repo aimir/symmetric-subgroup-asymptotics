@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedCoordinateDecomposition
-import SymmetricSubgroupAsymptotics.CFSGFiniteOrderedFamilyLeading
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedCoordinateDecomposition
+public import SymmetricSubgroupAsymptotics.CFSGFiniteOrderedFamilyLeading
+
+@[expose] public section
 
 /-! Every fixed class in an actual positive height image has a genuinely
 fixed representative in that height tail.  The lift is an ordered product
 of the displayed long and short sections; it is not an assumed exactness
 property of fixed points. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators

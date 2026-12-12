@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckImageSemilinearTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckImageSemilinearTwist
+
+@[expose] public section
 
 /-! Covariance of the entire literal matrix group on the SAME original
 E6 image under the actual matrix and image twists. -/

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeARootLabels
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeARootLabels
+
+@[expose] public section
 
 /-! The original point and hyperplane root groups are disjoint labelled
 families. Their nontrivial intersections recover precisely the original
 point-hyperplane incidence relation. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization

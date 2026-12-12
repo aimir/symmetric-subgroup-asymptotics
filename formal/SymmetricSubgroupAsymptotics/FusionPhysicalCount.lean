@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.FusionOrbitPointing
+module
+
+public import SymmetricSubgroupAsymptotics.FusionOrbitPointing
+
+@[expose] public section
 
 /-!
 # Original-weight physical Goursat sum
@@ -11,6 +15,7 @@ whole subgroup and the entire complement is retained in each summand.
 set_option autoImplicit false
 noncomputable section
 open scoped BigOperators Classical
+attribute [local instance] Fintype.ofFinite
 
 namespace SymmetricSubgroupAsymptotics
 

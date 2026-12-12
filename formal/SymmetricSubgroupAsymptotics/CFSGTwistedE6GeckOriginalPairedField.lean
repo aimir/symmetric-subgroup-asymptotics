@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalPairedA2
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSignedRootRigidity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalPairedA2
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckSignedRootRigidity
+
+@[expose] public section
 
 /-! A pair-preserving automorphism of the ORIGINAL twisted E6 group acts
 on both positive paired simple-root charts by one field automorphism of
 the actual quadratic extension. The third A2 line is recovered from the
 proved coefficient-one commutator, rather than assumed invariant. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckOriginalPairedField
@@ -28,7 +33,7 @@ theorem paired_ranges_fixed (q : CFSG.PrimePower)
     (pairedOriginalHom q false j).range.map f.toMonoidHom=(pairedOriginalHom q false j).range := by
   have hh := original_pair_stabilizer_fixes_signed_roots q f hU hV false (pairedOrbit j)
   change (originalOrbitRoot q (pairedOrbit j)).map f.toMonoidHom=originalOrbitRoot q (pairedOrbit j) at hh
-  simpa only [originalOrbitRoot_paired] using hh
+  simpa only [originalOrbitRoot_paired] using! hh
 
 theorem paired_parameters_common_field (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.TwistedE6 q)] (f : MulAut (CFSG.Models.TwistedE6 q))

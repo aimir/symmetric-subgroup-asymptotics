@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryMixtureCentralComparison
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryMixtureCentralComparison
+
+@[expose] public section
 
 /-!
 # The actual cyclic-four to binary comparison
@@ -9,6 +13,7 @@ The comparison preserves every condition on the exact exterior image.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -125,7 +130,8 @@ theorem cyclicFour_filtered_card_le_two_binary [Finite G] (a : ℕ)
     (cyclicFourProductKernel G a) (cyclicFourProductProjection_surjective G a)
     (cyclicFourProductKernel_central G a)
     (fun L => P (L.map (MonoidHom.snd (Multiplicative (Fin a → ZMod 2)) G)))
-  simpa only [Subgroup.map_map] using h
+  simp only [Subgroup.map_map] at h
+  exact h
 
 /-- Fullness on the original C4 coordinates is dropped only after the
 complete exterior image has been retained by the generic comparison. -/

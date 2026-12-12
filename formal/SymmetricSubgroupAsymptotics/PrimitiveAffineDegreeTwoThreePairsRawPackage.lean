@@ -20,13 +20,14 @@ reserve.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Pointwise
 
 namespace SymmetricSubgroupAsymptotics
 namespace Non2UnipotentPrefixFiniteMenu
 
-private abbrev C2 := Multiplicative (ZMod 2)
+private abbrev C2Local := Multiplicative (ZMod 2)
 private abbrev A4 := NaturalA4ScalarFourHead.G
 
 /-- A three-pair representative has degree six, hence misses every selected
@@ -185,7 +186,7 @@ noncomputable def degreeTwoThreePairRepresentativeGrowthPackage
     (published : PublishedDegreeTwoThreePairRepresentativeClassification)
     (p : PreE7PairActionClass 3) :
     PreE7DegreeTwoPairQuotientGrowthPackage (preE7PairAction 3 p) := by
-  simpa only [preE7ThreePairNonPairAction_literal] using
+  simpa only [preE7ThreePairNonPairAction_literal] using!
     (Classical.choice (published p)).quotientGrowthPackage
 
 /-- Dispatch the same representative row to its already checked physical

@@ -9,6 +9,9 @@ import SymmetricSubgroupAsymptotics.PGroupCoinvariantGenerators
 or four original natural-module generators one level further out.
 Both original pair frames and every affine lift offset are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 

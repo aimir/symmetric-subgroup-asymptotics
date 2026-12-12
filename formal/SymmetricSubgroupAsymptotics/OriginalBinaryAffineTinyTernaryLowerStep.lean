@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffineTinyTernaryHigherStep
-import SymmetricSubgroupAsymptotics.OriginalFourPointSharedSmallBinaryTopStep
-import SymmetricSubgroupAsymptotics.BinaryGeneralLinearSmallExactMultiplicities
-import SymmetricSubgroupAsymptotics.TinyTernaryLowerCeilingCertificates
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffineTinyTernaryHigherStep
+public import SymmetricSubgroupAsymptotics.OriginalFourPointSharedSmallBinaryTopStep
+public import SymmetricSubgroupAsymptotics.BinaryGeneralLinearSmallExactMultiplicities
+public import SymmetricSubgroupAsymptotics.TinyTernaryLowerCeilingCertificates
+
+@[expose] public section
 
 /-! The actual dominant ternary primary three in dimensions one through
 three. Five coarse single-divisor scalar states retain integer floors;
 the remaining dimension-two/six-point state uses the checked actual
 shared cubic head. No improved top bound or group catalogue is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineTinyTernaryLowerStep
 open OriginalAffineBlockCharacteristicHead OriginalBinaryAffineExactChooseDivisorCost
@@ -41,7 +46,7 @@ theorem genRank_le_ceiling_of_dominant_three (hp : P.p = 2)
   let C : ℝ := totalMultiplicity d
   let m : ℝ := matchingMultiplicity d 3
   have ht : 2 ≤ t := by
-    simpa only [t,Fintype.card_eq_nat_card] using block.degrees_ge_two.2
+    simpa only [t,Fintype.card_eq_nat_card] using! block.degrees_ge_two.2
   have ht0 : t ≠ 0 := by omega
   have hd1' : 1 ≤ d := hd1
   have hd3' : d ≤ 3 := hd3
@@ -50,9 +55,9 @@ theorem genRank_le_ceiling_of_dominant_three (hp : P.p = 2)
   by_cases hcritical : d = 2 ∧ t = 6
   · exact OriginalFourPointSharedSmallBinaryTopStep.genRank_le_ceiling_of_three_mul_binary
       J block P hp (show translationDimension J block P = 2 from hcritical.1) i 1
-      (by decide) (by decide) (by simpa only [show (3 : ℕ)*2^1 = 6 by decide] using hcritical.2) htop
+      (by decide) (by decide) (by simpa only [show (3 : ℕ)*2^1 = 6 by decide] using! hcritical.2) htop
   have ha : a = 1 := Nat.pow_right_injective (by decide : 2 ≤ 3)
-    (by simpa only [pow_one] using (show 3^a = 3 from hprimary))
+    (by simpa only [pow_one] using! (show 3^a = 3 from hprimary))
   have hcost : (MarkedC4.genRank J : ℝ) ≤
       (t : ℝ)*(m/2+(C-m)/3)+MarkedC4.genRank block.Top := by
     have hh := genRank_le_single_divisor_rates J block P hp i 3 a Nat.prime_three
@@ -60,10 +65,10 @@ theorem genRank_le_ceiling_of_dominant_three (hp : P.p = 2)
     have hhr : (MarkedC4.genRank J : ℝ) ≤ m*(t : ℝ)*primaryRate 3 a+
         (C-m)*(t : ℝ)/(3 : ℝ)^a+MarkedC4.genRank block.Top := by
       simpa only [twoDivisorCost,Nat.cast_one,one_pow,one_div_one,
-        min_eq_left (primaryRate_le_one 3 a)] using hh
+        min_eq_left (primaryRate_le_one 3 a)] using! hh
     have hu : primaryRate 3 a = (1/2 : ℝ) := by norm_num [primaryRate,ha]
     rw [ha,pow_one] at hhr
-    rw [show primaryRate 3 1 = (1/2 : ℝ) by simpa only [ha] using hu] at hhr
+    rw [show primaryRate 3 1 = (1/2 : ℝ) by simpa only [ha] using! hu] at hhr
     convert hhr using 1 <;> ring
   have hCeq : C = (BinaryGeneralLinearSmallExactMultiplicities.smallTotal d : ℝ) := by
     dsimp only [C]
@@ -89,14 +94,14 @@ theorem genRank_le_ceiling_of_dominant_three (hp : P.p = 2)
       exact_mod_cast hR
     omega
   have htopNat : MarkedC4.genRank block.Top ≤ traceyPermutationGeneratorCeiling t := by
-    simpa only [t,Fintype.card_eq_nat_card] using htop
+    simpa only [t,Fintype.card_eq_nat_card] using! htop
   have hallowed : d ≠ 2 ∨ t ≠ 6 := by omega
   have hscalar := TinyTernaryLowerCeilingCertificates.aggregate_small d t (MarkedC4.genRank J)
     hd' htCases hallowed (hcostNat.trans (Nat.add_le_add_left htopNat _))
   have hn : n = 2^d*t := by
     calc
       n = Nat.card block.Fibre*Nat.card block.Points := by
-        simpa only [Nat.card_fin] using block.degree_product.symm
+        simpa only [Nat.card_fin] using! block.degree_product.symm
       _ = 2^d*t := by
         rw [fibre_card_eq_prime_pow_dimension J block P,hp]
         simp only [d,t,Fintype.card_eq_nat_card]

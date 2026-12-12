@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.OrbitProfileAssembly
+module
+
+public import SymmetricSubgroupAsymptotics.OrbitProfileAssembly
+
+@[expose] public section
 
 /-!
 # Upper assembly with original action normalizers
@@ -9,6 +13,7 @@ group, even when several atlases present the same subgroup.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 

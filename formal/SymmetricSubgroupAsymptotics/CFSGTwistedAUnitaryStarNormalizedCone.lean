@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarAxisImages
-import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoConeSemilinear
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryStarAxisImages
+public import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoConeSemilinear
+
+@[expose] public section
 
 /-! Actual ORIGINAL unitary star stabilizers satisfy the normalized
 cone semilinear classification. Every input of the generic theorem is
@@ -7,6 +11,7 @@ discharged: original point-root covariance gives the cone, the centroid
 gives the base-field map, its actual lift gives tau, and the distinct
 original image points give the invertible axis change. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

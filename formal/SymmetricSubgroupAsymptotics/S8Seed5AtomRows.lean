@@ -15,6 +15,7 @@ import Mathlib.Data.Fintype.Powerset
 binary subgroup. Four ordinary-word escape packets and normalizer transport
 suffice; no low-row order recognition or complete join table is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed5AtomRows
@@ -116,22 +117,22 @@ theorem escape_distinct (i j : Fin 4) (hij : i ≠ j) : Escape (atoms i ⊔ atom
   · exact escape13
   · exact escape14
   · change Escape (rows 2 ⊔ rows 1)
-    simpa only [sup_comm] using escape12
+    simpa only [sup_comm] using! escape12
   · exact (hij rfl).elim
   · exact escape23
   · exact escape24
   · change Escape (rows 3 ⊔ rows 1)
-    simpa only [sup_comm] using escape13
+    simpa only [sup_comm] using! escape13
   · change Escape (rows 3 ⊔ rows 2)
-    simpa only [sup_comm] using escape23
+    simpa only [sup_comm] using! escape23
   · exact (hij rfl).elim
   · exact escape34
   · change Escape (rows 4 ⊔ rows 1)
-    simpa only [sup_comm] using escape14
+    simpa only [sup_comm] using! escape14
   · change Escape (rows 4 ⊔ rows 2)
-    simpa only [sup_comm] using escape24
+    simpa only [sup_comm] using! escape24
   · change Escape (rows 4 ⊔ rows 3)
-    simpa only [sup_comm] using escape34
+    simpa only [sup_comm] using! escape34
   · exact (hij rfl).elim
 
 theorem atom_le_joined (s : Finset (Fin 4)) (i : Fin 4) (hi : i ∈ s) : atoms i ≤ joined s :=

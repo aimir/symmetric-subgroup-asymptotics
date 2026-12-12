@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Lie.Matrix
-import Mathlib.Data.Matrix.Basis
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Algebra.Lie.Matrix
+public import Mathlib.Data.Matrix.Basis
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! Literal natural simple-root matrices for the pinned D_r Cartan table.
 The terminal root is e_(r-2)+e_(r-1), with no transpose convention change. -/

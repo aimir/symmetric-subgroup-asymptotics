@@ -6,6 +6,7 @@ fixes its image vector. In dimension four over the binary field its two
 remaining kernel images have capacities six and four, rather than six
 independent choices twice. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -23,7 +24,7 @@ theorem card_le (hK : Nat.card K = 2) (N : V →ₗ[K] V)
   letI : FiniteDimensional K V := Module.Finite.of_finite
   obtain ⟨v, hv⟩ : ∃ v : V, N v ≠ 0 := by
     by_contra hn
-    have hall : ∀ v : V, N v = 0 := by simpa only [not_exists, not_not] using hn
+    have hall : ∀ v : V, N v = 0 := by simpa only [not_exists, not_not] using! hn
     have hz : N = 0 := by ext v; exact hall v
     have hdim : Module.finrank K N.range = 0 := by
       rw [LinearMap.range_eq_bot.mpr hz]
@@ -76,7 +77,7 @@ theorem card_le (hK : Nat.card K = 2) (N : V →ₗ[K] V)
     have hh := hker y
     change a.val (x - c • v) = a'.val (x - c • v) at hh
     rw [map_sub, map_sub, map_smul, map_smul, hval] at hh
-    simpa only [sub_add_cancel] using congrArg (fun z : V => z + c • a'.val v) hh
+    simpa only [sub_add_cancel] using! congrArg (fun z : V => z + c • a'.val v) hh
   have hE : Nat.card E ≤ (Nat.card W - Nat.card K) * (Nat.card W - Nat.card K ^ 2) :=
     ThreeDimensionalFixedVectorLinearMaps.card_le hk w hw
   calc

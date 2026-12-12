@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDForkPairAction
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDForkPairAction
+
+@[expose] public section
 
 /-! An actual paired relative-root word clears the last conjugate pair
 of a fixed vector when its preceding negative coordinate is nonzero.
 No fixed-group generation theorem is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

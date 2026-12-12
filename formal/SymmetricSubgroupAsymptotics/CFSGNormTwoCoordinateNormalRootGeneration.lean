@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalSimpleRootGeneration
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootTorusConjugation
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHighestRootUnitCharacter
-import SymmetricSubgroupAsymptotics.CFSGFieldRootNormalSaturation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateNormalSimpleRootGeneration
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootTorusConjugation
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHighestRootUnitCharacter
+public import SymmetricSubgroupAsymptotics.CFSGFieldRootNormalSaturation
+
+@[expose] public section
 
 /-! Actual normal-root generation: a full selected root line normally
 generates the canonical matrix group. A single NONZERO dominant-root
@@ -80,6 +84,10 @@ theorem normal_eq_top_of_nonzero_dominant_root (K : Type) [Field K] [Nontrivial 
       elementarySelectedRootHom A hd hs hp ho K θ (Multiplicative.ofAdd (b*(t:K))) := by
     intro t b
     apply Subtype.ext
+    change CFSGNormTwoGeckParameterizedTorus.parameterTorus A hs hp b₀ s₀ K i t *
+        selectedRootElement A hd hs hp ho K θ b *
+        (CFSGNormTwoGeckParameterizedTorus.parameterTorus A hs hp b₀ s₀ K i t)⁻¹ =
+      selectedRootElement A hd hs hp ho K θ (b * (t : K))
     simpa only [hpair,zpow_one] using torus_conjugate_selected_root A hd hs hp ho K i t θ b
   have hline := root_range_le_normal_of_nonzero (elementarySelectedRootHom A hd hs hp ho K θ)
     (elementaryTorus A hd hs hp ho K i) hact N a ha hNa

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FusionPhysicalSummedSource
-import SymmetricSubgroupAsymptotics.Non2PreE7Sns2RankTailInstance
+module
+
+public import SymmetricSubgroupAsymptotics.FusionPhysicalSummedSource
+public import SymmetricSubgroupAsymptotics.Non2PreE7Sns2RankTailInstance
+
+@[expose] public section
 
 /-!
 # Physical SNS2 row with the weighted binary rank tail retained
@@ -10,6 +14,7 @@ the original action and original normalizer retained exactly once.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

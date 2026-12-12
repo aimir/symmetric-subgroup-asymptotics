@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckComplementNormalizer
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckTorusHom
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelFactorization
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckComplementNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckTorusHom
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelFactorization
+
+@[expose] public section
 
 /-! The actual soluble Borel envelope normalizes the actual positive
 complement. Its whole group has complement/root/torus factorization. -/

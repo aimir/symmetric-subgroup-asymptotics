@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOppositeParabolicRootIntersection
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOppositionDiagonalResidual
-import SymmetricSubgroupAsymptotics.CFSGSurjectiveMinimalOvergroups
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOppositeParabolicRootIntersection
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOppositionDiagonalResidual
+public import SymmetricSubgroupAsymptotics.CFSGSurjectiveMinimalOvergroups
+
+@[expose] public section
 
 /-! The literal opposite candidates ARE the minimal strict overgroups
 of N(V). Actual opposition transports the proved positive family. Its
 conjugation of each Weyl generator differs from that same generator by
 an actual diagonal element, which belongs to N(V). -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourOppositeMinimalParabolics
@@ -96,6 +101,6 @@ theorem negativeSimpleParabolic_injective (m : ℕ) :
     (fun b=>show fixedBorel m≤simpleParabolic m b from le_sup_left) (simpleParabolic_injective m)
   intro b c he
   apply hi
-  simpa only [simpleParabolic_opposition_map] using he
+  simpa only [simpleParabolic_opposition_map] using! he
 
 end SymmetricSubgroupAsymptotics.CFSGReeFFourOppositeMinimalParabolics

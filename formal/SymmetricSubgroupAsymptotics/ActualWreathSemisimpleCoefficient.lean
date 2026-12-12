@@ -14,6 +14,7 @@ block/local-factor coordinate.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
 noncomputable section
 open scoped BigOperators Classical
@@ -69,7 +70,7 @@ theorem simpleAut_card_le_card_pow_log2
         (fun _ _ h => MulEquiv.ext (fun x => DFunLike.congr_fun h x))
     _ ≤ Nat.card G ^ S.card := monoidHom_card_le_pow_of_closure S hS
     _ ≤ Nat.card G ^ Nat.log2 (Nat.card G) := by
-      simpa only [Nat.card_eq_fintype_card] using
+      simpa only [Nat.card_eq_fintype_card] using!
         Nat.pow_le_pow_right (Nat.card_pos (α := G)) hScard
 
 private theorem one_le_simple_logb
@@ -130,10 +131,10 @@ theorem semisimplePolynomialConstant_le_orderLogSquare
     calc
       1 + (Nat.card (C.factor i ≃* C.factor i) : ℝ) /
           Real.logb 2 (Nat.card (C.factor i)) ≤
-          1 + (2 : ℝ) ^ (a ^ 2) := by simpa [a] using add_le_add_left hdiv 1
+          1 + (2 : ℝ) ^ (a ^ 2) := by simpa [a] using! add_le_add_left hdiv 1
       _ ≤ 2 * (2 : ℝ) ^ (a ^ 2) := by
         have : (1 : ℝ) ≤ (2 : ℝ) ^ (a ^ 2) := by
-          simpa using Real.one_le_rpow (by norm_num : (1 : ℝ) ≤ 2) (sq_nonneg a)
+          simpa using! Real.one_le_rpow (by norm_num : (1 : ℝ) ≤ 2) (sq_nonneg a)
         linarith
       _ = (2 : ℝ) ^ (1 : ℝ) * (2 : ℝ) ^ (a ^ 2) := by norm_num
       _ = (2 : ℝ) ^ (1 + a ^ 2) := by
@@ -150,7 +151,7 @@ theorem semisimplePolynomialConstant_le_orderLogSquare
           Real.logb 2 (Nat.card (C.factor i)))) ≤
       ∏ i : C.ι, (2 : ℝ) ^
         (2 * (Real.logb 2 (Nat.card (C.factor i))) ^ 2) :=
-      Finset.prod_le_prod
+      Finset.prod_le_prod₀
         (fun i _ => add_nonneg zero_le_one (div_nonneg (by positivity)
           (C.logb_card_pos i).le))
         (fun i _ => hfactor i)
@@ -216,7 +217,7 @@ theorem semisimplePolynomialConstant_le_orderLog
     calc
       1 + (Nat.card (C.factor i ≃* C.factor i) : ℝ) /
           Real.logb 2 (Nat.card (C.factor i)) ≤
-          1 + (2 : ℝ) ^ (2 * a) := by simpa [a] using add_le_add_left hdiv 1
+          1 + (2 : ℝ) ^ (2 * a) := by simpa [a] using! add_le_add_left hdiv 1
       _ ≤ 2 * (2 : ℝ) ^ (2 * a) := by
         have : (1 : ℝ) ≤ (2 : ℝ) ^ (2 * a) := by
           exact Real.one_le_rpow (by norm_num) (mul_nonneg (by norm_num) ha0)
@@ -236,7 +237,7 @@ theorem semisimplePolynomialConstant_le_orderLog
           Real.logb 2 (Nat.card (C.factor i)))) ≤
       ∏ i : C.ι, (2 : ℝ) ^
         (3 * Real.logb 2 (Nat.card (C.factor i))) :=
-      Finset.prod_le_prod
+      Finset.prod_le_prod₀
         (fun i _ => add_nonneg zero_le_one (div_nonneg (by positivity)
           (C.logb_card_pos i).le))
         (fun i _ => hfactor i)
@@ -339,7 +340,7 @@ theorem semisimpleCoefficientLogCost_le :
         coefficient_le next => by
       letI : Group D' := groupD'
       letI : Finite D' := finiteD'
-      simpa only [semisimpleCoefficientLogCost, semisimpleLogBudget] using
+      simpa only [semisimpleCoefficientLogCost, semisimpleLogBudget] using!
         semisimpleCoefficientLogCost_le next
   | _, @ActualWreathCompressionTower.semisimple _ _ _ _ _ _ _ _ D'
       groupD' finiteD' phi hphi C next => by
@@ -368,7 +369,7 @@ theorem semisimpleLinearCoefficientLogCost_eq :
         coefficient_le next => by
       letI : Group D' := groupD'
       letI : Finite D' := finiteD'
-      simpa only [semisimpleLinearCoefficientLogCost, semisimpleLogBudget] using
+      simpa only [semisimpleLinearCoefficientLogCost, semisimpleLogBudget] using!
         semisimpleLinearCoefficientLogCost_eq next
   | _, @ActualWreathCompressionTower.semisimple _ _ _ _ _ _ _ _ D'
       groupD' finiteD' phi hphi C next => by
@@ -507,7 +508,7 @@ theorem coefficientConstant_le_two_rpow_linearCost
             (2 : ℝ) ^ (3 * (Fintype.card I : ℝ) *
               ∑ i : C.ι, Real.logb 2 (Nat.card (C.factor i))) :=
         hpoly.trans (Real.rpow_le_rpow_of_exponent_le (by norm_num) (by
-          simpa [mul_assoc] using
+          simpa [mul_assoc] using!
             mul_le_mul_of_nonneg_left hsum (by norm_num : (0 : ℝ) ≤ 3)))
       have ih := coefficientConstant_le_two_rpow_linearCost hgen next
       rw [coefficientConstant, elementaryCoefficientLogCost,
@@ -538,7 +539,7 @@ theorem coefficientPolynomialDegree_le_semisimpleLogBudget :
         coefficient_le next => by
       letI : Group D' := groupD'
       letI : Finite D' := finiteD'
-      simpa only [coefficientPolynomialDegree, semisimpleLogBudget] using
+      simpa only [coefficientPolynomialDegree, semisimpleLogBudget] using!
         coefficientPolynomialDegree_le_semisimpleLogBudget next
   | S, @ActualWreathCompressionTower.semisimple _ _ _ _ _ _ _ _ D'
       groupD' finiteD' phi hphi C next => by
@@ -590,7 +591,7 @@ theorem envelope_coefficient_le_two_rpow_budget
     Real.logb_nonneg (by norm_num) (by exact_mod_cast (show 1 ≤ b + 1 by omega))
   have hpow : (1 + (b : ℝ)) ^ T.coefficientPolynomialDegree =
       (2 : ℝ) ^ (Real.logb 2 (b + 1) * T.coefficientPolynomialDegree) := by
-    simpa [Nat.cast_add, add_comm] using
+    simpa [Nat.cast_add, add_comm] using!
       natPow_eq_two_rpow_logb (b + 1) T.coefficientPolynomialDegree (by omega)
   calc
     T.envelope.coefficient b ≤
@@ -638,7 +639,7 @@ theorem envelope_coefficient_le_two_rpow_linearSemisimpleBudget
     Real.logb_nonneg (by norm_num) (by exact_mod_cast (show 1 ≤ b + 1 by omega))
   have hpow : (1 + (b : ℝ)) ^ T.coefficientPolynomialDegree =
       (2 : ℝ) ^ (Real.logb 2 (b + 1) * T.coefficientPolynomialDegree) := by
-    simpa [Nat.cast_add, add_comm] using
+    simpa [Nat.cast_add, add_comm] using!
       natPow_eq_two_rpow_logb (b + 1) T.coefficientPolynomialDegree (by omega)
   calc
     T.envelope.coefficient b ≤

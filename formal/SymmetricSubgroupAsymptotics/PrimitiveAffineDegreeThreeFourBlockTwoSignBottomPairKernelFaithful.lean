@@ -12,6 +12,7 @@ diagonal-action identity then rules out trivial action.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 noncomputable section
 open scoped Classical
@@ -103,7 +104,7 @@ theorem degreeThreeFourBlockTwoSignBottomPairKernelRepresentation_injective
           f v) hk
       simpa only [
         degreeThreeFourBlockTwoSignBottomPairKernelRepresentation_apply,
-        Module.End.one_apply, C, v] using happ
+        Module.End.one_apply, C, v] using! happ
     have hv : coordinateLinearEquiv (k := ZMod P.p)
         (degreeThreeFourBlockIndexEquiv block hs) v.1 = x.1 := by
       exact congrArg Subtype.val
@@ -120,7 +121,7 @@ theorem degreeThreeFourBlockTwoSignBottomPairKernelRepresentation_injective
       rw [map_smul] at hcoordinate
       change scalar i k * e (x.1 i) = e (x.1 i) at hcoordinate
       have hxyi' : e (x.1 i) = y.1 i := by
-        simpa only [pointwiseScalarEquiv_apply, x] using hxyi
+        simpa only [pointwiseScalarEquiv_apply, x] using! hxyi
       rw [hxyi', hyi, hi, mul_one] at hcoordinate
       exact hcoordinate
     exact ha haki

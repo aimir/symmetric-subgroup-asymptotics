@@ -6,6 +6,7 @@ s*t with FIXED s; its weak transitive rank retains that actual degree.
 Ceilings and any finite chief iteration are absorbed without a new
 bounded-degree group-count hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open Filter
@@ -19,13 +20,13 @@ theorem scaled_rate_le (s t : ℕ) (hs : 1  ≤  s) (ht : 2  ≤  t) :
   have htlog : 0  <  Real.logb 2 (t : ℝ) :=
     Real.logb_pos (by norm_num) (by exact_mod_cast (show 1 < t by omega))
   have hts : t  ≤  s*t := by
-    simpa only [Nat.mul_comm] using Nat.le_mul_of_pos_right t (by omega : 0 < s)
+    simpa only [Nat.mul_comm] using! Nat.le_mul_of_pos_right t (by omega : 0 < s)
   have hlog : Real.logb 2 (t : ℝ)  ≤  Real.logb 2 ((s*t : ℕ) : ℝ) :=
     Real.logb_le_logb_of_le (by norm_num) htp (by exact_mod_cast hts)
   have hroot := Real.sqrt_le_sqrt hlog
   have hpos := Real.sqrt_pos.mpr htlog
   have hh := div_le_div_of_nonneg_left (Nat.cast_nonneg (s*t)) hpos hroot
-  simpa only [rate,Nat.cast_mul] using hh
+  simpa only [rate,Nat.cast_mul] using! hh
 
 theorem fixed_layer_exponent_eventually (a c b K : ℝ)
     (hc : 0 ≤ c) (hK : 0 ≤ K)
@@ -47,9 +48,9 @@ theorem fixed_layer_exponent_eventually (a c b K : ℝ)
   have hpos : 0  <  Real.sqrt (Real.logb 2 (t : ℝ)) :=
     Real.sqrt_pos.mpr (Real.logb_pos (by norm_num) (by linarith only [htR]))
   have hD : D  ≤  (ε/2)*Real.sqrt (Real.logb 2 (t : ℝ)) := by
-    simpa only [mul_comm] using (div_le_iff₀ (by positivity : (0 : ℝ) < ε/2)).mp hden
+    simpa only [mul_comm] using! (div_le_iff₀ (by positivity : (0 : ℝ) < ε/2)).mp hden
   have hE : E  ≤  (ε/2)*(t : ℝ) := by
-    simpa only [mul_comm] using (div_le_iff₀ (by positivity : (0 : ℝ) < ε/2)).mp hlin
+    simpa only [mul_comm] using! (div_le_iff₀ (by positivity : (0 : ℝ) < ε/2)).mp hlin
   have hfirst : D*(t : ℝ)^2/Real.sqrt (Real.logb 2 (t : ℝ))  ≤  (ε/2)*(t : ℝ)^2 := by
     apply (div_le_iff₀ hpos).mpr
     convert mul_le_mul_of_nonneg_right hD (sq_nonneg (t : ℝ)) using 1 <;> ring

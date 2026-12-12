@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGConjugacyMinimumIndexBound
-import SymmetricSubgroupAsymptotics.PrimitiveSocleModelClassCubeSquareClassBound
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawChart
-import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGConjugacyMinimumIndexBound
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleModelClassCubeSquareClassBound
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawChart
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleRawSimpleIndex
+
+@[expose] public section
 
 /-! A family-independent class-equation capacity test on the literal
 simple model. Actual order, outer order, proper index and least-index
 square estimates are combined before the original primitive consumer.
 Every original subnormal subgroup and degree witness is retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure
 open CFSGReduction

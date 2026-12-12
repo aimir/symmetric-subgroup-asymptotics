@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedHeisenbergCoordinates
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedPositiveProjection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedHeisenbergCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckFixedPositiveProjection
+
+@[expose] public section
 
 /-! The descended twenty-one-coordinate Heisenberg group embeds in the
 SAME original twisted-E6 model.  Its fixed upper matrix membership and
 both faithful maps are actual checked root-product maps; no independent
 fixed-source surjectivity or simple-model recognition is an input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.BinaryS16DirectCertifiedOrbitProfile
-import SymmetricSubgroupAsymptotics.BinaryCarrierCanonicalOrbitAxisBridge
-import SymmetricSubgroupAsymptotics.BinaryCarrierCertifiedRetention
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryS16DirectCertifiedOrbitProfile
+public import SymmetricSubgroupAsymptotics.BinaryCarrierCanonicalOrbitAxisBridge
+public import SymmetricSubgroupAsymptotics.BinaryCarrierCertifiedRetention
+
+@[expose] public section
 
 /-!
 # Joint S16 orbit data from one certified choice
@@ -26,6 +30,7 @@ direct support below.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 0
 noncomputable section
 open scoped Classical BigOperators
@@ -321,25 +326,25 @@ theorem two_mul_parameter_eq_orbit_card (o : Orbit H) :
       have hmk : Nat.card
           (MulAction.orbitRel.Quotient.orbit
             (Quotient.mk'' W.point : Orbit H)) = 4 := by
-        simpa only [MulAction.orbitRel.Quotient.orbit_mk] using W.orbit_card
+        simpa only [MulAction.orbitRel.Quotient.orbit_mk] using! W.orbit_card
       have ho : Nat.card o.orbit = 4 := hc.symm.trans hmk
-      simpa [certificateParameter] using ho.symm
+      simpa [certificateParameter] using! ho.symm
   | carrier8 W hpoint S =>
       have hc := congrArg (fun q : Orbit H ↦ Nat.card q.orbit) hpoint
       have hmk : Nat.card
           (MulAction.orbitRel.Quotient.orbit
             (Quotient.mk'' W.point : Orbit H)) = 8 := by
-        simpa only [MulAction.orbitRel.Quotient.orbit_mk] using W.orbit_card
+        simpa only [MulAction.orbitRel.Quotient.orbit_mk] using! W.orbit_card
       have ho : Nat.card o.orbit = 8 := hc.symm.trans hmk
-      simpa [certificateParameter] using ho.symm
+      simpa [certificateParameter] using! ho.symm
   | carrier16 W hpoint S =>
       have hc := congrArg (fun q : Orbit H ↦ Nat.card q.orbit) hpoint
       have hmk : Nat.card
           (MulAction.orbitRel.Quotient.orbit
             (Quotient.mk'' W.point : Orbit H)) = 16 := by
-        simpa only [MulAction.orbitRel.Quotient.orbit_mk] using W.orbit_card
+        simpa only [MulAction.orbitRel.Quotient.orbit_mk] using! W.orbit_card
       have ho : Nat.card o.orbit = 16 := hc.symm.trans hmk
-      simpa [certificateParameter] using ho.symm
+      simpa [certificateParameter] using! ho.symm
 
 /-! ## Singleton multiplicities and exact sums -/
 
@@ -351,7 +356,7 @@ def fiberEquivPUnit (o : Orbit H) :
   left_inv := by
     intro q
     apply Subtype.ext
-    simpa [data] using q.property.symm
+    simpa [data] using! q.property.symm
   right_inv := by
     intro q
     cases q
@@ -369,7 +374,7 @@ occurrence seen by the canonical word. -/
     (q : Σ o, Fin ((data H hH).multiplicity o)) :
     (data H hH).orbitIndex q = q.1 := by
   change ((data H hH).occurrence q.1 q.2).1 = q.1
-  simpa [data] using ((data H hH).occurrence q.1 q.2).2
+  simpa [data] using! ((data H hH).occurrence q.1 q.2).2
 
 /-- For an action on `Fin (2*N)`, the exact parameter sum is `N`. -/
 theorem parameter_sum {N : ℕ}
@@ -399,7 +404,7 @@ theorem multiplicity_parameter_sum {N : ℕ}
     (H : Subgroup (Equiv.Perm (Fin (2 * N))))
     (hH : ResidualSector H) :
     ∑ o : Orbit H, (data H hH).multiplicity o * parameter H hH o = N := by
-  simpa using parameter_sum H hH
+  simpa using! parameter_sum H hH
 
 /-- The grouped profile multiplicity sum has exactly the canonical old
 support selected by the same Type-valued profile. -/
@@ -415,7 +420,7 @@ theorem occurrence_parameter_sum {N : ℕ}
     (hH : ResidualSector H) :
     ∑ q : Σ o, Fin ((data H hH).multiplicity o), parameter H hH q.1 = N := by
   rw [Fintype.sum_sigma]
-  simpa [Finset.sum_const, nsmul_eq_mul] using
+  simpa [Finset.sum_const, nsmul_eq_mul] using!
     multiplicity_parameter_sum H hH
 
 /-- The corresponding literal-occurrence old-support sum is exact as well. -/
@@ -423,7 +428,7 @@ theorem occurrence_oldSupport_sum :
     ∑ q : Σ o, Fin ((data H hH).multiplicity o), oldSupportAt H hH q.1 =
       oldSupport H hH := by
   rw [Fintype.sum_sigma]
-  simpa [Finset.sum_const, nsmul_eq_mul] using
+  simpa [Finset.sum_const, nsmul_eq_mul] using!
     multiplicity_oldSupport_sum H hH
 
 /-- The direct old support never exceeds the ambient half-degree. -/

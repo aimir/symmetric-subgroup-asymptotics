@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.PGroupElementaryAbelianizationRank
 pair-kernel radical. Only after an actual carry theorem proves exponent
 two does order 1024 force ten ordinary generators. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
@@ -21,9 +24,9 @@ theorem relativeRadical_eq_inf_commutator_of_actual_abelianization_saturation
   have he := pGroup_relativeRadical_eq_inf_commutator_of_abelianization_saturation
     2 hU F.top.rangeRestrict F.top.rangeRestrict_surjective
     (fun k => F.physical_kernel_pow_two ⟨k.val,by
-      simpa only [MonoidHom.ker_rangeRestrict] using k.property⟩)
-    (by simpa only [MonoidHom.ker_rangeRestrict] using hsat)
-  simpa only [MonoidHom.ker_rangeRestrict] using he
+      simpa only [MonoidHom.ker_rangeRestrict] using! k.property⟩)
+    (by simpa only [MonoidHom.ker_rangeRestrict] using! hsat)
+  simpa only [MonoidHom.ker_rangeRestrict] using! he
 
 end BinaryPairFrame
 

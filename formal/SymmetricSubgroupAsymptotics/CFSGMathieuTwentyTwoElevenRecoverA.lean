@@ -5,6 +5,7 @@ import Mathlib.Tactic.FinCases
 points. The primary diagnostic supplied data only; this proof checks the
 same pinned permutations and the displayed Lean multiplication order. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwentyTwoElevenWords

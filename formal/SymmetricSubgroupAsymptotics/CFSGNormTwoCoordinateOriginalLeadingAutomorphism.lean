@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalLeadingHom
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingSurjective
-import SymmetricSubgroupAsymptotics.CFSGDerivedCoordinateAutomorphism
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOriginalLeadingHom
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLeadingSurjective
+public import SymmetricSubgroupAsymptotics.CFSGDerivedCoordinateAutomorphism
+
+@[expose] public section
 
 /-! Every automorphism of the ACTUAL original positive subgroup induces
 an actual additive coordinate automorphism. No semilinearity or axis

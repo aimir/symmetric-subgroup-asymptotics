@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalUnitTwist
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalReversal
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalRealization
-import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalFieldTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalUnitTwist
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalReversal
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalRealization
+public import SymmetricSubgroupAsymptotics.CFSGTwistedANaturalFieldTwist
+
+@[expose] public section
 
 /-! Literal signed diagram--field transport of natural simple-root units.
 This is a symbolic unit identity, before any fixed subgroup recognition. -/

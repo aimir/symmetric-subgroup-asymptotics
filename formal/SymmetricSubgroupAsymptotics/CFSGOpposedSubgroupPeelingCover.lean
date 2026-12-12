@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOpposedSubgroupPeelingChain
-import SymmetricSubgroupAsymptotics.FiniteIndexedBruhatCoverCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOpposedSubgroupPeelingChain
+public import SymmetricSubgroupAsymptotics.FiniteIndexedBruhatCoverCardinality
+
+@[expose] public section
 
 /-! The indexed cover consumes genuine recursive opposed residuals.
 Their proved containment in the inverse-prefix conjugate is enough to
 absorb the right coset factors. No equality with a single intersection,
 whole-group order, or unique cell coordinates is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped BigOperators

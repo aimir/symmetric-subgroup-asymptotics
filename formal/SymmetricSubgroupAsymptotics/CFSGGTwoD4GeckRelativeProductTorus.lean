@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckProductTorus
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckSimpleParameters
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootLineNormalizers
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckProductTorus
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckSimpleParameters
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootLineNormalizers
+
+@[expose] public section
 
 /-! The folded scalar tuples give actual words in J(K,id). The two
 rank-one word families construct the membership witness, and the SAME
 raw diagonal torus hom supplies multiplicativity and both U/V normalizers. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

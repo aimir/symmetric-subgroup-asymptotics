@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckPositiveActionInjective
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckLongA2Commutator
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionQuotientCoordinates
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOppositeIntersection
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckPositiveActionInjective
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckLongA2Commutator
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckSectionQuotientCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckOppositeIntersection
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! The actual fixed positive long sections give two noncommuting
 actions on the SAME integral Geck image. Their coefficient-one A2
 commutator is a conjugate of the parameter-one central simple root.
 The statement is uniform in every defining characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical commutatorElement

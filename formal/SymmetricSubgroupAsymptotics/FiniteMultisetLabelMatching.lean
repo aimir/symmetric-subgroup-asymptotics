@@ -6,6 +6,7 @@ import Mathlib.Logic.Equiv.Basic
 bijection. Multiplicities are retained by matching the actual fibres.
 This will match cycles with the same length and coefficient product. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.FiniteMultisetLabelMatching
@@ -25,7 +26,7 @@ theorem fibre_card_eq_of_labels_eq (f : A → T) (g : B → T)
     (h : labelMultiset f=labelMultiset g) (t : T) :
     Fintype.card {a : A // f a=t}=Fintype.card {b : B // g b=t} := by
   have hc := congrArg (fun s : Multiset T => s.count t) h
-  simpa only [count_labelMultiset] using hc
+  simpa only [count_labelMultiset] using! hc
 
 def matchingEquiv (f : A → T) (g : B → T)
     (h : labelMultiset f=labelMultiset g) : A ≃ B :=

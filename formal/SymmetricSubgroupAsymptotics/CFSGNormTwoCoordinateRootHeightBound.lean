@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightFiltration
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootHeightFiltration
+
+@[expose] public section
 
 /-! Actual termination of the positive-root height filtration, uniformly
 in coefficient characteristic. The bound is computed from the FINITE

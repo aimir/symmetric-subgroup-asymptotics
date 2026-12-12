@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckImageSemilinearTwist
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMatrixGroupTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckImageSemilinearTwist
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckMatrixGroupTwist
+
+@[expose] public section
 
 /-! Covariance of the entire natural elementary action on the SAME
 original image under the actual matrix and image twists. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.FiniteNormalSylowPairExtension
-import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOuterSaving
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteNormalSylowPairExtension
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourBinaryOuterSaving
+
+@[expose] public section
 
 /-! Exact extensions of binary derived Sylows to the SAME full fixed group.
 The actual abelianization bound controls the ambient intersection by two.
 No automorphism is extended and no ambient intersection is asserted trivial. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourBinarySylowExtensions

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.GrowingMenuMassEntryCertificate
-import SymmetricSubgroupAsymptotics.Non2PreE7MenuMassAggregation
-import SymmetricSubgroupAsymptotics.Non2PreE7NonPairConcreteInterface
+module
+
+public import SymmetricSubgroupAsymptotics.GrowingMenuMassEntryCertificate
+public import SymmetricSubgroupAsymptotics.Non2PreE7MenuMassAggregation
+public import SymmetricSubgroupAsymptotics.Non2PreE7NonPairConcreteInterface
+
+@[expose] public section
 
 /-!
 # Original-weight menu aggregation for the non-pair pre-E7 frontier
@@ -12,6 +16,7 @@ menu mass on the exact non-pair residual.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical Pointwise
 

@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.PGroupTransitiveDegree
 /-! Remove chosen prime-power exponents from the original-action profile.
 Transitivity produces the prime power of the SAME actual point set. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -35,6 +38,6 @@ theorem ternary_normalGen_real_le
     have h3 : (3 : ℕ)=3^1 := by norm_num
     rw [h3]
     exact (Nat.pow_right_injective (by decide : 2≤3)).eq_iff
-  simpa only [heq] using CFSGPrimeOrdinaryFactorProfile.ternary_normalGen_real_le k U hU hk N
+  simpa only [heq] using! CFSGPrimeOrdinaryFactorProfile.ternary_normalGen_real_le k U hU hk N
 
 end SymmetricSubgroupAsymptotics.CFSGPrimeOrdinaryActualDegreeProfile

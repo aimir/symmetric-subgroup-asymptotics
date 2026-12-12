@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBImageKernel
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBProjectiveCenter
-import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBImageKernel
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBProjectiveCenter
+public import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+
+@[expose] public section
 
 /-! The original B-transpose projective Serre model is equivalent to the
 actual quadratic-root natural central quotient away from characteristic

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGProjectiveAffineFieldLaws
-import SymmetricSubgroupAsymptotics.CFSGProjectiveAffineDetermination
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveAffineFieldLaws
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveAffineDetermination
+
+@[expose] public section
 
 /-! An actual collineation fixing the standard projective frame is
 faithfully determined by an automorphism of the original field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical LinearAlgebra.Projectivization

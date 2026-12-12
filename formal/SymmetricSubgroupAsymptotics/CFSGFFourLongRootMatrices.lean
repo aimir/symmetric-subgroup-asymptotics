@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourIntegralRealization
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNoncentralMatrix
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylUnits
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourIntegralRealization
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckNoncentralMatrix
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylUnits
+
+@[expose] public section
 
 /-! Long F4 node 2 has exactly the original E6 node-3 root polynomial.
 Its fourth-root and noncentrality identities are transferred by literal
 matrix equality, with no group-identification premise. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

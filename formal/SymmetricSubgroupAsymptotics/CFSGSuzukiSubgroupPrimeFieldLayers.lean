@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiCentralExtensionLayers
-import Mathlib.Algebra.Algebra.ZMod
-import Mathlib.Algebra.Module.ZMod
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiCentralExtensionLayers
+public import Mathlib.Algebra.Algebra.ZMod
+public import Mathlib.Algebra.Module.ZMod
+
+@[expose] public section
 
 /-! Prime-field layers of an arbitrary ACTUAL subgroup J of Suzuki U.
 Only additive/F2 linearity is used. The square of the very same lift
 forces its quadratic first-coordinate value into the same central
 intersection; no independent projected stabilizer is introduced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSuzukiSubgroupPrimeFieldLayers
@@ -39,7 +44,7 @@ theorem square_mem_centralSubspace (m : ℕ) (J : Subgroup (unipotentSubgroup m)
   have hx := congrArg (fun z : Multiplicative (Field m) => z.toAdd) he
   change firstParameter m g = a at hx
   rw [hg', firstParameter_coordinateElement] at hx
-  have hn : coordinateElement m a y ∈ J := by simpa only [hg', hx] using hg
+  have hn : coordinateElement m a y ∈ J := by simpa only [hg', hx] using! hg
   change centralHom m (Multiplicative.ofAdd (theta m a * a)) ∈ J
   rw [← coordinate_square m a y]
   exact J.mul_mem hn hn

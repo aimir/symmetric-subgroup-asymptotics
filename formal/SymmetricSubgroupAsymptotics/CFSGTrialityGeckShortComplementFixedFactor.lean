@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortComplementUnique
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootSubgroupTwist
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortComplementUnique
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckRootSubgroupTwist
+
+@[expose] public section
 
 /-! The short complement and outer subgroup are genuinely twist-stable.
 Their proved unique factorization therefore yields genuinely fixed
 factors for every fixed U element. No fixed-point surjectivity through
 a quotient or product is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

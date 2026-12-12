@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineOrderTailSource
-import Mathlib.RingTheory.ZMod.UnitsCyclic
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineOrderTailSource
+public import Mathlib.RingTheory.ZMod.UnitsCyclic
+
+@[expose] public section
 
 /-!
 # Prime-degree affine profiles have cyclic complements
@@ -12,6 +16,7 @@ SAPRIM source applies without a catalogue witness.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -72,7 +77,7 @@ namespace PrimitiveAffinePrimeDegreeSource
 
 variable {w : ℕ} {U : PreE7NonPairActionClass w}
 
-private def cyclicAxis
+def cyclicAxis
     (hcyclic : IsCyclic (preE7NonPairAction w U))
     (hKP : KovacsPraegerAbelianizationBound)
     (N : {N : Subgroup (preE7NonPairAction w U) // N.Normal}) :
@@ -109,7 +114,7 @@ private theorem cyclicAxis_tailCoefficient
     (cyclicAxis hcyclic hKP N).tailCoefficient = 1 := by
   simp [cyclicAxis, PreE7SmallAxisCertificate.tailCoefficient]
 
-private def cyclicData
+def cyclicData
     (hw7 : 7 ≤ w)
     (hcyclic : IsCyclic (preE7NonPairAction w U))
     (hKP : KovacsPraegerAbelianizationBound) :
@@ -123,7 +128,7 @@ private def cyclicData
   tail_window := logThreeThird_le_window (by omega)
   axis := cyclicAxis hcyclic hKP
 
-private noncomputable def cyclicNumericalData
+noncomputable def cyclicNumericalData
     (P : PrimitiveAffineProfile (preE7NonPairAction w U) (Fin w))
     (x : Fin w) (hw7 : 7 ≤ w) (hw1024 : w < 1024)
     (hcyclic : IsCyclic (preE7NonPairAction w U))
@@ -171,7 +176,7 @@ private noncomputable def cyclicNumericalData
     apply primitiveAffine_small_menu_bound (by omega) hw1024
     exact P.card_le_two_pow_logSquare x
 
-private noncomputable def cyclicOwner
+noncomputable def cyclicOwner
     (P : PrimitiveAffineProfile (preE7NonPairAction w U) (Fin w))
     (x : Fin w) (hw7 : 7 ≤ w) (hw1024 : w < 1024)
     (hcyclic : IsCyclic (preE7NonPairAction w U))
@@ -199,8 +204,8 @@ noncomputable def primitiveAffinePrimeDegree_rankTailOwnerSourceData
   · letI : Nontrivial (P.complement x) := hnontrivial
     letI : IsCyclic (P.complement x) := hcyclic
     letI : CommGroup (P.complement x) := IsCyclic.commGroup
-    letI : IsSolvable (P.complement x) :=
-      isSolvable_of_comm (fun a b => mul_comm a b)
+    letI : Group.IsSolvable (P.complement x) :=
+      Group.isSolvable_of_comm (fun a b => mul_comm a b)
     let D : SolubleDerivedLength (P.complement x) :=
       Classical.choice (SolubleDerivedLength.nonempty _ inferInstance)
     exact PrimitiveAffineCyclicSource.toRankTailOwnerSource

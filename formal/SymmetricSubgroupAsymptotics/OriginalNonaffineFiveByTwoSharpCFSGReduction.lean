@@ -9,6 +9,7 @@ giving both a genuine rank-two head and the exact outer debt one. Neither
 a pair-family input nor a global permutation bound is assumed. CFSG leaves
 only literal Tits/sporadic factor witnesses, as elsewhere in this project. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalNonaffineFiveByTwoSharpCFSGReduction
 open PrimitiveSocleRawStructure OriginalBlockOrdinaryCompressionState
@@ -47,9 +48,9 @@ theorem genRank_le_four_of_actual_index_square
   have htopCard : Nat.card block.Top ≤ 2 := by
     have hh := Nat.card_le_card_of_injective
       (MulAction.toPermHom block.Top block.Points) MulAction.toPerm_injective
-    simpa only [Nat.card_perm,ht,Nat.factorial_succ,Nat.factorial_zero] using hh
+    simpa only [Nat.card_perm,ht,Nat.factorial_succ,Nat.factorial_zero] using! hh
   have htop := FiniteGroupBinaryOrderGenerators.genRank_le_of_card_le_two_pow block.Top 1
-    (by simpa using htopCard)
+    (by simpa using! htopCard)
   have hprime : (Fintype.card block.Points).Prime := by
     rw [Fintype.card_eq_nat_card,ht]
     decide
@@ -69,9 +70,9 @@ theorem genRank_le_sharpFloor_or_actual_remaining_model (hCFSG : CFSG.CFSGClassi
     have hg := genRank_le_four_of_actual_index_square J block D hr ht ell hell (hp ell hell).1
     have hn : n = 10 := by
       have hh := block.degree_product
-      simpa only [hr,ht,Nat.card_fin] using hh.symm
+      simpa only [hr,ht,Nat.card_fin] using! hh.symm
     have hf : 4 ≤ sharpFloor n := by
-      simpa only [hn] using SmallPrimeTopSharpFloorCertificates.four_le_sharpFloor_ten
+      simpa only [hn] using! SmallPrimeTopSharpFloorCertificates.four_le_sharpFloor_ten
     exact Or.inl (hg.trans hf)
   · exact Or.inr hremaining
 

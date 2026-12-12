@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7SaprimExceptionalOdd
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7SaprimExceptionalOdd
+
+@[expose] public section
 
 /-!
 # The three fixed local-S3 additive owners
@@ -17,13 +21,14 @@ T1 numerical catalogue.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
 namespace SymmetricSubgroupAsymptotics
 namespace Non2UnipotentPrefixFiniteMenu
 
-private abbrev NormalAxis {w : ℕ} (i : PreE7NonPairActionClass w) :=
+abbrev S3LocalAdditiveNormalAxis {w : ℕ} (i : PreE7NonPairActionClass w) :=
   {N : Subgroup (preE7NonPairAction w i) // N.Normal}
 
 /-- The three exact local-S3 additive certificate shapes. -/
@@ -70,11 +75,11 @@ structure PreE7S3LocalAdditiveSource
       B * completeQuotientWeight (R := Q) J +
         C * (2 : ℝ) ^ (kind.tailSlope * b)
   main_menu : ∀ b,
-    (Nat.card (NormalAxis i) : ℝ) * B ≤
+    (Nat.card (S3LocalAdditiveNormalAxis i) : ℝ) * B ≤
       (2 : ℝ) ^
         (16 * (w : ℝ) * Real.log ((w + b + 2 : ℕ) : ℝ) ^ 2)
   tail_menu : ∀ b,
-    (Nat.card (NormalAxis i) : ℝ) * C ≤
+    (Nat.card (S3LocalAdditiveNormalAxis i) : ℝ) * C ≤
       (2 : ℝ) ^
         (16 * (w : ℝ) * Real.log ((w + b + 2 : ℕ) : ℝ) ^ 2)
 
@@ -85,7 +90,7 @@ variable {kind : PreE7S3LocalAdditiveKind}
   (S : PreE7S3LocalAdditiveSource kind w i)
 
 include S in
-private theorem comparator_window :
+theorem comparator_window :
     preE7CharacterRho * w ≤
       ((evenWidth w : ℝ) -
         ((max 2 kind.comparatorDegree : ℕ) : ℝ)) / 8 := by
@@ -102,12 +107,12 @@ private theorem logThreeHalf_le_window_nine :
     have h := Real.logb_lt_logb (by norm_num : (1 : ℝ) < 2)
       (pow_pos (by norm_num) 5) hp
     simpa [Real.logb_pow,
-      Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using h
+      Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2)] using! h
   norm_num [preE7CharacterWindow, preE7CharacterRho, halfDegree]
   linarith
 
 include S in
-private theorem tail_window :
+theorem tail_window :
     kind.tailSlope ≤ preE7CharacterWindow w := by
   rw [S.width_eq]
   cases kind with
@@ -121,7 +126,7 @@ private theorem tail_window :
       exact logThreeHalf_le_window_nine
 
 /-- A complete all-normal bound dominates each one of its literal axes. -/
-def axis (N : NormalAxis i) :
+def axis (N : S3LocalAdditiveNormalAxis i) :
     PreE7SmallAxisCertificate (preE7NonPairAction w i) N S.Q kind.tailSlope := by
   refine .bounded S.B S.C S.B_nonneg S.C_nonneg ?_
   intro b J _
@@ -138,11 +143,11 @@ def toData : PreE7SmallAdditiveData w i where
   tail_window := S.tail_window
   axis := S.axis
 
-private theorem axis_mainCoefficient (N : NormalAxis i) :
+private theorem axis_mainCoefficient (N : S3LocalAdditiveNormalAxis i) :
     (S.axis N).mainCoefficient = S.B := by
   simp [axis, PreE7SmallAxisCertificate.mainCoefficient]
 
-private theorem axis_tailCoefficient (N : NormalAxis i) :
+private theorem axis_tailCoefficient (N : S3LocalAdditiveNormalAxis i) :
     (S.axis N).tailCoefficient = S.C := by
   simp [axis, PreE7SmallAxisCertificate.tailCoefficient]
 
@@ -154,9 +159,9 @@ noncomputable def numericalData :
     intro b
     unfold fusionAxisEnvelopeTotal
     calc
-      (∑ N : NormalAxis i, ((S.toData).certificate kind.family).C b N) =
-          (Nat.card (NormalAxis i) : ℝ) * S.B := by
-        simp_rw [show ∀ N : NormalAxis i,
+      (∑ N : S3LocalAdditiveNormalAxis i, ((S.toData).certificate kind.family).C b N) =
+          (Nat.card (S3LocalAdditiveNormalAxis i) : ℝ) * S.B := by
+        simp_rw [show ∀ N : S3LocalAdditiveNormalAxis i,
           ((S.toData).certificate kind.family).C b N = S.B from
             fun N => S.axis_mainCoefficient N]
         simp [Finset.sum_const, nsmul_eq_mul]
@@ -165,10 +170,10 @@ noncomputable def numericalData :
     intro b
     unfold fusionAxisEnvelopeTotal
     calc
-      (∑ N : NormalAxis i,
+      (∑ N : S3LocalAdditiveNormalAxis i,
           ((S.toData).certificate kind.family).tailCoefficient b N) =
-          (Nat.card (NormalAxis i) : ℝ) * S.C := by
-        simp_rw [show ∀ N : NormalAxis i,
+          (Nat.card (S3LocalAdditiveNormalAxis i) : ℝ) * S.C := by
+        simp_rw [show ∀ N : S3LocalAdditiveNormalAxis i,
           ((S.toData).certificate kind.family).tailCoefficient b N = S.C from
             fun N => S.axis_tailCoefficient N]
         simp [Finset.sum_const, nsmul_eq_mul]

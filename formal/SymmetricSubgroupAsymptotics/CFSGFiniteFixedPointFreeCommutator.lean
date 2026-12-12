@@ -1,10 +1,15 @@
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.Data.Finite.Card
+module
+
+public import Mathlib.GroupTheory.Commutator.Basic
+public import Mathlib.SetTheory.Cardinal.NatCard
+
+@[expose] public section
 
 /-! A fixed-point-free automorphism of a finite group has surjective
 Lang map. When induced by ambient conjugation, the entire subgroup
 therefore lies in the ambient derived subgroup. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFiniteFixedPointFreeCommutator
@@ -39,7 +44,7 @@ theorem subgroup_le_commutator {G : Type*} [Group G] (N : Subgroup G) [Finite N]
   change (v : G)⁻¹*(tau v : G)=u at he
   rw [hconj] at he
   rw [←he,commutator_eq_closure]
-  simpa only [commutatorElement_def, inv_inv, mul_assoc] using
+  simpa only [commutatorElement_def, inv_inv, mul_assoc] using!
     Subgroup.subset_closure (commutator_mem_commutatorSet (v : G)⁻¹ t)
 
 end SymmetricSubgroupAsymptotics.CFSGFiniteFixedPointFreeCommutator

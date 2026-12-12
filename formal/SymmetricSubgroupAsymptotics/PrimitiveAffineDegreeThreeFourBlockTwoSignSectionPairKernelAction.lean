@@ -12,6 +12,7 @@ coordinates used by the two-sign isotype decomposition.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -120,7 +121,7 @@ theorem degreeThreeFourBlockTwoSignSectionPairKernel_displacement_mem
     simpa only [degreeThreeFourBlockTwoSignSectionPairKernelRepresentation,
       MonoidHom.comp_apply,
       degreeThreeFourBlockTwoSignSectionPairKernelTopHom_apply,
-      Module.End.one_apply, C, pi, M, chart, I, q, v] using happ
+      Module.End.one_apply, C, pi, M, chart, I, q, v] using! happ
   have hquot : I.mkQ
       ((elementaryChart block P).quotientRepresentation.ρ q v) = I.mkQ v := by
     have htop :=
@@ -160,7 +161,7 @@ theorem degreeThreeFourBlockTwoSignSectionPairKernel_displacement_mem
     exact congrArg Subtype.val
       ((degreeThreeFourBlockReindexedTranslationEquiv
         block P hs).apply_symm_apply x)
-  simpa only [C, q, v, y, hv] using congrArg
+  simpa only [C, q, v, y, hv] using! congrArg
     (fun y => y - x.1) hdiag
 
 end PrimitiveAffineImprimitiveBlockTransfer

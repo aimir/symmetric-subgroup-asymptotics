@@ -17,6 +17,12 @@ open CFSGTrialityGeckOriginalParameterFaithfulness CFSGTrialityGeckGeneratedOrig
 open CFSGTrialityGeckOriginalRootFamily CFSGTrialityGeckOriginalOppositeAlignment
 open CFSGTrialityFixedField CFSGSerreOrdinaryTwists CFSGTrialityGeckRelativeRootGenerated
 
+local instance originalInv (q : CFSG.PrimePower) : Inv (CFSG.Models.TrialityD4 q) :=
+  (inferInstance : Group (CFSG.Models.TrialityD4 q)).toDivInvMonoid.toInv
+
+local instance originalOne (q : CFSG.PrimePower) : One (CFSG.Models.TrialityD4 q) :=
+  (inferInstance : Group (CFSG.Models.TrialityD4 q)).toDivInvMonoid.toMonoid.toOne
+
 private theorem map_conj_eq {G:Type*} [Group G] (P:Subgroup G) (d:G)
     (hd:d∈Subgroup.normalizer (P:Set G)) :
     P.map (MulAut.conj d).toMonoidHom=P := by
@@ -66,7 +72,7 @@ private theorem eq_of_positive_scalars_eq (q:CFSG.PrimePower)
     have he : z.val*x*z.val⁻¹=x := congrArg (fun A:MulAut (CFSG.Models.TrialityD4 q)=>A x) hf
     have hh := congrArg (fun a=>a*z.val) he
     have hc : z.val*x=x*z.val := by
-      simpa only [mul_assoc,inv_mul_cancel,mul_one] using hh
+      simpa only [mul_assoc,inv_mul_cancel,mul_one] using! hh
     exact hc.symm
   rw [hcenter] at hz
   have hz1 : e.val⁻¹*d.val=1 := Subgroup.mem_bot.mp hz

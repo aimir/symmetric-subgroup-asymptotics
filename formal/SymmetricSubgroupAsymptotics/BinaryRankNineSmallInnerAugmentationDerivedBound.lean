@@ -5,6 +5,8 @@ import SymmetricSubgroupAsymptotics.BinaryRankNineJointPairDerivedBounds
 implies derived order at most1024 for the same rank-nine original source. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 variable {X : Type} [Finite X] {U : Subgroup (Equiv.Perm X)}

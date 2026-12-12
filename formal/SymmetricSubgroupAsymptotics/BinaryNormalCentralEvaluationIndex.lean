@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.ActualNormalLayerOrbitIndex
-import SymmetricSubgroupAsymptotics.BinaryQuadraticLiftIsotropicDualOrbit
-import SymmetricSubgroupAsymptotics.InvariantAnnihilatorEvaluationSliceOrbitIndex
-import Mathlib.LinearAlgebra.Quotient.Card
+module
+
+public import SymmetricSubgroupAsymptotics.ActualNormalLayerOrbitIndex
+public import SymmetricSubgroupAsymptotics.BinaryQuadraticLiftIsotropicDualOrbit
+public import SymmetricSubgroupAsymptotics.InvariantAnnihilatorEvaluationSliceOrbitIndex
+public import Mathlib.LinearAlgebra.Quotient.Card
+
+@[expose] public section
 
 /-! A normalized central character for the SAME intersection with an
 actual normal subgroup. Binary scalar closure is proved, not assumed.
 Only one isotropic family of transvections is required; no split
 extension or full symplectic image is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryNormalCentralEvaluationIndex
@@ -15,13 +20,13 @@ open BinaryQuadraticLiftAction BinaryQuadraticRefinementTransvections
 open InvariantAnnihilatorEvaluationSliceOrbitIndex
 variable {K I P : Type} [Field K] [Finite K] [CharP K 2]
     [Fintype I] [Group P] [Finite P]
-private abbrev A := Coordinates (K := K) (I := I)
+abbrev A := Coordinates (K := K) (I := I)
 
 omit [CharP K 2] in
 private theorem nonzero_eq_one (hK : Nat.card K=2) (a : K) (ha : a≠0) : a=1 := by
   letI : Fintype K := Fintype.ofFinite K
   have hs : a^2=a := by
-    simpa only [←Nat.card_eq_fintype_card,hK] using FiniteField.pow_card a
+    simpa only [←Nat.card_eq_fintype_card,hK] using! FiniteField.pow_card a
   have hz : a*(a-1)=0 := by rw [mul_sub,mul_one,←pow_two,hs,sub_self]
   exact sub_eq_zero.mp ((mul_eq_zero.mp hz).resolve_left ha)
 
@@ -41,7 +46,7 @@ def centralSubmodule (hK : Nat.card K=2) (N M : Subgroup P)
       change ι 1 ∈ M.comap N.subtype
       rw [map_one]
       exact Subgroup.one_mem _
-    · simpa only [nonzero_eq_one hK a ha,one_smul] using hx
+    · simpa only [nonzero_eq_one hK a ha,one_smul] using! hx
 
 omit [Fintype I] [Finite P] in
 theorem centralSubmodule_card (hK : Nat.card K=2) (N M : Subgroup P)

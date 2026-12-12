@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualHallColumnCompression
 improved original-factor RDT5.5 coefficients. Their entire kernel cost is
 a/2, plus r for the single global marker; derived-normal cost is unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualAbelianPhysicalBlockRank

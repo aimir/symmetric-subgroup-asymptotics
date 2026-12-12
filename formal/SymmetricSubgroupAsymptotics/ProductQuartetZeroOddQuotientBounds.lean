@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.BinaryPlaneZeroOddOriginalBinaryQuotient
 actual physical quartet frame. No finite row, capacity or source premise
 is retained. Every denominator is the original subgroup denominator. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ProductBlockFrame
 open BinaryPlanePermutationAffineEquiv BinaryPlaneWreathActualOddKernel

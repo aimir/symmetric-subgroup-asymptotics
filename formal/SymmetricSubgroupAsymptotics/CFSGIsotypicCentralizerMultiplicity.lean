@@ -7,6 +7,9 @@ actual isotypic centralizer embeds in the general linear group of the
 multiplicity space. The block intertwiners are constructed from the literal
 coordinate maps and the actual commuting linear automorphism. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGIsotypicCentralizerMultiplicity
@@ -94,7 +97,7 @@ theorem scalar_intertwiners_of_finrank_one
     (one_ne_zero : (1 : tau.IntertwiningMap tau) ≠ 0) f
   refine ⟨a,fun w => ?_⟩
   have hh := congrArg (fun g : tau.IntertwiningMap tau => g w) ha
-  simpa using hh.symm
+  simpa using! hh.symm
 
 theorem centralizer_card_dvd_multiplicity_of_finrank_one
     [Finite k] [Finite W] [Nontrivial W]

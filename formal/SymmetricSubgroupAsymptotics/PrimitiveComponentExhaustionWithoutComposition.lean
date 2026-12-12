@@ -12,6 +12,7 @@ compression margins, with no C336 correspondence. Degree9 keeps the
 complete actual normal-quotient source in the primitive branch and the
 strict many-block comparator in the imprimitive branch. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
@@ -41,16 +42,16 @@ def primitiveComponentExhaustion_without_composition
         · let C : PreE7PrimitiveLocalMarginData w U := {
             width_lower := hw
             compression := by
-              simpa only [Nat.card_fin] using D.largeTwoThirdsCompression hindex
-                (by simpa only [Nat.card_fin] using h30) }
+              simpa only [Nat.card_fin] using! D.largeTwoThirdsCompression hindex
+                (by simpa only [Nat.card_fin] using! h30) }
           exact .inr (.inl (C.toSemisimpleMarginData.toRankTailOwnerSource hOuter))
         · let C : PreE7PrimitiveLocalRoundingData w U := {
             width_lower := hw
             compression := by
-              simpa only [Nat.card_fin] using D.smallNonNineRoundingCompression
-                hindex published8 (by simpa only [Nat.card_fin] using hw)
-                (by simpa only [Nat.card_fin] using lt_of_not_ge h30)
-                (by simpa only [Nat.card_fin] using h9) }
+              simpa only [Nat.card_fin] using! D.smallNonNineRoundingCompression
+                hindex published8 (by simpa only [Nat.card_fin] using! hw)
+                (by simpa only [Nat.card_fin] using! lt_of_not_ge h30)
+                (by simpa only [Nat.card_fin] using! h9) }
           exact .inr (.inl (C.toSemisimpleMarginData.toRankTailOwnerSource hOuter))
   imprimitive := by
     intro w U hw basePoint block
@@ -69,7 +70,7 @@ def primitiveComponentExhaustion_without_composition
             block := block
             compression := D.degreeNine_strictCompression h9 hindex
             blockCount_two_le := by
-              simpa only [Nat.card_eq_fintype_card] using block.degrees_ge_two.2 }
+              simpa only [Nat.card_eq_fintype_card] using! block.degrees_ge_two.2 }
           exact .inr (.inl (C.toSemisimpleMarginData.toRankTailOwnerSource hOuter))
         by_cases h30 : 30≤Nat.card block.Fibre
         · let C : PreE7OriginalMinimalBlockLocalMarginData w U := {

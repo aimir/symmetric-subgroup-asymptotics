@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentLaw
-import Mathlib.GroupTheory.Nilpotent
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiUnipotentLaw
+public import Mathlib.GroupTheory.Nilpotent
+
+@[expose] public section
 
 /-! The actual Suzuki unipotent subgroup, with its exact parameter chart,
 cardinality, exponent-four bound and soluble two-group structure. -/
@@ -55,7 +59,7 @@ theorem unipotentSubgroup_isPGroup (m : ℕ) : IsPGroup 2 (unipotentSubgroup m) 
   rw [hg]
   exact unipotentElement_four m a b
 
-theorem unipotentSubgroup_soluble (m : ℕ) : IsSolvable (unipotentSubgroup m) := by
+theorem unipotentSubgroup_soluble (m : ℕ) : Group.IsSolvable (unipotentSubgroup m) := by
   letI suzukiUnipotent_nilpotent : Group.IsNilpotent (unipotentSubgroup m) :=
     (unipotentSubgroup_isPGroup m).isNilpotent
   infer_instance

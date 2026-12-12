@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.DerivedQuotientSubgroupBound
 This permits a proper-normal-F construction on exceptional axes without
 requiring a false whole-quotient envelope on those axes. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -87,7 +90,7 @@ theorem heisenberg_unit_normalF_of_one_doubled_axis_envelope
           _ ≤ 2 * (2 * Nat.card R) := Nat.mul_le_mul_left 2 hDsmall
           _ = Nat.card R * 4 := by ac_rfl
       exact unit_packet_of_doubled_joint_card_bounds (hU.to_quotient N) hnonab
-        1 4 (by simpa using hd4) (by simpa using hz16) (by decide) (by decide)
+        1 4 (by simpa using! hd4) (by simpa using! hz16) (by decide) (by decide)
     · have hc : Nat.card (Subgroup.center (U ⧸ N)) ≤ 2 ^ zn := by
         apply F.center_card_le_of_joint_axis N zn
         rw [if_neg hN, if_neg hN,

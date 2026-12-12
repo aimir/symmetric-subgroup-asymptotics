@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticRootCommutation
-import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveOddRootRecognition
-import Mathlib.Algebra.Group.Subgroup.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticRootCommutation
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveOddRootRecognition
+public import Mathlib.Algebra.Group.Subgroup.Finite
+
+@[expose] public section
 
 /-! An actual projective natural-root line is recovered intrinsically
 from commuting-root tests on any of its nonidentity elements. In odd
 characteristic every abstract projective automorphism therefore maps
 the original natural-root family to itself. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticProjectiveOddRootRecognition
 open CFSGSymplecticSerreMatrices CFSGSymplecticTransvectionGeometry
@@ -43,7 +48,7 @@ theorem sameRootTests_root_iff (r : ℕ) (hr : 0 < r)
   · intro h x
     have hh := h (projectiveNaturalRootHom r hr x (Multiplicative.ofAdd 1)) ⟨x, 1, rfl⟩
     simpa only [projectiveNaturalRootElement_commute_iff r hr _ _ _ _ ha one_ne_zero,
-      projectiveNaturalRootElement_commute_iff r hr _ _ _ _ hb one_ne_zero] using hh
+      projectiveNaturalRootElement_commute_iff r hr _ _ _ _ hb one_ne_zero] using! hh
   · intro h T hT
     obtain ⟨x, c, rfl⟩ := hT
     by_cases hc : c = 0
@@ -51,7 +56,7 @@ theorem sameRootTests_root_iff (r : ℕ) (hr : 0 < r)
       rw [root_parameter_zero]
       simp only [Commute.one_right]
     · simpa only [projectiveNaturalRootElement_commute_iff r hr _ _ _ _ ha hc,
-        projectiveNaturalRootElement_commute_iff r hr _ _ _ _ hb hc] using h x
+        projectiveNaturalRootElement_commute_iff r hr _ _ _ _ hb hc] using! h x
 
 omit [Finite K] in
 theorem sameRootTests_map (r : ℕ) (hr : 0 < r)
@@ -62,18 +67,18 @@ theorem sameRootTests_map (r : ℕ) (hr : 0 < r)
     SameRootTests r hr (f A) (f B) := by
   intro T hT
   have hpre : IsProjectiveNaturalRootElement r hr (f.symm T) :=
-    (hroot (f.symm T)).mp (by simpa only [f.apply_symm_apply] using hT)
+    (hroot (f.symm T)).mp (by simpa only [f.apply_symm_apply] using! hT)
   constructor
   · intro hAT
     have ha : Commute A (f.symm T) := by
-      simpa only [f.symm_apply_apply] using hAT.map f.symm
+      simpa only [f.symm_apply_apply] using! hAT.map f.symm
     have hb := (h (f.symm T) hpre).mp ha
-    simpa only [f.apply_symm_apply] using hb.map f
+    simpa only [f.apply_symm_apply] using! hb.map f
   · intro hBT
     have hb : Commute B (f.symm T) := by
-      simpa only [f.symm_apply_apply] using hBT.map f.symm
+      simpa only [f.symm_apply_apply] using! hBT.map f.symm
     have ha := (h (f.symm T) hpre).mpr hb
-    simpa only [f.apply_symm_apply] using ha.map f
+    simpa only [f.apply_symm_apply] using! ha.map f
 
 theorem automorphism_maps_projectiveNaturalRootLine (p r : ℕ)
     [Fact p.Prime] [CharP K p] (hr : 0 < r) (htwo : (2 : K) ≠ 0)

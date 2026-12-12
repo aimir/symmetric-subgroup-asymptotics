@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGGoodSylowOfTwoPSubgroups
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGoodSylowOfTwoPSubgroups
+
+@[expose] public section
 
 /-! Soluble normalizers restrict to an actual intermediate subgroup.
 This uses the same literal p-subgroup, not an independently chosen Sylow. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSylowSubgroupNormalizer
@@ -26,8 +31,8 @@ theorem normalizerInclusion_injective (hUH : U≤H) :
   exact congrArg (fun z : Subgroup.normalizer (U:Set G) => z.val) he
 
 theorem soluble_subgroup_normalizer (hUH : U≤H)
-    (hsol : IsSolvable (Subgroup.normalizer (U:Set G))) :
-    IsSolvable (Subgroup.normalizer (U.subgroupOf H:Set H)) := by
+    (hsol : Group.IsSolvable (Subgroup.normalizer (U:Set G))) :
+    Group.IsSolvable (Subgroup.normalizer (U.subgroupOf H:Set H)) := by
   letI := hsol
   exact solvable_of_solvable_injective (f := normalizerInclusion U H hUH)
     (normalizerInclusion_injective U H hUH)

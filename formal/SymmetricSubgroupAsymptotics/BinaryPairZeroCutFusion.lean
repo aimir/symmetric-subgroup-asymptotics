@@ -1,10 +1,14 @@
-import SymmetricSubgroupAsymptotics.BinaryPairZeroCutExtension
-import SymmetricSubgroupAsymptotics.BinaryPairSectionInvariantBound
-import SymmetricSubgroupAsymptotics.BinaryPairSectionCocycleBound
-import SymmetricSubgroupAsymptotics.BinaryPairFrameTransport
-import SymmetricSubgroupAsymptotics.BinaryZeroCutWideParameters
-import SymmetricSubgroupAsymptotics.PermutationTwoGroupRank
-import SymmetricSubgroupAsymptotics.FusionDirectKernelAssembly
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairZeroCutExtension
+public import SymmetricSubgroupAsymptotics.BinaryPairSectionInvariantBound
+public import SymmetricSubgroupAsymptotics.BinaryPairSectionCocycleBound
+public import SymmetricSubgroupAsymptotics.BinaryPairFrameTransport
+public import SymmetricSubgroupAsymptotics.BinaryZeroCutWideParameters
+public import SymmetricSubgroupAsymptotics.PermutationTwoGroupRank
+public import SymmetricSubgroupAsymptotics.FusionDirectKernelAssembly
+
+@[expose] public section
 
 /-! Actual zero-cut envelopes and shared-source moments for every original
 normal axis of a pair frame. The faithful prefix is the actual top group

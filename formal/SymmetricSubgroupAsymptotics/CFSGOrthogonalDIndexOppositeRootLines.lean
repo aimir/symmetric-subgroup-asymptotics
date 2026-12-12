@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationChainCommutators
 These will prove generation by U and one actual Coxeter conjugate of U;
 no longest-element, building, or full-orthogonal-group theorem is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -49,7 +52,7 @@ theorem minus_chain_commutator {r : ℕ} (i j k : Fin r)
       minusArray i k (a * b) := by
   have h := congrArg Matrix.transpose (chain_plus_commutator i j k hij hik hjk (-b) (-a))
   simp only [Matrix.transpose_mul, chainArray_transpose, plusArray_transpose] at h
-  simpa only [neg_neg, neg_mul_neg, mul_comm, mul_assoc] using h
+  simpa only [neg_neg, neg_mul_neg, mul_comm, mul_assoc] using! h
 
 theorem minus_chain_lines {r : ℕ} (H : Subgroup (Mat K r)ˣ)
     (i j k : Fin r) (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)

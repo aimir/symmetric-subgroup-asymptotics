@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.FourPointBlockSingleKernelOrdinaryInduction
-import SymmetricSubgroupAsymptotics.FourPointBlockZeroOddOrdinaryInduction
+module
+
+public import SymmetricSubgroupAsymptotics.FourPointBlockSingleKernelOrdinaryInduction
+public import SymmetricSubgroupAsymptotics.FourPointBlockZeroOddOrdinaryInduction
+
+@[expose] public section
 
 /-! All actual four-point block actions satisfy the ordinary half-degree
 induction step. The three actual odd-layer states are exhaustive. The
 only induction hypothesis concerns strictly smaller faithful actions,
 with the literal full-S3 exception retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite
@@ -52,8 +57,8 @@ theorem subgroup_half_degree_generators (n : ℕ) (J : Subgroup (Equiv.Perm (Fin
   letI : Nontrivial D.Points :=
     Finite.one_lt_card_iff_nontrivial.mp (by have h := D.degrees_ge_two; omega)
   have hbase : SmallerActionBound (Nat.card (Fin n)) := by
-    simpa only [Nat.card_fin] using smallerActionBound_of_subgroup_generators n hbelow
+    simpa only [Nat.card_fin] using! smallerActionBound_of_subgroup_generators n hbelow
   have hh := exists_half_degree_generators D.map D.map_equivariant D.base hfour hbase
-  simpa only [Nat.card_fin] using hh
+  simpa only [Nat.card_fin] using! hh
 
 end SymmetricSubgroupAsymptotics.FourPointBlockOrdinaryGeneratorInduction

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.SchurRepresentation
-import Mathlib.RepresentationTheory.Invariants
+module
+
+public import SymmetricSubgroupAsymptotics.SchurRepresentation
+public import Mathlib.RepresentationTheory.Invariants
+
+@[expose] public section
 
 /-!
 # Trivial and nontrivial rows of representation Schur capacity
@@ -43,12 +47,14 @@ theorem representationInflatedSubmodule_fixed_iff
       ⟨x.1, x.2⟩
     have hx := congrArg Subtype.val (hfixed d x')
     apply Subtype.ext
-    simpa only [Submodule.coe_smul, Representation.single_smul, one_smul] using hx
+    simp only [Submodule.coe_smul, Representation.single_smul, one_smul] at hx ⊢
+    exact hx
   · intro hfixed d x
     apply Subtype.ext
     let x' : S := ⟨x.1, x.2⟩
     have hx := congrArg Subtype.val (hfixed (γ d) x')
-    simpa only [Submodule.coe_smul, Representation.single_smul, one_smul] using hx
+    simp only [Submodule.coe_smul, Representation.single_smul, one_smul] at hx ⊢
+    exact hx
 
 /-- Forget equivariance while retaining the proof that the image lies in
 the original invariant subspace. -/
@@ -60,7 +66,8 @@ def simpleHomToInvariantsOfFixed
     σ.invariants (fun x g => by
       have h := f.map_smul (MonoidAlgebra.single g (1 : k)) x
       rw [hfixed g x] at h
-      simpa only [Representation.single_smul, one_smul] using h.symm)
+      simp only [Representation.single_smul, one_smul] at h
+      exact h.symm)
   map_add' f g := by ext x; rfl
   map_smul' t f := by ext x; rfl
 

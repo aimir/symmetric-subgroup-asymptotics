@@ -183,7 +183,7 @@ theorem signFiberExtension_equivariant
         _ = u.1⁻¹ • chi := congrArg (u.1⁻¹ • ·) hi
         _ = chi := hfixinv
     have hpre' : coordinateSign F ((Equiv.symm (F.top u.1)) i) = chi := by
-      simpa only [Equiv.Perm.inv_def] using hpre
+      simpa only [Equiv.Perm.inv_def] using! hpre
     change (if h : coordinateSign F i = chi then
         signFiberRepresentation F chi u v ⟨i, h⟩ else 0) =
       signScalar (Multiplicative.ofAdd (F.affineTranslation u.1 i)) *
@@ -207,7 +207,7 @@ theorem signFiberExtension_equivariant
           rw [hpre]
           exact MulAction.mem_stabilizer_iff.mp u.2
     have hpre' : coordinateSign F ((Equiv.symm (F.top u.1)) i) ≠ chi := by
-      simpa only [Equiv.Perm.inv_def] using hpre
+      simpa only [Equiv.Perm.inv_def] using! hpre
     simp [signFiberExtension, hi, hpre',
       ternarySignedRepresentation_apply]
 
@@ -254,7 +254,7 @@ theorem coordinateSign_pretransitive
   refine ⟨u, ?_⟩
   rw [smul_coordinateSign]
   apply congrArg (coordinateSign F)
-  simpa using ht
+  simpa using! ht
 
 /-- If every literal sign-fibre stabilizer module has cyclic invariant
 submodules, then so does the complete signed coordinate module. -/
@@ -322,7 +322,7 @@ theorem ternarySignedRepresentation_uniformSubrepresentationGeneratorBound_one
         apply hi
         apply (coordinateSignTopPerm F u).injective
         simpa only [coordinateSignTopPerm_apply,
-          coordinateSignTopMap_apply_coordinate] using heq.trans hu.symm
+          coordinateSignTopMap_apply_coordinate] using! heq.trans hu.symm
       change (ternarySignedRepresentation F u⁻¹
         (coordinateSignProjection F psi x.1)) i = 0
       rw [ternarySignedRepresentation_apply]

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGUpperUnitriangular
-import Mathlib.Data.Matrix.Basis
-import Mathlib.Algebra.Group.Subgroup.Pointwise
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUpperUnitriangular
+public import Mathlib.Data.Matrix.Basis
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+
+@[expose] public section
 
 /-! The standard complete flag is recovered intrinsically from the actual
 upper-unitriangular action. Consequently every normalizer preserves the flag
 and is upper triangular. This argument is valid over every field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.CFSGUpperUnitriangular
@@ -93,7 +98,7 @@ theorem normalizer_preserves_prefixFlag (A : SL F n)
     have hact : flagAction A (flagAction (A⁻¹ * u * A) v) =
         flagAction u (flagAction A v) := by
       rw [← flagAction_mul, he, flagAction_mul]
-    simpa only [map_sub, hact] using h
+    simpa only [map_sub, hact] using! h
 
 /-- The normalizer of the literal upper-unitriangular subgroup is contained
 in the literal upper-triangular subgroup. No finiteness is required. -/

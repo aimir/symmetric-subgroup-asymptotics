@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualOriginalWordPullback
 quotient source A determines its raw original source by comap, and maps
 back onto A. Thus a fixed-history stage introduces no fresh normal menu. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualMarkedWordPullback

@@ -6,6 +6,7 @@ import Mathlib.Data.Fintype.Card
 with nonzero constant coefficient over a field of order two. The leading
 and constant coefficients are forced, so only the interior bits are stored. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Polynomial
 namespace SymmetricSubgroupAsymptotics.BinaryMonicPolynomialCode
@@ -16,7 +17,7 @@ theorem zero_or_one (hK : Fintype.card K = 2) (x : K) : x = 0 ∨ x = 1 := by
   have he : ({0, 1} : Finset K) = Finset.univ :=
     Finset.eq_of_subset_of_card_le (Finset.subset_univ _) (by simp [hK])
   have hx : x ∈ ({0, 1} : Finset K) := he.symm ▸ Finset.mem_univ x
-  simpa only [Finset.mem_insert, Finset.mem_singleton] using hx
+  simpa only [Finset.mem_insert, Finset.mem_singleton] using! hx
 
 def bits (p : K[X]) : List Bool := by
   classical
@@ -36,7 +37,7 @@ theorem eq_of_bits_eq (hK : Fintype.card K = 2) {p q : K[X]}
   have hf : (fun i : Fin (p.natDegree - 1) => decide (p.coeff (i.val + 1) = 1)) =
       (fun i : Fin (p.natDegree - 1) => decide (q.coeff (i.val + 1) = 1)) := by
     apply List.ofFn_injective
-    simpa [bits, hd] using hbits
+    simpa [bits, hd] using! hbits
   apply Polynomial.ext
   intro j
   by_cases hj0 : j = 0

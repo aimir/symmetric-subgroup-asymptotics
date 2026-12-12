@@ -6,6 +6,7 @@ The only local compatibility input is the displayed scalar conjugation
 identity. Normal-generator bounds descend to the full actual image. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

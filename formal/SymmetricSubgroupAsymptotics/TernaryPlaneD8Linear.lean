@@ -16,6 +16,7 @@ order-eight group isomorphism.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -159,7 +160,7 @@ theorem standardD8LinearRange_le_normalizer :
       standardD8LinearMap d *
         standardD8LinearMap (d8BaseBits v) *
           (standardD8LinearMap d)⁻¹
-    simpa only [map_mul, map_inv] using
+    simpa only [map_mul, map_inv] using!
       congrArg standardD8LinearMap hw.symm
   rintro _ ⟨d, rfl⟩
   apply Subgroup.mem_normalizer_iff.mpr
@@ -170,7 +171,7 @@ theorem standardD8LinearRange_le_normalizer :
     have hback := hforward d⁻¹
       (standardD8LinearMap d * x * (standardD8LinearMap d)⁻¹) hx
     simpa only [map_inv, inv_inv, mul_assoc, inv_mul_cancel_left,
-      mul_inv_cancel_right, inv_mul_cancel, mul_one] using hback
+      mul_inv_cancel_right, inv_mul_cancel, mul_one] using! hback
 
 end DegreeSixS3Wreath
 end SymmetricSubgroupAsymptotics

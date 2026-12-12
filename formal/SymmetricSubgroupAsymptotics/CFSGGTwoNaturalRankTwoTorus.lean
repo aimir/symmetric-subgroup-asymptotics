@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoLongTorusAction
-import Mathlib.Tactic.FieldSimp
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoLongTorusAction
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-! The two actual rank-one torus words in the faithful native G2 group.
 Their diagonal actions and the injectivity of their product hold over
 every field, without a simplicity assumption on an ordinary G2 model. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -86,15 +91,15 @@ theorem torusPair_injective : Function.Injective (torusPair K) := by
     (((g.val : Mat K) *ᵥ Pi.single i 1) i)) he
   have h0 : (t.1 : K) = (u.1 : K) := by
     have hh := h (pos 0)
-    dsimp only at hh
+    dsimp -failIfUnchanged only at hh
     rw [torusPair_apply, torusPair_apply] at hh
-    simpa [pairAction, pos] using hh
+    simpa [pairAction, pos] using! hh
   have ht : t.1 = u.1 := Units.ext h0
   have h1 : ((t.1⁻¹ : Kˣ) : K)*(t.2 : K) = ((u.1⁻¹ : Kˣ) : K)*(u.2 : K) := by
     have hh := h (pos 1)
-    dsimp only at hh
+    dsimp -failIfUnchanged only at hh
     rw [torusPair_apply, torusPair_apply] at hh
-    simpa [pairAction, pos] using hh
+    simpa [pairAction, pos] using! hh
   rw [ht] at h1
   have hu : (t.2 : K) = (u.2 : K) := mul_left_cancel₀ (Units.ne_zero _) h1
   exact Prod.ext ht (Units.ext hu)

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.FiniteGroupCertificates
+module
+
+public import SymmetricSubgroupAsymptotics.FiniteGroupCertificates
+
+@[expose] public section
 
 /-!
 # Reflected Cayley certificates with parent witnesses

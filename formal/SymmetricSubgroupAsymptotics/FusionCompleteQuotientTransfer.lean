@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.FusionFiniteMenu
-import SymmetricSubgroupAsymptotics.GrowingQuotientTransferNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.FusionFiniteMenu
+public import SymmetricSubgroupAsymptotics.GrowingQuotientTransferNumerics
+
+@[expose] public section
 
 /-!
 # Whole-axis physical transfer through a complete quotient comparator
@@ -11,6 +15,7 @@ the unchanged source, and retains the original physical normalizer divisor.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -68,8 +73,15 @@ theorem fusionPhysical_completeQuotient_bound
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   push_cast
   rw [Finset.sum_comm]
-  simpa only [fusionCompleteSourceSum, subgroupCount,
-    Nat.card_eq_fintype_card] using hlocal
+  have hf : Fintype.ofFinite (Subgroup (Equiv.Perm (Fin b))) =
+      (inferInstance : Fintype (Subgroup (Equiv.Perm (Fin b)))) := Subsingleton.elim _ _
+  rw [hf]
+  have hfU : Fintype.ofFinite (Subgroup U) =
+      (inferInstance : Fintype (Subgroup U)) := Subsingleton.elim _ _
+  rw [hfU]
+  simp only [fusionCompleteSourceSum, subgroupCount,
+    Nat.card_eq_fintype_card] at hlocal ⊢
+  exact hlocal
 
 /-- Benchmark-normalized form of the whole-axis transfer. -/
 theorem fusionPhysical_completeQuotient_normalized_bound

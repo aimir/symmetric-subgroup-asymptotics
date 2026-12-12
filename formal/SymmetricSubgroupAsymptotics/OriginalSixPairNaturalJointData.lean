@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.FiniteNormalRegistrySocleOfQuotientBounds
 /-! Assemble original joint data from an actual physical six-pair frame,
 a checked reference-point word cover, and the original natural bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalSixPairNaturalJointData
 open Non2UnipotentPrefixFiniteMenu

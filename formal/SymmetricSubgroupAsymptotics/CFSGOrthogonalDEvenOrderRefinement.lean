@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticEvenOrderRefinement
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDModelEvenOrder
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticEvenOrderRefinement
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDModelEvenOrder
+
+@[expose] public section
 
 /-! The complete original type-D branch is removed from the exact
 remaining even-order obligations, in all characteristics. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction
@@ -36,7 +41,7 @@ theorem odd_order_solvable_of_cfsg_and_remaining_models_after_orthogonalD
     (remaining : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
       ¬ IsMulCommutative i.Model → RemainingEvenOrderModelAfterOrthogonalD i →
         Even (Nat.card i.Model))
-    (G : Type) [Group G] [Finite G] (hG : Odd (Nat.card G)) : IsSolvable G := by
+    (G : Type) [Group G] [Finite G] (hG : Odd (Nat.card G)) : Group.IsSolvable G := by
   apply odd_order_solvable_of_cfsg_even_models hCFSG ?_ G hG
   intro i _ _ hn
   rcases evenOrder_model_or_remaining_after_orthogonalD i hn with h | h

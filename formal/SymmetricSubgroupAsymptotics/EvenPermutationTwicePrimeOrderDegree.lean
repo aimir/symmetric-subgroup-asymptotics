@@ -6,6 +6,7 @@ factors2,p occupies at least p+4points. Even cycles occur in pairs. If the
 prime-bearing cycle is odd there are two further even cycles; if it is
 even there is one further even cycle. No action catalogue is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.EvenPermutationTwicePrimeOrderDegree
 open EvenCycleMultisetParity PermutationTwicePrimeOrderDegree
@@ -25,14 +26,14 @@ theorem prime_add_four_le_card_of_twice_prime_dvd_orderOf {X : Type*} [Fintype X
     (show p ∣ 2*p from ⟨2,Nat.mul_comm 2 p⟩).trans hdiv
   have h2order : 2 ∣ orderOf sigma := (show 2 ∣ 2*p from ⟨p,rfl⟩).trans hdiv
   obtain ⟨a,ha,hpa⟩ := exists_mem_of_prime_dvd_lcm p hp sigma.cycleType
-    (by simpa only [Equiv.Perm.lcm_cycleType] using hporder)
+    (by simpa only [Equiv.Perm.lcm_cycleType] using! hporder)
   have ha2 : 2 ≤ a := Equiv.Perm.two_le_of_mem_cycleType ha
   have hple : p ≤ a := Nat.le_of_dvd (by omega) hpa
   obtain ⟨s,hs⟩ := Multiset.exists_cons_of_mem ha
   have hsum : a+s.sum ≤ Fintype.card X := by
-    simpa only [hs,Multiset.sum_cons] using sigma.sum_cycleType_le
+    simpa only [hs,Multiset.sum_cons] using! sigma.sum_cycleType_le
   have hfull : Even ((a ::ₘ s).sum+(a ::ₘ s).card) := by
-    simpa only [hs] using cycleType_exponent_even sigma hsign
+    simpa only [hs] using! cycleType_exponent_even sigma hsign
   by_cases haeven : Even a
   · obtain ⟨b,hb,_⟩ := exists_even_tail_of_even_head a s haeven hfull
     have hbfull : b ∈ sigma.cycleType := by
@@ -54,7 +55,7 @@ theorem prime_add_four_le_card_of_twice_prime_dvd_orderOf {X : Type*} [Fintype X
     have h2a : ¬2 ∣ a := fun h => haeven (even_iff_two_dvd.mpr h)
     have h2 : 2 ∣ Nat.lcm a s.lcm := by
       simpa only [←Equiv.Perm.lcm_cycleType,hs,Multiset.lcm_cons,lcm_eq_nat_lcm]
-        using h2order
+        using! h2order
     have h2s : 2 ∣ s.lcm := (Nat.prime_two.dvd_lcm.mp h2).resolve_left h2a
     obtain ⟨b,hb,hbdiv⟩ := exists_mem_of_prime_dvd_lcm 2 Nat.prime_two s h2s
     have hbfull : b ∈ sigma.cycleType := by
@@ -64,7 +65,7 @@ theorem prime_add_four_le_card_of_twice_prime_dvd_orderOf {X : Type*} [Fintype X
     have hbeven : Even b := even_iff_two_dvd.mpr hbdiv
     obtain ⟨u,hu⟩ := Multiset.exists_cons_of_mem hb
     have hbtail : Even ((b ::ₘ u).sum+(b ::ₘ u).card) := by
-      simpa only [hu] using htail
+      simpa only [hu] using! htail
     obtain ⟨c,hc,_⟩ := exists_even_tail_of_even_head b u hbeven hbtail
     have hcfull : c ∈ sigma.cycleType := by
       rw [hs,hu]
@@ -72,7 +73,7 @@ theorem prime_add_four_le_card_of_twice_prime_dvd_orderOf {X : Type*} [Fintype X
     have hc2 : 2 ≤ c := Equiv.Perm.two_le_of_mem_cycleType hcfull
     have hcsum := le_sum_of_mem u c hc
     have hsum' : a+(b+u.sum) ≤ Fintype.card X := by
-      simpa only [hu,Multiset.sum_cons] using hsum
+      simpa only [hu,Multiset.sum_cons] using! hsum
     omega
 
 theorem eleven_le_card_of_fourteen_dvd_orderOf {X : Type*} [Fintype X] [DecidableEq X]

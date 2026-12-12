@@ -1,9 +1,14 @@
-import Mathlib.Algebra.Group.Subgroup.Map
-import Mathlib.GroupTheory.GroupAction.ConjAct
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Map
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+
+@[expose] public section
 
 /-! Transport an intrinsic subgroup-family permutation through an
 actual opposition automorphism. Its square need not be the identity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGOpposedFamilyPermutation
 variable {G I : Type*} [Group G]

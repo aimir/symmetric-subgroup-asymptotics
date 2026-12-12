@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexMaximalSpaceOrbit
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootComponents
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIsometryIndexMaximalSpaceOrbit
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexRootComponents
+
+@[expose] public section
 
 /-! The actual elementary group normalizes the positive-space image of
 an actual EVEN-component matrix back to the positive space. The crossed
 alternative is excluded by its proved distance one; determinant is not
 used to define the component, including in characteristic two. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

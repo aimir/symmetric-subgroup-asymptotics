@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckHeightSupport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckHeightSupport
+
+@[expose] public section
 
 /-! Homogeneous support for ANY actual integer linear functional on the
 root lattice. This extends the height support computation to the exact

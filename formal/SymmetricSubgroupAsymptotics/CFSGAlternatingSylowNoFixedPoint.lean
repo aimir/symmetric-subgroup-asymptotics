@@ -6,6 +6,9 @@ import Mathlib.GroupTheory.GroupAction.Quotient
 cannot fix a point. This uses the actual point-stabilizer index and Sylow
 index coprimality, with no catalogue or classification input. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 

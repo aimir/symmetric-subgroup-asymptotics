@@ -1,11 +1,12 @@
 import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoLayerOrbitCardinality
 import SymmetricSubgroupAsymptotics.CentralExtensionRankTwoIndexNumerics
-import Mathlib.Data.Finite.Card
+import Mathlib.SetTheory.Cardinal.NatCard
 
 /-! Correlated index alternatives for the actual rank-two unitary
 Heisenberg radical and actual quadratic-field torus. The central and
 vector images are arbitrary subgroups, not full-field subspaces. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -27,7 +28,7 @@ theorem rankTwo_central_card_mul_prime_le (q : CFSG.PrimePower)
     have hk0 : k = 0 := by omega
     apply hC
     apply Subgroup.index_eq_one.mp
-    simpa only [hk0, pow_zero] using hk
+    simpa only [hk0, pow_zero] using! hk
   have hp : q.prime ≤ C.index := by
     rw [hk]
     exact Nat.le_self_pow (Nat.ne_of_gt hkpos) q.prime
@@ -58,7 +59,7 @@ theorem rankTwo_quotient_image_card_le (q : CFSG.PrimePower)
     exact congrArg (fun a : radicalVectorImage q 0 J => a.val 0) he
   calc
     _ ≤ Nat.card (radicalVectorImage q 0 J) := Nat.card_le_card_of_injective f hf
-    _ ≤ q.order := by simpa only [zero_add, pow_one] using radicalVectorImage_card_le q 0 J hJ
+    _ ≤ q.order := by simpa only [zero_add, pow_one] using! radicalVectorImage_card_le q 0 J hJ
 
 theorem rankTwo_semidirect_index_trichotomy (q : CFSG.PrimePower)
     (M : Subgroup (fixedRadical q 0 ⋊[rankTwoRadicalTorusAutHom q] (q.Extension 2)ˣ))
@@ -91,7 +92,7 @@ theorem rankTwo_semidirect_index_trichotomy (q : CFSG.PrimePower)
       (rankTwoQuotientTorus_intertwine q) M v.val v.property hv0
     have hr := rankTwoFirstWeight_range_lower q
     rw [← rankTwoQuotientTorus_orbit_card q v.val hv0] at hr
-    exact hr.trans (by simpa only [mul_assoc] using
+    exact hr.trans (by simpa only [mul_assoc] using!
       Nat.mul_le_mul_left ((q.order + 1).gcd 3) ho)
   have hcentre : 1 < Nat.card C → q.order - 1 ≤ (Nat.card C - 1) * L.index := by
     intro hCgt

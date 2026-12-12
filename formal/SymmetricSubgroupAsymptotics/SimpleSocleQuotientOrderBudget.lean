@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveRelativeHeadOrderBudgets
 socle quotient order. For the bounded head consumer only its ternary
 valuation is needed, rather than the stronger half-degree order estimate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure
@@ -22,7 +23,7 @@ theorem NonaffineData.oneFactor_quotient_log_bound
     (fun h => D.noncommutative (isMulCommutative_iff.mpr h)) hell.1
   obtain ⟨horder,houter⟩ := hindex D.Simple D.noncommutative ell hell
   have hdegree := primitiveSocle_power_le_degree hf horder (D.degreeForm hell)
-  have he : ell≤Nat.card X := by simpa only [hk,pow_one] using hdegree
+  have he : ell≤Nat.card X := by simpa only [hk,pow_one] using! hdegree
   have hw : Nat.card (Wreath (Outer D.Simple) D.factorCount)=Nat.card (Outer D.Simple) := by
     rw [hk]
     exact wreath_one_card (Outer D.Simple)

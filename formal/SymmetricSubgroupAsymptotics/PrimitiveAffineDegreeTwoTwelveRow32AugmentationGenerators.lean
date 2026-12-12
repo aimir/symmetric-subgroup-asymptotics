@@ -186,7 +186,7 @@ theorem augmentation_hom_finrank_le_two_mul
     augmentation.toRepresentation sigma).finrank_eq]
   have h := moduleHom_finrank_le_generators (k := ZMod 2) (R := (ZMod 2)[Top])
     (M := augmentation.toRepresentation.asModule) (A := sigma.asModule) v hv
-  simpa only [Fintype.card_fin, sigma.asModuleEquiv.finrank_eq] using h
+  simpa only [Fintype.card_fin, sigma.asModuleEquiv.finrank_eq] using! h
 
 end PrimitiveAffineDegreeTwoTwelveRow32AugmentationGenerators
 end SymmetricSubgroupAsymptotics

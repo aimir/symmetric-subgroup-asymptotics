@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.GTwoMiddlePairingClassNumerics
 when its proved proper index is `3*(q²-1)`. It supplies no group or orbit
 statement and does not cover the field of order three. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 
 namespace SymmetricSubgroupAsymptotics.GTwoEndpointOrbitClassNumerics
 

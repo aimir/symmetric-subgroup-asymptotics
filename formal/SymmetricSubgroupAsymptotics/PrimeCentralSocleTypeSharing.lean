@@ -13,6 +13,7 @@ non-`p` socle type.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 open scoped commutatorElement
@@ -61,7 +62,7 @@ theorem centralPrimeSoclePart_sup_noncentralPrimeSoclePart :
       minimalNormalSoclePart G (fun M ↦ IsPGroup p M) := by
   have h := selectedSocleParts_sup_compl
     (G := G) (fun M ↦ IsPGroup p M) (fun M ↦ M ≤ Subgroup.center G)
-  simpa only [centralPrimeSoclePart, noncentralPrimeSoclePart, and_comm] using h
+  simpa only [centralPrimeSoclePart, noncentralPrimeSoclePart, and_comm] using! h
 
 omit [Fact p.Prime] in
 /-- Every noncentral selected minimal-normal factor has full commutator
@@ -87,7 +88,7 @@ theorem commutator_top_noncentralPrimeSoclePart :
         have hcentral : M ≤ Subgroup.centralizer
             ((⊤ : Subgroup G) : Set G) := by
           rw [← Subgroup.commutator_eq_bot_iff_le_centralizer]
-          simpa only [Subgroup.commutator_comm] using h
+          simpa only [Subgroup.commutator_comm] using! h
         exact Subgroup.mem_centralizer_iff.mp (hcentral hm) g
           (show g ∈ (⊤ : Subgroup G) from trivial)
     rw [← hfull]
@@ -120,7 +121,7 @@ theorem normalGen_primePrimarySoclePart_le_max_central_noncentral :
   have h := normalGen_sup_le_max_of_noCommonNormalQuotient
     (noncentralPrimeSoclePart p G) (centralPrimeSoclePart p G)
     (noCommonNormalQuotient_central_noncentralPrimeSocleParts p (G := G))
-  simpa only [sup_comm, max_comm] using h
+  simpa only [sup_comm, max_comm] using! h
 
 /-- Three-way fixed-frame endpoint: central `p`, noncentral `p`, and all
 non-`p` socle types share one tuple of the largest of their costs. -/

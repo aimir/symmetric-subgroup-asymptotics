@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.BinaryCarrierParameterProfiles
-import SymmetricSubgroupAsymptotics.BinaryMixtureHallDecay
-import SymmetricSubgroupAsymptotics.GaussianUniformLower
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCarrierParameterProfiles
+public import SymmetricSubgroupAsymptotics.BinaryMixtureHallDecay
+public import SymmetricSubgroupAsymptotics.GaussianUniformLower
+
+@[expose] public section
 
 /-! The actual original thirteen-color Hall branch at fixed parameters.
 Complete original normalizer/factorial weights and the entire support
 shift 2a+4T are retained. Source order is bounded by the proved 7T cap;
 no original subgroup count, rank bound or finite profile list is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

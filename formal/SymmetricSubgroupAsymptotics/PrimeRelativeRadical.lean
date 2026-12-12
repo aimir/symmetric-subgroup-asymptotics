@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PrimeCharacterSubgroupCapacity
-import SymmetricSubgroupAsymptotics.PrimeRelativeCharacters
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeCharacterSubgroupCapacity
+public import SymmetricSubgroupAsymptotics.PrimeRelativeCharacters
+
+@[expose] public section
 
 /-! The relative-character radical is an actual subgroup of the original
 normal subgroup, embedded in the original ambient group. Evaluation is onto
@@ -15,8 +19,19 @@ variable (p : ℕ) [Fact p.Prime]
 
 /-- Evaluation of elements of the original N on all G-invariant characters. -/
 def primeRelativeEvaluation : N →*
-    Multiplicative (Module.Dual (ZMod p) (primeRelativeCharacters p N)) :=
-  retainedCharacterEvaluation p (primeRelativeCharacters p N).subtype
+    Multiplicative (Module.Dual (ZMod p) (primeRelativeCharacters p N)) where
+  toFun n := Multiplicative.ofAdd {
+    toFun := fun χ => χ.val (Additive.ofMul n)
+    map_add' := fun _ _ => rfl
+    map_smul' := fun _ _ => rfl }
+  map_one' := by
+    apply Multiplicative.toAdd.injective
+    ext χ
+    exact χ.val.map_zero
+  map_mul' n m := by
+    apply Multiplicative.toAdd.injective
+    ext χ
+    exact χ.val.map_add (Additive.ofMul n) (Additive.ofMul m)
 
 @[simp] theorem primeRelativeEvaluation_apply
     (n : N) (χ : primeRelativeCharacters p N) :
@@ -26,6 +41,8 @@ theorem primeRelativeEvaluation_surjective [Finite G] :
     Function.Surjective (primeRelativeEvaluation p N) := by
   intro x
   obtain ⟨y,hy⟩ := LinearMap.dualMap_surjective_of_injective
+    (K := ZMod p) (V₁ := primeRelativeCharacters p N) (V₂ := PrimeCharacters p N)
+    (f := (primeRelativeCharacters p N).subtype)
     (show Function.Injective (primeRelativeCharacters p N).subtype from
       Subtype.val_injective) x.toAdd
   obtain ⟨n,hn⟩ := primeAbelianizationMap_surjective p N y
@@ -139,7 +156,16 @@ theorem primeRelativeRadical_quotient_card [Finite G] :
   rw [Nat.card_congr (QuotientGroup.quotientKerEquivOfSurjective
     (primeRelativeEvaluation p N) (primeRelativeEvaluation_surjective p N)).toEquiv]
   change Nat.card (Module.Dual (ZMod p) (primeRelativeCharacters p N)) = _
-  rw [Module.natCard_eq_pow_finrank (K := ZMod p),Subspace.dual_finrank_eq,Nat.card_zmod]
+  letI : Finite (Module.Dual (ZMod p) (primeRelativeCharacters p N)) :=
+    Finite.of_injective
+      (fun f : Module.Dual (ZMod p) (primeRelativeCharacters p N) =>
+        (f : primeRelativeCharacters p N → ZMod p)) DFunLike.coe_injective
+  letI : Module.Finite (ZMod p) (Module.Dual (ZMod p) (primeRelativeCharacters p N)) :=
+    Module.Finite.of_finite
+  rw [Module.natCard_eq_pow_finrank (K := ZMod p)
+    (V := Module.Dual (ZMod p) (primeRelativeCharacters p N)),
+    Subspace.dual_finrank_eq (K := ZMod p) (V := primeRelativeCharacters p N),
+    Nat.card_zmod]
 
 /-- Exact order factorization uses R as an actual subgroup of the original G. -/
 theorem primeRelativeRadical_card_factorization [Finite G] :

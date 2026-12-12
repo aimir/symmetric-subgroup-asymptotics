@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourImageWeylWitness
-import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourImageWeylWitness
+public import SymmetricSubgroupAsymptotics.CFSGSimpleProjectiveDescent
+
+@[expose] public section
 
 /-! Even order of the ORIGINAL simple pinned F4 projective model.
 Only its actual original-source action range is used for descent. -/

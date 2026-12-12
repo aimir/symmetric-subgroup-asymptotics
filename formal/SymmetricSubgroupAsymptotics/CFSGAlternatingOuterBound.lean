@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGAlternatingConjugacyStabilizer
-import SymmetricSubgroupAsymptotics.CFSGAlternatingSixConjugacyOrbit
-import SymmetricSubgroupAsymptotics.CFSGAlternatingMinimumIndex
-import Mathlib.Tactic.Linarith
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingConjugacyStabilizer
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingSixConjugacyOrbit
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingMinimumIndex
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! The uniform alternating-family outer bound, retaining the genuine
 exceptional degree-six factor. No additional classification premise is
 used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

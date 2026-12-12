@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.C3PhysicalOwnerFiniteContinuation
-import SymmetricSubgroupAsymptotics.C3ResidualForwardEstimate
+module
+
+public import SymmetricSubgroupAsymptotics.C3PhysicalOwnerFiniteContinuation
+public import SymmetricSubgroupAsymptotics.C3ResidualForwardEstimate
+
+@[expose] public section
 
 /-!
 # Complete continuation for the regular-C3 audit
@@ -16,6 +20,7 @@ original action weight or changing the literal complement degree.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical

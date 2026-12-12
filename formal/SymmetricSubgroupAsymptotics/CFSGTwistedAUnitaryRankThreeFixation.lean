@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianRankTwoEvenFixation
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedLocalFields
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHalfDecomposition
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianRankTwoEvenFixation
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedLocalFields
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHalfDecomposition
+
+@[expose] public section
 
 /-! The literal rank-three unitary point action is determined after
 fixing its opposed coordinate planes and orthogonal mixed rays. This is
 the four-dimensional gluing determination step, not an Out count. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

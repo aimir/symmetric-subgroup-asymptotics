@@ -6,6 +6,7 @@ dihedral tops containing its exact constant translation and signed
 rotation. The rotation is the displayed product of two reflections. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

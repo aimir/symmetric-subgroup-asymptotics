@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDSingularPairOrbit
-import SymmetricSubgroupAsymptotics.CFSGTwistedDHighestPairOperator
-import SymmetricSubgroupAsymptotics.CFSGTwoDimensionalLinearBasis
-import SymmetricSubgroupAsymptotics.CFSGSingularPairSpan
-import Mathlib.LinearAlgebra.Span.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDSingularPairOrbit
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDHighestPairOperator
+public import SymmetricSubgroupAsymptotics.CFSGTwoDimensionalLinearBasis
+public import SymmetricSubgroupAsymptotics.CFSGSingularPairSpan
+public import Mathlib.LinearAlgebra.Span.Basic
+
+@[expose] public section
 
 /-! Every Q-singular two-plane in the actual fixed-field space is an
 actual relative highest-root plane. This retains Q in characteristic
 two and uses literal relative words for both basis vectors. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDSingularPlaneOrbit
@@ -86,8 +91,8 @@ theorem exists_conjugateRootPlane_of_singular (s : ℕ) (q : CFSG.PrimePower)
   have rawQ (x : fixedSpace (s + 2) q) (hx : x ∈ P) :
       splitQ (q.Extension 2) x.val = 0 := by
     have he := congrArg (fun a : fixedField q => (a : q.Extension 2)) (hs x hx)
-    dsimp only at he
-    simpa only [fixedQuadraticForm_apply, splitQuadraticForm_apply] using he
+    dsimp -failIfUnchanged only at he
+    simpa only [fixedQuadraticForm_apply, splitQuadraticForm_apply] using! he
   have hp : CFSGOrthogonalDIndexPolarForm.polar (q.Extension 2) v.val w.val = 0 := by
     have he := rawQ (v + w) (P.add_mem hv hw)
     change splitQ (q.Extension 2) (v.val + w.val) = 0 at he

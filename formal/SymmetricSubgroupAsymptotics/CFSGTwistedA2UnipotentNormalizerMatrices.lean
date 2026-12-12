@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentActionTransport
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2OriginalUnipotent
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2TriangularSimilitude
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentActionTransport
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2OriginalUnipotent
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2TriangularSimilitude
+
+@[expose] public section
 
 /-! A lift of an ORIGINAL source normalizer is upper triangular.
 The pullback is the actual action pullback; no full unitary realization

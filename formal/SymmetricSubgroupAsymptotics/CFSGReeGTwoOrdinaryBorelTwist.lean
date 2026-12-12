@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalBorel
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoSixWordTwist
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalBorel
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoSixWordTwist
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoOriginalTorus
+
+@[expose] public section
 
 /-! Stability of the actual ordinary B6 under the SAME original Ree
 involution, and its precise action on the two simple Weyl words.
 This is ordinary-cell covariance; fixed-cell factor descent is separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoOrdinaryBorelTwist

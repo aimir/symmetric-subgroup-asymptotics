@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7TwoFourDiagonalMenu
-import SymmetricSubgroupAsymptotics.Non2PreE7DerivedHeadBounds
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7TwoFourDiagonalMenu
+public import SymmetricSubgroupAsymptotics.Non2PreE7DerivedHeadBounds
+
+@[expose] public section
 
 /-!
 # Common derived sources and normal menus of the TF classes
@@ -14,6 +18,7 @@ binary cyclic-dual target, and `|Epi(J, X)| ≤ |Aut X| · 2^(b/2)`.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 
@@ -163,7 +168,7 @@ theorem gA_free (X : Subgroup W4) (hA : gA ∈ X) (v : X) (hv : v ∈ VX X)
   obtain ⟨hvr, hv1, hv2⟩ := hv
   have h : gA * (v : W4) * gA⁻¹ = v := by
     have := congrArg Subtype.val hfix
-    simpa using this
+    simpa using! this
   rw [eq_inl_of_right (v : W4) hvr, gA, conj_inl] at h
   have h' := inl_injective h
   have e1 := congrArg Prod.fst h'
@@ -269,7 +274,7 @@ theorem chiX_separating (X : Subgroup W4) (hA : gA ∈ X) (σ : W4) (hσ : σ �
     have := hval ⟨gA ^ (k : ℕ), X.pow_mem hA _⟩
     simp only at this
     rw [hvW, hrot] at this
-    simpa [left_inl] using this
+    simpa [left_inl] using! this
   have e2 : ((v : X) : W4).left.2 = 1 := by
     apply hf1 _ hv2
     apply offFirst_rotations _ (hf _ hv2)
@@ -280,7 +285,7 @@ theorem chiX_separating (X : Subgroup W4) (hA : gA ∈ X) (σ : W4) (hσ : σ �
         (σ⁻¹ * (gA ^ (k : ℕ))⁻¹) =
         gA ^ (k : ℕ) * (σ * inl ((v : X) : W4).left * σ⁻¹) * (gA ^ (k : ℕ))⁻¹ by group,
       hconj, hrot] at this
-    simpa [left_inl] using this
+    simpa [left_inl] using! this
   apply Subtype.ext
   apply Subtype.ext
   rw [hvW]

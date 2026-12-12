@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeATransvectionGeometry
-import Mathlib.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeATransvectionGeometry
+public import Mathlib.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup
+
+@[expose] public section
 
 /-! Actual point-root groups in the original SL/PSL central quotient.
 The parameters are all original linear forms annihilating a fixed vector,
 not abstract root-group labels. Their projective map is injective because
 a central transvection fixing a nonzero vector must be the identity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTypeAProjectivePointRoots
@@ -101,7 +106,7 @@ theorem pointRootSL_eq_one_of_mem_center {v : n→F} (hv : v≠0)
     simp only [Matrix.mulVec_diagonal,Pi.smul_apply,smul_eq_mul]
   have hr : r=1 := smul_left_injective F hv (by
     simpa only [pointRootSLHom_apply,pointForms_apply_eq_zero,zero_smul,add_zero,one_smul]
-      using hscalar.symm)
+      using! hscalar.symm)
   apply Subtype.ext
   rw [←he,hr]
   exact map_one (Matrix.scalar n)
@@ -119,7 +124,7 @@ theorem pointRootHom_injective {v : n→F} (hv : v≠0) :
     apply LinearMap.ext
     intro x
     have hx := congrArg (fun a : SL (F:=F) (n:=n) => a.toLin' x) he
-    dsimp only at hx
+    dsimp -failIfUnchanged only at hx
     rw [map_one,pointRootSLHom_apply] at hx
     change x+f.toAdd.val x • v=x at hx
     have hh : f.toAdd.val x • v=0 := add_left_cancel (hx.trans (add_zero x).symm)

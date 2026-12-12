@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CyclicImageNormalAxisGenerators
-import SymmetricSubgroupAsymptotics.CyclicSocleQuotientTools
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoCentralProductModels
+module
+
+public import SymmetricSubgroupAsymptotics.CyclicImageNormalAxisGenerators
+public import SymmetricSubgroupAsymptotics.CyclicSocleQuotientTools
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoCentralProductModels
+
+@[expose] public section
 
 /-! Every original quotient of literal A4 × C2 has a normally cyclic
 socle. The existing normal-axis theorem is used with its actual Klein
@@ -8,6 +12,7 @@ kernel and its actual cyclic-six quotient map. The product's normal
 subgroups are not asserted to form a chain. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.AlternatingFourCentralTwoSocles

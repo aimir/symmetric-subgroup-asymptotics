@@ -1,6 +1,10 @@
-import Mathlib.Algebra.BigOperators.Group.List.Basic
-import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.Logic.Function.Basic
+module
+
+public import Mathlib.Algebra.BigOperators.Group.List.Basic
+public import Mathlib.Algebra.Group.Subgroup.Basic
+public import Mathlib.Logic.Function.Basic
+
+@[expose] public section
 
 /-! Finite collection by successive actual subgroup remainders. This
 elementary induction does not require the layers or factors to commute. -/

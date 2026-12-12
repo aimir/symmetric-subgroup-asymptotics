@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationLongElements
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationLongElements
+
+@[expose] public section
 
 /-! Full original B simple-root coverage from the proved signed short
 root lines in odd characteristic. Each chain root is an actual short-root
 commutator; terminal negative parameters retain their required minus sign. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBGenerationRootCoverage

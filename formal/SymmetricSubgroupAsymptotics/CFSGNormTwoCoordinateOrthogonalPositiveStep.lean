@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOrthogonalDescent
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylLatticeLinear
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateReflectionSigns
-import SymmetricSubgroupAsymptotics.CFSGIntegerPairingReflectionDescent
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOrthogonalDescent
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylLatticeLinear
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateReflectionSigns
+public import SymmetricSubgroupAsymptotics.CFSGIntegerPairingReflectionDescent
+
+@[expose] public section
 
 /-! Positive-root descent through a commuting pair of actual coordinate
 reflections. Positivity and height loss are proved directly on the

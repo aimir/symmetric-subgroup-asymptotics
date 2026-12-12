@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6GeneratedOriginalProjection
-import SymmetricSubgroupAsymptotics.CFSGE6GeckGeneratedRootIntersection
-import SymmetricSubgroupAsymptotics.CFSGKernelControlledIntersection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6GeneratedOriginalProjection
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckGeneratedRootIntersection
+public import SymmetricSubgroupAsymptotics.CFSGKernelControlledIntersection
+
+@[expose] public section
 
 /-! The literal four positive root charts of ORIGINAL F4 are recovered
 by intersecting its positive Sylow with the four actual opposite
 parabolics. The proved central kernel controls the intersection image;
 neither a lifted automorphism nor global source faithfulness is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -44,7 +49,7 @@ theorem original_positive_inf_oppositeParabolic (K : Type) [Field K] [Finite K]
   have hh := congrArg (fun S : Subgroup (fixedRootGenerated K (RingEquiv.refl K)) =>
     S.map (generatedToOriginal K))
     (rootPart_inf_oppositeParabolicGenerated K (RingEquiv.refl K) (fun _ => rfl) a)
-  dsimp only at hh
+  dsimp -failIfUnchanged only at hh
   rw [map_inf_eq_of_kernel_le_right (generatedToOriginal K) _ _
     (original_kernel_le_oppositeParabolicGenerated K p a),
     rootPart_positive_original_image K p] at hh

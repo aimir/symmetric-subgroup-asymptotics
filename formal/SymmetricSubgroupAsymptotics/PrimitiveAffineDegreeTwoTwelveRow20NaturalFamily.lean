@@ -9,6 +9,7 @@ three explicitly displayed conjugates. Every inclusion is checked on the
 twelve original points and retains the source generator tuple. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

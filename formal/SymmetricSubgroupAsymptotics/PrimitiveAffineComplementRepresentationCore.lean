@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineSolubleDerivedTarget
-import SymmetricSubgroupAsymptotics.ElementaryQuotientRepresentation
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveAffineSolubleDerivedTarget
+public import SymmetricSubgroupAsymptotics.ElementaryQuotientRepresentation
+
+@[expose] public section
 
 /-!
 # The faithful affine-complement representation
@@ -12,6 +16,7 @@ bottom-fibre API when both files are imported downstream.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -58,8 +63,8 @@ theorem complementRepresentationCore_apply
       (P.complementAction x) C.equiv.toMonoidHom C.equiv.surjective
       (P.complementActionCore_preserves_equiv_ker hprimitive C x) h
       (C.equiv.symm (Multiplicative.ofAdd v))
-  convert he using 1
-  · simp
+  simpa only [MulEquiv.coe_toMonoidHom, MulEquiv.apply_symm_apply,
+    toAdd_ofAdd] using! he
 
 theorem complementRepresentationCore_injective
     (hprimitive : MulAction.IsPreprimitive L Omega)
@@ -76,7 +81,7 @@ theorem complementRepresentationCore_injective
   apply Multiplicative.toAdd.injective
   have hz := DFunLike.congr_fun hh (C.equiv v).toAdd
   rw [P.complementRepresentationCore_apply] at hz
-  simpa using hz
+  simpa using! hz
 
 end PrimitiveAffineProfile
 end SymmetricSubgroupAsymptotics

@@ -8,6 +8,7 @@ import Lean.Elab.Tactic.Omega
 complement. Its pointwise isometry fixer acts faithfully on that
 complement, even when the full ambient form is degenerate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -89,7 +90,7 @@ private def inverseFixer (e : Fixer B u w) : Fixer B u w :=
     refine ⟨?_, ?_, ?_⟩
     · intro x y
       have he := e.property.1 (e.val.symm x) (e.val.symm y)
-      simpa only [LinearEquiv.apply_symm_apply] using he.symm
+      simpa only [LinearEquiv.apply_symm_apply] using! he.symm
     · apply e.val.injective
       rw [LinearEquiv.apply_symm_apply, e.property.2.1]
     · apply e.val.injective

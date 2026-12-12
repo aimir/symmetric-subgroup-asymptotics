@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7C3Partition
-import SymmetricSubgroupAsymptotics.Non2PreE7NonPairPhysicalFrontier
-import SymmetricSubgroupAsymptotics.FusionPhysicalFilters
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7C3Partition
+public import SymmetricSubgroupAsymptotics.Non2PreE7NonPairPhysicalFrontier
+public import SymmetricSubgroupAsymptotics.FusionPhysicalFilters
+
+@[expose] public section
 
 /-!
 # The exact no-pair/no-C3 pre-E7 physical frontier
@@ -12,6 +16,7 @@ the paid regular-`C3` sector.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -305,9 +310,7 @@ theorem preE7NoPairNoC3_ownerOrResidual_physical_cover {r : ℕ}
       (ι := fun d => PreE7NonPairFirstOwnerIndex (r + 1) d) 3 n :=
     ⟨⟨w, hmem⟩, (owner, a')⟩
   refine ⟨j, ?_⟩
-  simpa only [j, a', a, preE7NonPairFirstOwnerAction,
-    preE7NonPairAction, preE7Action] using
-    (mem_widthCanonicalFamily_preE7NoPairNoC3FirstOwner
+  exact (mem_widthCanonicalFamily_preE7NoPairNoC3FirstOwner
       (ownerOrResidualEligible Earlier)
       (ownerOrResidualEligible_natural Earlier hEarlier)
       H hH.1.1.1.1 hH.2 owner howner o hw hwn a' eO (by

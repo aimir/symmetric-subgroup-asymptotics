@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.BinaryCoordinateDisplacementCertificate
 may come from any original source; only its literal coordinate space is
 identified. All displayed relations are genuine original8T31 displacements. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1000000
@@ -41,7 +44,7 @@ theorem head_le_one (W : Subrepresentation rho)
     termVector := term
     basis_eq j := by
       apply Subtype.ext
-      simpa only [Submodule.coe_sum] using radical_eq j }
+      simpa only [Submodule.coe_sum] using! radical_eq j }
   apply representationCoinvariants_finrank_le_of_displacementSubspace
     rho generators W D.submodule 1 D.le_generatorDisplacementSpan
   rw [D.finrank,hW,chart29.finrank]

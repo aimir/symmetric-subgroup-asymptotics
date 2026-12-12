@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLatticeDegree
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixDiagonalLie
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckLatticeDegree
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixDiagonalLie
+
+@[expose] public section
 
 /-! The original rational Geck Cartan operator acts on every literal
 lattice-degree matrix by its actual integer pairing. In particular this

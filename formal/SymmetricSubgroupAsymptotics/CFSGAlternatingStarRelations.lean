@@ -1,7 +1,12 @@
-import SymmetricSubgroupAsymptotics.CFSGAlternatingThreeCycleStars
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGAlternatingThreeCycleStars
+
+@[expose] public section
 
 /-! Actual star relations and point-conjugacy compatibility. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

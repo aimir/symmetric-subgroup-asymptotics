@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootSubgroup
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootElementRange
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSelectedRootAdditive
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootSubgroup
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateRootElementRange
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateSelectedRootAdditive
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckBorelEnvelope
+
+@[expose] public section
 
 /-! The SAME selected root parameters, words and tori as actual elements
 of the literal canonical elementary matrix group. -/

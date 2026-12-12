@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.OriginalFourPointSharedChooseCost
-import SymmetricSubgroupAsymptotics.BinaryAffineSharedSmallComplementInterval
-import SymmetricSubgroupAsymptotics.BinarySmallThreeComplementDegree
-import SymmetricSubgroupAsymptotics.OriginalBinaryAffinePrimeMultiplicitySteps
+module
+
+public import SymmetricSubgroupAsymptotics.OriginalFourPointSharedChooseCost
+public import SymmetricSubgroupAsymptotics.BinaryAffineSharedSmallComplementInterval
+public import SymmetricSubgroupAsymptotics.BinarySmallThreeComplementDegree
+public import SymmetricSubgroupAsymptotics.OriginalBinaryAffinePrimeMultiplicitySteps
+
+@[expose] public section
 
 /-! An original-action shared-head interval. The genuine smaller-top
 coarse ceiling is retained. The literal complement-power guard is reduced
@@ -10,6 +14,7 @@ the critical exponents six and seven are covered as one rational interval.
 No fitted scalar inequality, current-degree Tracey bound, or action census
 is an input. Other binary and small-primary frontiers remain explicit. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalBinaryAffineSharedThreeComplementInterval
 open OriginalAffineBlockCharacteristicHead ActualWreathChooseDivisorCapacity
@@ -67,7 +72,7 @@ theorem genRank_le_ceiling_of_three_mul_binary (hp : P.p = 2)
   have htopR : (MarkedC4.genRank block.Top : ℝ) ≤
       (traceyPermutationGeneratorCeiling t : ℝ) := by
     exact_mod_cast (show MarkedC4.genRank block.Top ≤ traceyPermutationGeneratorCeiling t by
-      simpa only [t,Fintype.card_eq_nat_card] using htop)
+      simpa only [t,Fintype.card_eq_nat_card] using! htop)
   change (MarkedC4.genRank block.Top : ℝ) ≤
     (⌈(t : ℝ) / Real.sqrt (Real.logb 2 (t : ℝ))⌉₊ : ℝ) at htopR
   have hcost : (MarkedC4.genRank J : ℝ) ≤ (53 / 64 : ℝ) * t +
@@ -80,7 +85,7 @@ theorem genRank_le_ceiling_of_three_mul_binary (hp : P.p = 2)
   have hn : n = 4 * t := by
     calc
       n = Nat.card block.Fibre * Nat.card block.Points := by
-        simpa only [Nat.card_fin] using block.degree_product.symm
+        simpa only [Nat.card_fin] using! block.degree_product.symm
       _ = 4 * t := by rw [hfour]; simp only [t,Fintype.card_eq_nat_card]
   have hnR : (n : ℝ) = 4 * (t : ℝ) := by exact_mod_cast hn
   have hlogfour : Real.logb 2 (4 : ℝ) = 2 := by

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryTransitiveActionClasses
-import SymmetricSubgroupAsymptotics.BinaryWideMenuMass
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryTransitiveActionClasses
+public import SymmetricSubgroupAsymptotics.BinaryWideMenuMass
+
+@[expose] public section
 
 /-!
 # The actual complete binary pair-menu index
@@ -12,6 +16,7 @@ menu mass. Subfamilies may discard entries but cannot duplicate them.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

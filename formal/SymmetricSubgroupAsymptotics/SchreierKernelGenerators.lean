@@ -1,11 +1,16 @@
-import Mathlib.GroupTheory.Index
-import Mathlib.Data.ZMod.Basic
+module
+
+public import Mathlib.GroupTheory.Index
+public import Mathlib.Data.ZMod.Basic
+
+@[expose] public section
 
 /-! Schreier generation on the original group. Exact section values and
 original generator images suffice to generate the full literal kernel.
 For index two, the certificate has only two words per source generator;
 no group order or complete element table is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 variable {G Q ι : Type*} [Group G] [Group Q]

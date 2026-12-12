@@ -1,11 +1,16 @@
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Algebra.Order.Ring.Nat
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Algebra.Order.Ring.Nat
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Telescoping cardinal upper bounds for a finite integer filtration.
 Two finite degree sets account for each layer's exponent. The end bound
 needs no surjectivity or exact fixed-point sequence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.FiniteWeightedTailCardinality
@@ -63,6 +68,6 @@ theorem square_bound_of_degree_steps (X Y:Type*) [Finite X] [Finite Y]
   have hy : Nat.card {y:Y // (1:ℤ)≤e y}=Nat.card Y := Nat.card_congr
     (Equiv.ofBijective (fun y:{y:Y // (1:ℤ)≤e y}=>y.val)
       ⟨Subtype.val_injective,fun y=>⟨⟨y,he y⟩,rfl⟩⟩)
-  simpa only [hx,hy] using H B 1 (by omega) (by omega)
+  simpa only [hx,hy] using! H B 1 (by omega) (by omega)
 
 end SymmetricSubgroupAsymptotics.FiniteWeightedTailCardinality

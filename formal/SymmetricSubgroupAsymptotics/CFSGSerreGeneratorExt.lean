@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRelations
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreGeneratorRelations
+
+@[expose] public section
 
 /-! Lie maps out of the literal rational Serre quotient are determined
 by the actual H/E/F generators. -/

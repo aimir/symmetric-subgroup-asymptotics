@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.TerminalGaussian
+module
+
+public import SymmetricSubgroupAsymptotics.TerminalGaussian
+
+@[expose] public section
 
 /-!
 # Upper comparisons for the literal terminal Gaussian weight
@@ -9,6 +13,7 @@ with the summation length and both Euler factors still explicit.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 
@@ -25,7 +30,7 @@ theorem binaryGaussianCoefficient_mul_pow_le_shift (r d j : ℕ) (hj : j ≤ r) 
         (((2 : ℚ)^r-2^i)/(2^j-2^i)) * 2^d := by
       rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_range, ← pow_mul]
     _ ≤ _ := by
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro i hi
         have hij : i < j := Finset.mem_range.mp hi
         exact mul_nonneg (div_nonneg

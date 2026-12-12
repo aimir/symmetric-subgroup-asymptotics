@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticBorelCenterSubgroups
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticBorelCenterSubgroups
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-! Over a characteristic-two field with more than two elements,
 every actual B-normalized subgroup contained in the actual unipotent
 centre is zero, one of its two coordinate root groups, or the full
 centre. No witness unit remains in this concrete statement. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSymplecticUnipotent
 open CFSGSymplecticSerreMatrices CFSGTwoWeightAdditiveSubgroups
@@ -56,12 +61,12 @@ theorem normalized_center_subgroup_four_cases (r : ℕ) (hr : 0 < r)
       (fun P : AddSubgroup (K × K) => P.toSubgroup.map (centerToElementary r hr)) ha
     have hp : (centerCoordinatePreimage r hr H).toSubgroup = H.comap (centerToElementary r hr) :=
       AddSubgroup.toSubgroup.apply_symm_apply _
-    dsimp only at he
+    dsimp -failIfUnchanged only at he
     rw [hp, Subgroup.map_comap_eq_self hZ] at he
     exact he
   rcases hcases with h | h | h | h
   · left
-    simpa only [map_bot, Subgroup.map_bot] using hmap ⊥ h
+    simpa only [map_bot, Subgroup.map_bot] using! hmap ⊥ h
   · right; left
     exact hmap _ h
   · right; right; left

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.FusionWidthUniformNormalization
-import SymmetricSubgroupAsymptotics.FusionCompleteQuotientTransfer
-import SymmetricSubgroupAsymptotics.GrowingQuotientTransferNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.FusionWidthUniformNormalization
+public import SymmetricSubgroupAsymptotics.FusionCompleteQuotientTransfer
+public import SymmetricSubgroupAsymptotics.GrowingQuotientTransferNumerics
+
+@[expose] public section
 
 /-!
 # Uniform hot kernel for a growing complete comparator
@@ -13,6 +17,7 @@ growing menu without first freezing any of those parameters.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 

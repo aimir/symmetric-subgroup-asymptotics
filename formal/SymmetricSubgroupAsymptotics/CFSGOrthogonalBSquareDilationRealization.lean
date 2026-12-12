@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGeneralLinearForm
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBNegativeDilation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGeneralLinearForm
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBNegativeDilation
+
+@[expose] public section
 
 /-! An actual square ratio on the original zero-middle points is
 realized by a literal determinant-one paired GL scalar lift. The ratio
 is on the NEGATIVE projection: [x+y] ↦ [x+t y]. No claim that t is square
 is made here; that genuine geometric obligation remains separate. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

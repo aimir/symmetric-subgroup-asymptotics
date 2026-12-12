@@ -8,6 +8,7 @@ The new raw factor is excluded by its actual degree>=27; all returned model
 witnesses belong to the historical non-M branch. No new small-action census,
 ordinary-rank input, numerical callback or old classification is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ExtendedCatalogueSmallDegreeModels
 open PrimitiveSocleRawStructure CFSGReduction

@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddlePositiveSubgroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddlePositiveSubgroup
+
+@[expose] public section
 
 /-! Each of the four literal middle factor families belongs to the
 ordinary middle positive subgroup, with the other coordinates zero. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -51,13 +56,13 @@ private theorem four_factors_mem {G T : Type*} [Group G] [Zero T] (S : Subgroup 
     (∀ r,a r∈S) ∧ (∀ s,b s∈S) ∧ (∀ t,c t∈S) ∧ (∀ u,d u∈S) := by
   refine ⟨?_,?_,?_,?_⟩
   · intro r
-    simpa only [hzb,hzc,hzd,mul_one] using hw r 0 0 0
+    simpa only [hzb,hzc,hzd,mul_one] using! hw r 0 0 0
   · intro s
-    simpa only [hza,hzc,hzd,one_mul,mul_one] using hw 0 s 0 0
+    simpa only [hza,hzc,hzd,one_mul,mul_one] using! hw 0 s 0 0
   · intro t
-    simpa only [hza,hzb,hzd,one_mul,mul_one] using hw 0 0 t 0
+    simpa only [hza,hzb,hzd,one_mul,mul_one] using! hw 0 0 t 0
   · intro u
-    simpa only [hza,hzb,hzc,one_mul] using hw 0 0 0 u
+    simpa only [hza,hzb,hzc,one_mul] using! hw 0 0 0 u
 
 private def firstFactor (m : ℕ) (a : Field m) : Positive (Field m) :=
   pairedPositive (Field m) (RingEquiv.refl (Field m)) a

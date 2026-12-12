@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.MatrixModelSelectedPointPeriodTwo
+module
+
+public import SymmetricSubgroupAsymptotics.MatrixModelSelectedPointPeriodTwo
+
+@[expose] public section
 
 /-! Row periods in the SAME literal matrix model. The contragredient
 action on functions sends g•f to (w ↦ f(g⁻¹•w)). Thus g⁻¹ acts on the
@@ -6,6 +10,7 @@ functional r⬝w by the POSITIVE first matrix rᵥ*A. No inverse-coordinate
 certificate, primality, full operator identity, finiteness or simplicity
 premise is needed. Noncommutativity supplies the genuine generator. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -33,7 +38,7 @@ theorem rowFunctional_injective (p n : ℕ) : Function.Injective (rowFunctional 
   intro r s h
   funext i
   have hi := congrFun h (Pi.single i 1)
-  simpa only [rowFunctional,dotProduct_single_one] using hi
+  simpa only [rowFunctional,dotProduct_single_one] using! hi
 
 theorem exists_two_dvd_orderOf (p n : ℕ) (a b : Array String) (v : Vector p n)
     (hreturn : (v ᵥ* CFSG.Models.MatrixData.matrix p n a) ᵥ*
@@ -78,7 +83,7 @@ theorem exists_two_dvd_orderOf (p n : ℕ) (a b : Array String) (v : Vector p n)
     exact hne (MulAction.period_eq_one_iff.mp h)
   have he : MulAction.period (g⁻¹) (rowFunctional p n v) = 2 :=
     (Nat.dvd_prime Nat.prime_two).mp hd |>.resolve_left hperiod
-  exact ⟨g⁻¹,by simpa only [he] using
+  exact ⟨g⁻¹,by simpa only [he] using!
     MulAction.period_dvd_orderOf (g⁻¹) (rowFunctional p n v)⟩
 
 theorem even_card_of_row_period_two (p n : ℕ) (a b : Array String) (v : Vector p n)

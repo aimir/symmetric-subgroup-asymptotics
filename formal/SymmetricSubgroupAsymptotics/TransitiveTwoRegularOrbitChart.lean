@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryPairParityAction
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairParityAction
+
+@[expose] public section
 
 /-! A point chart for an original action with two regular normal orbits.
 
@@ -8,6 +12,7 @@ square is retained in the resulting point-action formula, so this does
 not assume an involutory complement or a split top group.
 -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical Pointwise
 

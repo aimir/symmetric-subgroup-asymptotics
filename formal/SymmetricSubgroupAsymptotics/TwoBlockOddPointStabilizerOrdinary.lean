@@ -6,6 +6,7 @@ injective local coordinate whenever its actual primitive component has
 even degree. The coordinate kernel is embedded in an original physical
 point stabilizer using the supplied literal equivariant block chart. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.TwoBlockOddPointStabilizerOrdinary

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BinaryQuadraticField
-import SymmetricSubgroupAsymptotics.RepresentationDualSubquotientGenerators
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryQuadraticField
+public import SymmetricSubgroupAsymptotics.RepresentationDualSubquotientGenerators
+
+@[expose] public section
 
 /-! Actual scalar coefficients cost no extra binary generators when
 omega is itself an actual acting element. This is the restriction-of-
 scalars bridge for the literal polynomial/PID witness route. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped MonoidAlgebra
 namespace SymmetricSubgroupAsymptotics.BinaryCubicScalarGeneratorTransfer

@@ -6,6 +6,9 @@ order greater than32 without an eight-cycle to the three literal actions
 29/30/31. The exclusions use original generator count and actual cyclic
 point orbits, retaining the actual point conjugator in the conclusion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical Pointwise
 namespace SymmetricSubgroupAsymptotics.BinaryEightHighTopReduction
@@ -206,7 +209,7 @@ theorem no_top_singlePowerOrbit_of_rank_five (hU : IsPGroup 2 U)
   rintro ⟨b,hb⟩
   obtain ⟨g,hg⟩ := F.top.rangeRestrict_surjective b
   have hpower : BinaryEightHighTopReduction.SinglePowerOrbit (F.top g) := by
-    simpa only [←hg] using hb
+    simpa only [←hg] using! hb
   exact F.no_single_cyclic_orbit_of_rank_five hact hU hrank htop
     ⟨g,F.cyclicOrbit_card_one_of_top_singlePowerOrbit hact g hpower⟩
 

@@ -7,6 +7,7 @@ actual six-point subgroup doubly transitive. Only the five-cycle orbit
 identity is finite; no generated-group or subgroup enumeration occurs. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -26,7 +27,7 @@ theorem cofinite_orbit (i j : Fin 6) (hi : i ≠ 5) (hj : j ≠ 5) :
 theorem fixed_pow (n : ℕ) : (cycle ^ n) 5 = 5 := by
   induction n with
   | zero => rfl
-  | succ n hn => simpa only [pow_succ',Equiv.Perm.mul_apply,hn] using (show cycle 5 = 5 from rfl)
+  | succ n hn => simpa only [pow_succ',Equiv.Perm.mul_apply,hn] using! (show cycle 5 = 5 from rfl)
 
 variable (P : Subgroup (Equiv.Perm (Fin 6))) (a b : P)
   (ha : (a : Equiv.Perm (Fin 6)) = cycle)

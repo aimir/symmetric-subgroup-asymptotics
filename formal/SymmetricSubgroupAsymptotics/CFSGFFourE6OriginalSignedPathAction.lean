@@ -1,10 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalPathAction
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalNegativeRootAction
-import SymmetricSubgroupAsymptotics.CFSGFFourE6SimpleGeneratedParameters
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalPairAlignment
-import SymmetricSubgroupAsymptotics.CFSGE6GeckOppositeOrbitCommutation
-import SymmetricSubgroupAsymptotics.CFSGSignedSubgroupPermutationAgreement
-import SymmetricSubgroupAsymptotics.CFSGRankOneNoncommutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalPathAction
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalNegativeRootAction
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6SimpleGeneratedParameters
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalPairAlignment
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckOppositeOrbitCommutation
+public import SymmetricSubgroupAsymptotics.CFSGSignedSubgroupPermutationAgreement
+public import SymmetricSubgroupAsymptotics.CFSGRankOneNoncommutation
+
+@[expose] public section
 
 /-! The positive and negative native F4 charts have the SAME path
 permutation. Distinct opposite labels commute by actual E6 words;
@@ -12,6 +16,7 @@ matching labels have an original rank-one noncommutation witness.
 The unoriented path and its possible reversal are retained in every
 characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -40,7 +45,7 @@ theorem original_distinct_opposite_commute (K : Type) [Field K] [Finite K]
     (foldedFixedHom K false i a).val hx (foldedFixedHom K true j b).val hy
   have hJ : Commute (simpleInGenerated K false i a) (simpleInGenerated K true j b) :=
     Subtype.ext hc.eq
-  simpa only [simpleInGenerated_original] using hJ.map (generatedToOriginal K)
+  simpa only [simpleInGenerated_original] using! hJ.map (generatedToOriginal K)
 
 private theorem generated_simple_reflection (K : Type) [Field K] (i : Fin 4) :
     (simpleInGenerated K false i (Multiplicative.ofAdd 1)*
@@ -63,7 +68,7 @@ private theorem mapped_rank_one_not_commute {A B : Type*} [Group A] [Group B]
     (f : A→*B) (u v : A) (hsep : f u≠(f v)⁻¹)
     (href : (u*v⁻¹*u)*u*(u*v⁻¹*u)⁻¹=v⁻¹) : ¬Commute (f u) (f v) := by
   apply CFSGRankOneNoncommutation.not_commute _ _ hsep
-  simpa only [map_mul,map_inv] using congrArg f href
+  simpa only [map_mul,map_inv] using! congrArg f href
 
 theorem original_same_axis_not_commute (K : Type) [Field K] [Finite K]
     (p : ℕ) [Fact p.Prime] [CharP K p] [IsSimpleGroup (Projective CartanMatrix.F₄ K)]
@@ -97,11 +102,11 @@ theorem original_same_axis_not_commute (K : Type) [Field K] [Finite K]
     exact hnonzero hm
   have hsep' : generatedToOriginal K (simpleInGenerated K false i (Multiplicative.ofAdd 1))≠
       (generatedToOriginal K (simpleInGenerated K true i (Multiplicative.ofAdd 1)))⁻¹ := by
-    simpa only [simpleInGenerated_original] using hsep
+    simpa only [simpleInGenerated_original] using! hsep
   have hc := mapped_rank_one_not_commute (generatedToOriginal K)
     (simpleInGenerated K false i (Multiplicative.ofAdd 1))
     (simpleInGenerated K true i (Multiplicative.ofAdd 1)) hsep' (generated_simple_reflection K i)
-  simpa only [simpleInGenerated_original] using hc
+  simpa only [simpleInGenerated_original] using! hc
 
 theorem exists_original_signed_path_permutation (K : Type) [Field K] [Finite K]
     (p : ℕ) [Fact p.Prime] [CharP K p] [IsSimpleGroup (Projective CartanMatrix.F₄ K)]
@@ -116,7 +121,7 @@ theorem exists_original_signed_path_permutation (K : Type) [Field K] [Finite K]
   obtain ⟨tau,hneg⟩ := exists_original_negative_root_permutation K p f hU hV
   have hpos' (i : Fin 4) : (originalSimpleHom K false i).range.map f.toMonoidHom=
       (originalSimpleHom K false (sigma.val i)).range := by
-    simpa only [originalOrbitRoot_eq_simple_range] using hpos i
+    simpa only [originalOrbitRoot_eq_simple_range] using! hpos i
   have he : sigma.val=tau := permutations_agree
     (fun i=>(originalSimpleHom K false i).range) (fun i=>(originalSimpleHom K true i).range)
     (by

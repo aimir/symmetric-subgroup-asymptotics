@@ -6,6 +6,7 @@ ordinary small-fibre recurrence. Order360, classes<=7 andOut<=4 were
 proved on the literal model. Faithful simple cosets give index>=6;
 index7 is excluded by actual order divisibility, whileindex6 is retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGPSLTwoNineOrdinaryPacket

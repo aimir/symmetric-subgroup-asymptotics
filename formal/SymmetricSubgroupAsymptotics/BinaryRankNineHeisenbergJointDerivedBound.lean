@@ -8,6 +8,8 @@ import SymmetricSubgroupAsymptotics.BinaryPairLiteralTopModel
 inner top has derived order at most1024. No source splitting is assumed. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 variable {X : Type} [Finite X] {U : Subgroup (Equiv.Perm X)}

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.BurnsideTwoPrimeSolvability
-import Mathlib.GroupTheory.Solvable
+module
+
+public import SymmetricSubgroupAsymptotics.BurnsideTwoPrimeSolvability
+public import Mathlib.GroupTheory.Solvable
+
+@[expose] public section
 
 /-! A small arithmetic menu, not a group catalogue. Every positive integer
 below thirty has at most two prime factors, counted without multiplicity.
 Burnside therefore excludes all such orders for nonabelian simple groups. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.FiniteGroupOrderBelowThirtySolvable
 
 private def primeOne : Fin 30 → ℕ :=
@@ -22,7 +27,7 @@ private theorem specification : ∀ i : Fin 30, 0 < i.val →
   decide +kernel
 
 theorem isSolvable_of_card_lt_thirty (G : Type) [Group G] [Finite G]
-    (hcard : Nat.card G<30) : IsSolvable G := by
+    (hcard : Nat.card G<30) : Group.IsSolvable G := by
   let i : Fin 30 := ⟨Nat.card G,hcard⟩
   have hs := specification i (show 0 < Nat.card G from Nat.card_pos)
   exact burnsideTwoPrimeSolvability.solvable G (primeOne i) (primeTwo i)
@@ -31,7 +36,7 @@ theorem isSolvable_of_card_lt_thirty (G : Type) [Group G] [Finite G]
 theorem thirty_le_card_of_nonabelian_simple (G : Type) [Group G] [Finite G]
     [IsSimpleGroup G] (hn : ¬IsMulCommutative G) : 30≤Nat.card G := by
   by_contra hh
-  letI : IsSolvable G := isSolvable_of_card_lt_thirty G (by omega)
+  letI : Group.IsSolvable G := isSolvable_of_card_lt_thirty G (by omega)
   exact hn (isMulCommutative_iff.mpr (IsSimpleGroup.comm_iff_isSolvable.mpr inferInstance))
 
 end SymmetricSubgroupAsymptotics.FiniteGroupOrderBelowThirtySolvable

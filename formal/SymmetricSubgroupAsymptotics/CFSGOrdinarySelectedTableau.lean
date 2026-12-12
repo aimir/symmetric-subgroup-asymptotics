@@ -6,6 +6,8 @@ physical order constructed from one ACTUAL nilpotent subdirect source.
 No selected density, independent model source, or count estimate is a premise. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -32,7 +34,7 @@ theorem selectedDensity_le (C : ℝ) (hw : ∀ i,0 < weight i)
     exact_mod_cast Nat.card_le_card_of_injective U.subtype Subtype.val_injective
   unfold selectedDensity ActualLogPeelingAndSelfCost.density
   apply (div_le_iff₀ (show (0 : ℝ) < weight (reverseOrder h j) by exact_mod_cast hw _)).mpr
-  simpa only [mul_comm] using hu
+  simpa only [mul_comm] using! hu
 
 /-- A true actual selected-tableau count from order and uniform normal
 rank bounds on the original factors. It applies in particular to the

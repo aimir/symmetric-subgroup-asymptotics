@@ -1,9 +1,14 @@
-import Mathlib.GroupTheory.GroupAction.ConjAct
-import Mathlib.Algebra.Group.Subgroup.Map
+module
+
+public import Mathlib.GroupTheory.GroupAction.ConjAct
+public import Mathlib.Algebra.Group.Subgroup.Map
+
+@[expose] public section
 
 /-! The literal subgroup of automorphisms fixing every member of a
 displayed subgroup family. No permutation or linearity is built in. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGSubgroupFamilyStabilizer
 variable {G J : Type*} [Group G]

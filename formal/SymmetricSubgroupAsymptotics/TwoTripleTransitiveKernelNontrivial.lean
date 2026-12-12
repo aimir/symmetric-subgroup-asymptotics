@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveSixFinalPublishedNormalGenerators
 two-triple group. Consequently the original ternary upper kernel has a
 nonidentity element. No Cauchy search or group enumeration is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TwoTripleFullUpperForcesFullWreath
 

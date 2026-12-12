@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.SemisimpleNormalChart
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Base
+module
+
+public import SymmetricSubgroupAsymptotics.SemisimpleNormalChart
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+
+@[expose] public section
 
 /-! Literal inner/outer automorphism groups and the two ordinary simple
 index inequalities of Ballester-Bolinches--Esteban-Romero--Jimenez-Seral,

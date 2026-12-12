@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRankOneGeneration
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedField
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryRankOneGeneration
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2FixedField
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-! Actual upper-subgroup cardinalities in the two Gaussian base ranks.
 Rank one is parametrized by the literal Frobenius-fixed subfield. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootBasisAction
-import SymmetricSubgroupAsymptotics.CFSGMatrixCyclicCentralizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBRootBasisAction
+public import SymmetricSubgroupAsymptotics.CFSGMatrixCyclicCentralizer
+
+@[expose] public section
 
 /-! The actual natural type-B root commutant is scalar away from
 characteristic two. Short-root coefficients are cancelled explicitly. -/

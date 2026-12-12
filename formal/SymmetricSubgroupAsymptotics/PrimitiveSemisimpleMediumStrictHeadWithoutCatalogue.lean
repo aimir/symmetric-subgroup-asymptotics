@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.OriginalNormalChiefHead
 semisimple quotient and the original simple-index logarithm. This leaves
 only genuinely small actions to the separate strict-head frontier. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical IsMulCommutative
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure
@@ -45,7 +46,7 @@ theorem NonaffineData.ternaryHead_strict_fourteenToThirtyThree
   · obtain ⟨ell',_,hf',he',hlog⟩ := D.oneFactor_quotient_log_bound hk hindex
     have hpow : 2^Nat.card (G⧸finiteGroupSocle G)≤35937 :=
       (quotientOrder_twoPow_le_cube_of_log (by omega) hlog).trans
-        (by simpa using Nat.pow_le_pow_left (by omega : ell'≤33) 3)
+        (by simpa using! Nat.pow_le_pow_left (by omega : ell'≤33) 3)
     have hq : Nat.card (G⧸finiteGroupSocle G)<16 := by
       by_contra h
       have hb : 65536≤35937 := calc
@@ -66,9 +67,9 @@ theorem NonaffineData.ternaryHead_strict_fourteenToThirtyThree
         _ = ell^D.factorCount := by rw [hk]
         _ ≤ Nat.card X := hd
       omega
-    have h25 : 25≤Nat.card X := by simpa only [he5,hk] using hd
+    have h25 : 25≤Nat.card X := by simpa only [he5,hk] using! hd
     have hpow : 2^Nat.card (Outer D.Simple)≤125 := by
-      simpa only [he5] using quotientOrder_twoPow_le_cube_of_log (by omega) houter
+      simpa only [he5] using! quotientOrder_twoPow_le_cube_of_log (by omega) houter
     have ho : Nat.card (Outer D.Simple)≤6 := by
       by_contra h
       have hb : 128≤125 := calc

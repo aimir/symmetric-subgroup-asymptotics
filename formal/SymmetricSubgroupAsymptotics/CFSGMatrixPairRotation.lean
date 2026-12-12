@@ -1,5 +1,9 @@
-import Mathlib.Data.Matrix.Basis
-import Mathlib.Tactic.Abel
+module
+
+public import Mathlib.Data.Matrix.Basis
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! A quarter-turn on one actual coordinate pair, identity elsewhere.
 The sparse identities are uniform in the index type and coefficient

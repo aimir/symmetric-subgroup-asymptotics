@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialCycleGeneration
-import SymmetricSubgroupAsymptotics.CFSGTypeARootTorus
-import Mathlib.Data.ZMod.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAMonomialCycleGeneration
+public import SymmetricSubgroupAsymptotics.CFSGTypeARootTorus
+public import Mathlib.Data.ZMod.Basic
+
+@[expose] public section
 
 /-! A root element of parameter one and a signed coordinate cycle
 already generate SL over every field whose cardinality equals its
 characteristic. This uniform prime-field branch includes characteristics
 two and three without a torus or a nonvanishing double commutator. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -22,15 +27,15 @@ theorem all_parameters_of_one (p : ℕ) [CharP F p] (hcard : Nat.card F=p)
     intro hp
     have hc := Nat.card_pos (α:=F)
     omega⟩
-  have hc : Fintype.card F=p := by simpa only [Nat.card_eq_fintype_card] using hcard
+  have hc : Fintype.card F=p := by simpa only [Nat.card_eq_fintype_card] using! hcard
   have hs := (ZMod.castHom_bijective F hc).2
   intro a
   obtain ⟨z,hz⟩ := hs a
   obtain ⟨k,rfl⟩ := ZMod.natCast_zmod_surjective z
-  have he : (k : F)=a := by simpa only [map_natCast] using hz
+  have he : (k : F)=a := by simpa only [map_natCast] using! hz
   have hm := (rootAddParameters H hij).nsmul_mem hOne k
   change elementary hij (k • (1 : F))∈H at hm
-  simpa only [nsmul_eq_mul,mul_one,he] using hm
+  simpa only [nsmul_eq_mul,mul_one,he] using! hm
 
 /-- The literal root-one element and monomial cycle are an actual
 uniform generating pair over every prime field, in all dimensions ≥2. -/

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.BinaryCharacterEnvelope
-import SymmetricSubgroupAsymptotics.FusionWidthPhysical
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryCharacterEnvelope
+public import SymmetricSubgroupAsymptotics.FusionWidthPhysical
+
+@[expose] public section
 
 /-! The checked character criterion enters original-weight fusion at
 its actual even physical width. Arbitrary survival restrictions only

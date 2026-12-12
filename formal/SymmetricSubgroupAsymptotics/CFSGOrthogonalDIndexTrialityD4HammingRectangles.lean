@@ -1,8 +1,13 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingDirection
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingDirection
+
+@[expose] public section
 
 /-! Literal coordinate rectangles make the local direction map of a
 Hamming automorphism constant across each original edge. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4HammingEdges
 variable {I : Type*} [DecidableEq I] {D : I → Type*} [∀ i, Nontrivial (D i)]
@@ -26,7 +31,7 @@ theorem coordinate_rectangle {x y : ∀ i, D i} {i j : I}
   have hz : DirectionEdge i (coordinateStep x j) (rectangleCorner x y j) := by
     constructor
     · change Function.update x j (otherValue x j) i ≠ Function.update y j (otherValue x j) i
-      simpa only [Function.update_of_ne hij] using hxy.1
+      simpa only [Function.update_of_ne hij] using! hxy.1
     · intro k hki
       change Function.update x j (otherValue x j) k = Function.update y j (otherValue x j) k
       by_cases hkj : k = j
@@ -37,7 +42,7 @@ theorem coordinate_rectangle {x y : ∀ i, D i} {i j : I}
   have hnot : ¬ClosedAdjacent y (coordinateStep x j) := by
     intro hc
     have hi : y i ≠ coordinateStep x j i := by
-      simpa only [coordinateStep, Function.update_of_ne hij] using Ne.symm hxy.1
+      simpa only [coordinateStep, Function.update_of_ne hij] using! Ne.symm hxy.1
     have hj : y j ≠ coordinateStep x j j := by
       change y j ≠ Function.update x j (otherValue x j) j
       rw [Function.update_self, ← hxy.2 j hji]

@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDStarVectorBridge
-import SymmetricSubgroupAsymptotics.CFSGTwistedDR11Recognition
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticStarPairs
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDStarVectorBridge
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDR11Recognition
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexQuadraticStarPairs
+
+@[expose] public section
 
 /-! The actual local star bridge for fixed-field singular two-planes.
 Its precise not-both-R11 premise is retained, so the shell argument is
 valid in characteristic two and in original rank four. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDStarPlaneBridge
@@ -38,7 +43,7 @@ theorem exists_star_bridge (s : ℕ) (q : CFSG.PrimePower)
   have hut : A.polarBilin u t = 0 := polar_zero_of_singular A T.val T.property.2 u t huT ht
   have hvw : A.polarBilin v w ≠ 0 := by
     apply pairing_ne_zero_of_nonsingular_join A u v w hQu hQv hQw huv huw
-    simpa only [hspanP, hspanQ] using hPQ.2
+    simpa only [hspanP, hspanQ] using! hPQ.2
   have hav : A.polarBilin v t = 0 ∨ A.polarBilin w t = 0 := by
     by_cases hvt : A.polarBilin v t = 0
     · exact Or.inl hvt

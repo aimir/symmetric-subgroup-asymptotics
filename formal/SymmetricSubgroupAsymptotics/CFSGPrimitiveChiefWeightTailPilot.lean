@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineLinearOrderDivisor
 /-! A selected full-valuation arithmetic pilot for the actual chief-weight
   tail. Unlike the relative-head pilot, no translation debt is subtracted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 namespace SymmetricSubgroupAsymptotics.CFSGPrimitiveChiefWeightTailPilot
 
 theorem selected_receipt :

@@ -8,6 +8,7 @@ on the ternary constants; row82 reconstructs the global central flip from
 the flips on the two halves. The natural capacities remain exactly one. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairedTernaryFlipWordNaturalFamily

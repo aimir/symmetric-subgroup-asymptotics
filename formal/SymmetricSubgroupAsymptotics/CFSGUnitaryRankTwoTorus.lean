@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoDerivedCover
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2TorusFixed
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoDerivedCover
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2TorusFixed
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
+
+@[expose] public section
 
 /-! The complete quadratic-field unit torus, as a literal homomorphism
 into the same natural fixed matrices and original central quotient. -/

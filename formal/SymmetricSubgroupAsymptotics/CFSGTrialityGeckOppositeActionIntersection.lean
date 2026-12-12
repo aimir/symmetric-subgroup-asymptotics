@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckActionPElementSeparation
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedActionImage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckActionPElementSeparation
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckGeneratedActionImage
+
+@[expose] public section
 
 /-! Actual positive and literal-opposition negative actions have trivial
 intersection. Central-kernel separation of p-elements is used before
 reading the matrix intersection; separate positive injectivity is not
 mistaken for joint injectivity. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -33,9 +38,9 @@ theorem positive_opposite_action_eq_imp_one (u v : Positive K)
     refine ⟨b,?_⟩
     have hbp : vp.val ^ p ^ b = 1 := congrArg (fun z : AmbientPositive K => z.val) hb
     have hh := congrArg (MulAut.conj O) hbp
-    simpa only [map_pow,map_one] using hh
+    simpa only [map_pow,map_one] using! hh
   have hmap : matrixAction K up.val = matrixAction K (O*vp.val*O⁻¹) := by
-    simpa only [map_mul,map_inv] using he
+    simpa only [map_mul,map_inv] using! he
   have hm := matrixAction_eq_of_p_elements K p up.val (O*vp.val*O⁻¹) hx hy hmap
   have hn : (O*vp.val*O⁻¹).val ∈ rootGroup (CartanMatrix.D 4)
       (CartanMatrix.D_transpose 4) D4_positive_definite Base Index K true := by

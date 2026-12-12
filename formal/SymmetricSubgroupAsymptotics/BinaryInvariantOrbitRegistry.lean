@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryInvariantRegistry
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryInvariantRegistry
+
+@[expose] public section
 
 /-!
 # Compressed invariant-submodule registries
@@ -16,6 +20,7 @@ proof remains unchanged.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics
@@ -70,7 +75,7 @@ variable {rho : Representation k G V}
 
 include C
 
-private noncomputable def orbitIndex (v : V) : C.Orbit :=
+noncomputable def orbitIndex (v : V) : C.Orbit :=
   Classical.choose (C.representative_complete v)
 
 private noncomputable def orbitElement (v : V) : G :=

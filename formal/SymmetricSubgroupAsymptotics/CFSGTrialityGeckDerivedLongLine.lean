@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedLongLine
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveImageSylow
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedLongLine
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedPositiveImageSylow
+
+@[expose] public section
 
 /-! The genuine fixed highest-root line embeds into the SAME derived
 image, has q members, and lies in the already proved actual positive Sylow. -/

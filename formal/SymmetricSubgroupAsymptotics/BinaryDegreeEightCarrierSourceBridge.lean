@@ -1,7 +1,11 @@
-import SymmetricSubgroupAsymptotics.BinaryDegreeEightNormalizerSaturatedDirect
-import SymmetricSubgroupAsymptotics.BinaryCarrierActualDecoratedProducer
-import SymmetricSubgroupAsymptotics.BinaryCarrierRoutedWordClosure
-import SymmetricSubgroupAsymptotics.CriticalOrbitCriterion
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryDegreeEightNormalizerSaturatedDirect
+public import SymmetricSubgroupAsymptotics.BinaryCarrierActualDecoratedProducer
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRoutedWordClosure
+public import SymmetricSubgroupAsymptotics.CriticalOrbitCriterion
+
+@[expose] public section
 
 /-!
 # Degree-eight carrier residuals and fixed-cell source codes
@@ -23,6 +27,7 @@ orbit or route witness is added to the counted source.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

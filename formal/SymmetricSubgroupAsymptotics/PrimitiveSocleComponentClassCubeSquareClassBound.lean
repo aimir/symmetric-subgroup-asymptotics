@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.PrimitiveSocleComponentClassCubeClassBound
+module
+
+public import SymmetricSubgroupAsymptotics.PrimitiveSocleComponentClassCubeClassBound
+
+@[expose] public section
 
 /-! A proper-index square budget pays both raw degree forms directly.
 The same component class cube and full factorial are used, without a
 large-socle threshold or an all-subgroup class monotonicity assertion. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure
 variable {G X : Type} [Group G] [Finite G] [Finite X] [MulAction G X]

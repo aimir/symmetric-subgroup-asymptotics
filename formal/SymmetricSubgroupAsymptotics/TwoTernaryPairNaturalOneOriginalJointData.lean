@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveFullKernelCycl
 /-! The already displayed physical frames and reference-point words of rows
 198 and 241 feed the shared all-transitive-six original-action theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TwoTernaryPairNaturalOneOriginalJointData
 open Non2UnipotentPrefixFiniteMenu

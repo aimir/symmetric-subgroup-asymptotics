@@ -7,6 +7,7 @@ the return map on augmentation while retaining the swap on constants.
 This permits a mover with reflection monodromy as well as an involution. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped MonoidAlgebra
 

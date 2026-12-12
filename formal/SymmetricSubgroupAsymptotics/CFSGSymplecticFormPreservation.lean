@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGSymplecticInfinitesimalForm
-import SymmetricSubgroupAsymptotics.CFSGSquareZeroFormPreservation
-import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryGroup
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticInfinitesimalForm
+public import SymmetricSubgroupAsymptotics.CFSGSquareZeroFormPreservation
+public import SymmetricSubgroupAsymptotics.CFSGSymplecticElementaryGroup
+
+@[expose] public section
 
 /-! The same literal elementary root matrices preserve the standard
 alternating form. Their natural action embeds in mathlib's symplectic

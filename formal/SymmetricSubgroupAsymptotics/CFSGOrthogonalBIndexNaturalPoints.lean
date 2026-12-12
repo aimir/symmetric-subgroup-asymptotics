@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexRootSubgroup
-import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearPointAction
-import SymmetricSubgroupAsymptotics.CFSGQuotientActionIndexUpper
-import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexRootSubgroup
+public import SymmetricSubgroupAsymptotics.CFSGProjectiveLinearPointAction
+public import SymmetricSubgroupAsymptotics.CFSGQuotientActionIndexUpper
+public import SymmetricSubgroupAsymptotics.CFSGSimpleIndexTransport
+
+@[expose] public section
 
 /-! One actual moved natural point gives the odd B projective quotient
 a proper subgroup. No transitivity, singular-point formula or full
 orthogonal-group identification is required. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped LinearAlgebra.Projectivization Matrix
@@ -52,7 +57,7 @@ theorem terminal_moves_middle_point (s : ℕ) :
   have he := congrFun ha (pos (s + 3) (lastIndex s))
   simpa [betaElement_val, betaUnit, shortUnit_val, shortArray, shortSecond,
     Matrix.add_mulVec, Matrix.mulVec_single_one, Matrix.col, Matrix.single_apply,
-    Matrix.one_apply, Pi.single_apply, pos, neg, middle, paired] using he
+    Matrix.one_apply, Pi.single_apply, pos, neg, middle, paired] using! he
 
 theorem exists_proper_subgroup_of_natural_point_index [Finite K]
     (h2 : (2 : K) ≠ 0) (s : ℕ) :
@@ -72,7 +77,7 @@ theorem exists_proper_subgroup_of_natural_point_index [Finite K]
 theorem naturalPoints_card_mul_units [Finite K] (r : ℕ) :
     Nat.card (NaturalPoints K r) * (Nat.card K - 1) = Nat.card K ^ (2 * r + 1) - 1 := by
   simpa only [NaturalPoints, Nat.card_fun, Nat.card_sum, Nat.card_fin, Nat.card_unique, two_mul]
-    using (Projectivization.card K (Index r → K)).symm
+    using! (Projectivization.card K (Index r → K)).symm
 
 theorem elementary_leastProperIndex_mul_field_sub_one [Finite K]
     (h2 : (2 : K) ≠ 0) (s ell : ℕ)

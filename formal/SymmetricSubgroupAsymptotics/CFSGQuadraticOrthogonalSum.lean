@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Tactic.NoncommRing
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.Abel
+module
+
+public import Mathlib.Algebra.Algebra.Basic
+public import Mathlib.Tactic.NoncommRing
+public import Mathlib.Tactic.Module
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! Combining two commuting quadratic roots with orthogonal second columns.
 All division is confined to the characteristic-zero rational verification;
@@ -11,8 +15,12 @@ set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGQuadraticOrthogonalSum
 variable {R : Type*} [Ring R] [Algebra ℚ R]
 
-private theorem cancel_two {x : R} (h : (2:ℚ) • x=0) : x=0 :=
-  (smul_eq_zero.mp h).resolve_left (by norm_num)
+private theorem cancel_two {x : R} (h : (2:ℚ) • x=0) : x=0 := by
+  calc
+    x = (1:ℚ) • x := (one_smul ℚ x).symm
+    _ = ((2:ℚ)⁻¹ * 2) • x := by norm_num
+    _ = (2:ℚ)⁻¹ • ((2:ℚ) • x) := mul_smul _ _ _
+    _ = 0 := by rw [h, smul_zero]
 
 theorem second_mul_other (e f d : R) (hc : Commute e f)
     (he : e*e=d+d) (hfd : f*d=0) : d*f=0 := by

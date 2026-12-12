@@ -5,6 +5,7 @@ form cover are nonzero, because their actual conjugates have determinant
 one. Replace those two field branches by units before counting classes.
 No matrix, group, or action census is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -32,7 +33,7 @@ theorem exists_nonzero_key (A : Matrix.SpecialLinearGroup (Fin 3) K) :
   | inl st => exact ⟨Sum.inl st,rfl⟩
   | inr u =>
     have hd : (normalMatrix K (Sum.inr u)).det=1 := by
-      simpa only [he] using selected_key_det K A
+      simpa only [he] using! selected_key_det K A
     cases u with
     | inl a =>
       have ha : a≠0 := by

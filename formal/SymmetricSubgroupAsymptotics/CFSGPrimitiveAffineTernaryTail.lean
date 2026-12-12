@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.CFSGPrimitiveAffineTernaryTailNumerics
 /-! All actual affine relative-three heads in degree≥34 are strictly below
 3/20 of their degree. No ordinary normal-generator inequality is asserted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineProfile
 open CFSGPrimitiveTernaryTailNumerics CFSGPrimitiveAffineTernaryTailNumerics
@@ -18,7 +21,7 @@ theorem relativeThreeHead_strict_tail (P : PrimitiveAffineProfile G X)
   by_cases hs : Nat.card X < 1024
   · obtain ⟨p,d,hp',hd,he,hdiv,hne⟩ := P.exists_prime_dimension_order_divisor hp
     by_cases hd1 : d=1
-    · have hprime : (Nat.card X).Prime := by simpa only [he,hd1,pow_one] using hp'
+    · have hprime : (Nat.card X).Prime := by simpa only [he,hd1,pow_one] using! hp'
       exact P.relativeThreeHead_strict_prime_tail hp hprime hf N
     · have hv := (Nat.factorization_le_iff_dvd Nat.card_pos.ne' hne).2 hdiv 3
       have hh := P.relativeHead_add_degreeFactorization_budget hp 3 (by omega) N

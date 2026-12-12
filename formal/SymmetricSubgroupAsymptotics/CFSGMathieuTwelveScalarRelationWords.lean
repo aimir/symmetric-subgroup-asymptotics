@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.CFSGMathieuTwelvePackedPointMaps
 Only the typed/packed seed bindings are used. This common template has no
 candidate whitelist, numerical capacity, or fixed-prefix hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGMathieuTwelveScalarRelationWords
 open SignedPermutationWordPointEvaluation SignedPermutationWordPointEncoding

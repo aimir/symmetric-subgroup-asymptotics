@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.ProductBlockFrameGenerators
 choosing finite coordinate types. No quotient or component is replaced by an
 unrelated group with the same order. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.OriginalMinimalBlock
 
@@ -37,7 +38,7 @@ def productFrame : ProductBlockFrame P I F where
     apply congrArg (D.topMap p)
     apply eI.injective
     rw [physicalCoordinates_block D eI eF]
-    simpa only [Equiv.apply_symm_apply] using
+    simpa only [Equiv.apply_symm_apply] using!
       congrArg Prod.fst ((physicalCoordinates D eI eF).symm_apply_apply z)
 
 end SymmetricSubgroupAsymptotics.OriginalMinimalBlock

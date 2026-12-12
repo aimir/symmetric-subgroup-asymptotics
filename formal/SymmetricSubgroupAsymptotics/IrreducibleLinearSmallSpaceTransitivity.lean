@@ -8,6 +8,7 @@ more elements than the dimension. Thus a space with at most twice the
 dimension plus two elements has only one nonzero orbit. In particular
 this applies to a binary space of dimension three and cardinal eight. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -33,18 +34,18 @@ theorem exists_map_eq_of_nonzero
       Module.finrank K V < (MulAction.orbit G a).ncard := by
     let s := (MulAction.orbit G a).toFinset
     have hs : s.Nonempty := ⟨a, by
-      simpa only [s, Set.mem_toFinset] using (MulAction.mem_orbit_self (M := G) a)⟩
-    have hz : 0 ∉ s := by simpa only [s, Set.mem_toFinset] using orbit_nonzero a ha
+      simpa only [s, Set.mem_toFinset] using! (MulAction.mem_orbit_self (M := G) a)⟩
+    have hz : 0 ∉ s := by simpa only [s, Set.mem_toFinset] using! orbit_nonzero a ha
     have hstable (g : G) (x : V) : ρ g x ∈ s ↔ x ∈ s := by
       change g • x ∈ (MulAction.orbit G a).toFinset ↔ x ∈ (MulAction.orbit G a).toFinset
       simp only [Set.mem_toFinset]
       constructor
       · intro hx
-        simpa only [inv_smul_smul] using MulAction.mem_orbit_of_mem_orbit g⁻¹ hx
+        simpa only [inv_smul_smul] using! MulAction.mem_orbit_of_mem_orbit g⁻¹ hx
       · exact MulAction.mem_orbit_of_mem_orbit g
     have hb := IrreducibleLinearInvariantSmallSet.finrank_lt_card_of_invariant_nonzero_finset
       ρ hirr hdim s hs hz hstable
-    simpa only [s, ← Set.ncard_eq_toFinset_card'] using hb
+    simpa only [s, ← Set.ncard_eq_toFinset_card'] using! hb
   by_contra hno
   have hwout : w ∉ MulAction.orbit G v := hno
   have hdis : Disjoint (MulAction.orbit G v) (MulAction.orbit G w) := by

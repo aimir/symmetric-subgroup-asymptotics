@@ -5,6 +5,7 @@ large orbits. Both orbit cardinalities and the relative generators below
 refer to the literal projection, rather than an abstract group of the same
 order. No generator estimate or encoding estimate is assumed here. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualLargeOrbitImage
@@ -49,7 +50,7 @@ theorem orbit_lower (x : largePoints G C) :
   exact x.property
 
 theorem degree_le : Nat.card (largePoints G C) ≤ b := by
-  simpa using Nat.card_le_card_of_injective
+  simpa using! Nat.card_le_card_of_injective
     (fun x : largePoints G C => x.val) Subtype.val_injective
 
 end SymmetricSubgroupAsymptotics.MarkedC4.ActualLargeOrbitImage

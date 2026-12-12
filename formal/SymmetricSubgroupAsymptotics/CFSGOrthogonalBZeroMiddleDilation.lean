@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBOpposedCommonRatio
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBNegativeDilation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBOpposedCommonRatio
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBNegativeDilation
+
+@[expose] public section
 
 /-! The actual polar map, once linear on maximal spaces and fixed on
 both opposed coordinate spaces, agrees with ONE negative dilation on
@@ -7,6 +11,7 @@ EVERY zero-middle singular point. Pure points and all mixed supports
 are retained. Square realization and the remaining point kernel are
 separate from this theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBZeroMiddleDilation
 open CFSGOrthogonalBSerreMatrices CFSGOrthogonalBPositiveSubspace
@@ -37,7 +42,7 @@ theorem exists_dilation (h2 : (2 : K)≠0) (s : ℕ)
   have hemap : CFSGOrthogonalBNegativeDilation.map K (s+3) t v=x+t•y := map_decompose K (s+3) t v hm
   let R := ray B v hv0 hv
   by_cases hx0 : x=0
-  · have hvy : v=y := by simpa only [hx0,zero_add] using he
+  · have hvy : v=y := by simpa only [hx0,zero_add] using! he
     have hRy : R.val≤negativeSubspace K (s+3) := by
       apply (Submodule.span_singleton_le_iff_mem _ _).mpr
       rw [hvy]
@@ -47,7 +52,7 @@ theorem exists_dilation (h2 : (2 : K)≠0) (s : ℕ)
     rw [hemap,hx0,zero_add,←hvy]
     exact (Submodule.span_singleton_smul_eq (isUnit_iff_ne_zero.mpr ht) v).symm
   by_cases hy0 : y=0
-  · have hvx : v=x := by simpa only [hy0,add_zero] using he
+  · have hvx : v=x := by simpa only [hy0,add_zero] using! he
     have hRx : R.val≤positiveSubspace K (s+3) :=
       (Submodule.span_singleton_le_iff_mem _ _).mpr (hvx ▸ hx)
     rw [hfixP R hRx]
@@ -60,7 +65,7 @@ theorem exists_dilation (h2 : (2 : K)≠0) (s : ℕ)
     have heB : B (x+y) (x+y)=0 := he ▸ hv
     simp only [map_add,LinearMap.add_apply,hxx,hyy,hsym,
       zero_add,add_zero] at heB
-    have ht2 : (2 : K)*B y x=0 := by simpa only [two_mul] using heB
+    have ht2 : (2 : K)*B y x=0 := by simpa only [two_mul] using! heB
     exact (mul_eq_zero.mp ht2).resolve_left h2
   have hsum0 : x+y≠0 := fun h=>hv0 (he.trans h)
   have hsum : B (x+y) (x+y)=0 := he ▸ hv

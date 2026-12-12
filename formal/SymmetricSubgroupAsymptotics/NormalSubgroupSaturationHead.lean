@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.NormalSubgroupSaturationCommutators
-import SymmetricSubgroupAsymptotics.PrimeNormalHeadOrder
+module
+
+public import SymmetricSubgroupAsymptotics.NormalSubgroupSaturationCommutators
+public import SymmetricSubgroupAsymptotics.PrimeNormalHeadOrder
+
+@[expose] public section
 
 /-! A finite nonempty-commutator saturation certificate gives a head
 bound for every original ambient-normal subgroup inside D. Subgroups
@@ -7,6 +11,7 @@ below R use R's order budget; all others have R inside their actual
 relative radical, so the same cardinal budget cancels a factor |R|.
 No list of normal subgroups or numerical head premise is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped commutatorElement
 

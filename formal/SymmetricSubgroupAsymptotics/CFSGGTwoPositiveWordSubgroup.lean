@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveWordMultiplication
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoPositiveWordMultiplication
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 /-! The six-root word range is an actual subgroup in characteristic three,
 with explicit inverses and exact cardinality. No ambient positive-subgroup
 recognition or exceptional fixed-point theorem is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoPositiveWordSubgroup

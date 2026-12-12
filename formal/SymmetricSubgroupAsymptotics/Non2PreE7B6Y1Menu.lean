@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7Y1RankTailDecay
-import SymmetricSubgroupAsymptotics.GrowingMenuMassCertificate
-import SymmetricSubgroupAsymptotics.GrowingQuotientExceptionalAggregation
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7Y1RankTailDecay
+public import SymmetricSubgroupAsymptotics.GrowingMenuMassCertificate
+public import SymmetricSubgroupAsymptotics.GrowingQuotientExceptionalAggregation
+
+@[expose] public section
 
 /-!
 # Fixed-width B6 and Y1 rank-tail menus
@@ -14,6 +18,7 @@ cold continuation rows.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -93,10 +98,10 @@ def preE7Y1MenuExceptional (lit : PreE7CharacterLiterature) {w : ℕ}
     (i : PreE7Y1MenuIndex w) (b : ℕ) : ℝ :=
   preE7Y1ExceptionalScalar (preE7Y1MenuCertificate lit i) b
 
-private theorem preE7B6Menu_width {w : ℕ} (i : PreE7B6MenuIndex w) :
+theorem preE7B6Menu_width {w : ℕ} (i : PreE7B6MenuIndex w) :
     w = 12 := (preE7B6MenuSource i).width_eq
 
-private theorem preE7Y1Menu_width {w : ℕ} (i : PreE7Y1MenuIndex w) :
+theorem preE7Y1Menu_width {w : ℕ} (i : PreE7Y1MenuIndex w) :
     w = 8 := (preE7Y1MenuSource i).width_eq
 
 /-- The arbitrary retained B6 constants are harmless because their literal

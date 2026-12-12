@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NaturalCliqueAction
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4RootEdgeCliques
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4NaturalCliqueAction
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4RootEdgeCliques
+
+@[expose] public section
 
 /-! Every ORIGINAL adjacent pair lies in a genuine global maximal
 clique of EACH of the three natural types. These are the actual shared
 edge witnesses used in the global-coherence argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace
@@ -29,7 +34,7 @@ theorem every_edge_has_each_global_type (P Q : SingularPlanes K 0)
     refine ⟨neighborAsPlane K N, hN, ?_⟩
     rw [hn]
     change naturalPlaneImage K g (naturalPlaneImage K g⁻¹ Q) = Q
-    simpa only [inv_inv] using naturalPlaneImage_inv_cancel K g⁻¹ Q
+    simpa only [inv_inv] using! naturalPlaneImage_inv_cancel K g⁻¹ Q
   · exact (naturalImage_type_of_root_maximal_clique K g T0 hT0 hr).trans ht
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

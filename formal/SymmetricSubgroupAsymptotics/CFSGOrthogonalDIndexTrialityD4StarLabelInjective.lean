@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4StarPointClasses
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4CliqueSpan
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4StarPointClasses
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4CliqueSpan
+
+@[expose] public section
 
 /-! Original global star-clique sets recover BOTH their point and
 maximal-space labels. Thus the star graph is a genuine graph of sets
 of original planes, not an unproved choice of geometric parameters. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexTrialityD4ResidualSpace

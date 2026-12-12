@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientCoordinateRootActions
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientCoordinateRootActions
+
+@[expose] public section
 
 /-! Selected genuine covariance of the two actual 26-dimensional
 actions: short node 1 maps to long node 2 with squared parameter, and
 long node 2 maps to short node 1 with unchanged parameter. This pilot
 does not assert an exceptional automorphism of the original F4 model. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
@@ -76,7 +81,7 @@ private theorem linear_eq_of_fixedUnits (K:Type) [Field K] [CharP K 2]
   have hx:=LinearMap.congr_fun hcomp (quotientPairCoordinates K x)
   change f ((quotientPairCoordinates K).symm (quotientPairCoordinates K x))=
     g ((quotientPairCoordinates K).symm (quotientPairCoordinates K x)) at hx
-  simpa only [LinearEquiv.symm_apply_apply] using hx
+  simpa only [LinearEquiv.symm_apply_apply] using! hx
 
 theorem selected_short_covariance (K:Type) [Field K] [CharP K 2]
     (t:K) (x:characteristicFixedQuotient K) :

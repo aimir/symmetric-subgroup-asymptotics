@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointCentralKernel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointCentralKernel
+
+@[expose] public section
 
 /-! The primitive highest-root line lies inside the full actual endpoint
 centre, whose order is q^3. The central line remains distinguished rather
 than replacing the entire centre by a scalar field. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleFullCentralLine

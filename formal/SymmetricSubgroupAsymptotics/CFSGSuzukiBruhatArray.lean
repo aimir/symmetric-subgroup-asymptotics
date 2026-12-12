@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGSuzukiNorm
-import SymmetricSubgroupAsymptotics.CFSGSuzukiZeroFirstBruhat
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiNorm
+public import SymmetricSubgroupAsymptotics.CFSGSuzukiZeroFirstBruhat
+
+@[expose] public section
 
 /-! The general Suzuki rank-one Bruhat array identity. Every term is an
 original unipotent array, the explicitly normalized original torus, or
 the original reversing matrix; no BN-pair or group-order premise enters. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical CharTwo
@@ -22,7 +27,7 @@ theorem general_bruhat_array (t : K →+* K) (ht : ∀ x,t (t x)=x^2)
     intro he
     apply hN
     apply t.injective
-    simpa only [map_zero] using he
+    simpa only [map_zero] using! he
   ext i j
   simp only [mul_reversingArray_apply,reversingArray_mul_apply]
   rw [Matrix.mul_apply]

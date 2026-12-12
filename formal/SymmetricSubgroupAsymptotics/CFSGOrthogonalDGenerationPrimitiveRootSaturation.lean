@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldSquareSpan
-import Mathlib.Algebra.Group.Subgroup.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldSquareSpan
+public import Mathlib.Algebra.Group.Subgroup.Basic
+
+@[expose] public section
 
 /-! A single nonzero parameter and a genuine primitive scalar action
 recover a complete additive root line. This generic group lemma will be
@@ -47,7 +51,8 @@ theorem all_parameters_of_primitive_scaling [Finite K]
   have hp : ∀ k : ℕ, m * (g : K) ^ (2 * k) ∈ B := by
     intro k
     induction k with
-    | zero => simpa only [Nat.mul_zero, pow_zero, mul_one] using hM
+    | zero =>
+      simpa only [Nat.mul_zero, pow_zero, mul_one] using (show m ∈ B from hM)
     | succ k ih =>
       have he : m * (g : K) ^ (2 * (k + 1)) = (g : K) ^ 2 * (m * (g : K) ^ (2 * k)) := by
         rw [Nat.mul_add, pow_add]

@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairSharedBinding
 /-! Exact transports of the three joint axis factors through the retained
 top equivalence. The axis is always the literal original normal's axis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
 variable {X H : Type} [Finite X] [Group H] [Finite H] {w : ℕ}
@@ -62,10 +65,10 @@ theorem shared_central_top_axis_card (N : Subgroup U)
     constructor
     · intro h s
       obtain ⟨g, rfl⟩ := e.surjective s
-      simpa only [map_mul] using congrArg e (h g)
+      simpa only [map_mul] using! congrArg e (h g)
     · intro h g
       apply e.injective
-      simpa only [map_mul] using h (e g)
+      simpa only [map_mul] using! h (e g)
   simp only [hK, he, hc]
   rfl
 

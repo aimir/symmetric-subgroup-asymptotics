@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoAxisRigidity
-import SymmetricSubgroupAsymptotics.CFSGQuadraticNormAdditiveRigidity
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianTwoByTwoAxisRigidity
+public import SymmetricSubgroupAsymptotics.CFSGQuadraticNormAdditiveRigidity
+
+@[expose] public section
 
 /-! Normalized all-characteristic Hermitian cone reconstruction. The
 second diagonal-mixing term vanishes by exact axis exchange. The
@@ -7,6 +11,7 @@ remaining additive off-diagonal map is a norm semisimilitude, hence is
 multiplication followed by the actual extension automorphism or its
 composition with the involution. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

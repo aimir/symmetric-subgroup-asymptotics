@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianCrossEmbeddingFieldCoherence
-import Mathlib.LinearAlgebra.Dual.Basis
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianCrossEmbeddingFieldCoherence
+public import Mathlib.LinearAlgebra.Dual.Basis
+
+@[expose] public section
 
 /-! A genuine nondegenerate pairing between two equal-dimensional
 coordinate spaces gives an additive Hermitian cross-duality. Only
 original nondegeneracy is used; finite-field cardinality supplies its
 surjectivity, with no orthogonal-group order or target recognition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -63,6 +68,6 @@ theorem crossDuality_smul [Finite K] (sigma : K ≃+* K) (H : Matrix J J K)
   change hermitianPair sigma H (a (c • v)) (b w) = sigma c * hermitianPair sigma H (a v) (b w)
   rw [map_smul]
   have hh := hermitianPair_smul sigma H c 1 (a v) (b w)
-  simpa only [one_smul, mul_one] using hh
+  simpa only [one_smul, mul_one] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGHermitianCrossDuality

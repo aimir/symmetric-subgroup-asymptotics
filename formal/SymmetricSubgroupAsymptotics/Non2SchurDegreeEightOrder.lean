@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.Non2SchurFaithfulDegree
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+module
+
+public import SymmetricSubgroupAsymptotics.Non2SchurFaithfulDegree
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+
+@[expose] public section
 
 /-!
 # The faithful product-degree-eight order

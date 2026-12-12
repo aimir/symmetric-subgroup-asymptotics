@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4HallSpliceCount
 Its one global Hall polynomial is retained explicitly. This is not the
 original zero-degree moment (which is1); it counts vertical mark subgroups. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.VerticalHallBase

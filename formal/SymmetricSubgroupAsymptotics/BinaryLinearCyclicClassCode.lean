@@ -10,6 +10,7 @@ coefficient-multiset cover. Equal codes construct an intertwining linear
 equivalence through the checked polynomial-module charts; invariance or
 uniqueness of the arbitrarily chosen charts is not assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators
 namespace SymmetricSubgroupAsymptotics.BinaryLinearCyclicClassCode
@@ -88,15 +89,15 @@ theorem class_card_le_codes (hK : Fintype.card K = 2) :
     Nat.card (ConjClasses (LinearMap.GeneralLinearGroup K V)) ≤
       (codes (Module.finrank K V)).card := by
   have hc := Nat.card_le_card_of_injective classCode (classCode_injective (V := V) hK)
-  simpa only [Nat.card_eq_fintype_card, Fintype.card_coe] using hc
+  simpa only [Nat.card_eq_fintype_card, Fintype.card_coe] using! hc
 
 theorem class_card_le_eighteen (hK : Fintype.card K = 2) (hV : Module.finrank K V = 4) :
     Nat.card (ConjClasses (LinearMap.GeneralLinearGroup K V)) ≤ 18 := by
-  simpa only [hV, card_codes_four] using class_card_le_codes (V := V) hK
+  simpa only [hV, card_codes_four] using! class_card_le_codes (V := V) hK
 
 theorem class_card_le_one_hundred_four (hK : Fintype.card K = 2)
     (hV : Module.finrank K V = 6) :
     Nat.card (ConjClasses (LinearMap.GeneralLinearGroup K V)) ≤ 104 := by
-  simpa only [hV, card_codes_six] using class_card_le_codes (V := V) hK
+  simpa only [hV, card_codes_six] using! class_card_le_codes (V := V) hK
 
 end SymmetricSubgroupAsymptotics.BinaryLinearCyclicClassCode

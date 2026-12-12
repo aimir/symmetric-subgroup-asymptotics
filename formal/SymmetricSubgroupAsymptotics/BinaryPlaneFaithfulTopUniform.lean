@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.BinaryUntwistedQuartetNormalizedUniform
 binary translation module. Both the identity and the cubic local twist
 are proved, with no odd kernel available or assumed to cancel the twist. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneFaithfulTopUniform
 open BinaryPlanePermutationAffineEquiv

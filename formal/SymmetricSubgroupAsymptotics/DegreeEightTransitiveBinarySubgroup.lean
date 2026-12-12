@@ -5,6 +5,7 @@ import Mathlib.Tactic.NormNum
 /-! An actual transitive binary subgroup inside every transitive degree-eight
 source. The subgroup inclusion and original-point action are retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 

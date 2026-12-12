@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckNegativeParabolicIntersection
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckSimpleParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckNegativeParabolicIntersection
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckSimpleParameters
+
+@[expose] public section
 
 /-! The actual signed orbit-zero subgroups of J(K,id) are precisely
 the ranges of their literal additive parameter homomorphisms. The
@@ -76,6 +80,6 @@ theorem negative_generated_eq_range (a : Bool) :
         exact ⟨Multiplicative.ofAdd (-t.toAdd), rfl⟩
       exact hh
     refine ⟨(simpleGeneratedHom K false a (Multiplicative.ofAdd (-t.toAdd))).val, hx, ?_⟩
-    simpa only [neg_neg] using simple_word_conjugates K a (-t.toAdd)
+    simpa only [neg_neg] using! simple_word_conjugates K a (-t.toAdd)
 
 end SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckSimpleRootRanges

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixOperators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixOperators
+
+@[expose] public section
 
 /-! A proved rational fourth-coefficient equation descends through the
 actual integral lattice image and tensor base change. This shared lemma

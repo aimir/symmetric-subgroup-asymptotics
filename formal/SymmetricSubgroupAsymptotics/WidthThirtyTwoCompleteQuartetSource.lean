@@ -8,6 +8,9 @@ system on its sixteen-point top. The paired case is retained before using
 the no-pair zero-odd theorem. Every other bound is constructed from the
 same original physical frame. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.WidthThirtyTwoCompleteQuartetSource
 open Non2UnipotentPrefixFiniteMenu

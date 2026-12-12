@@ -7,6 +7,7 @@ import Mathlib.LinearAlgebra.Dual.Lemmas
 number of nonzero-vector orbits. This is Burnside's lemma on the actual
 original group, using equality of fixed-space ranks for each element. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 attribute [local instance] Fintype.ofFinite

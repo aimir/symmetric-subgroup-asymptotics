@@ -1,28 +1,12 @@
-import SymmetricSubgroupAsymptotics.BinaryNormalFTheorem57Proof
-import SymmetricSubgroupAsymptotics.MarkedC4PublishedSevenTargets
-import SymmetricSubgroupAsymptotics.Targets
+import SymmetricSubgroupAsymptotics.Erdos1162AxiomCFSGAlone
 
 /-!
-# Public entry point for symmetric subgroup asymptotics
+# Erdős problem 1162
 
-The final proof facade imports the approved definitions, all required finite
-certificates and structural proofs, and the analytic transfers from T1 to T2
-and T3. Its T1 and AllTargets exports take the explicitly named published
-inputs documented in `formal/README.md`. The shared-threshold reformulations
-from Section 5 of the specification are also exported here.
+`SymmetricSubgroupAsymptotics.AxiomCFSGConditional.erdos_1162_of_cfsg_alone` proves Erdős problem 1162
+from the classification of finite simple groups, stated as `TauCeti.ClassificationStatement`.
 
-Optional regression fixtures and alternative certificates remain available
-through their own module imports.
+The theorem without hypotheses, `SymmetricSubgroupAsymptotics.erdos_1162`, is in
+`SymmetricSubgroupAsymptotics.Erdos1162Unconditional`. It is not imported here, because it imports
+AxiomMath's proof of the classification, `Comparator.Solution`, and with it all of AxiomMath.
 -/
-import SymmetricSubgroupAsymptotics.CFSGJankoTwoDihedralT1Reduction
-import SymmetricSubgroupAsymptotics.TraceyExceptionalMersenneDegreeArithmetic
-import SymmetricSubgroupAsymptotics.CFSGSolubleSylowNormalizerT1Reduction
-import SymmetricSubgroupAsymptotics.CFSGSymplecticOriginalProjectiveEquivalence
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBOriginalProjectiveRecognition
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDOriginalProjectiveEquivalence
-import SymmetricSubgroupAsymptotics.CFSGSerreRootLieHom
-import SymmetricSubgroupAsymptotics.CFSGSerreBaseChangePerfect
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDOriginalProjectiveEquivalenceAllFields
-import SymmetricSubgroupAsymptotics.CFSGNormTwoNativePositiveSourceStability
-import SymmetricSubgroupAsymptotics.CFSGNormTwoSignedSourceSpan
-import SymmetricSubgroupAsymptotics.CFSGNormTwoSignedRootIndexCover

@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.FourPointBlockMultipleKernelOrdinaryInductio
 SAME correlated translation representation, hence one ambient translation
 seed in the original source. No full product or independent fibres occur. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 attribute [local instance] Fintype.ofFinite

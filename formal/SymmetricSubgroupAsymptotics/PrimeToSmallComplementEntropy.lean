@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.TraceyElementarySharperLogBudget
+module
+
+public import SymmetricSubgroupAsymptotics.TraceyElementarySharperLogBudget
+
+@[expose] public section
 
 /-! Literal complementary-divisor control. Removing the primary prime
 from the actual lcm preserves divisibility, and complementary powers
 below sixteen give one uniform entropy constant. The finite reduction is
 only the integer lcm(1,...,15), never a group or action catalogue. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimeToSmallComplementEntropy
 

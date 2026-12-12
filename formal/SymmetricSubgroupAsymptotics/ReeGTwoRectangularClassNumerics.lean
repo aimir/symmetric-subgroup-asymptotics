@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.RankOneSharpOrderCubeNumerics
 The group-theoretic index is not a premise of any numerical lemma here;
 its actual original-model proof is supplied separately. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.ReeGTwoRectangularClassNumerics
 
 def orderBound (q : ℕ) : ℕ := q^3*(q-1)*(q^3+1)
@@ -35,7 +36,7 @@ theorem field_power_cube_le (q : ℕ) (hq : 27 ≤ q) : q^24 ≤ 5^(3*q-1) := by
   have ht := RankOneSharpOrderCubeNumerics.polynomial_tail 1 24 125 27
     (by decide) (by decide +kernel) (by decide +kernel) q hq
   calc
-    q^24 ≤ 125^(q-1) := by simpa only [one_mul] using ht
+    q^24 ≤ 125^(q-1) := by simpa only [one_mul] using! ht
     _ = (5^3)^(q-1) := rfl
     _ = 5^(3*(q-1)) := (pow_mul _ _ _).symm
     _ ≤ 5^(3*q-1) := Nat.pow_le_pow_right (by decide) (by omega)

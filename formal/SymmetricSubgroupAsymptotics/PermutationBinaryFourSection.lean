@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.BinaryDisplacementSectionBounds
-import Mathlib.LinearAlgebra.Pi
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryDisplacementSectionBounds
+public import Mathlib.LinearAlgebra.Pi
+
+@[expose] public section
 
 /-! The four-point calculation needed by the original maximal-section
 argument. A large sum of fixed dimensions forces the literal intermediate
 subspace to be the original constant line. All maps retain the original
 action; no list of four-point groups or supplied head bound is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 attribute [local instance] Fintype.ofFinite

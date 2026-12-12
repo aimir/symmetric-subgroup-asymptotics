@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.BinaryAbelianization
-import Mathlib.Data.Real.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryAbelianization
+public import Mathlib.Data.Real.Basic
+
+@[expose] public section
 
 /-! # The binary-rank hot predicate -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

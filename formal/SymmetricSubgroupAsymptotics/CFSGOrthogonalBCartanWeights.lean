@@ -1,5 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBCartanMatrices
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreEF
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBCartanMatrices
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreEF
+
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+@[expose] public section
 
 /-! Exact integral coroot weights for the original B-transpose table. -/
 set_option autoImplicit false

@@ -5,6 +5,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 The dimension statement follows from the literal pairing functional,
 whose surjectivity is witnessed by scalar multiples of that vector. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.FiniteHermitianUnitPerpDimension
@@ -22,7 +23,7 @@ theorem finrank_add_one {K I : Type*} [Field K] [Fintype I]
     refine ⟨⟨a • v,W.smul_mem a hv⟩,?_⟩
     change hermitianPair sigma H v (a • v)=a
     have hh := hermitianPair_smul sigma H 1 a v v
-    simpa only [one_smul,map_one,one_mul,hone,mul_one] using hh
+    simpa only [one_smul,map_one,one_mul,hone,mul_one] using! hh
   have hmap : f.ker.map W.subtype=unitPerp sigma H W v := by
     ext x
     constructor

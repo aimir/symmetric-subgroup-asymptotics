@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixPairing
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGIntegerMatrixPairing
+
+@[expose] public section
 
 /-! Rational column identities for literal integer matrices descend to the
 integer columns and then to every coefficient ring. No division is used

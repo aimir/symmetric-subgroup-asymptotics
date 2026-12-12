@@ -21,6 +21,7 @@ and can be used before the finite block-count split.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -46,7 +47,7 @@ noncomputable def degreeEightOrSixteenNonsolubleSource
       (A := preE7NonPairAction w U) basePoint)
     (P : PrimitiveAffineProfile block.Component block.Fibre)
     (hdegree : Nat.card block.Fibre = 8 ∨ Nat.card block.Fibre = 16)
-    (hnonsolvable : ¬ IsSolvable (P.complement (origin block))) :
+    (hnonsolvable : ¬ Group.IsSolvable (P.complement (origin block))) :
     PreE7RankTailSourceOrYonedaTopData w U := by
   let S : ComponentSource hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm
       block P := by

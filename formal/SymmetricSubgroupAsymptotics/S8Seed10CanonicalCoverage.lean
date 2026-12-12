@@ -16,6 +16,7 @@ import SymmetricSubgroupAsymptotics.S8Seed10HighChunk8
 ordinary-word certified larger binary subgroup. That subgroup retains its
 actual original-point action throughout transport and registry dispatch. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.S8Seed10CanonicalCoverage
@@ -315,10 +316,10 @@ theorem overgroup_complete_of_conjugate (U Q : Subgroup Ambient) (hQU : Q ≤ U)
   · left
     have hsame : MulAut.conj c • U = MulAut.conj c • Q := heq.trans hc.symm
     have h := congrArg (fun W : Subgroup Ambient => MulAut.conj c⁻¹ • W) hsame
-    simpa only [map_inv, inv_smul_smul] using h
+    simpa only [map_inv, inv_smul_smul] using! h
   · right
     have h := PermutationPrimePowerSeedEscape.conjugate 2 16 c⁻¹ _ hescape
-    simpa only [map_inv, inv_smul_smul] using h
+    simpa only [map_inv, inv_smul_smul] using! h
 
 theorem seed_isPGroup : IsPGroup 2 H :=
   IsPGroup.of_card (n := 4) BinaryMenuCayley8T10.exact_card

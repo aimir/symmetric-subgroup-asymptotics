@@ -6,6 +6,7 @@ import Mathlib.Tactic.Group
 characteristic two. Both traces vanish only at that key; the noncyclic
 keys are excluded by their actual determinant-one condition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -44,27 +45,27 @@ theorem matrixKey_eq_origin (A : Matrix.SpecialLinearGroup (Fin 3) K)
     rcases st with ⟨s,t⟩
     have ht' : t=0 := by
       simpa [he,normalMatrix,FiniteThreeCyclicCompanion.companion,Matrix.trace,
-        Fin.sum_univ_three] using htN
+        Fin.sum_univ_three] using! htN
     have hs' : s=0 := by
       simpa [he,normalMatrix,FiniteThreeCyclicCompanion.companion,Matrix.adjugate_fin_three,
-        Matrix.trace,Fin.sum_univ_three,CharTwo.neg_eq] using hiN
+        Matrix.trace,Fin.sum_univ_three,CharTwo.neg_eq] using! hiN
     simp only [hs',ht']
   | inr u =>
     cases u with
     | inl a =>
       have haInv : (a⁻¹)^2=0 := by
         simpa [he,normalMatrix,FiniteThreeNoncyclicConjugacy.diagonal,Matrix.trace,
-          Fin.sum_univ_three,CharTwo.add_self_eq_zero] using htN
+          Fin.sum_univ_three,CharTwo.add_self_eq_zero] using! htN
       have ha : a=0 := inv_eq_zero.mp ((pow_eq_zero_iff (by decide : (2:ℕ)≠0)).mp haInv)
       have hbad : (0 : K)=1 := by
-        simpa [he,normalMatrix,diagonal_det,ha] using hd
+        simpa [he,normalMatrix,diagonal_det,ha] using! hd
       exact False.elim (zero_ne_one hbad)
     | inr a =>
       have ha : a=0 := by
         simpa [he,normalMatrix,FiniteThreeNoncyclicConjugacy.jordan,Matrix.trace,
-          Fin.sum_univ_three,CharTwo.add_self_eq_zero] using htN
+          Fin.sum_univ_three,CharTwo.add_self_eq_zero] using! htN
       have hbad : (0 : K)=1 := by
-        simpa [he,normalMatrix,FiniteThreeNoncyclicConjugacy.jordan,Matrix.det_fin_three,ha] using hd
+        simpa [he,normalMatrix,FiniteThreeNoncyclicConjugacy.jordan,Matrix.det_fin_three,ha] using! hd
       exact False.elim (zero_ne_one hbad)
 
 theorem exists_origin_conjugator (A : Matrix.SpecialLinearGroup (Fin 3) K)

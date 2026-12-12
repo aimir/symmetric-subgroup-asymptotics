@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDOuterBudget
-import SymmetricSubgroupAsymptotics.CFSGTwistedDSquareSufficientSimpleIndex
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoSufficientSimpleIndex
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDOuterBudget
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDSquareSufficientSimpleIndex
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoSufficientSimpleIndex
+
+@[expose] public section
 
 /-! Every admissible original nonsplit D model now satisfies both the
 proved index square and the complete outer budget. Its tag leaves the
 sufficient-simple-index residual. Other tags and their exact requested
 data are unchanged. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.EpimorphismKernelLabels
-import Mathlib.RepresentationTheory.Character
-import Mathlib.Algebra.Group.ConjFinite
+module
+
+public import SymmetricSubgroupAsymptotics.EpimorphismKernelLabels
+public import Mathlib.RepresentationTheory.Character
+public import Mathlib.Algebra.Group.ConjFinite
+
+@[expose] public section
 
 /-! Irreducible character labels of original epimorphisms. Surjective
 pullback preserves irreducibility, and distinct irreducible characters

@@ -6,6 +6,7 @@ import SymmetricSubgroupAsymptotics.ChiefTernaryOrderBound
 literal translation degree and the elementary faithful linear divisor.
 There is no primitive catalogue or local classification premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineProfile
 

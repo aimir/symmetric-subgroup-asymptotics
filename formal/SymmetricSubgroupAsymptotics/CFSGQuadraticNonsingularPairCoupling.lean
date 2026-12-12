@@ -1,13 +1,18 @@
-import Mathlib.LinearAlgebra.QuadraticForm.Basic
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import Mathlib.Algebra.Module.Prod
-import Mathlib.Tactic.Module
+module
+
+public import Mathlib.LinearAlgebra.QuadraticForm.Basic
+public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+public import Mathlib.Algebra.Module.Prod
+public import Mathlib.Tactic.Module
+
+@[expose] public section
 
 /-! Distinct vectors of nonzero quadratic norm whose difference is
 singular are independent, including in characteristic two. Therefore a
 linear image preserving their projected rays and their difference ray
 has the SAME scalar on both representatives, and the same tail value. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGQuadraticNonsingularPairCoupling
@@ -28,7 +33,7 @@ theorem independent_of_singular_difference (Q : QuadraticForm K H) (h k : H)
   have hs := (mul_eq_zero.mp hdiff).resolve_right hQ
   have hz : 1 - a = 0 := (mul_eq_zero.mp hs).elim id id
   have ha1 : a = 1 := (sub_eq_zero.mp hz).symm
-  exact hne (by simpa only [ha1, one_smul] using ha)
+  exact hne (by simpa only [ha1, one_smul] using! ha)
 
 theorem tail_eq_of_coupled_difference [AddCommGroup T] [Module K T]
     (h k : H) (hind : LinearIndependent K ![h, k])

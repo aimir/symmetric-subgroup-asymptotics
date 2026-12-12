@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.CFSGCentralTwistedCommutatorLift
-import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateOrbitCardinality
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGCentralTwistedCommutatorLift
+public import SymmetricSubgroupAsymptotics.CFSGSubgroupConjugateOrbitCardinality
+
+@[expose] public section
 
 /-! Conjugation by a genuinely fixed element commutes with taking the
 fixed part of an actual subgroup. Ambient normalizer membership then

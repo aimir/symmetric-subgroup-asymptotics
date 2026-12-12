@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBOpposedAlignment
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBOpposedAlignment
+
+@[expose] public section
 
 /-! TWO actual opposed full-rank singular spaces are simultaneously
 aligned with the literal positive/negative spaces by SAME original
 B elementary words, hence also by a determinant-one isometry. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

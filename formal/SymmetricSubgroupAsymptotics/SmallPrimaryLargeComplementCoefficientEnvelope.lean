@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.SmallPrimaryLargeComplementArithmetic
-import SymmetricSubgroupAsymptotics.BinaryGeneralLinearSmallExactMultiplicities
+module
+
+public import SymmetricSubgroupAsymptotics.SmallPrimaryLargeComplementArithmetic
+public import SymmetricSubgroupAsymptotics.BinaryGeneralLinearSmallExactMultiplicities
+
+@[expose] public section
 
 /-! A shared coefficient envelope for every positive binary affine
 dimension. The coefficients are the literal SAME GL order and matching
@@ -7,6 +11,7 @@ valuation, including the translation head. The only scalar regimes are
 whole primary/complement intervals; no fitted conclusion, top-degree
 census, solvability or simple-generation assumption is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.SmallPrimaryLargeComplementCoefficientEnvelope
 open OriginalBinaryAffineDominantDivisorCost (totalMultiplicity)
@@ -22,7 +27,7 @@ private theorem log_le_of_le_pow (M k : ℕ) (hM : 0 < M) (hle : M ≤ 2^k) :
     Real.logb 2 (M : ℝ) ≤ (k : ℝ) := by
   have hh := Real.logb_le_logb_of_le (by norm_num : (1 : ℝ) < 2)
     (by exact_mod_cast hM : (0 : ℝ) < M) (by exact_mod_cast hle : (M : ℝ) ≤ (2 : ℝ)^k)
-  simpa only [Real.logb_pow,Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),mul_one] using hh
+  simpa only [Real.logb_pow,Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2),mul_one] using! hh
 
 theorem envelope_le (q a v d : ℕ) (hq : q.Prime) (hd : 1 ≤ d)
     (hv : 5 ≤ v) (hvM : v ≤ q^a) (hM64 : q^a < 64) (hcop : Nat.Coprime (q^a) v)
@@ -85,7 +90,7 @@ theorem envelope_le (q a v d : ℕ) (hq : q.Prime) (hd : 1 ≤ d)
       have hm1 : m ≤ 1 := by linarith only [hmC,hC1]
       have hh := SmallPrimaryLargeComplementOneMargin.envelope_le (M : ℝ) (v : ℝ) m C L
         hM7R hvR hvMR hm1 hC1.le hL hL6
-      simpa only [Nat.cast_one,pow_one] using hh
+      simpa only [Nat.cast_one,pow_one] using! hh
     · have hC4 : C = 4 := by
         dsimp only [C]
         rw [totalMultiplicity_eq 2 (by decide)]
@@ -98,7 +103,7 @@ theorem envelope_le (q a v d : ℕ) (hq : q.Prime) (hd : 1 ≤ d)
       by_cases hM16 : 16 ≤ M
       · have hh := SmallPrimaryLargeComplementTwoMargins.large_primary_envelope_le
           (M : ℝ) (v : ℝ) m C L (by exact_mod_cast hM16) hvR hvMR hv63 hm3 hC4.le hL hL6
-        simpa only [Nat.cast_ofNat,show (2 : ℝ)^2 = 4 by norm_num] using hh
+        simpa only [Nat.cast_ofNat,show (2 : ℝ)^2 = 4 by norm_num] using! hh
       · have hM15 : M ≤ 15 := by omega
         by_cases hq2 : q = 2
         · subst q
@@ -111,7 +116,7 @@ theorem envelope_le (q a v d : ℕ) (hq : q.Prime) (hd : 1 ≤ d)
             linarith only [hentropy,hlogM3]
           have hh := SmallPrimaryLargeComplementTwoMargins.binary_eight_envelope_le
             (v : ℝ) m C L hvR (by exact_mod_cast (show v ≤ 8 by omega)) hm3 hC4.le hL hL3
-          simpa only [Nat.cast_ofNat,show (2 : ℝ)^2 = 4 by norm_num,hM8R] using hh
+          simpa only [Nat.cast_ofNat,show (2 : ℝ)^2 = 4 by norm_num,hM8R] using! hh
         · have hm1 : m ≤ 1 := by
             have hn : matchingMultiplicity 2 q ≤ 1 := by
               rw [matching_odd_eq 2 q (by decide) hq2]
@@ -127,7 +132,7 @@ theorem envelope_le (q a v d : ℕ) (hq : q.Prime) (hd : 1 ≤ d)
           have hh := SmallPrimaryLargeComplementArithmetic.odd_short_envelope_le
             (M : ℝ) (v : ℝ) m C L hM7R hvR hvMR
             (by exact_mod_cast (show v ≤ 15 by omega)) hm1 hC4.le hL hL4
-          simpa only [Nat.cast_ofNat,show (2 : ℝ)^2 = 4 by norm_num] using hh
+          simpa only [Nat.cast_ofNat,show (2 : ℝ)^2 = 4 by norm_num] using! hh
     · have hC8 : C = 8 := by
         dsimp only [C]
         rw [totalMultiplicity_eq 3 (by decide)]
@@ -136,6 +141,6 @@ theorem envelope_le (q a v d : ℕ) (hq : q.Prime) (hd : 1 ≤ d)
         hvR hC0 hC8.le hL hL6
       have hfirst := add_le_add (mul_le_mul_of_nonneg_right hjoint (Real.sqrt_nonneg (3+L)))
         (le_rfl : Real.sqrt (1+3/L) ≤ Real.sqrt (1+3/L))
-      simpa only [Nat.cast_ofNat,show (2 : ℝ)^3 = 8 by norm_num] using hfirst.trans hh
+      simpa only [Nat.cast_ofNat,show (2 : ℝ)^3 = 8 by norm_num] using! hfirst.trans hh
 
 end SymmetricSubgroupAsymptotics.SmallPrimaryLargeComplementCoefficientEnvelope

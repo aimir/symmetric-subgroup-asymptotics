@@ -13,6 +13,8 @@ generators. No elementary-abelianization assumption is used beforehand. -/
 set_option autoImplicit false
 set_option Elab.async false
 set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -33,7 +35,7 @@ theorem elementary_phi_zero_genRank_ten_of_abelianization_card
   letI : MulAction.IsPretransitive F.top.range (Fin 16) := F.top_pretransitive
   have hTop := F.top_isPGroup hU
   have hTopAb : Nat.card (Abelianization F.top.range) = 16 := by
-    simpa only [Nat.card_fin] using binary_elementary_transitive_abelianization_card
+    simpa only [Nat.card_fin] using! binary_elementary_transitive_abelianization_card
       F.top.range hel (0 : Fin 16)
   let W := F.axisNaturalSubrepresentation F.top.ker
   have hcap : Module.finrank (ZMod 2) W.toRepresentation.Coinvariants ≤ 6 := by

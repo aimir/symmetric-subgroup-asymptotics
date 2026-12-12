@@ -6,6 +6,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairOriginalKernelCoordinateCard
 actual outer affine quotient module. Only reversible linear transport is
 used; no quotient module, original kernel, or offset class is replaced. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.BinaryPairFrame
@@ -26,7 +29,7 @@ private theorem kernel_space_map {d : ℕ} (K : BinaryCoordinateSpace 16 d)
     (hS : (E.originalCoordinateSubrepresentation (F.axisNaturalSubrepresentation F.top.ker)).toSubmodule=K.space) :
     F.kernelSpace.map E.originalCoordinateEquiv.toLinearMap=K.space := by
   change (F.ambientAxis F.top.ker).map E.originalCoordinateEquiv.toLinearMap=_ at hS
-  simpa only [F.original_ambientAxis_kernel] using hS
+  simpa only [F.original_ambientAxis_kernel] using! hS
 
 private theorem original_mem_of_coordinate_mem {d : ℕ} (K : BinaryCoordinateSpace 16 d)
     (hS : (E.originalCoordinateSubrepresentation (F.axisNaturalSubrepresentation F.top.ker)).toSubmodule=K.space)

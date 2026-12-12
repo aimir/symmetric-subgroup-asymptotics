@@ -5,6 +5,7 @@ import Mathlib.Tactic.FinCases
 /-! One exact literal join-table entry, checked by ordinary words in the
 actual eight-point permutations. No group-order recognition is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.S8Sylow128LiteralJoin1_0
 open S8Sylow128LeftCosets

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGGradedMatrixStrictNormal
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleParabolicFlag
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleDerivedFiveRootWords
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGradedMatrixStrictNormal
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleParabolicFlag
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleDerivedFiveRootWords
+
+@[expose] public section
 
 /-! A literal normal graded kernel in the actual middle parabolic. The
 outer root parameters lie in it and the certified positive commutator
 is an actual member. No recognition as a maximal radical, cardinality,
 proper-index, or outer-automorphism assertion is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical commutatorElement
@@ -91,6 +96,6 @@ theorem commutator_mem_gradedKernel (m : ℕ) :
   have hm := (gradedKernel m).mul_mem hx hc
   change outerParameter m 1 * fourCycleInParabolic m * (outerParameter m 1)⁻¹ *
     (fourCycleInParabolic m)⁻¹ ∈ gradedKernel m
-  simpa only [mul_assoc] using hm
+  simpa only [mul_assoc] using! hm
 
 end SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleGradedKernel

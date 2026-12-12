@@ -1,5 +1,11 @@
-import SymmetricSubgroupAsymptotics.AnalyticGeneratingFunction
-import SymmetricSubgroupAsymptotics.SaddleKernelComplex
+module
+
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import SymmetricSubgroupAsymptotics.AnalyticGeneratingFunction
+public import SymmetricSubgroupAsymptotics.SaddleKernelComplex
+
+@[expose] public section
 
 /-!
 # Exact coefficient extraction on a positive circle
@@ -30,6 +36,7 @@ theorem analyticParityCoefficient_cauchy (ε r : ℕ) (hε : ε ≤ 1)
       ∮ z in C(0, ρ), z⁻¹ ^ r * z⁻¹ *
         ((1 + z / 6) ^ ε * Complex.exp (criticalComplexPolynomial z)) := by
   let radius : NNReal := ⟨ρ, hρ.le⟩
+  have hRadiusVal : (radius : ℝ) = ρ := rfl
   have hRadius : (0 : NNReal) < radius := hρ
   have hC := (parityGeneratingFunction_differentiable ε).differentiableOn.hasFPowerSeriesOnBall
     (R := radius) (c := (0 : ℂ)) hRadius
@@ -37,7 +44,7 @@ theorem analyticParityCoefficient_cauchy (ε r : ℕ) (hε : ε ≤ 1)
     hC.hasFPowerSeriesAt
   have h := congrArg (fun p : FormalMultilinearSeries ℂ ℂ ℂ ↦ p r (fun _ ↦ 1)) heq
   simpa only [FormalMultilinearSeries.ofScalars_apply_eq, one_pow, smul_eq_mul, mul_one,
-    cauchyPowerSeries_apply, sub_zero, one_div, parityGeneratingFunction, mul_assoc] using h
+    cauchyPowerSeries_apply, sub_zero, one_div, parityGeneratingFunction, mul_assoc, hRadiusVal] using h
 
 private theorem cauchy_symmetric_angle (ε r : ℕ) (ρ : ℝ) :
     (∮ z in C(0, ρ), z⁻¹ ^ r * z⁻¹ * parityGeneratingFunction ε z) =

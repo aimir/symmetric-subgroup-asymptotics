@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckRelativeScalarTuples
-import Mathlib.Algebra.BigOperators.Pi
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckRelativeScalarTuples
+public import Mathlib.Algebra.BigOperators.Pi
+
+@[expose] public section
 
 /-! Recover the two fixed-subfield unit coordinates from a literal
 diagram-field fixed scalar tuple, and decompose the tuple into its four
 simple diagram-orbit factors. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix

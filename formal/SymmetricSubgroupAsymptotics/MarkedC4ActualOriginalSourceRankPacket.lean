@@ -7,6 +7,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualQuotientMarkedNormalBudget
 SAME actual marked source. The abelian quotient block is constructed first;
 ordinary5.5 sees only the retained ORIGINAL nonabelian-factor actions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualOriginalSourceRankPacket

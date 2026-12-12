@@ -12,6 +12,7 @@ ambient width-twelve logarithmic-square menu.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -37,7 +38,7 @@ theorem fourPairAction_normalAxis_card_le
     (hgen : PermutationSubgroupGeneratorBound)
     (U : PreE7NonPairActionClass 8) :
     Nat.card (NormalAxis8 U) ≤ 2 ^ 128 := by
-  simpa using CompleteCharacterIntervalData.normalAxis_card_le_two_pow_mul_width
+  simpa using! CompleteCharacterIntervalData.normalAxis_card_le_two_pow_mul_width
     (U := preE7NonPairAction 8 U) hgen 16
       (fourPairAction_card_le_two_pow_sixteen U) (by norm_num)
 
@@ -76,7 +77,7 @@ private theorem normalModel_rawMain_le
     M.toData.rawMainCoefficient ≤ Nat.card (NormalAxis8 U) := by
   have h := M.main_total_le_card .lin 0
   simpa only [PreE7SmallAdditiveData.rawMainCoefficient,
-    fusionAxisEnvelopeTotal, PreE7SmallAdditiveData.certificate] using h
+    fusionAxisEnvelopeTotal, PreE7SmallAdditiveData.certificate] using! h
 
 private theorem normalModel_rawTail_eq
     {U : PreE7NonPairActionClass 8}
@@ -84,7 +85,7 @@ private theorem normalModel_rawTail_eq
     M.toData.rawTailCoefficient = M.tailConstant := by
   have h := M.tail_total_eq .lin 0
   simpa only [PreE7SmallAdditiveData.rawTailCoefficient,
-    fusionAxisEnvelopeTotal, PreE7SmallAdditiveData.certificate] using h
+    fusionAxisEnvelopeTotal, PreE7SmallAdditiveData.certificate] using! h
 
 private theorem factorModel_rawMain_le
     {U : PreE7NonPairActionClass 8}
@@ -93,7 +94,7 @@ private theorem factorModel_rawMain_le
       Nat.card (NormalAxis8 U) + M.mainConstant := by
   have h := M.main_total_le_card_add .lin 0
   simpa only [PreE7SmallAdditiveData.rawMainCoefficient,
-    fusionAxisEnvelopeTotal, PreE7SmallAdditiveData.certificate] using h
+    fusionAxisEnvelopeTotal, PreE7SmallAdditiveData.certificate] using! h
 
 private theorem factorModel_rawTail_eq
     {U : PreE7NonPairActionClass 8}
@@ -101,7 +102,7 @@ private theorem factorModel_rawTail_eq
     M.toData.rawTailCoefficient = M.tailConstant := by
   have h := M.tail_total_eq .lin 0
   simpa only [PreE7SmallAdditiveData.rawTailCoefficient,
-    fusionAxisEnvelopeTotal, PreE7SmallAdditiveData.certificate] using h
+    fusionAxisEnvelopeTotal, PreE7SmallAdditiveData.certificate] using! h
 
 private theorem easy_small_main_le
     (hgen : PermutationSubgroupGeneratorBound)
@@ -300,7 +301,7 @@ private theorem logb_two_five_div_three_lt_seven_ninths :
   simp only [Real.logb_pow,
     Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2), mul_one] at hlog
   have hscaled : 3 * Real.logb 2 5 < (7 : ℝ) := by
-    simpa only [mul_comm] using hlog
+    simpa only [mul_comm] using! hlog
   calc
     Real.logb 2 5 / 3 = (3 * Real.logb 2 5) / 9 := by ring
     _ < 7 / 9 := by nlinarith
@@ -479,7 +480,7 @@ private noncomputable def rawGrowthNumerics_character
         apply max_le (by norm_num)
         simpa only [CertifiedFourPairCharacterModel.completeInterval,
           SocleGeneratorCharacterIntervalData.toCompleteCharacterIntervalData_quotientDegree]
-          using M.quotientDegree_le_six
+          using! M.quotientDegree_le_six
       eta_eq_zero := rfl
       theta_le := by
         rw [M.slots_eq_one]
@@ -592,7 +593,7 @@ noncomputable def degreeTwoFourPairRepresentativeGrowthNumerics
     (p : PreE7PairActionClass 4) :
     FourPairGrowthNumerics
       (degreeTwoFourPairRepresentativePackage hZmud lit published p) := by
-  simpa only [degreeTwoFourPairRepresentativePackage] using
+  simpa only [degreeTwoFourPairRepresentativePackage] using!
     (Classical.choice (published p)).growthNumerics hgen hZmud lit
 
 /-- Uniform numerics on the actual nonbinary four-pair action. -/

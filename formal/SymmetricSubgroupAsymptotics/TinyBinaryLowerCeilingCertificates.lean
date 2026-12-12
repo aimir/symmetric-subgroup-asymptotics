@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.FourPointSharedSmallBinaryTopCeiling
+module
+
+public import SymmetricSubgroupAsymptotics.FourPointSharedSmallBinaryTopCeiling
+
+@[expose] public section
 
 /-! The remaining two lower dimensions of the tiny binary family.
 Two universal integer power brackets and eight scalar square checks
 pay the literal one-dimensional and three-dimensional coefficient bounds. These are
 arithmetic parameters of one recurrence, not action representatives. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.TinyBinaryLowerCeilingCertificates
 open IntegerLogSquareRootCeilingCertificate

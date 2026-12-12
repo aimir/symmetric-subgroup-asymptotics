@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianEvenFixation
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPointCommonRatio
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHalfDecomposition
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedLocalFields
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianEvenFixation
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryPointCommonRatio
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryHalfDecomposition
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryOpposedLocalFields
+
+@[expose] public section
 
 /-! Complete normalized point determination in every EVEN original
 unitary vector dimension, with no local-linearity or rank-two premise.
 The two actual opposed halves and fixed strong mixed rays suffice. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

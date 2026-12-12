@@ -1,16 +1,21 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedDAutomorphismCardinality
-import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedIsometryIndex
-import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeProjectiveModel
-import SymmetricSubgroupAsymptotics.CFSGOuterCardinalityCancellation
-import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphisms
-import Mathlib.Algebra.Algebra.ZMod
-import Mathlib.Algebra.CharP.Algebra
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDAutomorphismCardinality
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDFixedIsometryIndex
+public import SymmetricSubgroupAsymptotics.CFSGTwistedDRelativeProjectiveModel
+public import SymmetricSubgroupAsymptotics.CFSGOuterCardinalityCancellation
+public import SymmetricSubgroupAsymptotics.CFSGFiniteFieldAutomorphisms
+public import Mathlib.Algebra.Algebra.ZMod
+public import Mathlib.Algebra.CharP.Algebra
+
+@[expose] public section
 
 /-! The full actual fixed-Q isometry index, the original relative
 centre, and faithful semilinear encoding give the outer bound 8f on
 the SAME original twisted-D group. No automorphism recognition or
 classical group-order formula is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedDOuterCardinality
@@ -72,7 +77,7 @@ theorem original_outer_card_le_eight_exponent (s : ℕ) (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.TwistedD (s + 4) q)]
     (hn : ¬ IsMulCommutative (CFSG.Models.TwistedD (s + 4) q)) :
     Nat.card (Outer (CFSG.Models.TwistedD (s + 4) q)) ≤ 8 * q.exponent := by
-  simpa only [fixedField_aut_card] using original_outer_card_le_eight_fieldAut s q hn
+  simpa only [fixedField_aut_card] using! original_outer_card_le_eight_fieldAut s q hn
 
 theorem original_binary_outer_card_le_four_exponent (s : ℕ) (q : CFSG.PrimePower)
     [IsSimpleGroup (CFSG.Models.TwistedD (s + 4) q)]
@@ -86,7 +91,7 @@ theorem original_binary_outer_card_le_four_exponent (s : ℕ) (q : CFSG.PrimePow
     rw [he] at hcp
     rw [hp] at hcp
     norm_num at hcp
-  simpa only [Nat.mul_one, fixedField_aut_card] using
+  simpa only [Nat.mul_one, fixedField_aut_card] using!
     original_outer_card_le_center_fieldAut s q hn 1 hc
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedDOuterCardinality

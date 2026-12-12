@@ -6,6 +6,7 @@ The map multiplies the fixed type by `a` and the augmentation type by
 image; the original quotient map then retains socle bound one. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

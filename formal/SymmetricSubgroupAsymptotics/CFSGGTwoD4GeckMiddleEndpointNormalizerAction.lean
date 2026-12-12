@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CharacteristicKernelAutomorphismAction
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointCentralKernel
-import SymmetricSubgroupAsymptotics.CFSGFixedSubgroupConjugation
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortComplement
+module
+
+public import SymmetricSubgroupAsymptotics.CharacteristicKernelAutomorphismAction
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointCentralKernel
+public import SymmetricSubgroupAsymptotics.CFSGFixedSubgroupConjugation
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortComplement
+
+@[expose] public section
 
 /-! The actual normalizer acts on the two-endpoint quotient of the same
 fixed middle radical. Characteristic-kernel descent is discharged by the
 proved equality with the full centre. The actual short Weyl word is a
 member of this normalizer, with no abstract Levi identification. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleEndpointNormalizerAction
@@ -22,7 +27,7 @@ local instance : DecidableEq GeckIndex := inferInstance
 
 variable (K : Type) [Field K] [Finite K] [CharP K 3]
 
-private theorem kernel_characteristic (hcard : 4 ≤ Nat.card K) :
+theorem kernel_characteristic (hcard : 4 ≤ Nat.card K) :
     (endpointHom K).ker.Characteristic := by
   change (endpointKernel K).Characteristic
   rw [←center_eq_endpointKernel K hcard]

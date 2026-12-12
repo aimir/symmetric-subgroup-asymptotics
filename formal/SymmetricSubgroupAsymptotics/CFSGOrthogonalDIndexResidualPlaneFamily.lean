@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualCorrection
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualChart
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularPlaneOrbit
-import SymmetricSubgroupAsymptotics.CFSGPolarCommonPointPlanes
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualCorrection
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualChart
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexSingularPlaneOrbit
+public import SymmetricSubgroupAsymptotics.CFSGPolarCommonPointPlanes
+
+@[expose] public section
 
 /-! The corrected normalized residual chart gives q^4 distinct actual
 original D root planes through the same original positive axis, for
 rank>=5. The left inverse and fixed chart coordinate remove all scalar
 fibres. Actual quadratic singularity is proved separately in char2. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexResidualPlaneFamily
@@ -41,12 +46,12 @@ theorem residualPlane_finrank (s : ℕ) (w : Index (s + 5) → K) (p : Fin 4 →
   have hu : (Pi.single (Sum.inl (0 : Fin (s + 5))) (1 : K) : Index (s + 5) → K) ≠ 0 := by
     intro he
     have hh := congrFun he (Sum.inl 0)
-    exact one_ne_zero (by simpa only [Pi.single_eq_same, Pi.zero_apply] using hh)
+    exact one_ne_zero (by simpa only [Pi.single_eq_same, Pi.zero_apply] using! hh)
   apply pairPlane_finrank _ _ hu
   intro a he
   apply normalizedChart_ne_zero K s p
   have hh := congrArg (twiceTailRestriction K (s + 3)) he
-  simpa only [residualMap_leftInverse, map_smul, twiceTailRestriction_first, smul_zero] using hh
+  simpa only [residualMap_leftInverse, map_smul, twiceTailRestriction_first, smul_zero] using! hh
 
 theorem residualPlane_singular (s : ℕ) (w : Index (s + 5) → K) (p : Fin 4 → K) :
     ∀ z ∈ residualPlane K s w p, splitQuadraticForm K (s + 5) z = 0 := by

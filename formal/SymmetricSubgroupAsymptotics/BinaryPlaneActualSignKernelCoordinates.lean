@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.LinearSemidirectSubgroupKernelChart
 The original binary signs and original block top are retained. Conjugation
 is the actual permutation of coordinates even for sign-carrying lifts. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryPlaneActualSignKernelCoordinates

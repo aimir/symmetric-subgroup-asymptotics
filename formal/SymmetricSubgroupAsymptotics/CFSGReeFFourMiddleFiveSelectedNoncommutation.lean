@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourNormPrimeFieldVectorEvaluation
-import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleDerivedFiveRootWords
-import Init.Data.Vector.Lemmas
-import Mathlib.Data.ZMod.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourNormPrimeFieldVectorEvaluation
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleDerivedFiveRootWords
+public import Init.Data.Vector.Lemmas
+public import Mathlib.Data.ZMod.Basic
+
+@[expose] public section
 
 /-! One literal selected-vector inequality over the prime field. The two
 48-root words are the order-five word and positive commutator in opposite
 orders. No word search, full matrix, or group-order input is involved. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.CFSGReeFFourMiddleFiveSelectedNoncommutation
 open CFSGFFourNormPrimeFieldWords CFSGFFourNormPrimeFieldVectorEvaluation
@@ -44,7 +49,7 @@ theorem selected_evaluate_ne :
       (materialized (ZMod 2) (fiveLetters ++ positiveCommutatorLetters) initial) =
       coordinates (ZMod 2)
         (materialized (ZMod 2) (positiveCommutatorLetters ++ fiveLetters) initial) := by
-    simpa only [coordinates_materialized] using h
+    simpa only [coordinates_materialized] using! h
   exact congrFun hh ⟨i,hi⟩
 
 theorem selected_evaluate_map_ne (K : Type) [Field K] [CharP K 2] :

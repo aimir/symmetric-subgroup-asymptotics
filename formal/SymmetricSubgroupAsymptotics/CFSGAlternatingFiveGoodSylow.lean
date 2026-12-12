@@ -8,6 +8,9 @@ A5. Its normalizer fixes its unique common fixed point and is soluble.
 The sixteen distinct products with one explicit conjugate rule out a
 proper generated subgroup by the actual minimum-index theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -32,7 +35,7 @@ def kleinEquiv : Fin 4 ≃ klein := Equiv.ofBijective
     exact ⟨i, Subtype.ext hi⟩⟩
 
 theorem klein_card : Nat.card klein = 4 := by
-  simpa only [Nat.card_fin] using (Nat.card_congr kleinEquiv).symm
+  simpa only [Nat.card_fin] using! (Nat.card_congr kleinEquiv).symm
 
 theorem alternating_card : Nat.card A5 = 60 := by
   rw [nat_card_alternatingGroup, Nat.card_fin]
@@ -63,18 +66,18 @@ theorem normalizer_le_stabilizer :
     exact element_fix_four j
   change (g : Equiv.Perm (Fin 5)).symm
     ((element i : Equiv.Perm (Fin 5)) ((g : Equiv.Perm (Fin 5)) 4)) = 4 at hx
-  simpa only [Equiv.apply_symm_apply] using congrArg (g : Equiv.Perm (Fin 5)) hx
+  simpa only [Equiv.apply_symm_apply] using! congrArg (g : Equiv.Perm (Fin 5)) hx
 
 theorem stabilizer_card : Nat.card (MulAction.stabilizer A5 (4 : Fin 5)) = 12 := by
   letI : MulAction.IsPretransitive A5 (Fin 5) :=
     alternatingGroup.isPretransitive_of_three_le_card (Fin 5) (by norm_num)
   have hi : (MulAction.stabilizer A5 (4 : Fin 5)).index = 5 := by
-    simpa only [Nat.card_fin] using MulAction.index_stabilizer_of_transitive A5 (4 : Fin 5)
+    simpa only [Nat.card_fin] using! MulAction.index_stabilizer_of_transitive A5 (4 : Fin 5)
   have hc := (MulAction.stabilizer A5 (4 : Fin 5)).card_mul_index
   rw [hi, alternating_card] at hc
   omega
 
-theorem normalizer_soluble : IsSolvable (Subgroup.normalizer (klein : Set A5)) := by
+theorem normalizer_soluble : Group.IsSolvable (Subgroup.normalizer (klein : Set A5)) := by
   apply isSolvable_of_card_dvd_small_head_degree 12 (by omega)
   have h := Subgroup.card_dvd_of_le normalizer_le_stabilizer
   rwa [stabilizer_card] at h
@@ -91,7 +94,7 @@ theorem two_conjugates_generate : Subgroup.closure ((klein : Set A5) ∪
     intro z w h
     exact two_subgroup_products_injective (congrArg Subtype.val h)
   have hcard : 16 ≤ Nat.card H := by
-    simpa only [Nat.card_prod, Nat.card_fin] using Nat.card_le_card_of_injective f hf
+    simpa only [Nat.card_prod, Nat.card_fin] using! Nat.card_le_card_of_injective f hf
   change H = ⊤
   by_contra hH
   have hi := CFSGAlternatingMinimumIndex.degree_le_proper_index 5 (by decide) H hH
@@ -101,7 +104,7 @@ theorem two_conjugates_generate : Subgroup.closure ((klein : Set A5) ∪
 
 theorem goodSylowPrime : CFSGReduction.GoodSylowPrime A5 2 := by
   refine ⟨by decide, twoSylow, conjugator, ?_, ?_⟩
-  · change IsSolvable (Subgroup.normalizer (klein : Set A5))
+  · change Group.IsSolvable (Subgroup.normalizer (klein : Set A5))
     exact normalizer_soluble
   · change Subgroup.closure ((klein : Set A5) ∪
       klein.map (MulAut.conj conjugator).toMonoidHom) = ⊤

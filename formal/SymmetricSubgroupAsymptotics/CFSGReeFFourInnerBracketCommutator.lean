@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourInnerBracketInitialWords
-import SymmetricSubgroupAsymptotics.CFSGReeFFourInnerBracketOriginalBlocks
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourInnerBracketInitialWords
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourInnerBracketOriginalBlocks
+
+@[expose] public section
 
 /-! Return the two kernel-checked root words through the faithful original
 fixed-group map. Every square correction and the inner commutator belongs
 to the SAME actual derived subgroup, including the exceptional parameter. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical commutatorElement
@@ -16,7 +21,7 @@ open CFSGReeFFourRelativeWeylRawWords CFSGReeFFourFixedPositiveFamilies
 open CFSGReeFFourFieldParameters CFSGReeFFourFixedModelEquivalence
 open CFSGFFourOriginalMiddleWords CFSGFFourE6PositiveRootUnits CFSGSerreQuadraticWeylWord
 
-private abbrev W (m : ℕ) := canonicalWord e6Data (Field m) [0,5,1]
+abbrev W (m : ℕ) := canonicalWord e6Data (Field m) [0,5,1]
 
 private theorem raw_outer (m : ℕ) : fixedRawHom m (outerFixedWeyl m)=W m := by
   rw [fixedRawHom_apply]

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientOppositionMatching
-import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientOuterCovariance
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientOppositionMatching
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6NormQuotientOuterCovariance
+
+@[expose] public section
 
 /-! Negative simple-root covariance transported through the SAME actual
 integral opposition on norm and quotient. The four final identities have
 no covariance premises and use the already checked positive identities.
 An original F4 exceptional automorphism remains a separate frontier. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

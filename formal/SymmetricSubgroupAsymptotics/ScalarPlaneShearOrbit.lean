@@ -1,14 +1,19 @@
-import Mathlib.Algebra.Group.Action.End
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Data.Fintype.Fin
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.Group.Action.End
+public import Mathlib.Algebra.Field.Basic
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Data.Fintype.Fin
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Literal upper and lower shears act transitively on nonzero vectors
 of a scalar plane. Only three or two displayed elementary operations
 are needed; there is no finite action census or group recognition. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ScalarPlaneShearOrbit

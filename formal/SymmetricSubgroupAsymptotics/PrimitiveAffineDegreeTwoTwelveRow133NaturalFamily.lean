@@ -9,6 +9,7 @@ as the product of its first three block conjugates. Only natural-module
 bounds, not quotient-socle statements, are transported by these maps. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

@@ -3,6 +3,9 @@ import SymmetricSubgroupAsymptotics.BinaryDegreeSixteenExcessProfile
 /-! The excess-one rank is the rank of the original whole group. No
 published excess classification or detached quotient rank is substituted. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 open MarkedC4 MarkedC4.RDTExcessStructure

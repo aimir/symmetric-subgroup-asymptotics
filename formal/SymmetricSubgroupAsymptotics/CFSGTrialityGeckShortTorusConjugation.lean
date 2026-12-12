@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortParameterWeyl
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckTorusConjugation
-import Mathlib.Tactic.Group
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckShortParameterWeyl
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckTorusConjugation
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 
 /-! The literal fixed short-orbit torus scales its whole extension-field
 root parameter by a squared unit.  This is a proved natural matrix-word
 identity, in every characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -21,7 +26,7 @@ private abbrev outerWeyl (K : Type) [Field K] (i : Fin 3) (a : Kˣ) :
   parameterWeyl (CartanMatrix.D 4) (CartanMatrix.D_transpose 4) D4_positive_definite
     Base Index K (outerNode i) a
 
-private abbrev outerTorus (K : Type) [Field K] (i : Fin 3) (a : Kˣ) :
+abbrev outerTorus (K : Type) [Field K] (i : Fin 3) (a : Kˣ) :
     (Matrix GeckIndex GeckIndex K)ˣ :=
   parameterTorus (CartanMatrix.D 4) (CartanMatrix.D_transpose 4) D4_positive_definite
     Base Index K (outerNode i) a
@@ -94,8 +99,8 @@ private theorem outer_torus_root (K : Type) [Field K] (i j : Fin 3) (a : Kˣ) (t
     D4_positive_definite Base Index K (outerNode i) (outerNode j) a t
   rw [outer_pairing] at he
   by_cases hij : i = j
-  · simpa only [if_pos hij,zpow_ofNat] using he
-  · simpa only [if_neg hij,zpow_zero,mul_one] using he
+  · simpa only [if_pos hij,zpow_ofNat] using! he
+  · simpa only [if_neg hij,zpow_zero,mul_one] using! he
 
 private theorem product_torus_root (K : Type) [Field K] (σ : K ≃+* K)
     (a : Kˣ) (k : Fin 3) (t : K) :

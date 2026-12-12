@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankThreeUpperShear
-import SymmetricSubgroupAsymptotics.ShearCoordinateOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.GoodSylowSelectedRankOrdinaryGenerators
-import SymmetricSubgroupAsymptotics.CFSGUnitaryActualSylowOrdinaryHead
-import SymmetricSubgroupAsymptotics.ClassicalClassEquationSmallParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankThreeUpperShear
+public import SymmetricSubgroupAsymptotics.ShearCoordinateOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.GoodSylowSelectedRankOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryActualSylowOrdinaryHead
+public import SymmetricSubgroupAsymptotics.ClassicalClassEquationSmallParameters
+
+@[expose] public section
 
 /-! The literal binary rank-three unitary upper group has at most four
 ordinary generators: two prime-field coordinate lifts, one actual central
 kernel generator and the SAME middle shear. Actual GoodSylow generation
 then gives a five-generator head on the ORIGINAL model, no pair premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGUnitaryBinaryRankThreeOrdinaryHead
 open CFSGTwistedANaturalMatrices CFSGTwistedAUpperUnipotent

@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.PGroupInducedHead
-import Mathlib.Combinatorics.SetFamily.LYM
+module
+
+public import SymmetricSubgroupAsymptotics.PGroupInducedHead
+public import Mathlib.Combinatorics.SetFamily.LYM
+
+@[expose] public section
 
 /-!
 # Binary intrinsic heads of actual induced subrepresentations

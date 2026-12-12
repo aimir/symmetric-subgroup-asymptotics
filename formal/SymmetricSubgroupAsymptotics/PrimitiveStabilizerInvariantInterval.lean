@@ -1,10 +1,15 @@
-import Mathlib.GroupTheory.GroupAction.Primitive
-import Mathlib.Algebra.Group.Subgroup.Pointwise
+module
+
+public import Mathlib.GroupTheory.GroupAction.Primitive
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+
+@[expose] public section
 
 /-! A point-stabilizer maximality lemma for a subgroup of a transitive
 normal group that is normalized by the point stabilizer. This is the
 product-projection step in the classification-free degree-form argument. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Pointwise
 namespace SymmetricSubgroupAsymptotics.PrimitiveSocleONanScottHelpers
@@ -30,9 +35,9 @@ theorem maximal_normalizer_interval {G : Type} [Group G]
     change c*p=e at hcp
     have hpE : p∈E := by
       have h := E.mul_mem (E.inv_mem (hCE hc)) he
-      simpa only [←hcp,inv_mul_cancel_left] using h
+      simpa only [←hcp,inv_mul_cancel_left] using! h
     have h := C.mul_mem hc (hcap ⟨hpE,hp⟩)
-    simpa only [hcp] using h
+    simpa only [hcp] using! h
 
 /-- The same result attached to the actual stabilizer of an original
 primitive action. No replacement maximal subgroup is chosen. -/

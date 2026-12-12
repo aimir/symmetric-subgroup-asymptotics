@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryPairFixedCounts
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryPairFixedCounts
+
+@[expose] public section
 
 /-! Construct central cuts from literal subgroups of the original kernel.
 Generator commutators certify centrality; fixed-preimage cardinalities

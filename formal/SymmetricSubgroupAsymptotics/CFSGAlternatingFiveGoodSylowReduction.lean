@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.CFSGExceptionalGoodSylowReduction
 residual. All larger alternating models and every other previously open
 model remain explicit. This does not assert the whole AG theorem. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReduction
 

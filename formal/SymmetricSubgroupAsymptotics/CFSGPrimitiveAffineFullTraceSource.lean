@@ -6,6 +6,9 @@ literal fibre envelope; its fields do not demand nonsolubility. The full
 Schur trace therefore supplies that same certificate whenever its proved
 exponent fits, without a complement order or generation hypothesis. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped BigOperators Classical
 namespace SymmetricSubgroupAsymptotics
@@ -94,7 +97,7 @@ private theorem coefficient_total_polynomial
       a * (c * (d * f) * e) ≤ (a * c * d * e) * f := by
     apply le_of_eq
     ring
-  simpa only [q, k, pow_two] using hmul
+  simpa only [q, k, pow_two] using! hmul
     (Nat.card {N : Subgroup (preE7NonPairAction w U) // N.Normal} : ℝ)
     (Nat.card {N : Subgroup (preE7NonPairAction w U) // N.Normal} : ℝ)
     T.envelope.constant
@@ -133,7 +136,7 @@ noncomputable def actionCertificateOfMargin
   coefficient_nonneg := coefficient_nonneg P hprimitive x C T
   complete_fibre := by
     intro b J
-    simpa [coefficient] using
+    simpa [coefficient] using!
       P.completeQuotientWeight_le_fullTraceEnvelope
         hprimitive x C T b J
   coefficient_total_polynomial :=

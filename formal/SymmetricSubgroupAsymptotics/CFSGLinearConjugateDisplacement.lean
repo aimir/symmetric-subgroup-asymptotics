@@ -1,9 +1,14 @@
-import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
-import Mathlib.LinearAlgebra.Span.Basic
+module
+
+public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
+public import Mathlib.LinearAlgebra.Span.Basic
+
+@[expose] public section
 
 /-! Displacement images for an actual group representation by linear
 equivalences. Conjugation transports the SAME image submodule. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGLinearConjugateDisplacement
 variable {K V G : Type*} [Field K] [AddCommGroup V] [Module K V] [Group G]

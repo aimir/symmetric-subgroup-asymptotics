@@ -1,6 +1,7 @@
 import SymmetricSubgroupAsymptotics.FiniteGeneratorWord
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 namespace SymmetricSubgroupAsymptotics.FiniteGeneratorWord
 variable {ι κ G : Type*} [Group G]
 

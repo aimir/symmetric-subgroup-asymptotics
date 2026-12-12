@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGSerreIntegralRepresentation
-import SymmetricSubgroupAsymptotics.CFSGSerreDiagramLattice
-import Mathlib.Algebra.Module.Submodule.Equiv
-import Mathlib.Algebra.Lie.Matrix
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGSerreIntegralRepresentation
+public import SymmetricSubgroupAsymptotics.CFSGSerreDiagramLattice
+public import Mathlib.Algebra.Module.Submodule.Equiv
+public import Mathlib.Algebra.Lie.Matrix
+
+@[expose] public section
 
 /-! Shared integral descent for an actual rational matrix realization
 whose simple-root matrices have integral entries and square zero. -/
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGSerreSquareZeroMatrix
 open CFSG.Models.Chevalley
 variable {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ)

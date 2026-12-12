@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.GrowingMenuMassLogSquared
+module
+
+public import SymmetricSubgroupAsymptotics.GrowingMenuMassLogSquared
+
+@[expose] public section
 
 /-!
 # Growing menu mass with a subquadratic width coefficient
@@ -11,6 +15,7 @@ combined aggregation used by the affine owner menu.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped BigOperators Classical
@@ -41,7 +46,7 @@ private theorem eventually_const_le_two_rpow
   have hnpos : (0 : ℝ) < n := by
     exact_mod_cast (show 0 < n by omega)
   have hexp' : (2 : ℝ) ^ (-gamma * n) ≤ 1 / (n : ℝ) := by
-    simpa using hexp
+    simpa using! hexp
   have hKn : K ≤ (n : ℝ) :=
     (Nat.le_ceil K).trans
       (by exact_mod_cast (le_max_right 1 ⌈K⌉₊).trans hn)
@@ -114,7 +119,7 @@ theorem growingMenuMassBound_of_subquadraticLinearLogSquared
   have hsquare' :
       (Real.sqrt C * Real.log ((n : ℝ) + 2)) ^ 2 ≤
         delta ^ 2 * (Real.sqrt (n : ℝ)) ^ 2 := by
-    simpa [mul_pow] using hsquare
+    simpa [mul_pow] using! hsquare
   have hsqrtC : (Real.sqrt C) ^ 2 = C := Real.sq_sqrt hC
   have hsqrtN : (Real.sqrt (n : ℝ)) ^ 2 = n := Real.sq_sqrt (by positivity)
   have hdeltaSq : delta ^ 2 = ε := by
@@ -122,7 +127,7 @@ theorem growingMenuMassBound_of_subquadraticLinearLogSquared
     rw [Real.sq_sqrt hε.le]
   rw [mul_pow, hsqrtC, hdeltaSq, hsqrtN] at hsquare'
   have hlogsq : C * Real.log ((n : ℝ) + 2) ^ 2 ≤ ε * n := by
-    simpa only [mul_assoc] using hsquare'
+    simpa only [mul_assoc] using! hsquare'
   have hlogwidth :
       C * (w : ℝ) * Real.log ((n : ℝ) + 2) ^ 2 ≤
         ε * w * n := by

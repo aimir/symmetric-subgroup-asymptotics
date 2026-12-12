@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoCentralUpper
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentParameters
-import SymmetricSubgroupAsymptotics.CFSGTwistedA2TorusAction
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGUnitaryRankTwoCentralUpper
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2UnipotentParameters
+public import SymmetricSubgroupAsymptotics.CFSGTwistedA2TorusAction
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+
+@[expose] public section
 
 /-! The kernel of the literal rank-two torus in the original central
 quotient has at most three elements.  This is derived from its action
 on an actual unipotent with first parameter one, not a centre formula. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 
@@ -42,7 +47,7 @@ theorem rankTwoProjectiveTorus_kernel_cube (q : CFSG.PrimePower) (hq : 3 ≤ q.o
   rw [CFSGTwistedA2UnipotentArrays.upperNatural_val,
     CFSGTwistedA2UnipotentArrays.upperNatural_val] at hw
   have hw1 : firstWeight (q.Extension 2) (definingFieldAutomorphism q 2) z = 1 := by
-    simpa [CFSGTwistedA2UnipotentArrays.upperArray] using hw
+    simpa [CFSGTwistedA2UnipotentArrays.upperArray] using! hw
   have hs : (z : q.Extension 2) ^ 2 = definingFieldAutomorphism q 2 z :=
     (div_eq_one_iff_eq ((map_ne_zero _).mpr (Units.ne_zero z))).mp hw1
   have hh := congrArg (definingFieldAutomorphism q 2) hs
@@ -53,7 +58,7 @@ theorem rankTwoProjectiveTorus_kernel_cube (q : CFSG.PrimePower) (hq : 3 ≤ q.o
   apply Units.ext
   change (z : q.Extension 2) ^ 3 = 1
   apply mul_right_cancel₀ (Units.ne_zero z)
-  simpa only [← pow_succ, one_mul] using hh
+  simpa only [← pow_succ, one_mul] using! hh
 
 theorem rankTwoProjectiveTorus_kernel_card_le (q : CFSG.PrimePower) (hq : 3 ≤ q.order) :
     Nat.card (rankTwoProjectiveTorus q hq).ker ≤ 3 := by

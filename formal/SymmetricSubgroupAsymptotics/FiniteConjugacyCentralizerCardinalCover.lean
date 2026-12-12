@@ -13,6 +13,7 @@ certificates when no further centralizer structure is needed.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -62,7 +63,7 @@ theorem class_card (i : Fin c) :
           Nat.card (MulAction.stabilizer (ConjAct G) (representative i)) =
         Nat.card G := by
     rw [← Nat.card_congr e]
-    simpa only [Nat.card_eq_fintype_card, ConjAct.card] using
+    simpa only [Nat.card_eq_fintype_card, ConjAct.card] using!
       MulAction.card_orbit_mul_card_stabilizer_eq_card_group
         (ConjAct G) (representative i)
   have hstabilizer :
@@ -82,7 +83,7 @@ cardinalities. -/
 def toCardinalCover : FiniteConjugacyCardinalCover representative where
   separated := C.separated
   class_card_sum := by
-    simpa only [C.class_card] using C.class_card_sum
+    simpa only [C.class_card] using! C.class_card_sum
 
 end FiniteConjugacyCentralizerCardinalCover
 end SymmetricSubgroupAsymptotics

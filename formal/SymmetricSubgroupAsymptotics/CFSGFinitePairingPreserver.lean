@@ -1,11 +1,16 @@
-import Mathlib.LinearAlgebra.BilinearForm.Basic
-import Mathlib.LinearAlgebra.Basis.VectorSpace
+module
+
+public import Mathlib.LinearAlgebra.BilinearForm.Basic
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+
+@[expose] public section
 
 /-! A function preserving an actual nondegenerate bilinear pairing on
 a finite carrier is automatically a linear equivalence. Linearity is
 derived from the pairing and surjectivity, rather than assumed as a
 recognition callback. No characteristic restriction is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFinitePairingPreserver

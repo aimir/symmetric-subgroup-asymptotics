@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4HistoryMenuError
 once. Their scalar cost has a negligible exponent; no subgroup count or
 marked moment is a premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.MarkedC4.SkeletonMenuError
 

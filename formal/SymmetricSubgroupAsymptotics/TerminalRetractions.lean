@@ -1,7 +1,12 @@
-import SymmetricSubgroupAsymptotics.TerminalCentralFibres
+module
+
+public import SymmetricSubgroupAsymptotics.TerminalCentralFibres
+
+@[expose] public section
 
 /-! Actual subgroup fibres as kernels of quotient-coefficient retractions. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

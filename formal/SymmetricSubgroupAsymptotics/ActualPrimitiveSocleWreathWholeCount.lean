@@ -24,6 +24,6 @@ theorem card_family_le (a : ℕ) (ha : Nat.card (R ⧸ finiteGroupSocle R)≤2^a
     (Q := Q) (I := I)
     (finiteGroupSocle R) D.socleEquiv
     (centerless_of_nonabelian_simple D.Simple D.noncommutative) a ha fQ hfQ
-  simpa only [Nat.card_fin] using hh
+  simpa only [Nat.card_fin] using! hh
 
 end SymmetricSubgroupAsymptotics.ActualPrimitiveSocleWreathWholeCount

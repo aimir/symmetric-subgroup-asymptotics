@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourE6RelativeTorus
-import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalMiddleFactors
-import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleTorusScaling
-import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddlePairedTorusScaling
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6RelativeTorus
+public import SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalMiddleFactors
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddleTorusScaling
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckMiddlePairedTorusScaling
+
+@[expose] public section
 
 /-! Actual native F4 torus scaling on the two middle factors. The paired
 torus gives a square, while the singleton torus gives coefficient one;
 no square-root extraction or characteristic restriction is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -41,7 +46,7 @@ theorem original_torus_middleShort (K : Type) [Field K] [Finite K]
     generatedToOriginal K (torusInGenerated K 2 t)*middleShortOriginalHom K (Multiplicative.ofAdd a)*
       (generatedToOriginal K (torusInGenerated K 2 t))⁻¹=
       middleShortOriginalHom K (Multiplicative.ofAdd (a*(t : K))) := by
-  simpa only [map_mul,map_inv,middleShortInGenerated_original] using
+  simpa only [map_mul,map_inv,middleShortInGenerated_original] using!
     congrArg (generatedToOriginal K) (torus_middleShort K t a)
 
 theorem original_torus_middleLong (K : Type) [Field K] [Finite K]
@@ -49,7 +54,7 @@ theorem original_torus_middleLong (K : Type) [Field K] [Finite K]
     generatedToOriginal K (torusInGenerated K 1 t)*middleLongOriginalHom K (Multiplicative.ofAdd a)*
       (generatedToOriginal K (torusInGenerated K 1 t))⁻¹=
       middleLongOriginalHom K (Multiplicative.ofAdd (a*((t : K)*(t : K)))) := by
-  simpa only [map_mul,map_inv,middleLongInGenerated_original] using
+  simpa only [map_mul,map_inv,middleLongInGenerated_original] using!
     congrArg (generatedToOriginal K) (torus_middleLong K t a)
 
 end SymmetricSubgroupAsymptotics.CFSGFFourE6OriginalMiddleTorus

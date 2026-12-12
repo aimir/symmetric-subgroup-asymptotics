@@ -25,7 +25,7 @@ private theorem quotient_le_seven_of_order
   have hpow : 2^Nat.card (G⧸finiteGroupSocle G)≤512 := by
     have hp := quotientOrder_twoPow_le_cube_of_log (by omega) hlog
     have he8 : ell≤8 := by omega
-    exact hp.trans (by simpa using Nat.pow_le_pow_left he8 3)
+    exact hp.trans (by simpa using! Nat.pow_le_pow_left he8 3)
   have hq9 : Nat.card (G⧸finiteGroupSocle G)≤9 := by
     by_contra h
     have hh : 1024≤512 := calc
@@ -36,7 +36,7 @@ private theorem quotient_le_seven_of_order
     omega
   letI : MulAction.IsPretransitive (finiteGroupSocle G) X := D.socle_transitive
   have hd : 8∣Nat.card (finiteGroupSocle G) := by
-    simpa only [hX] using degree_dvd_card_of_transitive_normal
+    simpa only [hX] using! degree_dvd_card_of_transitive_normal
       (X := X) (finiteGroupSocle G)
   have hm := (Subgroup.card_eq_card_quotient_mul_card_subgroup (finiteGroupSocle G)).symm
   by_contra hn

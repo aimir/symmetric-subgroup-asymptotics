@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreRepresentation
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBElementaryGroup
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixOperators
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreRepresentation
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBElementaryGroup
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticMatrixOperators
+
+@[expose] public section
 
 /-! Installs the original rational B representation in the shared integral
 quadratic-root realization; every polynomial datum is proved in Z matrices. -/
@@ -8,6 +12,7 @@ set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
 open scoped TensorProduct
+attribute [local instance 100] LieRing.ofAssociativeRing
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBSerreMatrices
 open CFSG.Models.Chevalley
 

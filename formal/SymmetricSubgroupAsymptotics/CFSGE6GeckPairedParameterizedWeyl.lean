@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckSignedSimpleParameters
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSimpleGaussFactor
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckSignedSimpleParameters
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckSimpleGaussFactor
+
+@[expose] public section
 
 /-! Parameterized paired rank-one words are the product of the two
 literal orthogonal simple rank-one words. Their ratio to the paired
 unit-parameter Weyl word is therefore the actual product of two tori. -/
+set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 set_option Elab.async false
 noncomputable section

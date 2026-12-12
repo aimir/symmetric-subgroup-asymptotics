@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootCardinality
-import SymmetricSubgroupAsymptotics.CFSGGradedQuadraticFirstCoefficient
-import SymmetricSubgroupAsymptotics.CFSGNormTwoRootDegreeSeparation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinatePositiveRootCardinality
+public import SymmetricSubgroupAsymptotics.CFSGGradedQuadraticFirstCoefficient
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoRootDegreeSeparation
+
+@[expose] public section
 
 /-! Every actual selected root parameter is injective, of either sign.
 The first coefficient is projected in the original integer root lattice,
@@ -24,7 +28,7 @@ variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀i,A i i=2)
     [(rootPairing A hs hp).IsReduced] [(rootPairing A hs hp).IsIrreducible]
 local notation "b₀" => coordinateBase A hd hs hp ho
 local notation "ell" => latticeWeight A hs hp b₀
-private abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
+abbrev CoordMat (K : Type) := Matrix ((b₀).support⊕Roots A) ((b₀).support⊕Roots A) K
 
 theorem selected_root_lattice_first (K : Type) [Field K] (k : Roots A) (a : K) :
     degreePart ell k.val (selectedRootElement A hd hs hp ho K k a : CoordMat A hd hs hp ho K)=
@@ -42,7 +46,7 @@ theorem selected_rootHom_injective (K : Type) [Field K] (k : Roots A) :
     selectedRootElement A hd hs hp ho K k b.toAdd at he
   have hh := congrArg (fun u : (CoordMat A hd hs hp ho K)ˣ=>degreePart ell k.val
     (u : CoordMat A hd hs hp ho K)) he
-  dsimp only at hh
+  dsimp (config := { failIfUnchanged := false }) only at hh
   rw [selected_root_lattice_first,selected_root_lattice_first] at hh
   exact congrArg Multiplicative.ofAdd
     (smul_left_injective K (selectedFieldCoefficient_ne_zero A hd hs hp ho K k) hh)
@@ -52,7 +56,7 @@ theorem selected_root_one_ne_one (K : Type) [Field K] (k : Roots A) :
   intro he
   have hh := congrArg (fun u : (CoordMat A hd hs hp ho K)ˣ=>degreePart ell k.val
     (u : CoordMat A hd hs hp ho K)) he
-  dsimp only at hh
+  dsimp (config := { failIfUnchanged := false }) only at hh
   rw [selected_root_lattice_first] at hh
   change (1:K) • selectedFieldCoefficient A hd hs hp ho K k=
     degreePart ell k.val (1 : CoordMat A hd hs hp ho K) at hh

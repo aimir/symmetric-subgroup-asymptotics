@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairFrameConjugateTop
 literal constant-kernel regular-eight zero frame on the SAME group/points.
 Only checked degree-eight action coverage is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical Pointwise
 namespace SymmetricSubgroupAsymptotics
@@ -71,7 +74,7 @@ theorem exists_original_elementary_zero_frame
   have hK : E.kernelSpace = (BinaryRegularEightNaturalRegistry.charts 23).2.space :=
     (E.kernelSpace_eq_constant_of_original_exponent_two hpow).trans regularEight_constantChart.symm
   refine ⟨E.reorient a,E.eq_reoriented_split_of_generated_conjugate u hgen a ha,?_⟩
-  simpa only [reorient_top,reorient_kernelSpace] using And.intro hH hK
+  simpa only [reorient_top,reorient_kernelSpace] using! And.intro hH hK
 
 end BinaryPairFrame
 end SymmetricSubgroupAsymptotics

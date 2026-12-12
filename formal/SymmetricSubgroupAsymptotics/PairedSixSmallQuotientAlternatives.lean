@@ -13,6 +13,7 @@ obtained by a linear section, with no subgroup enumeration.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
 noncomputable section
 open scoped Classical commutatorElement
@@ -111,8 +112,8 @@ theorem pairToPlane_surjective : Function.Surjective pairToPlane := by
 
 theorem pairToPlane_injective : Function.Injective pairToPlane := by
   intro x y h
-  exact Prod.ext (by simpa [pairToPlane] using congrFun h 0)
-    (by simpa [pairToPlane] using congrFun h 1)
+  exact Prod.ext (by simpa [pairToPlane] using! congrFun h 0)
+    (by simpa [pairToPlane] using! congrFun h 1)
 
 namespace S3Binary
 
@@ -127,7 +128,7 @@ theorem projection_surjective : Function.Surjective projection := by
   refine ⟨(a, x 1), ?_⟩
   funext i
   fin_cases i
-  · simpa [projection, pairToPlane] using ha
+  · simpa [projection, pairToPlane] using! ha
   · simp [projection, pairToPlane]
 
 theorem mem_projection_ker (x : G) :
@@ -156,14 +157,14 @@ theorem core_le_of_first_ne (N : Subgroup G) (hN : N.Normal)
       first
       | exact hs ▸ hc
       | have hi : (⁅s, a.1⁆⁻¹, (1 : C2)⁻¹) ∈ N := N.inv_mem hc
-        simpa only [inv_one, hs] using hi
+        simpa only [inv_one, hs] using! hi
     intro x hx
     obtain ⟨hfirst, hsecond⟩ := (mem_projection_ker x).mp hx
     obtain ⟨i, hi⟩ := s3_kernel_form x.1 hfirst
     have heq : (rotation, (1 : C2)) ^ i.val = x := by
       apply Prod.ext
       · exact hi
-      · simpa using hsecond.symm
+      · simpa using! hsecond.symm
     rw [← heq]
     exact N.pow_mem hr i.val
 

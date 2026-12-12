@@ -1,8 +1,12 @@
-import SymmetricSubgroupAsymptotics.PrimeAbelianization
-import SymmetricSubgroupAsymptotics.FinitePermutationEncoding
-import SymmetricSubgroupAsymptotics.FiniteCayleyGroup
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic.FinCases
+module
+
+public import SymmetricSubgroupAsymptotics.PrimeAbelianization
+public import SymmetricSubgroupAsymptotics.FinitePermutationEncoding
+public import SymmetricSubgroupAsymptotics.FiniteCayleyGroup
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-!
 # Binary modules from literal physical pair frames

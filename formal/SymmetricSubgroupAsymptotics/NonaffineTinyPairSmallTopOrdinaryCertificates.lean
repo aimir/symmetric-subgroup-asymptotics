@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
-import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
-import Mathlib.Tactic.IntervalCases
+module
+
+public import SymmetricSubgroupAsymptotics.IntegerLogSquareRootCeilingCertificate
+public import SymmetricSubgroupAsymptotics.TraceyAffineInducedModuleInput
+public import Mathlib.Tactic.IntervalCases
+
+@[expose] public section
 
 /-! Two small scalar seed bands, not finite group or action rows.
 The top bracket is shared by all local sizes. The two target brackets
 are uniform over local sizes 5..6 and 7..9. All witnesses are integral
 power/square inequalities at fixed denominator64 (largest exponent453). -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.NonaffineTinyPairSmallTopOrdinaryCertificates
 open IntegerLogSquareRootCeilingCertificate
@@ -78,8 +83,8 @@ theorem five_six_rank_le (r t g : ℕ) (hr5 : 5 ≤ r) (hr6 : r ≤ 6)
     (ht2 : 2 ≤ t) (ht15 : t ≤ 15)
     (hcost : (g : ℝ) ≤ 2+(t : ℝ)+traceyPermutationGeneratorCeiling t) :
     g ≤ traceyPermutationGeneratorCeiling (r*t) := by
-  apply small_top_bound r t 2 g (Or.inl rfl) (by simpa only [bandLower,ite_true] using hr5)
-    (by simpa only [bandUpper,ite_true] using hr6) ht2 ht15
+  apply small_top_bound r t 2 g (Or.inl rfl) (by simpa only [bandLower,ite_true] using! hr5)
+    (by simpa only [bandUpper,ite_true] using! hr6) ht2 ht15
   nlinarith only [hcost]
 
 theorem seven_nine_rank_le (r t g : ℕ) (hr7 : 7 ≤ r) (hr9 : r ≤ 9)
@@ -87,8 +92,8 @@ theorem seven_nine_rank_le (r t g : ℕ) (hr7 : 7 ≤ r) (hr9 : r ≤ 9)
     (hcost : (g : ℝ) ≤ 2+3*(t : ℝ)/2+traceyPermutationGeneratorCeiling t) :
     g ≤ traceyPermutationGeneratorCeiling (r*t) := by
   apply small_top_bound r t 3 g (Or.inr rfl)
-    (by simpa only [bandLower,show (3 : ℕ) ≠ 2 by decide,ite_false] using hr7)
-    (by simpa only [bandUpper,show (3 : ℕ) ≠ 2 by decide,ite_false] using hr9) ht2 ht15
+    (by simpa only [bandLower,show (3 : ℕ) ≠ 2 by decide,ite_false] using! hr7)
+    (by simpa only [bandUpper,show (3 : ℕ) ≠ 2 by decide,ite_false] using! hr9) ht2 ht15
   exact hcost
 
 end SymmetricSubgroupAsymptotics.NonaffineTinyPairSmallTopOrdinaryCertificates

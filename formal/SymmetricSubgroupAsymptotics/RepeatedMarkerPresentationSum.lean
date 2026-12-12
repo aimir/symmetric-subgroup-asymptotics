@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.RepeatedOddMarkerPresentationBound
-import SymmetricSubgroupAsymptotics.RepeatedMarkerAllocationWeights
+module
+
+public import SymmetricSubgroupAsymptotics.RepeatedOddMarkerPresentationBound
+public import SymmetricSubgroupAsymptotics.RepeatedMarkerAllocationWeights
+
+@[expose] public section
 
 /-!
 # Separate the allocation sum from the actual collapsed-model count
@@ -12,6 +16,7 @@ the exact factor `g! H` without any division by retained-label orderings.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped BigOperators Classical
 
@@ -100,8 +105,9 @@ coordinate set Fin q. No Y-cardinality estimate enters this identity. -/
 theorem allocationSum_fin_eq (g q : ℕ) :
     allocationSum (ι := Fin g) q =
       (g.factorial : ℚ) * RepeatedMarkerAllocationWeights.markerProfileSum (Q := Fin q) g := by
-  simpa only [allocationSum, allocationWeight, Nat.cast_prod] using
-    RepeatedMarkerAllocationWeights.literal_fibre_sum_eq (Q := Fin q) g
+  have h := RepeatedMarkerAllocationWeights.literal_fibre_sum_eq (Q := Fin q) g
+  simp only [allocationSum, allocationWeight, Nat.cast_prod] at h ⊢
+  exact h
 
 end SymmetricSubgroupAsymptotics.RepeatedMarkerPresentationSum
 

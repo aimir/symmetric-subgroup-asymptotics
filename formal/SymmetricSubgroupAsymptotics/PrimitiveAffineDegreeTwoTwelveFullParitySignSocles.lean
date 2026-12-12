@@ -10,6 +10,7 @@ coprime theorem handles their reducible ternary modules at bounds two
 and three. Exact generator images give the original tops and quotients. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

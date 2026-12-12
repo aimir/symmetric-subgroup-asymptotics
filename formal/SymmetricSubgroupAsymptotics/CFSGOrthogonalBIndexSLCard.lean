@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTypeAGeneralLinearCardBound
-import Lean.Elab.Tactic.Omega
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTypeAGeneralLinearCardBound
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 /-! A uniform lower bound for the actual SL middle of an opposite block
 cell. This follows from the checked GL product count and determinant
 kernel inequality; no orthogonal or symplectic order formula is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBIndexSLCard
 variable (K : Type) [Field K] [Finite K]
@@ -26,12 +31,12 @@ theorem specialLinear_card_lower (r : ℕ) (hr : 0 < r) :
   have hprod : (q ^ (r - 1) * (q - 1)) ^ r ≤ ∏ i : Fin r, (q ^ r - q ^ i.val) := by
     have h : (∏ _i : Fin r, (q ^ (r - 1) * (q - 1))) ≤
         ∏ i : Fin r, (q ^ r - q ^ i.val) := Finset.prod_le_prod' (fun i _ => hfactor i)
-    simpa only [Finset.prod_const, Finset.card_univ, Fintype.card_fin] using h
+    simpa only [Finset.prod_const, Finset.card_univ, Fintype.card_fin] using! h
   have hGL : q ^ (r * (r - 1)) * (q - 1) ^ r ≤
       Nat.card (Matrix.GeneralLinearGroup (Fin r) K) := by
     rw [Matrix.card_GL_field]
     have hcomm : (r - 1) * r = r * (r - 1) := Nat.mul_comm _ _
-    simpa only [mul_pow, ← pow_mul, hcomm, q, Nat.card_eq_fintype_card] using hprod
+    simpa only [mul_pow, ← pow_mul, hcomm, q, Nat.card_eq_fintype_card] using! hprod
   have hdet := CFSGTypeAGeneralLinearCardBound.generalLinear_card_le_specialLinear_mul_units
     (F := K) (n := Fin r)
   rw [Nat.card_units] at hdet

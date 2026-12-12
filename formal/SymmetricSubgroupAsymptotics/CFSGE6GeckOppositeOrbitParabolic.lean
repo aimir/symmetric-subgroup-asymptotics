@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedNegativeNormalizer
-import SymmetricSubgroupAsymptotics.CFSGE6GeckOrbitRootIntersection
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOppositeFunctionalFlag
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedNegativeNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckOrbitRootIntersection
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateOppositeFunctionalFlag
+
+@[expose] public section
 
 /-! The actual negative fixed normalizer and the a-th folded Weyl word
 preserve the forward orbit-excluded flag. The normalizer retains its
 entire diagonal envelope; no generated-torus identification is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -80,7 +85,7 @@ theorem oppositeOrbitParabolic_le_generated (K : Type) [Field K]
   apply (Subgroup.closure_le _).mpr
   apply Set.singleton_subset_iff.mpr
   simpa only [CFSGNormTwoGeckIntegralWord.word_eq_canonicalWord,
-    CFSGTwistedE6FixedWordClassification.expandRelative,List.append_nil] using
+    CFSGTwistedE6FixedWordClassification.expandRelative,List.append_nil] using!
       relativeWord_mem_generated K sigma [a]
 
 end SymmetricSubgroupAsymptotics.CFSGE6GeckOppositeOrbitParabolic

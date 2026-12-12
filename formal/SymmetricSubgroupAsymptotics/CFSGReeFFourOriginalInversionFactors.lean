@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGFFourOriginalPositiveDiagramImage
-import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedPositiveInversionFactors
-import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeStability
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGFFourOriginalPositiveDiagramImage
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedPositiveInversionFactors
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalNegativeStability
+
+@[expose] public section
 
 /-! Original positive factors split along an actual original word into
 its positive and negative sign parts. Diagram-fixedness and the proved
@@ -8,6 +12,7 @@ original image equivalence produce the factors. The negative sign part
 is intrinsically preserved by the actual Ree automorphism whenever the
 original word is fixed. No fixed-point lift through Ree T is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical
@@ -40,7 +45,7 @@ theorem exists_model_positive_sign_factors (m : ℕ) (r : List (Fin 4))
       (modelWeylWord (Field m) r*v*(modelWeylWord (Field m) r)⁻¹)∈
         CFSGTwistedE6GeckPositiveTwist.Negative (Field m)
     simp only [map_mul,map_inv,rawHom_modelWeylWord_relative,hvraw]
-    simpa only [word_eq_canonicalWord] using vraw.property
+    simpa only [word_eq_canonicalWord] using! vraw.property
   · apply rawHom_injective (Field m)
     simp only [map_mul,hpraw,hvraw]
     exact hprod
@@ -64,6 +69,6 @@ theorem modelInversion_twist_mem (m : ℕ) (W : Model CartanMatrix.F₄ (Field m
     rwa [ree_preserves_modelNegative] at h
   refine ⟨hpos,?_⟩
   change W*reeAutomorphism m v*W⁻¹∈modelNegative m
-  simpa only [map_mul,map_inv,hW] using hneg
+  simpa only [map_mul,map_inv,hW] using! hneg
 
 end SymmetricSubgroupAsymptotics.CFSGReeFFourOriginalInversionFactors

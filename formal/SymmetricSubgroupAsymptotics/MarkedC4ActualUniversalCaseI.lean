@@ -3,6 +3,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4ActualMenuCaseIRow
 /-! Universal Case-I count of the ACTUAL physical/Hall family. The only
 alphabet cost is the fixed original-order/tableau menu, paid once. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical BigOperators
 namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualUniversalCaseI

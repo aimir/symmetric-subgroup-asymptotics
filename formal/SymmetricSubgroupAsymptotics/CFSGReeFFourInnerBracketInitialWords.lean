@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourInnerBracketCommonNormalForm
-import SymmetricSubgroupAsymptotics.CFSGReeFFourInnerBracketRootWordSemantics
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourInnerBracketCommonNormalForm
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourInnerBracketRootWordSemantics
+
+@[expose] public section
 
 /-! Bind the two frozen replay inputs to their WHOLE constant root words.
 The resulting canonical identity retains the actual S/T square correction
 and the inner commutator. No individual root membership is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical commutatorElement
@@ -67,13 +72,11 @@ def canonicalCorrected :=
 theorem candidate_value_eq : rootValue K candidateRoots=canonicalCandidate K := by
   simp only [candidateRoots,rootValue_append,rootValue_reverse,value_outerRoots,
     value_middleRoots,canonicalCandidate]
-  rfl
 
 theorem corrected_value_eq : rootValue K correctedRoots=canonicalCorrected K := by
   simp only [correctedRoots,rootValue_append,rootValue_reverse,value_yRoots,
     value_reflectedRoots,value_squareRoots,value_outerSquareRoots,canonicalCorrected,
     commutatorElement_def,mul_assoc]
-  rfl
 
 theorem canonical_identity : canonicalCandidate K=canonicalCorrected K :=
   (candidate_value_eq K).symm.trans ((root_values_eq K).trans (corrected_value_eq K))

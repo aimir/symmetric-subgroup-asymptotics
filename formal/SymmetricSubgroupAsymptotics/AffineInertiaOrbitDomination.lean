@@ -8,6 +8,7 @@ point orbits. Joint affine fixed sets are empty or actual translates of
 the SAME joint linear fixed subgroup. The fixed points of the inertia
 action retain the actual commuting pair, and Burnside counts them. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -80,7 +81,7 @@ def fixedInertiaEquiv (h : G) :
       congrArg (fun z : inertia G X => z.val.1) p.property
     have hm := congrArg (fun a : G => a * h) he
     have hc : p.val.val.1 * h = h * p.val.val.1 := by
-      simpa only [mul_assoc, inv_mul_cancel, mul_one] using hm.symm
+      simpa only [mul_assoc, inv_mul_cancel, mul_one] using! hm.symm
     have hx : h • p.val.val.2 = p.val.val.2 :=
       congrArg (fun z : inertia G X => z.val.2) p.property
     exact ⟨⟨p.val.val.1, hc⟩, ⟨p.val.val.2, p.val.property, hx⟩⟩

@@ -1,12 +1,17 @@
-import SymmetricSubgroupAsymptotics.CFSGE6GeckSimpleGenerationSeeds
-import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedHeightGeneration
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeOpposition
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckSimpleGenerationSeeds
+public import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedHeightGeneration
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckRelativeOpposition
+
+@[expose] public section
 
 /-! The four signed simple charts genuinely generate the actual fixed
 root group. Their constructed relative conjugators supply every local
 root section; fixed-height peeling supplies all of fixed U, and literal
 relative opposition supplies fixed V. No generation callback is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveDerivedMiddleImage
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveDerivedMiddleImage
+
+@[expose] public section
 
 /-! Exact derived subgroup of the literal positive Ree U3 group for
 m>=1. Its characteristic two-coordinate layer is precisely a=0. The
 proof reconstructs each element from its actual derived c-representative
 and its actual central d-correction. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGReeGTwoPositiveDerivedKernel
@@ -26,9 +31,9 @@ theorem commutator_eq_firstKernel (m : ℕ) (hm : 1≤m) :
     have hcoords : productCoordinates m (coordinates m v) ![0,0,d]=coordinates m u := by
       funext i
       fin_cases i
-      · simpa only [productCoordinates,Matrix.cons_val_zero,add_zero] using hv0.trans hu0.symm
+      · simpa only [productCoordinates,Matrix.cons_val_zero,add_zero] using! hv0.trans hu0.symm
       · simpa only [productCoordinates,Matrix.cons_val_one,Matrix.cons_val_zero,
-          add_zero,zero_mul,sub_zero] using hc
+          add_zero,zero_mul,sub_zero] using! hc
       · change coordinates m v 2+d-0*coordinates m v 1-0^2*alphaEquiv m (coordinates m v 0)=
           coordinates m u 2
         dsimp only [d]

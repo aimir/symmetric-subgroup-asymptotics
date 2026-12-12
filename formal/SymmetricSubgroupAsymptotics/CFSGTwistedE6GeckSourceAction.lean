@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckDiagramCovariance
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticTransportedAction
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateImageCentralKernel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedE6GeckDiagramCovariance
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticTransportedAction
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateImageCentralKernel
+
+@[expose] public section
 
 /-! The literal raw E6 matrix group acts on the SAME original pinned
 E6 tensor image. Its central kernel is the already checked all-characteristic

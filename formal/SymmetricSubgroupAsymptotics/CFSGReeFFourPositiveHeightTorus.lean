@@ -1,13 +1,18 @@
-import SymmetricSubgroupAsymptotics.CFSGReeFFourPositiveHeightCoordinates
-import SymmetricSubgroupAsymptotics.CFSGReeFFourRawRootCharacter
-import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorusGroup
-import Mathlib.GroupTheory.Commutator.Basic
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourPositiveHeightCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourRawRootCharacter
+public import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedTorusGroup
+public import Mathlib.GroupTheory.Commutator.Basic
+
+@[expose] public section
 
 /-! Literal fixed-torus conjugates stay in each full ReeF4 positive
 height tail. Their actual coordinates transform by the proved two-unit
 root characters; their differences from the input are genuine original
 commutators, including at bad characteristic. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical commutatorElement

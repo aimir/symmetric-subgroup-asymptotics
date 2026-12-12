@@ -7,6 +7,9 @@ import SymmetricSubgroupAsymptotics.BinaryPairFrameConjugateTop
 /-! The elementary carry packet's four rows generate precisely the same
 original constant-kernel zero model in canonical point coordinates. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics

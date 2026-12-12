@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGHermitianPairTransport
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperIsometry
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHermitianPairTransport
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryUpperIsometry
+
+@[expose] public section
 
 /-! Compression of an actual isotropic subspace containing the first
 hyperbolic axis. The middle space is a literal linear preimage, and the
 displayed decomposition retains the first coordinate. No extension or
 transitivity theorem for a classical group is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix BigOperators
@@ -45,7 +50,7 @@ theorem vector_decomposition (x : Index J → K) (hx : x (.inr (.inr ())) = 0) :
     simp [headVector, middleVector]
   · simp [headVector, middleVector, middleProjection]
   · cases u
-    simpa [headVector, middleVector] using hx
+    simpa [headVector, middleVector] using! hx
 
 theorem block_pair (sigma : K ≃+* K) (eps : K) (H : Matrix J J K)
     (x y : Index J → K) :
@@ -84,7 +89,7 @@ theorem last_zero_of_pair_zero (sigma : K ≃+* K) (eps : K) (H : Matrix J J K)
     (S : Submodule K (Index J → K)) (he : headVector ∈ S)
     (hS : ∀ x ∈ S, ∀ y ∈ S, hermitianPair sigma (blockForm eps H) x y = 0)
     (x : Index J → K) (hx : x ∈ S) : x (.inr (.inr ())) = 0 := by
-  simpa only [head_pair] using hS headVector he x hx
+  simpa only [head_pair] using! hS headVector he x hx
 
 theorem middleProjection_mem (S : Submodule K (Index J → K))
     (he : headVector ∈ S) (hz : ∀ x ∈ S, x (.inr (.inr ())) = 0)
@@ -101,7 +106,7 @@ theorem compressed_pair_zero (sigma : K ≃+* K) (eps : K) (H : Matrix J J K)
     ∀ v ∈ compressedSpace S, ∀ w ∈ compressedSpace S,
       hermitianPair sigma H v w = 0 := by
   intro v hv w hw
-  simpa only [middle_pair] using hS (middleVector v) hv (middleVector w) hw
+  simpa only [middle_pair] using! hS (middleVector v) hv (middleVector w) hw
 
 def compressionEquiv (S : Submodule K (Index J → K))
     (he : headVector ∈ S) (hz : ∀ x ∈ S, x (.inr (.inr ())) = 0) :

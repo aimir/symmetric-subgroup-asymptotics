@@ -9,6 +9,7 @@ original actions realize exactly the same permutation and exponent table,
 so the shared cyclic-orbit/PID theorem retains their natural capacity one. -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveJoinedHalfCycleNaturalFamily

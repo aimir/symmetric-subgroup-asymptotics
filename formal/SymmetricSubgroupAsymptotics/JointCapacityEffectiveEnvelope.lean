@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.JointCapacityRowEnvelope
+module
+
+public import SymmetricSubgroupAsymptotics.JointCapacityRowEnvelope
+
+@[expose] public section
 
 /-! The coupled polygon only sees min(n,k+m). This permits domination
 by a displayed row whose order entry is smaller than the original order,
 without changing that original order or forgetting the joint constraint.
 The support comparison holds for arbitrary real marks. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 namespace SymmetricSubgroupAsymptotics

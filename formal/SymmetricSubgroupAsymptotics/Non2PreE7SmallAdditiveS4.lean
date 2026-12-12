@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.Non2PreE7NaturalS4Group
+module
+
+public import SymmetricSubgroupAsymptotics.Non2PreE7NaturalS4Group
+
+@[expose] public section
 
 /-!
 # S4: the natural degree-four symmetric group (D0384)
@@ -16,6 +20,7 @@ At `w = 4` the comparator degree `3` and the slope `1/4` meet the
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 

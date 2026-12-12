@@ -1,10 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalSimpleParameters
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalOppositeAlignment
-import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckSimpleRootRanges
-import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOvergroupWeylExtraction
-import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSignedCommutation
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalWeylCollecting
-import SymmetricSubgroupAsymptotics.CFSGRankOneNoncommutation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalSimpleParameters
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckOriginalOppositeAlignment
+public import SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckSimpleRootRanges
+public import SymmetricSubgroupAsymptotics.CFSGTrialityGeckOvergroupWeylExtraction
+public import SymmetricSubgroupAsymptotics.CFSGSerreQuadraticSignedCommutation
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckRationalWeylCollecting
+public import SymmetricSubgroupAsymptotics.CFSGRankOneNoncommutation
+
+@[expose] public section
 
 /-! Cross-sign commutation distinguishes the two original simple
 labels in every characteristic. Equal labels have a literal rank-one
@@ -78,7 +82,7 @@ private theorem generated_simple_reflection (a : Bool) :
       (simpleGeneratedHom K false a (Multiplicative.ofAdd 1)).val *
       (simpleGeneratedHom K true a (Multiplicative.ofAdd (-1))).val *
       (simpleGeneratedHom K false a (Multiplicative.ofAdd 1)).val := by
-    simpa only [simpleGeneratedHom_val, orbitParameter] using orbit_word_parameter K (RingEquiv.refl K) a
+    simpa only [simpleGeneratedHom_val, orbitParameter] using! orbit_word_parameter K (RingEquiv.refl K) a
   rw [←hword]
   exact simple_word_conjugates K a 1
 
@@ -86,7 +90,7 @@ private theorem mapped_rank_one_not_commute {G H : Type*} [Group G] [Group H]
     (f : G →* H) (u v : G) (hsep : f u ≠ (f v)⁻¹)
     (href : (u * v⁻¹ * u) * u * (u * v⁻¹ * u)⁻¹ = v⁻¹) : ¬Commute (f u) (f v) := by
   apply CFSGRankOneNoncommutation.not_commute _ _ hsep
-  simpa only [map_mul, map_inv] using congrArg f href
+  simpa only [map_mul, map_inv] using! congrArg f href
 
 theorem original_same_axis_not_commute (p : ℕ) [Fact p.Prime] [CharP K p]
     [IsSimpleGroup (CFSG.Models.Chevalley.Projective CartanMatrix.G₂ K)] (a : Bool) :

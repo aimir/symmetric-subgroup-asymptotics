@@ -5,6 +5,7 @@ import SymmetricSubgroupAsymptotics.MarkedC4PublishedEncodingReduction
 existing PublishedProductReduction structure. The historical name of that
 structure supplies no premise: all its encoding fields are constructed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Filter
 open scoped Classical BigOperators
@@ -42,7 +43,7 @@ theorem labelCost_subquadratic : OneVariableSubquadratic labelCost := by
   intro ε hε
   filter_upwards [boundedWordError_negligible (A := 2) (by norm_num) ε hε 0] with b hb
   have h := (labelCost_le_error b).trans (hb 0 (by simp))
-  simpa only [Nat.cast_zero,add_zero] using h
+  simpa only [Nat.cast_zero,add_zero] using! h
 
 /-- Exact finite cardinality, with a genuinely subquadratic logarithm. -/
 theorem alphabet_bound (b : ℕ) :

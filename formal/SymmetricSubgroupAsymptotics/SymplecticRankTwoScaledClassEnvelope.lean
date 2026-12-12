@@ -4,6 +4,7 @@ import SymmetricSubgroupAsymptotics.QuadraticExponentialPolynomialTail
 pay the rank-two class-equation envelope at the actual prime-times-
 field-square index. No list of fields or actions is used. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 namespace SymmetricSubgroupAsymptotics.SymplecticRankTwoScaledClassEnvelope
 

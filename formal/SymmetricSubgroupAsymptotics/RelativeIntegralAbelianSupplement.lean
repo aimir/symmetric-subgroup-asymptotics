@@ -8,6 +8,9 @@ import Mathlib.GroupTheory.Abelianization.Finite
 commutator with the original derived subgroup. No mod-p head or exponent
 assumption occurs. This retains possible higher cyclic factors exactly. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped commutatorElement
 namespace SymmetricSubgroupAsymptotics
@@ -29,15 +32,15 @@ theorem relative_commutator_eq_derived_of_abelian_supplement
     exact (commutatorElement_eq_one_iff_mul_comm.mp hc).symm
   let S : Set G := (E : Set G) ∪ (A : Set G)
   have hS : Subgroup.closure S = ⊤ := by
-    simpa only [S, Subgroup.closure_union, Subgroup.closure_eq] using hsup
+    simpa only [S, Subgroup.closure_union, Subgroup.closure_eq] using! hsup
   have hcomm : IsMulCommutative (Subgroup.closure (q '' S)) :=
     Subgroup.isMulCommutative_closure (by
-      rintro x ⟨e, he, rfl⟩ y ⟨a, ha, rfl⟩
+      rintro x ⟨e, he, rfl⟩ y ⟨a, ha, rfl⟩ _
       rcases he with he | he
       · exact ((Subgroup.mem_center_iff.mp (hcentral e he)) (q a)).symm
       · rcases ha with ha | ha
         · exact (Subgroup.mem_center_iff.mp (hcentral a ha)) (q e)
-        · simpa only [map_mul] using congrArg q (setLike_mul_comm he ha))
+        · simpa only [map_mul] using! congrArg q (setLike_mul_comm he ha))
   have htop : Subgroup.closure (q '' S) = ⊤ := by
     rw [← MonoidHom.map_closure, hS]
     exact Subgroup.map_top_of_surjective q (QuotientGroup.mk'_surjective C)
@@ -61,6 +64,6 @@ theorem relative_integral_order_mul_index_of_abelian_supplement [Finite G]
     exact Subgroup.commutator_le_left E (⊤ : Subgroup G)
   have h := Subgroup.relIndex_mul_index hle
   change (commutator G).relIndex E * E.index = Nat.card (Abelianization G) at h
-  simpa only [heq] using h
+  simpa only [heq] using! h
 
 end SymmetricSubgroupAsymptotics

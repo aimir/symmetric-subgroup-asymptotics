@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTangentCount
-import SymmetricSubgroupAsymptotics.CFSGThreeSetAvoidance
-import Mathlib.Data.Fin.VecNotation
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBTangentCount
+public import SymmetricSubgroupAsymptotics.CFSGThreeSetAvoidance
+public import Mathlib.Data.Fin.VecNotation
+
+@[expose] public section
 
 /-! Three original singular tangent hyperplanes do not cover the SAME
 singular cone. The common zero vector supplies the strict inequality
 even at field order three. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalBSingularVectorCount
@@ -27,7 +32,7 @@ theorem three_le_card (h2:(2:K)≠0) : 3≤Nat.card K := by
   have hf:Function.Injective f:=by
     intro i j h
     fin_cases i <;> fin_cases j <;> simp_all [f,Ne.symm h1]
-  simpa only [Nat.card_fin] using Nat.card_le_card_of_injective f hf
+  simpa only [Nat.card_fin] using! Nat.card_le_card_of_injective f hf
 
 private theorem tangent_filter_card [Fintype K] (n:ℕ) (v:Index n→K) :
     (Finset.univ.filter (fun w:Cone K n=>(gram K n).toBilin' v w.val=0)).card=

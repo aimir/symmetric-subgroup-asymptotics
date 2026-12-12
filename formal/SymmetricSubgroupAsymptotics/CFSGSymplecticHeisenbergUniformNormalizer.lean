@@ -10,6 +10,7 @@ actual dimension-uniform Heisenberg subgroup. The quotient action is
 the actual natural action in coordinates (b,-a); the central correction
 is divided by two only under the explicit odd-characteristic premise. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -80,6 +81,6 @@ theorem tailHom_range_normalizes (m : ℕ) (hm : 0 < m) (hTwo : (2 : K) ≠ 0) :
   · exact hforward A g
   · intro hg
     have hh := hforward A⁻¹ _ hg
-    simpa only [map_inv, inv_inv, mul_assoc, inv_mul_cancel_left, inv_mul_cancel, mul_one] using hh
+    simpa only [map_inv, inv_inv, mul_assoc, inv_mul_cancel_left, inv_mul_cancel, mul_one] using! hh
 
 end SymmetricSubgroupAsymptotics.CFSGSymplecticHeisenbergUniformNormalizer

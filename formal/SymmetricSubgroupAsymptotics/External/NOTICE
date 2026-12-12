@@ -8,7 +8,7 @@ Burnside port:
   SchurZassenhaus, Burnside.
   Copyright notices in each source are preserved.
   License: Apache License 2.0; see LICENSE-APACHE-2.0.txt.
-  Changes: local import paths and compatibility repairs for pinned Lean 4.30.
+  Changes: local import paths and compatibility repairs for Lean 4.30 and 4.35.0.
 
 Clifford port:
   Qiuzhen-CFSG/CFSG contributors, FormaTheoria finite-group development.
@@ -17,7 +17,9 @@ Clifford port:
   Selected Theory/Representation modules: RepMap, RepEquiv,
   SubrepresentationLattice, Isotypic, ConjugateRep, Clifford.
   License: Apache License 2.0; see LICENSE-APACHE-2.0.txt.
-  Changes: local imports and pinned Lean 4.30 compatibility repairs.
+  Changes: local imports and compatibility repairs for Lean 4.30 and 4.35.0.
+  AxiomMath/CFSG ships the same SubrepresentationLattice file, so
+  Clifford/SubrepresentationLattice.lean now re-exports AxiomMath's copy.
 
 Sharp subgroup interval bound port:
   Sébastien Palcoux and Pablo Spiga, sharp-intermediate-subgroup-bounds.
@@ -25,7 +27,7 @@ Sharp subgroup interval bound port:
   Source revision: 522d6dfcb5d25d47455375e3df0f8a561b7b780b
   Selected modules: Basic, Tree, Escape, Packing, Theta, Decimal, GroupMain.
   License: Apache License 2.0; see LICENSE-APACHE-2.0.txt.
-  Changes: local imports and pinned Lean 4.30 compatibility repairs.
+  Changes: local imports and compatibility repairs for Lean 4.30 and 4.35.0.
 
 Projective-action foundations (mathlib backports):
   David Loeffler, Antoine Chambert-Loir, Yunzhou (Edison) Xie, and mathlib contributors.
@@ -37,5 +39,23 @@ Projective-action foundations (mathlib backports):
   Copyright and author notices in the sources are preserved.
   License: Apache License 2.0; see LICENSE-APACHE-2.0.txt.
   Changes: selected declarations and pinned Lean 4.30 compatibility repairs.
+  The Mathlib pinned for Lean 4.35.0 contains these declarations, so
+  ProjectiveLineStabilizer.lean and ProjectiveSpecialLinearAction.lean now
+  re-export Mathlib's.
   The SL(3) elementary generation/perfectness and PSL(3) simplicity assembly
   are new project proofs. No ATLAS source is included.
+
+AxiomMath CFSG proof excerpts:
+  AxiomMath/CFSG contributors.
+  https://github.com/AxiomMath/CFSG
+  Source revision: 69cb972f587a3ecc035e092253167ff2e303c962
+  Selected proof bodies from the Carrier files SpinBOdd, SpinDOdd and
+  SpinBBridge, SQTK/TypeB2Carrier and Adapters/TypeALinearCandidate, in the
+  files TauCetiSpinBOddStatedProjective, TauCetiSpinDStatedProjective,
+  TauCetiSpinBSymplecticProjective and TauCetiDerivedCentralKernelComparison
+  of SymmetricSubgroupAsymptotics/ (outside this folder). The header of each
+  file names its sources and what it keeps.
+  License: Apache License 2.0; see LICENSE-APACHE-2.0.txt.
+  Changes: namespace and imports; the catalogue corollaries are omitted.
+  AxiomMath/CFSG itself is a Lake dependency, used unmodified; see
+  lake-manifest.json.

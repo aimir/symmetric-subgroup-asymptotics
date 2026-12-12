@@ -10,6 +10,7 @@ source into the ORIGINAL rank-three order-two unitary model. Determinant
 correction, the literal signed-form change of basis and the full actual
 projective cover are all retained; no GU order or splitting is supplied. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGUnitaryBinaryRankThreePauliEmbedding
@@ -25,7 +26,7 @@ private def traceParameter (q : CFSG.PrimePower) : q.Extension 2 :=
 
 private theorem traceParameter_spec (q : CFSG.PrimePower) :
     definingFieldAutomorphism q 2 (traceParameter q)+traceParameter q=1 := by
-  simpa only [add_comm] using Classical.choose_spec
+  simpa only [add_comm] using! Classical.choose_spec
     (CFSGTwistedAQuadraticTrace.exists_trace_eq_fixed q 1 (map_one _))
 
 private def corrected (q : CFSG.PrimePower) (hq : q.order=2) :
@@ -51,10 +52,10 @@ private theorem corrected_isometric (q : CFSG.PrimePower) (hq : q.order=2) (A : 
     (QuaternaryUnitaryFieldTransport.preserves_identity_form P q hq A)
   have hh := reindex_isometry index (definingFieldAutomorphism q 2).toRingHom
     (1 : Matrix (P ⊕ Unit) (P ⊕ Unit) (q.Extension 2)) B.val
-    (by simpa only [Matrix.mul_one] using hB)
+    (by simpa only [Matrix.mul_one] using! hB)
   have h1 : Matrix.reindex index index (1 : Matrix (P ⊕ Unit) (P ⊕ Unit) (q.Extension 2))=1 :=
     (Matrix.reindexAlgEquiv (q.Extension 2) (q.Extension 2) index).map_one
-  simpa only [h1,Matrix.mul_one] using hh
+  simpa only [h1,Matrix.mul_one] using! hh
 
 private def signedHom (q : CFSG.PrimePower) (hq : q.order=2) :
     Source →* (Matrix (Fin 4) (Fin 4) (q.Extension 2))ˣ :=

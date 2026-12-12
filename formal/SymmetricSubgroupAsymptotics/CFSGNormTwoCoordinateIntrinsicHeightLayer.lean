@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeightLayerCoordinates
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateAllRootParameters
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateHeightLayerCoordinates
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateAllRootParameters
+
+@[expose] public section
 
 /-! Intrinsic exact-height coordinates use the ACTUAL root lines,
 not independently chosen scalar charts. Their product is the literal
 height-layer quotient; a single coordinate is exactly its root-line
 inclusion. This permits twisted coordinate peeling without chart signs. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateIntrinsicHeightLayer

@@ -4,6 +4,9 @@ import Mathlib.GroupTheory.Sylow
 /-! An alternating Sylow two-subgroup inside a symmetric Sylow is
 exactly its even part, with the literal subtype embedding retained. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 
@@ -16,7 +19,7 @@ theorem comap_eq {X : Type*} [Fintype X] [DecidableEq X]
     (Q : Subgroup (Perm X)).comap (alternatingGroup X).subtype =
       (P : Subgroup (alternatingGroup X)) := by
   letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-  apply P.is_maximal' (Q.isPGroup'.comap_of_injective _ (alternatingGroup X).subtype_injective)
+  apply P.maximal_isPGroup.eq_of_ge (Q.isPGroup'.comap_of_injective _ (alternatingGroup X).subtype_injective)
   intro g hg
   exact hPQ ⟨g, hg, rfl⟩
 

@@ -1,10 +1,15 @@
-import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitarySingularPointAction
-import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalSubspaceHom
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTwistedAUnitarySingularPointAction
+public import SymmetricSubgroupAsymptotics.CFSGHermitianMaximalSubspaceHom
+
+@[expose] public section
 
 /-! Actual original-model unitary automorphisms act on maximal literal
 signed-isotropic subspaces, with their singular-point incidence retained.
 The point carrier is all singular lines, as previously proved by words. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

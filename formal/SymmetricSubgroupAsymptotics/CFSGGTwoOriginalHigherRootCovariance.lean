@@ -1,11 +1,16 @@
-import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalExceptionalWeylWords
-import SymmetricSubgroupAsymptotics.CFSGGTwoExceptionalPositiveDirections
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGGTwoOriginalExceptionalWeylWords
+public import SymmetricSubgroupAsymptotics.CFSGGTwoExceptionalPositiveDirections
+
+@[expose] public section
 
 /-! The signed higher-root calculation is reflected back into the SAME
 original Model through its proved unconditional native equivalence. The
 2/4 exchange has a minus sign; no unsigned root-family identification
 or original image-faithfulness premise is assumed. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGGTwoOriginalHigherRootCovariance

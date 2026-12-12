@@ -61,7 +61,7 @@ noncomputable def degreeFourFullBinaryTopInjectionData
     have hq := QuotientGroup.eq_one_iff (N := Vbar) (a.1 : Q)
     exact (hmem.trans (and_iff_right a.2)).trans hq.symm
   have hkerRange : proj.ker = f.rangeRestrict.ker := by
-    simpa only [MonoidHom.ker_rangeRestrict] using hker
+    simpa only [MonoidHom.ker_rangeRestrict] using! hker
   let e : Multiplicative (sigma.asModule ⧸ T.toSubmodule) ≃* f.range :=
     (QuotientGroup.liftEquiv proj.ker hproj rfl).symm.trans
       (QuotientGroup.liftEquiv proj.ker
@@ -117,7 +117,7 @@ theorem degreeFourFullBinaryTopInjection_conjugate_mk
   let q := QuotientGroup.mk' (degreeFourTranslationImage block P N)
   have h := C.quotientRepresentation_apply g (C.equiv.symm (Multiplicative.ofAdd v))
   have hh := congrArg (fun z : C.V => q ((C.equiv.symm (Multiplicative.ofAdd z)).1)) h
-  simpa only [MulEquiv.apply_symm_apply,MulEquiv.symm_apply_apply,map_mul,map_inv] using hh
+  simpa only [MulEquiv.apply_symm_apply,MulEquiv.symm_apply_apply,map_mul,map_inv] using! hh
 
 end Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer
 end SymmetricSubgroupAsymptotics

@@ -1,9 +1,14 @@
-import SymmetricSubgroupAsymptotics.CFSGTrialityD4CentralWordStabilizer
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGTrialityD4CentralWordStabilizer
+
+@[expose] public section
 
 /-! The two actual outer-root possibilities determine all four columns
 of a triality-commuting word fixing the central root. Its full integral
 action is the identity or the checked relative word SLSLS. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical Matrix

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.PGroupPrimeIndexChain
-import SymmetricSubgroupAsymptotics.PrimitiveBlockFibre
-import SymmetricSubgroupAsymptotics.BinaryPairFrameEquivariance
+module
+
+public import SymmetricSubgroupAsymptotics.PGroupPrimeIndexChain
+public import SymmetricSubgroupAsymptotics.PrimitiveBlockFibre
+public import SymmetricSubgroupAsymptotics.BinaryPairFrameEquivariance
+
+@[expose] public section
 
 /-! A transitive finite 2-group has a pair frame on its original points.
 The pairs are the actual fibres belonging to a cover of the original point
@@ -11,22 +15,22 @@ set_option autoImplicit false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics
 
-private def pairFibreBitEquiv {X I : Type*} [Finite X]
+def TransitiveBinaryPairFrame.pairFibreBitEquiv {X I : Type*} [Finite X]
     (b : X → I) (hcard : ∀ i, Nat.card {x : X // b x=i}=2) (i : I) :
     ZMod 2 ≃ {x : X // b x=i} := by
   letI := Fintype.ofFinite {x : X // b x=i}
   exact Fintype.equivOfCardEq (by
     simp only [← Nat.card_eq_fintype_card, Nat.card_zmod, hcard])
 
-private def pairFibreFrame {X I : Type*} [Finite X]
+def TransitiveBinaryPairFrame.pairFibreFrame {X I : Type*} [Finite X]
     (b : X → I) (hcard : ∀ i, Nat.card {x : X // b x=i}=2) : I × ZMod 2 ≃ X :=
   (Equiv.sigmaEquivProd I (ZMod 2)).symm.trans
-    ((Equiv.sigmaCongrRight (pairFibreBitEquiv b hcard)).trans (Equiv.sigmaFiberEquiv b))
+    ((Equiv.sigmaCongrRight (TransitiveBinaryPairFrame.pairFibreBitEquiv b hcard)).trans (Equiv.sigmaFiberEquiv b))
 
 private theorem pairFibreFrame_map {X I : Type*} [Finite X]
     (b : X → I) (hcard : ∀ i, Nat.card {x : X // b x=i}=2) (p : I × ZMod 2) :
-    b (pairFibreFrame b hcard p)=p.1 :=
-  (pairFibreBitEquiv b hcard p.1 p.2).property
+    b (TransitiveBinaryPairFrame.pairFibreFrame b hcard p)=p.1 :=
+  (TransitiveBinaryPairFrame.pairFibreBitEquiv b hcard p.1 p.2).property
 
 /-- An actual equivariant map whose complete fibres have two points gives
 a frame with exactly the supplied original top action. -/
@@ -34,14 +38,14 @@ def binaryPairFrameOfFibreCardTwo {X I : Type*} [Finite X]
     (U : Subgroup (Equiv.Perm X)) (top : U →* Equiv.Perm I) (b : X → I)
     (hb : ∀ (u : U) x, b ((u : Equiv.Perm X) x)=top u (b x))
     (hcard : ∀ i, Nat.card {x : X // b x=i}=2) : BinaryPairFrame U I where
-  frame := pairFibreFrame b hcard
+  frame := TransitiveBinaryPairFrame.pairFibreFrame b hcard
   top := top
   intertwine u p := by
-    have hinv (x : X) : ((pairFibreFrame b hcard).symm x).1 = b x := by
-      have h := pairFibreFrame_map b hcard ((pairFibreFrame b hcard).symm x)
+    have hinv (x : X) : ((TransitiveBinaryPairFrame.pairFibreFrame b hcard).symm x).1 = b x := by
+      have h := pairFibreFrame_map b hcard ((TransitiveBinaryPairFrame.pairFibreFrame b hcard).symm x)
       simpa only [Equiv.apply_symm_apply] using h.symm
-    exact (hinv ((u : Equiv.Perm X) (pairFibreFrame b hcard p))).trans
-      ((hb u (pairFibreFrame b hcard p)).trans
+    exact (hinv ((u : Equiv.Perm X) (TransitiveBinaryPairFrame.pairFibreFrame b hcard p))).trans
+      ((hb u (TransitiveBinaryPairFrame.pairFibreFrame b hcard p)).trans
         (congrArg (fun i : I => top u i) (pairFibreFrame_map b hcard p)))
 
 @[simp] theorem binaryPairFrameOfFibreCardTwo_map {X I : Type*} [Finite X]

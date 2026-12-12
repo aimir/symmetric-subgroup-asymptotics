@@ -10,6 +10,9 @@ AI usage: Developed with assistance from Claude Code (Fable 5, 1M context,
 high reasoning).
 -/
 import SymmetricSubgroupAsymptotics.External.CFSG.Certificates.Mathieu24.Certificates.StabilizerChain
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 
 /-!
 # Orbit equalities for the stabilizer chain
@@ -40,7 +43,7 @@ open StabilizerChain SteinerSystem
 
 theorem first_orbit_M24_witness (x : Fin 24) :
     ∃ g : M24, g.1 (23 : Fin 24) = x :=
-  ⟨Word.toM24 (levelOneWord x), by simpa using levelOneWord_maps_last_all x⟩
+  ⟨Word.toM24 (levelOneWord x), by simpa using! levelOneWord_maps_last_all x⟩
 
 theorem orbit_last_eq_univ : MulAction.orbit M24 (23 : Fin 24) = Set.univ := by
   ext x
@@ -49,7 +52,7 @@ theorem orbit_last_eq_univ : MulAction.orbit M24 (23 : Fin 24) = Set.univ := by
     exact Set.mem_univ x
   · intro _
     obtain ⟨g, hg⟩ := first_orbit_M24_witness x
-    exact ⟨g, by simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using hg⟩
+    exact ⟨g, by simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! hg⟩
 
 theorem orbit_last_ncard : (MulAction.orbit M24 (23 : Fin 24)).ncard = 24 := by
   rw [orbit_last_eq_univ, Set.ncard_univ]
@@ -78,14 +81,14 @@ theorem stab23_orbit_22_eq :
   · rintro ⟨g, hg⟩ hx23
     have hfix : g.1.1 (23 : Fin 24) = 23 := by
       have hg23 := (MulAction.mem_stabilizer_iff.mp g.2)
-      simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using hg23
+      simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! hg23
     have hmap : g.1.1 (22 : Fin 24) = 23 := by
-      simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx23] using hg
+      simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx23] using! hg
     have h2223 : (22 : Fin 24) = 23 := g.1.1.injective (by rw [hmap, hfix])
     exact (by decide : (22 : Fin 24) ≠ 23) h2223
   · intro hx
     obtain ⟨g, hg⟩ := second_orbit_stabilizer_witness x hx
-    exact ⟨g, by simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using hg⟩
+    exact ⟨g, by simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! hg⟩
 
 theorem stab23_orbit_22_ncard :
     (MulAction.orbit (MulAction.stabilizer M24 (23 : Fin 24)) (22 : Fin 24)).ncard = 23 := by
@@ -129,22 +132,22 @@ theorem stab2322_orbit_zero_eq :
     · intro hx23
       have hfix23 : g.1.1.1 (23 : Fin 24) = 23 := by
         have h := (MulAction.mem_stabilizer_iff.mp g.1.2)
-        simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using h
+        simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! h
       have hmap : g.1.1.1 (0 : Fin 24) = 23 := by
-        simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx23] using hg
+        simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx23] using! hg
       have h023 : (0 : Fin 24) = 23 := g.1.1.1.injective (by rw [hmap, hfix23])
       exact (by decide : (0 : Fin 24) ≠ 23) h023
     · intro hx22
       have hfix22 : g.1.1.1 (22 : Fin 24) = 22 := by
         have h := (MulAction.mem_stabilizer_iff.mp g.2)
-        simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using h
+        simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! h
       have hmap : g.1.1.1 (0 : Fin 24) = 22 := by
-        simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx22] using hg
+        simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx22] using! hg
       have h022 : (0 : Fin 24) = 22 := g.1.1.1.injective (by rw [hmap, hfix22])
       exact (by decide : (0 : Fin 24) ≠ 22) h022
   · rintro ⟨hx23, hx22⟩
     obtain ⟨g, hg⟩ := third_orbit_stabilizer_witness x hx23 hx22
-    exact ⟨g, by simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using hg⟩
+    exact ⟨g, by simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! hg⟩
 
 theorem stab2322_orbit_zero_ncard :
     (MulAction.orbit
@@ -204,30 +207,30 @@ theorem stab23220_orbit_one_eq :
     · intro hx23
       have hfix23 : g.1.1.1.1 (23 : Fin 24) = 23 := by
         have h := (MulAction.mem_stabilizer_iff.mp g.1.1.2)
-        simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using h
+        simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! h
       have hmap : g.1.1.1.1 (1 : Fin 24) = 23 := by
-        simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx23] using hg
+        simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx23] using! hg
       have h123 : (1 : Fin 24) = 23 := g.1.1.1.1.injective (by rw [hmap, hfix23])
       exact (by decide : (1 : Fin 24) ≠ 23) h123
     · intro hx22
       have hfix22 : g.1.1.1.1 (22 : Fin 24) = 22 := by
         have h := (MulAction.mem_stabilizer_iff.mp g.1.2)
-        simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using h
+        simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! h
       have hmap : g.1.1.1.1 (1 : Fin 24) = 22 := by
-        simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx22] using hg
+        simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx22] using! hg
       have h122 : (1 : Fin 24) = 22 := g.1.1.1.1.injective (by rw [hmap, hfix22])
       exact (by decide : (1 : Fin 24) ≠ 22) h122
     · intro hx0
       have hfix0 : g.1.1.1.1 (0 : Fin 24) = 0 := by
         have h := (MulAction.mem_stabilizer_iff.mp g.2)
-        simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using h
+        simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! h
       have hmap : g.1.1.1.1 (1 : Fin 24) = 0 := by
-        simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx0] using hg
+        simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx0] using! hg
       have h10 : (1 : Fin 24) = 0 := g.1.1.1.1.injective (by rw [hmap, hfix0])
       exact (by decide : (1 : Fin 24) ≠ 0) h10
   · rintro ⟨hx23, hx22, hx0⟩
     obtain ⟨g, hg⟩ := fourth_orbit_stabilizer_witness x hx23 hx22 hx0
-    exact ⟨g, by simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using hg⟩
+    exact ⟨g, by simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! hg⟩
 
 theorem stab23220_orbit_one_ncard :
     (MulAction.orbit
@@ -303,38 +306,38 @@ theorem stab232201_orbit_two_eq :
     · intro hx23
       have hfix23 : g.1.1.1.1.1 (23 : Fin 24) = 23 := by
         have h := (MulAction.mem_stabilizer_iff.mp g.1.1.1.2)
-        simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using h
+        simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! h
       have hmap : g.1.1.1.1.1 (2 : Fin 24) = 23 := by
-        simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx23] using hg
+        simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx23] using! hg
       have h223 : (2 : Fin 24) = 23 := g.1.1.1.1.1.injective (by rw [hmap, hfix23])
       exact (by decide : (2 : Fin 24) ≠ 23) h223
     · intro hx22
       have hfix22 : g.1.1.1.1.1 (22 : Fin 24) = 22 := by
         have h := (MulAction.mem_stabilizer_iff.mp g.1.1.2)
-        simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using h
+        simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! h
       have hmap : g.1.1.1.1.1 (2 : Fin 24) = 22 := by
-        simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx22] using hg
+        simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx22] using! hg
       have h222 : (2 : Fin 24) = 22 := g.1.1.1.1.1.injective (by rw [hmap, hfix22])
       exact (by decide : (2 : Fin 24) ≠ 22) h222
     · intro hx0
       have hfix0 : g.1.1.1.1.1 (0 : Fin 24) = 0 := by
         have h := (MulAction.mem_stabilizer_iff.mp g.1.2)
-        simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using h
+        simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! h
       have hmap : g.1.1.1.1.1 (2 : Fin 24) = 0 := by
-        simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx0] using hg
+        simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx0] using! hg
       have h20 : (2 : Fin 24) = 0 := g.1.1.1.1.1.injective (by rw [hmap, hfix0])
       exact (by decide : (2 : Fin 24) ≠ 0) h20
     · intro hx1
       have hfix1 : g.1.1.1.1.1 (1 : Fin 24) = 1 := by
         have h := (MulAction.mem_stabilizer_iff.mp g.2)
-        simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using h
+        simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! h
       have hmap : g.1.1.1.1.1 (2 : Fin 24) = 1 := by
-        simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx1] using hg
+        simpa [Subgroup.smul_def, Equiv.Perm.smul_def, hx1] using! hg
       have h21 : (2 : Fin 24) = 1 := g.1.1.1.1.1.injective (by rw [hmap, hfix1])
       exact (by decide : (2 : Fin 24) ≠ 1) h21
   · rintro ⟨hx23, hx22, hx0, hx1⟩
     obtain ⟨g, hg⟩ := fifth_orbit_stabilizer_witness x hx23 hx22 hx0 hx1
-    exact ⟨g, by simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using hg⟩
+    exact ⟨g, by simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! hg⟩
 
 theorem stab232201_orbit_two_ncard :
     (MulAction.orbit
@@ -432,21 +435,21 @@ theorem stab2322012_orbit_five_eq :
   · rintro ⟨g, hg⟩
     have hfix23 : g.1.1.1.1.1.1 (23 : Fin 24) = 23 := by
       have h := (MulAction.mem_stabilizer_iff.mp g.1.1.1.1.2)
-      simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using h
+      simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! h
     have hfix22 : g.1.1.1.1.1.1 (22 : Fin 24) = 22 := by
       have h := (MulAction.mem_stabilizer_iff.mp g.1.1.1.2)
-      simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using h
+      simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! h
     have hfix0 : g.1.1.1.1.1.1 (0 : Fin 24) = 0 := by
       have h := (MulAction.mem_stabilizer_iff.mp g.1.1.2)
-      simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using h
+      simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! h
     have hfix1 : g.1.1.1.1.1.1 (1 : Fin 24) = 1 := by
       have h := (MulAction.mem_stabilizer_iff.mp g.1.2)
-      simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using h
+      simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! h
     have hfix2 : g.1.1.1.1.1.1 (2 : Fin 24) = 2 := by
       have h := (MulAction.mem_stabilizer_iff.mp g.2)
-      simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using h
+      simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! h
     have hmap : g.1.1.1.1.1.1 (5 : Fin 24) = x := by
-      simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using hg
+      simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! hg
     have hB0 : blockMap g.1.1.1.1.1.1 blockB0 = blockB0 :=
       blockMap_B0_of_fixes g.1.1.1.1.1.1 (M24_preserves_octads g.1.1.1.1.1).1
         hfix23 hfix22 hfix0 hfix1 hfix2
@@ -460,7 +463,7 @@ theorem stab2322012_orbit_five_eq :
   · intro hx
     have hxc : x ∈ blockB0ᶜ := Finset.mem_coe.mp hx
     obtain ⟨g, hg⟩ := sixth_orbit_stabilizer_witness x hxc
-    exact ⟨g, by simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using hg⟩
+    exact ⟨g, by simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! hg⟩
 
 theorem stab2322012_orbit_five_ncard :
     (MulAction.orbit
@@ -578,21 +581,21 @@ theorem stab23220125_orbit_three_eq :
   · rintro ⟨g, hg⟩
     have hfix23 : g.1.1.1.1.1.1.1 (23 : Fin 24) = 23 := by
       have h := (MulAction.mem_stabilizer_iff.mp g.1.1.1.1.1.2)
-      simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using h
+      simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! h
     have hfix22 : g.1.1.1.1.1.1.1 (22 : Fin 24) = 22 := by
       have h := (MulAction.mem_stabilizer_iff.mp g.1.1.1.1.2)
-      simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using h
+      simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! h
     have hfix0 : g.1.1.1.1.1.1.1 (0 : Fin 24) = 0 := by
       have h := (MulAction.mem_stabilizer_iff.mp g.1.1.1.2)
-      simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using h
+      simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! h
     have hfix1 : g.1.1.1.1.1.1.1 (1 : Fin 24) = 1 := by
       have h := (MulAction.mem_stabilizer_iff.mp g.1.1.2)
-      simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using h
+      simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! h
     have hfix2 : g.1.1.1.1.1.1.1 (2 : Fin 24) = 2 := by
       have h := (MulAction.mem_stabilizer_iff.mp g.1.2)
-      simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using h
+      simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! h
     have hmap : g.1.1.1.1.1.1.1 (3 : Fin 24) = x := by
-      simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using hg
+      simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! hg
     have hB0 : blockMap g.1.1.1.1.1.1.1 blockB0 = blockB0 :=
       blockMap_B0_of_fixes g.1.1.1.1.1.1.1 (M24_preserves_octads g.1.1.1.1.1.1).1
         hfix23 hfix22 hfix0 hfix1 hfix2
@@ -614,7 +617,7 @@ theorem stab23220125_orbit_three_eq :
   · intro hx
     have hxor := mem_targets_iff x (Finset.mem_coe.mp hx)
     obtain ⟨g, hg⟩ := seventh_orbit_stabilizer_witness x hxor
-    exact ⟨g, by simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using hg⟩
+    exact ⟨g, by simpa [Subgroup.smul_def, Equiv.Perm.smul_def] using! hg⟩
 
 set_option maxHeartbeats 3200000 in
 theorem stab23220125_orbit_three_ncard :

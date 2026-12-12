@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationChainCommutators
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSignedRootLineTransport
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationInitialRootMatrices
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationChainCommutators
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationSignedRootLineTransport
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalDGenerationInitialRootMatrices
+
+@[expose] public section
 
 /-! Once the actual short line and pure Weyl word have been recovered,
 the two last-coordinate star lines propagate around the entire signed
@@ -59,7 +63,14 @@ theorem initial_star_pair (s : ℕ) (H : Subgroup (Mat K (s + 4))ˣ)
   constructor
   · exact h0
   · apply inverse_coxeter_line_transfer K (s + 2) H hW (Sum.inl 0) (Sum.inr (last (s + 2)))
-    simpa only [hm, hN] using h1
+    rw [hm, hN]
+    change HasRootLine H (rootArray K (Sum.inl (second s)) (Sum.inl (last (s + 2))))
+    have hArray : (rootArray K (Sum.inl (second s)) (Sum.inl (last (s + 2))) :
+        K → Mat K (s + 4)) = chainArray (second s) (last (s + 2)) := by
+      funext a
+      unfold rootArray chainArray paired
+      rfl
+    exact hArray.symm ▸ h1
 
 def column (s : ℕ) (side : Bool) (j : Fin (s + 3)) : Index (s + 4) :=
   if side then Sum.inr j.castSucc else Sum.inl j.castSucc

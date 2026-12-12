@@ -1,14 +1,19 @@
-import SymmetricSubgroupAsymptotics.CFSGHyperbolicPerpSingularWitness
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGramNondegenerate
-import SymmetricSubgroupAsymptotics.CFSGOrthogonalBParabolicColumn
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Abel
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGHyperbolicPerpSingularWitness
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBGramNondegenerate
+public import SymmetricSubgroupAsymptotics.CFSGOrthogonalBParabolicColumn
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 /-! Two nonorthogonal middle-normalized original singular vectors have
 a middle-normalized singular common neighbour unless they are actual
 antipodes. The witness is built using the original positive space and
 a genuine hyperbolic pair in the actual common perpendicular. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix
@@ -47,7 +52,7 @@ theorem restricted_middle_ne_zero (h2 : (2 : K) ≠ 0) (n : ℕ)
     have hvm' : B v m = 1 := (pairing_middle K n v).trans hvm
     have hwm' : B w m = 1 := (pairing_middle K n w).trans hwm
     simp only [hvm', hwm', mul_one] at hp
-    exact sub_eq_zero.mp (by simpa only [sub_sub] using hp)
+    exact sub_eq_zero.mp (by simpa only [sub_sub] using! hp)
   have hc2 : B v w = 2 := by
     have hh := congrArg (fun x : Index n → K => x (middle n)) heq
     simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, hvm, hwm, mul_one] at hh
@@ -55,7 +60,7 @@ theorem restricted_middle_ne_zero (h2 : (2 : K) ≠ 0) (n : ℕ)
     rw [hmm] at hh
     field_simp [hc] at hh
     have hh' := (eq_div_iff (show B v w ≠ 0 from hc)).mp hh
-    simpa only [one_mul, one_add_one_eq_two] using hh'
+    simpa only [one_mul, one_add_one_eq_two] using! hh'
   have hscl : (2 : K) * (B v w)⁻¹ = 1 := by rw [hc2, mul_inv_cancel₀ h2]
   have heq2 := congrArg (fun x : Index n → K => (2 : K) • x) heq
   simp only [smul_add, smul_smul, hscl, one_smul] at heq2

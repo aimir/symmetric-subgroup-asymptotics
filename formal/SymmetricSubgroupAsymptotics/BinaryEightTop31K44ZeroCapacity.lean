@@ -5,6 +5,9 @@ import SymmetricSubgroupAsymptotics.BinaryRegularEightNaturalRegistryCharts
 /-! ONE zero-axis joint capacity in the small31/K44 source. Only the
 actual three-dimensional kernel coordinates and64 original top rows occur. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option Elab.async false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1000000
@@ -26,10 +29,10 @@ theorem coordinate_capacity :
   have hf : Nat.card {v : V // v ∈ chart44.space ∧ ∀ t : H,
       rho t v-v ∈ chart0.space} ≤ 2 :=
     BinaryCoordinateFixedTopCardBounds.fixed_card_le_coordinate_count rho chart44 chart0
-      generators 2 (by simpa only [Nat.card_eq_fintype_card] using fixed_count)
+      generators 2 (by simpa only [Nat.card_eq_fintype_card] using! fixed_count)
   have ht : Nat.card {t : H // ∀ v, v ∈ chart44.space → rho t v-v ∈ chart0.space} ≤ 16 := by
-    simpa only [true_and] using BinaryCoordinateFixedTopCardBounds.top_card_le
+    simpa only [true_and] using! BinaryCoordinateFixedTopCardBounds.top_card_le
       rho chart44 chart0 rowEquiv (fun _ => True) 16
-      (by simpa only [Nat.card_eq_fintype_card,true_and] using top_count)
+      (by simpa only [Nat.card_eq_fintype_card,true_and] using! top_count)
   exact (Nat.mul_le_mul hf ht).trans (by norm_num)
 end SymmetricSubgroupAsymptotics.BinaryEightTop31K44ZeroCapacity

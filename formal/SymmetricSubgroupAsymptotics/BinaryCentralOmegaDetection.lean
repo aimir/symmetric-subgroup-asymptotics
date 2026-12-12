@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.BinaryNormalCharacterCriterion
+module
+
+public import SymmetricSubgroupAsymptotics.BinaryNormalCharacterCriterion
+
+@[expose] public section
 
 /-! The actual central involution subgroup detects every nontrivial normal
 subgroup of a finite binary group. Joint kernels faithful there are faithful

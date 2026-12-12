@@ -4,6 +4,9 @@ import SymmetricSubgroupAsymptotics.CFSGAffineComponentOrderCapacity
 /-! The original degree32 affine component uses the same actual quotient
 trace and the proved all-source binary-five chief bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.ComponentSource
@@ -41,6 +44,6 @@ def of_localDegree_thirtyTwo_order
       affineTrace_abelianLength_eq]
     change C.d+Q.tower.abelianLength ≤ 9
     omega
-  · simpa only [hr] using (by decide : 54272*9+38400 ≤ 25575*32)
+  · simpa only [hr] using! (by decide : 54272*9+38400 ≤ 25575*32)
 
 end SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.ComponentSource

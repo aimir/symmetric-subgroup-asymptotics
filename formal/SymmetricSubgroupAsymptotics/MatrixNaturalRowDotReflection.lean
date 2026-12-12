@@ -1,5 +1,9 @@
-import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixData
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.MatrixData
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 /-! Natural-arithmetic reflection for one actual MatrixData row-dot-column.
 Raw coefficient bindings are proved separately, once, before arithmetic.

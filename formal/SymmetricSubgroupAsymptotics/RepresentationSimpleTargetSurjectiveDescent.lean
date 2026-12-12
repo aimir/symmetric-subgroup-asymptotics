@@ -28,7 +28,7 @@ theorem representation_isSimpleModule_of_comp
     [IsSimpleModule k[G] (inflatedRepresentation gamma sigma).asModule] :
     IsSimpleModule k[H] sigma.asModule := by
   let phi := MonoidAlgebra.mapDomainRingHom k gamma
-  letI : RingHomSurjective phi := ⟨Finsupp.mapDomain_surjective hgamma⟩
+  letI : RingHomSurjective phi := ⟨monoidAlgebra_mapDomainRingHom_surjective (k := k) gamma hgamma⟩
   let f : (inflatedRepresentation gamma sigma).asModule →ₛₗ[phi] sigma.asModule :=
     { toFun := fun x ↦ x
       map_add' := by intro x y; rfl

@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLiftedNormalizer
-import SymmetricSubgroupAsymptotics.CFSGSolubleNormalizerProduct
-import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordTorus
+module
+
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoCoordinateLiftedNormalizer
+public import SymmetricSubgroupAsymptotics.CFSGSolubleNormalizerProduct
+public import SymmetricSubgroupAsymptotics.CFSGNormTwoGeckWeylWordTorus
+
+@[expose] public section
 
 /-! Solubility of the actual positive-group normalizer inside the original
 coordinate elementary group. This theorem does not assert that the positive
@@ -32,7 +36,7 @@ def positiveWordGroup (K : Type) [Field K] : Subgroup
 theorem positiveWordGroup_soluble (K : Type) [Field K]
     (ε : Fin r→ℤ) (hε : ∀i,ε i*ε i=1)
     (hA : ∀i j,ε i*|A i j|=A j i*ε j)
-    [IsSolvable (diagramGroup A)] : IsSolvable (positiveWordGroup A hd hs hp ho K) := by
+    [Group.IsSolvable (diagramGroup A)] : Group.IsSolvable (positiveWordGroup A hd hs hp ho K) := by
   letI := liftedPositive_soluble A hd hs hp ho K ε hε hA
   exact solvable_of_surjective
     (f:=((MonoidHom.fst _ _).comp (liftedPositive A hd hs hp ho K).subtype).rangeRestrict)
@@ -44,7 +48,7 @@ theorem wordUnit_mem_canonical (K : Type) [Field K] (w : List (Fin r)) :
   | nil=>exact Subgroup.one_mem _
   | cons i w ih=>
     apply (canonicalElementaryGroup (realizationData A hs hp b₀ s₀) K).mul_mem _ ih
-    simpa only [parameterWeyl_one] using parameterWeyl_mem A hs hp b₀ s₀ K i 1
+    simpa only [parameterWeyl_one] using! parameterWeyl_mem A hs hp b₀ s₀ K i 1
 
 theorem positiveWordGroup_le_normalizer_borel (K : Type) [Field K] :
     positiveWordGroup A hd hs hp ho K≤Subgroup.normalizer
@@ -63,7 +67,7 @@ theorem positiveWordGroup_le_normalizer_borel (K : Type) [Field K] :
 theorem normalizer_inter_model_soluble (K : Type) [Field K]
     (ε : Fin r→ℤ) (hε : ∀i,ε i*ε i=1)
     (hA : ∀i j,ε i*|A i j|=A j i*ε j)
-    [IsSolvable (diagramGroup A)] : IsSolvable
+    [Group.IsSolvable (diagramGroup A)] : Group.IsSolvable
     ↥(Subgroup.normalizer (rootGroup A hs hp b₀ s₀ K false : Set _) ⊓
       canonicalElementaryGroup (realizationData A hs hp b₀ s₀) K) := by
   let B := borelEnvelope A hs hp b₀ s₀ K
@@ -81,9 +85,9 @@ theorem normalizer_inter_model_soluble (K : Type) [Field K]
     have hfst : wordUnit A hs hp b₀ s₀ K w=x.val.1 := congrArg Prod.fst hw
     rw [←hfst]
     exact wordUnit_mem_canonical A hd hs hp ho K w
-  letI : IsSolvable B := borelEnvelope_soluble A hs hp b₀ s₀ coordinateHeight
+  letI : Group.IsSolvable B := borelEnvelope_soluble A hs hp b₀ s₀ coordinateHeight
     (simple_height A hd hs hp ho) K
-  letI : IsSolvable W := positiveWordGroup_soluble A hd hs hp ho K ε hε hA
+  letI : Group.IsSolvable W := positiveWordGroup_soluble A hd hs hp ho K ε hε hA
   apply CFSGSolubleNormalizerProduct.soluble_of_product_cover N B W hB hW
     (positiveWordGroup_le_normalizer_borel A hd hs hp ho K)
   intro g hg

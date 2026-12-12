@@ -5,6 +5,7 @@ import Mathlib.Tactic.FinCases
 /-! A centralizing automorphism sends each remaining basis vector outside
 the span of the three orbit images. The chart retains this independence. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Classical BigOperators
@@ -54,7 +55,7 @@ theorem card_le_of_basis_triple [Finite V] [Finite I]
     have hh := (b.map a.val).linearIndependent.notMem_span_image hl
     have hh' : a.val (b l.val) ∉ Submodule.span K
         (Set.range (fun r : Fin 3 => (b.map a.val) (idx r))) := by
-      simpa only [← Set.range_comp, Function.comp_def, Module.Basis.map_apply] using hh
+      simpa only [← Set.range_comp, Function.comp_def, Module.Basis.map_apply] using! hh
     rw [hframe a] at hh'
     exact hh'
   let chart : {a : V ≃ₗ[K] V // Commute e a} →
@@ -75,11 +76,11 @@ theorem card_le_of_basis_triple [Finite V] [Finite I]
     intro l
     change a.val (b l) = a'.val (b l)
     by_cases hli : l = i
-    · simpa only [hli] using hi
+    · simpa only [hli] using! hi
     by_cases hlj : l = j
-    · simpa only [hlj] using hj
+    · simpa only [hlj] using! hj
     by_cases hlk : l = k
-    · simpa only [hlk] using hk
+    · simpa only [hlk] using! hk
     exact congrArg (fun z : ((u : U) ×
       (J → {v : V // v ∉ Submodule.span K (Set.range (s u))})) =>
         (z.2 ⟨l, hli, hlj, hlk⟩).val) haa
@@ -87,8 +88,8 @@ theorem card_le_of_basis_triple [Finite V] [Finite I]
   letI : Fintype U := Fintype.ofFinite U
   have hJ : Nat.card J = Nat.card I - 3 := by
     let f : J ≃ ↥(({i, j, k} : Finset I)ᶜ) := {
-      toFun := fun l => ⟨l.val, by simpa using l.property⟩
-      invFun := fun l => ⟨l.val, by simpa using l.property⟩
+      toFun := fun l => ⟨l.val, by simpa using! l.property⟩
+      invFun := fun l => ⟨l.val, by simpa using! l.property⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
     have ht : ({i, j, k} : Finset I).card = 3 := by simp [hij, hik, hjk]
@@ -137,7 +138,7 @@ theorem card_le_of_independent_triple [Finite V]
     (by rw [hi, hj]) (by rw [hj, hk])
   letI : Fintype B := Fintype.ofFinite B
   have hd : Module.finrank K V = Nat.card B := by
-    simpa only [Nat.card_eq_fintype_card] using Module.finrank_eq_card_basis b
-  simpa only [hd] using hc
+    simpa only [Nat.card_eq_fintype_card] using! Module.finrank_eq_card_basis b
+  simpa only [hd] using! hc
 
 end SymmetricSubgroupAsymptotics.LinearCentralizerTripleSharpEvaluation

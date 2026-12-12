@@ -7,6 +7,7 @@ code separating fixed-free general-linear conjugacy pays the other
 classes. The remaining polynomial multiplicity code is explicit, not
 silently treated as a proved numerical bound. -/
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 open scoped Matrix

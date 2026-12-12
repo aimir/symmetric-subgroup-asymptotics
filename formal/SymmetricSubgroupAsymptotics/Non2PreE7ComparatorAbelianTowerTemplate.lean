@@ -1,6 +1,10 @@
-import SymmetricSubgroupAsymptotics.FusionCarrierAnnihilatorYonedaIncidence
-import SymmetricSubgroupAsymptotics.Non2PreE7NoPairNoC3EarlierComparators
-import SymmetricSubgroupAsymptotics.Non2PreE7PaddedCertificateNumerics
+module
+
+public import SymmetricSubgroupAsymptotics.FusionCarrierAnnihilatorYonedaIncidence
+public import SymmetricSubgroupAsymptotics.Non2PreE7NoPairNoC3EarlierComparators
+public import SymmetricSubgroupAsymptotics.Non2PreE7PaddedCertificateNumerics
+
+@[expose] public section
 
 /-!
 # Comparator certificates from abelian Yoneda towers
@@ -17,6 +21,7 @@ worst-case flag and fibre estimates.
 -/
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 
@@ -125,7 +130,7 @@ theorem fusionSurvivingEpiCount_le_add_of_cover
     have hu := congrArg underlying hβγ
     exact (h_underlying β).symm.trans (hu.trans (h_underlying γ))
   have hnat : Nat.card X ≤ Nat.card Y + Nat.card Z := by
-    simpa only [Nat.card_sum] using Nat.card_le_card_of_injective f hf
+    simpa only [Nat.card_sum] using! Nat.card_le_card_of_injective f hf
   unfold fusionSurvivingEpiCount
   change (Nat.card X : ℝ) ≤ (Nat.card Y : ℝ) + (Nat.card Z : ℝ)
   exact_mod_cast hnat
@@ -191,7 +196,7 @@ theorem paddedAction_injective : Function.Injective D.paddedAction :=
 theorem entryParameters :
     PreE7CharacterEntryParameters preE7CharacterRho w D.degree D.eta D.delta
       D.cutoff D.alpha 0 := by
-  simpa [degree, delta, cutoff, alpha] using
+  simpa [degree, delta, cutoff, alpha] using!
     (preE7Padded_entryParameters (w := w) (v0 := D.sourceDegree)
       (eta := D.eta) D.eta_nonneg D.sourceDegree_two D.exponent_margin)
 
