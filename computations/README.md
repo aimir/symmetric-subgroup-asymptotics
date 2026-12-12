@@ -15,6 +15,151 @@ errors and missing verdicts even when GAP exits with status zero. All Python
 checks exit with a nonzero status when they reject their input. Some complete
 checks take several minutes.
 
+## The finite checks F1–F6
+
+These are the finite checks cited in the rewritten paper
+(`paper/rewrite/supplement/checks.tex`). Each one has a producer and a
+separate consumer. Check F4 is `computations/gap/primitive_rank.py`,
+described in [PRIMITIVE_RANK.md](gap/PRIMITIVE_RANK.md). The F1 and F2
+certificates are committed in `computations/chains/`. The others take
+seconds to produce, so write them to a directory outside the repository.
+No program here invokes Lean, and passing these checks is not a Lean
+theorem.
+
+### F1 and F2: chains for normal quotients
+
+Both consumers use only the Python standard library and do not call GAP.
+Run them with Python 3 without `-O`:
+
+```sh
+python3 -I computations/chains/f1/f1_replay.py --verify computations/chains/f1/full/certificate.json --outdir /external/output/f1
+python3 -I computations/chains/f2/verify_full_f2.py --receipt /external/output/f2_receipt.json
+```
+
+- F1: `f1/f1_replay.py` independently verifies all 576 subgroups of an
+  explicit Sylow 2-subgroup of S8 and all 470 normal quotients of its 34
+  noncritical transitive conjugacy classes, with chain cost at most 6.
+  Completeness, conjugacy and the critical exclusion are verified from
+  permutations, without a group catalogue. It takes under a second.
+- F2: `f2/verify_full_f2.py` scans 28,338 entries in degrees 6, 8, 9, 12,
+  16, 18 and 24, selecting 1,136 actions. On each pinned imprimitive
+  representative it chooses the lexicographically first minimum-size
+  proper nonsingleton block containing the first point. This certifies
+  the selected systems, not every block system with a listed local action.
+  Uniform prefix certificates cover all normal quotients of 1,129 actions;
+  the other seven have all 61 normal quotients checked explicitly. The
+  minimum strict chain margin is 1/2, and exactly six quotients use the
+  stated cyclic-dual alternatives. It takes about 80 seconds.
+
+F2 takes the pinned TransGrp 3.6.5 classification and representative-index
+data as external inputs: `chains/coverage/chunks/` is the exported
+catalogue, and `chains/coverage/package_manifest.json` pins the package
+files. The consumer independently checks the group, module,
+terminal-action and residual normal-lattice witnesses, without accepting
+GAP or MeatAxe verdicts.
+
+To regenerate the certificates, run the producers in a copy of `chains/`,
+from inside that copy, since they write into it (certificates, driver files
+and run receipts under `runs/`). The GAP steps go through `run_capped.py`,
+which caps the GAP workspace at 2 GiB, applies a wall timeout and records a
+receipt; set `GAP` to the GAP executable. The certificates were produced
+with GAP 4.13.1 and TransGrp 3.6.5.
+
+```sh
+cp -R computations/chains /external/scratch/chains
+cd /external/scratch/chains
+export GAP=/path/to/gap
+# F1, no GAP:
+python3 f1/f1_replay.py --produce --outdir f1/full
+# F2, the exported catalogue and the selected actions:
+python3 run_capped.py --timeout 120 pilot6 coverage/pilot6.g
+python3 coverage/export_catalog_chunks.py
+python3 coverage/verify_catalog.py coverage/pilot6.jsonl coverage/chunks/*.jsonl \
+  --receipt coverage/full_coverage_receipt.json --selected coverage/selected_actions.json
+python3 run_capped.py package_path coverage/package_path.g
+python3 coverage/pin_package.py --package /path/to/gap/pkg/transgrp \
+  --coverage-receipt coverage/full_coverage_receipt.json --output coverage/package_manifest.json
+# F2, the chain certificates:
+python3 f2/export_prefix_chunks.py
+python3 run_capped.py --timeout 120 enhanced f2/enhanced_pilot.g
+python3 run_capped.py --timeout 120 residual_pilot f2/residual_pilot.g
+python3 run_capped.py --timeout 120 residual_complete f2/residual_complete.g
+cp f2/residual_6_9.json f2/residuals/action_6_9.json
+```
+
+`f2/enhanced_pilot.g` writes `f2/enhanced/large.jsonl`.
+
+### F3, F5(i) and F6: arithmetic
+
+These programs use only the Python standard library:
+
+```sh
+python3 -I computations/block_margins.py --output /external/output/block_margins.json
+python3 -I computations/verify_block_margins.py /external/output/block_margins.json
+python3 -I computations/affine_arithmetic.py --output /external/output/affine_arithmetic.json
+python3 -I computations/verify_affine_arithmetic.py /external/output/affine_arithmetic.json
+python3 -I computations/affine_capacity_arithmetic.py --output /external/output/affine_capacity_arithmetic.json
+python3 -I computations/verify_affine_capacity_arithmetic.py /external/output/affine_capacity_arithmetic.json
+```
+
+F3 covers 45 tail inequalities and 584 finite profile/block-count pairs.
+The result is 511 ordinary margins, 63 positive typical margins, and ten
+residual profiles. The degree-nine proper-stabilizer argument in the paper
+reduces the final profile to the existing F2 entry. The consumer checks
+coverage, the numerical module-bound witnesses, and rational margins
+without importing the producer or reading provisional group data. The
+proof that the nine profiles dominate actual local actions stays in the
+paper, as do the infinite divisibility argument and the induced-module
+theorem.
+
+F5(i) covers all 40 prime powers from 5 through 127. It certifies the exact
+GL order factorizations and rational upper bounds for logarithms. Its six
+coarse exceptions are 5, 7, 8, 9, 16, and 32, handled separately in the
+paper. It does not assert that those six coarse inequalities hold.
+
+F6 covers 62 prime-power degrees below 256 outside the seven local
+degrees handled by F3. The exact affine-order bound passes in 60 rows;
+7 and 32 are the two coarse exceptions. The minimum positive integer
+slack is 861, at degree 27. The consumer also verifies the substituted
+degree-32 bound and the base of the dyadic tail. The degree-32 group
+bound comes from F5; the degree-seven argument and the induction for
+all degrees at least 256 are proved in the paper.
+
+### F5(ii): the 26 small affine groups
+
+The producer and consumer run in GAP 4.13.1 with PrimGrp 3.4.4. The
+certificate records both versions, and the consumer requires a matching
+environment. Name an external certificate path:
+
+```sh
+gap -q -r -m 128m -o 1g -K 2g --quitonbreak -c 'Read("computations/affine_small.g"); ExportAffineSmall("/external/output/affine_small.g"); QUIT;'
+gap -q -r -m 128m -o 1g -K 2g --quitonbreak -c 'Read("computations/verify_affine_small.g"); VerifyAffineSmall("/external/output/affine_small.g"); QUIT;'
+```
+
+Use a wall timeout when orchestrating GAP (120 seconds suffices for each
+check). The `-K` option caps the GAP workspace at 2 GiB; `-o` alone is not
+a hard workspace cap.
+
+The producer writes a GAP data record containing literal permutation
+generators, a composition series for each point stabilizer, factor orders,
+rational logarithm witnesses, and a noncommuting pair for the degree-eight
+exception. The separate consumer does not call `CompositionSeries`. It
+reconstructs the supplied groups and checks:
+
+- the complete list of affine entries in degrees 8, 16, and 32;
+- equality with the pinned library representatives and actual stabilizers;
+- series endpoints, strict inclusions, normality, and all orders;
+- primality or nonabelian simplicity of every quotient;
+- the noncommuting pair, each rational charge, and each strict margin;
+- the degree-32 prime-order composition counts, respectively 1, 2, and 0.
+
+The trust boundary includes PrimGrp's completeness and GAP's exact
+permutation-group, quotient, and simplicity algorithms. This is a
+replayable group certificate, not an independent implementation of GAP or
+a formal proof in Lean. The certificate is GAP-readable data; only load
+certificates from a trusted source. The least rational group margin is
+173/1750, and the check takes under a second.
+
 ## Checks with the Python standard library
 
 With Python 3.9 or later:
