@@ -1,7 +1,7 @@
 # License and provenance notices
 
 Original implementation and documentation in this repository are provided under
-the Apache License, Version 2.0; see [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt).
+the Apache License, Version 2.0; see [LICENSE](../../LICENSE).
 This does not relicense external works, mathematical databases, or cited papers.
 
 Mathlib is an external pinned dependency under Apache-2.0. Each transitive
