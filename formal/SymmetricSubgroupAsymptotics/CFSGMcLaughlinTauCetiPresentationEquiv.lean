@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.CFSGMcLaughlinTauCetiPresentationCore
+import TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.McLaughlin
 import SymmetricSubgroupAsymptotics.External.CFSG.Models.Presentations.McL
 
 /-!

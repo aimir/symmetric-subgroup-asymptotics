@@ -1,7 +1,9 @@
 module
 
 import CFSG.Certificates.Kernel.Common.Harness
-public import SymmetricSubgroupAsymptotics.LyPrimePartsChars
+public import Certificates.Kernel.Sporadic.RawGen
+public import CFSG.Blueprint.NativeSporadic
+public import Certificates.Kernel.Sporadic.LyBr.Seed
 public import Certificates.Data.Kernel.Spor.Bytes
 public import CFSG.Certificates.Kernel.Fam.LySeed.Data.Pay
 

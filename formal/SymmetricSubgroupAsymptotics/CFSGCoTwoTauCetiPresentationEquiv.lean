@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.CFSGCoTwoTauCetiPresentationCore
+import TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Conway.Two
 import SymmetricSubgroupAsymptotics.External.CFSG.Models.Presentations.Co2
 
 /-!

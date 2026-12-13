@@ -1,9 +1,24 @@
 import SymmetricSubgroupAsymptotics.TauCetiESevenEightOriginalAxiomProjective
 import SymmetricSubgroupAsymptotics.External.CFSG.Parameters
 import CFSG.Adapters.TauCetiExceptional.MinusculeBridgeE
-import SymmetricSubgroupAsymptotics.CFSGEvenBridgeE6E7NarrowE
+import CFSG.Adapters.TauCetiExceptional.BigCellG2Three
+import SymmetricSubgroupAsymptotics.CFSGEvenFiniteFieldFrobeniusNarrowE
+import CFSG.Adapters.TauCetiExceptional.EvenDegree
+import CFSG.Adapters.TauCetiExceptional.EvenConj
+import CFSG.Adapters.TauCetiExceptional.BigCellEndgameE
+import CFSG.Adapters.TauCetiExceptional.EvenTail
+import CFSG.Adapters.TauCetiExceptional.TwistedIsogeny
+import CFSG.LieType.Chevalley.G2FieldFourEvenSimplePairs
+import CFSG.Adapters.TauCetiExceptional.EvenBlockEndgame
+import CFSG.Adapters.TauCetiExceptional.EvenMono
+import CFSG.Adapters.TauCetiExceptional.BridgeTransport
+import CFSG.Adapters.TauCetiExceptional.MinusculeBlock
+import CFSG.Adapters.TauCetiExceptional.MinusculeTransfer
+import CFSG.Adapters.TauCetiExceptional.EvenMinuscule
+import CFSG.Adapters.TauCetiExceptional.EvenInterface
+import CFSG.Adapters.TauCetiExceptional.EvenBridgeE6E7
 import CFSG.Adapters.TauCetiExceptional.BridgeE8
-import SymmetricSubgroupAsymptotics.CFSGEvenBridgeE8NarrowE
+import CFSG.Adapters.TauCetiExceptional.EvenBridgeE8
 
 /-! ACTUAL validated E7 minuscule/Steinberg and E8 Geck/Steinberg
 candidates versus the literal historical projective Serre models. The

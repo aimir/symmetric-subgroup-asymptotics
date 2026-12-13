@@ -1,7 +1,8 @@
 import SymmetricSubgroupAsymptotics.TauCetiFFourOriginalAdjointGroup
 import SymmetricSubgroupAsymptotics.CFSGReeFFourFixedModelEquivalence
 import SymmetricSubgroupAsymptotics.DerivedCenterSandwichEquivalence
-import SymmetricSubgroupAsymptotics.CFSGReeF4FiniteRootDataNarrow
+import CFSG.LieType.Ree.Endo
+import CFSG.RankThree.PartTwo.Census.Carrier.ReeF4Model
 
 /-! Exceptional root powers, not only the underlying F4 carrier, commute
 with the original/native comparison. Both parameter values m=0 (Tits)

@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.CFSGHeldTauCetiPresentationCore
+import TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Held
 import SymmetricSubgroupAsymptotics.External.CFSG.Models.Presentations.He
 import Mathlib.Tactic.Tauto
 

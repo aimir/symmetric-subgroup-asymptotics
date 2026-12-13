@@ -1,8 +1,10 @@
 module
 
 public import CFSG.Certificates.Kernel.Orders.Cert
-public import SymmetricSubgroupAsymptotics.LyBrRecoveryData
-public import SymmetricSubgroupAsymptotics.LyBrRecoveryPrograms
+public import Certificates.Kernel.Sporadic.LyBr.Data
+public import Certificates.Kernel.Sporadic.LyBr.Prog0
+public import Certificates.Kernel.Sporadic.LyBr.Prog1
+public import Certificates.Kernel.Sporadic.LyBr.Prog2
 import CFSG.Certificates.Kernel.Common.Harness
 import CFSG.Certificates.Kernel.Common.JsonGz
 import CFSG.Certificates.Kernel.Common.Repo

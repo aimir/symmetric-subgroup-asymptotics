@@ -1,7 +1,21 @@
 import SymmetricSubgroupAsymptotics.TauCetiTwistedE6OriginalAdjointFixed
 import CFSG.Adapters.TauCetiExceptional.TwistedE6Push
 import Lean.Elab.Tactic.Omega
-import SymmetricSubgroupAsymptotics.CFSGEvenBridgeTwistedE6NarrowE
+import CFSG.Adapters.TauCetiExceptional.BigCellG2Three
+import SymmetricSubgroupAsymptotics.CFSGEvenFiniteFieldFrobeniusNarrowE
+import CFSG.Adapters.TauCetiExceptional.EvenDegree
+import CFSG.Adapters.TauCetiExceptional.EvenConj
+import CFSG.Adapters.TauCetiExceptional.BigCellEndgameE
+import CFSG.Adapters.TauCetiExceptional.EvenTail
+import CFSG.Adapters.TauCetiExceptional.TwistedIsogeny
+import CFSG.LieType.Chevalley.G2FieldFourEvenSimplePairs
+import CFSG.Adapters.TauCetiExceptional.EvenBlockEndgame
+import CFSG.Adapters.TauCetiExceptional.EvenMono
+import CFSG.Adapters.TauCetiExceptional.TwistedE6Carrier
+import CFSG.Adapters.TauCetiExceptional.TwistedE6Dual
+import CFSG.Adapters.TauCetiExceptional.EvenE6d
+import CFSG.Adapters.TauCetiExceptional.EvenInterface
+import CFSG.Adapters.TauCetiExceptional.EvenBridgeTwistedE6
 
 /-! The ACTUAL validated graph-twisted E6 classifier carrier is equivalent
 to the literal OLD TwistedE6 derived/full-centre model. The old source

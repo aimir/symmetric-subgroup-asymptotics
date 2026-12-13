@@ -1,5 +1,25 @@
 module
-public import SymmetricSubgroupAsymptotics.CFSGReeF4IndexNarrowE
+
+public import CFSG.RankThree.PartTwo.Census.Carrier.ReeF4Inj
+public import CFSG.Adapters.TauCetiExceptional.BigCellG2Three
+public import SymmetricSubgroupAsymptotics.CFSGEvenFiniteFieldFrobeniusNarrowE
+public import CFSG.Adapters.TauCetiExceptional.EvenDegree
+public import CFSG.Adapters.TauCetiExceptional.EvenConj
+public import CFSG.Adapters.TauCetiExceptional.BigCellEndgameE
+public import CFSG.Adapters.TauCetiExceptional.EvenTail
+public import CFSG.LieType.Chevalley.G2ThreeAutomorphismNormalForm
+public import CFSG.LieType.Chevalley.IntrinsicSimplePairs
+public import CFSG.LocalAnalysis.AGLEmbeddingD2.Tits.MsideParabolicEscape.F4AdjointCert
+public import CFSG.LieType.Ree.Duality
+public import CFSG.LieType.Chevalley.EvenF4SimplePairs
+public import CFSG.LieType.Chevalley.RootDiagonalTorusWords
+public import CFSG.LieType.Chevalley.RootCommutatorPairTable
+public import CFSG.LieType.Chevalley.EvenF4AutomorphismNormalForm
+public import CFSG.RankThree.PartTwo.Census.Carrier.ReeF4Endgame
+public import CFSG.RankThree.PartTwo.Census.Carrier.ReeF4Equiv
+public import CFSG.LieType.Ree.Endo
+public import CFSG.RankThree.PartTwo.Census.Carrier.ReeF4Model
+public import CFSG.RankThree.PartTwo.Census.Carrier.ReeF4Index
 import all TauCeti.GroupTheory.SpecificGroups.CFSG.Assembly.LieType
 import all TauCeti.GroupTheory.SpecificGroups.CFSG.Assembly.AmbientGroup
 

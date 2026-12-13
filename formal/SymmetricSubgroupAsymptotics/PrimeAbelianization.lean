@@ -1,6 +1,10 @@
 module
 
-public import SymmetricSubgroupAsymptotics.CharacterDualityImports
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.Module.ZMod
+public import Mathlib.FieldTheory.Finiteness
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 
 @[expose] public section
 

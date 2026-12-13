@@ -1,5 +1,6 @@
 module
-public import SymmetricSubgroupAsymptotics.LyBrRecoveryData
+
+public import Certificates.Kernel.Sporadic.LyBr.Data
 public import SymmetricSubgroupAsymptotics.LyPrimePartsSeed
 import CFSG.Certificates.Kernel.Common.Harness
 public section

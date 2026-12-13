@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.CFSGHigmanSimsTauCetiPresentationCore
+import TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.HigmanSims
 import SymmetricSubgroupAsymptotics.External.CFSG.Models.Presentations.HS
 
 /-!

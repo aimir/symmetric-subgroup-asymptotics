@@ -1,7 +1,18 @@
 import SymmetricSubgroupAsymptotics.TauCetiTrialityD4OriginalAdjointFixed
 import CFSG.Adapters.TauCetiExceptional.TwistedD4Push
 import Lean.Elab.Tactic.Omega
-import SymmetricSubgroupAsymptotics.CFSGEvenD4NarrowE
+import CFSG.Adapters.TauCetiExceptional.BigCellG2Three
+import SymmetricSubgroupAsymptotics.CFSGEvenFiniteFieldFrobeniusNarrowE
+import CFSG.Adapters.TauCetiExceptional.EvenDegree
+import CFSG.Adapters.TauCetiExceptional.EvenConj
+import CFSG.Adapters.TauCetiExceptional.BigCellEndgameE
+import CFSG.Adapters.TauCetiExceptional.EvenTail
+import CFSG.Adapters.TauCetiExceptional.TwistedIsogeny
+import CFSG.LieType.Chevalley.G2FieldFourEvenSimplePairs
+import CFSG.Adapters.TauCetiExceptional.EvenBlockEndgame
+import CFSG.Adapters.TauCetiExceptional.EvenMono
+import CFSG.Adapters.TauCetiExceptional.EvenInterface
+import CFSG.Adapters.TauCetiExceptional.EvenD4
 
 /-! The ACTUAL validated triality-D4 classifier carrier is equivalent
 to the literal OLD TrialityD4 derived/full-centre model. The old source

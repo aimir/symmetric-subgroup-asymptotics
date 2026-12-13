@@ -2,7 +2,8 @@ module
 
 public import SymmetricSubgroupAsymptotics.BinaryCheckedTransport
 public import SymmetricSubgroupAsymptotics.BinaryConjugacyTransport
-public import SymmetricSubgroupAsymptotics.BinaryExceptional16T1086
+public import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.AlphaIdentification
+public import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.BetaIdentification
 public import SymmetricSubgroupAsymptotics.GeneratedPairBindings.PilotAcceptance16T1086
 
 @[expose] public section

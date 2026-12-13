@@ -3,8 +3,7 @@ module
 public import Mathlib.RepresentationTheory.Intertwining
 public import Mathlib.RepresentationTheory.Irreducible
 public import Mathlib.Algebra.Module.NatInt
-
-public import SymmetricSubgroupAsymptotics.External.Clifford.SubrepresentationLattice
+public import CFSG.ThirdParty.QiuzhenCFSG.Theory.Representation.SubrepresentationLattice
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

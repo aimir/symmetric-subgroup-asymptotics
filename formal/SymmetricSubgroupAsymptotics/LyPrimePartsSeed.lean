@@ -1,8 +1,12 @@
 module
+
 public import CFSG.Sporadic.Ly.SeedGroup
 public import CFSG.Certificates.Kernel.J4Hub.RegSound
 public import CFSG.Certificates.Kernel.J4Hub.BlockSound
-public import SymmetricSubgroupAsymptotics.LyFamDecoderCompletion
+public import CFSG.Certificates.Kernel.Fam.Lin
+public import SymmetricSubgroupAsymptotics.LyFamFirstDecode
+public import CFSG.Certificates.Kernel.Fam.LySeed.Data.Sel
+public import CFSG.Certificates.Kernel.Fam.LySeed.Checks.D
 public import CFSG.Certificates.Kernel.Fam.LySeed.Checks.K
 public import SymmetricSubgroupAsymptotics.LyPrimePartsPowers
 public import SymmetricSubgroupAsymptotics.LyPrimePartsBytes

@@ -6,7 +6,8 @@ public import SymmetricSubgroupAsymptotics.BinaryExceptional16Proper
 public import SymmetricSubgroupAsymptotics.BinaryExceptional8T16
 public import SymmetricSubgroupAsymptotics.BinaryExceptional8T20
 public import SymmetricSubgroupAsymptotics.BinaryExceptional8T21
-public import SymmetricSubgroupAsymptotics.BinaryExceptional16T1086
+public import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.AlphaIdentification
+public import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.BetaIdentification
 
 @[expose] public section
 

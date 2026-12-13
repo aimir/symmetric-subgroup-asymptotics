@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.CFSGJankoFourTauCetiPresentationCore
+import TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Janko.Four
 import SymmetricSubgroupAsymptotics.External.CFSG.Models.Presentations.J4
 
 /-!

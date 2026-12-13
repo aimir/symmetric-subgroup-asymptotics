@@ -1,9 +1,16 @@
 module
+
 public import SymmetricSubgroupAsymptotics.LyNativeFixedConditional
 public import SymmetricSubgroupAsymptotics.LyPrimePartsSeed
 public import SymmetricSubgroupAsymptotics.LyOrdersLowerbound
 public import SymmetricSubgroupAsymptotics.LyBrRecoveryRange
-public import SymmetricSubgroupAsymptotics.LyUpperDirectBridge
+public import TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Presentation
+public import Certificates.Kernel.Ly.Words
+public import Certificates.Kernel.Ly.Dce
+public import Certificates.Kernel.Ly.Tables
+public import CFSG.Certificates.Kernel.DceS5Sound
+public import CFSG.Certificates.Kernel.DceSPSound
+public import Certificates.Kernel.Ly.Bridge
 public section
 namespace SymmetricSubgroupAsymptotics.LyBrNativeFixed
  theorem nonempty_mulEquiv :

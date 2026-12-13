@@ -1,5 +1,15 @@
 module
-public import SymmetricSubgroupAsymptotics.HNOrdCanonicalRegisters
+
+public import CFSG.Certificates.Kernel.Orders.HN.Data.Const
+public import CFSG.Certificates.Kernel.Orders.HN.Data.RegsW0
+public import CFSG.Certificates.Kernel.Orders.HN.Data.RegsW1
+public import CFSG.Certificates.Kernel.Orders.HN.Data.RegsW2
+public import CFSG.Certificates.Kernel.Orders.HN.Data.RegsW3
+public import CFSG.Certificates.Kernel.Orders.HN.Data.RegsW4
+public import CFSG.Certificates.Kernel.Orders.HN.Data.RegsW5
+public import CFSG.Certificates.Kernel.Orders.HN.Data.RegsW6
+public import CFSG.Certificates.Kernel.Orders.HN.Data.RegsW7
+public import CFSG.Certificates.Kernel.Orders.HN.Data.Sel
 public import SymmetricSubgroupAsymptotics.HNOrdRegisterData
 public section
 namespace SymmetricSubgroupAsymptotics.HNOrdSelectorInitial

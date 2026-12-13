@@ -2,7 +2,7 @@ module
 
 public import SymmetricSubgroupAsymptotics.External.Clifford.Isotypic
 public import SymmetricSubgroupAsymptotics.External.Clifford.ConjugateRep
-public import SymmetricSubgroupAsymptotics.External.Clifford.SubrepresentationLattice
+public import CFSG.ThirdParty.QiuzhenCFSG.Theory.Representation.SubrepresentationLattice
 public import SymmetricSubgroupAsymptotics.External.Clifford.RepEquiv
 
 set_option autoImplicit false

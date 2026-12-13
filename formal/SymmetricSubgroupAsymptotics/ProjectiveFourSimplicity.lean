@@ -1,8 +1,10 @@
 module
 
 public import SymmetricSubgroupAsymptotics.CFSGTypeAElementaryGeneration
-public import SymmetricSubgroupAsymptotics.External.ProjectiveLineStabilizer
-public import SymmetricSubgroupAsymptotics.External.ProjectiveSpecialLinearAction
+public import Mathlib.LinearAlgebra.Projectivization.PSL.Stabilizer
+public import Mathlib.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup
+public import Mathlib.LinearAlgebra.Projectivization.Action
+public import Mathlib.LinearAlgebra.Center
 public import Mathlib.GroupTheory.GroupAction.Iwasawa
 public import Mathlib.GroupTheory.IsPerfect
 

@@ -1,6 +1,0 @@
-module
-
-public import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.AlphaIdentification
-public import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.BetaIdentification
-
-@[expose] public section

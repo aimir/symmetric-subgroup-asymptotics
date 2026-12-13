@@ -3,9 +3,10 @@ module
 public import Certificates.Kernel.VecCert.HomBoundP
 public import SymmetricSubgroupAsymptotics.LyBrRecoveryNativeSeed
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Lyons
-public import SymmetricSubgroupAsymptotics.LyBrRecoveryData
+public import Certificates.Kernel.Sporadic.LyBr.Data
 public import CFSG.Certificates.Kernel.Orders.Ly.Rels
-import SymmetricSubgroupAsymptotics.LyBrRecoveryChecks
+import CFSG.Certificates.Kernel.Orders.Cert
+import Certificates.Kernel.Sporadic.LyBr.Checks
 import SymmetricSubgroupAsymptotics.LyBrRecoveryProg0
 import SymmetricSubgroupAsymptotics.LyBrRecoveryProg1
 import SymmetricSubgroupAsymptotics.LyBrRecoveryProg2

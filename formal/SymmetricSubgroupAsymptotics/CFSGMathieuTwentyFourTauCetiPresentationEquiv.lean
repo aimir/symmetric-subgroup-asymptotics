@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.CFSGMathieuTwentyFourTauCetiPresentationCore
+import TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Mathieu.TwentyFour
 import SymmetricSubgroupAsymptotics.External.CFSG.Models.Presentations.M24
 
 /-!

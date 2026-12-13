@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.RepresentationCoordinateHeads
-import SymmetricSubgroupAsymptotics.External.Clifford.SubrepresentationLattice
+import CFSG.ThirdParty.QiuzhenCFSG.Theory.Representation.SubrepresentationLattice
 import Mathlib.RingTheory.SimpleModule.Isotypic
 import Mathlib.RepresentationTheory.Irreducible
 

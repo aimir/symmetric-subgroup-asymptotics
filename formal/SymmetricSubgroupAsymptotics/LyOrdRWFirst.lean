@@ -1,5 +1,11 @@
 module
-public import SymmetricSubgroupAsymptotics.LyOrdRWSelector
+
+public import SymmetricSubgroupAsymptotics.LyOrdFirstData
+public import CFSG.Certificates.Kernel.Orders.Ly.Data.RegsWA
+public import CFSG.Certificates.Kernel.Orders.Ly.Data.RegsWB
+public import CFSG.Certificates.Kernel.Orders.Ly.Data.RegsWC
+public import CFSG.Certificates.Kernel.Orders.Ly.Data.RegsWD
+public import CFSG.Certificates.Kernel.Orders.Ly.Data.Sel
 public section
 namespace SymmetricSubgroupAsymptotics.LyOrdRWFirst
 theorem full_A : CFSG.KD.OrdLy.RW 1 = LyOrdFirstRaw.RWFirst 1 := rfl
