@@ -69,7 +69,7 @@ input conventions and expected local verdicts are documented in
 [the GAP README](../../computations/gap/README.md).
 
 The separate Lean module
-[BinaryExceptionalCarriers](../../formal/SymmetricSubgroupAsymptotics/BinaryExceptionalCarriers.lean)
+[BinaryExceptionalCarriers](../../formal/SymmetricSubgroupAsymptotics/Binary/BinaryExceptionalCarriers.lean)
 installs all four literal charts. Finite Cayley tables, generator words and
 graph-kernel checks prove the actual homomorphisms, their exact images and
 both original kernels. The generic transport proof then recovers the full

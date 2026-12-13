@@ -14,12 +14,11 @@ Clifford port:
   Qiuzhen-CFSG/CFSG contributors, FormaTheoria finite-group development.
   https://github.com/Qiuzhen-CFSG/CFSG
   Source revision: 96b2a02085dc678f3e0a97b334c31ada599c55fd
-  Selected Theory/Representation modules: RepMap, RepEquiv,
-  SubrepresentationLattice, Isotypic, ConjugateRep, Clifford.
+  Selected Theory/Representation modules: RepMap, RepEquiv, Isotypic,
+  ConjugateRep, Clifford. They import the module SubrepresentationLattice from
+  AxiomMath/CFSG, which ships the same file.
   License: Apache License 2.0; see LICENSE-APACHE-2.0.txt.
   Changes: local imports and compatibility repairs for Lean 4.30 and 4.35.0.
-  AxiomMath/CFSG ships the same SubrepresentationLattice file, so
-  Clifford/SubrepresentationLattice.lean now re-exports AxiomMath's copy.
 
 Sharp subgroup interval bound port:
   Sébastien Palcoux and Pablo Spiga, sharp-intermediate-subgroup-bounds.
@@ -29,32 +28,18 @@ Sharp subgroup interval bound port:
   License: Apache License 2.0; see LICENSE-APACHE-2.0.txt.
   Changes: local imports and compatibility repairs for Lean 4.30 and 4.35.0.
 
-Projective-action foundations (mathlib backports):
-  David Loeffler, Antoine Chambert-Loir, Yunzhou (Edison) Xie, and mathlib contributors.
-  https://github.com/leanprover-community/mathlib4
-  Projectivization/Action.lean, selected PSL action section:
-    revision 29c53517cf8e316f02ecadf525b142c15f8eb386.
-  Projectivization/PSL/Stabilizer.lean:
-    revision d99d52c36bea862ef9499bfaef386d0bcba9ea48.
-  Copyright and author notices in the sources are preserved.
-  License: Apache License 2.0; see LICENSE-APACHE-2.0.txt.
-  Changes: selected declarations and pinned Lean 4.30 compatibility repairs.
-  The Mathlib pinned for Lean 4.35.0 contains these declarations, so
-  ProjectiveLineStabilizer.lean and ProjectiveSpecialLinearAction.lean now
-  re-export Mathlib's.
-  The SL(3) elementary generation/perfectness and PSL(3) simplicity assembly
-  are new project proofs. No ATLAS source is included.
-
 AxiomMath CFSG proof excerpts:
   AxiomMath/CFSG contributors.
   https://github.com/AxiomMath/CFSG
   Source revision: 69cb972f587a3ecc035e092253167ff2e303c962
   Selected proof bodies from the Carrier files SpinBOdd, SpinDOdd and
-  SpinBBridge, SQTK/TypeB2Carrier and Adapters/TypeALinearCandidate, in the
-  files TauCetiSpinBOddStatedProjective, TauCetiSpinDStatedProjective,
-  TauCetiSpinBSymplecticProjective and TauCetiDerivedCentralKernelComparison
-  of SymmetricSubgroupAsymptotics/ (outside this folder). The header of each
-  file names its sources and what it keeps.
+  SpinBBridge, SQTK/TypeB2Carrier and Adapters/TypeALinearCandidate, in these
+  files of SymmetricSubgroupAsymptotics/ (outside this folder):
+    SimpleGroups/Orthogonal/TauCetiSpinBOddStatedProjective.lean,
+    SimpleGroups/Orthogonal/TauCetiSpinDStatedProjective.lean,
+    SimpleGroups/Symplectic/TauCetiSpinBSymplecticProjective.lean,
+    SimpleGroups/Orthogonal/TauCetiDerivedCentralKernelComparison.lean.
+  The header of each file names its sources and what it keeps.
   License: Apache License 2.0; see LICENSE-APACHE-2.0.txt.
   Changes: namespace and imports; the catalogue corollaries are omitted.
   AxiomMath/CFSG itself is a Lake dependency, used unmodified; see

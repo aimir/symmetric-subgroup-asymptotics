@@ -18,7 +18,7 @@ scopes.
 
 The current optional CFSG endpoint is
 `Non2UnipotentPrefixFiniteMenu.T1_of_five_published_inputs_cfsg_and_remaining_after_GTwo_outer`
-in [`CFSGSevenTargetsGTwoOuter.lean`](formal/SymmetricSubgroupAsymptotics/CFSGSevenTargetsGTwoOuter.lean).
+in [`CFSGSevenTargetsGTwoOuter.lean`](formal/SymmetricSubgroupAsymptotics/SimpleGroups/Exceptional/CFSGSevenTargetsGTwoOuter.lean).
 It still requires five published inputs and two explicit residual model
 callbacks in addition to the pinned classification. Every admissible
 unitary index square and the lower bound `q^r <= ell` are proved internally;
@@ -44,14 +44,14 @@ is now proved internally. The actual singular-ray action gives
 `ell < 3*q^5`; disjoint Sylow images with six independent field parameters
 give `q^12 <= |G|` on that same original model. Together these imply
 `ell^2 < |G|`, including `q=3`
-([`CFSGGTwoOriginalIndexSquare.lean`](formal/SymmetricSubgroupAsymptotics/CFSGGTwoOriginalIndexSquare.lean)).
+([`CFSGGTwoOriginalIndexSquare.lean`](formal/SymmetricSubgroupAsymptotics/SimpleGroups/Exceptional/G2/CFSGGTwoOriginalIndexSquare.lean)).
 The original natural-image kernel, natural centre and folded central
 quotient are all discharged; no group-order or model-recognition input
 is retained. The original torus also gives `q <= ell`. The completed
 outer bound uses the actual signed root charts, one common field
 automorphism and the full product torus, allowing the root swap in
 characteristic three. Its scalar and field count proves `|Out| <= 2*f`
-([`CFSGGTwoD4GeckOriginalOuterBound.lean`](formal/SymmetricSubgroupAsymptotics/CFSGGTwoD4GeckOriginalOuterBound.lean));
+([`CFSGGTwoD4GeckOriginalOuterBound.lean`](formal/SymmetricSubgroupAsymptotics/SimpleGroups/Exceptional/G2/CFSGGTwoD4GeckOriginalOuterBound.lean));
 the resulting outer-order budget is threaded through the endpoint above.
 
 Further checked infrastructure narrows the work behind these callbacks.
@@ -263,20 +263,20 @@ axiom report while remaining a mathematical assumption.
 The legacy `PublishedDegreeTwoFourPairClassification` and
 `RDTMarkedC4ReductionInput` are certificate-valued interfaces, not accepted
 literature assumptions. Their active constructions are now checked:
-[`FourPairCanonicalClassification.classification`](formal/SymmetricSubgroupAsymptotics/FourPairCanonicalClassification.lean)
+[`FourPairCanonicalClassification.classification`](formal/SymmetricSubgroupAsymptotics/Pairs/FourPairCanonicalClassification.lean)
 builds the four-pair certificates from the published action classification,
 and
-[`ActualGlobalMarkedMoment.marked_bound`](formal/SymmetricSubgroupAsymptotics/MarkedC4ActualGlobalMarkedMoment.lean)
+[`ActualGlobalMarkedMoment.marked_bound`](formal/SymmetricSubgroupAsymptotics/Markers/MarkedC4ActualGlobalMarkedMoment.lean)
 constructs the full marked moment from its fifteen explicit ordinary
 published inputs. Neither certificate-valued interface remains a project
 hypothesis of the current published-input T1 facade.
 
 The earlier
-[conditional adapter](formal/SymmetricSubgroupAsymptotics/MarkedC4PublishedDegreeTwoT1.lean)
+[conditional adapter](formal/SymmetricSubgroupAsymptotics/Markers/MarkedC4PublishedDegreeTwoT1.lean)
 accepts degree-two source data. The current
-[final facade](formal/SymmetricSubgroupAsymptotics/MarkedC4PublishedTenTargets.lean)
+[final facade](formal/SymmetricSubgroupAsymptotics/Markers/MarkedC4PublishedTenTargets.lean)
 constructs those data internally. Its eight-pair endpoint is supplied by
-[`PairedEightActualRepresentativeSource`](formal/SymmetricSubgroupAsymptotics/PairedEightActualRepresentativeSource.lean),
+[`PairedEightActualRepresentativeSource`](formal/SymmetricSubgroupAsymptotics/Pairs/PairedEightActualRepresentativeSource.lean),
 using the internally proved degree-eight classification, Zmud and
 character-literature inputs. It retains the literal pair action, every
 original normal denominator and all top-map fibres. The 527-entry source
@@ -504,7 +504,7 @@ The final T1 and AllTargets exports have seven explicit published inputs,
 with their mathematical formulations and source locators listed after the
 bounds and folder structure in [formal/README.md](formal/README.md).
 The exact binary normal-F theorem is now proved without hypotheses as
-[`publishedTheorem57Binary_proved`](formal/SymmetricSubgroupAsymptotics/BinaryNormalFTheorem57Proof.lean).
+[`publishedTheorem57Binary_proved`](formal/SymmetricSubgroupAsymptotics/Binary/BinaryNormalFTheorem57Proof.lean).
 It retains the ambient commutator `[F,Q]`, actual centralizer, original
 nonabelian quotient and every excess/rank alternative. Its proper-normal
 constructions keep the same original denominator and actual affine cocycle;

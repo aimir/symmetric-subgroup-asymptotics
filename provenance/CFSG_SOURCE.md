@@ -2,12 +2,13 @@
 
 The concrete classification statement is copied from `cfsgStatement` commit
 `25507f8795f2e499b392f3312a576538e1c5ef78` into
-`formal/SymmetricSubgroupAsymptotics/External/CFSG/`, with its root module at
-`External/CFSG.lean`. Imports beginning with `CFSG` are prefixed by
-`SymmetricSubgroupAsymptotics.External.`; the build-time axiom audit's module
-filter receives the same prefix. Mathematical declarations retain
-their upstream namespace and definitions. The source is frozen independently
-of subsequent development of the originating repository.
+`formal/SymmetricSubgroupAsymptotics/External/CFSG/`. Imports beginning with
+`CFSG` are prefixed by `SymmetricSubgroupAsymptotics.External.`, and each file
+is a Lean 4.35.0 module; the upstream root module and its audit are not used.
+Mathematical declarations retain their upstream namespace and definitions. The
+[source map](CFSG/source-map.json) pins every copied file and its upstream
+original. The source is frozen independently of subsequent development of the
+originating repository.
 
 The upstream Lean and mathlib revisions coincide with this project's pins.
 `CFSG.CFSGClassification` is an explicit proposition supplied as a theorem
