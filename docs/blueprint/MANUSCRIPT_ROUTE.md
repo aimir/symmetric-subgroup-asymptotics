@@ -2,9 +2,9 @@
 
 The main theorem counts actual subgroups of `S_n`, with exponential relative
 error against the exact coefficient benchmark in [SPEC.md](../../SPEC.md).
-The [LaTeX manuscript](../../paper/main.tex) supplies the proofs. Its external
-mathematical and computational inputs are listed in
-[ASSUMPTIONS.md](../../ASSUMPTIONS.md).
+The [LaTeX manuscript](../../paper/main.tex) supplies the proofs. Its published
+inputs are in [LITERATURE.md](../../provenance/LITERATURE.md), and
+[ASSUMPTIONS.md](../../ASSUMPTIONS.md) describes its computational evidence.
 
 ## Proof structure
 
