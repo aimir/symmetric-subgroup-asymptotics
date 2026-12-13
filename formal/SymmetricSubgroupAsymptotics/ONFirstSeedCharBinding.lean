@@ -1,5 +1,0 @@
-import SymmetricSubgroupAsymptotics.UpstreamONanMatrixSeeds
-import Certificates.Kernel.Sporadic.RawGen
-set_option maxRecDepth 262144
-set_option maxHeartbeats 2000000
-#ks_chars SymmetricSubgroupAsymptotics.ONFirstSeedCharBinding.S SymmetricSubgroupAsymptotics.UpstreamONanMatrixSeeds.firstSeed

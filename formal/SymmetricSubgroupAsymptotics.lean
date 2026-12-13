@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.Erdos1162FromClassification
+import SymmetricSubgroupAsymptotics.Erdos1162
 
 /-!
 # Erdős problem 1162

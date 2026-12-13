@@ -1,0 +1,24 @@
+import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffinePrimitiveActualConsumer
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwentyFiveActualProjectiveData
+import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineEightyOneFromComposition
+import SymmetricSubgroupAsymptotics.GroupTheory.BurnsideTwoPrimeSolvability
+import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.PGLTwoFiveIsomorphism
+import SymmetricSubgroupAsymptotics.GroupTheory.DegreeFiveAffineClassificationComplete
+
+/-! The remaining finite primitive outputs are already proved actual
+25/81/5 facts. This construction has no degree16 catalogue parameter. -/
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
+noncomputable section
+namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
+
+def actualPrimitiveAffineFiniteData (hcomp : PrimitiveCompositionLengthInput) :
+    ActualPrimitiveAffineFiniteData where
+  degree25 := DegreeTwentyFiveActualProjectiveData.publishedDegreeTwentyFiveLinearData
+    burnsideTwoPrimeSolvability PGLTwoFiveIsomorphism.publishedProjectiveIsomorphism
+  degree81 := primitiveAffineEightyOne_complement_le_cube hcomp
+  degreeFive := degreeFiveSource_of_publishedClassification DegreeFiveAffineClassification.classification
+
+end SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
