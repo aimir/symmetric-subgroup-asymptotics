@@ -29,9 +29,7 @@ import CFSG.Certificates.Kernel.Orders.HN.Checks.W7
 import Certificates.Kernel.Sporadic.LyBr.Data
 import CFSG.Certificates.Kernel.Orders.Ly.Rels
 import Certificates.Kernel.Sporadic.LyBr.Checks
-import SymmetricSubgroupAsymptotics.LyBrRecoveryProg0
-import SymmetricSubgroupAsymptotics.LyBrRecoveryProg1
-import SymmetricSubgroupAsymptotics.LyBrRecoveryProg2
+import SymmetricSubgroupAsymptotics.LyBrRecoveryProg
 import Certificates.Kernel.Sporadic.LyBr.Prog0
 import Certificates.Kernel.Sporadic.LyBr.Prog1
 import Certificates.Kernel.Sporadic.LyBr.Prog2

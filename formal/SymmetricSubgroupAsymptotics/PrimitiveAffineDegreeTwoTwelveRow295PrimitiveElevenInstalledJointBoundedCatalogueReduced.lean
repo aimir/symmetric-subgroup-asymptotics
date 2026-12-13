@@ -2,7 +2,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveRow295Primitiv
 import SymmetricSubgroupAsymptotics.PrimitiveSixTwelveNormalConsumerFacts
 import Mathlib.Tactic.FinCases
 import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveRow74FaithfulPrimitiveInstalledJointBoundedCatalogueReduced
-import SymmetricSubgroupAsymptotics.Row295OriginalJointDataBoundedCatalogueReduced
+import SymmetricSubgroupAsymptotics.RowOriginalJointDataBoundedCatalogueReduced
 
 /-! Isolated actual degree6/12 normal-consumer route. Original records,
 finite index sets and all certificate declarations are imported unchanged. -/

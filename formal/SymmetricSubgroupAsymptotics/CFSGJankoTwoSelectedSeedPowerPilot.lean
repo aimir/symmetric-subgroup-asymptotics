@@ -1,7 +1,6 @@
 import SymmetricSubgroupAsymptotics.CFSGJankoTwoSelectedPositiveWords
 import SymmetricSubgroupAsymptotics.CFSGJankoTwoSelectedBaseCaches
-import SymmetricSubgroupAsymptotics.CFSGJankoTwoSelectedCaches06
-import SymmetricSubgroupAsymptotics.CFSGJankoTwoSelectedCaches00
+import SymmetricSubgroupAsymptotics.CFSGJankoTwoSelectedCaches
 import Mathlib.Tactic.FinCases
 
 /-! Selected14/F5 whole products, one bounded14-column check per row. -/

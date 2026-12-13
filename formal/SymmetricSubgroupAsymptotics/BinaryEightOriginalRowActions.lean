@@ -1,5 +1,4 @@
-import SymmetricSubgroupAsymptotics.BinaryMenuCayley8T3
-import SymmetricSubgroupAsymptotics.BinaryMenuCayley8T22
+import SymmetricSubgroupAsymptotics.BinaryMenuCayleyT
 import SymmetricSubgroupAsymptotics.BinaryCoordinateSpaces
 import SymmetricSubgroupAsymptotics.InvariantKernelSmallStabilizer
 

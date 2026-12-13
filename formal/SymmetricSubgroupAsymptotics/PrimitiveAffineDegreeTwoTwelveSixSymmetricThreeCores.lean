@@ -1,6 +1,5 @@
 import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveBinaryTowerGeometry
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows1To50
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows101To150
+import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
 
 /-!
 # Literal pair towers for the six remaining S₃-core twelve-point tops

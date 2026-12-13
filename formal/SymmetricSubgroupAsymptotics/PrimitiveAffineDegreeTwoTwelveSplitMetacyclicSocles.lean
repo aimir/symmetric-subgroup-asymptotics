@@ -1,6 +1,5 @@
 import SymmetricSubgroupAsymptotics.TernaryFourBlockSplitLiteralSocles
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows101To150
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows151To200
+import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
 
 /-! Eight literal split-subgroup consumers of the checked four-block
 metacyclic model. Each binding is an equality on the original 12 points;

@@ -1,9 +1,8 @@
 module
 
 public import SymmetricSubgroupAsymptotics.BinaryPhysicalPairAcceptedEntry16
-public import SymmetricSubgroupAsymptotics.GeneratedPairBindings.PilotAcceptance16T1086
-public import SymmetricSubgroupAsymptotics.GeneratedPairBindings.PilotAcceptance16T1098
-public import SymmetricSubgroupAsymptotics.BinaryNormalTransport16
+public import SymmetricSubgroupAsymptotics.GeneratedPairBindings.PilotAcceptance16T
+public import SymmetricSubgroupAsymptotics.BinaryNormalTransport
 
 @[expose] public section
 

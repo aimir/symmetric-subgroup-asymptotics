@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.TauCetiSimplyLacedCanonicalGeckEquivalence
-import SymmetricSubgroupAsymptotics.TauCetiE7AxiomGeckMatch
+import SymmetricSubgroupAsymptotics.TauCetiEAxiomGeckMatch
 import CFSG.Adapters.TauCetiExceptional.GeckE8
 
 /-! Closed actual E7/E8 source-to-native adjoint comparisons. Every

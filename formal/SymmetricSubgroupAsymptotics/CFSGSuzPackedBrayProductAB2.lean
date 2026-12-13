@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.CFSGSuzFirstSquareKroneckerCaches
-import SymmetricSubgroupAsymptotics.CFSGSuzPackedBrayProductB2
+import SymmetricSubgroupAsymptotics.CFSGSuzPackedBrayProductB
 import SymmetricSubgroupAsymptotics.CFSGSuzPackedBrayCacheAB2
 
 /-! ONE edge of the fixed positive Suz DAG;64 selected row checks. -/

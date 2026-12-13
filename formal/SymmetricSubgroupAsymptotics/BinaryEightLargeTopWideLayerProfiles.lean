@@ -1,6 +1,5 @@
 import SymmetricSubgroupAsymptotics.BinaryPairHighLayerDistinctness
-import SymmetricSubgroupAsymptotics.BinaryEightTop29HighHeadKernel
-import SymmetricSubgroupAsymptotics.BinaryEightTop31HighHeadKernel
+import SymmetricSubgroupAsymptotics.BinaryEightTopHighHeadKernel
 
 /-! Exact actual layer profiles above the literal29 and31 eight-point
 actions. The unique high-head space excludes29; the two different31

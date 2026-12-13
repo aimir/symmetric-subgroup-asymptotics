@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.BinaryPairTernaryAveragePolynomial
 import SymmetricSubgroupAsymptotics.DerivedGeneratorWords
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows51To100
+import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
 
 /-! Three original capacity-two natural fields from one prescribed
 ternary-average algebra formula. The basis checks use the retained

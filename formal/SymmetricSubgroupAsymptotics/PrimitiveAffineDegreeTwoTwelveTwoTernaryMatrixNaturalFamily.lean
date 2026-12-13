@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.BinaryTwoTernaryMatrixCoordinates
 import SymmetricSubgroupAsymptotics.DerivedGeneratorWords
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows201To250
+import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
 
 /-! Two more original joint natural fields share the checked two-ternary
 matrix-block formula. Their literal sparse coordinates differ from the

@@ -1,11 +1,5 @@
 import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveRow269InstalledJoint
-import SymmetricSubgroupAsymptotics.Row278OriginalJointData
-import SymmetricSubgroupAsymptotics.Row279OriginalJointData
-import SymmetricSubgroupAsymptotics.Row288OriginalJointData
-import SymmetricSubgroupAsymptotics.Row296OriginalJointData
-import SymmetricSubgroupAsymptotics.Row297OriginalJointData
-import SymmetricSubgroupAsymptotics.Row298OriginalJointData
-import SymmetricSubgroupAsymptotics.Row299OriginalJointData
+import SymmetricSubgroupAsymptotics.RowOriginalJointData
 
 /-! Seven original two-six-block actions at the existing profile (3,1).
 Actual component witnesses and every original normal denominator are

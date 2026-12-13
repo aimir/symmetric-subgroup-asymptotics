@@ -1,6 +1,5 @@
 import SymmetricSubgroupAsymptotics.BinaryPairModuleLayerTopTransport
-import SymmetricSubgroupAsymptotics.BinaryPairLayerHead8T3Kernel46
-import SymmetricSubgroupAsymptotics.BinaryPairLayerHead8T22Kernel14
+import SymmetricSubgroupAsymptotics.BinaryPairLayerHead8TKernel
 
 /-! The literal layer classifications apply to the layers of the original
 module, retaining their actual kernel-product denominator. -/

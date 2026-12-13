@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.FiniteNormalChainGenerators
 import SymmetricSubgroupAsymptotics.NormalChainSocleGenerators
-import SymmetricSubgroupAsymptotics.PrimitiveAffineEightFrameRow27NormalCertificate
+import SymmetricSubgroupAsymptotics.PrimitiveAffineEightFrameRow20To29NormalCertificate
 import Mathlib.Order.Fin.Basic
 
 /-!

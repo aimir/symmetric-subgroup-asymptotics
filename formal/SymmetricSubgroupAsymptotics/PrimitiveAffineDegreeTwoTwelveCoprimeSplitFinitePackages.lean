@@ -1,7 +1,7 @@
 import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveSignedSplitFinitePackages
 import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveKleinSplitSocles
 import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveKleinNaturalWitnesses
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveRow5NaturalFamily
+import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveRowNaturalFamily
 
 /-! Complete packages for the signed cyclic, signed dihedral, Klein and
 dihedral-product coprime families, with their original stored capacities. -/

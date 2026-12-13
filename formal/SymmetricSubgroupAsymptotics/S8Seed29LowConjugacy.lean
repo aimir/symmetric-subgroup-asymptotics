@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.S8Seed29LowModels
+import SymmetricSubgroupAsymptotics.S8SeedLowModels
 
 /-! Structural facts about the actual eight low candidates. Normalizer
 images use the displayed point permutation; seed containment is obtained

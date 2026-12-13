@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.BinaryRegularEightNaturalRegistryComplete
 import SymmetricSubgroupAsymptotics.BinaryCoordinateDisplacementCertificate
-import SymmetricSubgroupAsymptotics.BinaryMenuCayley8T22
+import SymmetricSubgroupAsymptotics.BinaryMenuCayleyT
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

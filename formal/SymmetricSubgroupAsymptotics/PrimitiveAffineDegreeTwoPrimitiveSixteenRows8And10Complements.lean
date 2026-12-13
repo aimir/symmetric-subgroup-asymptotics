@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.TernaryPlaneDihedralAffineNormalGenerators
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoPrimitiveSixteenRows8And10LinearRelations
+import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoPrimitiveSixteenRowsAndLinearRelations
 
 /-! The original row-eight and row-ten linear groups are explicit images
 of the ternary affine models. Both their normal-generator bounds and their

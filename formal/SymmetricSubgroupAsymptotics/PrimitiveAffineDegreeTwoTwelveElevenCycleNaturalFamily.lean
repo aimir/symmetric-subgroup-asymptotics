@@ -1,8 +1,7 @@
 import SymmetricSubgroupAsymptotics.BinaryElevenCyclePolynomial
 import SymmetricSubgroupAsymptotics.PermutationNaturalBoundPointEmbedding
 import SymmetricSubgroupAsymptotics.DerivedGeneratorWords
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows151To200
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows201To250
+import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
 
 /-! The original row179 eleven-cycle and mover realize the shared
 odd-cycle polynomial operator. Row218 contains their exact original tuple.

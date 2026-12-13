@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.Erdos1162AxiomCFSGAlone
+import SymmetricSubgroupAsymptotics.Erdos1162FromClassification
 import Comparator.Solution
 
 /-! Erdős problem 1162 without hypotheses.

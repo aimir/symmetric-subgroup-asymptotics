@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveJoinedHalfCycleInstalledJoint
-import SymmetricSubgroupAsymptotics.Row220OriginalJointData
+import SymmetricSubgroupAsymptotics.RowOriginalJointData
 
 /-! Original row220 retains its actual two-six-block kernel and both
 primitive components while using the original natural-one bound. -/

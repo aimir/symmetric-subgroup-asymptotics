@@ -1,13 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.BetaRows000
-public import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.BetaRows001
-public import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.BetaRows002
-public import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.BetaRows003
-public import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.BetaRows004
-public import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.BetaRows005
-public import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.BetaRows006
-public import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.BetaRows007
+public import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.BetaRows
 
 @[expose] public section
 

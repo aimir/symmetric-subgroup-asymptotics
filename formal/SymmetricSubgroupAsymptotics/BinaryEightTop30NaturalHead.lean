@@ -1,12 +1,6 @@
 import SymmetricSubgroupAsymptotics.BinaryEightTop30NaturalComplete
 import SymmetricSubgroupAsymptotics.BinaryEightTop30CyclicPilot
-import SymmetricSubgroupAsymptotics.BinaryEightTop30K45Head
-import SymmetricSubgroupAsymptotics.BinaryEightTop30K29Head
-import SymmetricSubgroupAsymptotics.BinaryEightTop30K37Head
-import SymmetricSubgroupAsymptotics.BinaryEightTop30K9Head
-import SymmetricSubgroupAsymptotics.BinaryEightTop30K44Head
-import SymmetricSubgroupAsymptotics.BinaryEightTop30K20Head
-import SymmetricSubgroupAsymptotics.BinaryEightTop30K23Head
+import SymmetricSubgroupAsymptotics.BinaryEightTopKHead
 
 /-! Every actual natural submodule for the literal30 action has at most
 one coinvariant generator, including the zero/full correlated kernels. -/

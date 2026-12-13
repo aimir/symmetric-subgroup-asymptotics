@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveRow182InstalledJoint
-import SymmetricSubgroupAsymptotics.Row269OriginalJointData
+import SymmetricSubgroupAsymptotics.RowOriginalJointData
 
 /-! Original row269 at the existing admissible (3,1) profile. -/
 set_option autoImplicit false

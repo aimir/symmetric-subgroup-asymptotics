@@ -1,7 +1,6 @@
 import SymmetricSubgroupAsymptotics.SixPairRegularSymmetricSocles
 import SymmetricSubgroupAsymptotics.FiniteNormalRegistrySocleOfQuotientBounds
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows1To50
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows101To150
+import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
 
 /-! Two further original actions have the same regular S3 pair image.
 Both conclusions match the exact historical socle capacity two. -/

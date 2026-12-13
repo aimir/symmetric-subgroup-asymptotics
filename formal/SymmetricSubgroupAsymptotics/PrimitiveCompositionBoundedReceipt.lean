@@ -1,10 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.PrimitiveCompositionBoundedRows2To11
-public import SymmetricSubgroupAsymptotics.PrimitiveCompositionBoundedRows12To20
-public import SymmetricSubgroupAsymptotics.PrimitiveCompositionBoundedRows21To27
-public import SymmetricSubgroupAsymptotics.PrimitiveCompositionBoundedRows28To36
-public import SymmetricSubgroupAsymptotics.PrimitiveCompositionBoundedRows37To44
+public import SymmetricSubgroupAsymptotics.PrimitiveCompositionBoundedRowsTo
 
 @[expose] public section
 

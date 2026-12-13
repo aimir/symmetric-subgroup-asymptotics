@@ -1,9 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.QuotientElementLiterals000
-public import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.QuotientElementLiterals001
-public import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.QuotientElementLiterals002
-public import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.QuotientElementLiterals003
+public import SymmetricSubgroupAsymptotics.GeneratedCarrier16T1086.QuotientElementLiterals
 
 @[expose] public section
 

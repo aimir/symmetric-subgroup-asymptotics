@@ -1,7 +1,6 @@
 import SymmetricSubgroupAsymptotics.FourBlockBinarySignGeneration
 import SymmetricSubgroupAsymptotics.FiniteNormalRegistrySocleOfQuotientBounds
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows201To250
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows251To301
+import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
 
 /-! Original quotient-socle bounds for the shared signed-block family.
 The five literal tops are the exact ranges of the displayed affine

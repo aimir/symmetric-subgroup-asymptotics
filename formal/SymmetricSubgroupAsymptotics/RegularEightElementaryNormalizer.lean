@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.RegularBinaryThreeAffineCoverage
-import SymmetricSubgroupAsymptotics.BinaryMenuCayley8T3
+import SymmetricSubgroupAsymptotics.BinaryMenuCayleyT
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Tactic.NormNum
 

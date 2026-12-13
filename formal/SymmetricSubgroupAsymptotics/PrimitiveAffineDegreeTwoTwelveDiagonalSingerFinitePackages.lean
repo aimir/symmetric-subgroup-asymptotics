@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveDiagonalSingerSocles
 import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveQuartetEvenKleinNaturalFamily
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveRow20NaturalFamily
+import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveRowNaturalFamily
 import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveFlexibleProfiles
 
 /-! Complete alternate (3,1) packages for eight diagonal-Singer clients. -/

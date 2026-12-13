@@ -1,7 +1,5 @@
 import SymmetricSubgroupAsymptotics.S8Sylow128LiteralModels
-import SymmetricSubgroupAsymptotics.S8Sylow128AdjunctionRoot1
-import SymmetricSubgroupAsymptotics.S8Sylow128AdjunctionRoot5
-import SymmetricSubgroupAsymptotics.S8Sylow128AdjunctionRoot6
+import SymmetricSubgroupAsymptotics.S8Sylow128AdjunctionRoot
 
 /-! Exact point-conjugacy bindings for the four selected actual H128
 overgroup candidates. The nontrivial bindings use bidirectional ordinary

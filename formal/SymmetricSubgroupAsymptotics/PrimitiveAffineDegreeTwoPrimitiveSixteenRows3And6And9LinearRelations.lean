@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoPrimitiveSixteenRows12And14LinearRelations
+import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoPrimitiveSixteenRowsAndLinearRelations
 
 /-! Literal binary linear generators for rows3/6/9. Their cyclic normal
 subgroups are witnessed by two conjugation identities in the original

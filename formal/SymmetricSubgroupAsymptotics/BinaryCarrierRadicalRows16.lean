@@ -1,9 +1,7 @@
 module
 
 public import SymmetricSubgroupAsymptotics.BinaryCarrierProfileRows
-public import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalProfiles16T1082
-public import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalProfiles16T1083
-public import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalProfiles16T1084
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalProfiles16T
 public import SymmetricSubgroupAsymptotics.PrimeEvaluationKernelOrder
 
 @[expose] public section

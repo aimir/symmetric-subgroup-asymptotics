@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.Row181OriginalBlockKernel
+import SymmetricSubgroupAsymptotics.RowOriginalBlockKernel
 import SymmetricSubgroupAsymptotics.Row182QuotientWordGraph
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

@@ -1,7 +1,6 @@
 import SymmetricSubgroupAsymptotics.SixPairRegularSymmetricSocles
 import SymmetricSubgroupAsymptotics.FiniteNormalRegistrySocleOfQuotientBounds
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows51To100
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows101To150
+import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
 
 /-! Three original twelve-point actions have the same regular S3 pair
 image. Capacity two is exact for row135. The row69 and row107 conclusions

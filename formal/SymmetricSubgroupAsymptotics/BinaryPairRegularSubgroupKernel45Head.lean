@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.BinaryPairSubgroupRestriction
-import SymmetricSubgroupAsymptotics.BinaryPairLayerHead8T3Kernel45
+import SymmetricSubgroupAsymptotics.BinaryPairLayerHead8TKernel
 import SymmetricSubgroupAsymptotics.BinaryEightTop31RegularSparse
 
 /-! A literal regular-eight subgroup is enough for the kernel45

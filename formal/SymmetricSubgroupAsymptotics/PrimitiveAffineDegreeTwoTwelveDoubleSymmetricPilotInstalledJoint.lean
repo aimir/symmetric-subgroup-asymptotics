@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveDihedralFourInstalledJoint
-import SymmetricSubgroupAsymptotics.Row112DoubleSymmetricOriginalJointData
+import SymmetricSubgroupAsymptotics.RowDoubleSymmetricOriginalJointData
 
 /-! The selected original row112 retains its physical kernel, actual
 abelian axes, and checked original natural-two bound. -/

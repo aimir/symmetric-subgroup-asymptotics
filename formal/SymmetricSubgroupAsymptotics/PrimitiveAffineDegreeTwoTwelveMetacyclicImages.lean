@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.TernaryFourBlockMetacyclicModel
 import SymmetricSubgroupAsymptotics.FiniteNormalRegistrySocleOfQuotientBounds
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows1To50
+import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
 
 /-!
 # Original quotient socles for rows 38, 39, and 42

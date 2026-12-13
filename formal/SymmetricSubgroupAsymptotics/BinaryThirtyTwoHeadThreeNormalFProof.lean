@@ -1,9 +1,8 @@
 import SymmetricSubgroupAsymptotics.RDTNormalFThirtyTwoCriticalReduction
-import SymmetricSubgroupAsymptotics.BinaryPairRegular45RankNineNormalF
-import SymmetricSubgroupAsymptotics.BinaryPairRegular46RankNineNormalF
+import SymmetricSubgroupAsymptotics.BinaryPairRegularRankNineNormalF
 import SymmetricSubgroupAsymptotics.BinaryPairHeisenberg13RankNineNormalF
 import SymmetricSubgroupAsymptotics.BinaryPairHeisenbergFourteenRankNineNormalF
-import SymmetricSubgroupAsymptotics.BinaryPairLayerHead8T22Kernel12
+import SymmetricSubgroupAsymptotics.BinaryPairLayerHead8TKernel
 
 /-! Exact head-three/top-six critical clause. Only the labels of an
 actual inner pair frame are reindexed. The original thirty-two points,

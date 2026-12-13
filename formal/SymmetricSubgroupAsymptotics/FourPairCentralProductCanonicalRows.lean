@@ -1,7 +1,6 @@
 import SymmetricSubgroupAsymptotics.PrimitiveAffineEightTransitiveMatch
 import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoFourPairsClassification
-import SymmetricSubgroupAsymptotics.PrimitiveAffineEightFrameRow0TopCertificate
-import SymmetricSubgroupAsymptotics.PrimitiveAffineEightFrameRow8TopCertificate
+import SymmetricSubgroupAsymptotics.PrimitiveAffineEightFrameRowTopCertificate
 import Mathlib.GroupTheory.Perm.Sign
 
 /-! Actual diagonal A4/S4 on two quartets, with independent quartet swap.

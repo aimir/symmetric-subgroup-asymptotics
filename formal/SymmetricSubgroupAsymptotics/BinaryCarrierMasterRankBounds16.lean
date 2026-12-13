@@ -2,11 +2,7 @@ module
 
 public import SymmetricSubgroupAsymptotics.BinaryCarrierDerivedMasters16
 public import SymmetricSubgroupAsymptotics.BinaryCarrierAxisCapacity
-public import SymmetricSubgroupAsymptotics.BinaryCarrierRank16T1082
-public import SymmetricSubgroupAsymptotics.BinaryCarrierRank16T1083
-public import SymmetricSubgroupAsymptotics.BinaryCarrierRank16T1084
-public import SymmetricSubgroupAsymptotics.BinaryCarrierRank16T1332
-public import SymmetricSubgroupAsymptotics.BinaryCarrierRank16T1547
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRank16T
 
 @[expose] public section
 

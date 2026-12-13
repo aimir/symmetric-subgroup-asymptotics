@@ -1,16 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.GeneratedNormal8.Registry8T6
-public import SymmetricSubgroupAsymptotics.GeneratedNormal8.Registry8T7
-public import SymmetricSubgroupAsymptotics.GeneratedNormal8.Registry8T8
-public import SymmetricSubgroupAsymptotics.GeneratedNormal8.Registry8T11
-public import SymmetricSubgroupAsymptotics.GeneratedNormal8.Registry8T15
-public import SymmetricSubgroupAsymptotics.GeneratedNormal8.Registry8T16
-public import SymmetricSubgroupAsymptotics.GeneratedNormal8.Registry8T17
-public import SymmetricSubgroupAsymptotics.GeneratedNormal8.Registry8T19
-public import SymmetricSubgroupAsymptotics.GeneratedNormal8.Registry8T20
-public import SymmetricSubgroupAsymptotics.GeneratedNormal8.Registry8T21
-public import SymmetricSubgroupAsymptotics.GeneratedNormal8.Registry8T22
+public import SymmetricSubgroupAsymptotics.GeneratedNormal8.Registry8T
 
 @[expose] public section
 

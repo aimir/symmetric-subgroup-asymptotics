@@ -1,6 +1,5 @@
 import SymmetricSubgroupAsymptotics.TernaryFourBlockKleinSocles
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows51To100
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows101To150
+import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
 
 /-! Six original twelve-point tops with a regular Klein-four block
 complement. The six different actual translation spaces need no census. -/

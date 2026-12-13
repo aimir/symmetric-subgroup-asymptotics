@@ -1,9 +1,7 @@
 module
 
 public import SymmetricSubgroupAsymptotics.BinaryCarrierMasterWords16
-public import SymmetricSubgroupAsymptotics.BinaryCarrierNormalRows8T26
-public import SymmetricSubgroupAsymptotics.BinaryCarrierNormalRows8T27
-public import SymmetricSubgroupAsymptotics.BinaryCarrierNormalRows8T35
+public import SymmetricSubgroupAsymptotics.BinaryCarrierNormalRows8T
 public import SymmetricSubgroupAsymptotics.BinaryCarrierFullMenuHistory
 
 @[expose] public section

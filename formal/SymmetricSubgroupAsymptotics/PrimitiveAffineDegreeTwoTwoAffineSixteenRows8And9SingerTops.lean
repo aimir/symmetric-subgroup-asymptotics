@@ -1,7 +1,7 @@
 import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoSingerPairComplementGeneration
 import SymmetricSubgroupAsymptotics.BinarySingerWreathAffineNormalGenerators
 import SymmetricSubgroupAsymptotics.IrreducibleAbelianSemidirectGeneration
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwoAffineSixteenRow2SwapTop
+import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwoAffineSixteenRowSwapTop
 
 /-! The exact two original paired-Singer tops share one affine image
 construction. False selects row8, true selects row9. Every literal

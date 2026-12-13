@@ -3,8 +3,7 @@ module
 public import SymmetricSubgroupAsymptotics.BinaryCoordinateSplitAction
 public import SymmetricSubgroupAsymptotics.BinaryPairSplitRecognition
 public import SymmetricSubgroupAsymptotics.BinarySelectedAxisAugmentation
-public import SymmetricSubgroupAsymptotics.GeneratedPairBindings.PilotBinding16T1086
-public import SymmetricSubgroupAsymptotics.GeneratedPairBindings.PilotBinding16T1098
+public import SymmetricSubgroupAsymptotics.GeneratedPairBindings.PilotBinding16T
 
 @[expose] public section
 

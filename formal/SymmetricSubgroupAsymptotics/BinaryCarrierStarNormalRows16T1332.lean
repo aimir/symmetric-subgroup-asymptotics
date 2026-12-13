@@ -2,7 +2,7 @@ module
 
 public import SymmetricSubgroupAsymptotics.BinaryCarrierAboveDerivedRows16
 public import SymmetricSubgroupAsymptotics.BinaryCarrierStarCrossingRows16T1332
-public import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalRows16T1332
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalRows16T
 public import SymmetricSubgroupAsymptotics.BinaryCarrierStarIntermediate16T1332
 
 @[expose] public section

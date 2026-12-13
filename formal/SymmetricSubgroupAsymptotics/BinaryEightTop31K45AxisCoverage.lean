@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.BinaryEightTop31HighHeadKernel
+import SymmetricSubgroupAsymptotics.BinaryEightTopHighHeadKernel
 import SymmetricSubgroupAsymptotics.BinaryEightTop31K45JointCounts
 
 /-! Every original normal-axis inside the augmentation kernel is one of

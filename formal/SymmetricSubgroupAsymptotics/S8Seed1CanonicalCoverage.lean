@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.CyclicSylowTwoLargerSeed
-import SymmetricSubgroupAsymptotics.BinaryEightSeed1Transitivity
+import SymmetricSubgroupAsymptotics.BinaryEightSeedTransitivity
 import SymmetricSubgroupAsymptotics.S8AboveEightBinarySeedCanonicalCoverage
 import Mathlib.Tactic.NormNum
 

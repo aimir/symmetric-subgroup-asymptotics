@@ -3,7 +3,7 @@ import CFSG.Sporadic.Fi22.Simple
 import SymmetricSubgroupAsymptotics.CentralExtensionDerivedCenterTransport
 import SymmetricSubgroupAsymptotics.CentralKernelDerivedFullCenterEquivalence
 import SymmetricSubgroupAsymptotics.DerivedCenterSandwichEquivalence
-import SymmetricSubgroupAsymptotics.OldY332NumericRelabel
+import SymmetricSubgroupAsymptotics.OldYNumericRelabel
 
 /-! The actual Y332 -> R332 -> nativeFi22 central-extension chain identifies
 FULL derived-center quotients. No old model simplicity/finiteness/cardinality

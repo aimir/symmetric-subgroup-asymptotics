@@ -1,7 +1,7 @@
 import SymmetricSubgroupAsymptotics.LiteralCyclicOrbitWitness
 import SymmetricSubgroupAsymptotics.PermutationNaturalBoundPointEmbedding
 import SymmetricSubgroupAsymptotics.DerivedGeneratorWords
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows1To50
+import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
 
 /-! The central involution adjoining the original row4 action gives a
 two-orbit cyclic witness in row6. Row26 contains the same literal tuple,

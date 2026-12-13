@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.BinaryEightTop29HighHeadKernel
+import SymmetricSubgroupAsymptotics.BinaryEightTopHighHeadKernel
 
 /-! Only three original8T29-stable axes have order less than eight.
 This is a consequence of existing47-space coverage and the proved

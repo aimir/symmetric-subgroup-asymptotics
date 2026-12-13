@@ -1,7 +1,5 @@
 import SymmetricSubgroupAsymptotics.BinaryPairFrameGenerators
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows101To150
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows151To200
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows201To250
+import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
 
 /-! The opposite-edge pairs inside the two six-point blocks. The failed
 primitive-six pilot is not used: these are literal original point identities. -/

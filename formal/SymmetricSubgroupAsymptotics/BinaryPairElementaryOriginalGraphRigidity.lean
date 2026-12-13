@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.BinaryPairScalarGraphCharts
 import SymmetricSubgroupAsymptotics.BinaryPairWideOriginalLayers
-import SymmetricSubgroupAsymptotics.BinaryPairLayerHead8T3Kernel23
+import SymmetricSubgroupAsymptotics.BinaryPairLayerHead8TKernel
 import SymmetricSubgroupAsymptotics.BinaryElementary16GraphHeadRigidity
 
 /-! The original elementary-sixteen frontier has just sixteen scalar

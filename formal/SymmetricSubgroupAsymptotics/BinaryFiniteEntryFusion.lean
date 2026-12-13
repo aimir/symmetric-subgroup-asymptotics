@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.BinaryNormalFiniteEntry
+public import SymmetricSubgroupAsymptotics.BinaryNormalFiniteEntry8
 public import SymmetricSubgroupAsymptotics.BinaryCarrierOriginal
 public import SymmetricSubgroupAsymptotics.BinaryCharacterFusion
 public import SymmetricSubgroupAsymptotics.FusionFiniteMenu

@@ -1,9 +1,9 @@
 module
 
 public import SymmetricSubgroupAsymptotics.PrimeDerivedStarIntermediate
-public import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalProfiles16T1332
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalProfiles16T
 public import SymmetricSubgroupAsymptotics.BinaryCarrierStarTransport16T1332
-public import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalSaturation16T1332
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalSaturation16T
 
 @[expose] public section
 

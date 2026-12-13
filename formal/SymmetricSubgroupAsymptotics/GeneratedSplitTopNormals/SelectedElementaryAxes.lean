@@ -1,8 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.GeneratedNormal8.Registry8T9
-public import SymmetricSubgroupAsymptotics.GeneratedNormal8.Registry8T10
-public import SymmetricSubgroupAsymptotics.GeneratedNormal8.Registry8T18
+public import SymmetricSubgroupAsymptotics.GeneratedNormal8.Registry8T
 public import SymmetricSubgroupAsymptotics.BinarySylowCoverage
 
 @[expose] public section

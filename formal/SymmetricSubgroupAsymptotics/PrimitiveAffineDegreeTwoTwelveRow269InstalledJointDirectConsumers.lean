@@ -2,7 +2,7 @@ import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveRow269Installe
 import SymmetricSubgroupAsymptotics.PrimitiveDegreeSixActualNormalConsumers
 import Mathlib.Tactic.FinCases
 import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveRow182InstalledJointDirectConsumers
-import SymmetricSubgroupAsymptotics.Row269OriginalJointDataDirectConsumers
+import SymmetricSubgroupAsymptotics.RowOriginalJointDataDirectConsumers
 
 /-! Isolated direct six-point and coarse twelve-point consumer route. Original records,
 finite index sets and all certificate declarations are imported unchanged. -/

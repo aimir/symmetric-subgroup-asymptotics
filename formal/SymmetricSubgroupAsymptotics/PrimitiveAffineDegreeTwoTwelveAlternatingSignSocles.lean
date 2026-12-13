@@ -1,7 +1,7 @@
 import SymmetricSubgroupAsymptotics.UniformBinarySignTernarySocles
 import SymmetricSubgroupAsymptotics.AlternatingBinarySignGeneration
 import SymmetricSubgroupAsymptotics.FiniteNormalRegistrySocleOfQuotientBounds
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows251To301
+import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
 
 /-! The original even-sign alternating row is a literal instance of the
 uniform-sign template. Its stored bound is two. The full-sign alternating

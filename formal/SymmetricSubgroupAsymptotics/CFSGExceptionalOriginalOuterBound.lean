@@ -5,9 +5,7 @@ public import SymmetricSubgroupAsymptotics.CFSGExceptionalNormalizerWordIdentity
 public import SymmetricSubgroupAsymptotics.CFSGExceptionalGeckIntegralData
 public import SymmetricSubgroupAsymptotics.CFSGExceptionalCartanNeighbors
 public import SymmetricSubgroupAsymptotics.CFSGExceptionalDiagramCardinality
-public import SymmetricSubgroupAsymptotics.CFSGCartanE6PowerIndex
-public import SymmetricSubgroupAsymptotics.CFSGCartanE7PowerIndex
-public import SymmetricSubgroupAsymptotics.CFSGCartanE8PowerIndex
+public import SymmetricSubgroupAsymptotics.CFSGCartanEPowerIndex
 public import Mathlib.Tactic.Ring
 
 @[expose] public section

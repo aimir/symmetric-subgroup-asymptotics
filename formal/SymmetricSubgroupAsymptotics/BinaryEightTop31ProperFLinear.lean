@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.BinaryEightTop31CoordinateAction
+import SymmetricSubgroupAsymptotics.BinaryEightTopCoordinateAction
 import SymmetricSubgroupAsymptotics.BinaryRegularEightNaturalRegistryCharts
 import SymmetricSubgroupAsymptotics.BinaryCoordinateRegistry
 

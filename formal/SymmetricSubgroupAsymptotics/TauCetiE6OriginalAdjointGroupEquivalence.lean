@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.TauCetiSimplyLacedOriginalAdjointGroup
-import SymmetricSubgroupAsymptotics.TauCetiE6AxiomGeckMatch
+import SymmetricSubgroupAsymptotics.TauCetiEAxiomGeckMatch
 set_option autoImplicit false
 noncomputable section
 open scoped Classical

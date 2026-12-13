@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.BinaryNormalTransport16
+public import SymmetricSubgroupAsymptotics.BinaryNormalTransport
 public import SymmetricSubgroupAsymptotics.BinaryExceptional16Proper
 
 @[expose] public section

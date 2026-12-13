@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveOppositeSingerInstalledJoint
-import SymmetricSubgroupAsymptotics.Row57EdgePairOriginalJointData
+import SymmetricSubgroupAsymptotics.RowEdgePairOriginalJointData
 
 /-! The original row57 action uses its checked physical edge-A4 pair
 frame and original natural-two bound. -/

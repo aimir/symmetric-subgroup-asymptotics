@@ -1,7 +1,5 @@
 import SymmetricSubgroupAsymptotics.BinaryPairFrameSquareCarries
-import SymmetricSubgroupAsymptotics.BinaryHeisenbergEightSquareCarry12
-import SymmetricSubgroupAsymptotics.BinaryHeisenbergEightSquareCarry13
-import SymmetricSubgroupAsymptotics.BinaryHeisenbergEightSquareCarry14
+import SymmetricSubgroupAsymptotics.BinaryHeisenbergEightSquareCarry
 
 /-! The Heisenberg carry certificates apply to the actual original pair
 lifts. Every row denominator is the value of a proved derived word in

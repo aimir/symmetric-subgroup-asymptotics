@@ -1,10 +1,7 @@
 module
 
-public import SymmetricSubgroupAsymptotics.BinaryMenuCayley8T26
-public import SymmetricSubgroupAsymptotics.BinaryCarrierEpimorphism8T27To28
-public import SymmetricSubgroupAsymptotics.BinaryCarrierEpimorphism8T35To18
-public import SymmetricSubgroupAsymptotics.BinaryCarrierEpimorphism8T35To29
-public import SymmetricSubgroupAsymptotics.BinaryCarrierEpimorphism8T35To31
+public import SymmetricSubgroupAsymptotics.BinaryMenuCayleyT
+public import SymmetricSubgroupAsymptotics.BinaryCarrierEpimorphism8TTo
 
 @[expose] public section
 

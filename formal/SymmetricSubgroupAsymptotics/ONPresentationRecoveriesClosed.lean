@@ -1,6 +1,6 @@
 module
-public import SymmetricSubgroupAsymptotics.ONPresentationRecovery0Closed
-public import SymmetricSubgroupAsymptotics.ONPresentationRecovery1Closed
+
+public import SymmetricSubgroupAsymptotics.ONPresentationRecoveryClosed
 public import SymmetricSubgroupAsymptotics.ONPresentationValidity
 public section
 namespace SymmetricSubgroupAsymptotics.ONPresentationRecoveriesClosed

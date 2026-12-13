@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.BinaryRegularEightNaturalRegistryData
-import SymmetricSubgroupAsymptotics.BinaryMenuCayley8T3
+import SymmetricSubgroupAsymptotics.BinaryMenuCayleyT
 
 /-! Reversible eight-row enumeration of the ORIGINAL regular top. -/
 set_option autoImplicit false

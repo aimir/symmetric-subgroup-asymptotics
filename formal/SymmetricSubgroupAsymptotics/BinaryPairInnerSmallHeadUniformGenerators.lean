@@ -1,8 +1,6 @@
 import SymmetricSubgroupAsymptotics.BinaryPairNaturalHeadDoubleTop
 import SymmetricSubgroupAsymptotics.BinaryPairModuleLayerModelBound
-import SymmetricSubgroupAsymptotics.BinaryPairLayerHead8T3Kernel45
-import SymmetricSubgroupAsymptotics.BinaryPairLayerHead8T22Kernel12
-import SymmetricSubgroupAsymptotics.BinaryPairLayerHead8T22Kernel13
+import SymmetricSubgroupAsymptotics.BinaryPairLayerHead8TKernel
 import SymmetricSubgroupAsymptotics.PGroupCoinvariantGenerators
 
 /-! The three already checked small inner pair-layer models yield six

@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.CFSGCoTwoNativeTwentyTwoRelatorIdentities
-import SymmetricSubgroupAsymptotics.CFSGCoTwoNativeTwentyTwoCaches13
+import SymmetricSubgroupAsymptotics.CFSGCoTwoNativeTwentyTwoCaches
 import SymmetricSubgroupAsymptotics.LinearMapSelectedKrylovPeriod
 import Mathlib.Tactic.FinCases
 

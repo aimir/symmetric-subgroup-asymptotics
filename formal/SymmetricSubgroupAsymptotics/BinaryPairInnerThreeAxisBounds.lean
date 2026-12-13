@@ -1,6 +1,5 @@
 import SymmetricSubgroupAsymptotics.BinaryPairModuleLayerModelBound
-import SymmetricSubgroupAsymptotics.BinaryPairLayerHead8T3Kernel45
-import SymmetricSubgroupAsymptotics.BinaryPairLayerHead8T22Kernel13
+import SymmetricSubgroupAsymptotics.BinaryPairLayerHead8TKernel
 import SymmetricSubgroupAsymptotics.BinaryPairAxisNaturalModule
 
 /-! These are UNIFORM bounds over every actual normal subaxis of the

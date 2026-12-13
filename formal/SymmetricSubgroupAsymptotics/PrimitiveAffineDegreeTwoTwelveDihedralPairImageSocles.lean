@@ -1,8 +1,7 @@
 import SymmetricSubgroupAsymptotics.SixPairDihedralSocles
 import SymmetricSubgroupAsymptotics.DerivedGeneratorWords
 import SymmetricSubgroupAsymptotics.FiniteNormalRegistrySocleOfQuotientBounds
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows101To150
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows151To200
+import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
 
 /-! Two original twelve-point actions share the same six-pair dihedral
 image. Capacity three is exact for row193. The row145 capacity-three

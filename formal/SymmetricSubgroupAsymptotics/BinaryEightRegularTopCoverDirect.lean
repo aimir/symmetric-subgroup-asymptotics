@@ -1,7 +1,5 @@
 import SymmetricSubgroupAsymptotics.BinaryEightRegularTopCoverPilotNine
-import SymmetricSubgroupAsymptotics.BinaryMenuCayley8T18
-import SymmetricSubgroupAsymptotics.BinaryMenuCayley8T19
-import SymmetricSubgroupAsymptotics.BinaryMenuCayley8T29
+import SymmetricSubgroupAsymptotics.BinaryMenuCayleyT
 
 /-! Three further exact original-point inclusions after the selected9
 pilot. Every proof binds only the three literal regular generators.

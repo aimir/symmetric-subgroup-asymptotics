@@ -1,9 +1,5 @@
 import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveRow57EdgeInstalledJoint
-import SymmetricSubgroupAsymptotics.Row88EdgePairOriginalJointData
-import SymmetricSubgroupAsymptotics.Row92EdgePairOriginalJointData
-import SymmetricSubgroupAsymptotics.Row93EdgePairOriginalJointData
-import SymmetricSubgroupAsymptotics.Row144EdgePairOriginalJointData
-import SymmetricSubgroupAsymptotics.Row188EdgePairOriginalJointData
+import SymmetricSubgroupAsymptotics.RowEdgePairOriginalJointData
 
 /-! Five original actions reuse the physical edge-A4 source theorem
 with their retained original natural-two bounds. -/

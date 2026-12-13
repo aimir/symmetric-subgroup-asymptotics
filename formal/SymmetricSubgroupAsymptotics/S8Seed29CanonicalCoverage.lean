@@ -1,10 +1,6 @@
 import SymmetricSubgroupAsymptotics.S8Seed29OvergroupCoverage
 import SymmetricSubgroupAsymptotics.S8CanonicalNonbinaryTransport
-import SymmetricSubgroupAsymptotics.S8Seed29LowCanonical1
-import SymmetricSubgroupAsymptotics.S8Seed29LowCanonical2
-import SymmetricSubgroupAsymptotics.S8Seed29LowCanonical3
-import SymmetricSubgroupAsymptotics.S8Seed29LowCanonical4
-import SymmetricSubgroupAsymptotics.S8Seed29LowCanonical5
+import SymmetricSubgroupAsymptotics.S8SeedLowCanonical
 
 /-! Canonical point-action coverage of every nonbinary actual overgroup
 of the original8T29 seed. The five direct point bindings cover the two

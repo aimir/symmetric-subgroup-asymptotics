@@ -1,8 +1,5 @@
 import SymmetricSubgroupAsymptotics.S8Sylow128LeftCosets
-import SymmetricSubgroupAsymptotics.PrimitiveAffineEightTop17CatalogueBinding
-import SymmetricSubgroupAsymptotics.PrimitiveAffineEightTop8CatalogueBinding
-import SymmetricSubgroupAsymptotics.PrimitiveAffineEightTop10CatalogueBinding
-import SymmetricSubgroupAsymptotics.PrimitiveAffineEightTop24CatalogueBinding
+import SymmetricSubgroupAsymptotics.PrimitiveAffineEightTopCatalogueBinding
 
 /-! Selected literal target rows for the128-subgroup adjunction pilot.
 Coverage is not a premise or theorem of this file; later ordinary-word

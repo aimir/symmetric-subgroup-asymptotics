@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveRow163TwoAxisInstalledJoint
-import SymmetricSubgroupAsymptotics.Row202FullWreathOriginalJointData
+import SymmetricSubgroupAsymptotics.RowFullWreathOriginalJointData
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

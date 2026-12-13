@@ -1,12 +1,5 @@
 import SymmetricSubgroupAsymptotics.MatrixModelSelectedProductPrimePeriod
-import SymmetricSubgroupAsymptotics.CFSGSuzPackedRows00To07
-import SymmetricSubgroupAsymptotics.CFSGSuzPackedRows08To15
-import SymmetricSubgroupAsymptotics.CFSGSuzPackedRows16To23
-import SymmetricSubgroupAsymptotics.CFSGSuzPackedRows24To31
-import SymmetricSubgroupAsymptotics.CFSGSuzPackedRows32To39
-import SymmetricSubgroupAsymptotics.CFSGSuzPackedRows40To47
-import SymmetricSubgroupAsymptotics.CFSGSuzPackedRows48To55
-import SymmetricSubgroupAsymptotics.CFSGSuzPackedRows56To63
+import SymmetricSubgroupAsymptotics.CFSGSuzPackedRowsTo
 import Mathlib.Tactic.FinCases
 
 /-! Exact row-code bindings for the two original Suz matrices.

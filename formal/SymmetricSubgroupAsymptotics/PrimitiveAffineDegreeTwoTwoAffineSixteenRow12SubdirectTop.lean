@@ -1,7 +1,7 @@
 import SymmetricSubgroupAsymptotics.BinaryDiagonalSwapSubdirect
 import SymmetricSubgroupAsymptotics.BinaryDiagonalSwapAffine
 import SymmetricSubgroupAsymptotics.BinarySingerAffineWreathGeneration
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwoAffineSixteenRow13SwapTop
+import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwoAffineSixteenRowSwapTop
 
 /-!
 # The literal row12 inside the common-linear two-block model

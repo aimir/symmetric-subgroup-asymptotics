@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveThreeQuartetAlternateSocles
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveRow265NaturalFamily
+import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveRowNaturalFamily
 
 /-! Complete alternate (3,1) packages for the nine further three-quartet
 rows. Row292 remains in the checked pilot module. All packages preserve

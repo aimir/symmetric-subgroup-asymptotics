@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.InvariantEmbeddingPermutationAction
 import SymmetricSubgroupAsymptotics.BinaryFourAffineImage
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoPrimitiveSixteenRows8And10LinearRelations
+import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoPrimitiveSixteenRowsAndLinearRelations
 import Mathlib.Tactic.Group
 
 /-! Fifteen explicit Fano heptads, with the empty configuration as zero.

@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule
+import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoPairedEightRowNaturalModule
 import SymmetricSubgroupAsymptotics.BinaryCoupledHeadCertificate
 
 /-!

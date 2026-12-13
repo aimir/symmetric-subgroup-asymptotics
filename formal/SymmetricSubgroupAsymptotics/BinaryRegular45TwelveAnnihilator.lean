@@ -1,7 +1,7 @@
 import SymmetricSubgroupAsymptotics.BinarySplitRegular46FullConstantStabilizerData
 import SymmetricSubgroupAsymptotics.InvariantKernelQuotientRepresentatives
 import SymmetricSubgroupAsymptotics.BinaryPairOriginalAffineAction
-import SymmetricSubgroupAsymptotics.BinaryMenuCayley8T3
+import SymmetricSubgroupAsymptotics.BinaryMenuCayleyT
 
 /-! The regular45 twelve-space quotient ignores the whole lower layer.
 One selected pair of eight-point translations annihilates it after two

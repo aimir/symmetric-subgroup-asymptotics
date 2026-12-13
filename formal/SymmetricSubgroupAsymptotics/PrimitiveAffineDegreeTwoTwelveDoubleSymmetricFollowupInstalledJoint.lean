@@ -1,7 +1,5 @@
 import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveDoubleSymmetricPilotInstalledJoint
-import SymmetricSubgroupAsymptotics.Row113DoubleSymmetricOriginalJointData
-import SymmetricSubgroupAsymptotics.Row147DoubleSymmetricOriginalJointData
-import SymmetricSubgroupAsymptotics.Row226DoubleSymmetricOriginalJointData
+import SymmetricSubgroupAsymptotics.RowDoubleSymmetricOriginalJointData
 
 /-! Three original order-48 pair-top clients retain their physical
 kernels, original abelian axes, and original natural-two bounds. -/

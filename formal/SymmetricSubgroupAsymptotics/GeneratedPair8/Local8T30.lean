@@ -1,8 +1,8 @@
 module
 
 public import SymmetricSubgroupAsymptotics.BinaryPairFiniteRows
-public import SymmetricSubgroupAsymptotics.GeneratedNormal8.Registry8T30
-public import SymmetricSubgroupAsymptotics.GeneratedPair8.Frames8T30
+public import SymmetricSubgroupAsymptotics.GeneratedNormal8.Registry8T
+public import SymmetricSubgroupAsymptotics.GeneratedPair8.Frames8T
 
 @[expose] public section
 

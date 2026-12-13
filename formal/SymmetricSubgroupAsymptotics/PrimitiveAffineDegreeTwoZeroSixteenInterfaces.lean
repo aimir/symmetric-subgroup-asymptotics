@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoPairTopCatalogues
-import SymmetricSubgroupAsymptotics.PrimitiveAffineSixteenFrameRow1NormalCertificate
+import SymmetricSubgroupAsymptotics.PrimitiveAffineSixteenFrameRowNormalCertificate
 
 /-! Generated literal interfaces for the pinned pair-top action family.
 The generator arrays are theorem data; registry completeness is

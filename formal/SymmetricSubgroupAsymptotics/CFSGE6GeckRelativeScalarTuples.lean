@@ -1,7 +1,7 @@
 module
 
 public import SymmetricSubgroupAsymptotics.CFSGDiagramMonomialSubgroup
-public import SymmetricSubgroupAsymptotics.CFSGCartanE6PowerIndex
+public import SymmetricSubgroupAsymptotics.CFSGCartanEPowerIndex
 public import SymmetricSubgroupAsymptotics.CFSGE6GeckFixedSimpleParameters
 public import SymmetricSubgroupAsymptotics.CFSGSerreConcreteDiagrams
 public import Mathlib.Algebra.Group.Units.Equiv

@@ -1,6 +1,5 @@
 import SymmetricSubgroupAsymptotics.BinaryPairHighLayerDistinctness
-import SymmetricSubgroupAsymptotics.BinaryPairLayerHead8T22Kernel13
-import SymmetricSubgroupAsymptotics.BinaryPairLayerHead8T22Kernel14
+import SymmetricSubgroupAsymptotics.BinaryPairLayerHead8TKernel
 
 /-! A selected fifteen-state compatibility receipt bounds the JOINT
 original inner kernel and outer pair-layer dimensions by fourteen.

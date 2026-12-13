@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.BinaryPairLayerHead8T22Kernel14
+import SymmetricSubgroupAsymptotics.BinaryPairLayerHead8TKernel
 import SymmetricSubgroupAsymptotics.BinaryPairWideOriginalLayers
 import SymmetricSubgroupAsymptotics.BinaryPairModuleLayerDimension
 

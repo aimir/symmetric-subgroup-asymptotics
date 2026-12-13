@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.Erdos1162AxiomCFSGAlone
+import SymmetricSubgroupAsymptotics.Erdos1162FromClassification
 #check @SymmetricSubgroupAsymptotics.AxiomCFSGConditional.erdos_1162_of_cfsg_alone
 #print SymmetricSubgroupAsymptotics.AxiomCFSGConditional.erdos_1162_of_cfsg_alone
 #print axioms SymmetricSubgroupAsymptotics.SporadicHypotheses.normalizerPair_co2

@@ -1,11 +1,8 @@
 module
 
 public import SymmetricSubgroupAsymptotics.PrimeEvaluationKernelOrder
-public import SymmetricSubgroupAsymptotics.BinaryCarrierFormTransport16T1082
-public import SymmetricSubgroupAsymptotics.BinaryCarrierFormTransport16T1083
-public import SymmetricSubgroupAsymptotics.BinaryCarrierFormTransport16T1084
+public import SymmetricSubgroupAsymptotics.BinaryCarrierFormTransport16T
 public import SymmetricSubgroupAsymptotics.BinaryCarrierStarTransport16T1332
-public import SymmetricSubgroupAsymptotics.BinaryCarrierFormTransport16T1547
 
 @[expose] public section
 

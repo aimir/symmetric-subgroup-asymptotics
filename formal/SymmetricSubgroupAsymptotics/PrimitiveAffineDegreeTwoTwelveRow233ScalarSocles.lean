@@ -2,7 +2,7 @@ import SymmetricSubgroupAsymptotics.TernaryFourScalarFullAction
 import SymmetricSubgroupAsymptotics.TernaryFourSignedAugmentation
 import SymmetricSubgroupAsymptotics.TernaryFourBlockPermutationGenerators
 import SymmetricSubgroupAsymptotics.FiniteNormalRegistrySocleOfQuotientBounds
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows201To250
+import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
 
 /-! Original row233 is the full sign-twisted S4 module. Its actual diagonal
 kernel is cyclic and its actual augmentation quotient has the proved

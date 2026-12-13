@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.OriginalSixPairNaturalJointData
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveRow17NaturalFamily
+import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveRowNaturalFamily
 
 /-! Selected physical pair receipt for the original row200 generators.
 The six blocks and reference words were selected using unordered point-pair

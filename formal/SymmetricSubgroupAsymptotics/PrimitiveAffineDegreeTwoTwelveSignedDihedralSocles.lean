@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.TernaryFourBlockSignedDihedralSocles
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows101To150
+import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
 
 /-! Four exact original tuples for the signed dihedral block action. -/
 

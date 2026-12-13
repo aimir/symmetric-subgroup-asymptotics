@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.FourByTwoAutomorphismBinary
-import SymmetricSubgroupAsymptotics.BinaryMenuCayley8T2
+import SymmetricSubgroupAsymptotics.BinaryMenuCayleyT
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Tactic.NormNum
 

@@ -1,6 +1,5 @@
 import SymmetricSubgroupAsymptotics.TwoAxisAbelianizationCover
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows101To150
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows151To200
+import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
 
 /-! Short original derived-word identities give the same two abelian
 axes for rows108/109/154/155. The last action may retain a cyclic-four

@@ -1,9 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.PrimitiveBoundedIndexRows5To11
-public import SymmetricSubgroupAsymptotics.PrimitiveBoundedIndexRows12To18
-public import SymmetricSubgroupAsymptotics.PrimitiveBoundedIndexRows19To24
-public import SymmetricSubgroupAsymptotics.PrimitiveBoundedIndexRows25To29
+public import SymmetricSubgroupAsymptotics.PrimitiveBoundedIndexRowsTo
 
 @[expose] public section
 

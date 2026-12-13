@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.BinaryEightTop30CoordinateAction
+import SymmetricSubgroupAsymptotics.BinaryEightTopCoordinateAction
 import SymmetricSubgroupAsymptotics.BinaryCoordinateRegistry
 
 /-! Nine literal invariant spaces under the original8T30 action. This

@@ -1,7 +1,7 @@
 import SymmetricSubgroupAsymptotics.SixPairDihedralSocles
 import SymmetricSubgroupAsymptotics.DerivedGeneratorWords
 import SymmetricSubgroupAsymptotics.FiniteNormalRegistrySocleOfQuotientBounds
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows51To100
+import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
 
 /-! Original row54 has the full dihedral image on its six physical pairs.
 The fixed chart follows the orbit of the original word g1*g2*g3.

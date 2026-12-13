@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.CFSGJankoTwoBinaryRecoveryWords
 import SymmetricSubgroupAsymptotics.CFSGJankoTwoSelectedBaseCaches
-import SymmetricSubgroupAsymptotics.CFSGJankoTwoBinaryRecoveryCaches00
+import SymmetricSubgroupAsymptotics.CFSGJankoTwoBinaryRecoveryCaches
 import Mathlib.Tactic.FinCases
 
 /-! Selected14/F5 whole products, one bounded14-column check per row. -/

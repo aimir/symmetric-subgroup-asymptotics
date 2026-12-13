@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveTernaryInstalledJoint
-import SymmetricSubgroupAsymptotics.Row182OriginalJointData
+import SymmetricSubgroupAsymptotics.RowOriginalJointData
 
 /-! A selected original row182 extension of the joint catalogue installer.
 The checked (2,1) package keeps its literal twelve-point action and original

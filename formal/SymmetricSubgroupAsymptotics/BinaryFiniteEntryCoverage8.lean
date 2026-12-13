@@ -1,24 +1,7 @@
 module
 
 public import SymmetricSubgroupAsymptotics.BinaryNormalCoverage8
-public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T1
-public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T2
-public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T3
-public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T4
-public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T5
-public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T6
-public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T7
-public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T8
-public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T9
-public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T10
-public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T11
-public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T15
-public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T16
-public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T17
-public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T19
-public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T20
-public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T21
-public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T30
+public import SymmetricSubgroupAsymptotics.GeneratedPair8.Entry8T
 
 @[expose] public section
 

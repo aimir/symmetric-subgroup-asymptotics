@@ -7,9 +7,7 @@ public import Certificates.Kernel.Sporadic.LyBr.Data
 public import CFSG.Certificates.Kernel.Orders.Ly.Rels
 import CFSG.Certificates.Kernel.Orders.Cert
 import Certificates.Kernel.Sporadic.LyBr.Checks
-import SymmetricSubgroupAsymptotics.LyBrRecoveryProg0
-import SymmetricSubgroupAsymptotics.LyBrRecoveryProg1
-import SymmetricSubgroupAsymptotics.LyBrRecoveryProg2
+import SymmetricSubgroupAsymptotics.LyBrRecoveryProg
 import CFSG.Certificates.Kernel.Orders.Ly.RelsBind
 import CFSG.Certificates.Kernel.Bounds.LyAlt.RelsTC
 import all CFSG.Blueprint.NativeSporadic

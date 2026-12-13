@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.CFSGJankoTwoBinaryRecoveryWords
-import SymmetricSubgroupAsymptotics.CFSGJankoTwoBinaryRecoveryProducts04
+import SymmetricSubgroupAsymptotics.CFSGJankoTwoBinaryRecoveryProducts
 import Mathlib.Tactic.FinCases
 
 /-! Selected whole-matrix equality only; no faithfulness or full generation assumed. -/

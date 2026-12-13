@@ -1,7 +1,7 @@
 import SymmetricSubgroupAsymptotics.FischerIndexFloor
 import SymmetricSubgroupAsymptotics.SporadicFactBabyMonsterIndex
 import SymmetricSubgroupAsymptotics.Fi23OldNativeFromActual
-import SymmetricSubgroupAsymptotics.OldY432NumericRelabel
+import SymmetricSubgroupAsymptotics.OldYNumericRelabel
 import CFSG.YGroups.Exact.Y432
 
 /-! The Baby Monster contains `Fi₂₃`: the Y432 group has order `2|Fi₂₃|` and its image in the Y433 quotient has order

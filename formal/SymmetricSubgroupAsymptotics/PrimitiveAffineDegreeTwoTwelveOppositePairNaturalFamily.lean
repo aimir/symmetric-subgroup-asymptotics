@@ -3,8 +3,7 @@ import SymmetricSubgroupAsymptotics.BinaryPairFrameGenerators
 import SymmetricSubgroupAsymptotics.BinaryPairPermutationGeneratorExtension
 import SymmetricSubgroupAsymptotics.LiteralCyclicOrbitWitness
 import SymmetricSubgroupAsymptotics.DerivedGeneratorWords
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows1To50
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows101To150
+import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
 
 /-! Two original cap-two natural bounds use opposite physical pairs.
 Row9 has the regular S3 six-point quotient, so the pair-sum exact sequence

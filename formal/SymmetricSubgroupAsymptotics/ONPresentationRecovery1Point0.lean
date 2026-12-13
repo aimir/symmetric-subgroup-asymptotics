@@ -1,9 +1,0 @@
-module
-public import SymmetricSubgroupAsymptotics.ONPresentationNestedRecovery
-public section
-set_option maxRecDepth 400000
-namespace SymmetricSubgroupAsymptotics.ONPresentationRecovery1Point0
-open SymmetricSubgroupAsymptotics.ONPresentationNestedRecovery
-theorem p000 : recoveryCheck 1 0 = true := by decide +kernel
-end SymmetricSubgroupAsymptotics.ONPresentationRecovery1Point0
-end

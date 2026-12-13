@@ -1,6 +1,6 @@
 import CFSG.HardMathSupport.Dickson.I271.SporGenR3Aux.TabMThreeAFi24
 import SymmetricSubgroupAsymptotics.PerfectSmallNormalCenter
-import SymmetricSubgroupAsymptotics.OldY442NumericRelabel
+import SymmetricSubgroupAsymptotics.OldYNumericRelabel
 import SymmetricSubgroupAsymptotics.DerivedCenterSandwichEquivalence
 
 /-! Exact closed native/TauCeti Fi24prime to the original historical Y442

@@ -2,7 +2,7 @@ module
 
 public import SymmetricSubgroupAsymptotics.BinaryCarrierCrossing16
 public import SymmetricSubgroupAsymptotics.NormalSubgroupSaturationHeadBounds
-public import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalHead16T1547
+public import SymmetricSubgroupAsymptotics.BinaryCarrierRadicalHead16T
 public import Mathlib.Data.Nat.Log
 public import Lean.Elab.Tactic.Omega
 

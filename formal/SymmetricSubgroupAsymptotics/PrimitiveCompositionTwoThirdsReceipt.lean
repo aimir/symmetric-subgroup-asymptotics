@@ -1,7 +1,4 @@
-import SymmetricSubgroupAsymptotics.PrimitiveCompositionTwoThirdsRows2To11
-import SymmetricSubgroupAsymptotics.PrimitiveCompositionTwoThirdsRows12To20
-import SymmetricSubgroupAsymptotics.PrimitiveCompositionTwoThirdsRows21To27
-import SymmetricSubgroupAsymptotics.PrimitiveCompositionTwoThirdsRows28To36
+import SymmetricSubgroupAsymptotics.PrimitiveCompositionTwoThirdsRowsTo
 
 /-! Assembly of split finite two-action receipts. Every use below concerns
 the matched original action and the matched actual simple least-index action. -/

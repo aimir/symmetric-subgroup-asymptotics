@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwoAffineSixteenDiagonalTops
-import SymmetricSubgroupAsymptotics.PrimitiveAffineEightFrameRow27TopCertificate
+import SymmetricSubgroupAsymptotics.PrimitiveAffineEightFrameRowTopCertificate
 
 /-!
 # Exact diagonal product for the literal two-affine row 5

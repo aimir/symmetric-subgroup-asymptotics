@@ -1,8 +1,6 @@
 import SymmetricSubgroupAsymptotics.BinaryDegreeSixteenHighRankTopModels
 import SymmetricSubgroupAsymptotics.BinaryPairModuleLayerModelBound
-import SymmetricSubgroupAsymptotics.BinaryPairLayerHead8T3Kernel45
-import SymmetricSubgroupAsymptotics.BinaryPairLayerHead8T22Kernel12
-import SymmetricSubgroupAsymptotics.BinaryPairLayerHead8T22Kernel13
+import SymmetricSubgroupAsymptotics.BinaryPairLayerHead8TKernel
 
 /-! Simultaneous rank-six and natural-width-four saturation leaves two
 actual kernel templates. This is a statement about the original group

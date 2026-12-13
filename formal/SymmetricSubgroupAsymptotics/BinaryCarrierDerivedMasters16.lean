@@ -1,11 +1,7 @@
 module
 
 public import SymmetricSubgroupAsymptotics.BinaryCarrierAbelianQuotient
-public import SymmetricSubgroupAsymptotics.BinaryCarrierDerived16T1082
-public import SymmetricSubgroupAsymptotics.BinaryCarrierDerived16T1083
-public import SymmetricSubgroupAsymptotics.BinaryCarrierDerived16T1084
-public import SymmetricSubgroupAsymptotics.BinaryCarrierDerived16T1332
-public import SymmetricSubgroupAsymptotics.BinaryCarrierDerived16T1547
+public import SymmetricSubgroupAsymptotics.BinaryCarrierDerived16T
 
 @[expose] public section
 

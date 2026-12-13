@@ -2,7 +2,7 @@ import SymmetricSubgroupAsymptotics.TernaryFourBlockParityGeneration
 import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelveMetacyclicImages
 import SymmetricSubgroupAsymptotics.GeneratedLiteralImage
 import SymmetricSubgroupAsymptotics.FiniteNormalRegistrySocleOfQuotientBounds
-import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows201To250
+import SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
 
 /-! Full-translation consumers of the established two-sign models.
 The C4 and D8 actions retain the two parity sign coordinates. The existing

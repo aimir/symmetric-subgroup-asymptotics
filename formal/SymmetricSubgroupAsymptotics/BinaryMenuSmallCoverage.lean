@@ -1,10 +1,7 @@
 module
 
 public import SymmetricSubgroupAsymptotics.FinitePermutationRegistry
-public import SymmetricSubgroupAsymptotics.BinaryMenuCayley2T1
-public import SymmetricSubgroupAsymptotics.BinaryMenuCayley4T1
-public import SymmetricSubgroupAsymptotics.BinaryMenuCayley4T2
-public import SymmetricSubgroupAsymptotics.BinaryMenuCayley4T3
+public import SymmetricSubgroupAsymptotics.BinaryMenuCayleyT
 public import SymmetricSubgroupAsymptotics.BinaryMenuRoots
 
 @[expose] public section

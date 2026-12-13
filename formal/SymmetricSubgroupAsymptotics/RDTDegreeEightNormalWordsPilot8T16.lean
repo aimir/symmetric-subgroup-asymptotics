@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.RDTDegreeEightNormalWords
-import SymmetricSubgroupAsymptotics.GeneratedNormal8.Registry8T16
+import SymmetricSubgroupAsymptotics.GeneratedNormal8.Registry8T
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
