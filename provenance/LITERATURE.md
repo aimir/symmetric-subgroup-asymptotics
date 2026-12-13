@@ -8,6 +8,10 @@ unless explicitly indicated; d(G), d_G(N), c(G) and k(G) denote ordinary
 generator number, normal-generator number, composition length and conjugacy
 class number, respectively.
 
+The Lean proof has no hypotheses, so every result below that it uses is proved
+in Lean, in this repository or in a dependency. Where a Lean proposition states
+a result, it is named.
+
 ## Coarse counting, ranks and epimorphisms
 
 **LIT-RDT — public preprint.** Colva M. Roney-Dougal and Gareth
@@ -18,10 +22,10 @@ this version, not an unspecified later revision.
 * Theorem 1, p.1: an absolute B satisfies
   s_n <= 2^(n^2/16+B n^(3/2)) for n>1. This is the independent coarse bound
   used in hot moments and small-support estimates; it does not assume the new
-  sharp asymptotic. The exact quantitative Lean input for the completed
-  marked odd convolution is `OrdinarySubgroupUpper.PublishedTheoremOneUpper`
-  in `MarkedC4OrdinarySubgroupUpper.lean`; the nonnegative constant and
-  the zero/one point cases are proved internally. Its register alias is
+  sharp asymptotic. Lean states the bound used by the marked odd
+  convolution as `OrdinarySubgroupUpper.PublishedTheoremOneUpper` in
+  `MarkedC4OrdinarySubgroupUpper.lean`, with the nonnegative constant and
+  the zero/one point cases proved separately. Its register alias is
   **LIT-RDT-Theorem1-upper**. The weaker `FusionCoarseEstimate` is not used
   to infer an unproved quantitative error term.
 * Theorem 2.8, p.6: for nonperfect G<=S_n, there exists a prime p dividing
@@ -45,22 +49,19 @@ this version, not an unspecified later revision.
   conditional lifting theorem for any fixed quotient map.
 
 
-The earlier constructed large-orbit API records three ordinary specializations:
+Lean states three ordinary specializations.
 `LargeOrbitOrdinaryGeneration.PublishedProposition62` is Proposition 6.2's
-small-generator consequence for every positive rate;
+small-generator consequence for every positive rate.
 `SolubleContainerCount.PublishedTheorem86Representatives` is Theorem 8.6(i)'s
 `2^(13*n)` class bound, stated as a finite conjugacy-representative menu for
-maximal transitive soluble subgroups; and
+maximal transitive soluble subgroups.
 `SolubleContainerOrder.PublishedDixonOrder` is Theorem 8.6(ii)'s
 `|H| <= 24^(n/3)` bound. The empty action is included by its unique subgroup.
-The proof constructs the actual original-point container cover; none of
-these hypotheses contains that cover, an encoding, characters or a marked
-inequality. See `MarkedC4ConstructedLargeOrbitCutoff.marked_bound` for that
-historical conditional API. The current final proof instead derives the
-Proposition 6.2 and Dixon consequences from retained inputs and uses
-`LMMSubquadraticSolubleContainers.marked_bound`; it needs no separate Pyber
-representative estimate. The stronger Theorem 8.6(i) statement above is
-preserved as a source locator, not a current T1 hypothesis.
+None of these statements contains the actual original-point container cover,
+an encoding, characters or a marked inequality. The proof derives the
+Proposition 6.2 and Dixon consequences it needs and uses
+`CFSGConstructedContainersGlobal.marked_bound`, which constructs the soluble
+container cover itself and needs no Pyber representative estimate.
 
 **LIT-RDTTheorem4.6 (arbitrary-normal-subgroup interface).** The marked
   excessive-factor application retains the theorem's arbitrary normal
@@ -70,10 +71,10 @@ preserved as a source locator, not a current T1 hypothesis.
   nontrivial-target restriction of the unmarked "In particular" statement,
   with literal R-subdirect and P-direct bounded factors, the actual full
   projection onto P, and every source-normal U<=G' intersect ker(projection).
-  Constants depend only on the fixed prime 2 and k. The exact interface is
-  now proved in `RDTBoundedFactorEpimorphismProof`; it is not a T1 hypothesis.
+  Constants depend only on the fixed prime 2 and k. Lean proves this
+  statement in `RDTBoundedFactorEpimorphismProof`.
 
-The ordinary interfaces in `MarkedC4RDTOriginalWordStructure` and
+The Lean statements in `MarkedC4RDTOriginalWordStructure` and
 `MarkedC4RDTExcessStructure` retain Theorem 5.5(ii), p.17, and Theorem 5.7,
 p.18, respectively. The former bounds original-word normal generation by
 3/8, 5/16 or 1/4 times the dependent original degree plus half the maximal
@@ -81,16 +82,16 @@ fully projecting tail degree, under the exact excess exclusions. The latter
 retains arbitrary normal F in a nonabelian original normal quotient,
 `log2|[F,Q]| + e*log2|C_Q(F)| <= n/2` and `log2|C_Q(F)| <= n/4`, with
 e=3,1,5/4 in the exact exceptional/excess-one/excess-two branches and the
-required excess-one equality d(Q)=d(G). Neither input assumes a marked
+required excess-one equality d(Q)=d(G). Neither statement assumes a marked
 source, encoding, recovery theorem or marked count. Those are constructed
 in `MarkedC4ActualMarkedRDTSource`, `MarkedC4ActualMarkedCaseIIFibre`,
 `MarkedC4ActualQuotientMarkedNormalBudget` and the associated modules.
-The original Theorem 5.5(ii) interface is now derived internally by
-`publishedTheorem55Binary_of_proposition53` in `BinaryOriginalWordConsequences.lean`,
-from the internally proved exact Proposition 5.3 and intrinsic
-proper-normal ceiling. The full Theorem 5.7 interface is also proved
-internally by `publishedTheorem57Binary_proved` in
-`BinaryNormalFTheorem57Proof.lean`; neither is a final theorem parameter.
+Lean derives the Theorem 5.5(ii) statement as
+`publishedTheorem55Binary_of_proposition53` in
+`BinaryOriginalWordConsequences.lean`, from its proofs of Proposition 5.3 and
+of the intrinsic proper-normal ceiling. It proves the full Theorem 5.7
+statement as `publishedTheorem57Binary_proved` in
+`BinaryNormalFTheorem57Proof.lean`.
 
 Applications: CNT-LIFT, CNT-GRAPH, CNT-FUSION, BIN-LARGE, BIN-MIX and the
 macro-A4/terminal estimates in ASM-OLD. The faithful degree is that of the
@@ -115,10 +116,10 @@ from the same version. These are separate from the coarse subgroup count.
   proposition gives the normal-pair exceptions, and also the odd-prime
   n/(2p) and 2n/p^2 alternatives. These classification conclusions, not
   merely sample computations, enter the rank endpoints and marked C4 case.
-  The separate derived-normal quarter consequence is now proved in
+  Lean proves the separate derived-normal quarter consequence in
   `BinaryDerivedNormalQuarterProof.lean` by induction through actual
-  central-pair kernels and faithful top images, without assuming the
-  excess classification. Its original interface is filled internally in T1.
+  central-pair kernels and faithful top images, without the excess
+  classification.
 * **Dependent factors:** Theorem 5.5, pp.17–18. For a full subdirect word
   with a maximal fully independent tail, let x and y be the degrees before
   and in that tail. For normal N the binary bounds are
@@ -142,18 +143,15 @@ soluble encoding statements:
 | Proposition 6.2, p.21 | Soluble G<=S_n whose nontrivial orbits have length at least m>=2 satisfies d(G)<=zeta*n/sqrt(log m). |
 | Theorem 6.4, pp.21–22 | Subgroup- and quotient-closed property P; transitive containers of order <=2^(delta*n), in <=2^(gamma*n) conjugacy classes; and d(G)<=epsilon*n/delta when every nontrivial orbit has length at least C. A P-subgroup bound 2^(epsilon*n^2+f(n)) for words of containers of degrees <C, with f nonnegative and nondecreasing, gives 2^(epsilon*n^2+f(n)+n log n+gamma*n+4sqrt(n)) globally. |
 | Theorem 7, p.3, proved using Theorem 8.4, p.32 | A finite soluble G is generated by a nilpotent subgroup and at most 4 sl(G)sqrt(ma(G)) elements; an arbitrary finite G needs at most one further element. The nilpotent subgroup is not asserted normal. Here sl is socle length and ma is the maximum prime-factor length of an abelian section. |
-| Theorem 8.4, p.32, citing reference [1] | Every finite group G has a soluble subgroup K and an element x with G = ⟨K,x⟩. Reference [1] is M. Aschbacher and R. M. Guralnick, *Solvable generation of groups and Sylow subgroups of the lower central series*, J. Algebra 77 (1982), 189–201. `PublishedAschbacherGuralnickSolubleGeneration` states exactly this ordinary input; `rdtOneGeneratorSolubleInput_of_aschbacherGuralnick` proves the additional literal ambient-recovery field used by the marked encoding. |
+| Theorem 8.4, p.32, citing reference [1] | Every finite group G has a soluble subgroup K and an element x with G = ⟨K,x⟩. Reference [1] is M. Aschbacher and R. M. Guralnick, *Solvable generation of groups and Sylow subgroups of the lower central series*, J. Algebra 77 (1982), 189–201. `PublishedAschbacherGuralnickSolubleGeneration` states it in Lean, and `rdtOneGeneratorSolubleInput_of_aschbacherGuralnick` proves the additional literal ambient-recovery field used by the marked encoding. |
 | Lemma 8.5 and Theorem 8.6, pp.33–34 | Soluble full subdirect products have socle length at most the maximum factor socle length; maximal transitive soluble containers have at most 2^(3(log n)^3+2log n) conjugacy classes, and soluble G<=S_n has order <=24^(n/3). |
 
 In the marked C4 application the maps and marks must be counted through these
 encodings on the same source group. The unmarked reduction alone is not a
-marked-moment theorem. The project-owned marked part is now constructed in
-`MarkedC4ActualGlobalMarkedMoment.marked_bound`: it takes fifteen named
-ordinary inputs, enumerates the actual original normal histories and word
-skeletons, and retains one global Hall polynomial. Its F20 and earlier-owner
-adapters no longer require `RDTMarkedC4ReductionInput`. The complete
-fifteen-input list, formulations and linked definitions are in the formal
-README. Degree-two catalogue/source coverage remains a separate obligation.
+marked-moment theorem. Lean constructs the marked part in
+`MarkedC4ActualGlobalMarkedMoment.marked_bound` from fifteen ordinary
+published statements. It enumerates the actual original normal histories and
+word skeletons, and retains one global Hall polynomial.
 
 **LIT-ORDER-COUNT — journal article.** Marco Fusari and Pablo Spiga,
 *On the maximum number of subgroups of a finite group*, J. Algebra 635 (2023),
@@ -167,9 +165,9 @@ for every finite group X. The regular-factor joint envelope and the complete
 C4/carrier mixture apply this to the actual joint group. No permutation
 degree or independent factor-by-factor subgroup bound is substituted.
 
-**Formal status.** The final T1 facade no longer assumes the binary
-normal-subgroup consequence. `BinaryNormalSubgroupBound.lean` proves it
-from `SharpIntermediateSubgroupBounds.interval_card_lt_universal_decimal`,
+**Lean.** `BinaryNormalSubgroupBound.lean` proves the binary
+normal-subgroup consequence from
+`SharpIntermediateSubgroupBounds.interval_card_lt_universal_decimal`,
 a port of the stronger Palcoux–Spiga sharp interval theorem (public
 formalization registered as PALOMAR-2026-09-03-000005 v1). The selected
 Apache-licensed proof is pinned to revision
@@ -177,8 +175,7 @@ Apache-licensed proof is pinned to revision
 [sharp-intermediate-subgroup-bounds](https://github.com/sebastienpalcoux/sharp-intermediate-subgroup-bounds).
 It proves the coefficient `3685984401/500000000 < 8`; the adapter injects
 normal subgroups into the interval above the identity, including the trivial
-group separately. Both the sharp theorem and the T1 specialization have
-standard-only axiom audits on the project's pinned toolchain.
+group separately.
 
 
 **LIT-KP — journal article.** L. G. Kovács and C. E. Praeger,
@@ -253,13 +250,9 @@ before scaling by dim(V).
 
 This B-envelope supplies the relative ternary recurrence, stability and
 three-twentieths classification. It is established independently of E(s,3);
-no inequality B(s)<=E(s,3) is claimed. The old Gaussian prime-power interface
-`TraceyPrimePowerModuleInput` still records the final assertion of Theorem
-4.13, printed p.23, taking H1=H. Its original conclusion is stronger than
-this replacement at large ternary valuations, and existing conditional Lean
-modules using that interface remain conditional until their statements are
-explicitly migrated to B. The new self-contained manuscript proof must not
-be mistaken for a completed kernel check of its full formalization.
+no inequality B(s)<=E(s,3) is claimed. Lean states the final assertion of
+Theorem 4.13, printed p.23, with H1=H, as `TraceyPrimePowerModuleInput`. Its
+conclusion is stronger than this replacement at large ternary valuations.
 
 The ordered-transversal argument is related to Lemma 4.15 and Remark 4.17
 (printed p.24) and Proposition 4.18 (pp.24–25), but their conclusions are
@@ -288,15 +281,15 @@ Further interfaces and the local-chief construction:
   d_G(M)<=ceil(4as/sqrt(log s)). No solubility assumption on G is needed
   for this weaker displayed bound.
 
-The local-chief filtration used for the relative ternary recurrence is now
-proved directly in the project. `NormalChiefSeries` constructs an actual
+The project proves the local-chief filtration used for the relative ternary
+recurrence directly. `NormalChiefSeries` constructs an actual
 normal chief series; the `LocalChief` modules form the intersections under
 all original conjugate evaluations. Nonabelian layers retain their proper
 subdirect correlations: actual ambient-normal coordinate images are zero
 or full, then jointly faithful simple perfect quotients prove perfectness.
 `RelativeSecondIsomorphism` keeps the original ambient action on the top
 section. Lemma5.8, pp.35–36, gives a related wreath-product construction,
-but is not an external premise for this project recurrence. The final source retains every original chief series and proves its ternary weight from the literal affine-order divisor or full-socle quotient. The affine full-fibre
+but is not an external premise for this project recurrence. The proof retains every original chief series and proves its ternary weight from the literal affine-order divisor or full-socle quotient. The affine full-fibre
 argument cites the related local-chief construction separately; the head
 recurrence alone does not formalize that complete counting argument.
 
@@ -306,14 +299,13 @@ for the coarse affine-block estimate, but is distinct from the sharp
 constant in the following input.
 
 Applications: CAP-SECTION, the affine module-generator counting bounds in
-APP-C1, and BIN-LARGE. The relative ternary head endpoints now use the
-self-proved B-envelope described above; older Gaussian formal interfaces
-retain their visible literature hypothesis. The numerical inequalities
+APP-C1, and BIN-LARGE. The relative ternary head endpoints use the
+B-envelope described above. The numerical inequalities
 5s/16, 3s/8 and the coupled annihilator/socle bound are new project deductions,
 not imported theorems.
 
-The exceptional odd-part-three `5s/16` deduction is now checked in
-`TraceyExceptionalThreeFromRaw.lean`. Its raw boundary is Definition 1.5
+Lean checks the exceptional odd-part-three `5s/16` deduction in
+`TraceyExceptionalThreeFromRaw.lean`. It uses Definition 1.5
 and Theorem 1.6 (printed pp.2–3), specialized to the trivial one-dimensional
 stabilizer module, together with Corollary 3.12 (printed p.17). The latter
 records an actual soluble subgroup with its complete binomial orbit
@@ -324,21 +316,19 @@ proof restricts the invariant head to this subgroup, pays the actual orbit
 heads with the soluble formula, and proves the remaining numerical bound.
 [Author manuscript](https://pure-oai.bham.ac.uk/ws/files/147250737/transgens1.pdf).
 
-The actual-wreath Clifford corollary is separately proved in
+Lean proves the actual-wreath Clifford corollary in
 `CliffordActualRetainedConstituent.lean` from
-`CliffordRawRestriction.proved`, which inhabits the former
-`CliffordRawRestriction.Input`. This proved theorem is modular Clifford
-semisimplicity on a normal subgroup and conjugacy of constituent types.
+`CliffordRawRestriction.proved`: modular Clifford semisimplicity on a normal
+subgroup and conjugacy of constituent types.
 Tracey's 2017 thesis states these at printed p.14, Theorem 2.3.1(i),(ii)
 and Remark 2.3.4, citing Curtis–Reiner, *Representation Theory of Finite
-Groups and Associative Algebras*, Theorem 49.7. The project constructs the
-faithfulness of the actual retained section internally; that conclusion is
-not a literature hypothesis. The raw restriction theorem is no longer a
-T1 parameter either: six Apache-licensed FormaTheoria modules from
-[Qiuzhen-CFSG/CFSG](https://github.com/Qiuzhen-CFSG/CFSG), revision
-`96b2a02085dc678f3e0a97b334c31ada599c55fd`, are ported to Lean 4.30;
-`CliffordRestriction.lean` adapts the general-field decomposition to both
-required fields. The adapter and final exports have standard-only axiom audits.
+Groups and Associative Algebras*, Theorem 49.7. The project proves the
+faithfulness of the actual retained section, which is not a literature
+hypothesis. `CliffordRawRestriction.proved` uses Apache-licensed FormaTheoria
+modules from [Qiuzhen-CFSG/CFSG](https://github.com/Qiuzhen-CFSG/CFSG),
+revision `96b2a02085dc678f3e0a97b334c31ada599c55fd`, listed in
+`External/NOTICE`. `CliffordRestriction.lean` adapts their general-field
+decomposition to both required fields.
 [Thesis](https://wrap.warwick.ac.uk/id/eprint/97251/1/WRAP_Theses_Tracey_2017.pdf).
 
 **LIT-TRACEY-SHARP — public preprint.** Gareth Tracey,
@@ -375,12 +365,14 @@ author p.2: k(P)<=(38/25)^b for nilpotent P<=S_b.
 Applications: the character entries of NB-EXHAUST and FIN-MENU. The nilpotent
 bound applies to an actual Sylow subgroup of a common preimage. An abstract
 quotient does not acquire the same faithful permutation degree automatically.
-No conjectural general permutation-group bound is used. The exact
-nilpotent1.52 interface is now proved in `NilpotentConjugacyClassProof`,
+No conjectural general permutation-group bound is used.
+`NilpotentConjugacyClassInput` states the nilpotent bound in Lean for the
+actual permutation subgroup, and `NilpotentConjugacyClassProof` proves it,
 using prime-group fourth-power bounds and actual disjoint coprime supports.
+Lean proves the LIT-CLASSES bound from the classification, as
+`garonziMaroti_of_cfsg` in `Erdos1162.lean`.
 
-The formal `NilpotentConjugacyClassInput` states this bound for the actual
-permutation subgroup. `BinaryCharacterEnvelope` proves the passage to
+`BinaryCharacterEnvelope` proves the passage to
 arbitrary original sources J<=S_b: maps to a binary target are determined
 by their restriction to an actual Sylow subgroup, proved using the joint
 image of two maps. The faithful irreducible tuple is constructed from the
@@ -393,7 +385,7 @@ c=1 application. The primitive results below include CFSG-dependent theorems.
 
 | ID and primary reference | Exact interface and consumer |
 |---|---|
-| **LIT-PRIM-GEN**: D. F. Holt and C. M. Roney-Dougal, *Minimal and random generation of permutation and matrix groups*, J. Algebra 387 (2013), 195–214; [repository](https://research-repository.st-andrews.ac.uk/handle/10023/3823), [DOI](https://doi.org/10.1016/j.jalgebra.2013.03.035). | Theorem 1.1, p.1: a subnormal H in a primitive group of degree w has d(H)<=log_2 w, except w=3 and H isomorphic to S3. Historical primitive normal-generation route; the final relative ternary-head endpoint now uses actual-order estimates instead. |
+| **LIT-PRIM-GEN**: D. F. Holt and C. M. Roney-Dougal, *Minimal and random generation of permutation and matrix groups*, J. Algebra 387 (2013), 195–214; [repository](https://research-repository.st-andrews.ac.uk/handle/10023/3823), [DOI](https://doi.org/10.1016/j.jalgebra.2013.03.035). | Theorem 1.1, p.1: a subnormal H in a primitive group of degree w has d(H)<=log_2 w, except w=3 and H isomorphic to S3. The relative ternary-head endpoint uses actual-order estimates instead. |
 | **LIT-PRIM-LENGTH**: S. P. Glasby, C. E. Praeger, K. Rosa and G. Verret, *Bounding the composition length of primitive permutation groups and completely reducible linear groups*, J. London Math. Soc. 98 (2018), 557–572; [primary PDF](https://api.research-repository.uwa.edu.au/ws/portalfiles/portal/37122320/Glasby_et_al._2018_Bounding_the_composition.pdf), [DOI](https://doi.org/10.1112/jlms.12138). | Theorem 1.3, p.2: primitive G of degree w satisfies c(G)<=(8/3)log_2 w-4/3. Same applications; the finite exceptional actions are treated separately. |
 | **LIT-PRIM-ORDER**: Attila Maróti, *On the orders of primitive groups*, J. Algebra 258 (2002), 631–640; [author PDF](https://users.renyi.hu/~maroti/primitive.pdf), [DOI](https://doi.org/10.1016/S0021-8693(02)00646-4). | Theorem 1.1, p.2; exact alternatives below. |
 | **LIT-AFFINE-BASE**: Zoltán Halasi and Attila Maróti, *The minimal base size for a p-solvable linear group*, Proc. AMS 144 (2016), 3231–3242; [author PDF](https://zhalasi.web.elte.hu/papers/09.PSolvableBase.pdf), [DOI](https://doi.org/10.1090/proc/12974). | Theorem 1.1, p.2: a completely reducible p-solvable linear group over F_q has strong-base size <=2 for q>=5 and <=3 for q<=4. The inequality b(G)<=b*(G) gives the order bound used in the small soluble-affine argument. |
@@ -407,17 +399,14 @@ For a primitive group G of degree w, LIT-PRIM-ORDER gives at least one of:
    <w^(1+floor(log_2 w)).
 
 The semisimple-normal argument uses this actual permutation embedding.
-The final formal outer-factor endpoint instead uses the retained
-LIT-SIMPLE-INDEX inequalities to prove `|Aut(S)| <= |S|^2` for each actual
-nonabelian simple factor, by counting its literal inner subgroup and outer
-quotient. `SemisimpleOuterFactorAutSquare.lean` and the actual affine-wreath
-AutSquare consumers preserve the same coefficient three. Neither LIT-PRIM-GEN
-nor LIT-SIMPLE-2GEN is a parameter of `T1_of_seven_published_inputs`.
-The direct primitive relative-three-head tail similarly uses actual affine
-orders and full-socle quotients (`CFSGPrimitiveRelativeThreeHeadTail.lean`).
-This removes the need for ordinary primitive normal generation without
-claiming that stronger theorem. The older generator-based exports remain
-available through their own modules.
+The Lean proof bounds outer factors instead by the LIT-SIMPLE-INDEX
+inequalities, proving `|Aut(S)| <= |S|^2` for each actual nonabelian simple
+factor by counting its literal inner subgroup and outer quotient.
+`SemisimpleOuterFactorAutSquare.lean` and the actual affine-wreath AutSquare
+consumers keep the same coefficient three. The primitive relative-three-head
+tail uses actual affine orders and full-socle quotients
+(`CFSGPrimitiveRelativeThreeHeadTail.lean`), so it needs no primitive normal
+generation.
 For m>=5 the normal subgroup A_m^r and the quotient bound
 |G/A_m^r|<=2^r r! follow from it; m<=4 is handled by the small-order
 bound. An abstract alternating socle without the specified subset action
@@ -438,12 +427,11 @@ cited here through that explicit statement in Roney-Dougal–Tracey; the
 publisher link supplies the original paper's bibliographic record. This is
 the precise transitive-count input used in the argument: it concerns actual
 subgroups. Its statement locator is RDT's introduction, p.2.
-The optional CFSG backend now proves the weaker subquadratic labelled
-interface required by T1 in
-`CFSGTransitiveSubquadraticCount.transitiveCountInput_proved` and supplies
-it in `CFSGTransitiveCountT1Reduction`. That endpoint has no separate LMM
-parameter; it does not claim the quantitative rate displayed above.
-The canonical seven-published-input API remains available.
+Lean proves, from the classification, the weaker subquadratic labelled count
+that the proof uses, as
+`CFSGTransitiveSubquadraticCount.transitiveCountInput_proved`, and
+`CFSGTransitiveCountT1Reduction` applies it. Lean does not prove the
+quantitative rate displayed above.
 
 **LIT-TRANSITIVE-CATALOGUE.**
 D. F. Holt and G. Royle, *A census of small transitive groups and
@@ -481,13 +469,12 @@ chapter *The Library of Transitive Groups*, opening paragraphs, attributes
 degrees at most eleven to Gregory Butler and John McKay, *The transitive
 groups of degree up to eleven*, Communications in Algebra 11(8) (1983),
 863–911, [DOI](https://doi.org/10.1080/00927878308822884). This supplies
-historical degree-six and degree-eight completeness. Both degree-six source
-slices and the full degree-eight correspondence are now supplied by checked
-proofs. In degree eight, `S8TransitiveCanonicalCoverage.publishedClassification`
+degree-six and degree-eight completeness. Lean proves both degree-six source
+slices and the full degree-eight correspondence. In degree eight, `S8TransitiveCanonicalCoverage.publishedClassification`
 keeps the original subgroup and actual point conjugator through a transitive
 binary subgroup, its normalizer actions and short word certificates. The
 twenty-four fixed nonbinary representatives therefore need no external
-completeness premise in the final theorem. Degree twelve is Gordon F.
+completeness premise. Degree twelve is Gordon F.
 Royle, *The transitive groups of degree twelve*, Journal of Symbolic
 Computation 4(2) (1987), 255–268,
 [DOI](https://doi.org/10.1016/S0747-7171(87)80068-8), with 301 conjugacy
@@ -545,43 +532,43 @@ action hypothesis.
 
 The degree-nine slice has eleven rows, of orders
 `36, 72, 72, 72, 144, 216, 432, 504, 1512, 181440, 362880`; the last two are
-the natural `A9` and `S9` actions.  The formal interface
-`PublishedPrimitiveDegreeNineClassification` records exactly this published
+the natural `A9` and `S9` actions.  The Lean proposition
+`PublishedPrimitiveDegreeNineClassification` states exactly this published
 slice.  `primitiveTernaryChiefWeightBound_of_published` checks the ternary
 order valuations of the first nine rows and uses symbolic chief series for
 `A9` and `S9`.  Thus `PrimitiveTernaryChiefWeightBound` is derived from the
 already stronger three-tenths weight bound plus this published classification
-slice, rather than retained as an independent research assumption.
+slice, rather than assumed separately.
 
-The bounded three-tenths theorem itself is now formalized by
-`PrimitiveTernaryThreeTenthsPublished`. Five generated Lean receipts cover
-all 336 PrimGrp rows in degrees 2--44. Of these, 256 rows satisfy the stronger
+Lean proves the bounded three-tenths theorem in
+`PrimitiveTernaryThreeTenthsPublished`. Generated Lean receipts cover all 336
+PrimGrp rows in degrees 2--44. Of these, 256 rows satisfy the stronger
 kernel-checked order-valuation test directly. The remaining 80 catalogue rows
 are the natural alternating and symmetric rows in degrees 5--44; symbolic
 chains `1 < A_n` and `1 < A_n < S_n` prove zero ternary weight for every
 chosen chief series. In the actual theorem range the order-valuation failures
-are exactly the 72 natural rows outside the excluded degree nine. Thus the
-committed GAP composition chains remain an independent replay check, but are
-not a premise of the Lean proof. The only bounded external input is the
-published primitive-catalogue correspondence, exposing the exact group order
-or the natural `A_n`/`S_n` identification of the matched row; all ternary
-inequalities are proved in Lean.
+are exactly the 72 natural rows outside the excluded degree nine. The
+committed GAP composition chains are an independent replay check, not a
+premise of the Lean proof. Its only bounded published premise is the
+primitive-catalogue correspondence, which gives the exact group order or the
+natural `A_n`/`S_n` identification of the matched row. Lean proves all ternary
+inequalities.
 
-`PublishedPrimitiveSocleDichotomyInput` records the standard O'Nan--Scott
+`PublishedPrimitiveSocleDichotomyInput` states the standard O'Nan--Scott
 affine/nonaffine alternative at exactly the two primitive-action scopes used
 by the proof (the original action and an actual minimal-block component).
-`PublishedBoundedPrimitiveCatalogueCorrespondence` records only the
+`PublishedBoundedPrimitiveCatalogueCorrespondence` states only the
 permutation-isomorphism locator in the degree-5--29 Roney-Dougal/PrimGrp
 slice together with the exact order of the literal action and its actual
-socle.  The four generated receipts store those two orders, their exact
+socle.  Generated receipts store those two orders, their exact
 factorization, and `2 * outerOrder <= degree` on all 116 retained rows.  Lean
 proves that a profile needing this lookup has degree below 30 and derives the
-socle-quotient order from Lagrange's theorem; that equality is no longer part
-of the published catalogue premise.  Hence
-`preE7PrimitiveCatalogueClassificationInput_of_published` derives the former
-monolithic `PreE7PrimitiveCatalogueClassificationInput`; no project-owned
-numerical or counting assertion is included in the published classification
-premise.
+socle-quotient order from Lagrange's theorem, so that equality is not part of
+the published catalogue premise.
+`preE7PrimitiveCatalogueClassificationInput_of_published` derives
+`PreE7PrimitiveCatalogueClassificationInput` from these statements, and the
+published classification premise contains no project-owned numerical or
+counting assertion.
 
 ### Software representatives and classification scope
 
@@ -624,11 +611,9 @@ where l(S) is its least proper subgroup index. The manuscript uses
 these two inequalities in the core-free simple-power index lemma and
 the faithful quotient compression of nonaffine primitive actions.
 This is a classification-based input, with its actual hypotheses retained.
-Its exact raw Lean interface is
-`PrimitiveSocleRawStructure.PublishedSimpleIndexBounds` in
-`PrimitiveSocleRawSimpleIndex.lean`. The quantitative primitive profile is
-constructed internally by `NonaffineData.exactProfile`; it is not a field
-of this published input.
+Lean states it as `PrimitiveSocleRawStructure.PublishedSimpleIndexBounds` in
+`PrimitiveSocleRawSimpleIndex.lean`. Lean constructs the quantitative
+primitive profile separately, by `NonaffineData.exactProfile`.
 
 **LIT-ONAN-SCOTT — ordinary primitive structure.** Martin W. Liebeck,
 Cheryl E. Praeger and Jan Saxl, *On the O'Nan–Scott theorem for finite
@@ -636,19 +621,17 @@ primitive permutation groups*, Journal of the Australian Mathematical
 Society, Series A 44(3) (1988), 389–396,
 [DOI](https://doi.org/10.1017/S144678870003216X).
 The classification in §1, pp.390–392, and theorem on p.392 give the full
-socle and its action types. The exact Lean interface is
+socle and its action types. Lean states it as
 `PrimitiveSocleRawStructure.PublishedONanScottStructure` in
 `PrimitiveSocleRawONanScott.lean`: the actual full socle is a homogeneous
 simple power, the actual quotient embeds in the outer-automorphism wreath
 product, and the action degree has the stated proper-index or order-power
 form. Both minimal normals are retained in the two-regular cases. No
-logarithmic compression or capacity is supplied by this interface. It is now
-proved by `PrimitiveSocleRawStructure.publishedONanScottStructure` in
+logarithmic compression or capacity is part of this statement. Lean proves
+it as `PrimitiveSocleRawStructure.publishedONanScottStructure` in
 `PrimitiveSocleRawONanScottProof.lean`, using actual minimal normals, the
 proved Scott subdirect theorem, primitive point stabilizers, and the exact
-inner kernel of the simple-power automorphism action. It is supplied
-internally to T1; this reference records its mathematical provenance.
-The faithful
+inner kernel of the simple-power automorphism action. The faithful
 permutation compression, one-factor exact quotient order, and all numerical
 consequences are proved in `PrimitiveSocleRawProfile.lean` and assembled by
 `PrimitiveSocleRawDichotomy.lean`.
@@ -661,20 +644,19 @@ Representations*, Algebras and Representation Theory 26 (2023), 1641–1667,
 Corollary 2.25 (Žmud′), printed p.19 of that manuscript, is the group case;
 Theorem 2.24, p.18, is the relative version. Over the complex numbers the
 characteristic condition is automatic. The irreducible constituents give
-the jointly faithful tuple in `ZmudFaithfulCharacterTupleInput`. Its exact
-finite complex formulation is now proved in `ZmudFaithfulCharacterProof`,
-including the empty tuple, and is supplied internally to T1.
+the jointly faithful tuple in `ZmudFaithfulCharacterTupleInput`. Lean proves
+its finite complex formulation, including the empty tuple, in
+`ZmudFaithfulCharacterProof`.
 
 **LIT-MCIVER-NEUMANN — sharp permutation generation.** The ordinary
 half-degree generator bound, with the full `S₃` exception, is recorded in
 Blackburn–Neumann–Venkataraman, *Enumeration of Finite Groups*, Cambridge
 Tracts in Mathematics 173 (2007), Lemma 5.2; its proof reference is
 Cameron–Solomon–Turull, *Chains of subgroups in the symmetric group*,
-Journal of Algebra 127 (1989), §4. The exact input is
-`McIverNeumannPermutationGeneratorBound`. The weaker rounded
-`PermutationSubgroupGeneratorBound`, including the full `S₃` case, is proved
-from it in `PermutationGeneratorBoundFromMcIverNeumann.lean` and is not a
-separate input of the final target.
+Journal of Algebra 127 (1989), §4. Lean states it as
+`McIverNeumannPermutationGeneratorBound` and derives the weaker rounded
+`PermutationSubgroupGeneratorBound`, including the full `S₃` case, from it in
+`PermutationGeneratorBoundFromMcIverNeumann.lean`.
 
 The cohomological layer needs exact lift torsors, inflation–restriction,
 connecting maps and their restricted annihilators, coprime vanishing,
@@ -689,23 +671,20 @@ the Guralnick–Hoffman faithful H1 bound or a separate prime-power-index
 classification as an additional input. Classification used inside a cited
 Tracey theorem remains part of that theorem's provenance.
 
-The mathematical assumption boundary is described in
-[ASSUMPTIONS](../ASSUMPTIONS.md).
+[ASSUMPTIONS](../ASSUMPTIONS.md) summarizes the mathematical inputs.
 
 
 **LIT-BURNSIDE-TWO-PRIMES — classical published theorem.** W. Burnside,
 *On Groups of Order p^α q^β*, Proc. London Math. Soc. s2-1 (1904), 388–392,
 [DOI](https://doi.org/10.1112/plms/s2-1.1.388). Every finite group of order
-`p^a*q^b`, for primes `p,q` and nonnegative `a,b`, is soluble. The Lean
-surface is `PublishedBurnsideTwoPrimeSolvabilityInput` in
-`PublishedBurnsideTwoPrimeSolvability.lean`. It is group-uniform and has no
-catalogue or capacity parameter. It is now inhabited by the checked
-`burnsideTwoPrimeSolvability` adapter; the final T1 facade has no Burnside
-argument. The five Apache-licensed Klatzco–Kirov modules are pinned to
-`22f7b889b7919c0487057b928079b79baf4f2e00` of
-[odd-order-lean](https://github.com/ianklatzco/odd-order-lean). The port,
-adapter and final targets use only the three standard axioms.
-Actual cardinalities are proved before
+`p^a*q^b`, for primes `p,q` and nonnegative `a,b`, is soluble. Lean states
+it as `PublishedBurnsideTwoPrimeSolvabilityInput` in
+`PublishedBurnsideTwoPrimeSolvability.lean`, uniformly in the group and with
+no catalogue or capacity parameter. Lean proves it as
+`burnsideTwoPrimeSolvability`, from five Apache-licensed Klatzco–Kirov
+modules of [odd-order-lean](https://github.com/ianklatzco/odd-order-lean),
+revision `22f7b889b7919c0487057b928079b79baf4f2e00`, listed in
+`External/NOTICE`. Actual cardinalities are proved before
 applying it. `S5SubgroupProjectiveClassification.lean` derives the needed
 subgroup classification internally from this theorem and the checked
 alternating-group and coset-action facts.
@@ -714,16 +693,13 @@ alternating-group and coset-action facts.
 instances `PSL(3,F₂)` and `PSL(3,F₃)` are simple. The general Jordan–Dickson
 simplicity theorem is proved in Keith Conrad, *Simplicity of PSL_n(F)*,
 [Section 4](https://kconrad.math.uconn.edu/blurbs/grouptheory/PSLnsimple.pdf),
-using Theorem 2.10 and Theorems 4.1–4.5. The exact Lean input is
-`StandardThreeDimensionalLinearGroups.PublishedSimplicity`. It is now
-inhabited by `ProjectiveThreeSimplicity.proved`, without an external
-simplicity assumption: the project proves elementary generation and
+using Theorem 2.10 and Theorems 4.1–4.5. Lean states it as
+`StandardThreeDimensionalLinearGroups.PublishedSimplicity` and proves it as
+`ProjectiveThreeSimplicity.proved`: the project proves elementary generation and
 perfectness of `SL₃(F)`, then applies mathlib's Iwasawa criterion to its
 faithful primitive projective action. This proves `PSL₃(F)` simplicity over
-**every field**, including `F₂` and `F₃`. The projective foundations are
-Apache-licensed mathlib backports, with exact revisions in `External/NOTICE`;
-no ATLAS code or certificates are included. The general proof and both final
-targets have standard-only axiom audits. Triviality of
+**every field**, including `F₂` and `F₃`. The projective-action lemmas come
+from Mathlib. Triviality of
 the two special-linear centers, all exact orders, the determinant split
 `GL₃(3) ≅ SL₃(3) × C₂`, and the chief-order certificates are proved
 internally. No affine-specific composition bound is imported.
@@ -732,27 +708,26 @@ internally. No affine-specific composition bound is imported.
 *Characterization of modular correspondences by geometric properties*,
 Pacific Journal of Mathematics 155(1) (1992), Lemma 13, printed p.17,
 [primary PDF](https://msp.org/pjm/1992/155-1/pjm-v155-n1-p01-s.pdf).
-The lemma states `PGL₂(F₅) ≅ S₅`. The exact Lean input is
+The lemma states `PGL₂(F₅) ≅ S₅`. Lean states it as
 `StandardGLTwoFiveProjective.PublishedProjectiveIsomorphism`.
 The actual `GL₂(5)` order 480, scalar kernel and faithful `C₄` character,
 the actual affine-complement embedding, and all soluble-projective and
 original-chief consequences are proved in the project. The isomorphism
-input contains no affine capacity or composition estimate. It is now
-inhabited by `PGLTwoFiveIsomorphism.publishedProjectiveIsomorphism`, so the
-final T1 facade no longer takes this input. The proof detects the actual
+statement contains no affine capacity or composition estimate. Lean proves it
+as `PGLTwoFiveIsomorphism.publishedProjectiveIsomorphism`. The proof detects the actual
 scalar kernel on three projective lines, counts six projective points and
 quotient order 120, and uses the checked theorem that every order-120
-subgroup of `S₆` is isomorphic to `S₅`. There is no ATLAS or external
-classification code, finite multiplication table, or new hypothesis.
+subgroup of `S₆` is isomorphic to `S₅`. It uses no ATLAS or external
+classification code and no finite multiplication table.
 
-The prime-degree-five affine classification is likewise a theorem in
+Lean likewise proves the prime-degree-five affine classification,
+`PublishedDegreeFiveAffineClassification`, in
 `DegreeFiveAffineClassificationComplete.lean`. A regular normal order-five
 subgroup gives actual translation coordinates and an embedding into the
 natural `F₂₀` action. Its orders are exactly 5, 10 or 20. The order-ten
 subgroup is identified explicitly with mathlib's dihedral group, and the
 order-twenty branch proves equality of the literally relabelled permutation
-subgroup. `PublishedDegreeFiveAffineClassification` remains a lower-level
-interface but is no longer a final theorem parameter.
+subgroup.
 
 **LIT-SIMPLE-2GEN — published finite-simple generation theorem.**
 Robert M. Guralnick and William M. Kantor, *Probabilistic Generation of
@@ -760,107 +735,103 @@ Finite Simple Groups*, Journal of Algebra 234 (2000), 743–792,
 [DOI](https://doi.org/10.1006/jabr.2000.8357),
 [author PDF](https://pages.uoregon.edu/kantor/PAPERS/gkfinal.pdf).
 Theorem I, p.744, and its Corollary, p.745, imply that every finite
-nonabelian simple group is generated by two elements. The Lean input is
+nonabelian simple group is generated by two elements. Lean states it as
 `FiniteSimpleTwoGeneratorBound` in `ActualWreathSemisimpleCoefficient.lean`:
 a finite simple centerless group has a generating finset of cardinality at
-most two. The automorphism count and affine-wreath consequences are proved
-internally; no such consequences are part of this literature input.
-This stronger theorem remains a compatibility interface, but is no longer
-a parameter of the final seven-input T1/AllTargets exports: the needed
-automorphism-square consequence follows directly from LIT-SIMPLE-INDEX.
+most two. The Lean proof derives the automorphism-square consequence it needs
+from LIT-SIMPLE-INDEX instead.
 
 
-**Proved refined induced-module bounds and soluble consumers.**
+**Refined induced-module bounds and soluble consumers.**
 `TraceyRefinedInducedModuleProof.lean` proves the complete
 `TraceyRefinedInducedModuleInput`, with one actual uniform tuple length
 satisfying all five numerical fields. The proof uses literal Sylow/Mackey
 orbits, finite symmetric-chain widths, a binomial square-root estimate,
-Nakayama and coprime semisimplicity. Its half and logarithmic consequences
-are supplied internally by `TraceyRefinedInputConsequences.lean`.
+Nakayama and coprime semisimplicity. `TraceyRefinedInputConsequences.lean`
+derives its half and logarithmic consequences.
 `TraceySolublePermutationFormulaProof.lean` independently proves the exact
 soluble transitive permutation formula, using the minimum of the actual
 chain-width and odd-Hall capacities. The degree-four consumer is proved in
 `PrimitiveAffineDegreeFourCoreCapacityProof.lean`, retaining the globally
 normal ternary core, the actual local dual-orbit count one, and the cyclic
-derangement quotient. The stronger arbitrary-local per-soluble-orbit input
-is unused by T1 and is not asserted as proved. Neither Tracey interface
-remains a parameter of the final exports; the separate permutation-generator
-and exceptional-orbit inputs listed in formal/README.md remain explicit.
+derangement quotient. The proof does not use the stronger arbitrary-local
+per-soluble-orbit statement, and Lean does not prove it.
 
 
-**Further checked specializations of retained published inputs.**
-An older compatibility construction derives `PublishedPrimitiveDegreeNineClassification` and `PublishedPrimitiveDegreeSixClassification` from `PublishedPrimitiveCompositionCatalogueCorrespondence`. The final facade instead uses actual source constructions and takes no such correspondence input. The former checks
-the degree-nine order list; the latter also excludes a primitive order-720
+**Primitive classifications in degrees six and nine.**
+Lean derives `PublishedPrimitiveDegreeNineClassification` and
+`PublishedPrimitiveDegreeSixClassification` from
+`PublishedPrimitiveCompositionCatalogueCorrespondence`. The former checks
+the degree-nine order list. The latter also excludes a primitive order-720
 coset action at degree twelve and proves the needed subgroup recognition
-through actual maximal overgroups. The broader primitive catalogue correspondence is retained as an optional interface, not a final T1 assumption.
+through actual maximal overgroups. The Lean proof uses actual source
+constructions instead of this correspondence.
 
 `TraceyPermutationFormulaConsequences.lean` derives the binary head formula
-from the now-proved refined theorem. `SolubleOddHall.lean` constructs the
+from the refined theorem. `SolubleOddHall.lean` constructs the
 actual odd Hall subgroup by minimal-normal induction and pinned mathlib's
 Schur–Zassenhaus theorem. `OddHallOrbitPrice.lean` proves that every actual
 Mackey orbit pays the odd part of the original index; the same original
-induced module supplies the resulting uniform generators. The standalone
-Kovács–Praeger input is supplied by the internally proved character bundle.
+induced module supplies the resulting uniform generators. Lean proves the
+Kovács–Praeger statement with the character bounds.
 
 
-**Checked soluble socle-height and degree-six classification inputs.**
-The final facade now supplies RDT Lemma8.5 through
+**Soluble socle height and degree-six classifications.**
+Lean proves RDT Lemma 8.5 as
 `MarkedC4.OrdinaryNilpotentGeneration.publishedSolubleSubdirectHeight`.
 The proof uses the literal upper socle series. Ambient minimal normals
 correspond to simple integral conjugation submodules; finite products of
 factor socles remain semisimple after their actual epimorphic actions are
 inflated. The resulting equivariant embedding proves the exact joint
 socle intersection, and the height conclusion follows by quotient induction.
-No socle-height or project-capacity premise is retained for this theorem.
+The theorem has no socle-height or capacity premise.
 
-The former Butler–McKay degree-six slices are supplied by
+Lean proves the Butler–McKay degree-six slices as
 `DegreeSixThreePairClassificationProof.representativeClassification` and
-`DegreeSixThreeByTwoClassificationProof.publishedDegreeSixThreeByTwoAffineClassification`.
-Both are unconditional proofs, using literal block wreath coordinates and
-small whole-group certificates, without an action or subgroup census.
-The three-pair proof uses `C₂ ≀ S₃ ≃ S₄ × C₂`; the two-triple proof retains
-the actual axes, irreducible quarter-turn and full-wreath charts. Original
-pointings and the exact source-data interfaces are unchanged. The published
-classification remains historical provenance, rather than a required premise
-for these two slices. Stronger optional catalogue APIs are distinct from
-the current actual-source proof route.
+`DegreeSixThreeByTwoClassificationProof.publishedDegreeSixThreeByTwoAffineClassification`,
+without hypotheses. Both use literal block wreath coordinates and small
+whole-group certificates, without an action or subgroup census. The three-pair
+proof uses `C₂ ≀ S₃ ≃ S₄ × C₂`, and the two-triple proof retains the actual
+axes, irreducible quarter-turn and full-wreath charts. The published
+classification is therefore not a premise for these two slices.
 
-**Dixon and soluble affine order inputs removed.**
+**Dixon and soluble affine order bounds.**
 `ElementaryDixonOrderProof.WithoutCatalogue.dixonOrder_of_primitive_inputs`
 proves the ordinary soluble permutation order inequality from actual
 primitive linear/socle structure and block and orbit induction. The large
 affine step uses `|G| ≤ n^(d+1)` and `2^d ≤ n`, rather than a linear base-size
 theorem. Actual minimal-block wreath embeddings and orbit images complete
-the induction. The final degree-81 source instead uses the actual divisor `|R| | |GL₄(F₃)|`, whose prime-factor charge is seventeen; the full bottom layer adds at most one gamma unit. `CFSGPrimitiveAffineEightyOneOrderSource` proves the needed complete source directly. The stronger cube theorem is an older compatibility route and is not required by T1.
-LIT-AFFINE-BASE remains historical provenance; its general theorem is no
-longer an input to the final facade. This does not formalize that theorem.
+the induction. The degree-81 source instead uses the actual divisor
+`|R| | |GL₄(F₃)|`, whose prime-factor charge is seventeen, and the full bottom
+layer adds at most one gamma unit. `CFSGPrimitiveAffineEightyOneOrderSource`
+proves the needed complete source directly. The Lean proof uses neither the
+stronger cube theorem nor the general theorem of LIT-AFFINE-BASE, and does not
+prove them.
 
 
-The current final facade additionally supplies the binary KP quotient-order
-field and the degree-eight RDT excess-two implication internally. The former
-is a full-order p-group block/orbit induction followed by actual Sylow
-restriction; the latter uses unconditional 26-action coverage, short ambient
-normal-generation words and intrinsic E8 center/derived recognition. The
-ordinary mixed-prime KP theorem is now proved from a nilpotent supplement,
-full prime-power abelianizations and actual disjoint coprime supports. Both
-KP fields and the nilpotent class-number bound are supplied internally;
-the character bundle retains only the Garonzi–Maróti general class bound.
-`CFSGSolubleOrbitFinal` proves Proposition 6.2's exact interface from unconditional soluble primitive bounds and the internally proved refined induced-module theorem; no sharp primitive composition or normal-generator input is used. The Pyber/Theorem 8.6 representative
-estimate remains a valid historical reference but is not required by the
-current T1 signature. The older `LMMSubquadraticSolubleContainers` adapter
-supplies a weaker subquadratic container count from labelled transitive
-counting, and `MarkedC4SubquadraticContainersGlobal` proves the marked
-moment from it. The current `CFSGConstructedContainersGlobal` replacement
-instead uses a proved soluble cover and needs no transitive-count premise
-for that moment. The nonsoluble pre-E7 menu keeps the labelled-count
-interface, supplied internally from CFSG in the optional endpoint above.
-These are requirement reductions, not a proof of Pyber's stronger
-class-count assertion. The complete current input list is in
-`formal/README.md`.
+Lean also proves the binary KP quotient-order bound and the degree-eight RDT
+excess-two implication. The former is a full-order p-group block/orbit
+induction followed by actual Sylow restriction. The latter uses 26-action
+coverage, short ambient normal-generation words and intrinsic E8
+center/derived recognition. The ordinary mixed-prime KP theorem is proved from
+a nilpotent supplement, full prime-power abelianizations and actual disjoint
+coprime supports.
+
+`CFSGSolubleOrbitFinal` proves the Lean statement of Proposition 6.2 from
+soluble primitive bounds and the refined induced-module theorem, with no sharp
+primitive composition or normal-generator input. The marked moment
+`CFSGConstructedContainersGlobal.marked_bound` uses a proved soluble cover and
+needs no Pyber/Theorem 8.6 representative estimate and no transitive-count
+premise. `LMMSubquadraticSolubleContainers` and
+`MarkedC4SubquadraticContainersGlobal` give a second route to the marked
+moment, through a weaker subquadratic container count from labelled transitive
+counting. The nonsoluble pre-E7 menu uses the labelled count that Lean proves
+from the classification (LIT-TRANSITIVE-COUNT above). None of this proves
+Pyber's stronger class-count assertion.
 
 
 **Bounded-orbit replacement of RDT Theorem 7.**
-The final T1 facade no longer assumes `PublishedTheoremSeven`.
+Instead of RDT Theorem 7, stated in Lean as `PublishedTheoremSeven`,
 `bounded_nilpotent_core_generation` in `BoundedNilpotentCoreGeneration.lean`
 (the `MarkedC4.OrdinaryNilpotentGeneration` namespace) proves the sufficient
 bounded-chief-section variant with ordinary supplement size
@@ -869,41 +840,39 @@ bounded-chief-section variant with ordinary supplement size
 all actual abelian sections by `2b`. The literal socle split, centralizer,
 normal quotient and nilpotent subgroup remain throughout the construction.
 The marked-moment consumer enlarges only a fixed tuple-control constant;
-it does not enlarge the source's orbit cutoff. This removes a required
-input and does not claim the sharper unrestricted RDT Theorem 7 constant.
+it does not enlarge the source's orbit cutoff. Lean does not prove the
+sharper unrestricted RDT Theorem 7 constant.
 
 
-The final theorem takes no finite primitive or transitive catalogue
-correspondence. Actual linear/full-socle arguments supply the chief-weight,
-3/10 and Dixon consumers; the strict-head estimate is used away from
+In place of finite primitive or transitive catalogue correspondences, actual
+linear/full-socle arguments supply the chief-weight, 3/10 and Dixon consumers; the strict-head estimate is used away from
 degrees10/12, with those actual semisimple sectors paid by the complete C3
 source. Actual translation-kernel sources replace both the primitive-16
 and transitive-twelve correspondence inputs. Semisimple compression uses
 the sufficient margin `3q ≤ 2r`. These replacements do not prove the
 stronger unused catalogue interfaces or global strict-head statement.
 
-The exact binary excess theorem, RDT Proposition5.3, is now proved as
+Lean proves the exact binary excess theorem, RDT Proposition 5.3, as
 `publishedProposition53Binary_proved`, with no hypotheses. The construction
 retains original kernels, correlated parity and square carries, and full
 abelianization orders. It also supplies RDT Theorem5.5's original-word
-prices. RDT Theorem5.7 is now proved without hypotheses as
+prices. Lean proves RDT Theorem 5.7 without hypotheses as
 `publishedTheorem57Binary_proved`. The proof keeps the ambient `[F,Q]`,
 centralizer, original quotient and exact excess/rank alternatives, including
 the degree-eight exception. In the last degree-32 cases, joint order bounds
 and invariant-interval constructions retain actual annihilators and
-original affine cocycles. The ten remaining published inputs are stated
-explicitly in [formal/README.md](../formal/README.md).
+original affine cocycles.
 
 
-**Primitive composition-length input removed from the final facade.**
+**Primitive composition length.**
 `CFSGSufficientPrimitiveWeightsOrder` proves the two actual chief-weight
 consumers from literal affine orders and full-socle quotients.
 `CFSGSufficientAffineConsumerOrderAssembly` supplies every original
 primitive owner and imprimitive component source. Its degree-32 and degree-64
 arguments retain the original Clifford constituents, scalar fields, minimal
-normal subgroups and arbitrary chief traces. The seven-input final facade
-therefore takes no `PrimitiveCompositionLengthInput`. This replaces its
-needed consumers; it does not assert the stronger sharp composition theorem.
+normal subgroups and arbitrary chief traces. The Lean proof therefore needs
+no `PrimitiveCompositionLengthInput`, and Lean does not prove the stronger
+sharp composition theorem.
 
 
 ## Literal J1 representation certificates

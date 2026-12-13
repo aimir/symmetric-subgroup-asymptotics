@@ -47,9 +47,9 @@
   },
   "files": [
     {
-      "bytes": 45506,
+      "bytes": 5880,
       "path": "ASSUMPTIONS.md",
-      "sha256": "deab3d18dafa8a3f740cb256569ae1afed94bb7b13b37cb048e259075904cb6c"
+      "sha256": "dd7039bd8c26e780687121b27ac68095a65ccb5962c4e699f3e9d8a2bf173c72"
     },
     {
       "bytes": 11183,
@@ -212,9 +212,9 @@
       "sha256": "3fea8e64b36752795889cb9104eee6658ce1299caa092d07cf96d22b1e29eaa5"
     },
     {
-      "bytes": 29314,
+      "bytes": 14750,
       "path": "computations/README.md",
-      "sha256": "f344e0142822eaeafa586fd39916cd470a0ed028e7df40bf46eb04dd1ea314a1"
+      "sha256": "6d067d4a07859ae06f8c4fdcca5b0dbdcc0c10f892112a8be542aabc94f673ff"
     },
     {
       "bytes": 5659,
@@ -647,9 +647,9 @@
       "sha256": "a00a77ef721a56ff4953acf671aa2610bb824873cd629f794a8b806f67a5f546"
     },
     {
-      "bytes": 59788,
+      "bytes": 55495,
       "path": "provenance/LITERATURE.md",
-      "sha256": "810e80b764a08b138248ab8956618d316fa8d70a11ce9c9424a9beb7e7815bc6"
+      "sha256": "fd930c9bb31fc7a783e772e3faf41bfb728422040a804f07914eb8a6c8aa55ef"
     },
     {
       "bytes": 38908,

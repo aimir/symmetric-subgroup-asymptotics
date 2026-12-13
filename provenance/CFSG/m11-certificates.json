@@ -18,9 +18,10 @@
     "add Apache/provenance/change notice to each preserved upstream header",
     "rewrite upstream module imports to publication certificate imports",
     "namespace Sporadic -> CFSG.Certificates.Mathieu11",
-    "nested Certificates -> M11Certificates to match the committed Mathieu22 certificate style"
+    "nested Certificates -> M11Certificates to match the committed Mathieu22 certificate style",
+    "port to Lean 4.35.0: module headers, compatibility options and local proof repairs such as `simpa ... using!`"
   ],
-  "mechanical_reversal_check": "passed for all7files: removing added notices and reversing namespace/import substitutions restores upstream source bytes exactly",
+  "mechanical_reversal_check": "passed for all7files: removing added notices and reversing namespace/import substitutions restores upstream source bytes exactly This held before the port to Lean 4.35.0 recorded in publication_changes.",
   "excluded_upstream_modules": [
     "Simplicity.lean",
     "Statement.lean",
@@ -76,7 +77,7 @@
       "source": "FiniteSimpleGroups/Sporadic/M11/Certificates/StabilizerChain.lean",
       "source_sha256": "4a9066d5f089aebb45ca1b68e0670e49a070caf72462af86a3ef737a803da67f",
       "adapted_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Certificates/Mathieu11/Certificates/StabilizerChain.lean",
-      "publication_sha256": "38e856f6b3ae7cc08564cac6c43fa9c4c5279141d10ce1f8c1e2c8cef9696855",
+      "publication_sha256": "238425f01777371aeca12498e05e7cfaf00a957d641f647a29efb964913c9adc",
       "imports": [
         "SymmetricSubgroupAsymptotics.External.CFSG.Certificates.Mathieu11.Certificates.Words"
       ]
@@ -85,7 +86,7 @@
       "source": "FiniteSimpleGroups/Sporadic/M11/Certificates/WittDesign.lean",
       "source_sha256": "c846f6b85009f79c52afc0806738c6bd616e0bea61c349c75ba7fd0581758b5c",
       "adapted_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Certificates/Mathieu11/Certificates/WittDesign.lean",
-      "publication_sha256": "ebfe8d2425d70c2615344b40945d8376a2bfe6b61c1c57d1a221eed4ffb899b5",
+      "publication_sha256": "86474588554758d07f3fab9793d57f09aa84a1d5c59841abf0d68c401eb38367",
       "imports": [
         "SymmetricSubgroupAsymptotics.External.CFSG.Certificates.Mathieu11.GeneratedSubgroup"
       ]
@@ -94,7 +95,7 @@
       "source": "FiniteSimpleGroups/Sporadic/M11/Cardinality.lean",
       "source_sha256": "36f393bfff2fedaf532c5c6b95eda0c7c3222f257ad1b6ef663fd6f9227f865f",
       "adapted_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Certificates/Mathieu11/Cardinality.lean",
-      "publication_sha256": "92500c6f99c4bb88b5d3511832a8df04d5ea90f76bcd9760bd3b311a854a7652",
+      "publication_sha256": "127fc47a2207bd5dd5edc9cecaaf2d38bd26e55e6f40e5251d17a36c5346399a",
       "imports": [
         "SymmetricSubgroupAsymptotics.External.CFSG.Certificates.Mathieu11.GeneratedSubgroup",
         "SymmetricSubgroupAsymptotics.External.CFSG.Certificates.Mathieu11.Certificates.StabilizerChain",
