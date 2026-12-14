@@ -20,8 +20,8 @@ and generate.  The faithful primitive projective action therefore satisfies
 mathlib's Iwasawa criterion.  This proves simplicity over every field and
 then supplies the two small-field instances used in T1.
 
-The elementary generation and commutator proof is written in this project;
-the action and line-stabilizer lemmas are Apache-licensed mathlib backports.
+The elementary generation and commutator proof is written in this project.
+The projective action and the line stabilizers `lineStab` come from Mathlib.
 No ATLAS definitions, certificates, or proofs are imported.
 -/
 set_option autoImplicit false

@@ -11,11 +11,10 @@ public import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGYSectionGene
 /-!
 The literal definitions below are an isolated minimal-import port of
 CFSG/Open/MonsterY443Defs.lean at AxiomMath/CFSG
-69cb972f587a3ecc035e092253167ff2e303c962 (lines40–68).
-The namespace and dependency imports are changed; the4.35 module/public/
-expose annotations are omitted. The literal defining bodies are retained.
-The generation
-proof is new and uses the already checked connected-involution theorem.
+69cb972f587a3ecc035e092253167ff2e303c962 (lines 40–68).
+The namespace and the imports are changed, and the module system's `public` and
+`@[expose]` annotations are added. The literal defining bodies are retained.
+The generation proof is new and uses the connected-involution theorem.
 
 This raw DERIVED Y443 carrier is not the original Y555 node-centralizer
 derived carrier. No equivalence between those carriers is asserted here.

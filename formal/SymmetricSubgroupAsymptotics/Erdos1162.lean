@@ -45,14 +45,17 @@ import SymmetricSubgroupAsymptotics.SimpleGroups.Bounds.SimpleDataNativeLie
 section
 
 /-!
-# Erdős Problem 1162 from CFSG and four published inputs
+# Erdős problem 1162 from the classification of finite simple groups
 
-The statement `erdos_1162` of google-deepmind/formal-conjectures, commit
-`9097e2f90e66d2f6244209cb1c07f7120d17ec53`, with the answer `M_n`
-(`Erdos1162.erdos_1162.answer`), follows from T1 by `Erdos1162.erdos_1162_of_T1`.
-T1 follows from `TauCeti.ClassificationStatement`, the statement proved by the
-pinned AxiomMath/CFSG repository, and the four remaining inputs of
-`T1_of_cfsg_and_four_inputs`.
+`erdos_1162_of_cfsg_alone`, at the end of this file, proves the statement `erdos_1162` of
+google-deepmind/formal-conjectures, commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, with the
+answer `M_n` (`Erdos1162.erdos_1162.answer`), from `TauCeti.ClassificationStatement`, the statement
+proved by the pinned AxiomMath/CFSG repository.
+
+The sections go in steps. This first one deduces the statement from T1 by
+`Erdos1162.erdos_1162_of_T1`, and T1 from the classification and the four inputs of
+`T1_of_cfsg_and_four_inputs`. Each later section proves some of these inputs and states the result
+with fewer hypotheses.
 -/
 
 set_option autoImplicit false
@@ -88,8 +91,8 @@ section
 
 /-! The Erdős 1162 corollary with its two sporadic-group hypotheses written as explicit lists.
 
-This restates `erdos_1162_of_cfsg_and_four_inputs`. The normalizer-pair hypothesis now names its
-twelve sporadic groups, and the least-index hypothesis names its twenty-one. Later corollaries
+This restates `erdos_1162_of_cfsg_and_four_inputs`. The normalizer-pair hypothesis names its
+twelve sporadic groups, and the least-index hypothesis names its twenty-one. The sections below
 shorten these lists by proving the hypotheses for individual groups. -/
 set_option autoImplicit false
 noncomputable section
@@ -222,10 +225,9 @@ section
 /-! The Erdős 1162 corollary after proving the normalizer-pair hypothesis for Co2, He, Co1, Co3, HN, Ly, J3, HS, J4, McL and the
 least-index hypothesis for HS, Ru, Co2, He, J1, McL, J3, Co1, Co3, J2, B, Ly, Fi23, Suz, HN, J4, Fi22, Fi24', O'N.
 The Th and Monster entries of both lists follow from the other entries of the same list and the
-classification (`SporadicMonsterThFromOthers`). The normalizer-pair list has 0 groups left
-and the least-index list 0.
+classification (`SporadicMonsterThFromOthers`). Both lists are then empty.
 
-Tracey's Corollary 3.12 is no longer assumed: the head bound that was deduced from it is proved in
+Tracey's Corollary 3.12 is not assumed: the head bound deduced from it in the previous section is proved in
 `TraceyExceptionalThreeSylow` (degree at least 96) and `TraceyExceptionalSmallProved` (24 and 48). -/
 set_option autoImplicit false
 noncomputable section
