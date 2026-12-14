@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DistinctDiagonalFullSubmodule
+import SymmetricSubgroupAsymptotics.GroupTheory.DiagonalInvariantSubmodules
 
 /-!
 # Distinct diagonal characters on module-valued coordinates

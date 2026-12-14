@@ -2,7 +2,6 @@ module
 
 public import SymmetricSubgroupAsymptotics.Binary.BinaryCheckedTransport
 public import SymmetricSubgroupAsymptotics.Binary.BinaryExceptionalBlocks
-public import SymmetricSubgroupAsymptotics.Binary.BinaryExceptional16Proper
 public import SymmetricSubgroupAsymptotics.Binary.BinaryExceptional8T
 public import SymmetricSubgroupAsymptotics.Certificates.Carrier16T1086.AlphaIdentification
 public import SymmetricSubgroupAsymptotics.Certificates.Carrier16T1086.BetaIdentification

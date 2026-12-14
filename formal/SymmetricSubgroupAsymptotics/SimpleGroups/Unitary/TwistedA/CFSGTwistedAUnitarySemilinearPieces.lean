@@ -1,7 +1,8 @@
 module
 
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.Hermitian.CFSGHermitianSemilinearPiece
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.TwistedA.CFSGTwistedAUnitaryIsotropicSpaceAction
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.TwistedA.CFSGTwistedAUnitaryMaximalSeparation
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.TwistedA.CFSGTwistedAUnitaryMaximalSubspaceAction
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.TwistedA.CFSGTwistedAUnitaryStandardCoordinates
 
 @[expose] public section

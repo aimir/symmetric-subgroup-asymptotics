@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairFixedCertificates
+public import SymmetricSubgroupAsymptotics.Binary.RepresentationGeneratorInvariants
 public import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairSection
 public import Mathlib.GroupTheory.Index
 

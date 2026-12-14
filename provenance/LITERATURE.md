@@ -84,8 +84,8 @@ retains arbitrary normal F in a nonabelian original normal quotient,
 e=3,1,5/4 in the exact exceptional/excess-one/excess-two branches and the
 required excess-one equality d(Q)=d(G). Neither statement assumes a marked
 source, encoding, recovery theorem or marked count. Those are constructed
-in `MarkedC4ActualMarkedRDTSource`, `MarkedC4ActualMarkedCaseIIFibre`,
-`MarkedC4ActualQuotientMarkedNormalBudget` and the associated modules.
+in `MarkedC4ActualMarkedRDTSource`, `MarkedC4ActualQuotientMarkedNormalBudget`
+and the associated modules.
 Lean derives the Theorem 5.5(ii) statement as
 `publishedTheorem55Binary_of_proposition53` in
 `BinaryOriginalWordConsequences.lean`, from its proofs of Proposition 5.3 and
@@ -612,8 +612,7 @@ these two inequalities in the core-free simple-power index lemma and
 the faithful quotient compression of nonaffine primitive actions.
 This is a classification-based input, with its actual hypotheses retained.
 Lean states it as `PrimitiveSocleRawStructure.PublishedSimpleIndexBounds` in
-`PrimitiveSocleRawSimpleIndex.lean`. Lean constructs the quantitative
-primitive profile separately, by `NonaffineData.exactProfile`.
+`PrimitiveSocleRawSimpleIndex.lean`.
 
 **LIT-ONAN-SCOTT — ordinary primitive structure.** Martin W. Liebeck,
 Cheryl E. Praeger and Jan Saxl, *On the O'Nan–Scott theorem for finite
@@ -631,10 +630,8 @@ logarithmic compression or capacity is part of this statement. Lean proves
 it as `PrimitiveSocleRawStructure.publishedONanScottStructure` in
 `PrimitiveSocleRawONanScottProof.lean`, using actual minimal normals, the
 proved Scott subdirect theorem, primitive point stabilizers, and the exact
-inner kernel of the simple-power automorphism action. The faithful
-permutation compression, one-factor exact quotient order, and all numerical
-consequences are proved in `PrimitiveSocleRawProfile.lean` and assembled by
-`PrimitiveSocleRawDichotomy.lean`.
+inner kernel of the simple-power automorphism action. The proof applies it in
+`Assembly/`, for example in `CFSGSufficientPrimitiveWeights.lean`.
 
 **LIT-ZMUD — faithful tuples from socle normal generators.** Benjamin
 Steinberg, *Extensions of Theorems of Gaschütz, Žmud′ and Rhodes on Faithful
@@ -822,10 +819,7 @@ soluble primitive bounds and the refined induced-module theorem, with no sharp
 primitive composition or normal-generator input. The marked moment
 `CFSGConstructedContainersGlobal.marked_bound` uses a proved soluble cover and
 needs no Pyber/Theorem 8.6 representative estimate and no transitive-count
-premise. `LMMSubquadraticSolubleContainers` and
-`MarkedC4SubquadraticContainersGlobal` give a second route to the marked
-moment, through a weaker subquadratic container count from labelled transitive
-counting. The nonsoluble pre-E7 menu uses the labelled count that Lean proves
+premise. The nonsoluble pre-E7 menu uses the labelled count that Lean proves
 from the classification (LIT-TRANSITIVE-COUNT above). None of this proves
 Pyber's stronger class-count assertion.
 

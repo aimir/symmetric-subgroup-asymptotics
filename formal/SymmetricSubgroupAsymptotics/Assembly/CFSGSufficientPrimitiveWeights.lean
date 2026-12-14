@@ -1,5 +1,7 @@
 import SymmetricSubgroupAsymptotics.Assembly.CFSGSufficientPrimitiveTernaryWeights
-import SymmetricSubgroupAsymptotics.Primitive.PrimitiveThreeTenthsWeightWithoutCatalogue
+import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineSmallTernaryConsumers
+import SymmetricSubgroupAsymptotics.Primitive.PrimitiveCompositionTail
+import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleRawONanScottProof
 import SymmetricSubgroupAsymptotics.Primitive.PrimitiveTernaryChiefWeightPublished
 
 /-! The unchanged final primitive chief-weight and three-tenths interfaces

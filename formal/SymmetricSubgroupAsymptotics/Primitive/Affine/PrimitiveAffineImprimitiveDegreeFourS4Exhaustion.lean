@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineImprimitiveDegreeFourA4Exhaustion
+import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineImprimitiveDegreeTwoExhaustion
 
 /-!
 # Degree-four affine components of order dividing twenty-four

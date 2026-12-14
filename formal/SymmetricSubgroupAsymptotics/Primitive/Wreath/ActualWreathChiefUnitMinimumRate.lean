@@ -1,6 +1,7 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Primitive.Wreath.ActualWreathUnitUniformLocalOrderCost
+public import SymmetricSubgroupAsymptotics.Primitive.ElementaryChargeUnitLogarithmic
+public import SymmetricSubgroupAsymptotics.Primitive.Wreath.ActualWreathSharpUniformLocalOrderCost
 
 @[expose] public section
 

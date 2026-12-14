@@ -1,9 +1,9 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Exponential
-public import SymmetricSubgroupAsymptotics.Analysis.CoefficientBounds
-public import SymmetricSubgroupAsymptotics.GroupTheory.GeneratingFunction
+public import SymmetricSubgroupAsymptotics.Analysis.Coefficients
 public import SymmetricSubgroupAsymptotics.Analysis.SaddleKernel
+public import Mathlib.RingTheory.PowerSeries.Exp
 
 @[expose] public section
 

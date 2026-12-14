@@ -2,7 +2,6 @@ module
 
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.D.CFSGOrthogonalDGenerationPrimitiveRootSaturation
 public import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGTwoRootExtraction
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.CFSGTypeAFiniteFieldScalars
 public import Lean.Elab.Tactic.Omega
 
 @[expose] public section

@@ -1,6 +1,9 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleProductIndexOrdinaryTail
+public import SymmetricSubgroupAsymptotics.Assembly.CFSGSufficientSimpleIndexBounds
+public import SymmetricSubgroupAsymptotics.Primitive.PrimitiveProductOrdinaryRealTail
+public import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleLeastIndexDegreeComparison
+public import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleProductIndexOrdinaryCost
 
 @[expose] public section
 

@@ -1,7 +1,7 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Binary.Carrier.BinaryCarrierWordRecursion
-public import SymmetricSubgroupAsymptotics.Binary.Carrier.BinaryCarrierSourceOrder
+public import SymmetricSubgroupAsymptotics.Binary.BinaryStructuredPolynomialBound
 public import SymmetricSubgroupAsymptotics.Binary.BinaryMarkedTrivial
 
 @[expose] public section

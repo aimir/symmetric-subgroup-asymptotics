@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.B.CFSGOrthogonalBGoodSylowReduction
-import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.D.CFSGOrthogonalDIndexGoodSylowReduction
+import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.D.CFSGOrthogonalDIndexGoodSylow
 
 /-! Exact combined good-Sylow residual after the original A, B, C, D
 and Suzuki models. No other classifier tag is silently discarded. -/

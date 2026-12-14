@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Binary.BinaryFiveFunctionalStabilizerClassBound
 import SymmetricSubgroupAsymptotics.GroupTheory.AbelianSemidirectDualStabilizerClassBound
-import SymmetricSubgroupAsymptotics.Binary.BinaryThirtyTwoElementSemidirectClassGap
+import SymmetricSubgroupAsymptotics.Binary.FiniteBinaryFiveCentralizerRefinedBound
 
 /-! The same index-two parabolic recursion on32 binary translations.
 Every subgroup retains its own translation intersection and projection;

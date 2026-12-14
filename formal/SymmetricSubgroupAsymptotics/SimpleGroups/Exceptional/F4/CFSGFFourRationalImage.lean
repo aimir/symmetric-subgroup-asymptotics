@@ -2,7 +2,9 @@ module
 
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.F4.CFSGFFourSerreRepresentation
 public import SymmetricSubgroupAsymptotics.SimpleGroups.CFSGSerreLocalNilpotence
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoGeckFourthCoefficient
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoGeckGramEntries
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoGeckLieForm
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoGeckNegative
 
 @[expose] public section
 

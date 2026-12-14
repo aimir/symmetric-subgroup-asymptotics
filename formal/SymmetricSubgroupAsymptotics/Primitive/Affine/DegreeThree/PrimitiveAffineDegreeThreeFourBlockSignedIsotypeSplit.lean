@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeThree.PrimitiveAffineDegreeThreeBlockNativeSource
+import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7ExceptionalSmallRankTailBridge
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeThree.PrimitiveAffineDegreeThreeFourBlockBinaryForwardTerminal
 
 /-!

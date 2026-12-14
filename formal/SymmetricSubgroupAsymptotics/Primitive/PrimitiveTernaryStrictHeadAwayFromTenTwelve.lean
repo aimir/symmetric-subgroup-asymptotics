@@ -1,7 +1,6 @@
 import SymmetricSubgroupAsymptotics.Primitive.PrimitiveSmallSemisimpleStrictHeadWithoutCatalogue
 import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineSmallTernaryConsumers
 import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleRawONanScottProof
-import SymmetricSubgroupAsymptotics.Primitive.PrimitiveTernaryStrictHeadPublished
 import SymmetricSubgroupAsymptotics.Primitive.PrimitiveSemisimpleTwoThirdsCompression
 
 /-! The complete strict-head consumer away from the two remaining

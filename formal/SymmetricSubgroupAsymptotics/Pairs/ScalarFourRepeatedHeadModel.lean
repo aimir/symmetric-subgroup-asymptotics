@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.Pairs.ScalarFourDoubleHeadCentralProduct
+import SymmetricSubgroupAsymptotics.Pairs.ScalarFourDoubleHeadJointCount
 import SymmetricSubgroupAsymptotics.GroupTheory.NaturalA4ScalarFourHead
 
 /-! The repeated scalar head as the literal fiber product A4 ×_C3 A4.

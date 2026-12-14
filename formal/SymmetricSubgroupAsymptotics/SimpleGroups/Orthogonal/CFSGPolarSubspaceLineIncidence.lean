@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.CFSGPolarSubspaceEquivalence
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.CFSGPolarSubspaceTransport
 
 @[expose] public section
 

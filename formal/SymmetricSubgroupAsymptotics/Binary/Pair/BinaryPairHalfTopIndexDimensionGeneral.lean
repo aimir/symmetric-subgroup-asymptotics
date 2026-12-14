@@ -1,4 +1,5 @@
-import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairHalfTopIndexDimensionBudget
+import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairJointNormalFBounds
+import SymmetricSubgroupAsymptotics.Binary.PrimeRelativeHeadSurjectiveKernel
 
 /-! The exact source index forces a dimension gap between the same
 kernel intersection and the full kernel whenever its top image has

@@ -1,7 +1,7 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Markers.MarkedC4SolubleReduction
-public import SymmetricSubgroupAsymptotics.Markers.MarkedC4AsymptoticTransfer
+public import SymmetricSubgroupAsymptotics.Markers.MarkedC4PsiAnalysis
 public import SymmetricSubgroupAsymptotics.Capacity.FusionHot
 
 @[expose] public section

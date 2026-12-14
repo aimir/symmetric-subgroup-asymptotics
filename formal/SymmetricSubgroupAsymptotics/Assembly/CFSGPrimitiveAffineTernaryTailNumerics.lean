@@ -1,5 +1,4 @@
 import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineLinearOrderDivisor
-import SymmetricSubgroupAsymptotics.Assembly.CFSGPrimitiveAffineTernaryTailPilot
 
 /-! Bounded prime-power arithmetic after the selected three-row pilot.
 Only composite degrees34..1023 are tested: at most32 by10 parameter

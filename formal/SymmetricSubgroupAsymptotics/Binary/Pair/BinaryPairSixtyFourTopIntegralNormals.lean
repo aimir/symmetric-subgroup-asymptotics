@@ -1,5 +1,7 @@
 import SymmetricSubgroupAsymptotics.Binary.BinarySixtyFourIntegralNormals
-import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairSmallTopIntegralNormals
+import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairKernelNormalGenerators
+import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairLiftCarryExponent
+import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairSmallTopSectionOrders
 
 /-! Every proper original normal of a nonelementary eight-pair source
 with top order at most sixty-four satisfies the integral bound. The center

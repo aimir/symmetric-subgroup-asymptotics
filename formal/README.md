@@ -50,8 +50,8 @@ The links `CFSG` and `Certificates` in this folder point into the AxiomMath depe
 
 ## What was compiled
 
-1. Every module of ours and every AxiomMath, TauCeti and Mathlib module they import: 35,344 modules
-   besides Mathlib, which came from Mathlib's cache. Of these, 12,607 are ours, 21,788 AxiomMath's
+1. Every module of ours and every AxiomMath, TauCeti and Mathlib module they import: 34,021 modules
+   besides Mathlib, which came from Mathlib's cache. Of these, 11,284 are ours, 21,788 AxiomMath's
    and 949 TauCeti's. `erdos_1162_of_cfsg_alone` depends on the
    axioms `propext`, `Classical.choice` and `Quot.sound` only (`Checks/Erdos1162Audit.lean`).
 2. `Checks/Erdos1162UnconditionalChallenge.lean`, which is `Erdos1162Unconditional.lean` with
@@ -84,8 +84,8 @@ Some of AxiomMath's modules read data files by paths relative to the working dir
 folders of the AxiomMath dependency in `.lake/packages/cfsg`, so these paths also resolve here. Run
 `lake build` from this folder, `formal/`.
 
-Of the modules we compiled, half needed less than 2.6 GiB of memory and 99% less than 7.4 GiB.
-Twenty needed more than 16 GiB, the largest 26 GiB (AxiomMath's
+Of the modules we compiled, half needed less than 2.6 GiB of memory and 99% less than 7.3 GiB.
+Eighteen needed more than 16 GiB, the largest 26 GiB (AxiomMath's
 `Certificates.Kernel.Sporadic.ON.TrNetChk`). AxiomMath's repository has two pairs of files
 whose names differ only in letter case (`CFSG/Certificates/Kernel/BabyMonster/Max2/data/r4.bin` and
 `R4.bin`, and `.../Fu/data/w.bin` and `W.bin`), so build it on a case-sensitive file system; macOS's

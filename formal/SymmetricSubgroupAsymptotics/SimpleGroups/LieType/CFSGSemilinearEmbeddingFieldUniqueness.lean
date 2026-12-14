@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGSemilinearFieldUniqueness
+public import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGSemilinearRayRigidity
 
 @[expose] public section
 

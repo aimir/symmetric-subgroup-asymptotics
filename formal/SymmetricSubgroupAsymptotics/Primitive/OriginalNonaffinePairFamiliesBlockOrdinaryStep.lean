@@ -1,7 +1,6 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Primitive.OriginalNonaffineDisplayedPairBlockOrdinaryStep
-public import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleSharpPairFamiliesAllDegreeOrdinary
 public import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleSufficientPairAllDegreeOrdinary
 
 @[expose] public section

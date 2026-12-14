@@ -1,7 +1,10 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryFourScalarFullProjection
-public import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryScalarComplementSocles
+public import SymmetricSubgroupAsymptotics.GroupTheory.DihedralNormalGenerators
+public import SymmetricSubgroupAsymptotics.GroupTheory.DirectProductNormalGenerators
+public import SymmetricSubgroupAsymptotics.GroupTheory.SeparatedNormalAxesQuotientSocles
+public import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoCentralProductModels
 
 @[expose] public section
 

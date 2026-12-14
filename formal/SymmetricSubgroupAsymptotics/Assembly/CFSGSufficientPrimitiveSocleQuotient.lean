@@ -1,5 +1,6 @@
 import SymmetricSubgroupAsymptotics.Assembly.CFSGSufficientSimpleIndexBounds
-import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleRawProfile
+import SymmetricSubgroupAsymptotics.Primitive.PrimitiveBoundedCataloguePublishedLocator
+import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleRawOneFactor
 
 /-! The sufficient budget is installed on the literal full-socle quotient.
 The quotient embedding, original group, action and normal subgroup are not

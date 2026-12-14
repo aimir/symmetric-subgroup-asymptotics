@@ -1,7 +1,8 @@
 module
 
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.TwistedA.CFSGTwistedAUnitaryPairedRootJoin
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.TwistedA.CFSGTwistedAEndpointBlock
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.CFSGTypeASLTwoWeyl
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.TwistedA.CFSGTwistedAFirstBlock
 
 @[expose] public section
 

@@ -1,7 +1,7 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Binary.SmallPrimaryLargeComplementCoefficientEnvelope
-public import SymmetricSubgroupAsymptotics.Binary.SmallPrimaryLargeComplementCeiling
+public import SymmetricSubgroupAsymptotics.Binary.SmallPrimaryZeroMatchingCeiling
 
 @[expose] public section
 

@@ -4,7 +4,6 @@ public import CFSG.Sporadic.Ly.SeedGroup
 public import CFSG.Certificates.Kernel.J4Hub.RegSound
 public import CFSG.Certificates.Kernel.J4Hub.BlockSound
 public import CFSG.Certificates.Kernel.Fam.Lin
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.Lyons.LyFamFirstDecode
 public import CFSG.Certificates.Kernel.Fam.LySeed.Data.Sel
 public import CFSG.Certificates.Kernel.Fam.LySeed.Checks.D
 public import CFSG.Certificates.Kernel.Fam.LySeed.Checks.K

@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.Binary.LeadingGeneratorPrefixDimension
+import SymmetricSubgroupAsymptotics.GroupTheory.FiniteRowLeadingWeight
 import Mathlib.RepresentationTheory.Subrepresentation
 
 /-! Group-action preservation of a coefficient prefix supplies the

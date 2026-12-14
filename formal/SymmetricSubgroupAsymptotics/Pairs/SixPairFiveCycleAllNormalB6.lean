@@ -1,5 +1,6 @@
 import SymmetricSubgroupAsymptotics.Pairs.SixPairPrimitiveAllNormalB6
-import SymmetricSubgroupAsymptotics.Pairs.SixPairPrimitiveFiveCycleSocles
+import SymmetricSubgroupAsymptotics.Binary.BinarySixPointFiveCyclePolynomial
+import SymmetricSubgroupAsymptotics.GroupTheory.SixPointFiveCyclePrimitive
 
 /-! A physical five-cycle, a mover of its fixed point, and the checked
 common polynomial matrix produce the primitive all-normal B6 certificate.

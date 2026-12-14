@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.GroupTheory.NormalGeneratorExtension
+import SymmetricSubgroupAsymptotics.GroupTheory.NormalGeneratorQuotientSocles
 import SymmetricSubgroupAsymptotics.GroupTheory.NormalGeneratorTypeSharing
 
 /-! Normal-generator addition for the actual intersection and image of

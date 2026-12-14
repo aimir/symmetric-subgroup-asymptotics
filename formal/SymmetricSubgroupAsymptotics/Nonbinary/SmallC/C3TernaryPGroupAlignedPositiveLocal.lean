@@ -1,7 +1,6 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Nonbinary.SmallC.C3HighAlignedRemainingConsumers
-public import SymmetricSubgroupAsymptotics.Nonbinary.SmallC.C3TernaryPGroupAlignedLocal
 
 @[expose] public section
 

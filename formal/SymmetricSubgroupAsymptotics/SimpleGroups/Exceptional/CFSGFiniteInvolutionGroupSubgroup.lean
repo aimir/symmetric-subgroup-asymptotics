@@ -1,9 +1,10 @@
 module
 
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.CFSGFiniteInvolutionOrbitProduct
 public import Mathlib.Algebra.Group.Subgroup.Finite
 public import Mathlib.Algebra.BigOperators.Group.List.Basic
 public import Mathlib.Data.List.Nodup
+public import Mathlib.Algebra.BigOperators.Group.Finset.Pi
+public import Mathlib.Algebra.BigOperators.Pi
 
 @[expose] public section
 

@@ -2,7 +2,8 @@ module
 
 public import SymmetricSubgroupAsymptotics.Markers.RepeatedMarkerIntrinsicPositive
 public import SymmetricSubgroupAsymptotics.GroupTheory.FiniteProductPGroup
-public import SymmetricSubgroupAsymptotics.Markers.NoncriticalBinaryOrdinary
+public import SymmetricSubgroupAsymptotics.Binary.BinaryFamilies
+public import SymmetricSubgroupAsymptotics.Markers.EvenCriticalLiteral
 
 @[expose] public section
 

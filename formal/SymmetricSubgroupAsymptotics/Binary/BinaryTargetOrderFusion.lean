@@ -1,7 +1,8 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Binary.BinaryTargetOrderMoments
-public import SymmetricSubgroupAsymptotics.Binary.BinaryPhysicalPairFusion
+public import SymmetricSubgroupAsymptotics.Binary.BinaryPhysicalPairParameters
+public import SymmetricSubgroupAsymptotics.Capacity.FusionPhysicalUnion
 
 @[expose] public section
 

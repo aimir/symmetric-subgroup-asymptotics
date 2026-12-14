@@ -1,6 +1,7 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2OriginalFusionDirect
+public import SymmetricSubgroupAsymptotics.Binary.BinaryOrderCharacterDirectFusion
+public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2OriginalFusion
 
 @[expose] public section
 

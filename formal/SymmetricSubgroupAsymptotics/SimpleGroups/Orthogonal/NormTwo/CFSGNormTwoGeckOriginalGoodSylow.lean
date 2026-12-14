@@ -1,6 +1,9 @@
 module
 
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoGeckOriginalSylowGeneration
+public import SymmetricSubgroupAsymptotics.SimpleGroups.CFSGGoodSylowPrimeSurjective
+public import SymmetricSubgroupAsymptotics.SimpleGroups.CFSGTwoPSubgroupsSylowGeneration
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoGeckModelEvenOrder
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoGeckPositivePGroup
 
 @[expose] public section
 

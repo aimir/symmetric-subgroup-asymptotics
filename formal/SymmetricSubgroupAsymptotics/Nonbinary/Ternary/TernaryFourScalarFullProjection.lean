@@ -1,7 +1,8 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryFourScalarAugmentation
-public import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryFourFullModuleCoordinates
+public import SymmetricSubgroupAsymptotics.GroupTheory.CentralBinaryProductNormalAxes
+public import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryFourBlockPermutationGenerators
 public import SymmetricSubgroupAsymptotics.GroupTheory.CyclicKernelNormalGenerators
 
 @[expose] public section

@@ -1,6 +1,8 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Binary.BinaryAffineDominantPrimeEnvelope
+public import SymmetricSubgroupAsymptotics.Binary.ActualDivisorWeightRateBounds
+public import SymmetricSubgroupAsymptotics.Binary.BinaryAffineDominantPrimeRemainderNumerics
+public import SymmetricSubgroupAsymptotics.Binary.CappedInverseSqrtEndpointBound
 public import SymmetricSubgroupAsymptotics.Binary.BinaryAffineReducedDominantPrimeNumerics
 
 @[expose] public section

@@ -2,7 +2,6 @@ import SymmetricSubgroupAsymptotics.Binary.OriginalKernelSocleActionKernel
 import SymmetricSubgroupAsymptotics.Binary.OriginalKernelElementaryChart
 import SymmetricSubgroupAsymptotics.GroupTheory.NonPrimarySocleCoprimeQuotient
 import SymmetricSubgroupAsymptotics.GroupTheory.NormalGeneratorDisjointKernelImage
-import SymmetricSubgroupAsymptotics.Nonbinary.NormalGeneratorForcedKernelLift
 
 /-! A cubic elementary kernel and its actual action kernel control the
 WHOLE socle by coprime MAX sharing at ONE generator. The residual binary group itself need

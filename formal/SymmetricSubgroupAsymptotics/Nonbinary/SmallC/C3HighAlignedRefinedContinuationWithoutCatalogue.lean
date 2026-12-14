@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Nonbinary.SmallC.C3HighAlignedRefinedContinuation
 import SymmetricSubgroupAsymptotics.Nonbinary.SmallC.C3PhysicalOwnerBranchesWithoutCatalogue
-import SymmetricSubgroupAsymptotics.Nonbinary.SmallC.C3C1PatternAlignedCoverageWithoutCatalogue
+import SymmetricSubgroupAsymptotics.Nonbinary.SmallC.C1DegreeNineRankBudgetWithoutCatalogue
 
 /-! The old-owner refined cover and finite forward assembly retain their
 original actions/types, with actual bounded old-owner facts installed. -/

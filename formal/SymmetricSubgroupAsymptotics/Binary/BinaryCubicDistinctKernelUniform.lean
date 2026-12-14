@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Binary.ModuleGeneratorFiniteSubgroupAverageSharing
+public import SymmetricSubgroupAsymptotics.GroupTheory.ModuleGeneratorProjectionSharing
 public import SymmetricSubgroupAsymptotics.GroupTheory.RepresentationGeneratorRestrictionMaschke
 public import SymmetricSubgroupAsymptotics.Binary.Plane.BinaryPlaneNontrivialCubicFixedFree
 public import Mathlib.GroupTheory.PGroup

@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.Assembly.AxiomCFSGCoarseTracey
+import SymmetricSubgroupAsymptotics.Assembly.AxiomCFSGConditional
 import SymmetricSubgroupAsymptotics.Assembly.NativeExtendedCatalogueT1Internal
 
 /-! T1 and all three targets with no independent coarse Tracey premise.

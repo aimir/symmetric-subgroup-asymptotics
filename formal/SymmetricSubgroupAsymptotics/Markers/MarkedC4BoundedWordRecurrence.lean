@@ -1,7 +1,7 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Markers.MarkedC4PeelRecurrence
-public import SymmetricSubgroupAsymptotics.Markers.MarkedC4AsymptoticTransfer
+public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7F20MarkedC4Numerics
 
 @[expose] public section
 

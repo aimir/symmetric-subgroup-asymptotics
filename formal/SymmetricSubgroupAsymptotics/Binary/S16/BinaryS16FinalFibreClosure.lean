@@ -1,7 +1,6 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Binary.S16.BinaryS16FinalFibreAssembly
-public import SymmetricSubgroupAsymptotics.Binary.S16.BinaryS16DirectDecoderBridge
 
 @[expose] public section
 

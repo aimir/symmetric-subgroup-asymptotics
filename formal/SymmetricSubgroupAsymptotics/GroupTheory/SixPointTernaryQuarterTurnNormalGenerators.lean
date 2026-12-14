@@ -1,4 +1,5 @@
-import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryCyclicPermutationSubgroupNormalGenerators
+import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryMonomialOrbitUniform
+import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.LinearSemidirectSubgroupFullProjection
 import SymmetricSubgroupAsymptotics.GroupTheory.SixPointTernaryAxesNormalGenerators
 
 /-! A signed quarter-turn on two ternary blocks has cyclic upper image C4.

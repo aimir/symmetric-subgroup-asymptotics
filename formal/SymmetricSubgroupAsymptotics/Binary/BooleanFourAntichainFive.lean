@@ -1,6 +1,8 @@
-import SymmetricSubgroupAsymptotics.Binary.BooleanFourStrictSperner
 import Mathlib.Data.Finset.Image
 import Mathlib.Data.Fintype.Card
+import Lean.Elab.Tactic.Omega
+import Mathlib.Combinatorics.SetFamily.LYM
+import Mathlib.Tactic.NormNum
 
 /-! Five-element Boolean-four antichains already lie in the middle
 layer. A singleton leaves a Boolean-three antichain of size at most three;

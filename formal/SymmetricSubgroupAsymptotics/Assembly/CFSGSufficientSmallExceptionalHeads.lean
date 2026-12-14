@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Assembly.CFSGSufficientSixPointConsumers
-import SymmetricSubgroupAsymptotics.Primitive.PrimitiveDegreeSixChiefWithoutCatalogue
-import SymmetricSubgroupAsymptotics.Primitive.PrimitiveDegreeEighteenHeadWithoutCatalogue
+import SymmetricSubgroupAsymptotics.Primitive.BoundedPrimitiveSocleHeadConsequences
+import SymmetricSubgroupAsymptotics.Primitive.PrimitiveCompositionActualOrder
 
 /-! Actual six-point zero chief series and primitive18 head at most two.
 All uses of the sharp outer logarithm are below27; the unchanged quantified

@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.B.CFSGOrthogonalBOriginalGlobalField
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.B.CFSGOrthogonalBGlobalField
 public import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGFiniteFieldSemilinearDimension
 
 @[expose] public section

@@ -1,6 +1,7 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairEightPhysicalReduction
+public import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairRankTwoTwistCharacter
+public import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairRankTwoZeroParity
 public import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairFrameTransport
 public import SymmetricSubgroupAsymptotics.Binary.BinaryOrderPrunedCoverage
 public import SymmetricSubgroupAsymptotics.Binary.BinaryOrderSevenCharacterFusion

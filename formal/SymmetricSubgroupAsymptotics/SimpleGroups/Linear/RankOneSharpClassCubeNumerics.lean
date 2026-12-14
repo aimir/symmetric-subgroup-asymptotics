@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.RankOneClassCubeNumerics
+import SymmetricSubgroupAsymptotics.GroupTheory.RankOneSharpOrderCubeNumerics
 import Mathlib.Data.Nat.Prime.Basic
 
 /-! The sharper trace count pays the same half-field component budget

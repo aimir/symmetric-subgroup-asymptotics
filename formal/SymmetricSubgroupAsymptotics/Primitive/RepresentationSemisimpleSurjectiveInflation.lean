@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.Primitive.RepresentationSimpleTargetSurjectiveDescent
+import SymmetricSubgroupAsymptotics.GroupTheory.SurjectiveCoinducedDescent
 import Mathlib.RepresentationTheory.Semisimple
 
 /-! Actual surjective inflation preserves the whole semisimple target. -/

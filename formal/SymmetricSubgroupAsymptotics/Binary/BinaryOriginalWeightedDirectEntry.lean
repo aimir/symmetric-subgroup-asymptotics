@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Binary.BinaryOrderSevenCharacterDirectFusion
+public import SymmetricSubgroupAsymptotics.Binary.BinaryOrderCharacterDirectFusion
 public import SymmetricSubgroupAsymptotics.Binary.BinaryPhysicalPairParameters
 public import SymmetricSubgroupAsymptotics.Binary.BinarySevenCharacterInstalled
 public import SymmetricSubgroupAsymptotics.Capacity.FusionEpimorphismTransport

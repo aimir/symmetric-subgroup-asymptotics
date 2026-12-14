@@ -1,5 +1,4 @@
 import SymmetricSubgroupAsymptotics.Markers.MarkedC4ActualMarkerCoordinateImages
-import SymmetricSubgroupAsymptotics.Markers.MarkedC4ActualMarkedSourceRegrouping
 import Mathlib.Logic.Equiv.Fin.Basic
 
 /-! Actual marked source geometry for ordinary RDT4.6. The independent

@@ -1,8 +1,4 @@
-import SymmetricSubgroupAsymptotics.Assembly.CFSGSufficientC3PacketContinuation
 import SymmetricSubgroupAsymptotics.Assembly.CFSGSufficientTernaryStabilityDirect
-import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7SmallC3PacketStructureWithoutCatalogue
-import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7SmallC3PacketCountingWithoutCatalogue
-import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7SmallC3PacketNumericsWithoutCatalogue
 
 /-! Direct actual-head forwarding; the ordinary primitive normal-generator input is absent.
 

@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Binary.Carrier.BinaryCarrierMixedMenuReserve
+public import SymmetricSubgroupAsymptotics.Binary.Carrier.BinaryCarrierMixedMenuWord
 public import SymmetricSubgroupAsymptotics.Binary.Carrier.BinaryCarrierMixedProfile
 
 @[expose] public section

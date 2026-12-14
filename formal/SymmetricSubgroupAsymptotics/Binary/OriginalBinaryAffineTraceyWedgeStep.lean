@@ -4,7 +4,7 @@ public import SymmetricSubgroupAsymptotics.Binary.OriginalBinaryAffineCharacteri
 public import SymmetricSubgroupAsymptotics.Binary.OriginalBinaryAffineOrderCost
 public import SymmetricSubgroupAsymptotics.Binary.BinaryAffineDefiningPrimaryTailNumerics
 public import SymmetricSubgroupAsymptotics.Binary.BinaryAffineLargeDimensionWedgeNumerics
-public import SymmetricSubgroupAsymptotics.Binary.TransitiveBinaryGroupOrdinaryRecurrence
+public import SymmetricSubgroupAsymptotics.Binary.BinaryBlockCentralBinomialOrdinaryStep
 
 @[expose] public section
 

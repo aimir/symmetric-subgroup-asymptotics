@@ -1,4 +1,6 @@
-import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleRawProfile
+import SymmetricSubgroupAsymptotics.GroupTheory.NonabelianSimpleProperIndex
+import SymmetricSubgroupAsymptotics.Primitive.PrimitiveBoundedCataloguePublishedLocator
+import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleRawOneFactor
 import SymmetricSubgroupAsymptotics.Primitive.PrimitiveRelativeHeadOrderBudgets
 
 /-! The retained ordinary simple-index bound controls the actual one-factor

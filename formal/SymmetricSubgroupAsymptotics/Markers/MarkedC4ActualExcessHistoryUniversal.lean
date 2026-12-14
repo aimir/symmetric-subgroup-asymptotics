@@ -1,4 +1,5 @@
-import SymmetricSubgroupAsymptotics.Markers.MarkedC4ActualExcessHistoryTarget
+import SymmetricSubgroupAsymptotics.Markers.MarkedC4ActualExcessHistorySelection
+import SymmetricSubgroupAsymptotics.Markers.MarkedC4RDTDegreeEightExceptional
 import SymmetricSubgroupAsymptotics.Markers.SmallPermutationQuotientAbelian
 
 /-! Bind the actual history priority to its actual ordinary 5.7 target.

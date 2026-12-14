@@ -1,4 +1,7 @@
-import SymmetricSubgroupAsymptotics.Primitive.PrimitiveTenTwelveHighHeadQuotient
+import SymmetricSubgroupAsymptotics.GroupTheory.SemisimpleChiefWeightQuotientBound
+import SymmetricSubgroupAsymptotics.Primitive.PrimitiveOuterOrderRoundingGap
+import SymmetricSubgroupAsymptotics.Primitive.PrimitiveSmallSocleSingleFactor
+import SymmetricSubgroupAsymptotics.Primitive.SmallAbelianQuotientPermutationSix
 
 /-! The actual simple-index quotient bound gives relative ternary head at
 most2 in the two remaining degrees, without a primitive correspondence. -/

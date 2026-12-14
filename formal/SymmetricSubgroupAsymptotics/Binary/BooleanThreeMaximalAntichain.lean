@@ -1,5 +1,7 @@
-import SymmetricSubgroupAsymptotics.Binary.BooleanFourStrictSperner
 import Mathlib.Data.Finset.Image
+import Lean.Elab.Tactic.Omega
+import Mathlib.Combinatorics.SetFamily.LYM
+import Mathlib.Tactic.NormNum
 
 /-! A Boolean-three antichain with at least three members is a single
 middle layer. The proof uses cardinalities and incomparability, without

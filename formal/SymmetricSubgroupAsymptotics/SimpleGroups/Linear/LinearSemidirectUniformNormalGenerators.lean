@@ -1,6 +1,7 @@
 module
 
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.LinearSemidirectCoprimeQuotientSocles
+public import SymmetricSubgroupAsymptotics.GroupTheory.CoprimeKernelQuotientSocles
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.LinearSemidirectCoprimeSocleBounds
 
 @[expose] public section
 

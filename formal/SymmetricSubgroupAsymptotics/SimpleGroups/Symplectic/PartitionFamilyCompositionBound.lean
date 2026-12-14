@@ -1,5 +1,8 @@
-import SymmetricSubgroupAsymptotics.Binary.BinaryPartitionBudget
-
+import Lean.Elab.Tactic.Omega
+import Mathlib.Combinatorics.Enumerative.Partition.Basic
+import Mathlib.Data.Finite.Card
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 /-! Products of partition choices are bounded by composition counts.
 Every multiplicity is positive on the actual support, so a nonempty
 family retains one power-of-two saving. No partition-number table or

@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7DirectSecondaryClosure
+public import SymmetricSubgroupAsymptotics.Nonbinary.T1RelativeClosure
 public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7NumericalEarlierPackage
 public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7Sns2Forward
 public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7EmptyCellNumerics

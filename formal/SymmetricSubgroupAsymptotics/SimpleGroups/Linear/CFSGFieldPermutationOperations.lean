@@ -1,6 +1,8 @@
 module
 
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.CFSGAffinePlaneFieldReconstruction
+public import Mathlib.Algebra.Ring.Equiv
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
 
 @[expose] public section
 
