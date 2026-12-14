@@ -1,7 +1,7 @@
 import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairFullKernelWords
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelveSymmetricPairNaturalFamily
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelveEvenTwoTernaryPairNaturalFamily
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Four full-kernel original actions share cyclic pair-module bounds.
 A single displayed flip and prescribed transports produce all six

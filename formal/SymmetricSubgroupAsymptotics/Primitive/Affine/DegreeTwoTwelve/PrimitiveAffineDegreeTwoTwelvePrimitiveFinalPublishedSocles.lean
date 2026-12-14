@@ -1,7 +1,7 @@
 import SymmetricSubgroupAsymptotics.Pairs.SixPairPrimitiveFinalPublishedSocles
 import SymmetricSubgroupAsymptotics.Pairs.SixPairCyclicSymmetricSocles
 import SymmetricSubgroupAsymptotics.GroupTheory.FiniteNormalRegistrySocleOfQuotientBounds
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Fifteen actual primitive six-pair images use the two published inputs
 already present in final T1. Their original generators, point actions,

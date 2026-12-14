@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayleyT
+import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayley
 
 /-! One bounded literal subgroup-cover pilot. Only three generator
 identities on eight original points are reflected. This does not assert

@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.Binary.RDT.RDTNormalFTopK
+import SymmetricSubgroupAsymptotics.Binary.RDT.RDTNormalFTop
 import SymmetricSubgroupAsymptotics.Binary.Degree.BinaryDegreeSixteenHighRankTopModels
 
 /-! Complete actual31-top consumer for every original rank-preserving

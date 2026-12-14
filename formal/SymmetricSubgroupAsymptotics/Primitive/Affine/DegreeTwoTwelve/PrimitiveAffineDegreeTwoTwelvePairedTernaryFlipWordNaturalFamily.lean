@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairedTernaryCentralFlipPolynomial
 import SymmetricSubgroupAsymptotics.GroupTheory.DerivedGeneratorWords
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Two further original cap-one fields realize the same paired ternary
 augmentation operator. Products of the displayed movers give four-cycles

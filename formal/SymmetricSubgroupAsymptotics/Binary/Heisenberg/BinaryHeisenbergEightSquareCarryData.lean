@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Binary.DerivedSignedPairOffsetWords
 import SymmetricSubgroupAsymptotics.Binary.Regular.BinaryRegularEightSquareCarry
-import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayleyT
+import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayley
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

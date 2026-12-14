@@ -1,7 +1,7 @@
 import SymmetricSubgroupAsymptotics.Binary.BinarySixPointSymmetricMatrixBlocks
 import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairEvenKernelGenerators
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelveFullPairKernelNaturalFamily
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Six original natural fields share the regular six-point symmetric
 matrix-block theorem. The pair-sum sequence gives four cap-two fields.

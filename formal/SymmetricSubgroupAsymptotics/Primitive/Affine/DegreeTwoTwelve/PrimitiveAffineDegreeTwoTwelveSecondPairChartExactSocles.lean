@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Primitive.Affine.SecondPairChartCyclicImageSocles
 import SymmetricSubgroupAsymptotics.GroupTheory.FiniteNormalRegistrySocleOfQuotientBounds
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Original joint twelve-point actions in the shared second physical pair
 chart. Each literal certificate checks only its original generator images.

@@ -2,7 +2,7 @@ import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryFourDiagonalActions
 import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryFourSignedAugmentation
 import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryFourBlockPermutationGenerators
 import SymmetricSubgroupAsymptotics.GroupTheory.FiniteNormalRegistrySocleOfQuotientBounds
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Five original diagonal-translation tops share one ternary-line model.
 Their literal ranges and every original normal quotient retain capacities

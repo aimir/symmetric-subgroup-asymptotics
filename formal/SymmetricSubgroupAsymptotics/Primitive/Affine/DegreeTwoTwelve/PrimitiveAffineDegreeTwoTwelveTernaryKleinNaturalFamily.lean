@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Binary.Four.BinaryFourTernaryKleinOperator
 import SymmetricSubgroupAsymptotics.GroupTheory.DerivedGeneratorWords
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Five literal four-ternary-block actions share one two-generator
 polynomial certificate. Each conclusion retains the original top,

@@ -1,7 +1,7 @@
 import SymmetricSubgroupAsymptotics.GroupTheory.LiteralCyclicOrbitWitness
 import SymmetricSubgroupAsymptotics.Primitive.Affine.PermutationNaturalBoundPointEmbedding
 import SymmetricSubgroupAsymptotics.GroupTheory.DerivedGeneratorWords
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-!
 # Seventeen natural bounds from one three-block model

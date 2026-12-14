@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.GroupTheory.LiteralCyclicOrbitWitness
 import SymmetricSubgroupAsymptotics.GroupTheory.DerivedGeneratorWords
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! A local transposition joins the two ternary cycles on one half into
 a six-cycle. Following it by the half-swap gives one twelve-cycle. Two

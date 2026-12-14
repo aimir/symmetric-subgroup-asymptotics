@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayleyT
+import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayley
 import SymmetricSubgroupAsymptotics.Binary.BinaryCoordinateSpaces
 import SymmetricSubgroupAsymptotics.GroupTheory.InvariantKernelSmallStabilizer
 

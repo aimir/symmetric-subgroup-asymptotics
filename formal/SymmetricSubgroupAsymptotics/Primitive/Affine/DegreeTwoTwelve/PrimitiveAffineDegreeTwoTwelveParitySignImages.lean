@@ -1,7 +1,7 @@
 import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryFourBlockParityGeneration
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelveMetacyclicImages
 import SymmetricSubgroupAsymptotics.GroupTheory.GeneratedLiteralImage
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Exact signed-block image maps for original rows 79, 81, and 125.
 The source models, original twelve points, and original normal quotient

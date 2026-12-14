@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayleyT
+import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayley
 import SymmetricSubgroupAsymptotics.Binary.FinitePointWordCertificate
 import SymmetricSubgroupAsymptotics.Binary.BinarySylowCoverage
 import Mathlib.Data.Fin.VecNotation

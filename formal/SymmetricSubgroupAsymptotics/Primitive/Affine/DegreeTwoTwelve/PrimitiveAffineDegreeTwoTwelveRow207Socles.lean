@@ -4,7 +4,7 @@ import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.LinearSemidirectSubgroup
 import SymmetricSubgroupAsymptotics.GroupTheory.DihedralNormalGenerators
 import SymmetricSubgroupAsymptotics.GroupTheory.ZModPowerHom
 import SymmetricSubgroupAsymptotics.GroupTheory.FiniteNormalRegistrySocleOfQuotientBounds
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Row207 has the dihedral group of order18 as actual linear image.
 Its rotation has order9; this branch cannot embed in S3 × S3. -/

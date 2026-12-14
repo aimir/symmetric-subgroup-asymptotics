@@ -1,7 +1,7 @@
 import SymmetricSubgroupAsymptotics.Binary.BinaryTripleQuartetPolynomial
 import SymmetricSubgroupAsymptotics.Primitive.Affine.PermutationNaturalBoundPointEmbedding
 import SymmetricSubgroupAsymptotics.GroupTheory.DerivedGeneratorWords
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Five original capacity-one fields share the same three-quartet
 action with an even Klein-four base. The original row85 tuple realizes

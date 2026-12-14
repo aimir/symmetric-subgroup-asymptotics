@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Pairs.SixPairLocalWreathSocles
 import SymmetricSubgroupAsymptotics.GroupTheory.FiniteNormalRegistrySocleOfQuotientBounds
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Two original twelve-point groups have full S3 wreath C2 image on their
 six physical pairs. The short exchange identities establish the full image,

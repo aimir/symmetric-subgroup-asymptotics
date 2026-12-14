@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.GroupTheory.LiteralCyclicOrbitWitness
 import SymmetricSubgroupAsymptotics.GroupTheory.DerivedGeneratorWords
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Four explicit cap-three bounds on original actions whose historical
 natural capacity is two. They are usable only in a separately proved

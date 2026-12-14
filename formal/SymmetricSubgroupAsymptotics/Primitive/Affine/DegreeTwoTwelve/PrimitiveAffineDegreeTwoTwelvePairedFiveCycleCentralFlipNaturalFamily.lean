@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairedFiveCycleCentralFlipPolynomial
 import SymmetricSubgroupAsymptotics.GroupTheory.DerivedGeneratorWords
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! The original paired five-cycle, global flip, and mover in row124
 realize the common projected polynomial operator. The natural capacity

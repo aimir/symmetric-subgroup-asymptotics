@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Binary.Four.BinaryFourTernaryCycleOperator
 import SymmetricSubgroupAsymptotics.GroupTheory.DerivedGeneratorWords
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Twelve original capacity-one natural fields on four ternary blocks.
 The actual block movers may have reflection monodromy. The common algebra

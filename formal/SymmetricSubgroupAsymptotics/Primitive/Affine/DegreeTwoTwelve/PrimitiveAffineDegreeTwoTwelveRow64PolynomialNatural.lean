@@ -1,7 +1,7 @@
 import SymmetricSubgroupAsymptotics.Primitive.Affine.LiteralBinaryPolynomialWordCertificate
 import SymmetricSubgroupAsymptotics.Binary.BinaryBitmaskCoordinates
 import SymmetricSubgroupAsymptotics.GroupTheory.DerivedGeneratorWords
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 /-! A literal polynomial certificate for the original row64 natural module.
 The operator is a sum of eight actual generator words. Two short Krylov
 chains and an explicit inverse matrix reconstruct all twelve coordinates,

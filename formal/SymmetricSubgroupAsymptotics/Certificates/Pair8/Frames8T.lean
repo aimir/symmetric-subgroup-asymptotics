@@ -2,7 +2,7 @@ module
 
 public import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairFrames
 public import SymmetricSubgroupAsymptotics.GroupTheory.FiniteCayleyMaps
-public import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayleyT
+public import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayley
 section
 
 @[expose] public section

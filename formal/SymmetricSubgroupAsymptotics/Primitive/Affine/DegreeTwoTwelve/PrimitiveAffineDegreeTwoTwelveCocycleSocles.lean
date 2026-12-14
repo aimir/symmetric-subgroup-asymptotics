@@ -1,7 +1,7 @@
 import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryFourPairingCocycles
 import SymmetricSubgroupAsymptotics.Primitive.Affine.AffineIrreducibleRangeGeneration
 import SymmetricSubgroupAsymptotics.GroupTheory.FiniteNormalRegistrySocleOfQuotientBounds
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Exact cocycle images for the original rows4,132,177. Every quotient
 uses the original top and its original normal subgroup. The complement

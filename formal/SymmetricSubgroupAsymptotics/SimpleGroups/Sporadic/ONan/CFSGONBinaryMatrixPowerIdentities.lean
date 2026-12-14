@@ -1,9 +1,9 @@
 import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.ONan.CFSGONFirstSquareRowZeroPilot
-import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.ONan.CFSGONFirstSquareRowsThrough
+import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.ONan.CFSGONFirstSquareRows
 import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.ONan.CFSGONSelectedSecondFourthRowPilot
 import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.ONan.CFSGONSecondFourthRow1
 import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.ONan.CFSGONSecondFourthRowsTwoThroughSeventeen
-import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.ONan.CFSGONSecondFourthRowsThrough
+import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.ONan.CFSGONSecondFourthRows
 
 /-! FULL original ON matrix identities, assembled only after all308
 actual row links passed. Matrix extensionality, no new arithmetic and

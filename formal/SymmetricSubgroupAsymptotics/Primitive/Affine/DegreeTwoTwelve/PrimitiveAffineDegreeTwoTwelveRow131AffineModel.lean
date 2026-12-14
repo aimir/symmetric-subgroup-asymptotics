@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7AffineModel
 import SymmetricSubgroupAsymptotics.GroupTheory.PermutationOrbitCoverGenerators
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-!
 # The literal four ternary blocks of row 131

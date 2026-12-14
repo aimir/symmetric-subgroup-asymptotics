@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Primitive.Affine.SecondPairChartSocles
 import SymmetricSubgroupAsymptotics.GroupTheory.FiniteNormalRegistrySocleOfQuotientBounds
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Original row148, zero-based index147, is a selected literal pilot
 for the common second-pair-chart theorem. Capacity three is an explicit

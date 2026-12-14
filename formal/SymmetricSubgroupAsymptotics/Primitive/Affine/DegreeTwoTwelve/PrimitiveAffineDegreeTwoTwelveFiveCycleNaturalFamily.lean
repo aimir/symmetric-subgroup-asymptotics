@@ -1,7 +1,7 @@
 import SymmetricSubgroupAsymptotics.Binary.BinaryFiveCycleAveragePolynomial
 import SymmetricSubgroupAsymptotics.GroupTheory.LiteralCyclicOrbitWitness
 import SymmetricSubgroupAsymptotics.GroupTheory.DerivedGeneratorWords
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Ten original natural-module capacities from six-point-block actions.
 Nine cap-one rows realize the shared five-cycle-average polynomial

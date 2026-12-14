@@ -1,7 +1,7 @@
 import SymmetricSubgroupAsymptotics.Binary.BinarySixPointFiveCyclePolynomial
 import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairEvenKernelGenerators
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelveFullPairKernelNaturalFamily
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Four original capacity-one fields share a six-point five-cycle
 operator and the even-pair kernel theorem. All anchors, transports and

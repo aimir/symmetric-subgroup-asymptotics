@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Primitive.Affine.FourBlockSignedSubgroupLiteralSocles
 import SymmetricSubgroupAsymptotics.GroupTheory.FiniteNormalRegistrySocleOfQuotientBounds
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Six original joint rows with retained signed affine lifts. The block
 projection is generated symbolically; the full affine subgroup is never

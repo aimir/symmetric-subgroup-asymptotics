@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.GroupTheory.LiteralCyclicOrbitWitness
 import SymmetricSubgroupAsymptotics.GroupTheory.DerivedGeneratorWords
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! An odd-offset lift of a six-pair cycle is a twelve-point cycle.
 Five original actions realize this common cyclic/PID template by short

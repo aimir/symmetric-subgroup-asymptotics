@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.Binary.BinaryNormalGeneratorChecks
-import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayleyT
+import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayley
 
 /-! Exact original normal states and quotient rows for 8T28.
 Selected by external selected_missing_normal_registry.py; all finite facts are checked

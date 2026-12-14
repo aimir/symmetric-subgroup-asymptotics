@@ -3,7 +3,7 @@ import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairFrameGenerators
 import SymmetricSubgroupAsymptotics.GroupTheory.LiteralCyclicOrbitWitness
 import SymmetricSubgroupAsymptotics.Primitive.Affine.PermutationNaturalBoundPointEmbedding
 import SymmetricSubgroupAsymptotics.GroupTheory.DerivedGeneratorWords
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Two original capacity-two natural bounds from a full physical pair
 kernel. Six displayed conjugates of the original first generator flip the

@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.Suzuki.CFSGSuzPackedRowsTo
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.Suzuki.CFSGSuzPackedRows
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.MatrixModelSelectedPointPeriodTwo
 public import Mathlib.Tactic.FinCases
 

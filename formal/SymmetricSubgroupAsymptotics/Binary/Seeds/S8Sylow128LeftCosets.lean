@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.Binary.FiniteLeftCosetAdjunctionCoverage
-import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayleyT
+import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayley
 import Mathlib.GroupTheory.Perm.Sign
 import Mathlib.Data.Fin.VecNotation
 

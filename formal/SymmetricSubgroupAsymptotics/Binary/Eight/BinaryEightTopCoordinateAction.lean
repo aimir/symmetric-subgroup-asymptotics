@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayleyT
+import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayley
 import SymmetricSubgroupAsymptotics.Binary.Regular.BinaryRegularEightNaturalRegistryData
 import SymmetricSubgroupAsymptotics.Binary.Regular.BinaryRegularEightNaturalRegistryCharts
 section

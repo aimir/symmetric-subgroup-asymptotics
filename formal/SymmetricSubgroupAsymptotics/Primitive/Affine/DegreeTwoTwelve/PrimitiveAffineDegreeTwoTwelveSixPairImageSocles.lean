@@ -1,7 +1,7 @@
 import SymmetricSubgroupAsymptotics.Pairs.SixPairCyclicSymmetricSocles
 import SymmetricSubgroupAsymptotics.GroupTheory.DerivedGeneratorWords
 import SymmetricSubgroupAsymptotics.GroupTheory.FiniteNormalRegistrySocleOfQuotientBounds
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Four original joint capacity-two socle fields from one physical pair
 kernel theorem. The retained six-point images are cyclic for 87/134 and

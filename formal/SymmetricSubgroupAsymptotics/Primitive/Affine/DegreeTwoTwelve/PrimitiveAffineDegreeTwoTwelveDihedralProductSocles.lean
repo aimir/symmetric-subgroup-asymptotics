@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryFourBlockDihedralProductSocles
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Three exact original tuples for the dihedral block action with an
 independent scalar sign. All original registry bounds remain three. -/

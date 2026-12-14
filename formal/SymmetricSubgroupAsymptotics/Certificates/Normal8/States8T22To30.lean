@@ -1,7 +1,7 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Binary.BinaryNormalGeneratorChecks
-public import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayleyT
+public import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayley
 section
 
 @[expose] public section

@@ -3,7 +3,7 @@ module
 public import SymmetricSubgroupAsymptotics.Binary.Carrier.BinaryCarrierOriginalActions
 public import SymmetricSubgroupAsymptotics.Binary.Carrier.BinaryCarrierMixedRankGap
 public import SymmetricSubgroupAsymptotics.Binary.PermutationFullBlockRankGap
-public import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayleyT
+public import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayley
 public import SymmetricSubgroupAsymptotics.GroupTheory.DerivedGeneratorWords
 public import SymmetricSubgroupAsymptotics.Binary.PrimeEvaluationKernelOrder
 

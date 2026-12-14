@@ -1,7 +1,7 @@
 import SymmetricSubgroupAsymptotics.Binary.BinaryDoubleFiveCycleAveragePolynomial
 import SymmetricSubgroupAsymptotics.GroupTheory.LiteralCyclicOrbitWitness
 import SymmetricSubgroupAsymptotics.GroupTheory.DerivedGeneratorWords
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Fourteen original cap-two natural bounds. Five rows contain the same
 product of a ternary shift and a commuting involution, with two six-point

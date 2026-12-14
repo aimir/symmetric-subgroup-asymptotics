@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryFourBlockPermutationGenerators
 import SymmetricSubgroupAsymptotics.GroupTheory.FiniteNormalRegistrySocleOfQuotientBounds
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Exact original quotient-socle bounds for rows133 and175. The two
 literal complement generators generate A4/S4; one original nonzero

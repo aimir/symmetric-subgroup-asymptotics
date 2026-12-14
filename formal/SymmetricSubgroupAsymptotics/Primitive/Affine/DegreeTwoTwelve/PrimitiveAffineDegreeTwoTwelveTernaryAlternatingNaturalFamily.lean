@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Binary.Four.BinaryFourTernaryAlternatingOperator
 import SymmetricSubgroupAsymptotics.GroupTheory.DerivedGeneratorWords
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Three alternating-block realizations of one cyclic algebra matrix,
 and one additional realization of the four-block-cycle template.

@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Pairs.SixPairLocalWreathSocles
 import SymmetricSubgroupAsymptotics.GroupTheory.FiniteNormalRegistrySocleOfQuotientBounds
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! The original row237 and row238 six-pair images contain both local
 symmetric groups and the block exchange. The displayed short words give

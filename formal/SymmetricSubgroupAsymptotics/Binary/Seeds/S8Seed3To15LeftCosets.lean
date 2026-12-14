@@ -1,7 +1,7 @@
 import SymmetricSubgroupAsymptotics.Binary.FiniteLeftCosetCoverEquiv
 import SymmetricSubgroupAsymptotics.GroupTheory.FiniteGeneratorWord
 import SymmetricSubgroupAsymptotics.Binary.Seeds.S8Sylow128LeftCosets
-import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayleyT
+import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayley
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 import SymmetricSubgroupAsymptotics.Binary.FiniteLeftCosetAdjunctionCoverage

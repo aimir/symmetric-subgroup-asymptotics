@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Binary.BinaryTwistedAlternatingTriplePolynomial
 import SymmetricSubgroupAsymptotics.GroupTheory.DerivedGeneratorWords
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Four original natural-module bounds from the common twisted
 three-block polynomial operator. The first and third literal generators

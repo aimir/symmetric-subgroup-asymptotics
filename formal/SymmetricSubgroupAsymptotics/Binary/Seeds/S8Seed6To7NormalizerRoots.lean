@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.Binary.Seeds.S8Seed3To15LeftCosets
-import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayleyT
+import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayley
 import SymmetricSubgroupAsymptotics.Binary.FiniteNormalizerAdjunctionProperty
 import SymmetricSubgroupAsymptotics.GroupTheory.FiniteGeneratorEquivWordCertificate
 section

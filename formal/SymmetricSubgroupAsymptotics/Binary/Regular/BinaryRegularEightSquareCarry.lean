@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Binary.BinaryLinearConstraintCertificate
 import SymmetricSubgroupAsymptotics.Binary.BinaryBitmaskCoordinates
-import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayleyT
+import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayley
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.Ring
 

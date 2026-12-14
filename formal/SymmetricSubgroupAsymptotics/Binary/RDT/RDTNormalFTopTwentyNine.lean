@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.Binary.RDT.RDTNormalFTopK
+import SymmetricSubgroupAsymptotics.Binary.RDT.RDTNormalFTop
 import SymmetricSubgroupAsymptotics.Binary.Degree.BinaryDegreeSixteenHighRankTopModels
 
 /-! A complete original8T29-top consumer. Source rank forces the unique

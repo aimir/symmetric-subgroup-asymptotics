@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Pairs.SixPairOppositeCycleSocles
 import SymmetricSubgroupAsymptotics.GroupTheory.FiniteNormalRegistrySocleOfQuotientBounds
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Four original pair images share the cycle-plus-opposite-transposition
 structure. Two charts merely relabel the six original physical pairs.

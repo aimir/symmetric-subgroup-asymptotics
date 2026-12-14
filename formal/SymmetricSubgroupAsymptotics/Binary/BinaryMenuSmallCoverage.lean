@@ -1,7 +1,7 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Binary.FinitePermutationRegistry
-public import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayleyT
+public import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayley
 public import SymmetricSubgroupAsymptotics.Binary.BinaryMenuRoots
 
 @[expose] public section

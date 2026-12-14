@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairedTernaryCentralFlipPolynomial
 import SymmetricSubgroupAsymptotics.GroupTheory.DerivedGeneratorWords
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Original rows41/78 realize the same paired ternary/central flip
 construction. Both retain their exact natural capacity one. Row78

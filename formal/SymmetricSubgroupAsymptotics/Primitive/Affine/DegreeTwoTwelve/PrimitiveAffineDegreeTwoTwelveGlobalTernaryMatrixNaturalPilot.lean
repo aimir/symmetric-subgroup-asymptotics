@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Binary.BinaryGlobalTernaryMatrixBlocks
 import SymmetricSubgroupAsymptotics.GroupTheory.DerivedGeneratorWords
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Original row54 (index53) is the selected global-ternary matrix pilot.
 All operators are explicit words in its original twelve-point generators.

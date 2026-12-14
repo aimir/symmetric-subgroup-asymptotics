@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.MatrixModelSelectedProductPrimePeriod
-import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.Suzuki.CFSGSuzPackedRowsTo
+import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.Suzuki.CFSGSuzPackedRows
 import Mathlib.Tactic.FinCases
 
 /-! Exact row-code bindings for the two original Suz matrices.

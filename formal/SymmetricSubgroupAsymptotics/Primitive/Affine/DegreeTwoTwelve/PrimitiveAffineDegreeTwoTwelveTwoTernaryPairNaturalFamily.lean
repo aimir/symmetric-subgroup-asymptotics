@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Binary.BinaryTwoTernaryPairOperator
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelveFullPairKernelNaturalFamily
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Five capacity-two fields from one cyclic six-point pair module.
 The literal pair-sum exact sequence supplies the original twelve-point

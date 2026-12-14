@@ -1,7 +1,7 @@
 import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryFourScalarFullSocles
 import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryFourScalarFullAction
 import SymmetricSubgroupAsymptotics.GroupTheory.FiniteNormalRegistrySocleOfQuotientBounds
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! The two original full-module tops with independent global sign.
 Row234 retains quotient-socle capacity1 and row258 retains capacity2.

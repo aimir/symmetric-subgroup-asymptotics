@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Certificates.KernelAxes.PilotJoin_
+public import SymmetricSubgroupAsymptotics.Certificates.KernelAxes.PilotJoin
 section
 
 @[expose] public section

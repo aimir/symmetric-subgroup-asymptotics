@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelveRowNaturalModule
 import SymmetricSubgroupAsymptotics.Primitive.Affine.PermutationNaturalBoundPointEmbedding
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Five exact natural-module bounds from a common diagonal A4 action.
 A paired ternary rotation r=(a,a^-1,1) and the three-block cycle c give

@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Certificates.KernelAxes.PilotChart_
+public import SymmetricSubgroupAsymptotics.Certificates.KernelAxes.PilotChart
 section
 
 @[expose] public section

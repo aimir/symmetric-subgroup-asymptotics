@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Primitive.PrimitiveCompositionBoundedRowsTo
+public import SymmetricSubgroupAsymptotics.Primitive.PrimitiveCompositionBoundedRows
 
 @[expose] public section
 

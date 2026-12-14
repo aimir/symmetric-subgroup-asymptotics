@@ -1,7 +1,7 @@
 import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairEvenCycleGenerators
 import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairFrameGenerators
 import SymmetricSubgroupAsymptotics.GroupTheory.DerivedGeneratorWords
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Six original capacity-one fields from the even-pair kernel theorem.
 Rows145,196,235 use actual adjacent double flips, not independent single

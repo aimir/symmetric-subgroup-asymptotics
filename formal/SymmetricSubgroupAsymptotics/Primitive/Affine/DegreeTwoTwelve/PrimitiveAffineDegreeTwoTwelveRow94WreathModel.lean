@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.Nonbinary.QuaternaryTripleTernaryWreathModel
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! The original row94 tuple is the displayed regular action on three
 four-point blocks. The chart sends cell `i`, position `j` to

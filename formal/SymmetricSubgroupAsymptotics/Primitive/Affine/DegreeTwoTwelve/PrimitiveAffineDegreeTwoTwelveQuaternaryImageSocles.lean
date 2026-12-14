@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.Nonbinary.QuaternaryTripleTernaryImageMaps
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Exact image bindings for original joint rows29,31,55. Each has
 retained kappa one. All range inclusions are witnessed by original

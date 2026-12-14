@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayleyT
+import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayley
 import SymmetricSubgroupAsymptotics.GroupTheory.DerivedGeneratorWords
 import SymmetricSubgroupAsymptotics.Markers.MarkedC4ActualGlobalMarkGeneratorRank
 

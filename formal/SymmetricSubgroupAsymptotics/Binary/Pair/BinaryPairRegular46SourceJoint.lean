@@ -2,7 +2,7 @@ import SymmetricSubgroupAsymptotics.Binary.PermutationSubrepresentationSeparatio
 import SymmetricSubgroupAsymptotics.Binary.Regular.BinaryRegularFourSpaceSeparates
 import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairSmallTopLargeKernel
 import SymmetricSubgroupAsymptotics.Binary.BinarySixteenSmallDerivedJoint
-import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayleyT
+import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayley
 
 /-! The actual four-dimensional regular kernel separates points, so its
 original extension has centre at most two even at the half-dimension

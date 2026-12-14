@@ -1,7 +1,7 @@
 import SymmetricSubgroupAsymptotics.Binary.Plane.BinaryPlaneDiagonalBlockSocles
 import SymmetricSubgroupAsymptotics.GroupTheory.FiniteNormalRegistrySocleOfQuotientBounds
 import SymmetricSubgroupAsymptotics.GroupTheory.GeneratedLiteralImage
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Nine exact literal clients of the common diagonal-local binary-plane model. -/
 set_option autoImplicit false

@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryFourBlockSignedCyclicSocles
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! The original quotients of rows 5 and 73 retain their stored bound one
 through the same signed C4 action on four ternary blocks. -/

@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Certificates.TopNormals.PilotEdges_
+public import SymmetricSubgroupAsymptotics.Certificates.TopNormals.PilotEdges
 section
 
 @[expose] public section

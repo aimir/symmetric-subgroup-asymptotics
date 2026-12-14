@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Binary.BinaryTwoTernaryMatrixBlocks
 import SymmetricSubgroupAsymptotics.GroupTheory.DerivedGeneratorWords
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Original row201, zero-based index200, is the selected literal pilot
 for the shared two-ternary matrix-block theorem. Three original elements

@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Binary.BinaryThreeQuartetCubicImageSocles
 import SymmetricSubgroupAsymptotics.GroupTheory.FiniteNormalRegistrySocleOfQuotientBounds
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Six unchanged original actions share one correlated binary/cubic
 model. Gauged literal quartet charts retain every affine offset and all

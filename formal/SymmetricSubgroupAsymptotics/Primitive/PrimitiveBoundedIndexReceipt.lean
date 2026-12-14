@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Primitive.PrimitiveBoundedIndexRowsTo
+public import SymmetricSubgroupAsymptotics.Primitive.PrimitiveBoundedIndexRows
 
 @[expose] public section
 

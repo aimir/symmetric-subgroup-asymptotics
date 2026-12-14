@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayleyT
+public import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayley
 public import SymmetricSubgroupAsymptotics.GroupTheory.FiniteCayleyMaps
 section
 

@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Binary.BinaryCoordinateInvariantFunctionalCertificate
 import SymmetricSubgroupAsymptotics.Binary.Regular.BinaryRegularEightNaturalRegistryCharts
-import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayleyT
+import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayley
 section
 
 /-! One selected augmentation-head certificate for the SAME original8T18

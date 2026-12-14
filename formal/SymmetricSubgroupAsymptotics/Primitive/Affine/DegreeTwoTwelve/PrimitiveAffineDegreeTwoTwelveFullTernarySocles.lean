@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryFourFullModuleSocles
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelveAugmentationSocles
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRowsTo
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwoTwelve.PrimitiveAffineDegreeTwoTwelvePairFiniteCatalogueRows
 
 /-! Exact full-module images for original rows194 and231. A single original
 coordinate translation and the actual A4/S4 complement generate the full
