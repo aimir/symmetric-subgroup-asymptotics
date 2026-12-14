@@ -17,4 +17,4 @@ rev = "965a0775e82217494217503621b843e1b0e1e337"
 name = "SymmetricSubgroupAsymptotics"
 
 [[lean_lib]]
-name = "Checks4350"
+name = "Checks"

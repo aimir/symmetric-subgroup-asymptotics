@@ -6,7 +6,7 @@
   "publication_license_path": "provenance/CFSG/Apache-2.0.txt",
   "publication_license_sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
   "namespace": "CFSG.Certificates.Mathieu12",
-  "publication_changes": "Only publication import prefixes, isolated original-model namespace, and additional adaptation notice. Original permutation definitions, certificate data, proof bodies and upstream scoped settings are retained.",
+  "publication_changes": "Publication import prefixes, isolated original-model namespace, additional adaptation notice, and the port to Lean 4.35.0: module headers, compatibility options and local proof repairs such as `simpa ... using!`. Original permutation definitions and certificate data are retained.",
   "scope": "Minimal original actual M12 cardinality dependency closure; no presentation-model identification, simplicity port, or CFSG pin change.",
   "files": [
     {
@@ -37,19 +37,19 @@
       "source": "FiniteSimpleGroups/Sporadic/M12/Certificates/StabilizerChain.lean",
       "source_sha256": "9d3c532272bffc5c0712ffc73a4f0d368fab10dcbada6460e332c36ff259ad16",
       "adapted_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Certificates/Mathieu12/Certificates/StabilizerChain.lean",
-      "publication_sha256": "383050141a765603c0c6ebe1cc28ff2719ace1a4460d99431ccc4f23200f0af5"
+      "publication_sha256": "1576fde1fae4098304e9038b92108ff57f3649b01281f7f62225cde0072a8616"
     },
     {
       "source": "FiniteSimpleGroups/Sporadic/M12/Certificates/WittDesign.lean",
       "source_sha256": "e58af0114f6cbb5bac1121064c1e7c594505949e49e569987aa4e5b631935f20",
       "adapted_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Certificates/Mathieu12/Certificates/WittDesign.lean",
-      "publication_sha256": "29e8458801ee58a9349cd22dd8fa7908ebd05cd796ba70eb6ac553f8502f0328"
+      "publication_sha256": "97729b7f34eb52fac1e543021adb937dad23b6634a95c8921f5c1259de808b69"
     },
     {
       "source": "FiniteSimpleGroups/Sporadic/M12/Cardinality.lean",
       "source_sha256": "28ee3e0e3f51ed64bbb63b4dd6278a9ed88c6d0f23faa691b452db5c5812813b",
       "adapted_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Certificates/Mathieu12/Cardinality.lean",
-      "publication_sha256": "7761df1c013f779ac96f1b85c845becf464bb1be9534115fedfe7758a7093bd3"
+      "publication_sha256": "77a8e46b8ca9c06fe1de3972f4683d0413c416912376c79c0c3515101e350737"
     }
   ]
 }

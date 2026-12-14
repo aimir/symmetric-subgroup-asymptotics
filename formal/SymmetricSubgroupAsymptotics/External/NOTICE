@@ -14,12 +14,11 @@ Clifford port:
   Qiuzhen-CFSG/CFSG contributors, FormaTheoria finite-group development.
   https://github.com/Qiuzhen-CFSG/CFSG
   Source revision: 96b2a02085dc678f3e0a97b334c31ada599c55fd
-  Selected Theory/Representation modules: RepMap, RepEquiv,
-  SubrepresentationLattice, Isotypic, ConjugateRep, Clifford.
+  Selected Theory/Representation modules: RepMap, RepEquiv, Isotypic,
+  ConjugateRep, Clifford. They import the module SubrepresentationLattice from
+  AxiomMath/CFSG, which ships the same file.
   License: Apache License 2.0; see LICENSE-APACHE-2.0.txt.
   Changes: local imports and compatibility repairs for Lean 4.30 and 4.35.0.
-  AxiomMath/CFSG ships the same SubrepresentationLattice file, so
-  Clifford/SubrepresentationLattice.lean now re-exports AxiomMath's copy.
 
 Sharp subgroup interval bound port:
   Sébastien Palcoux and Pablo Spiga, sharp-intermediate-subgroup-bounds.
@@ -29,33 +28,47 @@ Sharp subgroup interval bound port:
   License: Apache License 2.0; see LICENSE-APACHE-2.0.txt.
   Changes: local imports and compatibility repairs for Lean 4.30 and 4.35.0.
 
-Projective-action foundations (mathlib backports):
-  David Loeffler, Antoine Chambert-Loir, Yunzhou (Edison) Xie, and mathlib contributors.
-  https://github.com/leanprover-community/mathlib4
-  Projectivization/Action.lean, selected PSL action section:
-    revision 29c53517cf8e316f02ecadf525b142c15f8eb386.
-  Projectivization/PSL/Stabilizer.lean:
-    revision d99d52c36bea862ef9499bfaef386d0bcba9ea48.
-  Copyright and author notices in the sources are preserved.
-  License: Apache License 2.0; see LICENSE-APACHE-2.0.txt.
-  Changes: selected declarations and pinned Lean 4.30 compatibility repairs.
-  The Mathlib pinned for Lean 4.35.0 contains these declarations, so
-  ProjectiveLineStabilizer.lean and ProjectiveSpecialLinearAction.lean now
-  re-export Mathlib's.
-  The SL(3) elementary generation/perfectness and PSL(3) simplicity assembly
-  are new project proofs. No ATLAS source is included.
-
 AxiomMath CFSG proof excerpts:
   AxiomMath/CFSG contributors.
   https://github.com/AxiomMath/CFSG
-  Source revision: 69cb972f587a3ecc035e092253167ff2e303c962
-  Selected proof bodies from the Carrier files SpinBOdd, SpinDOdd and
-  SpinBBridge, SQTK/TypeB2Carrier and Adapters/TypeALinearCandidate, in the
-  files TauCetiSpinBOddStatedProjective, TauCetiSpinDStatedProjective,
-  TauCetiSpinBSymplecticProjective and TauCetiDerivedCentralKernelComparison
-  of SymmetricSubgroupAsymptotics/ (outside this folder). The header of each
-  file names its sources and what it keeps.
+  AxiomMath/CFSG itself is a Lake dependency, used unmodified; see
+  lake-manifest.json. These files of SymmetricSubgroupAsymptotics/, outside
+  this folder, copy parts of it. The header of each file names its sources and
+  what it keeps.
+  From revision 69cb972f587a3ecc035e092253167ff2e303c962:
+    SimpleGroups/Orthogonal/TauCetiSpinBOddStatedProjective.lean,
+    SimpleGroups/Orthogonal/TauCetiSpinDStatedProjective.lean,
+    SimpleGroups/Symplectic/TauCetiSpinBSymplecticProjective.lean and
+    SimpleGroups/Orthogonal/TauCetiDerivedCentralKernelComparison.lean:
+      proof bodies from the Carrier files SpinBOdd, SpinDOdd and SpinBBridge,
+      SQTK/TypeB2Carrier and Adapters/TypeALinearCandidate.
+    Assembly/CFSGAxiomMonsterY443ElevenGenerators.lean: definitions from
+      CFSG/Open/MonsterY443Defs.lean.
+    SimpleGroups/Sporadic/Fischer/Fi23LiteralSpiderSwap.lean: the SpiderSwap
+      proof from CFSG/YGroups/Y443/Tri/Parabolic2.lean.
+  From revision 965a0775e82217494217503621b843e1b0e1e337:
+    SimpleGroups/Sporadic/Fischer/Fi22ActualCentralExtensionFields.lean:
+      proof bodies from
+      CFSG/RankThree/PartTwo/Sec4/Census/Karpilovsky/Coordinator/Fi22DoubleCover.lean.
+    SimpleGroups/Sporadic/HaradaNorton/HNLargeSubgroup.lean: declarations
+      from CFSG/Sporadic/HN/Local/Stabilizer.lean and Main.lean.
+    SimpleGroups/Sporadic/ONan/ONPresentationOriginalWords.lean: proof bodies
+      from Certificates/Kernel/Sporadic/ON2/Assemble.lean.
   License: Apache License 2.0; see LICENSE-APACHE-2.0.txt.
   Changes: namespace and imports; the catalogue corollaries are omitted.
-  AxiomMath/CFSG itself is a Lake dependency, used unmodified; see
-  lake-manifest.json.
+
+Finite simple group certificates by Kenta:
+  Kenta, finite-simple-groups-lean.
+  https://github.com/KitaKen1/finite-simple-groups-lean
+  Source revision: 7f09e33a9ceef6b59ce03e34cd4f0558c763e325
+  The Mathieu group certificates in CFSG/Certificates/ and the M22
+  permutations in CFSG/Models/Mathieu22.lean; provenance/CFSG/ records each
+  file and its changes. SimpleGroups/Sporadic/Janko/CFSGJankoOnePerm266Pilot.lean
+  takes two permutations from FiniteSimpleGroups/Sporadic/J1/Permutations.lean.
+  License: Apache License 2.0; see provenance/CFSG/Apache-2.0.txt.
+
+Classification statement:
+  The definitions in CFSG/, other than the certificates above, are copied from
+  cfsgStatement commit 25507f8795f2e499b392f3312a576538e1c5ef78;
+  provenance/CFSG/README.md describes them.
+  License: Apache License 2.0; see provenance/CFSG/Apache-2.0.txt.

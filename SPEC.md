@@ -168,7 +168,9 @@ in order to establish a premise of T1.
 
 The [Lean statement module](formal/SymmetricSubgroupAsymptotics/Statements.lean)
 defines the three final targets T1, T2 and T3 above, together with their
-[definition obligations](formal/README.md). Their fully
+definition obligations `DefinitionChecks`, which
+[`DefinitionsVerified.lean`](formal/SymmetricSubgroupAsymptotics/Analysis/DefinitionsVerified.lean)
+proves. Their fully
 quantified joint form is: there exist real c,K1,K2,K3>0 and a natural N0>=2
 such that, for every natural n>=N0, all three inequalities hold:
 
@@ -219,5 +221,5 @@ The definitions and bridges required by these statements are:
   the form above.
 
 No optimized exponent c, effective onset N0, or stronger remainder is included
-in these targets. Their formal trust boundary is specified in
-[ASSUMPTIONS.md](ASSUMPTIONS.md).
+in these targets. [ASSUMPTIONS.md](ASSUMPTIONS.md) says how the Lean proof
+proves them.

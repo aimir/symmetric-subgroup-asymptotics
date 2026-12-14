@@ -171,7 +171,7 @@ not the coverage proof.
 
 ## Binary normal-F certificates
 
-[`BinaryNormalFTheorem57Proof`](../formal/SymmetricSubgroupAsymptotics/BinaryNormalFTheorem57Proof.lean)
+[`BinaryNormalFTheorem57Proof`](../formal/SymmetricSubgroupAsymptotics/Binary/BinaryNormalFTheorem57Proof.lean)
 proves the full published binary normal-F interface without hypotheses.
 Its exact excess reduction leaves degrees 4, 8, 16 and 32. The final
 32-point clauses retain the original pair action, kernel, quotient and

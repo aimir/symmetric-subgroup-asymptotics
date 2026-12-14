@@ -1,181 +1,171 @@
 {
   "upstream_commit": "25507f8795f2e499b392f3312a576538e1c5ef78",
-  "transformation": "Import module paths CFSG[.*] are prefixed with SymmetricSubgroupAsymptotics.External.; Audit.lean module-name filter receives the same prefix. Mathematical declarations unchanged.",
+  "transformation": "Import module paths CFSG[.*] are prefixed with SymmetricSubgroupAsymptotics.External.. For Lean 4.35.0 each file is a module: `module`, `public import`, and its body in `@[expose] public section`; Models/Sporadic.lean states its Fintype instance explicitly instead of deriving it. The upstream root module CFSG.lean and its audit CFSG/Audit.lean are not used. Mathematical declarations unchanged.",
   "files": {
-    "CFSG.lean": {
-      "upstream_sha256": "9615aff3545969d0c228e8ab7fc887373612884f5c9348a52135046c40da7d2c",
-      "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG.lean",
-      "local_sha256": "1ab17a1108f79c500387ae23ba2c31f488b91724516cfba9a0b798f30c3c5191"
-    },
-    "CFSG/Audit.lean": {
-      "upstream_sha256": "cc15f78fdab6b8e5689b16b007bb75eac65ad5329bf980444960e8accca67f29",
-      "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Audit.lean",
-      "local_sha256": "ab8fa7ab53b2853375075ec6360f8b0eeb70c71178f27e2404b3ccf344d236b8"
-    },
     "CFSG/Classification.lean": {
       "upstream_sha256": "fdd086d935abe80028ee4fc479577f2c7f07e5e9ee9ce50da14885a3672827a0",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Classification.lean",
-      "local_sha256": "553a9d0e7386abe439d323545407bee38813e97b92f77b8af64cbf70ba38dcef"
+      "local_sha256": "14aefe97a7891c445154a2c947171408bfa9c3effa06f60a794c698c25836cf2"
     },
     "CFSG/Index.lean": {
       "upstream_sha256": "7e12dc89e8012468765d9e7f8923ace24b05637524433e2a4cb39fe6b878f0f4",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Index.lean",
-      "local_sha256": "adf2be2cf60c4a8bff97d8fce17b3974f92c69b302057756561a5c52827c6a21"
+      "local_sha256": "032195cf10a7d743693470e20d9343cc03930d5cf1d70647fc71242adb416137"
     },
     "CFSG/Models/Chevalley.lean": {
       "upstream_sha256": "9c5a414768efe0fb5296317ef82e746f310bff8fe49ef3e4ebc92ead351244ea",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Models/Chevalley.lean",
-      "local_sha256": "9c5a414768efe0fb5296317ef82e746f310bff8fe49ef3e4ebc92ead351244ea"
+      "local_sha256": "fa1265c0a415ac29ed8d19d46e24686382e6a933634c055005489024747ab8da"
     },
     "CFSG/Models/LieFamilies.lean": {
       "upstream_sha256": "71e075ceac00522203e17114198926a470235d520801413d3a9fb8ba3bc060dd",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Models/LieFamilies.lean",
-      "local_sha256": "d1048721a02a0b9d75400f4441da2912e592fe4b1d3965815957901122b9cb6f"
+      "local_sha256": "8eeea336e4ed5874f2b7667e1b79c4a71a873c153af71a6de4cb3a1e0f4bb6e8"
     },
     "CFSG/Models/Mathieu22.lean": {
       "upstream_sha256": "30b836e0b413325727c0d859d7193494720986cf65d4cb43828754684482481b",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Models/Mathieu22.lean",
-      "local_sha256": "30b836e0b413325727c0d859d7193494720986cf65d4cb43828754684482481b"
+      "local_sha256": "e332e80084ed8a139776a001a9a9df092910ca79005d901d94b6ffbc0a1dd23b"
     },
     "CFSG/Models/MatrixData.lean": {
       "upstream_sha256": "88b82f7201d764a99a2d075cd7986f7d72831c42c0300b38f5bd33246f72eeb3",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Models/MatrixData.lean",
-      "local_sha256": "88b82f7201d764a99a2d075cd7986f7d72831c42c0300b38f5bd33246f72eeb3"
+      "local_sha256": "4ba07d3e0d08489184e2850f12b81579de6e2c8fe43dbe9dcb5125db7cc5b9f2"
     },
     "CFSG/Models/MatrixGroups/Co1.lean": {
       "upstream_sha256": "db1f67428e274811db893f8c2aa5c88f7f9fb2b3b4d245117a002187d8fec14b",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Models/MatrixGroups/Co1.lean",
-      "local_sha256": "4717aa86805c730b81b68898f59ee0733432fc01f7b4d5f484083cab8a31992d"
+      "local_sha256": "89956d51fc08d19e202b21ba97c3125a437885027b2eb4bb1581c691a0baf973"
     },
     "CFSG/Models/MatrixGroups/Co3.lean": {
       "upstream_sha256": "3fe75e7d2c5f8997550fdf2c31aa2afa4843527c0297b85c96626e26b4b48e2e",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Models/MatrixGroups/Co3.lean",
-      "local_sha256": "3d8458c88fa17fc341d3ea6b9226493092b240335bbe89b99d64d54a8c5a0644"
+      "local_sha256": "41d5f62a629b3d9aa4a83e9b3a135029cb2b6316ab38bdd4077191c6d0d8f799"
     },
     "CFSG/Models/MatrixGroups/HN.lean": {
       "upstream_sha256": "e94f8e7e8fd787be00e7e796569a302456526185b67bb73a19b54e7392acd762",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Models/MatrixGroups/HN.lean",
-      "local_sha256": "74501a9a57d8b718a85322e2b1a34c74a3669987d0864e47d31dd87d942790ac"
+      "local_sha256": "e9d2f729f6ec7389d48ed958b9de4c5d9f670535757fd16578b45d7a0ba632af"
     },
     "CFSG/Models/MatrixGroups/Ly.lean": {
       "upstream_sha256": "053d061d05edcb0f4e78cd169f3c24099d270e6a6ceb2b558aa173635cd4642f",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Models/MatrixGroups/Ly.lean",
-      "local_sha256": "8c654477c2e3244de5eed0d9d3157c207292b354230366a975801bfe91b94d0f"
+      "local_sha256": "751352221d5e41a1e10341d30b5870904ee7e62e3e883c53811ffea587ef5e01"
     },
     "CFSG/Models/MatrixGroups/ON.lean": {
       "upstream_sha256": "488dbe44ca7df4f9e3dee8b4170dc10e985933257a07b1b499b4fad994df5559",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Models/MatrixGroups/ON.lean",
-      "local_sha256": "4ff4ed5f4cf2557739bf673178c3fe818d5e1a2ee25302f12e604b11f1dad2b3"
+      "local_sha256": "e0fa84120908edb898ed192876c6a21de403c5b2a4718e0e6b49516de182bddf"
     },
     "CFSG/Models/MatrixGroups/Ru.lean": {
       "upstream_sha256": "315481d8181b88ea1b1a3d4830c20095ee9c4c6babbd44386407a1acd2947a03",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Models/MatrixGroups/Ru.lean",
-      "local_sha256": "d924b7d8a667505ccc5c1a96ab9aa3543a3b0c8457aea9743ddf5862ee100561"
+      "local_sha256": "bd7eaa165d11f1e5c1804dc3da81c4d6f182b17ea8b5289946c11c395c0b5e31"
     },
     "CFSG/Models/MatrixGroups/Suz.lean": {
       "upstream_sha256": "6503ce129fad7958e0bfefcf5d97f32e484147a76c39fa94a02a746eda641a57",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Models/MatrixGroups/Suz.lean",
-      "local_sha256": "f38e6896561efb319e20bb19b296784ef2b349b7d0d5768be37d64feee6ac3db"
+      "local_sha256": "5664aeec973b471db196f8668af4e993059d92c8aa295f23874271637f6d39a2"
     },
     "CFSG/Models/MatrixGroups/Th.lean": {
       "upstream_sha256": "89f059122e7fd12ca9e873a608c4e1f921f2b9d2dcbeee90dc391cf3e67fff4e",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Models/MatrixGroups/Th.lean",
-      "local_sha256": "a1e148b037866e8b1d2f66f3cc9eab494853ee9e9de78c21fd10a9830b3a5d01"
+      "local_sha256": "829fc845761ec1688b26ef79c0a811fd1171788d77496fb9d40c6a5ec9d77f7e"
     },
     "CFSG/Models/Monster.lean": {
       "upstream_sha256": "cf89ab2f73175d8e92fa6946dd48e7885cb3e346066583c502c2bc9e26781bc6",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Models/Monster.lean",
-      "local_sha256": "cf89ab2f73175d8e92fa6946dd48e7885cb3e346066583c502c2bc9e26781bc6"
+      "local_sha256": "5f5c01f57e8840c069bfb693f56a8c6fb78561bc716736fdd22cef561fc850cc"
     },
     "CFSG/Models/Presentation.lean": {
       "upstream_sha256": "ee7a7f6936fed14ad9c27e3b0a6e8675047f19de28f050edda4cb8ab8230c4f7",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Models/Presentation.lean",
-      "local_sha256": "ee7a7f6936fed14ad9c27e3b0a6e8675047f19de28f050edda4cb8ab8230c4f7"
+      "local_sha256": "d08e93569cce66935769d7ce7ebfc1446aea553f1ceb131a90f35ec83760555a"
     },
     "CFSG/Models/Presentations/Co2.lean": {
       "upstream_sha256": "e963f4e6c7d78c91e096fd73890a7ad5829569d84e30f52dc2b0e8bfa6f13ff4",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Models/Presentations/Co2.lean",
-      "local_sha256": "32ca544961beb3afd6c90c764805c1e429c053a0971d76b23c2858f2db2d9959"
+      "local_sha256": "407aeaf84898b1d0ab14ec15d4bfcb26cc06e124cbe34b32143ac298521c19f6"
     },
     "CFSG/Models/Presentations/HS.lean": {
       "upstream_sha256": "44dc441d975730320e782c39aa4b2e6e5f31fe82fe2e3005285cfe6d99ac9c74",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Models/Presentations/HS.lean",
-      "local_sha256": "94baf92e894069680339c9eccb00d5b98b4fc26394dcc2b037b22b743e195be0"
+      "local_sha256": "e3f31d33171cbfdc06bf16fe50b21b83ce8133a676c0c73b8db91eec53c9dac2"
     },
     "CFSG/Models/Presentations/He.lean": {
       "upstream_sha256": "3048a1a7388baf6a60c58393e36cdc0950e731e20f616e5caf65281990263a55",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Models/Presentations/He.lean",
-      "local_sha256": "54d7cf622ebf33bf4f7029ea0539e74625ff6ca194cefe7aa45ddbeb2bc03e95"
+      "local_sha256": "ab02df8189170f7a309af5cfc387b28b16ed5aaf56e2ea04c8d79fd4702e72c7"
     },
     "CFSG/Models/Presentations/J1.lean": {
       "upstream_sha256": "39a79f1d58014b83b74c71a67b1a90260445450403ff303f5ef8ad3f8b9dabe6",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Models/Presentations/J1.lean",
-      "local_sha256": "7d0d0d303e6fcc7116c34d813c556ab487d6a60316afe139e6bcaccfed946ca0"
+      "local_sha256": "0e509dcef8125148ef0f057226e1e7a7024beb561532a708c556cb49d0000d49"
     },
     "CFSG/Models/Presentations/J2.lean": {
       "upstream_sha256": "24adab232b0f67944a23a5288bec3342041a8d33f3b710af9094c7bc77790e6b",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Models/Presentations/J2.lean",
-      "local_sha256": "d59ed030a64bf9d84cc0404e133944085951a2f44466919fe6f598061a9ec176"
+      "local_sha256": "51728263a2d97d313496c93379907574278c4174e012bd573abd354c623edc97"
     },
     "CFSG/Models/Presentations/J3.lean": {
       "upstream_sha256": "9e380c70480b4380484851936bfeb0c4f87acaa473256a1d65daf99ac1b3788c",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Models/Presentations/J3.lean",
-      "local_sha256": "9f10f74d7fa0a16ad5296b14c431c0abcec2dd0a5c2a0abed98b6e96f3fe4248"
+      "local_sha256": "5a317d31977e1844885589b17afad1853e5768a8a33e98691f3cd9f465387bb9"
     },
     "CFSG/Models/Presentations/J4.lean": {
       "upstream_sha256": "80c742ded268ec9dd5d05481dad27b043dfcce103c0689963afa0151475806f7",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Models/Presentations/J4.lean",
-      "local_sha256": "36162603e6fc604e19e966e6379197cdcc70e59141fa5a7f7f3201a9f3f78800"
+      "local_sha256": "29f02659df0af719fad10f11336decf7906289c23b3d47269c33e3ad95e2bc77"
     },
     "CFSG/Models/Presentations/M11.lean": {
       "upstream_sha256": "bef8ae0614f949b9874f85176503bcb93f45fd7eff935c4febb86cc13a593f07",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Models/Presentations/M11.lean",
-      "local_sha256": "3eaf814317008aa6b950077ce98e8e85f35138f1ebd3f82df5ecae8c9a31d9ad"
+      "local_sha256": "6138814f47b09eca36558836d5cdb9bc0158677c7ac19d6159d9f054acc4bb7f"
     },
     "CFSG/Models/Presentations/M12.lean": {
       "upstream_sha256": "97e912b5a783f3e4e2abfb411fba84b09b92c0cd8fc98b59ef5092441c46309f",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Models/Presentations/M12.lean",
-      "local_sha256": "d282e16f3ad361214bbc0c69bade5447d9291ad0603f09e1b62d18004fd654f7"
+      "local_sha256": "4c3b7e95587d89e3d216ac41f97dfe69b68ef1a345d4af4903f345cc74912697"
     },
     "CFSG/Models/Presentations/M23.lean": {
       "upstream_sha256": "f6cbd9278eec05d64d4e3b17ccb6b1eee236610b2484519d0a4bf6bbf933b0e9",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Models/Presentations/M23.lean",
-      "local_sha256": "5baed44d1c0ad4468f75edfc8f318ba233dca1ca1b1150673569d7de823bc1f2"
+      "local_sha256": "217a1853a1a12ed9045906c36c6ed6e356876f0ee1fc1b11cbc4194646f89a78"
     },
     "CFSG/Models/Presentations/M24.lean": {
       "upstream_sha256": "175aba9eef788d43f003ac51e5f263dc79146bb6adef899f0a38cd7228bfcc12",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Models/Presentations/M24.lean",
-      "local_sha256": "a374f31e2ad29bc8cbabf2d4b5c365204ee914f2f47f19006c40b19ccd71c3b4"
+      "local_sha256": "d721196826801120dee9426775d67f52fea269c2ba98d86c75b782f8cc63abc9"
     },
     "CFSG/Models/Presentations/McL.lean": {
       "upstream_sha256": "4c3a125383d4dcb828a275d45233e9930cec11b55fcea96006c09911b6cf6080",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Models/Presentations/McL.lean",
-      "local_sha256": "4ddc575fbc8d5fad68ed054948406f7f9ff4c6fa19d8f1582e9211ba2fc374b6"
+      "local_sha256": "a5baea8c3b7023b26c1b239cd3f15280787b10ddcf62036f607a81837285f832"
     },
     "CFSG/Models/Sporadic.lean": {
       "upstream_sha256": "0fdb9fb7e7930b49e4425da5ffd4ed8ccc6049f932084fe26b9c17c60356a8d3",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Models/Sporadic.lean",
-      "local_sha256": "6704931883f577af724e571f04a0afdeb0dcd2bbe16d07ef2b926ad55a0a10a8"
+      "local_sha256": "cf712f76076153ba78fbbb126d02353bdb7b7e903b63c94015b68e912e2790ac"
     },
     "CFSG/Models/Suzuki.lean": {
       "upstream_sha256": "4e2403a14b83a17596b7dff7689b71353a5baa41f5ba5246b566c8624d6cb58a",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Models/Suzuki.lean",
-      "local_sha256": "4e2403a14b83a17596b7dff7689b71353a5baa41f5ba5246b566c8624d6cb58a"
+      "local_sha256": "e3bbb8a5cc8e7636516b6ecddf4f869160198e0aedaa27a53b0db19987faae6a"
     },
     "CFSG/Models/YGroups.lean": {
       "upstream_sha256": "886a19827beb65986af477f66c62d377c4ad5fb7d663816f0349b9c5183df5c9",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Models/YGroups.lean",
-      "local_sha256": "886a19827beb65986af477f66c62d377c4ad5fb7d663816f0349b9c5183df5c9"
+      "local_sha256": "5e49c3e689512b7f758ebe5df7fea2599e2326626836319eaad5e25335fd17d1"
     },
     "CFSG/Parameters.lean": {
       "upstream_sha256": "4cde7ca7a2188914ce46db09a172b044d175f50721872a923e5b7a50df9b2235",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Parameters.lean",
-      "local_sha256": "4cde7ca7a2188914ce46db09a172b044d175f50721872a923e5b7a50df9b2235"
+      "local_sha256": "c598f3cc8f8a3f0b83912dc70b1598ffc13865b151165e18cf570aef4ec7fda5"
     },
     "NOTICE.md": {
       "upstream_sha256": "e20a91df8ab38115608b3d607d17771f5fd26aa4ffc3dc21ec885b9e03a57d55",
       "local_path": "provenance/CFSG/NOTICE.md",
-      "local_sha256": "e20a91df8ab38115608b3d607d17771f5fd26aa4ffc3dc21ec885b9e03a57d55"
+      "local_sha256": "94bb687b0128aabd5be79eef94b2a17edfa3b223ae6502481232bf83e8f580ec"
     },
     "LICENSES/Apache-2.0.txt": {
       "upstream_sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",

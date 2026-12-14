@@ -7,7 +7,7 @@ Read the [statement and normalization](SPEC.md),
 [manuscript and local build instructions](paper/README.md),
 [mathematical blueprint](docs/blueprint/README.md),
 [external mathematical inputs](provenance/LITERATURE.md) and
-[assumptions and evidence boundary](ASSUMPTIONS.md).
+[mathematical inputs and computational evidence](ASSUMPTIONS.md).
 
 The [Lean proof](formal/README.md) proves Erdős problem 1162, in the statement of
 formal-conjectures, without hypotheses: the number of subgroups of the symmetric

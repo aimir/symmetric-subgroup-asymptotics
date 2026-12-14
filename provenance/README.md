@@ -1,7 +1,9 @@
 # Proof dependencies and reproducibility
 
 The [literature reference](LITERATURE.md) states published mathematical inputs,
-their source locators and applications. The
+their source locators and applications. The [classification](CFSG/README.md)
+page describes how the Lean proof uses AxiomMath's proof of the
+classification of finite simple groups and what it copies. The
 [mathematical dependency graph](claims.json) records the precise premise edges
 and scopes, while the [blueprint](../docs/blueprint/README.md) explains them.
 An edge is an implication dependency, not a proof certificate. Provenance

@@ -158,6 +158,7 @@ Path('result.json').write_text(json.dumps(result))
         formal = project / "formal"
         sources = formal / "SymmetricSubgroupAsymptotics"
         sources.mkdir(parents=True)
+        (formal / "lakefile.toml").write_text('name = "test"\n')
         logs = self.path / "logs"
         fake = self.path / "fake-lake"
         fake.write_text(f"#!{sys.executable}\nimport sys\nfrom pathlib import Path\np=Path(sys.argv[sys.argv.index('-o')+1])\ns=Path(sys.argv[sys.argv.index('-o')-1]).read_text()\nif 'FAIL' in s: sys.exit(1)\np.write_text('checked object')\n")
@@ -217,7 +218,7 @@ Path('result.json').write_text(json.dumps(result))
 
         def check(name):
             argv = [str(Path(runner.__file__)), f"Bridge/{name}.lean",
-                    "--project-dir", str(isolated), "--local-module-prefix", "Bridge",
+                    "--project-dir", str(isolated),
                     "--log-dir", str(logs), "--lake", str(fake)]
             with patch.object(runner, "ROOT", publication), \
                  patch.object(runner, "FORMAL", original), patch.object(sys, "argv", argv), \
@@ -230,7 +231,6 @@ Path('result.json').write_text(json.dumps(result))
         receipt = json.loads((logs / "Bridge.B.json").read_text())
         self.assertEqual(receipt["project_dir"], str(isolated))
         self.assertEqual(receipt["compiler_lock"], str(original / ".lake/one-lean-compiler.lock"))
-        self.assertEqual(receipt["local_module_prefixes"], ["Bridge"])
         self.assertEqual(receipt["legacy_unverified_dependencies"], [])
         self.assertIn(str(isolated / "Bridge/A.lean"), receipt["dependency_source_sha256"])
         self.assertIn(str(isolated / "lakefile.toml"), receipt["toolchain_fingerprints"])
@@ -242,6 +242,7 @@ Path('result.json').write_text(json.dumps(result))
         project = self.path / "publication"
         formal = project / "formal"
         (formal / "Utility").mkdir(parents=True)
+        (formal / "lakefile.toml").write_text('name = "test"\n')
         (formal / "Utility/Main.lean").write_text('def main : IO Unit := pure ()\n')
         objects = formal / ".lake/build/lib/lean/Utility"
         objects.mkdir(parents=True)
@@ -255,7 +256,7 @@ Path('result.json').write_text(json.dumps(result))
         fake.write_text(f"#!{sys.executable}\nimport sys\nassert '--run' in sys.argv\n"
                         "assert '-o' not in sys.argv\nassert sys.argv[-1]=='get'\nprint('utility ran')\n")
         fake.chmod(0o700)
-        argv = [str(Path(runner.__file__)), "Utility/Main.lean", "--local-module-prefix", "Utility",
+        argv = [str(Path(runner.__file__)), "Utility/Main.lean",
                 "--execute-main", "--run-arg", "get", "--log-dir", str(logs), "--lake", str(fake)]
         with patch.object(runner, "ROOT", project), patch.object(runner, "FORMAL", formal), \
              patch.object(sys, "argv", argv), contextlib.redirect_stdout(io.StringIO()):
