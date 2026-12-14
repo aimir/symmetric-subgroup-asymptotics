@@ -73,7 +73,7 @@ its statement. We checked the names of the final file's closure against the modu
   ours are declared there too. All are equation or `congr_simp` lemmas that Lean generates, with the
   same statement on both sides, and Lean merges each of them (Lean 4.35's rule in `subsumesInfo`).
 - the 206,225 AxiomMath and TauCeti modules that were not compiled, from their source. None of our
-  3,495 declarations outside the namespace `SymmetricSubgroupAsymptotics` is declared there. A
+  3,493 declarations outside the namespace `SymmetricSubgroupAsymptotics` is declared there. A
   source check does not see names that a command generates, such as those of unnamed instances.
 
 ## Building
