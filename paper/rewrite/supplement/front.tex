@@ -1,6 +1,6 @@
 \begin{abstract}
-This is the supplement of the rewrite in progress. Part~I states the finite
-checks used in the proof, each proved by a program. Part~II contains the
+This is the supplement of the rewrite in progress. Part~I records the finite
+checks used in the proof and their verification status. Part~II contains the
 general results that are not yet in the rewritten paper; each of them will
 move into the section of the paper named in its first paragraph, and
 Part~II will then disappear. Results marked \newresult{} are new in this
@@ -55,20 +55,20 @@ old & contents & now\\
 S1 & summing over actions of growing degree & condensed into Section~\ref{sec:menu-mass}\\
 S2 & faithful tuples of characters & removed: no longer used\\
 S3 & relative ranks & removed: no longer used\\
-S4 & chief factors & Section~\ref{sec:chief-fibres}, unchanged\\
+S4 & chief factors & Section~\ref{sec:chief-fibres}, with typical composition-factor bounds\\
 S5 & primitive blocks with nonabelian socle & Section~\ref{sec:primitive-compression}, unchanged; its computation is check F4\\
-S6 & affine primitive actions & Section~\ref{sec:primitive-consumers}, unchanged; the small degrees are to become check F5\\
-S7 & affine blocks & Section~\ref{sec:affine-capacity}, unchanged\\
-S8 & explicit margins in the number of blocks & Section~\ref{sec:block-capacities}, without the previous Theorem~S8.4\\
+S6 & affine primitive actions & Section~\ref{sec:primitive-consumers}; check F5 reduces the small degrees to $40$ arithmetic rows and $26$ primitive entries\\
+S7 & affine blocks & Section~\ref{sec:affine-capacity}: check F6 below $256$ and a doubling argument above\\
+S8 & explicit margins in the number of blocks & Section~\ref{sec:block-capacities}: five divisibility tests and check F3\\
 S9 & blocks of size three & removed except the lemma on cyclic duals, now in Section~\ref{sec:exceptional-blocks}\\
 S10--S13 & small affine blocks, $12$ or $16$ pairs, few blocks, blocks of size four & removed: the exceptional block counts are typical (Section~\ref{sec:exceptional-blocks}, checks F2 and F3)\\
-S14 & moments of $|\Hom(J,C_4)|$ & Section~\ref{sec:cyclic-moment}, unchanged\\
+S14 & moments of $|\Hom(J,C_4)|$ & Section~\ref{sec:cyclic-moment}; a stability tail replaces the moment argument\\
 S15, S16 & attaching a group to critical actions, few noncritical points & removed; the case of equality in the previous Lemma~S16.1 is Lemma~\ref{lem:permutation-terminal-parameters}\\
-S17 & permutation modules of $2$-groups & removed: orbits of length $16$ to $2048$ are typical\\
-S18 & orbits that are $2$-groups & Section~\ref{sec:binary-orbits}: orbits of length at least $4096$ unchanged, a new proof of Theorem~\ref{M-thm:binary-recurrence}; the degree-$8$ certificates are check F1\\
+S17 & permutation modules of $2$-groups & removed: orbits of length $16$ to $512$ are typical\\
+S18 & orbits that are $2$-groups & Section~\ref{sec:binary-orbits}: orbits of length at least $1024$ use the affine-chief theorem, giving a new proof of Theorem~\ref{M-thm:binary-recurrence}; the degree-$8$ certificates are check F1\\
 S19--S21 & the joint count of critical, $C_4$ and exceptional actions & removed: no longer needed\\
 S22 & orbits of length two & removed: Section~\ref{sec:odd-binary}\\
-S23 & collapsing orbits with action $S_3$ & Section~\ref{sec:marker-complete}, unchanged\\
+S23 & collapsing orbits with action $S_3$ & Section~\ref{sec:marker-complete}: an upper reconstruction bound and one quadratic factorization\\
 S24, S25 & many and few orbits with action $A_4$ & removed: Section~\ref{sec:class-two}\\
 \bottomrule
 \end{longtable}
@@ -76,7 +76,7 @@ S24, S25 & many and few orbits with action $A_4$ & removed: Section~\ref{sec:cla
 
 In the paper, Section~\ref{M-sec:capacity} and Corollary~\ref{M-cor:pair-fusion}
 are no longer needed: the actions with blocks of size two are covered by
-Theorem~\ref{thm:prime-s3-capacity} and Section~\ref{sec:exceptional-blocks}.
+Theorem~\ref{thm:small-local-capacity} and Section~\ref{sec:exceptional-blocks}.
 The datasets of the exceptional actions, of the transitive $2$-groups of
 degree $16$, of the actions on $4$, $12$ or $16$ blocks of size two, and of
 the actions on $8$ or $16$ blocks of size four are no longer used; they have

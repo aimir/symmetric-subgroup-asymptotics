@@ -1,23 +1,27 @@
-# Provisional checks for the rebuilt supplement
+# Historical provisional checks
 
-These programs check the finite statements of Part I of the rebuilt
-supplement (`paper/rewrite/supplement.tex`). They are provisional: they
-trust GAP's library functions (`TransitiveGroup`, `NormalSubgroups`,
-`MinimalFaithfulPermutationDegree`) and the MeatAxe, use floating-point
-weights, and print only a verdict. Before the supplement is final, each
-check should write its certificates (the chains, block systems and modules
-it uses) and an independent program should verify them in exact arithmetic,
-as for the other datasets in `certificates/`. Nothing in the main proof or in
-the Lean formalization uses these programs yet.
+These earlier programs are retained for comparison. The F1 and F2 scripts
+trust GAP's library functions and the MeatAxe, use floating-point weights,
+and print verdicts; they are no longer the evidence used in the rebuilt
+supplement. Completed exact certificates and separate consumers now cover
+F1 and F2, with F2 restricted to the selected minimum-block systems described
+in its statement. Their replay instructions, scope and catalogue dependence,
+along with the current F3, F5 and F6 checks, are documented in
+[`computations/README.md`](../../README.md#finite-checks-of-the-rewritten-paper).
 
-Run everything from the repository root. GAP 4.13.1 has been tested, also as
+The former F3 program `exceptions.py` and its chief-factor data are also
+retained for comparison, but are no longer inputs to the rewritten F3.
+None of these historical programs establishes a Lean theorem.
+
+The historical commands below run from the repository root. GAP 4.13.1 was
+tested, also as
 `sage --gap`.
 
 | Program | Statement | What it prints |
 |---|---|---|
 | `degree8.g` | F1: every quotient of every transitive 2-group of degree 8 other than 8T22 has a chain of cost at most 6 | the least margin for each group, then `F1 PASS` |
 | `small_blocks.g` | F2: the actions with small blocks of degree at most 24 left over by the exception table | one line for each quotient that needs the lemma on cyclic duals, then `F2 PASS` |
-| `exceptions.py` | F3: positive typical margins on the exceptional block counts of degree above 24 (exact arithmetic) | the nonpositive entries, which must all have degree at most 24, then `F3 PASS`; `--table` prints all margins |
+| `exceptions.py` | Former F3: positive typical margins on the exceptional block counts of degree above 24 (exact arithmetic) | the nonpositive entries, which must all have degree at most 24, then `F3 PASS`; `--table` prints all margins |
 | `chief_factors.g` | producer of `chief_factors.txt`, the chief factors of the primitive affine groups of degrees 2, 3, 4, 5, 8, 9 and 16 | the data file |
 | `class_two_split.g` | cross-check of the proposition that subgroups in class 2 split; not used by any proof | non-split counts, which must be 0, and two controls, which must be positive |
 | `typical.g` | the library used by the GAP programs | |

@@ -1,41 +1,34 @@
-\section{Exceptional block counts}\label{sec:exceptional-blocks}
+\section{The residual block counts}\label{sec:exceptional-blocks}
 This section belongs in Section~\ref{M-sec:nonbinary-alphabet} of the paper.
-Theorems~\ref{thm:prime-s3-capacity}, \ref{thm:four-local-capacity}
-and~\ref{thm:small-affine-capacity} give margins for the local actions
-$C_p$, $S_3$, $A_4$, $S_4$ and the primitive affine groups of degrees $5$,
-$8$, $9$ and $16$, except at finite lists of block counts $\ell$. This
-section handles those lists.
 
-\begin{theorem}\newresult\label{thm:exceptional-blocks}
-Let $U$ be a transitive action that is not a $2$-group, with local action a
-primitive affine group $L$ of degree $u\in\{2,3,4,5,8,9,16\}$ on $\ell$
-blocks, where $\ell$ is one of the block counts excluded for $L$ in
-Theorems~\ref{thm:prime-s3-capacity}, \ref{thm:four-local-capacity}
-and~\ref{thm:small-affine-capacity}. These finitely many actions give a
-recurrence bound.
+\begin{theorem}\label{thm:exceptional-blocks}
+With minimum-block systems selected as in F2 in its seven degrees,
+the transitive actions that are not $2$-groups, with primitive affine
+local action of degree $u\in\{2,3,4,5,8,9,16\}$ and block count
+$\ell\geq2$ dividing $46080$, give a recurrence bound.
 \end{theorem}
-
 \begin{proof}
-If $u\ell>24$, check~F3 and Corollary~\ref{cor:typical-blocks} apply. If
-$u\ell\leq24$ and the margin of Corollary~\ref{cor:typical-blocks} for $L$
-and $\ell$ is positive, that corollary applies as well; the program of
-check~F3 prints all these margins. The remaining pairs $(L,\ell)$, those
-with $u\ell\leq24$ and a nonpositive margin, are exactly those of
-check~F2. By that check, each quotient either has a
-chain of cost less than $\bar k$, and Corollary~\ref{cor:typical-fusion}
-applies, or satisfies the hypotheses of
-Lemma~\ref{lem:cyclic-dual-onto}. In the second case
-$|\Epi(J,U/N)|\leq C2^{\eta r}$ for all $J$, with $8\eta<\bar k$, which is
-the hypothesis of Theorem~\ref{M-thm:fusion} with $h=1$ and $v=0$, in the
-form of Lemma~\ref{lem:exceptional} for odd $k$. A finite union of families
-satisfying recurrence bounds satisfies one.
-\end{proof}
+There are only $65$ block counts and boundedly many action degrees.
+Check~F3 classifies each local profile and block count as having ordinary
+margin at least $u\ell/4096$, positive typical margin, or belonging to
+its residual list. In the first two cases use
+Theorem~\ref{M-thm:parametric} or Corollary~\ref{cor:typical-blocks},
+respectively. The case $(C_2,2)$ cannot occur because $U$ is not a $2$-group.
 
-The weight $3/8$ for $p=3$, and hence the $3$-rank part of
-Lemma~\ref{lem:tail}, is needed for three entries of degree above $47$: $S_4$
-with $\ell=12$, and the affine groups 9T23 and 9T26 with $\ell=6$. With the
-weight $\log(3)/3$ of Lemma~\ref{M-lem:cocycle} their margins are
-negative. The following lemma is Lemma~S9.5 of the previous supplement.
+For the residual degree-nine profile at $\ell=2$, let $R\leq\GL_2(3)$
+be the point stabilizer. If $R$ is proper and $3\mid|R|$, its $2$-part
+is at most $8$ and the typical exponent is at most
+$3/4+9/8=15/8<2$, the available exponent. If $3\nmid|R|$, the exponent
+is at most $4/4+6/8=7/4<2$. Thus only $R=\GL_2(3)$ remains, and the
+residual list is exactly that of check~F2.
+
+By F2 each quotient either has a chain of cost less than $\bar k$, so
+Corollary~\ref{cor:typical-fusion} applies, or satisfies one of the
+following epimorphism bounds with exponent $\eta<\bar k/8$. In the latter
+case use Theorem~\ref{M-thm:fusion} with $h=1,v=0$, and
+Lemma~\ref{lem:exceptional} for odd $k$. A finite union of families with
+recurrence bounds has a recurrence bound.
+\end{proof}
 
 \begin{lemma}[Two bounds for epimorphisms]\label{lem:cyclic-dual-onto}
 (i) Let $V$ be elementary abelian of order $3^e$, and $R$ a

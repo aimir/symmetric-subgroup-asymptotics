@@ -1,399 +1,122 @@
-\section{Moments of the number of homomorphisms to \texorpdfstring{$C_4$}{C4}}\label{sec:cyclic-moment}
+\section{A tail bound for \texorpdfstring{$C_4$}{C4} characters}\label{sec:cyclic-moment}
 This section belongs in Section~\ref{M-sec:nonbinary-alphabet} of the paper.
-This section bounds the moments of $|\Hom(J,C_4)|$ over the subgroups
-$J\leq S_r$; they are used in the proofs of
+Put $q_4(J)=\log|\Hom(J,C_4)|$. We prove the tail estimate needed by
 Propositions~\ref{prop:s4-f20-consumers} and~\ref{prop:binary-c4}.
-For a finite group $J$, write the $2$-part of $J^{\rm ab}$ as a product of
-cyclic groups, and let $d(J)$ be the number of factors and $c(J)$ the
-number of factors of order at least four. Put
-\[
- q(J)=d(J)+c(J)=\log(|\Hom(J,C_4)|),\qquad
- M_4(r,u)=\sum_{J\leq S_r}2^{uq(J)},\qquad
- F(r,u)=\frac{r^2}{16}+\frac{ru}{4}+\frac{u^2}{2}.
-\]
-We bound $d$ and $d+c$ together, since $c$ alone is not subadditive in
-extensions: $c(C_4)=1$, while $c(C_2)=0$.
 
-\begin{theorem}\label{thm:C4-moment}
-As $r\to\infty$,
+\begin{theorem}\newresult\label{thm:C4-tail}
+There is an absolute $0<\varepsilon<1/32$ such that
 \[
- \log(M_4(r,u))\leq F(r,u)+o((r+u)^2),
+ \#\{J\le S_r:q_4(J)\ge(1/2-\varepsilon)r\}
+ \le 2^{65r^2/2048+o(r^2)}.
 \]
-uniformly for $u/r$ in any fixed bounded interval. For $u\geq r/2$ the
-bound holds without an upper bound on $u/r$.
 \end{theorem}
 
-\subsection{Two columns of the abelianization}
-We follow the counting argument of
-\cite[Sections 3--5 and Proposition 7.4]{RoneyDougalTracey2025} and
-describe the changes needed for the weight $2^{uq(J)}$. Fix a bound $C$ on
-the orbit lengths. In Case~I of the proof of
-\cite[Proposition 7.4]{RoneyDougalTracey2025}, the $Q_i$ are quotients of
-transitive $2$-groups of degrees $n_i<C$ such that every normal subgroup of
-$Q_i$ is generated, as a normal subgroup, by at most $n_i/4$ elements. Put
-$n=\sum_i n_i$. For an upper triangular normal subgroup tableau, ordered as
-there, write $N_i$ for its diagonal entries, $d_i=d_{Q_i}(N_i)$ for the
-number of normal generators of $N_i$, and $c_i=\log(|N_i|)/n_i$. Before its
-final maximization, that argument gives
-\begin{equation}\label{eq:tableau-input}
- E=\sum_{j<i}(c_i-c_j)n_jd_i,
- \quad 0\leq c_1\leq\cdots\leq c_t\leq1,
- \quad d_i\leq\min(n_i/4,c_in_i)
-\end{equation}
-as an upper bound for the logarithm of the number of subgroups with a
-given tableau. The tableaux and orderings number $2^{\mathcal{O}_C(n\log(n+2))}$.
-
-\begin{lemma}\label{lem:two-columns}
-For a subdirect product $L$ of the $Q_i$ with this tableau,
+Call the transitive actions $C_2$ in degree two, $C_4$, $V_4$ and $D_8$
+in degree four, and $2_+^{1+4}$ in degree eight equality actions.
+For $N\lhd P$, write
 \[
- d(L)\leq D:=\sum_i d_i,\qquad
- d(L)+c(L)\leq S:=\sum_i\min(2d_i,c_in_i).
+ q_P(N)=\log|\Hom(N,C_4)^P|=\log|N/([N,P]N^4)|.
 \]
-\end{lemma}
-\begin{proof}
-Filter $L$ by the kernels of the projections onto the last $t-i$
-factors. The $i^{\mathrm{th}}$ quotient is $N_i$, with the conjugation action of
-$Q_i$. Restrict homomorphisms $L\to C_4$ along this filtration. Two
-homomorphisms with the same restriction to one term differ on the next by
-an invariant homomorphism on $N_i$, that is, by a homomorphism on
-$N_i/[N_i,Q_i]$. This abelian group has at most $d_i$ generators and order
-at most $2^{c_in_i}$, so it has at most $2^{\min(2d_i,c_in_i)}$
-homomorphisms to $C_4$. Multiplying these bounds proves the second
-inequality, and the same argument with $C_2$ proves the first. The
-argument does not need every invariant homomorphism to extend.
+Kov\'acs--Praeger~\cite{KovacsPraeger1989} gives $q_P(N)\le h/2$ when
+$P$ is transitive of degree $h\ge2$. Equality forces $N$ to be the full
+product of equality actions on its orbits and $[N,P]=N'$. Since $P$
+is transitive and acts trivially on $N^{\rm ab}$, $N$ has just one orbit.
+Observation~(12) of that paper then gives $N=P$: the largest abelian
+$2$-section of $N$ has order $2^{h/2}$, at least that of $P$.
+The latter bound follows by applying the abelian $2$-quotient bound
+to every subgroup of $P$.
+
+In fact there is an absolute $\eta>0$ such that
+\begin{equation}\label{eq:C4-local-gap}
+ q_P(N)\le(1/2-\eta)h
+\end{equation}
+unless $N=P$ is an equality action. To see this, put
+$A=N/([N,P]N^4)$ and
+\[
+ W=\{(p_1,p_2,p_3,p_4)\in P^4:p_1N=\cdots=p_4N\}.
+\]
+The group $\Gamma=W\rtimes C_4$, with the top cycling coordinates,
+is transitive of degree $4h$. Write an element of $W$ as
+$(n_1,\ldots,n_4)\operatorname{diag}(p)$ and map it to
+$\sum_i\bar n_i\in A$. Changing $p$ changes the sum by $4\bar n=0$;
+triviality of the $P$-action on $A$ proves multiplicativity.
+The map is onto and invariant under the coordinate cycle, so extends
+to $\Gamma$. The transitive abelian-quotient bound
+of~\cite[Theorem~1]{LucchiniSabatiniSpiga2021} gives
+\[
+ q_P(N)\le8h/\sqrt{\log(4h)}=o(h).
+\]
+For bounded $h$, strictness and integrality supply a uniform positive
+gap. This proves~\eqref{eq:C4-local-gap}; decrease $\eta$ below $1/2$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:C4-tail}]
+Let $\Delta=r/2-q_4(J)$. Among the nontrivial orbit images $P_i$ of $J$,
+choose a largest coordinate set $I$ on which the projection is the full
+product $D=\prod_{i\in I}P_i$, and let $K$ be its kernel.
+Each coordinate image of $K$ outside $I$ is proper in $P_i$, since
+otherwise that coordinate could be adjoined to $I$.
+Filter $K$ by intersections with successive initial coordinate products.
+Its coordinate quotients $N_i$ are proper normal subgroups of $P_i$.
+Restricting characters along this filtration gives
+\[
+ q_4(J)\le\sum_{i\notin I}q_{P_i}(N_i)+\sum_{i\in I}q_4(P_i).
+\]
+Each restriction fibre injects into the indicated invariant character
+group; extension of invariant characters is not assumed.
+Discard the fixed points, the coordinates outside $I$, and the nonequality
+coordinates inside $I$. By~\eqref{eq:C4-local-gap}, their total support
+$b$ satisfies $b\le\eta^{-1}\Delta$. The remaining projection is a full
+product $B$ of equality actions.
+
+Take $\varepsilon=\eta/16$. For the groups in the theorem the removed
+support has size $b\le r/16$. Its choice and the literal action $B$
+have $2^{O(r\log(r+2))}$ possibilities. Fix them and write $K_0\le S_b$
+for the other projection of $J$. For a Goursat kernel $N_0\lhd K_0$,
+the quotient $Q=K_0/N_0$ is a quotient of $B$, hence a $2$-group of
+order at most $(b!)_2\le2^b$. The corresponding subgroups are counted
+by $\Epi(B,Q)$, of size at most $2^{br/2}$ since $d(B)\le r/2$.
+There are at most $s_b$ choices each for $K_0$ and $N_0$.
+The coarse bound~\eqref{M-eq:coarse} therefore gives
+\[
+ s_b^2\,2^{br/2}\le
+ 2^{b^2/8+br/2+O(b^{3/2})}
+ \le2^{65r^2/2048+o(r^2)}.
+\]
+Summing over the choices of support and equality product proves the claim.
 \end{proof}
 
-Put $T(t)=\sum_{c_i\geq t}n_i$ for $0<t<1$. Writing each sum as an
-integral over the level $t$, \eqref{eq:tableau-input} implies
-\begin{equation}\label{eq:layer-cake}
- E\leq\frac14\int_0^1T(t)(n-T(t))\,dt,\qquad
- D\leq\int_0^{1/4}T(t)\,dt,\qquad
- S\leq\int_0^{1/2}T(t)\,dt.
-\end{equation}
-For example, the first integral without the factor $1/4$ is
-$\sum_{j<i}(c_i-c_j)n_in_j$. It follows that
-$E+uq(L)\leq n^2/16+nu/4+u^2/2$, by maximizing separately on
-$0<t<1/2$ and $1/2<t<1$.
+For either consumer, declare $J$ typical when
+$q_4(J)\le(1/2-\varepsilon)r$. Typical complements have a positive
+linear pointing margin. On the exceptional set, multiplication by
+$|\Hom(J,C_4)|\le2^{r/2}$ preserves the quadratic deficit
+$1/16-65/2048=63/2048$. Thus the corresponding normalized exceptional
+contribution is $2^{-\Omega(r^2)}$.
 
-\subsection{Abelian quotients}
-Let $A$ be the product of the factors $Q_i$ that are abelian, of total
-degree $a$, and put $B=A\times C_4^u$. The bound for abelian quotients
-gives $\log(|A|)\leq a/2$. For a fixed projection $L$ onto the other
-factors, the number of subgroups of $B\times L$ that project onto $L$ is
-\begin{equation}\label{eq:abelian-packet}
- X_B(L)=\sum_{D\leq B}|\Hom(L,B/D)|.
-\end{equation}
-by Goursat's lemma, with $D$ the intersection with $B$. Write the
-$2$-part of $L^{\rm ab}$ as a product of cyclic groups and let $x_j$ be
-the number of factors of order at least $2^j$; define $B_j$ likewise for
-$B$. Hall's formula for the number of subgroups of an abelian $p$-group,
-with the condition that the column lengths of the quotient decrease
-dropped, bounds the logarithm of~\eqref{eq:abelian-packet} by
-\[
- \sum_j\Psi(B_j,x_j)+\mathcal{O}_C(\log(a+u+2)),\qquad
- \Psi(v,x)=\max_{0\leq y\leq v}y(v-y+x)
- =\begin{cases}vx&v\leq x,\\(v+x)^2/4&v\geq x.\end{cases}
-\]
-There are boundedly many $j$, since the degrees are bounded, and the
-Gaussian binomial factors and the number of choices of column lengths give
-the logarithmic error.
-
-The derivative of $\Psi$ in its first argument increases in both
-arguments. Since $B_1\geq B_j$ and $x_1\geq x_j$, moving each unit
-of the original $A$-column mass into the first column can only increase
-the bound. Increasing the first column of $A$ to $a/2$ gives
-\begin{equation}\label{eq:packet-columns}
- \log(X_B(L))\leq\Psi(a/2+u,d(L))+\Psi(u,c(L))
-                              +\mathcal{O}_C(\log(a+u+2)).
-\end{equation}
-Let $\alpha\geq\beta$ be the values of $y$ attaining the two maxima;
-they can be so ordered because the columns of $B$ and of $L$ decrease.
-Lemma~\ref{lem:two-columns} gives
-\[
- \alpha d(L)+\beta c(L)
- \leq(\alpha-\beta)D+\beta S
- \leq\alpha\int_0^{1/4}T(t)\,dt
-         +\beta\int_{1/4}^{1/2}T(t)\,dt.
-\]
-Define
-\[
- g_n(x)=\max_{0\leq z\leq n}\{z(n-z)/4+xz\}
- =\begin{cases}n^2/16+nx/2+x^2&x\leq n/4,\\nx&x\geq n/4.\end{cases}
-\]
-The number of subgroups with a given tableau and the factor
-from~\eqref{eq:packet-columns} together have logarithm at most
-\[
- \frac14g_n(\alpha)+\frac14g_n(\beta)+\frac12g_n(0)
-       +\alpha(a/2+u-\alpha)+\beta(u-\beta).
-\]
-Direct differentiation on the two branches proves
-\[
- \max_{0\leq x\leq v}\{x(v-x)+g_n(x)/4\}
-       =(v+n/4)^2/4.
-\]
-The maximum is attained at $x=v$ when $v\leq n/4$, and at
-$x=(v+n/4)/2$ otherwise. Dropping the condition $\alpha\geq\beta$ gives
-the upper bound
-\begin{equation}\label{eq:joint-splice}
- \frac{n^2}{32}
- +\frac{(a/2+u+n/4)^2+(u+n/4)^2}{4}
- =F(n+a,u)-\frac{na}{16}\leq F(n+a,u).
-\end{equation}
-This bounds the abelian and nonabelian factors together.
-
-\subsection{Quotients with excess}
-For a product $D$ of transitive $2$-groups of degree less than $C$, of
-total degree $r$, we claim
-\begin{equation}\label{eq:bounded-C4}
- \log(|\Sub(D\times C_4^u)|)
-       \leq F(r,u)+\log(\mathcal P(u))+\mathcal{O}_C(r\log(r+u+2)),
- \qquad \mathcal P(u)=16(u+1)^2.
-\end{equation}
-First, fix the projections onto the factors, splitting an intransitive
-projection into its orbits; this costs $2^{\mathcal{O}_C(r)}$ and does not increase
-the degree. Follow the proof of \cite[Proposition 7.4]{RoneyDougalTracey2025}
-on the factors of $D$, keeping the factor $C_4^u$ throughout. Passing to
-the quotient by the product of the Goursat kernels is injective on
-subgroups, because this product lies in the subgroup. These kernels lie in
-the kernel of every coordinate in $C_4^u$, so no homomorphism is lost.
-Case~I is~\eqref{eq:joint-splice}.
-
-In Case~II choose a factor of degree $k$ as in cases (IIa)--(IIc) of that
-proof. Its nonabelian quotient $Q$ has, by
-\cite[Theorem 5.7]{RoneyDougalTracey2025}, a normal subgroup $F_0$ and
-parameters $e,z,g$ satisfying
-\[
- z=\log(|C_Q(F_0)|),\quad g=\log(|[F_0,Q]|),
- \qquad ez+g\leq k/2,\qquad z\leq k/4.
-\]
-The three values of $e$ are $3$ for the degree-eight excess-two case,
-$1$ for excess one, and $5/4$ for the remaining excess-two case;
-for excess one we use the hypothesis of that theorem on the number of
-generators.
-
-In the projection onto the other nonabelian factors choose, as in that
-proof, a maximal set of independent factors. Let $r_3$ be the total degree
-of the other factors, $r_{\mathrm{ind}}$ that of the independent factors
-and $r_{\mathrm{ab}}$ that of the abelian factors, and put
-$r_4=r_{\mathrm{ind}}+r_{\mathrm{ab}}$, so that $r_3+r_4=r-k$. Without the
-factor $C_4^u$, the bounds of \cite[Theorem 5.5]{RoneyDougalTracey2025}
-give at most $er_3/4+r_4/2$ generators, and at most $r_3/4$ normal
-generators for the normal subgroup in the epimorphism estimate. The
-factor $C_4^u$ changes only the first bound, to $er_3/4+r_4/2+u$. Indeed,
-the projection onto the nonabelian factors needs at most
-$er_3/4+r_{\mathrm{ind}}/2$ generators by the same theorem, and its kernel
-lies in the product of the abelian factors and $C_4^u$, so it needs at
-most $r_{\mathrm{ab}}/2+u$ generators. Commutators have trivial
-coordinates in the abelian factors and in $C_4^u$, so the derived
-subgroup projects isomorphically onto the derived subgroup of the
-nonabelian projection. Passing to quotients does not increase these
-bounds. We do not assume that $Q$ acts faithfully on
-$k$ points.
-
-The epimorphism estimate \cite[Theorem 4.6]{RoneyDougalTracey2025} then
-gives
-\[
- \log(|\Epi(\text{source},Q)|)
-       \leq\frac{k(r_3+r_4)}8+\frac{ku}{4}
-                                     +\mathcal{O}_C(\log(r+u+2)).
-\]
-This is at most $F(r,u)-F(r-k,u)=k(r-k)/8+ku/4+k^2/16$, up to the
-logarithmic term. To avoid paying the final cost at every step of the
-induction, fix an ordering of the factors and, in each factor, the
-increasing chain of normal subgroups that occurs. If there are $t$ factors, each has order at most
-$2^C$, hence at most $2^{2^C}$ subgroups. A monotone chain is encoded
-by the step at which each subgroup enters it, so the number of such
-histories is at most
-\[
- t!\,(t+1)^{2^{2^C}t}.
-\]
-For a fixed history, the choice of the quotient with excess depends only
-on the current normal subgroup and its factor, so the same choice applies
-to every subgroup with that history and to its successive projections onto
-the remaining factors.
-
-Keep the initial degree $r$ fixed in the induction. Each step costs at
-most $A_C(r+u+2)^{h_C}$ in addition to the difference of the values of
-$F$, with constants depending only on $C$. When the induction stops,
-Case~I contributes $T_C(r)=2^{\mathcal{O}_C(r\log(r+2))}$ once. The subgroups of
-$C_4^u$, reached when no degree remains, contribute at most
-$\mathcal P(u)2^{F(0,u)}$. Hence, the bound for a fixed history is
-\[
- \mathcal P(u)\,T_C(r)
-       \bigl(A_C(r+u+2)^{h_C}\bigr)^t2^{F(r,u)}.
-\]
-The differences of $F$ telescope. Summing over the histories, and using
-$t\leq r$, gives~\eqref{eq:bounded-C4}.
-
-\subsection{Generators of soluble groups}
-In this subsection $\mu(G)$ is the smallest number of elements that generate
-a group $G$, and for an abelian normal subgroup $A$, $\mu_G(A)$ is the
-smallest number of elements that generate $A$ as a normal subgroup of $G$.
-If $X\subseteq G$ maps onto a generating set of $G/A$ and $Y\subseteq A$
-generates $A$ as a normal subgroup, the subgroup $H$ generated by $X\cup Y$
-satisfies $HA=G$, and $H\cap A$ is normalized by $H$ and by the abelian
-group $A$. So $H\cap A$ is normal in $G$ and contains $Y$, and $H=G$. Thus
-\begin{equation}\label{eq:abelian-normal-generation}
- \mu(G)\leq\mu(G/A)+\mu_G(A).
-\end{equation}
-
-\begin{lemma}[Generators of soluble permutation groups]
-\label{lem:soluble-orbit-generation}
-Let $G$ be a soluble permutation group whose orbits of length at least two
-have lengths $n_1,\ldots,n_k$. Then
-\[
- \mu(G)\leq1280\sum_{i=1}^k\frac{n_i}{\sqrt{\log(n_i)}}.
-\]
+\begin{lemma}\newresult\label{lem:C4-binary-local-gap}
+For a transitive $2$-group $P$ of degree $h\ge2$ and $N\lhd P$,
+$q_P(N)\le3h/8$ outside the equality pairs.
 \end{lemma}
 \begin{proof}
-A soluble primitive group $P$ of degree $h$ has a regular normal subgroup
-$\F_p^e$, with $p^e=h$, and a point stabilizer embeds in $\GL_e(p)$. So
-$|P|\leq h\,p^{e^2}\leq h^{1+\log(h)}$. Hence, every subgroup of $P$ is
-generated by at most $c(h)=(\log(h))^2+\log(h)$ elements, and $P$ has at most
-$c(h)$ composition factors.
-
-We induct on the sum of the orbit lengths; fixed points may be removed. Let
-$\Omega$ be an orbit of length $n_1$. Suppose first that $G$ acts
-primitively on $\Omega$. The kernel $K$ of the action of $G$ on the other
-orbits acts faithfully on $\Omega$, so $\mu(K)\leq c(n_1)$, and
-$\mu(G)\leq\mu(G/K)+\mu(K)$. By induction applied to $G/K$ it suffices that
-$c(h)\leq1280h/\sqrt{\log(h)}$ for $h\geq2$, which is clear.
-
-Suppose next that $G$ acts imprimitively on $\Omega$. Choose a system of
-$\ell\geq2$ minimal blocks, of size $h\geq2$, so that a block stabilizer acts
-on its block as a soluble primitive group $P$, and let $N$ be the kernel of
-the action of $G$ on the blocks and on the other orbits. Fix a chief series
-$1=P_0<\cdots<P_c=P$, and transport it to every block by elements of $G$;
-this is well defined since each $P_j$ is normal in $P$. Let $N_j$ be the
-subgroup of elements of $N$ that act on every block through the
-corresponding copy of $P_j$. Then the $N_j$ are normal in $G$, $N_c=N$, and
-$N_j/N_{j-1}$ is a submodule of the module induced from a block stabilizer
-of the chief factor $P_j/P_{j-1}$, of dimension $a_j$ say, with
-$\sum_ja_j\leq c(h)$, since $\sum_ja_j$ is the composition length of
-$P$. By \cite[Corollary~4.27(iii)]{Tracey2018} it is
-generated as a normal subgroup by at most
-$\lceil4a_j\ell/\sqrt{\log(\ell)}\rceil\leq a_jB(\ell)$ elements, where
-$B(\ell)=\lceil4\ell/\sqrt{\log(\ell)}\rceil$. Applying
-\eqref{eq:abelian-normal-generation} $c$ times gives
-$\mu(G)\leq\mu(G/N)+B(\ell)c(h)$. The group $G/N$ acts faithfully on the
-blocks and on the other orbits, so by induction it suffices that
+For $h\le8$, strictness and integrality suffice.
+For $h=2s=2^{a+1}\ge16$, central-involution blocks give a kernel
+$K\le\F_2^s$ and a transitive top $T$. Put $M=N\cap K$ and
+$W=NK/K\lhd T$. Restriction fibres give
 \[
- B(\ell)c(h)+\frac{1280\ell}{\sqrt{\log(\ell)}}\leq\frac{1280h\ell}{\sqrt{\log(h\ell)}}
- \qquad(h,\ell\geq2).
+ q_P(N)\le\dim M/[M,T]+q_T(W).
 \]
-Put $a=\log(h)$ and $\beta=\log(\ell)\geq1$. Then $B(\ell)\leq5\ell/\sqrt\beta$, so
-the left side is at most $(1280\ell/\sqrt\beta)(1+(a^2+a)/256)$. Since
-$(a+\beta)/\beta\leq1+a$, it suffices that
-$\sqrt{1+a}\,(1+(a^2+a)/256)\leq2^a$. This holds because
-$\sqrt{1+a}\leq e^{a/2}$, $1+(a^2+a)/256\leq(1+a/16)^2\leq e^{a/8}$ and
-$5/8<\ln(2)$.
+If $T$ is not elementary abelian, the proof of
+\cite[Lemma~7.1(4)]{GuralnickMarotiPyber2017} bounds the first term
+by $s/4$; the second is at most $s/2$.
+Otherwise $T$ is regular elementary abelian of rank $a$, so the
+induced-module bound of Lemma~\ref{lem:refined-induced-capacity} gives a total at most
+$\binom a{\lfloor a/2\rfloor}+a\le3s/4$.
+The last inequality holds at $a=3$ and persists by doubling.
 \end{proof}
 
-The socle series of a group $G$ is defined by $V_0=1$ and
-$V_i/V_{i-1}=\Soc(G/V_{i-1})$; its length is the least $L$ with $V_L=G$.
-
-\begin{lemma}[A nilpotent subgroup and few further generators]
-\label{lem:bounded-core}
-Let $G$ be a soluble group whose socle series has length $L$. Suppose that
-every chief factor of every subgroup of $G$ has order at most $B$, and that
-the order of every abelian section of $G$ has at most $M$ prime factors,
-counted with multiplicity. Then $G$ is generated by a nilpotent subgroup
-and at most $L(B!+1)\lfloor\sqrt M\rfloor$ further elements.
-\end{lemma}
+\begin{corollary}\newresult\label{cor:C4-binary-tail}
+For $2$-subgroups $J$, Theorem~\ref{thm:C4-tail} holds with
+$\varepsilon=1/128$.
+\end{corollary}
 \begin{proof}
-We induct on $L$; for $L=0$ the group is trivial. Put $k=\lfloor\sqrt
-M\rfloor$ and $V=\Soc(G)$. Since $G$ is soluble, $V$ is abelian, and as a
-$G$-module it is the direct sum of homogeneous components $V_X\cong
-X^{m_X}$, for pairwise non-isomorphic simple modules $X$. Call $V_X$ small
-if $m_X\leq k$ and large otherwise.
-
-A homogeneous module $X^m$ with $m\leq k$ is generated by $k$ elements, and
-if $v_X$ generates $V_X$ for each $X$, then $\sum_Xv_X$ generates
-$\bigoplus_XV_X$, since a submodule of $V$ is the sum of its intersections
-with the $V_X$. So the sum $V_s$ of the small components is generated as a
-normal subgroup by $k$ elements. Since $\sum_Xm_X$ is at most the number of
-prime factors of $|V|$, there are at most $k$ large components. The group
-$G$ acts on each $V_X\cong X^{m_X}$ through its action on $X$, and $|X|\leq
-B$, so its action on the sum $V_\ell$ of the large components has image of
-order at most $(B!)^k$, generated by at most $kB!$ elements. Let $C\geq V$ be
-the kernel of this action.
-
-The group $C/V$ is normal in $G/V$. By Clifford's theorem every minimal
-normal subgroup of $G/V$ contained in $C/V$ lies in $\Soc(C/V)$, and by
-induction on $i$ the $i^{\mathrm{th}}$ term of the socle series of $C/V$ contains the
-intersection of $C/V$ with the $i^{\mathrm{th}}$ term of that of $G/V$. So the socle
-series of $C/V$ has length at most $L-1$, and $C/V$ satisfies the other
-hypotheses. By induction, $C/V$ is generated by a nilpotent subgroup $\bar K$
-and a set $\bar S$ of at most $(L-1)(B!+1)k$ further elements. A Carter
-subgroup $K_1$ of the preimage of $\bar K$ maps onto $\bar K$, since that
-preimage has the nilpotent quotient $\bar K$. As $K_1\leq C$ centralizes
-$V_\ell$, the group $K=K_1V_\ell$ is nilpotent.
-
-Let $S$ consist of lifts of $\bar S$, elements mapping onto a generating set
-of $G/C$, and $k$ generators of $V_s$ as a normal subgroup, so that
-$|S|\leq L(B!+1)k$. The subgroup $H$ generated by $K$ and $S$ satisfies
-$HV=G$, and $H\cap V$ is normal in $G$ and contains $V_\ell$ and the
-generators of $V_s$. So $H\cap V=V$ and $H=G$.
-\end{proof}
-
-\subsection{Reduction to bounded orbits}
-\begin{proof}[Proof of Theorem~\ref{thm:C4-moment}]
-If $G=\langle K,x_1,\ldots,x_l\rangle$, a homomorphism $G\to C_4$ is
-determined by its restriction to $K$ and its values on the $x_i$. Thus
-\begin{equation}\label{eq:marked-generation}
- |\Hom(G,C_4)|^u\leq4^{ul}|\Hom(K,C_4)|^u.
-\end{equation}
-We choose one such generating set for each $G$ and bound the sum over
-$G$ by the sum over all choices of $K$ and $x_1,\ldots,x_l$.
-
-Consider first soluble groups $G$ whose orbits have length less than $C$,
-inside a product of soluble transitive groups of degree less than $C$. The
-action of $G$ on each orbit has order less than $C!$. Intersecting $G$ with
-the products of the terms of chief series of these actions gives a normal
-series of $G$ of length less than $\log(C!)$ whose factors are semisimple
-$G$-modules, so the socle series of $G$ has length less than $\log(C!)$. By
-the Jordan--H\"older theorem, every chief factor of a subgroup of $G$ is a
-section of the action on one orbit, so it has order less than $C!$. An
-abelian section $A/B$ of $G$ is a quotient of $A^{\rm ab}$, so
-$|A/B|\leq3^{r/3}<2^r$ by \cite[Theorem 2.8]{RoneyDougalTracey2025}. By
-Lemma~\ref{lem:bounded-core}, with $M=r$, $G$ is generated by a nilpotent
-subgroup and $\mathcal{O}_C(\sqrt r)$ further elements. The product has order
-$2^{\mathcal{O}_C(r)}$, so the choices of these elements
-and~\eqref{eq:marked-generation} cost $2^{\mathcal{O}_C(r^{3/2}+u\sqrt r)}$. A
-nilpotent group with orbits of length less than $C$ is the product of its
-Sylow $2$-subgroup and its Hall $2'$-subgroup, and by
-\cite[Lemma 2.7]{RoneyDougalTracey2025} these can be taken to act on
-degrees $m$ and $d$ with $m+d\leq r$, at a cost of
-$2^{\mathcal{O}_C(r\log(r+2))}$. The $2'$-part has no nontrivial homomorphism to
-$C_4$. By~\eqref{eq:bounded-C4}, the moment over the $2$-parts is at most
-$2^{F(m,u)+o_C(r^2)}$ for $u=\mathcal{O}(r)$, and~\eqref{M-eq:coarse} bounds the
-number of $2'$-parts by $2^{d^2/16+\mathcal{O}(d^{3/2})}$. Since
-$F(m,u)+d^2/16\leq F(r,u)$, this proves the theorem for these groups.
-
-Now let $G$ be soluble and fix $\eta>0$. Let $\delta=(\log(24))/3$ be the
-constant in the order bound for soluble permutation groups. By
-Lemma~\ref{lem:soluble-orbit-generation} there is a $C$ such that the
-projection of $G$ onto its orbits of length at least $C$ is generated by
-at most $1280r/\sqrt{\log(C)}\leq\eta r/\delta$ elements. The kernel of
-this projection acts on the shorter orbits. Working in a product of
-maximal soluble transitive groups, the choices of lifts of these
-generators and their values cost at most $2^{\eta r^2+2\eta ur/\delta}$
-by~\eqref{eq:marked-generation}. The number of transitive subgroups of
-$S_m$ is $2^{o(m^2)}$ \cite{LucchiniMenegazzoMorigi2000}, so for each
-$\varepsilon>0$ it is at most $A_\varepsilon2^{\varepsilon m^2}$ for a
-constant $A_\varepsilon$. Hence, the choices of the orbits and of the
-transitive groups number at most $r^rA_\varepsilon^r2^{\varepsilon r^2}$.
-The bound for the kernel is at most $F(r,u)$ since $F$ increases with the
-degree. Letting $r\to\infty$ with $\eta$, $\varepsilon$ and $C$ fixed, and
-then $\eta,\varepsilon\to0$, proves the theorem for soluble groups,
-uniformly for $0\leq u\leq K_0r$. The error term is
-$o(r^2)$, but not uniformly $\mathcal{O}(r^{3/2})$, since $C$ depends on $\eta$.
-
-Finally, by \cite[Theorem 8.4]{RoneyDougalTracey2025}, every subgroup
-of $S_r$ is generated by a soluble subgroup and one further element. The
-additional factors $r!$ and $4^u$ are $2^{o(r^2)}$ in this range.
-For $u\geq r/2$, the direct bound $q(J)\leq r/2$ gives
-$\log(M_4(r,u))\leq r^2/16+ru/2+\mathcal{O}(r^{3/2})$.
-Its leading expression is at most $F(r,u)$ because their difference
-is $u(2u-r)/4\geq0$.
+Use $\eta=1/8$ in the full-product projection and counting argument.
 \end{proof}

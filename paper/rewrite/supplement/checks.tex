@@ -1,27 +1,23 @@
 \section{The finite checks}\label{sec:finite-checks}
-Each statement in this section is proved by a program; the proof names the
-program and says what it checks. The programs in
-\texttt{computations/gap/provisional} are provisional: they trust GAP's
-library functions and the MeatAxe, use floating-point weights, and print
-only a verdict. They are to be replaced by programs that write certificates,
-checked independently in exact arithmetic. A statement marked
-\emph{pending} has no program yet, and its proof by hand is still in
-Part~II.
+Checks F1--F3, F5 and F6 have completed exact certificates and separate
+consumers; replay instructions are in \texttt{computations/README.md}.
+F1 is catalogue-free. F2 uses the pinned TransGrp 3.6.5 classification and
+representatives; its group and module witnesses are checked independently
+of GAP and the MeatAxe. F5 verifies permutation generators and composition
+series using GAP's exact algorithms and the pinned primitive-group library.
 
 \paragraph{Chains.} Let $U\leq S_k$ be transitive and $N\lhd U$. A
-\emph{chain} for $U/N$ is a sequence $N=M_0<M_1<\cdots<M_s=M$ of normal
-subgroups of $U$ such that each $M_i/M_{i-1}$ is elementary abelian of
-exponent $p_i$, together with a permutation group $T\leq S_v$ and an
-epimorphism $T\to U/M$. In the checks, $T$ is the action of $U$ on the
-blocks of a block system whose kernel lies in $M$, or a faithful permutation
-representation of $U/M$. Its \emph{cost} is $v+8\lambda_0$, with
+\emph{chain} for $U/N$ consists of normal subgroups
+$N=M_0<M_1<\cdots<M_s=M$ of $U$, elementary abelian layers $M_i/M_{i-1}$
+of exponent $p_i$, and an epimorphism $T\to U/M$ with $T\leq S_v$.
+Here $T$ is a block action of $U$ with kernel contained in $M$, or a faithful
+permutation representation of $U/M$. Its \emph{cost} is $v+8\lambda_0$, with
 $\lambda_0=\sum_i\mu_iw_0(p_i)$ as in
 Proposition~\ref{prop:typical-prefix}: $w_0(2)=1/4$, $w_0(3)=3/8$ and
 $w_0(p)=\log(p)/p$ for $p\geq5$, and $\mu_i$ is $\mu(M_i/M_{i-1})$ for the
 action of $U/M_i$. By Corollary~\ref{cor:typical-fusion}, a finite list of
-pairs $(U,N)$ whose quotients have chains of cost less than $\bar k$ gives a
-recurrence bound, also with the complements restricted to $2$-subgroups
-without fixed points.
+such pairs with costs below $\bar k$ gives a recurrence bound, including
+for $2$-group complements without fixed points.
 
 \begin{proposition}[F1: transitive $2$-groups of degree eight]\newresult
 \label{prop:F1}
@@ -30,76 +26,116 @@ action $2^{1+4}_+$. For every $N\lhd U$, the quotient $U/N$ has a chain of
 cost at most $6$.
 \end{proposition}
 \begin{proof}
-\texttt{computations/gap/provisional/degree8.g} checks the $25$ transitive
-$2$-groups of degree $8$ other than 8T22 and all their normal subgroups.
+The consumer \texttt{f1\_replay.py} enumerates all $576$ subgroups of an
+explicit Sylow $2$-subgroup of $S_8$ and verifies all $470$ normal quotients
+of its noncritical transitive representatives. Sylow conjugacy gives the
+assertion.
 \end{proof}
+
+In degrees $6,8,9,12,16,18,24$, select on each pinned imprimitive catalogue
+representative the lexicographically first proper nonsingleton block of
+minimum size containing $1$, and use its orbit as the block system.
 
 \begin{proposition}[F2: small blocks in degree at most $24$]\newresult
 \label{prop:F2}
-Let $U$ be a transitive action that is not a $2$-group, with local action $L$
-on $\ell$ blocks, where $(L,\ell)$ is one of
+Let $U$ be a transitive non-$2$-group with selected local action $L$ and
+$\ell$ blocks, where $(L,\ell)$ is one of
 \[
  (C_2,4),\ (S_3,2),\ (S_3,3),\ (S_3,6),\ (A_4,2),\ (S_4,2),\ (S_4,3),\
  (S_4,4),\ (S_4,6),\ (\mathrm{AGL}_2(3),2).
 \]
 For every $N\lhd U$, either $U/N$ has a chain of cost less than $\bar k$, or
-$U/N$ satisfies the hypotheses of part~(i) of
-Lemma~\ref{lem:cyclic-dual-onto} and $8\log(3)/3<\bar k$, or those of
-part~(ii) with $p=3$ and $8\log(3)/2<\bar k$. The second case occurs only for
-the faithful quotients of the actions 6T9 and 6T10, and the third only for
-the faithful quotients of 9T18, 9T22 and 9T24 and the quotient of 9T24
-by its normal subgroup of order three.
+Lemma~\ref{lem:cyclic-dual-onto} applies with exponent less than $\bar k/8$.
+Its part~(i) is needed only for the faithful quotients 6T9 and 6T10;
+part~(ii), with $p=3$, only for the faithful quotients 9T18, 9T22 and 9T24
+and the quotient of 9T24 by its normal subgroup of order three.
 \end{proposition}
 \begin{proof}
-\texttt{computations/gap/provisional/small\_blocks.g} finds these actions
-among the transitive groups of degrees $6$, $8$, $9$, $12$, $16$, $18$ and
-$24$, minimizes the cost of a chain for every quotient, and checks the
-hypotheses of Lemma~\ref{lem:cyclic-dual-onto} for the quotients without a
-chain of cost less than $\bar k$.
+The consumer \texttt{verify\_full\_f2.py} selects $1136$ actions from
+$28338$ catalogue entries. Certificates cover every normal quotient:
+uniform prefixes for $1129$ actions, and all $61$ normal quotients of the
+remaining seven. Exact verification gives chain margin at least $1/2$
+and checks the six stated exceptions.
 \end{proof}
 
-\begin{proposition}[F3: exceptional block counts]\newresult
-\label{prop:F3}
-Let $L$ be a primitive affine group of degree $u\in\{2,3,4,5,8,9,16\}$, and
-let $\ell$ be one of the block counts excluded for $L$ in
-Theorems~\ref{thm:prime-s3-capacity}, \ref{thm:four-local-capacity}
-and~\ref{thm:small-affine-capacity}, with $u\ell>24$. Then the margin of
-Corollary~\ref{cor:typical-blocks} is positive, with $H_i$ the minimum of the
-bounds of Lemma~\ref{lem:refined-induced-capacity}, the two soluble bounds
-being used only when $\ell$ is a prime power; for $u=16$ the margin is the
-larger of the two in that corollary. Table~\ref{tab:exceptions} lists the
-smallest margins.
+\begin{proposition}[F3: arithmetic for small affine blocks]\label{prop:F3}
+Use the profiles of Table~\ref{tab:block-profiles}, the rational weights
+\[
+ (w(2),w(3),w(5),w(7))=(1/2,17/32,7/15,3/7),
+ \qquad (w^0(2),w^0(3))=(1/4,3/8),
+\]
+with $w^0=w$ at five and seven. Each $w(p)$ is at least $\log(p)/p$.
+For a profile $P=(u,c,\mathcal A)$ put
+\[
+ \Delta_\star(P,\ell)=\frac{\overline{u\ell}-c\ell}{8}
+       -\sum_{(p,a)\in\mathcal A}\widehat H(\ell,p,a)w^\star(p),
+ \qquad \star\in\{\mathrm{ord},0\},\quad w^{\mathrm{ord}}=w,
+\]
+where $\widehat H$ is defined in Section~\ref{sec:block-capacities}.
+The following finite statements hold.
+\begin{enumerate}
+\item For each of the nine profiles and each column $d$ of
+Table~\ref{tab:block-tails},
+\[
+ \frac{u-c}{8}-\frac{\mathbf1_{u\text{ odd}}}{8d}
+       -\sum_{(p,a)\in\mathcal A}a w(p)b_p>\frac{u}{4096}.
+\]
+The table entries are upper bounds for $\sqrt{2/(3(p-1)e)}$ when
+$d=p^e$, and are $1/d$ otherwise; the last column uses $1/11$ throughout.
+\item For the $65$ divisors $\ell\geq2$ of $46080$, excluding
+$(P,\ell)=(C_2,2)$, each pair has
+$\Delta_{\mathrm{ord}}\geq u\ell/4096$, or $\Delta_0>0$, except
+\[
+ (C_2,4),\ (S_3,2),(S_3,3),(S_3,6),\ (A_4,2),\
+ (S_4,2),(S_4,3),(S_4,4),(S_4,6),\ (u9,2).
+\]
+Of the $584$ pairs, $511$ satisfy the first inequality and another $63$
+the second; those $63$ have $\ell\leq3072$.
+\end{enumerate}
 \end{proposition}
 \begin{proof}
-\texttt{computations/gap/provisional/exceptions.py}, in exact arithmetic,
-with the chief factors of the groups $L$ in
-\texttt{chief\_factors.txt}, produced by \texttt{chief\_factors.g}. For
-$p\geq5$ the weight $\log(p)/p$ is replaced by a rational upper bound
-certified by $p^{1000}\leq2^m$.
+\texttt{computations/small\_affine\_blocks/block\_margins.py} writes the $45$ tail
+and $584$ finite certificates. The independent exact-arithmetic consumer
+\texttt{verify\_block\_margins.py} checks their coverage, module bounds,
+rational margins and residual list. No group-library data are inputs.
 \end{proof}
 
 \begin{table}[ht]
-\centering
-\small
-\begin{tabular}{lp{11.6cm}}
+\centering\small
+\begin{tabular}{lrrl}
 \toprule
-local action & $\ell$:\ $8$ times the margin\\
+profile&$u$&$c$&$\mathcal A$: characteristic and dimension\\
 \midrule
-$C_2$ & 3:\,1, 4:\,0, 6:\,2, 8:\,2, 12:\,4, 16:\,4, 24:\,8, 32:\,12, 48:\,16, 64:\,24, 96:\,32, 128:\,58, 192:\,64, 256:\,116, 384:\,148, 768:\,326, 1536:\,700, 3072:\,1486 \\
-$C_3$ & 2:\,1, 6:\,3 \\
-$S_3$ & 2:\,$-1$, 3:\,0, 4:\,1, 6:\,$-1$, 8:\,7, 12:\,7, 18:\,11 \\
-$A_4$ & 2:\,$-1$, 3:\,2, 4:\,1, 6:\,1, 8:\,9, 12:\,11, 16:\,21, 24:\,31 \\
-$S_4$ & 2:\,$-3$, 3:\,0, 4:\,$-3$, 5:\,6, 6:\,$-3$, 8:\,3, 10:\,12, 12:\,3, 15:\,18, 16:\,9, 20:\,24, 24:\,15, 30:\,36, 32:\,33, 48:\,39, 60:\,72, 64:\,69, 96:\,87, 128:\,171, 192:\,183, 256:\,345, 384:\,433, 768:\,967, 1536:\,2091, 3072:\,4449 \\
-degree 5 (3 groups) & 2:\,0.28, 3:\,3.28, 4:\,4.28 \\
-degree 8 (3 groups) & 2:\,1.79, 4:\,9.79, 6:\,14.58 \\
-degree 9 (7 groups) & 2:\,$-1$, 3:\,3, 4:\,7, 6:\,5, 12:\,37 \\
-degree 16 (20 groups) & 2:\,10, 4:\,26 \\
+$C_2$&2&1&$(2,1)$\\
+$C_3$&3&1&$(3,1)$\\
+$S_3$&3&1&$(2,1),(3,1)$\\
+$A_4$&4&1&$(2,2),(3,1)$\\
+$S_4$&4&1&$(2,2),(3,1),(2,1)$\\
+$u5$&5&1&$(2,2),(5,1)$\\
+$u8$&8&1&$(2,3),(3,1),(7,1)$\\
+$u9$&9&1&$(2,4),(3,2),(3,1)$\\
+$u16$&16&8&$(2,4)$\\
 \bottomrule
 \end{tabular}
-\caption{Typical margins on the exceptional block counts. Each entry is the
-smallest value over the local actions in the row; the nonpositive entries
-all have degree at most $24$ and are covered by check F2.}
-\label{tab:exceptions}
+\caption{Profiles used in F3. The comparison degree is $c\ell$;
+Section~\ref{sec:block-capacities} proves that the profiles dominate
+the corresponding local-action costs.}\label{tab:block-profiles}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{crrrrr}
+\toprule
+$p\backslash d$&2048&27&25&7&11\\
+\midrule
+2&$127/512$&$1/27$&$1/25$&$1/7$&$1/11$\\
+3&$1/2048$&$1/3$&$1/25$&$1/7$&$1/11$\\
+5&$1/2048$&$1/27$&$7/24$&$1/7$&$1/11$\\
+7&$1/2048$&$1/27$&$1/25$&$1/3$&$1/11$\\
+\bottomrule
+\end{tabular}
+\caption{Rational bounds $b_p$ in F3. The last column covers any prime
+divisor at least eleven.}\label{tab:block-tails}
 \end{table}
 
 \begin{proposition}[F4: primitive groups with nonabelian socle of small degree]
@@ -113,16 +149,66 @@ the library of primitive groups (the computer step of the proof of
 Theorem~\ref{thm:primitive-compression}).
 \end{proof}
 
-\paragraph{Pending checks.}
-\begin{itemize}
-\item[F5.] The primitive affine actions of degrees $5$ to $1023$, other than
-the Frobenius group of order $20$ and $S_4$, give recurrence bounds. The
-library of primitive groups lists them; the program and the criterion it
-checks remain to be written. Until then the proofs are
-Theorems~\ref{thm:soluble-primitive-consumer}
-and~\ref{thm:nonsoluble-primitive-consumer}.
-\item[F6.] The inequality~\eqref{eq:affine-integer-charge} for the finitely
-many pairs $(p,d)$ with $25\leq p^d<1024$, used in the proof of
-Theorem~\ref{thm:affine-local-capacity}, is checked there by hand; it is to
-be checked by a program.
-\end{itemize}
+\begin{samepage}
+\begin{proposition}[F5: small affine primitive actions]\newresult
+\label{prop:F5}
+Use the weights $w_0$ of Section~\ref{sec:typical}, and write
+$\alpha_0(R)$ for their sum over the prime-order composition factors of
+$R$, with multiplicity.
+\begin{enumerate}
+\item For every prime power $5\leq k=p^d<128$ outside
+$\{5,7,8,9,16,32\}$,
+\[
+ w_0(p)+\sum_{q\mid|\GL_d(p)|}\nu_q(|\GL_d(p)|)w_0(q)
+ <\bar k/8,
+\]
+where the sum is over primes and $\nu_q$ is the $q$-adic valuation.
+\item For each of the $26$ affine primitive groups $U$ of degrees
+$k\in\{8,16,32\}$, let $R$ be a point stabilizer and put $b_U=1$,
+except that $b_U=1/2$ for \texttt{PrimitiveGroup(8,2)}. Then
+\[
+ \alpha_0(R)+b_U/4<k/8.
+\]
+The exceptional stabilizer has order $21$ and is nonabelian.
+\item The point stabilizers of the three affine primitive groups of
+degree $32$ have respectively $1$, $2$ and $0$ composition factors of
+prime order.
+\end{enumerate}
+\end{proposition}
+\end{samepage}
+\begin{proof}
+\texttt{computations/small\_affine\_primitive/affine\_arithmetic.py} writes the order
+factorizations and rational weight bounds for the $40$ prime-power rows;
+\texttt{verify\_affine\_arithmetic.py} checks them independently using
+integer arithmetic, with logarithm bounds certified by integer powers.
+\texttt{computations/small\_affine\_primitive/affine\_small.g} writes the finite group
+data from the primitive library, and \texttt{verify\_affine\_small.g}
+checks the recorded stabilizers and composition factors. The arithmetic
+and group checks use rational upper bounds for the logarithms, with
+minimum positive margins $2799/13000$ and $173/1750$, respectively.
+\end{proof}
+
+\begin{proposition}[F6: arithmetic for affine local actions]
+\label{prop:finite-affine-capacity}
+For every prime power $u=p^d<256$ outside
+$\{2,3,4,5,7,8,9,16,32\}$, put
+$c=\Omega(p^d|\GL_d(p)|)$, where $\Omega$ counts prime factors with
+multiplicity. Then
+\[
+ 54272c+38400\leq25575u.
+\]
+The same inequality holds for $(u,c)=(32,7)$ and $(256,90)$.
+\end{proposition}
+\begin{proof}
+\texttt{computations/affine\_capacity/affine\_capacity\_arithmetic.py} writes
+order factorizations and integer slacks for the $62$ prime powers
+$u<256$ outside $\{2,3,4,5,8,9,16\}$.
+The independent consumer
+\texttt{verify\_affine\_capacity\_arithmetic.py} checks the complete
+scope, prime factors, orders and slacks. Exactly $60$ rows pass; the
+exceptions are $7$ and $32$, and the least positive slack is $861$ at
+$u=27$. It also checks the two displayed substituted pairs, with slack
+$1624320$ for $(256,90)$. The bound $c\leq7$ for actual degree-$32$
+local actions follows from F5, and the infinite tail is proved in
+Section~\ref{sec:affine-capacity}.
+\end{proof}

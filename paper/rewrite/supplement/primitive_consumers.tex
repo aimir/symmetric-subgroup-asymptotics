@@ -1,18 +1,9 @@
 \section{Affine primitive actions}\label{sec:primitive-consumers}
-This section shows that the primitive affine actions give recurrence
-bounds: those of degree at least $1024$, and more generally all actions
-of small order, by a direct count (Theorem~\ref{thm:small-order-consumer});
-the soluble ones of smaller degree by comparison with the action of the
-point stabilizer (Theorem~\ref{thm:soluble-primitive-consumer} and
-Proposition~\ref{prop:s4-f20-consumers}); and the nonsoluble ones of
-smaller degree by the composition factor bound of
-Section~\ref{sec:chief-fibres} (Theorem~\ref{thm:nonsoluble-primitive-consumer}).
-
 This section belongs in Section~\ref{M-sec:nonbinary-alphabet} of the paper.
-Theorems~\ref{thm:soluble-primitive-consumer}
-and~\ref{thm:nonsoluble-primitive-consumer}, with
-Lemmas~\ref{lem:nonabelian-order-saving} and~\ref{lem:gl5-gl6}, concern
-finitely many actions and are to be replaced by the finite check~F5.
+Actions of degree at least $1024$ are covered by the small-order bound.
+For smaller affine actions, the typical composition bound and check~F5
+replace the degree casework; the natural actions of $S_4$ and
+$C_5\rtimes C_4$ use the additive soluble-affine bound below.
 
 \begin{lemma}[Epimorphisms onto soluble affine groups]
 \label{lem:derived-affine}
@@ -102,94 +93,73 @@ degree cannot be a $2$-group: in characteristic two an irreducible
 $\F_2$-linear group has only the trivial simple module.
 \end{proof}
 
-\begin{theorem}[Soluble primitive affine groups of small degree]
-\label{thm:soluble-primitive-consumer}
-All soluble primitive affine actions of degrees $5\leq k<1024$,
-except the natural action $C_5\rtimes C_4$ of degree five,
-give recurrence bounds.
+\begin{theorem}[Primitive affine actions of small degree]
+\label{thm:small-affine-primitive}
+All primitive affine actions of degrees $5\leq k<1024$, except the
+natural action of $C_5\rtimes C_4$, give recurrence bounds.
 \end{theorem}
 \begin{proof}
-For each $U=\F_p^d\rtimes R$, use
-Lemma~\ref{lem:derived-affine}. The regular action of $C_p$ has
-$\sd_J(C_p)=|\Hom(J,C_p)|\leq p^{r/p}$; for $p\geq5$,
-$\log(p)/p<(p-1)/8$. Suppose $R\ne1$.
-If $p=2$, $k\geq8$, use the faithful action of $R$ on the
-$k-1$ nonzero vectors. It has degree $v=k-1<k$ and
-$\eta\leq1/2<k/8$, so Theorem~\ref{M-thm:finite-comparator}
-applies with comparator $R$.
-
-For odd $p$ and abelian $R$, irreducibility makes $R$ cyclic
-in the multiplicative group of a field. Thus
-$\sd_J(R)=|\Hom(J,R)|\leq|J/J'|\leq3^{r/3}$.
-At $k\geq7$, its exponent and $\eta$ are smaller than
-$(k-1)/8$. At degree five the complements are $1,C_2,C_4$.
-For $C_2$ use its degree-two comparator; the $C_4$ case is
-the specified exception.
-
-At degree nine let $Z=R\cap\{\pm I\}$ and $P=R/Z$,
-acting faithfully on the four projective points. For each
-normal subgroup of $R$, a fixed top map has at
-most $|\Hom(J,C_2)|$ lifts through its central kernel.
-If $h_2(J)=|\Hom(J,C_2)|$ and $e=d_2(P)$, then
+Regular primitive actions are $C_p$, whose exponent $\log(p)/p$ is below
+$(p-1)/8$ for $p\geq5$. Write the remaining actions as
+$U=\F_p^d\rtimes R$, $R\ne1$, and use
+Proposition~\ref{prop:typical-composition-affine}.
+Every prime-order composition factor consumes a prime factor of $|R|$,
+and $f/d\leq1$, so its exponent at $\eps=0$ is at most
 \[
- h_2(J)\sd_J(P)\leq2^e\sd_J(P\times C_2).
+ B(p,d)=w_0(p)+\sum_q\nu_q(|\GL_d(p)|)w_0(q),
 \]
-Indeed, for one quotient $P/N$ with $c=|\Hom(P/N,C_2)|$,
-the two product kernels contribute
-$[1+h_2(J)-c]|\Epi(J,P/N)|$, and
-$h_2(J)\leq2^e[1+h_2(J)-c]$ whenever the epimorphism
-count is nonzero. These kernels are distinct for each $N$.
-Consequently,
-$\sd_J(R)\leq\nu(R)2^{d_2(P)}\sd_J(P\times C_2)$, where $\nu(R)$ is the number
-of normal subgroups of $R$. The group $P\times C_2$ has a faithful action of
-degree six, smaller than $\bar9=8$, and $\eta\leq\log(3)/3<1$.
+where $\nu_q$ denotes the $q$-adic valuation. Check~F5 gives
+$B(p,d)<\bar k/8$ for $5\leq k<128$ outside
+$\{5,7,8,9,16,32\}$. For degrees $8$, $16$ and $32$, the same check
+verifies~\eqref{eq:typical-affine-criterion} using the actual composition
+factors of the point stabilizers. The only improved bound on $f/d$ needed
+there is $1/2$ for the nonabelian stabilizer of order $21$ in degree eight.
 
-At degree twenty-five the scalar subgroup of $R\leq\GL_2(5)$
-has order dividing four. Its projective image is a soluble
-subgroup of $\operatorname{PGL}_2(5)\cong S_5$ \cite[Lemma~13]{Adler1992Modular}, of order at
-most twenty-four. Indeed, a subgroup $P\leq S_5$ not containing
-$A_5$ has index at least five: otherwise its coset kernel is trivial
-and would embed $S_5$ in $S_4$. A soluble $P$ cannot contain $A_5$,
-so $|P|\leq24$.
-Lifting through the scalar subgroup costs at most
-$|\Hom(J,C_4)|\leq2^{r/2}$. Summing over the normal subgroups of $R$ and
-using $d(J)\leq r/2+1$ gives $\sd_J(R)\leq D_R2^{(\log(48))r/2}$, with exponent
-below $\bar{25}/8=3$.
+For $128\leq k<1024$, use $w_0(q)\leq\log(q)/4$ and $w_0(p)<1/2$ to get
+\[
+ \alpha_0(R)+(f/d)w_0(p)
+ <\tfrac14(\log(k))^2+\tfrac12<(k-1)/8.
+\]
+The last inequality is $2^t>2t^2+5$ for $t=\log(k)\geq7$:
+the difference and its first derivative are positive at $7$, and its
+second derivative is positive thereafter. These are still only finitely
+many actions, so Proposition~\ref{prop:typical-composition-affine} applies.
 
-At degree twenty-seven every soluble irreducible $R\leq\GL_3(3)$ has
-order at most $78$. Let $F$ be the Fitting subgroup of $R$. The vectors
-fixed by a normal $3$-subgroup form a nonzero submodule, so $|F|$ is prime
-to three; and $C_R(F)\leq F$ because $R$ is soluble. By Clifford's theorem
-$R$ permutes the homogeneous components of $V=\F_3^3$ under $F$
-transitively. If there are three, $R$ is monomial and $|R|$ divides
-$|\GL_1(3)\wr S_3|=48$. Otherwise, $V$ is homogeneous. It is not a sum of
-one-dimensional modules, for then $F\leq\{\pm I\}$ would be central and
-$R=C_R(F)\leq F$ reducible. So $V$ is an irreducible $F$-module. Since
-$|F|$ is prime to three, the absolutely irreducible representations of
-the nilpotent group $F$ have degrees prime to three, so the constituents
-of $V\otimes\overline{\F}_3$ are one-dimensional and $F$ is abelian. Then
-the algebra generated by $F$ is a field $K$ of order $27$, and $R$, which
-normalizes $F$, acts $K$-semilinearly on $V\cong K$. Thus
-$|R|\leq|\Gamma\mathrm L_1(27)|=78$. Hence,
-$\sd_J(R)\leq D_R2^{(\log(78))r/2}$, with $(\log(78))/2<26/8$.
+It remains to handle degrees $5$, $7$ and $9$. At degree five, apart from
+the excluded action, the only nontrivial stabilizer is $C_2$; at degree
+seven it is a subgroup of $C_6$. Their typical composition exponents are
+at most $1/4$ and $5/8$, respectively, below $\bar k/8$.
+Lemma~\ref{lem:derived-affine} gives the sum of this top term and an
+affine term with exponent at most $\log(p)/p$, also strictly below
+$\bar k/8$. Direct pointing and Lemma~\ref{lem:exceptional} apply.
 
-In every other odd prime-power degree $k=p^d$ with $d\geq2$, except
-$k=81$, we have $R\leq\GL_d(p)$, so $|R|<p^{d^2}=k^d$ and
-$\sd_J(R)\leq\nu(R)|R|^{r/2+1}$ as before. This gives
-$\log(|R|)/2<(k-1)/8$ in each of these degrees below $1024$; the closest
-case is $k=49$, where $49^8<2^{48}$. At $k=81$ use
-Proposition~\ref{prop:irreducible-affine} instead. Since $|R|$ divides
-$|\GL_4(3)|=2^93^6\cdot5\cdot13$, $R$ has at most $17$ composition
-factors. As $\gamma=(\log(3))/3$ is the largest value of $\log(p)/p$, this
-gives $\alpha(R)\leq17\gamma$, and also $f\log(p)/(dp)\leq\gamma$. The
-sum is at most $18\gamma<9.6<\bar{81}/8=10$. This argument does not use
-the solubility of $R$.
+At degree nine, let $C=R\cap\{\pm I\}$ and $P=R/C\leq S_4$,
+using the action on the four projective points. For each $N\lhd R$,
+the map $R/N\to R/CN$ has central kernel of order at most two; its
+nonempty sets of homomorphism lifts are torsors under homomorphisms to
+that kernel, and onto lifts form subsets of these sets.
+Consequently, with $\nu(R)$ the number of normal subgroups of $R$,
+\[
+ \sd_J(R)\leq\nu(R)|\Hom(J,C_2)|\sd_J(P).
+\]
+On typical complements the right side is at most
+$\nu(R)2^{(1/4+\eps)r}\sd_J(P)$. The moment bound
+of Lemma~\ref{M-lem:quotient-moment}, with $v=4$, and the proof of
+Theorem~\ref{M-thm:fusion} therefore give a recurrence bound for this
+term: its cost is $4+8(1/4+\eps)<8$ for small $\eps$.
+The group $R\leq\GL_2(3)$ is soluble, so
+Lemma~\ref{lem:derived-affine} adds only a term of exponent at most
+$\log(3)/3<1$. Direct pointing handles it. Lemma~\ref{lem:exceptional}
+again handles the atypical complements.
+\end{proof}
 
-These cases cover the finitely many groups. In each, the exponent is
-below $\bar k/8$, or the comparison group $R$ has a faithful action of
-degree $v$ with $0<v<\bar k$ and $\eta<\bar k/8$. Theorem~\ref{M-thm:finite-comparator}
-applies, with the smallest of the finitely many margins. The groups bounded
-directly give no error term.
+\begin{lemma}[The degree-$32$ point stabilizers]\label{lem:gl5-finite}
+Every irreducible subgroup of $\GL_5(2)$ has at most two composition
+factors of prime order.
+\end{lemma}
+\begin{proof}
+Its affine action has degree $32$, so this is the degree-$32$ assertion
+of check~F5.
 \end{proof}
 
 \begin{proposition}[The natural actions of $S_4$ and $C_5\rtimes C_4$]
@@ -203,193 +173,27 @@ $\sd_J(S_4)\leq \sd_J(S_3)+24\cdot2^{r/4}$.
 The group $S_3$ has a faithful action of degree three, less than four,
 and $1/4<4/8$, so Theorem~\ref{M-thm:finite-comparator} applies.
 
-For the natural degree-five action put
+For the natural degree-five action, put
 $z(J)=\sd_J(C_4)=|\Hom(J,C_4)|$ and $\eta=\log(5)/5$.
 The same lemma gives $\sd_J(U)\leq z(J)+5\cdot2^{\eta r}$.
-Call $J$ typical if $z(J)\leq2^{3r/8}$. The typical $J$ give the
-coefficient
+Take $\varepsilon$ from Theorem~\ref{thm:C4-tail} and
+$\theta=1/2-\varepsilon$. Call $J$ typical if $z(J)\le2^{\theta r}$.
+Its coefficient is
 \[
  \frac{\omega(n,n-5)}{20}
-       \left(2^{3(n-5)/8}+5\cdot2^{\eta(n-5)}\right),
+       \left(2^{\theta(n-5)}+5\cdot2^{\eta(n-5)}\right).
 \]
-whose gap is positive since $\eta<15/32<1/2$.
-For the other $J$, $\sd_J(U)\leq6\cdot2^{(\eta-3/8)r}z(J)$.
-Since $z(J)>2^{3r/8}$ for these $J$, the sum of $z(J)$ over them is at
-most $2^{-3(u-1)r/8}M_4(r,u)$ for every $u\geq1$. Use
-Theorem~\ref{thm:C4-moment} with $u=\max(1,\lceil r/8\rceil)$. The
-exponent is
+Since $\eta<15/32<\theta<1/2$, the parity-uniform normalization bound
+gives a positive gap, at least $\varepsilon$.
+For the other $J$, use $\sd_J(U)\le6\cdot2^{r/2}$ and
+Theorem~\ref{thm:C4-tail}. After distinguishing the orbit, the logarithm
+of their normalized contribution is at most
 \[
- r^2/16+ru/4+u^2/2-(u-1)3r/8+(\eta-3/8)r-n^2/16
- =-r^2/128+(u-r/8)^2/2+(\eta-5/8)r-25/16.
+ \frac{65r^2}{2048}+\frac r2-\frac{n^2}{16}+o(n^2)
+ =-\frac{63r^2}{2048}-\frac r8-\frac{25}{16}+o(n^2),
+ \qquad n=r+5.
 \]
-after distinguishing an orbit, which contributes the factor
-$1/(20\,r!\,p_ng_{\lfloor n/2\rfloor})$ at a cost of $\mathcal{O}(n\log(n+2))$ in the
-exponent; the error in Theorem~\ref{thm:C4-moment} is $o(n^2)$. So the
-error term is at most $2^{-n^2/512}$ eventually. For $r=0$ every $J$ is
-typical.
-\end{proof}
-
-\begin{lemma}[Abelian composition factors and a simple subgroup]
-\label{lem:nonabelian-order-saving}
-Write $\Omega(m)$ for the number of prime factors of $m$, counted with
-multiplicity, and let $c_{\rm ab}(G)$ count the abelian composition factors
-of a finite group $G$. If $E$ is a nonabelian simple normal subgroup of
-$G$, then
-\[
- c_{\rm ab}(G)+\Omega(|E|)\leq\Omega(|G|).
-\]
-The same inequality holds if $G$ maps onto a finite group $S$ with a
-nonabelian normal subgroup $E$ contained in every nontrivial normal
-subgroup of $S$.
-\end{lemma}
-\begin{proof}
-Fix a chief series of $G$. In the first case, take the first
-term whose intersection with $E$ is nontrivial. Simplicity makes that
-intersection equal to $E$, so $E$ injects into the corresponding chief
-factor. In the second case, take the first term with nontrivial image
-in $S$. The preceding term maps trivially, and the image of the chosen
-term contains $E$. Thus that chief factor maps onto a group containing
-$E$. In either case, the factor is nonabelian and its order is divisible
-by $|E|$. Since $\Omega$ is additive along the series, and each abelian
-chief factor contributes at least as many prime factors as composition
-factors, this proves the claim.
-\end{proof}
-
-\begin{lemma}[Irreducible subgroups of $\GL_5(2)$ and $\GL_6(2)$]
-\label{lem:gl5-gl6}
-An irreducible subgroup of $\GL_5(2)$ has at most three composition
-factors of prime order, and an irreducible subgroup of $\GL_6(2)$ has at
-most thirteen.
-\end{lemma}
-\begin{proof}
-Let $R\leq\GL(V)$ be irreducible, with $V=\F_2^d$ and $d\in\{5,6\}$.
-Then $c_{\rm ab}(R)\leq\Omega(|R|)$. By Clifford's theorem the restriction
-of $V$ to a normal subgroup $N$ is semisimple, and $R$ permutes its
-homogeneous components transitively. A component that is a sum of
-one-dimensional modules is a trivial $N$-module.
-
-Suppose first that for some normal subgroup $N$ there are $j\geq2$
-components. They have dimension $d/j$, and they are not trivial
-$N$-modules, since $N\neq1$ acts faithfully; so $d/j\geq2$. Hence, $d=6$,
-$j\in\{2,3\}$, and $R$ embeds in $\GL_{6/j}(2)\wr S_j$. Its order divides
-$|\GL_3(2)|^2\cdot2$ or $|\GL_2(2)|^3\cdot3!$, with $11$ and $8$ prime
-factors respectively.
-
-Suppose next that every such restriction is homogeneous and that $R$ has
-an abelian normal subgroup $A\neq1$. Then $V|_A$ is a sum of copies of an
-irreducible module of dimension $e\geq2$, and the algebra generated by $A$
-is a field $K$ of order $2^e$. So $V$ is a $K$-vector space of dimension
-$d/e$ on which $R$ acts $K$-semilinearly, and $|R|$ divides
-$|\GL_{d/e}(2^e)|\,e$. This is $155$ for $d=5$, with two prime factors,
-and $|\GL_3(4)|\cdot2$, $|\GL_2(8)|\cdot3$ or $|\GL_1(64)|\cdot6$ for
-$d=6$, with $13$, $8$ and $5$ prime factors.
-
-Finally, suppose $R$ has no abelian normal subgroup other than $1$, and
-that every restriction to a normal subgroup is homogeneous. A minimal
-normal subgroup $S$ is a product of copies of a nonabelian simple group;
-let $S_1$ be one factor. Applying Clifford's theorem to $S$ and then to
-$S_1\lhd S$, the constituents of $V|_{S_1}$ all have the same dimension.
-It is not one, as $S_1$ would act trivially, and not two, as $\GL_2(2)$ is
-soluble. So $V|_{S_1}$ is irreducible, or $d=6$ and $V|_{S_1}$ has two
-three-dimensional constituents. In each case the centralizer of $S_1$ in
-$\GL(V)$ is soluble: it is the multiplicative group of a field, a product
-of two such groups, or $\GL_2(2)$. Hence, $S=S_1$, and $C_R(S)$, a soluble
-normal subgroup, is trivial. So $R/S$ embeds in $\operatorname{Out}(S)$.
-Since $S$ acts faithfully on the $2^d-1$ nonzero vectors, its least proper
-subgroup index is at most $2^d-1$, and
-\cite[Theorem~A(4)]{BallesterBolinchesEstebanRomeroJimenezSeral2022}
-gives $|\operatorname{Out}(S)|\leq3\log(2^d-1)<18$. Thus $|R/S|$ has at
-most three prime factors if $d=5$ and at most four if $d=6$, and every
-composition factor of $R$ of prime order is one of those of $R/S$.
-\end{proof}
-
-\begin{theorem}[Nonsoluble primitive affine groups of small degree]
-\label{thm:nonsoluble-primitive-consumer}
-All primitive affine actions $U=\F_p^d\rtimes R$ of degrees
-$5\leq k=p^d\leq1024$ with nonsoluble $R$ give a recurrence bound with zero error term and coefficients summing to at most $2^{-n/8}$ eventually.
-\end{theorem}
-\begin{proof}
-By Theorem~\ref{thm:composition-fibre} and
-Proposition~\ref{prop:irreducible-affine},
-\[
- \sd_J(U)\leq(1+A_U)C_R(1+r\log(r+1))^{D_R}
-              2^{(\alpha(R)+\eta_U)r},
-\]
-where $A_U=|Z^1(R,\F_p^d)|$,
-$\eta_U=f\log(p)/(dp)$, and $\F_{p^f}=\End_R(\F_p^d)$.
-Because $R$ is nonabelian, $f$ is a proper divisor of $d$;
-otherwise the faithful image would be scalar over its commuting
-field. Thus $d\geq2$ and $\eta_U\leq\log(p)/(2p)$.
-Write $\gamma=\log(3)/3<17/32$. Since $\log(p)/p\leq\gamma$ and
-$\log(p)/p\leq(\log(p))/2$ for every prime $p$,
-\[
- \alpha(R)\leq\gamma\,c_{\rm ab}(R),\qquad
- \alpha(R)\leq\tfrac12\log(|R|).
-\]
-We show that $\bar k/8-\alpha(R)-\eta_U>1/4$ in every case. There is no
-nonsoluble $R$ in prime degrees or in degrees $4$ and $9$, since
-$\GL_1(p)$, $\GL_2(2)$ and $\GL_2(3)$ are soluble. For $k\geq343$, the
-second bound and $|R|<p^{d^2}$ give $\alpha(R)<(\log(k))^2/2$, and
-$(\log(k))^2/2+3/4<\bar k/8$. The second bound with $|R|\leq|\GL_d(p)|$
-also suffices for $k=49,121,125,169,243,256,289$; the smallest gap is
-about $0.31$, at $k=49$. At $k=32$ and $k=64$,
-Lemma~\ref{lem:gl5-gl6} and the first bound give
-$\alpha(R)+\eta_U\leq3\gamma+1/4$ and $13\gamma+1/4$, below $4-1/4$
-and $8-1/4$. At $k=128$, $R$ has a composition factor that is not of
-prime order, so $c_{\rm ab}(R)<\Omega(|\GL_7(2)|)=30$ and
-$\alpha(R)+\eta_U<29\cdot17/32+1/4<16-1/4$. At $k=81$, the proof of
-Theorem~\ref{thm:soluble-primitive-consumer} gives
-$\alpha(R)+\eta_U\leq18\gamma<10-1/4$. This leaves the degrees $8$, $16$,
-$25$ and $27$.
-
-At $k=25$, quotient the scalar subgroup of order dividing four.
-The projective image is a nonsoluble subgroup of
-$\operatorname{PGL}_2(5)\cong S_5$, hence $A_5$ or $S_5$.
-To see this uniformly, a subgroup not containing $A_5$ has order
-at most twenty-four, as above. Its order divides $120$ and hence
-has at most two prime divisors, so Burnside's theorem
-\cite{Burnside1904TwoPrimes} makes it soluble.
-Thus a nonsoluble projective image contains $A_5$ and is $A_5$ or $S_5$.
-Now $|R|$ divides $|\GL_2(5)|=480$, so
-$\Omega(|R|)\leq7$, while $\Omega(|A_5|)=4$.
-Lemma~\ref{lem:nonabelian-order-saving}, applied in the projective
-quotient, gives at most three abelian factors of $R$. Its exponent is
-therefore at most $3\gamma+17/64<119/64<3-1/4$.
-The argument also covers nonsplit scalar extensions.
-
-In degrees $8$, $16$ and $27$, the classification of primitive groups
-gives the following data for the point stabilizers:
-\begin{center}
-\begin{tabular}{cclc}
-\toprule
-degree&primitive indices&abelian factors of $R$&bound on $\alpha(R)$\\
-\midrule
-8&3&none&0\\
-16&11--20&at most two&$17/16$\\
-27&10,11&at most one&$17/32$\\\bottomrule
-\end{tabular}
-\end{center}
-The affine classification is that of
-\cite{RoneyDougalUnger2003Affine}, with the numbering of
-\cite{PrimGrp344,RoneyDougal2005Primitive}. These counts also follow from Lemma~\ref{lem:nonabelian-order-saving}:
-the degree-sixteen complements have alternating simple normal subgroups,
-or quotients with alternating simple normal subgroups, and their orders
-leave room for at most two abelian composition factors. This includes the
-scalar subgroup $C_3$ of $\GL_2(4)$; the second case of the lemma does not
-require a unique minimal normal subgroup.
-At degree twenty-seven the determinant-one subgroup of $\GL_3(3)$ is
-simple of index two. The displayed bounds supply respectively exponent
-bounds $1/4,21/16,51/64$, all with gap greater than $1/4$.
-The completeness of the classification is used only in these three
-degrees; the other degrees are handled without it.
-
-Finally, distinguishing an orbit gives the coefficients
-\[
- \omega(n,r)\sum_{\substack{[U]\ \mathrm{in\ this\ family}\\k=n-r}}
- \frac{(1+A_U)C_R(1+r\log(r+1))^{D_R}
-                  2^{(\alpha(R)+\eta_U)r}}{|N(U)|}.
-\]
-The family is finite, so the constants and the exponents of the
-polynomial factors are bounded, and the coefficients sum to
-$\mathcal{O}(n^D)2^{-n/4}\leq2^{-n/8}$ eventually.
+The orbit weight contributes only $O(n\log(n+2))$, absorbed in the
+remainder. Thus the error is at most $2^{-n^2/512}$ eventually.
+For $r=0$ every complement is typical.
 \end{proof}

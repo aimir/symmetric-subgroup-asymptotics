@@ -39,7 +39,6 @@ def main() -> None:
     if latexmk is None:
         parser.error("latexmk is required; install a local TeX distribution")
     paper = root / "paper"
-    rewrite = paper / "rewrite"
 
     def build(directory: Path) -> None:
         directory.mkdir(parents=True, exist_ok=True)
@@ -57,12 +56,23 @@ def main() -> None:
         out.mkdir(exist_ok=True)
         # The rebuilt supplement refers to the current paper as currentmain.
         shutil.copy2(reference / "main.aux", out / "currentmain.aux")
-        env = os.environ.copy()
-        # The rewrite's sections come first, so they shadow the old ones.
-        env["TEXINPUTS"] = os.pathsep.join(
-            (str(rewrite), str(paper), str(reference), os.environ.get("TEXINPUTS", ""))
+        sources = directory / "sources"
+        shutil.copytree(
+            paper, sources, dirs_exist_ok=True,
+            ignore=shutil.ignore_patterns(
+                "main.pdf", "supplement.pdf", "*.aux", "*.bbl", "*.blg", "*.log",
+                "*.out", "*.toc", "*.fls", "*.fdb_latexmk", "*.synctex.gz",
+            ),
         )
-        env["BIBINPUTS"] = str(paper) + os.pathsep + os.environ.get("BIBINPUTS", "")
+        env = os.environ.copy()
+        # Use fresh bibliographies and local cross-references. The reference
+        # build's .bbl files must not hide newly cited entries in the rewrite.
+        # The rewrite's sections precede the old ones in the isolated sources.
+        env["TEXINPUTS"] = os.pathsep.join(
+            (str(out), str(sources / "rewrite"), str(sources),
+             os.environ.get("TEXINPUTS", ""))
+        )
+        env["BIBINPUTS"] = str(sources) + os.pathsep + os.environ.get("BIBINPUTS", "")
         def latex(source: Path) -> None:
             command = [latexmk, "-pdf", "-interaction=nonstopmode", "-halt-on-error",
                        "-file-line-error", f"-outdir={out}", str(source)]
@@ -70,8 +80,8 @@ def main() -> None:
 
         # The supplement first, so that the rewrite finds its supplement.aux
         # in the output directory before the old one in the reference.
-        latex(rewrite / "supplement.tex")
-        latex(rewrite / "main.tex")
+        latex(sources / "rewrite" / "supplement.tex")
+        latex(sources / "rewrite" / "main.tex")
         if args.supplement_output is not None:
             args.supplement_output.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(out / "supplement.pdf", args.supplement_output)

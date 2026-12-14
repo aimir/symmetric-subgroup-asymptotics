@@ -73,41 +73,30 @@ Since $\bar k\geq u\ell-1$ and $\ell\geq2$, the claim follows from
 \end{equation}
 which is equivalent to $(53/200)c+u/8192+1/16\leq(u-1)/8$.
 
-We bound $c$ by $\Omega(|L|)$, the number of prime factors of $|L|$
-counted with multiplicity. For $25\leq u=p^d<1024$ with $d\geq2$ and
-$u\neq32$, $L$ embeds in $\F_p^d\rtimes\GL_d(p)$, and
-\eqref{eq:affine-integer-charge} with $c\leq\Omega(p^d|\GL_d(p)|)$ is
-checked directly for these finitely many pairs $(p,d)$; the closest case
-is $u=27$. For a prime $u\geq29$, $c\leq\Omega(u(u-1))\leq1+\log(u)$,
-which is small enough. At $u=32$, Lemma~\ref{lem:gl5-gl6} gives at most
-three composition factors of prime order in the point stabilizer, so
-$c\leq8$. Finally, for $u\geq1024$, $|L|<p^{d^2+d}$ gives
-$c<(\log(u))^2+\log(u)<L_u^2+L_u$ with $L_u=\lfloor\log(u)\rfloor+1\geq11$,
-and $54272(L_u^2+L_u)+38400\leq25575\cdot2^{L_u-1}$. This proves the claim
-for $u\geq25$.
+Write $\Omega(m)$ for the number of prime factors of $m$, with
+multiplicity. Since $L\leq\F_p^d\rtimes\GL_d(p)$, we have
+$c\leq\Omega(p^d|\GL_d(p)|)$. Check~F6 verifies
+\eqref{eq:affine-integer-charge} with this bound for every allowed prime
+power $u<256$ except $7$ and $32$. At $u=32$,
+Lemma~\ref{lem:gl5-finite} instead gives $c\leq5+2=7$, which satisfies
+the inequality.
 
-The remaining degrees are the primes $7,11,13,17,19,23$.
-For prime local degree $p$, the stabilizer is cyclic of order
-dividing $p-1$, all chief factors have dimension one, and
+For $u\geq256$, put $b=\lfloor\log(u)\rfloor+1\geq9$.
+The order bound $|L|<p^{d^2+d}$ gives
+$c<(\log(u))^2+\log(u)<b^2+b$. At $b=9$,
 \[
- \eta_U\leq\lfloor \ell/2\rfloor\alpha(L),\qquad
- \alpha(L)\leq\log(p)/p+\alpha(C_{p-1}).
+ 25575\cdot2^{b-1}-54272(b^2+b)-38400=1624320>0.
 \]
-At $p=7$, $\alpha(L)<3/7+1/2+17/32=327/224$.
-For even $\ell$, the margin exceeds $9\ell/448>7\ell/1024$;
-for odd $\ell$, the floor gives $(9\ell+271)/448$ instead.
-For a cyclic group, $\alpha(C_m)\leq\log(m)/2$.
-At $p=11$, use $10^3<2^{10}$ to get $\alpha(L)<13/6$;
-the margin is then greater than $\ell/6-1/8\geq5\ell/48$.
-At $p=13$, $\alpha(L)<5/2$ gives margin
-$\ell/4-1/8\geq3\ell/16$. Both exceed $p\ell/1024$.
-For $p\geq17$, $\log(p-1)\leq(p-1)/4$ and
-$\log(p)/p<1/2$, so the margin exceeds
-\[
- \ell(p-5)/16-1/8\geq \ell(p-6)/16>p\ell/1024.
-\]
-The last inequality holds already at $p=17$. This exhausts the
-prime powers outside the seven stated degrees.
+The inequality persists when $b$ increases by one, since
+$(b+1)^2+(b+1)\leq2(b^2+b)$ for $b\geq2$.
+Together with $u\geq2^{b-1}$, this proves
+\eqref{eq:affine-integer-charge} throughout the tail.
+
+At $u=7$ the stabilizer divides $C_6$, so all chief factors have
+dimension one and $\alpha(L)<3/7+1/2+17/32=327/224$.
+Using $\eta_U\leq\lfloor\ell/2\rfloor\alpha(L)$, the margin exceeds
+$9\ell/448$ for even $\ell$ and $(9\ell+271)/448$ for odd $\ell$.
+Both exceed $7\ell/8192$.
 
 The top $T$ acts on $\ell\leq\bar k/2$ points, and $k\geq14$. For each action
 choose one block system and one chief series of $L$.

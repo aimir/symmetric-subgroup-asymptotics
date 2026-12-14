@@ -106,6 +106,46 @@ The last assertion follows by distinguishing an orbit and
 Lemma~\ref{M-lem:uniform-delta}.
 \end{proof}
 
+With the weights of Section~\ref{sec:typical}, put
+\[
+ \alpha_\eps(G)=\sum_{C_p\text{ a composition factor of }G}w_\eps(p).
+\]
+As before, nonabelian composition factors have weight zero.
+
+\begin{proposition}[Typical composition and affine bounds]\newresult
+\label{prop:typical-composition-affine}
+For a fixed finite group $G$ and every $(\eps,|G|)$-typical $J\leq S_r$,
+\[
+ \sd_J(G)\leq C_G(1+h_r)^{D_G}2^{\alpha_\eps(G)r}.
+\]
+For a fixed primitive affine $U=\F_p^d\rtimes R$ with $R\ne1$ and
+$\End_R(\F_p^d)=\F_{p^f}$, every $(\eps,|U|)$-typical $J$ satisfies
+\[
+ \sd_J(U)\leq C_U(1+h_r)^{D_R}
+       2^{[\alpha_\eps(R)+(f/d)w_\eps(p)]r}.
+\]
+Consequently, a finite list of such actions satisfying
+\begin{equation}\label{eq:typical-affine-criterion}
+ \alpha_0(R)+(f/d)w_0(p)<\bar k/8,\qquad k=p^d,
+\end{equation}
+gives a recurrence bound, with a quadratic-exponentially small error term.
+\end{proposition}
+\begin{proof}
+In the proof of Theorem~\ref{thm:composition-fibre}, every rank bound is
+applied to the kernel $F$ of a map from the same $J$ onto a quotient of
+$G$. Thus $[J:F]\leq|G|$, and typicality replaces $p^{ar/p}$ by
+$2^{aw_\eps(p)r}$; the semisimple factors are unchanged. In
+Proposition~\ref{prop:irreducible-affine}, the same substitution in
+$dm\leq d_p(F)$ changes $p^{fm}$ to $2^{(f/d)w_\eps(p)r}$, with
+$[J:F]=|R|\leq|U|$. This proves the bounds. For a finite list, choose
+$\eps>0$ preserving all the strict margins and use the largest $|U|$
+as the index bound. Distinguishing an orbit and
+Lemma~\ref{M-lem:uniform-delta} give exponentially small coefficients;
+the polynomial factors cost only $\mathcal O(\log(r+2))$. The atypical
+complements contribute $2^{-\Omega(n^2)}$ by Lemmas~\ref{lem:tail}
+and~\ref{lem:exceptional}.
+\end{proof}
+
 \begin{theorem}[Affine blocks]\label{thm:affine-chief}
 Let $U\leq S_k$ be transitive with $\ell\geq2$ blocks of size
 $u=p^a\geq2$, on each of which the block stabilizer acts as a primitive
