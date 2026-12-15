@@ -75,10 +75,9 @@ graph-kernel checks prove the actual homomorphisms, their exact images and
 both original kernels. The generic transport proof then recovers the full
 original subgroup with any exterior group, including nonabelian exteriors.
 Actual block restriction maps identify the physical carrier projections and
-their positive noncritical support. The
-[exporter](../../computations/python/export_lean_carriers.py) generates
-untrusted Lean witnesses from the committed data; neither GAP verdicts nor
-catalogue orders are proof premises. This establishes these four charts,
+their positive noncritical support. The Lean witnesses were generated from
+the committed data and are untrusted. Neither GAP verdicts nor catalogue
+orders are proof premises. This establishes these four charts,
 not the complete coverage contract below.
 
 ## 3. Complete coverage contract
