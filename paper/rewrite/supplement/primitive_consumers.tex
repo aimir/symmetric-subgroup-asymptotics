@@ -106,7 +106,7 @@ Proposition~\ref{prop:typical-composition-affine}.
 Every prime-order composition factor consumes a prime factor of $|R|$,
 and $f/d\leq1$, so its exponent at $\eps=0$ is at most
 \[
- B(p,d)=w_0(p)+\sum_q\nu_q(|\GL_d(p)|)w_0(q),
+ B(p,d)=\eta_p+\sum_q\nu_q(|\GL_d(p)|)\eta_q,
 \]
 where $\nu_q$ denotes the $q$-adic valuation. Check~F5 gives
 $B(p,d)<\bar k/8$ for $5\leq k<128$ outside
@@ -115,9 +115,9 @@ verifies~\eqref{eq:typical-affine-criterion} using the actual composition
 factors of the point stabilizers. The only improved bound on $f/d$ needed
 there is $1/2$ for the nonabelian stabilizer of order $21$ in degree eight.
 
-For $128\leq k<1024$, use $w_0(q)\leq\log(q)/4$ and $w_0(p)<1/2$ to get
+For $128\leq k<1024$, use $\eta_q\leq\log(q)/4$ and $\eta_p<1/2$ to get
 \[
- \alpha_0(R)+(f/d)w_0(p)
+ \alpha_0(R)+(f/d)\eta_p
  <\tfrac14(\log(k))^2+\tfrac12<(k-1)/8.
 \]
 The last inequality is $2^t>2t^2+5$ for $t=\log(k)\geq7$:
@@ -131,7 +131,10 @@ seven it is a subgroup of $C_6$. Their typical composition exponents are
 at most $1/4$ and $5/8$, respectively, below $\bar k/8$.
 Lemma~\ref{lem:derived-affine} gives the sum of this top term and an
 affine term with exponent at most $\log(p)/p$, also strictly below
-$\bar k/8$. Direct pointing and Lemma~\ref{lem:exceptional} apply.
+$\bar k/8$. Therefore, Theorem~\rref{thm:one-orbit} applies, with two
+triples with $v=0$ and with $d$ equal to $4$ times these exponents, plus
+$4\eps$ for the first. By Lemma~\rref{lem:ranks}, its last statement lets
+us ignore the complements that are not typical.
 
 At degree nine, let $C=R\cap\{\pm I\}$ and $P=R/C\leq S_4$,
 using the action on the four projective points. For each $N\lhd R$,
@@ -143,14 +146,15 @@ Consequently, with $\nu(R)$ the number of normal subgroups of $R$,
  \sd_J(R)\leq\nu(R)|\Hom(J,C_2)|\sd_J(P).
 \]
 On typical complements the right side is at most
-$\nu(R)2^{(1/4+\eps)r}\sd_J(P)$. The moment bound
-of Lemma~\ref{M-lem:quotient-moment}, with $v=4$, and the proof of
-Theorem~\ref{M-thm:fusion} therefore give a recurrence bound for this
-term: its cost is $4+8(1/4+\eps)<8$ for small $\eps$.
-The group $R\leq\GL_2(3)$ is soluble, so
-Lemma~\ref{lem:derived-affine} adds only a term of exponent at most
-$\log(3)/3<1$. Direct pointing handles it. Lemma~\ref{lem:exceptional}
-again handles the atypical complements.
+$\nu(R)2^{(1/4+\eps)r}\sd_J(P)$, and $\sd_J(P)\leq\tau(J,S_4)$ since
+$P\leq S_4$. This gives the triple $(\nu(R),1+4\eps,4)$ of
+Theorem~\rref{thm:one-orbit}, and $1+4\eps+4/2<4=\lfloor9/2\rfloor$ for
+small $\eps$. The group $R\leq\GL_2(3)$ is soluble, so
+Lemma~\ref{lem:derived-affine} adds only a term $|V|\mu_R2^{\eta r}$ with
+$\eta\leq\log(3)/3<1$, which gives the triple $(|V|\mu_R,4\eta,0)$.
+Therefore, Theorem~\rref{thm:one-orbit} applies, and by
+Lemma~\rref{lem:ranks}, its last statement lets us ignore the complements
+that are not typical.
 \end{proof}
 
 \begin{lemma}[The degree-$32$ point stabilizers]\label{lem:gl5-finite}

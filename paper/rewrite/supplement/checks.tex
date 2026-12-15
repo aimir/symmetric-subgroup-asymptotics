@@ -11,13 +11,15 @@ series using GAP's exact algorithms and the pinned primitive-group library.
 $N=M_0<M_1<\cdots<M_s=M$ of $U$, elementary abelian layers $M_i/M_{i-1}$
 of exponent $p_i$, and an epimorphism $T\to U/M$ with $T\leq S_v$.
 Here $T$ is a block action of $U$ with kernel contained in $M$, or a faithful
-permutation representation of $U/M$. Its \emph{cost} is $v+8\lambda_0$, with
-$\lambda_0=\sum_i\mu_iw_0(p_i)$ as in
-Proposition~\ref{prop:typical-prefix}: $w_0(2)=1/4$, $w_0(3)=3/8$ and
-$w_0(p)=\log(p)/p$ for $p\geq5$, and $\mu_i$ is $\mu(M_i/M_{i-1})$ for the
-action of $U/M_i$. By Corollary~\ref{cor:typical-fusion}, a finite list of
-such pairs with costs below $\bar k$ gives a recurrence bound, including
-for $2$-group complements without fixed points.
+permutation representation of $U/M$. Its \emph{cost} is $v+8\lambda$, with
+$\lambda=\sum_i\mu_i\eta_{p_i}$ as in
+Proposition~\rref{prop:lifting}: $\eta_2=1/4$, $\eta_3=3/8$ and
+$\eta_p=\log(p)/p$ for $p\geq5$, and $\mu_i$ is $\mu(M_i/M_{i-1})$ for the
+action of $U/M_i$. A cost below $\bar k$ means that
+$4\lambda+v/2<\lfloor k/2\rfloor$. By Corollary~\rref{cor:lifting}, if
+every quotient of each action in a finite list has a chain of cost below
+$\bar k$, then the subgroups with an orbit having one of these actions
+satisfy a recurrence bound.
 
 \begin{proposition}[F1: transitive $2$-groups of degree eight]\newresult
 \label{prop:F1}
@@ -152,14 +154,14 @@ Theorem~\ref{thm:primitive-compression}).
 \begin{samepage}
 \begin{proposition}[F5: small affine primitive actions]\newresult
 \label{prop:F5}
-Use the weights $w_0$ of Section~\ref{sec:typical}, and write
+Use the numbers $\eta_p$ of Section~\rref{subsec:lifting}, and write
 $\alpha_0(R)$ for their sum over the prime-order composition factors of
 $R$, with multiplicity.
 \begin{enumerate}
 \item For every prime power $5\leq k=p^d<128$ outside
 $\{5,7,8,9,16,32\}$,
 \[
- w_0(p)+\sum_{q\mid|\GL_d(p)|}\nu_q(|\GL_d(p)|)w_0(q)
+ \eta_p+\sum_{q\mid|\GL_d(p)|}\nu_q(|\GL_d(p)|)\eta_q
  <\bar k/8,
 \]
 where the sum is over primes and $\nu_q$ is the $q$-adic valuation.

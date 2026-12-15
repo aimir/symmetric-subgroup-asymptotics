@@ -13,8 +13,8 @@
 # that is a nonabelian minimal normal subgroup of U/M_{i-1} costs nothing.
 #
 # Weights, in units of r/8:  w(2) = 2, w(3) = 3 (typical complements, the
-# Proposition "typical prefix" of the supplement) and w(p) = 8 log2(p)/p for
-# p >= 5 (worst case).  The criterion holds if the cost is below
+# proposition on lifting epimorphisms in Section 4 of paper/rewrite) and
+# w(p) = 8 log2(p)/p for p >= 5 (worst case).  The criterion holds if the cost is below
 # kbar = k - (k mod 2).
 #
 # Floating-point weights, GAP's NormalSubgroups and the MeatAxe are trusted;

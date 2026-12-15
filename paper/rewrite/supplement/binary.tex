@@ -12,10 +12,11 @@ elements, so its trivial quotients have dimension at most $B_a$.
 
 \begin{corollary}\newresult\label{cor:binary-typical}
 Let $U$ be a transitive $2$-group of degree $k=2\ell$ with
-$16\leq k\leq512$, and let $N\lhd U$. Then $U/N$ has a chain as in
-Proposition~\ref{prop:typical-prefix} with $v=\ell$ and
+$16\leq k\leq512$, and let $N\lhd U$. Then $U/N$ has normal subgroups
+as in Proposition~\rref{prop:lifting} for which $B$ is a quotient of a
+subgroup of $S_\ell$, and
 \[
- k-v-8\lambda_0\geq2^a-2B_a\geq2,\qquad\ell=2^a.
+ k-\ell-8\lambda\geq2^a-2B_a\geq2,\qquad\ell=2^a.
 \]
 \end{corollary}
 
@@ -24,31 +25,23 @@ The orbits of a central involution form a system of $\ell$ blocks of size
 two, as in the proof of Lemma~\ref{M-lem:binary-permutation-rank}. Let $K$
 be its kernel and $T\leq S_\ell$ the action on the blocks, and take the
 chain with one term $A_1=KN/N$, so that $B=U/KN$ is a quotient of $T$.
-Since $B$ is a $2$-group, the trivial module is its only simple module over
-$\F_2$, so $\mu(A_1)=\dim A_1^B$. Let $L\leq K\leq\F_2^\ell$ be the preimage
+Since $B$ is a $2$-group, $\mu(A_1)=\dim A_1^B$, as in
+Section~\rref{subsec:lifting}. Let $L\leq K\leq\F_2^\ell$ be the preimage
 of $A_1^B$. It is a submodule of the permutation module of $T$ with a
 trivial quotient of dimension $d=\dim A_1^B$, so $d\leq B_a$. Hence
-$v+8\lambda_0=\ell+2d\leq2^a+2B_a$. For $a=3$ this is $14<16$, and
+$\ell+8\lambda=\ell+2d\leq2^a+2B_a$. For $a=3$ this is $14<16$, and
 $2^a-2B_a$ increases with $a$.
 \end{proof}
 
-For $k=2^i$ with $3\leq i\leq9$, let $T_k(N)$ be the normalized number of
-$2$-subgroups of $S_{2N}$ without fixed points that have an orbit of length
-$k$ whose action is not critical. For $k\geq16$ every pair $(U,N)$ of that
-degree has a chain of cost less than $k$ by Corollary~\ref{cor:binary-typical},
-and for $k=8$ by check~F1. Corollary~\ref{cor:typical-fusion}, applied to
-these finitely many pairs with the complements restricted to $2$-subgroups
-without fixed points, gives
-\begin{equation}\label{eq:binary-middle}
- T_k(N)\leq\eta_k(N)+\kappa_k(N,N-k/2)f_{N-k/2},\qquad
- \eta_k(N)=2^{-\Omega(N^2)},\quad\kappa_k(N,N-k/2)=2^{-\Omega(N)}.
-\end{equation}
-The subgroups used in the moment bound of
-Proposition~\ref{prop:typical-prefix} may have fixed points, so the moment is
-bounded by $s_{r+qv}$; only the complements in the sums are $2$-groups
-without fixed points. The complement of an orbit of a $2$-group without fixed
-points is again a $2$-group without fixed points, so the coefficients are on
-the numbers $f_M$.
+For $k=2^i$ with $3\leq i\leq9$, let $\mathcal K_k$ be the set of
+transitive $2$-groups of degree $k$ whose action is not critical. For
+$k\geq16$, every quotient of every group in $\mathcal K_k$ has a chain of
+cost less than $k$ by Corollary~\ref{cor:binary-typical}, and for $k=8$ by
+check~F1. Therefore, by Corollary~\rref{cor:lifting}, applied to the
+finite set $\mathcal K_k$, the subgroups of $S_n$ with an orbit whose
+action is in $\mathcal K_k$ satisfy a recurrence bound in the sense of
+Definition~\rref{def:rb}. In particular, so do the $2$-subgroups of
+$S_{2N}$ without fixed points that have such an orbit.
 
 \subsection{The regular action of \texorpdfstring{$C_4$}{C4}}
 
@@ -115,7 +108,7 @@ Pascal's identity gives $B_{j+1}\leq2B_j$. Since $B_9=126$,
  \geq\frac\ell{512}=\frac{k}{1024}\qquad(j\geq9).
 \]
 There are $2^{o(k^2)}$ transitive actions of degree $k$, so
-Lemma~\ref{lem:concrete-menu-mass} verifies the weight hypothesis.
+Section~\ref{sec:menu-mass} verifies the weight hypothesis.
 Theorem~\ref{M-thm:parametric}, with $k_0=1024$ and $\rho=1/1024$, now
 bounds all subgroups having one of these orbit actions, and hence the
 stated subfamily. Its coefficients are supported on $r=2N-k=2M$, with
@@ -142,10 +135,14 @@ and $4$ other than $C_4$ are critical, and so is $2^{1+4}_+$ in degree $8$
 least $16$ is noncritical.
 
 Case~(a) is Theorem~\ref{thm:binary-unbounded}. Cases~(b) and~(c)
-are~\eqref{eq:binary-middle} for the finitely many values $k=8,16,\dots,512$.
+follow from Corollary~\rref{cor:lifting}, as above, for the finitely many
+values $k=8,16,\dots,512$.
 Case~(d) is Proposition~\ref{prop:binary-c4}. Restricting to the subgroups not
-covered by an earlier case only decreases the count. Adding the four
-estimates, and using $f_M\leq a_{2M}$,
+covered by an earlier case only decreases the count. A recurrence bound in
+the sense of Definition~\rref{def:rb} has the
+form~\eqref{M-eq:proved-binary-recurrence}, with all its coefficients on an
+index $r<2N$ at which $a_r$ is largest. Adding the four estimates, and
+using $f_M\leq a_{2M}$, therefore
 gives~\eqref{M-eq:proved-binary-recurrence}. No bound on the numbers $a_r$
 was used.
 \end{proof}

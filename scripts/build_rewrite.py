@@ -6,8 +6,9 @@ supplement, paper/rewrite/supplement.tex, refers to the current paper, so
 the current paper is built first (with build_paper.py) unless --reference
 names a directory that already holds its main.aux and supplement.aux. The
 rebuilt supplement is built next, against the current paper's labels, and
-then the rewrite, which refers to the rebuilt supplement. TeX intermediates
-stay in the build directory.
+then the rewrite, which refers to the rebuilt supplement. The supplement
+also refers to the rewrite, so it is built once more at the end. TeX
+intermediates stay in the build directory.
 """
 
 from __future__ import annotations
@@ -82,6 +83,8 @@ def main() -> None:
         # in the output directory before the old one in the reference.
         latex(sources / "rewrite" / "supplement.tex")
         latex(sources / "rewrite" / "main.tex")
+        # The supplement's references to the rewrite need the rewrite's main.aux.
+        latex(sources / "rewrite" / "supplement.tex")
         if args.supplement_output is not None:
             args.supplement_output.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(out / "supplement.pdf", args.supplement_output)

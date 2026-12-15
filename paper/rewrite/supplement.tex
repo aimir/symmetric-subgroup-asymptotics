@@ -3,11 +3,14 @@
 % general results that will move into the paper as the rewrite reaches them,
 % grouped by the section of the rewrite they belong to. References with the
 % prefix M point to the current paper (../main.tex), whose labels the build
-% copies in as currentmain.aux. Build with scripts/build_rewrite.py.
+% copies in as currentmain.aux, and references with the prefix R point to the
+% rewrite (main.tex here). Build with scripts/build_rewrite.py.
 \documentclass[11pt]{article}
 \input{preamble}
 \hypersetup{pdftitle={The number of subgroups of the symmetric group: supplement (rewrite)}}
 \externaldocument[M-]{currentmain}
+\externaldocument[R-]{main}
+\newcommand{\rref}[1]{R\ref{R-#1}}
 \renewcommand{\thesection}{S\arabic{section}}
 \makeatletter
 \renewcommand*\l@section[2]{%

@@ -5,9 +5,9 @@ general results that are not yet in the rewritten paper; each of them will
 move into the section of the paper named in its first paragraph, and
 Part~II will then disappear. Results marked \newresult{} are new in this
 version and have not yet been checked by the author. References of the form
-``Theorem~5.6'' point to the current version of the paper, and numbers with
-the prefix S refer to this supplement, except where ``the previous
-supplement'' is named.
+``Theorem~5.6'' point to the current version of the paper, numbers with the
+prefix R point to the rewritten paper, and numbers with the prefix S refer
+to this supplement, except where ``the previous supplement'' is named.
 \end{abstract}
 
 \section*{Notation}
@@ -15,10 +15,17 @@ supplement'' is named.
 We use the notation of the paper, in particular
 Section~\ref{M-sec:prelim}. Thus $a_n=s_n/s_n^*$,
 $\omega(n,r)=n!\,s_r^*/(r!\,s_n^*)$, $\sd_J(X)$ is the number of subdirect
-products of $X\times J$, $N(U)$ is the normalizer in $S_k$ of a
+products of $X\times J$, $\tau(J,R)$ is the number of subgroups of
+$J\times R$ that project onto $J$, as in Section~\rref{sec:one-orbit}, $N(U)$ is the normalizer in $S_k$ of a
 transitive group $U\leq S_k$, and $\bar k=2\lfloor k/2\rfloor$. A
 \emph{recurrence bound} is an inequality of the form
-\eqref{M-eq:transfer-estimate}; a transitive action, or a class of them,
+\eqref{M-eq:transfer-estimate}. This is equivalent to
+Definition~\rref{def:rb}: since $a_0=1$, a bound of the
+form~\eqref{M-eq:transfer-estimate} implies the bound of
+Definition~\rref{def:rb}, and conversely that bound has the
+form~\eqref{M-eq:transfer-estimate}, with $\eta(n)=0$ and all the
+coefficients on an index $r<n$ at which $a_r$ is largest. A transitive
+action, or a class of them,
 \emph{gives a recurrence bound} if the subgroups having an orbit with such
 an action satisfy one. If a transitive group preserves a system of
 blocks, its \emph{local action} is the action of a block stabilizer on its
@@ -34,16 +41,19 @@ Section~\ref{M-sec:binary}.
 
 In the proofs of recurrence bounds the complements $J$ are split into
 \emph{typical} and \emph{exceptional} ones. The exceptional complements are
-few and contribute to the error term. In Section~\ref{sec:typical} the
-split is by the ranks of the subgroups of bounded index of $J$; elsewhere,
-as in the paper, it is by whether a weight $h(J)$ exceeds a threshold.
+few and contribute to the error term. In Section~\rref{subsec:lifting}
+and Section~\ref{sec:typical} the split is by the ranks of the subgroups of
+bounded index of $J$, and the last statement of
+Theorem~\rref{thm:one-orbit} handles the exceptional complements;
+elsewhere, as in the current paper, it is by whether a weight $h(J)$
+exceeds a threshold.
 
 \section*{What changed}
 \addcontentsline{toc}{section}{What changed}
 The previous supplement had Sections S1--S25. The table records where each
 of them went: the first column uses the previous numbering, the last one
 the numbering of this supplement. ``Typical'' refers to the method of
-Section~\ref{sec:typical}.
+Section~\rref{subsec:lifting} and Section~\ref{sec:typical}.
 
 \begin{center}
 \small
@@ -52,7 +62,7 @@ Section~\ref{sec:typical}.
 old & contents & now\\
 \midrule
 \endhead
-S1 & summing over actions of growing degree & condensed into Section~\ref{sec:menu-mass}\\
+S1 & summing over actions of growing degree & condensed into Theorem~\rref{thm:one-orbit} and Section~\ref{sec:menu-mass}\\
 S2 & faithful tuples of characters & removed: no longer used\\
 S3 & relative ranks & removed: no longer used\\
 S4 & chief factors & Section~\ref{sec:chief-fibres}, with typical composition-factor bounds\\
