@@ -1,7 +1,7 @@
 module
 
 public import SymmetricSubgroupAsymptotics.GroupTheory.ChiefNormalStep
-public import SymmetricSubgroupAsymptotics.GroupTheory.PrimeRelativeFiltration
+public import SymmetricSubgroupAsymptotics.GroupTheory.PrimeLayerVanishing
 
 @[expose] public section
 

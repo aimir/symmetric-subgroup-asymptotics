@@ -1,5 +1,8 @@
 import SymmetricSubgroupAsymptotics.GroupTheory.RankOneSharpOrderCubeNumerics
-import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.CFSGTypeARankOneComponentOrderCube
+import SymmetricSubgroupAsymptotics.GroupTheory.ComponentOrderCubeWreathNumerics
+import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleRawChart
+import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.CFSGPSLTwoLeastIndexOrder
+import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.CFSGTypeAProperIndexOrderBudget
 import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.CFSGPSLTwoBorelCardinality
 
 /-! The SAME original PSL2 model has order at most q^3 from its

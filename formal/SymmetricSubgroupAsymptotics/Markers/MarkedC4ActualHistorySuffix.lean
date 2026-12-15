@@ -1,4 +1,5 @@
-import SymmetricSubgroupAsymptotics.Markers.MarkedC4ActualRawProjectionHistory
+import SymmetricSubgroupAsymptotics.Markers.MarkedC4ActualFullPhysicalWordPeel
+import SymmetricSubgroupAsymptotics.Markers.MarkedC4ActualPeelNormalChains
 
 /-! The suffix of a raw marked peel has EXACTLY the remaining original
 normal-chain entries. This is the closure needed to recurse inside one

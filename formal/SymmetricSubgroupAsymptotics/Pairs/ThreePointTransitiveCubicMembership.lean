@@ -1,4 +1,5 @@
-import SymmetricSubgroupAsymptotics.Pairs.TwoBinaryThreePermutationCoordinates
+import SymmetricSubgroupAsymptotics.GroupTheory.CubicBinaryQuotientCoordinates
+import SymmetricSubgroupAsymptotics.GroupTheory.PermutationPolynomialOrbitGenerators
 import SymmetricSubgroupAsymptotics.GroupTheory.ProductBlockFrameTransitiveTop
 
 /-! The cubic used in the physical two-head coordinates is an element

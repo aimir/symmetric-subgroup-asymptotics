@@ -1,4 +1,3 @@
-import SymmetricSubgroupAsymptotics.Binary.Eight.BinaryEightRegularTopCoverPilotNine
 import SymmetricSubgroupAsymptotics.Binary.BinaryMenuCayley
 
 /-! Three further exact original-point inclusions after the selected9

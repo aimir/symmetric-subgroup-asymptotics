@@ -1,6 +1,7 @@
 module
 
-public import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.Serre.CFSGSerreDiagramTwistGraph
+public import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.Serre.CFSGSerreDiagramModel
+public import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.Serre.CFSGSerreTwistGraphProjection
 public import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
 public import Mathlib.Data.Fin.Rev
 public import Mathlib.Tactic.FinCases

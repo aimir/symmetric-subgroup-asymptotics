@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.Binary.DerivedFourNormalDenominators
+import SymmetricSubgroupAsymptotics.Binary.SmallDerivedNormalFBounds
 
 /-! A derived subgroup of order at most four leaves only central order-two
 denominators in a nonabelian quotient. Thus three small centre calculations

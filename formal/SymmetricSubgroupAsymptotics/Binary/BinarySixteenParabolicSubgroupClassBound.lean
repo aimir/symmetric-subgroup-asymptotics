@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Binary.Four.BinaryFourFunctionalStabilizerClassBound
 import SymmetricSubgroupAsymptotics.GroupTheory.AbelianSemidirectDualStabilizerClassBound
-import SymmetricSubgroupAsymptotics.Binary.BinarySixteenElementSemidirectClassGap
+import SymmetricSubgroupAsymptotics.Binary.FiniteBinaryFourCentralizerSharpBound
 
 /-! The literal index-two translation intersection and every nonzero
 dual stabilizer receive the same affine-eight parabolic bound. Smaller

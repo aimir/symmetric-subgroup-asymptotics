@@ -1,7 +1,6 @@
 module
 
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.F4.CFSGFFourE6MiddleWeylCoordinateSteps
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.CFSGFiniteActionPathCertificate
 public import Mathlib.Data.List.OfFn
 
 @[expose] public section

@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.LMMUniformRectangularLiftCost
+import SymmetricSubgroupAsymptotics.GroupTheory.WeakTransitivePolylogAbsorption
 
 /-! The whole-base lift rectangle with any fixed logarithmic power.
 Power2 is the actual simple-kernel/top-rank contribution. The finite

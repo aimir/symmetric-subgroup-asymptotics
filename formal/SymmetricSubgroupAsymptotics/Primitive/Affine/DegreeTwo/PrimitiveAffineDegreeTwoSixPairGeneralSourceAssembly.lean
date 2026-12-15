@@ -1,4 +1,5 @@
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoSourceResidualAssembly
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoPairTopCatalogues
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoSixPairSourceCatalogue
 
 /-! The exact six-pair residual endpoint accepts any already integrated
 source/Yoneda alternative on the ACTUAL representative. This permits

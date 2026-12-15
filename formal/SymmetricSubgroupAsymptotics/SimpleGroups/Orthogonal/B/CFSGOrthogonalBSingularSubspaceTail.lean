@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.B.CFSGOrthogonalBSingularSubspaceAction
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.B.CFSGOrthogonalBPointAction
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.CFSGPolarSubspaceCardinality
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.B.CFSGOrthogonalBTailLinearExtension
 

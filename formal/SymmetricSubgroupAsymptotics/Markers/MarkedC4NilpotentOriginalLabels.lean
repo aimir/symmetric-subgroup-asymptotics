@@ -1,4 +1,5 @@
-import SymmetricSubgroupAsymptotics.Markers.MarkedC4NilpotentCompressedEquiv
+import SymmetricSubgroupAsymptotics.Markers.MarkedC4CoprimeGridEquivariance
+import SymmetricSubgroupAsymptotics.Markers.MarkedC4NilpotentCompressedImages
 import SymmetricSubgroupAsymptotics.Markers.MarkedC4PhysicalGridLabels
 
 /-! Finite original-label codes for actual nilpotent permutation sources.

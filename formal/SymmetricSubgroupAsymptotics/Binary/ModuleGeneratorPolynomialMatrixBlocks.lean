@@ -1,4 +1,5 @@
-import SymmetricSubgroupAsymptotics.GroupTheory.ModuleGeneratorMatrixPolynomialFibres
+import SymmetricSubgroupAsymptotics.GroupTheory.RepresentationPolynomialGeneratorBound
+import SymmetricSubgroupAsymptotics.GroupTheory.SchurIsotypicGenerators
 import Mathlib.LinearAlgebra.Pi
 
 /-! Independent matrix blocks can share one generator. Within block i,

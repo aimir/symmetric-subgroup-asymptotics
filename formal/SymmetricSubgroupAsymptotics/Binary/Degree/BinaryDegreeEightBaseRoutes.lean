@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Binary.Carrier.BinaryCarrierAlphabetWordClosure
+public import SymmetricSubgroupAsymptotics.Binary.Carrier.BinaryCarrierSourceExtraction
 public import SymmetricSubgroupAsymptotics.Binary.BinaryActionCoverage8
 
 @[expose] public section

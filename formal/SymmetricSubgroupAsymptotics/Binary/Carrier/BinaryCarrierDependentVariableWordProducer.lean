@@ -1,6 +1,7 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Binary.Carrier.BinaryCarrierActualRoutedSourceCode
+public import SymmetricSubgroupAsymptotics.Binary.Carrier.BinaryCarrierActualDecoratedProducer
+public import SymmetricSubgroupAsymptotics.Binary.Carrier.BinaryCarrierRoutedWordClosure
 
 @[expose] public section
 

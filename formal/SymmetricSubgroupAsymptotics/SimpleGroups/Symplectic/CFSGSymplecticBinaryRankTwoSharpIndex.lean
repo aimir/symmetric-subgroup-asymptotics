@@ -1,5 +1,7 @@
 import SymmetricSubgroupAsymptotics.SimpleGroups.Symplectic.CFSGSymplecticBinarySiegelSharpIndex
-import SymmetricSubgroupAsymptotics.SimpleGroups.Symplectic.CFSGSymplecticBinaryRankTwoIndex
+import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGConjugateSubgroupDegree
+import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGSimpleIndexTransport
+import SymmetricSubgroupAsymptotics.SimpleGroups.Symplectic.CFSGSymplecticProjectiveRealization
 
 /-! The sharper uniform orbit estimate applies to the SAME original
 simple C2 model in characteristic two. It proves q(q-1)^2<=2[ G:H ]

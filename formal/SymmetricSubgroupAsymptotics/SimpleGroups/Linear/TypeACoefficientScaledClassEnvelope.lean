@@ -1,4 +1,5 @@
-import SymmetricSubgroupAsymptotics.Binary.BinaryWeightedMultisetClassEnvelope
+import SymmetricSubgroupAsymptotics.Binary.BinaryWeightedMultisetCodes
+import SymmetricSubgroupAsymptotics.GroupTheory.FiniteCoefficientMultisetCardinality
 import Mathlib.Tactic.Ring
 
 /-! The uniform binary coefficient code pays the scaled class budget

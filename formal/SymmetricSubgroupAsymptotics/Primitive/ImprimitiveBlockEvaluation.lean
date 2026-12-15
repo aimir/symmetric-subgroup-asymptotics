@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Primitive.ChiefBlockKernel
+public import SymmetricSubgroupAsymptotics.GroupTheory.ChiefOrbitEvaluation
 public import Mathlib.GroupTheory.GroupAction.Hom
 
 @[expose] public section

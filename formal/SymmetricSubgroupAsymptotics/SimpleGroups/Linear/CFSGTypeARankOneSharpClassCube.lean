@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.SLTwoSharpConjugacyClassBound
-import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.CFSGTypeARankOneClassCube
+import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.CFSGTypeARankOneSharpComponentOrderCube
 import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.RankOneSharpClassCubeNumerics
 
 /-! The same literal SL2-to-original-PSL2 quotient transfers the sharper

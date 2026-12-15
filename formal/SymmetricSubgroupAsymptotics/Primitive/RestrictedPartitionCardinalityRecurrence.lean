@@ -1,4 +1,7 @@
-import SymmetricSubgroupAsymptotics.Primitive.PartitionFibonacciBound
+import Lean.Elab.Tactic.Omega
+import Mathlib.Combinatorics.Enumerative.Partition.Basic
+import Mathlib.Data.Finite.Card
+import Mathlib.Data.Nat.Fib.Basic
 
 /-! Exact restricted-partition recurrence by removing one occurrence
 of the largest allowed part. The natural-number program counts via

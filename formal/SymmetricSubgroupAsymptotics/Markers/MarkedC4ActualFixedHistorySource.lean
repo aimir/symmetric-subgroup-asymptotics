@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.Markers.MarkedC4ActualHistorySchedule
-import SymmetricSubgroupAsymptotics.Markers.MarkedC4ActualMarkedWordPullback
+import SymmetricSubgroupAsymptotics.Markers.MarkedC4ActualOriginalWordPullback
 
 /-! The per-step epi source is EXACTLY the image of the raw suffix source
 under the CURRENT fixed normal quotients. Its next original chain schedule

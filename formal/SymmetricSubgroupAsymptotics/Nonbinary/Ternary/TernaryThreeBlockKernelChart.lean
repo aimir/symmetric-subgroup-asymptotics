@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Nonbinary.TransitiveTernaryHeadBound
+public import SymmetricSubgroupAsymptotics.GroupTheory.PermutationThreeGroupRank
 public import SymmetricSubgroupAsymptotics.GroupTheory.DegreeTwentySevenClosure
 public import SymmetricSubgroupAsymptotics.Nonbinary.DegreeTwelveCoherentTernaryCoordinates
 public import SymmetricSubgroupAsymptotics.Binary.OriginalKernelArbitraryNormalQuotient

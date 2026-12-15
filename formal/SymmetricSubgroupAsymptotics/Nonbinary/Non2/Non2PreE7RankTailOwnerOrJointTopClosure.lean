@@ -1,7 +1,8 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7RankTailNumericalClosure
-public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7Sns2OwnerOrJointTopClosure
+public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7Sns2ExhaustionClosure
+public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7Sns2ResidualJointTop
 
 @[expose] public section
 

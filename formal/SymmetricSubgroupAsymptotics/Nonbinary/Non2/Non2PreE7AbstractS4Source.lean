@@ -1,7 +1,9 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7SmallAdditiveRecoveredNumerics
-public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7SmallAdditiveNumericalInstances
+public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7RankTailSourceDichotomyClosure
+public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7S3LocalAdditive
+public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7SaprimDegreeFive
 
 @[expose] public section
 

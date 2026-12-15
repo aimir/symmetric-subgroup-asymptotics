@@ -1,7 +1,7 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Markers.MarkedC4WeightedEncoding
-public import SymmetricSubgroupAsymptotics.Markers.MarkedC4MomentGraphs
+public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7F20MarkedC4Numerics
 public import Mathlib.GroupTheory.Solvable
 
 @[expose] public section

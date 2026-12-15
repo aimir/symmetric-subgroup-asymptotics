@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Binary.BinaryNormalParentSteps
+public import SymmetricSubgroupAsymptotics.Binary.BinaryNormalGeneratorChecks
 
 @[expose] public section
 

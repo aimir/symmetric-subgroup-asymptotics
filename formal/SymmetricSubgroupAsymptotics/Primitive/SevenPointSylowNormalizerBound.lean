@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.GroupTheory.FiniteCyclicNormalizerCardBound
-import SymmetricSubgroupAsymptotics.Primitive.ElevenCycleOddInverter
 import Mathlib.GroupTheory.Sylow
+import Mathlib.GroupTheory.Perm.Centralizer
 
 /-! The normalizer of an actual order-seven subgroup in a faithful
 seven-point action has order at most42. The centralizer is bounded by

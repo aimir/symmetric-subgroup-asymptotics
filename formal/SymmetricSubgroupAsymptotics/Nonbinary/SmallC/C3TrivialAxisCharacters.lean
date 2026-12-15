@@ -1,7 +1,6 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Nonbinary.SmallC.C3EpimorphismCharacters
-public import SymmetricSubgroupAsymptotics.Nonbinary.SmallC.C1RetainedAnnihilator
 
 @[expose] public section
 

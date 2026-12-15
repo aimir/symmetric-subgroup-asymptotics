@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.Hermitian.CFSGHermitianOpposedPointFixation
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.Hermitian.CFSGHermitianPointFunctionals
 
 @[expose] public section
 

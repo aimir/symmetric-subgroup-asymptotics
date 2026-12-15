@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.Primitive.Affine.LargePrimitiveSmallFibreClassNumerics
+import SymmetricSubgroupAsymptotics.GroupTheory.IntegerLogSquareRootCeilingCertificate
 import SymmetricSubgroupAsymptotics.GroupTheory.RankOneSharpOrderCubeNumerics
 
 /-! The actual affine order n^(log₂n+1) pays the small-fibre cube from

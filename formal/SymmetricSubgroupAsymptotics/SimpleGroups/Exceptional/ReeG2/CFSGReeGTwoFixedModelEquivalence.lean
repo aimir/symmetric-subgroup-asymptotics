@@ -1,7 +1,7 @@
 module
 
 public import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.Serre.CFSGSerreFixedModelEquivalence
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.ReeG2.CFSGReeGTwoOriginalGraph
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.ReeG2.CFSGReeGTwoOriginalAutomorphism
 
 @[expose] public section
 

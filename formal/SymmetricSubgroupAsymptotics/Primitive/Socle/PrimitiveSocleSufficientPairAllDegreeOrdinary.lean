@@ -1,7 +1,7 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleTypeDCompleteOneFactorOrdinaryTail
-public import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleModelSharpPairAllDegreeOrdinary
+public import SymmetricSubgroupAsymptotics.GroupTheory.SmallSharpOuterPairNumerics
 
 @[expose] public section
 

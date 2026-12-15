@@ -1,4 +1,7 @@
-import SymmetricSubgroupAsymptotics.SimpleGroups.Bounds.SporadicMonsterFromOthers
+import SymmetricSubgroupAsymptotics.SimpleGroups.Bounds.GuardedSporadicIndexCallbacks
+import SymmetricSubgroupAsymptotics.SimpleGroups.Bounds.GuardedSporadicNormalizerCallbacks
+import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.Native.NativeExtendedCatalogueSolubleGeneration
+import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.Native.NativeExtendedCatalogueSufficientSimpleIndex
 import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.Thompson.ThAvoidingClassification
 
 /-! The Th and Monster entries of the two sporadic hypothesis lists follow from the other entries

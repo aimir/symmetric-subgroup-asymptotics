@@ -1,7 +1,8 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Binary.OriginalBinaryAffineLargeComplementaryTail
-public import SymmetricSubgroupAsymptotics.Binary.OriginalBinaryAffineReducedFiniteDominantFrontier
+public import SymmetricSubgroupAsymptotics.Binary.OriginalBinaryAffineReducedDominantPrimeTail
+public import SymmetricSubgroupAsymptotics.Binary.OriginalBinaryAffineZeroMatchingPrimeTail
 
 @[expose] public section
 

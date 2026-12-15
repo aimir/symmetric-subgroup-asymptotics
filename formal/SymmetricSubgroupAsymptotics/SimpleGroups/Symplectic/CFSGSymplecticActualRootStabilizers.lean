@@ -1,7 +1,6 @@
 module
 
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Symplectic.CFSGSymplecticActualNaturalRootLines
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Symplectic.CFSGSymplecticRootLineStabilizers
 
 @[expose] public section
 

@@ -1,4 +1,5 @@
-import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.B.CFSGOrthogonalBPositiveMatrixCoordinates
+import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.B.CFSGOrthogonalBOriginalRootCandidates
+import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.B.CFSGOrthogonalBUniformRootMatrixArithmetic
 
 /-! Primitive full natural B coordinates. The negative short-root entry
 has sign minus one; this sign is retained. This target-side family uses

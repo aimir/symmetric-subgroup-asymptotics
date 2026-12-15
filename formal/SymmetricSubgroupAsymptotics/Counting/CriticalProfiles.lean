@@ -1,8 +1,9 @@
 module
 
-public import SymmetricSubgroupAsymptotics.GroupTheory.GeneratingFunction
+public import SymmetricSubgroupAsymptotics.Analysis.Coefficients
 public import Mathlib.Data.Nat.Choose.Cast
 public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.RingTheory.PowerSeries.Exp
 @[expose] public section
 
 /-!

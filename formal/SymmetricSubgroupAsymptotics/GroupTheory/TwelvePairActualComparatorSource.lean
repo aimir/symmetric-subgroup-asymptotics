@@ -1,5 +1,6 @@
 import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairCompleteMomentLift
-import SymmetricSubgroupAsymptotics.GroupTheory.TwelvePairActualTopSource
+import SymmetricSubgroupAsymptotics.GroupTheory.SquarefreeGroupSocleOne
+import SymmetricSubgroupAsymptotics.Primitive.PrimitiveTwelvePairActualSource
 
 /-! Universal actual twelve-pair source, retaining the top itself as a
 faithful twelve-point comparator. The rank-tail cold price of the original

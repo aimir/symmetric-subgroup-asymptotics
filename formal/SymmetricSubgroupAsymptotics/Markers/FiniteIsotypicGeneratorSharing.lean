@@ -1,5 +1,4 @@
 import SymmetricSubgroupAsymptotics.Markers.FiniteSemisimpleSelectedGeneratorSharing
-import SymmetricSubgroupAsymptotics.Markers.FiniteIsotypicCoordinates
 
 /-! Canonical isotypic components have fully invariant complements, and
 every finite selected collection shares the same generator slots. -/

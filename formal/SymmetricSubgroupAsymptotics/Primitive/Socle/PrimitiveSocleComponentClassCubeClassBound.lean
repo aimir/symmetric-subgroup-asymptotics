@@ -1,6 +1,8 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleComponentOrderCubeClassBound
+public import SymmetricSubgroupAsymptotics.GroupTheory.ComponentOrderCubeWreathNumerics
+public import SymmetricSubgroupAsymptotics.GroupTheory.NonabelianSimpleProperIndex
+public import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSoclePowerDegreeOrderBound
 public import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleSubnormalClassBound
 
 @[expose] public section

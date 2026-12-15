@@ -1,6 +1,9 @@
 import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.QuadraticExponentialPolynomialTail
 import SymmetricSubgroupAsymptotics.SimpleGroups.NonabelianSimpleClassOrderHalf
-import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.G2.CFSGGTwoProperIndexComponentCube
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.G2.CFSGGTwoCharacteristicThreeMiddleIndex
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.G2.CFSGGTwoD4GeckMiddleEndpointIndex
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.G2.CFSGGTwoD4GeckMiddleScalarIndex
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.G2.CFSGGTwoD4GeckSharpComponentOrderBudget
 
 /-! A scaled class packet for the original G2 model, except field four.
 Field three uses the actual index54 and the class-equation saving. The

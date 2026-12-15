@@ -1,6 +1,7 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7SaprimBinaryAffine
+public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7AffineModel
+public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7SmallModelNumerics
 public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7SmallAdditiveInstances
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 

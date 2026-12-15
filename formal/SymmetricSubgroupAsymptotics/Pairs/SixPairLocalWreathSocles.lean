@@ -1,6 +1,8 @@
 import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryLocalWreathNormalGenerators
 import SymmetricSubgroupAsymptotics.GroupTheory.C2WreathGeneration
-import SymmetricSubgroupAsymptotics.Pairs.SixPairCyclicSymmetricSocles
+import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairUniformQuotientSocles
+import SymmetricSubgroupAsymptotics.GroupTheory.FiniteNormalChainGenerators
+import SymmetricSubgroupAsymptotics.SimpleGroups.Alternating.AlternatingSymmetricNormalChain
 import SymmetricSubgroupAsymptotics.Binary.BinarySixPointSymmetricMatrixBlocks
 
 /-! The full two-block ternary local wreath image on six physical pairs.

@@ -1,8 +1,8 @@
 import Mathlib.Data.Finite.Perm
 import SymmetricSubgroupAsymptotics.GroupTheory.FiniteNormalizerCardDivisor
-import SymmetricSubgroupAsymptotics.Primitive.ElevenCycleOddInverter
 import SymmetricSubgroupAsymptotics.Primitive.SylowNormalizerImageLift
 import SymmetricSubgroupAsymptotics.Primitive.PrimitiveRelativeHeadOrderBudgets
+import Mathlib.GroupTheory.Perm.Centralizer
 
 /-! In degrees7,11,13 the quotient by an actual transitive normal
 subgroup has order dividing p−1. Frattini retains divisibility, not merely

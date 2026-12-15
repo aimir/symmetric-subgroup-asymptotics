@@ -1,4 +1,5 @@
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoFourPairsNormalCover
+import SymmetricSubgroupAsymptotics.GroupTheory.CyclicSocleQuotientTools
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoFourPairsClassification
 
 /-! Retained original-normal intervals through a monolithic kernel.
 The first kernel need not itself be the final comparator kernel. This is

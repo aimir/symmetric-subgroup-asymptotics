@@ -1,7 +1,7 @@
 import SymmetricSubgroupAsymptotics.Binary.Plane.BinaryPlaneKernelClassification
 import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineZeroCoreCoinducedConsumer
-import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairSixteenFrameBound
-import SymmetricSubgroupAsymptotics.Primitive.Affine.Frames.PrimitiveAffineEightFrameLocalRepresentation
+import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairOriginalFrameHead
+import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairPrimePowerNormalHead
 
 /-!
 The nontrivial pair-kernel structural branch, returned to the original

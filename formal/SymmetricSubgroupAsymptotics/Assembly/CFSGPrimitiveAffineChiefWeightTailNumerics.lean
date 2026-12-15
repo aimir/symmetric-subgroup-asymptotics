@@ -1,4 +1,3 @@
-import SymmetricSubgroupAsymptotics.Assembly.CFSGPrimitiveChiefWeightTailPilot
 import SymmetricSubgroupAsymptotics.Assembly.CFSGPrimitiveAffineTernaryTailNumerics
 
 /-! The guarded composite prime-power chief-weight arithmetic after the

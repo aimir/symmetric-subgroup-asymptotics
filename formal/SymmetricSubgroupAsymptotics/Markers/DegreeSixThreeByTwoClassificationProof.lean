@@ -1,7 +1,7 @@
 import SymmetricSubgroupAsymptotics.Markers.DegreeSixThreeByTwoQuarterRecognition
 import SymmetricSubgroupAsymptotics.Markers.DegreeSixThreeByTwoModelRecognition
 import SymmetricSubgroupAsymptotics.GroupTheory.TwoTripleProductFrameRecognition
-import SymmetricSubgroupAsymptotics.GroupTheory.TransitiveTwoTripleSubgroupRecognition
+import SymmetricSubgroupAsymptotics.GroupTheory.TwoTripleTransitiveKernelNontrivial
 import SymmetricSubgroupAsymptotics.GroupTheory.OriginalMinimalBlockProductFrame
 
 /-! The actual two-triple wreath coordinates prove the former four-row

@@ -4,7 +4,8 @@ public import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairSchreierBinding
 public import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairFrameGenerators
 public import SymmetricSubgroupAsymptotics.Binary.BinaryGeneratorWords
 public import SymmetricSubgroupAsymptotics.Certificates.KernelAxes.Pilot
-public import SymmetricSubgroupAsymptotics.Certificates.Action16.Data
+public import SymmetricSubgroupAsymptotics.Binary.BinaryCharacterRegistry
+public import SymmetricSubgroupAsymptotics.Certificates.Action16.DataChunk000To040
 section
 
 @[expose] public section

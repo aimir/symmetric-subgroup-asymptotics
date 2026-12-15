@@ -1,7 +1,7 @@
 module
 
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.CFSGTypeAFiniteFieldScalars
 public import Lean.Elab.Tactic.Omega
+public import Mathlib.FieldTheory.Finite.Basic
 
 @[expose] public section
 

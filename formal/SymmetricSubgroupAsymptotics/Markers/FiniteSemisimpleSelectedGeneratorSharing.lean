@@ -1,4 +1,5 @@
-import SymmetricSubgroupAsymptotics.Markers.FiniteSemisimpleGeneratorSharing
+import SymmetricSubgroupAsymptotics.GroupTheory.SchurIsotypicGenerators
+import SymmetricSubgroupAsymptotics.Markers.FiniteSemisimpleScalarProjection
 
 /-! The same packed generator bound for a selected sum of fully invariant
 summands. The containing module need not be exhausted by the selection. -/

@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.CFSGPolarSubspaceEquivalence
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.CFSGPolarSubspaceTransport
 public import Mathlib.LinearAlgebra.Projectivization.Cardinality
 public import Mathlib.Algebra.Module.Submodule.Equiv
 

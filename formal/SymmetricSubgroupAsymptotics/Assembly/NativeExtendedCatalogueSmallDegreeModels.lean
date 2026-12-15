@@ -2,7 +2,8 @@ import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.Native.NativeFinitePair
 import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGCatalogueWithNativeGTwoFFour
 import SymmetricSubgroupAsymptotics.Assembly.NativeGTwoFFourBoundedSharp
 import SymmetricSubgroupAsymptotics.Assembly.NativeGTwoFFourRankBudgets
-import SymmetricSubgroupAsymptotics.Assembly.ExtendedCatalogueSmallDegreeModels
+import SymmetricSubgroupAsymptotics.Assembly.CFSGAxiomMonsterY443SmallAction
+import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleNonpairDegreeTwentyFour
 
 /-! Native small-action cases are paid directly, never identified with an
 old pair-family tag. The original small finite menu and each actual e remain

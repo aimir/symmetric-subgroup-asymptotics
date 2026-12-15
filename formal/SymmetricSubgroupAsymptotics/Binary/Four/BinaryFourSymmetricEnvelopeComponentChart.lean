@@ -1,5 +1,4 @@
 import SymmetricSubgroupAsymptotics.Binary.Four.BinaryFourSymmetricEnvelopeComponentActions
-import SymmetricSubgroupAsymptotics.Binary.Four.BinaryFourSymmetricEnvelopeSubspaceSplit
 
 /-! Exact component chart for the retained S4 envelope. -/
 

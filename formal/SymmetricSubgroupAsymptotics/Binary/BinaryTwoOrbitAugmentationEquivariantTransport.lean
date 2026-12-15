@@ -1,6 +1,7 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Binary.BinaryTwoOrbitAugmentationTransport
+public import SymmetricSubgroupAsymptotics.Binary.BinaryCoordinateSplitAction
+public import SymmetricSubgroupAsymptotics.Binary.PermutationBinaryTwoOrbitSplit
 
 @[expose] public section
 
