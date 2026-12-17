@@ -191,3 +191,24 @@ Theorem~\ref{thm:main}. In particular, $s_n^*=\mathcal{O}(s_n)$, so the
 noncritical subgroups are an $\mathcal{O}(2^{-cn})$ fraction of the
 subgroups of $S_n$, which is Theorem~\ref{thm:almost-all-critical}.
 \end{proof}
+
+\subsection{Three classes of noncritical subgroups}\label{subsec:classes}
+We prove Theorem~\ref{thm:main-estimate} by sorting the noncritical
+subgroups of $S_n$ into three classes, according to their orbit actions,
+where a fixed point counts as an orbit with trivial action. A noncritical
+subgroup is in
+\begin{enumerate}
+\item class~$1$ if one of its orbit actions is neither a $2$-group nor
+the natural action of $C_3$, $S_3$ or $A_4$ on three or four points;
+\item class~$2$ if it is not in class~$1$, none of its orbit actions is
+$C_3$ or $A_4$, and at most one of its orbits is a fixed point or has
+action $S_3$;
+\item class~$3$ otherwise: it is not in class~$1$, and it has an orbit
+with action $C_3$ or $A_4$, or at least two orbits that are fixed points
+or have action $S_3$.
+\end{enumerate}
+Sections~\ref{sec:nonbinary-alphabet}, \ref{sec:binary}
+and~\ref{sec:small-orbits} show that the subgroups in classes~$1$, $2$
+and~$3$ satisfy recurrence bounds. Since the three classes contain all
+noncritical subgroups, adding the three bounds proves
+Theorem~\ref{thm:main-estimate}.
