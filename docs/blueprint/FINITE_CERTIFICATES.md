@@ -121,8 +121,8 @@ has no coverage claim for the separate nonbinary or primitive finite inputs.
 
 In Lean, `BinaryCoverage` proves the two generic registry implications:
 index-prime action closure and central-prime normal closure give exhaustive
-coverage. The full menu's literal closure edges and accepted leaf outcomes
-have not yet been installed in those theorems. Computational replay of the
+coverage. Those theorems do not contain the full menu's literal closure edges
+and accepted leaf outcomes. Computational replay of the
 complete data and kernel checking of the four charts therefore have distinct
 verification scopes.
 

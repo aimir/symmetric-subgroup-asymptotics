@@ -49,19 +49,16 @@ this version, not an unspecified later revision.
   conditional lifting theorem for any fixed quotient map.
 
 
-Lean states three ordinary specializations.
+Lean states two ordinary specializations.
 `LargeOrbitOrdinaryGeneration.PublishedProposition62` is Proposition 6.2's
 small-generator consequence for every positive rate.
-`SolubleContainerCount.PublishedTheorem86Representatives` is Theorem 8.6(i)'s
-`2^(13*n)` class bound, stated as a finite conjugacy-representative menu for
-maximal transitive soluble subgroups.
 `SolubleContainerOrder.PublishedDixonOrder` is Theorem 8.6(ii)'s
 `|H| <= 24^(n/3)` bound. The empty action is included by its unique subgroup.
-None of these statements contains the actual original-point container cover,
-an encoding, characters or a marked inequality. The proof derives the
+Neither statement contains the actual original-point container cover, an
+encoding, characters or a marked inequality. The proof derives the
 Proposition 6.2 and Dixon consequences it needs and uses
 `CFSGConstructedContainersGlobal.marked_bound`, which constructs the soluble
-container cover itself and needs no Pyber representative estimate.
+container cover itself.
 
 **LIT-RDTTheorem4.6 (arbitrary-normal-subgroup interface).** The marked
   excessive-factor application retains the theorem's arbitrary normal
@@ -149,9 +146,9 @@ soluble encoding statements:
 In the marked C4 application the maps and marks must be counted through these
 encodings on the same source group. The unmarked reduction alone is not a
 marked-moment theorem. Lean constructs the marked part in
-`MarkedC4ActualGlobalMarkedMoment.marked_bound` from fifteen ordinary
-published statements. It enumerates the actual original normal histories and
-word skeletons, and retains one global Hall polynomial.
+`CFSGConstructedContainersGlobal.marked_bound` from eleven ordinary published
+statements, all proved in Lean, and the soluble container cover that it
+constructs.
 
 **LIT-ORDER-COUNT — journal article.** Marco Fusari and Pablo Spiga,
 *On the maximum number of subgroups of a finite group*, J. Algebra 635 (2023),
@@ -250,9 +247,7 @@ before scaling by dim(V).
 
 This B-envelope supplies the relative ternary recurrence, stability and
 three-twentieths classification. It is established independently of E(s,3);
-no inequality B(s)<=E(s,3) is claimed. Lean states the final assertion of
-Theorem 4.13, printed p.23, with H1=H, as `TraceyPrimePowerModuleInput`. Its
-conclusion is stronger than this replacement at large ternary valuations.
+no inequality B(s)<=E(s,3) is claimed.
 
 The ordered-transversal argument is related to Lemma 4.15 and Remark 4.17
 (printed p.24) and Proposition 4.18 (pp.24–25), but their conclusions are
@@ -304,16 +299,24 @@ B-envelope described above. The numerical inequalities
 5s/16, 3s/8 and the coupled annihilator/socle bound are new project deductions,
 not imported theorems.
 
-Lean checks the exceptional odd-part-three `5s/16` deduction in
-`TraceyExceptionalThreeFromRaw.lean`. It uses Definition 1.5
-and Theorem 1.6 (printed pp.2–3), specialized to the trivial one-dimensional
-stabilizer module, together with Corollary 3.12 (printed p.17). The latter
-records an actual soluble subgroup with its complete binomial orbit
-partition. The Mersenne exponent is at least three because the preceding
-Theorem 1.8/Corollary 3.11 construction uses nonabelian simple `PSL(2,p)`;
-`PSL(2,3)` is soluble. These inputs contain no `5/16` estimate. The Lean
-proof restricts the invariant head to this subgroup, pays the actual orbit
-heads with the soluble formula, and proves the remaining numerical bound.
+The manuscript deduces the exceptional odd-part-three `5s/16` bound from
+Definition 1.5 and Theorem 1.6 (printed pp.2–3), specialized to the trivial
+one-dimensional stabilizer module, together with Corollary 3.12 (printed
+p.17). The latter records an actual soluble subgroup with its complete
+binomial orbit partition. The Mersenne exponent is at least three because the
+preceding Theorem 1.8/Corollary 3.11 construction uses nonabelian simple
+`PSL(2,p)`, and `PSL(2,3)` is soluble. These inputs contain no `5/16`
+estimate. The argument restricts the invariant head to this subgroup, pays the
+actual orbit heads with the soluble formula, and proves the remaining
+numerical bound.
+
+Lean proves this head bound for transitive groups of degree `3*2^m` in another
+way, as `traceyBinaryExceptionalThree_proved`. In degree at least 96 it
+restricts the head to a Sylow 2-subgroup, whose orbits have size at least 32,
+and applies the soluble formula to each orbit
+(`TraceyExceptionalThreeSylow.lean`). In degrees 24 and 48 it applies the
+soluble formula to soluble subgroups built from Sylow subgroups and their
+normalizers (`TraceyExceptionalSmallProved.lean`).
 [Author manuscript](https://pure-oai.bham.ac.uk/ws/files/147250737/transgens1.pdf).
 
 Lean proves the actual-wreath Clifford corollary in
@@ -531,44 +534,8 @@ maximum and transports the statements only after receiving the primitive
 action hypothesis.
 
 The degree-nine slice has eleven rows, of orders
-`36, 72, 72, 72, 144, 216, 432, 504, 1512, 181440, 362880`; the last two are
-the natural `A9` and `S9` actions.  The Lean proposition
-`PublishedPrimitiveDegreeNineClassification` states exactly this published
-slice.  `primitiveTernaryChiefWeightBound_of_published` checks the ternary
-order valuations of the first nine rows and uses symbolic chief series for
-`A9` and `S9`.  Thus `PrimitiveTernaryChiefWeightBound` is derived from the
-already stronger three-tenths weight bound plus this published classification
-slice, rather than assumed separately.
-
-Lean proves the bounded three-tenths theorem in
-`PrimitiveTernaryThreeTenthsPublished`. Generated Lean receipts cover all 336
-PrimGrp rows in degrees 2--44. Of these, 256 rows satisfy the stronger
-kernel-checked order-valuation test directly. The remaining 80 catalogue rows
-are the natural alternating and symmetric rows in degrees 5--44; symbolic
-chains `1 < A_n` and `1 < A_n < S_n` prove zero ternary weight for every
-chosen chief series. In the actual theorem range the order-valuation failures
-are exactly the 72 natural rows outside the excluded degree nine. The
-committed GAP composition chains are an independent replay check, not a
-premise of the Lean proof. Its only bounded published premise is the
-primitive-catalogue correspondence, which gives the exact group order or the
-natural `A_n`/`S_n` identification of the matched row. Lean proves all ternary
-inequalities.
-
-`PublishedPrimitiveSocleDichotomyInput` states the standard O'Nan--Scott
-affine/nonaffine alternative at exactly the two primitive-action scopes used
-by the proof (the original action and an actual minimal-block component).
-`PublishedBoundedPrimitiveCatalogueCorrespondence` states only the
-permutation-isomorphism locator in the degree-5--29 Roney-Dougal/PrimGrp
-slice together with the exact order of the literal action and its actual
-socle.  Generated receipts store those two orders, their exact
-factorization, and `2 * outerOrder <= degree` on all 116 retained rows.  Lean
-proves that a profile needing this lookup has degree below 30 and derives the
-socle-quotient order from Lagrange's theorem, so that equality is not part of
-the published catalogue premise.
-`preE7PrimitiveCatalogueClassificationInput_of_published` derives
-`PreE7PrimitiveCatalogueClassificationInput` from these statements, and the
-published classification premise contains no project-owned numerical or
-counting assertion.
+`36, 72, 72, 72, 144, 216, 432, 504, 1512, 181440, 362880`. The last two are
+the natural `A9` and `S9` actions.
 
 ### Software representatives and classification scope
 
@@ -611,8 +578,7 @@ where l(S) is its least proper subgroup index. The manuscript uses
 these two inequalities in the core-free simple-power index lemma and
 the faithful quotient compression of nonaffine primitive actions.
 This is a classification-based input, with its actual hypotheses retained.
-Lean states it as `PrimitiveSocleRawStructure.PublishedSimpleIndexBounds` in
-`PrimitiveSocleRawSimpleIndex.lean`.
+Lean proves the inequalities it uses from the classification.
 
 **LIT-ONAN-SCOTT — ordinary primitive structure.** Martin W. Liebeck,
 Cheryl E. Praeger and Jan Saxl, *On the O'Nan–Scott theorem for finite
@@ -732,11 +698,9 @@ Finite Simple Groups*, Journal of Algebra 234 (2000), 743–792,
 [DOI](https://doi.org/10.1006/jabr.2000.8357),
 [author PDF](https://pages.uoregon.edu/kantor/PAPERS/gkfinal.pdf).
 Theorem I, p.744, and its Corollary, p.745, imply that every finite
-nonabelian simple group is generated by two elements. Lean states it as
-`FiniteSimpleTwoGeneratorBound` in `ActualWreathSemisimpleCoefficient.lean`:
-a finite simple centerless group has a generating finset of cardinality at
-most two. The Lean proof derives the automorphism-square consequence it needs
-from LIT-SIMPLE-INDEX instead.
+nonabelian simple group is generated by two elements. The Lean proof does not
+use this theorem. It derives the automorphism-square consequence it needs
+from LIT-SIMPLE-INDEX.
 
 
 **Refined induced-module bounds and soluble consumers.**
@@ -754,15 +718,6 @@ normal ternary core, the actual local dual-orbit count one, and the cyclic
 derangement quotient. The proof does not use the stronger arbitrary-local
 per-soluble-orbit statement, and Lean does not prove it.
 
-
-**Primitive classifications in degrees six and nine.**
-Lean derives `PublishedPrimitiveDegreeNineClassification` and
-`PublishedPrimitiveDegreeSixClassification` from
-`PublishedPrimitiveCompositionCatalogueCorrespondence`. The former checks
-the degree-nine order list. The latter also excludes a primitive order-720
-coset action at degree twelve and proves the needed subgroup recognition
-through actual maximal overgroups. The Lean proof uses actual source
-constructions instead of this correspondence.
 
 `TraceyPermutationFormulaConsequences.lean` derives the binary head formula
 from the refined theorem. `SolubleOddHall.lean` constructs the
@@ -815,27 +770,24 @@ a nilpotent supplement, full prime-power abelianizations and actual disjoint
 coprime supports.
 
 `CFSGSolubleOrbitFinal` proves the Lean statement of Proposition 6.2 from
-soluble primitive bounds and the refined induced-module theorem, with no sharp
-primitive composition or normal-generator input. The marked moment
-`CFSGConstructedContainersGlobal.marked_bound` uses a proved soluble cover and
-needs no Pyber/Theorem 8.6 representative estimate and no transitive-count
-premise. The nonsoluble pre-E7 menu uses the labelled count that Lean proves
+soluble primitive bounds and the refined induced-module theorem. The marked
+moment `CFSGConstructedContainersGlobal.marked_bound` uses a proved soluble
+cover. The nonsoluble pre-E7 menu uses the labelled count that Lean proves
 from the classification (LIT-TRANSITIVE-COUNT above). None of this proves
 Pyber's stronger class-count assertion.
 
 
-**Bounded-orbit replacement of RDT Theorem 7.**
-Instead of RDT Theorem 7, stated in Lean as `PublishedTheoremSeven`,
+**Bounded-orbit replacement of RDT Theorem 7.** Instead of RDT Theorem 7,
 `bounded_nilpotent_core_generation` in `BoundedNilpotentCoreGeneration.lean`
 (the `MarkedC4.OrdinaryNilpotentGeneration` namespace) proves the sufficient
 bounded-chief-section variant with ordinary supplement size
-`L*(B!+1)*floor(sqrt M)`. The bounded physical orbit cutoff gives
-`L=B=C!`, while the proved KP theorem bounds the prime-factor length of
-all actual abelian sections by `2b`. The literal socle split, centralizer,
-normal quotient and nilpotent subgroup remain throughout the construction.
-The marked-moment consumer enlarges only a fixed tuple-control constant;
-it does not enlarge the source's orbit cutoff. Lean does not prove the
-sharper unrestricted RDT Theorem 7 constant.
+`L*(B!+1)*floor(sqrt M)`. The bounded physical orbit cutoff gives `L=B=C!`,
+while the proved KP theorem bounds the prime-factor length of all actual
+abelian sections by `2b`. The literal socle split, centralizer, normal
+quotient and nilpotent subgroup remain throughout the construction. The
+marked-moment consumer enlarges only a fixed tuple-control constant; it does
+not enlarge the source's orbit cutoff. Lean does not prove the sharper
+unrestricted RDT Theorem 7 constant.
 
 
 In place of finite primitive or transitive catalogue correspondences, actual
@@ -864,8 +816,7 @@ consumers from literal affine orders and full-socle quotients.
 `CFSGSufficientAffineConsumerOrderAssembly` supplies every original
 primitive owner and imprimitive component source. Its degree-32 and degree-64
 arguments retain the original Clifford constituents, scalar fields, minimal
-normal subgroups and arbitrary chief traces. The Lean proof therefore needs
-no `PrimitiveCompositionLengthInput`, and Lean does not prove the stronger
+normal subgroups and arbitrary chief traces. Lean does not prove the stronger
 sharp composition theorem.
 
 

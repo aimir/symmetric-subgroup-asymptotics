@@ -12,10 +12,9 @@ Read the [statement and normalization](SPEC.md),
 The [Lean proof](formal/README.md) proves Erdős problem 1162, in the statement of
 formal-conjectures, without hypotheses: the number of subgroups of the symmetric
 group of degree `n` is asymptotic to `Erdos1162.erdos_1162.answer`. It is written
-in Lean 4.35.0. Our part of the proof assumes the classification of finite simple
-groups, stated as `TauCeti.ClassificationStatement`, and depends on the axioms
-`propext`, `Classical.choice` and `Quot.sound` only. AxiomMath's formal proof of
-the classification, a pinned dependency, proves that statement.
+in Lean 4.35.0, uses AxiomMath's formal proof of the classification of finite
+simple groups as a pinned dependency, and depends on the axioms `propext`,
+`Classical.choice`, and `Quot.sound` only.
 
 ## Contents
 
