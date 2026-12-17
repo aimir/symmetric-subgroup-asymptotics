@@ -2,12 +2,14 @@
 
 `SymmetricSubgroupAsymptotics.erdos_1162` in `SymmetricSubgroupAsymptotics/Erdos1162Unconditional.lean`
 proves Erdős problem 1162, in the statement of formal-conjectures, without hypotheses: the number of
-subgroups of the symmetric group of degree `n` is asymptotic to `Erdos1162.erdos_1162.answer`.
+subgroups of the symmetric group of degree `n` is asymptotic to `Erdos1162.erdos_1162.answer`. It
+depends on the axioms `propext`, `Classical.choice`, and `Quot.sound` only.
 
-The proof is one application. Our theorem `erdos_1162_of_cfsg_alone`
-(`SymmetricSubgroupAsymptotics/Erdos1162.lean`) proves the statement from the classification of
-finite simple groups, stated as `TauCeti.ClassificationStatement`, and AxiomMath's
-`CFSGComparator.classification` (`Comparator/Solution.lean` in AxiomMath/CFSG) proves that statement.
+The proof has two parts. Our theorem `erdos_1162_of_cfsg_alone`
+(`SymmetricSubgroupAsymptotics/Erdos1162.lean`) derives the statement from the classification of
+finite simple groups, as TauCeti states it (`TauCeti.ClassificationStatement`). AxiomMath's
+`CFSGComparator.classification` (`Comparator/Solution.lean` in AxiomMath/CFSG) proves that statement,
+and `erdos_1162` applies one to the other.
 
 ## Versions
 
@@ -48,33 +50,25 @@ The library `Checks` (folder `Checks/`) holds the axiom audits and the challenge
 The links `CFSG` and `Certificates` in this folder point into the AxiomMath dependency (see
 [Building](#building)).
 
-## What was compiled
+## What is checked
 
-1. Every module of ours and every AxiomMath, TauCeti and Mathlib module they import: 34,021 modules
-   besides Mathlib, which came from Mathlib's cache. Of these, 11,284 are ours, 21,788 AxiomMath's
-   and 949 TauCeti's. `erdos_1162_of_cfsg_alone` depends on the
-   axioms `propext`, `Classical.choice` and `Quot.sound` only (`Checks/Erdos1162Audit.lean`).
-2. `Checks/Erdos1162UnconditionalChallenge.lean`, which is `Erdos1162Unconditional.lean` with
+`lake build SymmetricSubgroupAsymptotics.Erdos1162Unconditional` compiles the whole proof: every
+module of ours, all of AxiomMath's proof of the classification, and the TauCeti and Mathlib modules
+they import, 250,082 Lake jobs in all. Then:
+
+1. `#print axioms SymmetricSubgroupAsymptotics.erdos_1162`, in a file that imports
+   `SymmetricSubgroupAsymptotics.Erdos1162Unconditional`, reports `propext`, `Classical.choice`, and
+   `Quot.sound`.
+2. `Checks/Erdos1162Audit.lean` prints the axioms of `erdos_1162_of_cfsg_alone` and of 70 theorems
+   that it uses. All 71 depend on the same three axioms.
+3. `Checks/Erdos1162UnconditionalChallenge.lean` is `Erdos1162Unconditional.lean` with
    `import Comparator.Challenge` in place of `import Comparator.Solution`. AxiomMath's
    `Comparator/Challenge.lean` states `CFSGComparator.classification` with the proof `sorry`, and
    AxiomMath's `comparator.json` names `Comparator/Solution.lean` as its proof, with the permitted
-   axioms `propext`, `Quot.sound` and `Classical.choice`. The file compiled, and
-   `Checks/Erdos1162UnconditionalChallengeAudit.lean` reports that `erdos_1162` depends on
-   `propext`, `sorryAx`, `Classical.choice` and `Quot.sound`, with `sorryAx` from `Comparator.Challenge`.
-3. `Erdos1162Unconditional.lean` itself was not compiled. Its import `Comparator.Solution` needs all of
-   AxiomMath's proof, about 206,000 modules that ours does not import.
-
-A Lean import fails if two loaded modules declare the same name, unless Lean can merge the two
-declarations. It merges two theorems with the same statement, and a theorem with an axiom that has
-its statement. We checked the names of the final file's closure against the modules that only
-`Comparator.Solution` imports:
-
-- the 9,034 of them that were compiled, mostly Mathlib, from their `.olean` files. Twelve names of
-  ours are declared there too. All are equation or `congr_simp` lemmas that Lean generates, with the
-  same statement on both sides, and Lean merges each of them (Lean 4.35's rule in `subsumesInfo`).
-- the 206,225 AxiomMath and TauCeti modules that were not compiled, from their source. None of our
-  3,493 declarations outside the namespace `SymmetricSubgroupAsymptotics` is declared there. A
-  source check does not see names that a command generates, such as those of unnamed instances.
+   axioms `propext`, `Quot.sound`, and `Classical.choice`.
+   `Checks/Erdos1162UnconditionalChallengeAudit.lean` reports that this `erdos_1162` depends on
+   `propext`, `sorryAx`, `Classical.choice`, and `Quot.sound`, with `sorryAx` from
+   `Comparator.Challenge`.
 
 ## Building
 
@@ -84,12 +78,20 @@ Some of AxiomMath's modules read data files by paths relative to the working dir
 folders of the AxiomMath dependency in `.lake/packages/cfsg`, so these paths also resolve here. Run
 `lake build` from this folder, `formal/`.
 
-Of the modules we compiled, half needed less than 2.6 GiB of memory and 99% less than 7.3 GiB.
-Eighteen needed more than 16 GiB, the largest 26 GiB (AxiomMath's
-`Certificates.Kernel.Sporadic.ON.TrNetChk`). AxiomMath's repository has two pairs of files
-whose names differ only in letter case (`CFSG/Certificates/Kernel/BabyMonster/Max2/data/r4.bin` and
-`R4.bin`, and `.../Fu/data/w.bin` and `W.bin`), so build it on a case-sensitive file system; macOS's
-default is not.
+Of our modules and the AxiomMath modules they import, half need less than 2.6 GiB of memory and 99%
+less than 7.3 GiB. Eighteen need more than 16 GiB, the largest 26 GiB (AxiomMath's
+`Certificates.Kernel.Sporadic.ON.TrNetChk`). The rest of AxiomMath's proof has more such modules,
+and Lake compiles some of them together, such as the 18 checks
+`CFSG.Certificates.Kernel.KDenseP.MonFiveB.R*` of up to about 20 GiB each.
+`Erdos1162Unconditional.lean`, like any file that imports it, loads about 250,000 modules at once.
+Lean then uses about 120 GB of memory, mostly the mapped `.olean` files, and about 1.24 million
+memory mappings, more than Linux allows by default (`vm.max_map_count` is 1,048,576). Raise that
+limit first, for example with `sudo sysctl -w vm.max_map_count=8388608`, or Lean stops with
+`failed to read file`. The whole build takes about two days on 22 cores with 172 GiB of memory.
+
+AxiomMath's repository has two pairs of files whose names differ only in letter case
+(`CFSG/Certificates/Kernel/BabyMonster/Max2/data/r4.bin` and `R4.bin`, and `.../Fu/data/w.bin` and
+`W.bin`), so build it on a case-sensitive file system. macOS's default file system is not.
 
 ```
 lake exe cache get
@@ -97,9 +99,10 @@ lake build SymmetricSubgroupAsymptotics Checks.Erdos1162Audit Checks.Erdos1162Un
 lake build SymmetricSubgroupAsymptotics.Erdos1162Unconditional   # all of AxiomMath's proof
 ```
 
-`lake build` compiles many modules at once, and their memory adds up. On a machine with too little
-memory for that, `../scripts/build_lean.py` compiles the same modules one or two at a time,
-each with a memory limit, and keeps both under 40 GiB together:
+`lake build` compiles one module per core, and their memory adds up. If a compilation runs out of
+memory, Lake finishes the others, and running `lake build` again compiles only what is missing. On a
+machine with too little memory for that, `../scripts/build_lean.py` compiles the same modules one or
+two at a time, each with a memory limit, and keeps both under 40 GiB together:
 
 ```
 python3 -B ../scripts/plan_lean.py . <logs>/graph.json

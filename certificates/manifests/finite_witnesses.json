@@ -47,9 +47,9 @@
   },
   "files": [
     {
-      "bytes": 5880,
+      "bytes": 5811,
       "path": "ASSUMPTIONS.md",
-      "sha256": "dd7039bd8c26e780687121b27ac68095a65ccb5962c4e699f3e9d8a2bf173c72"
+      "sha256": "7418f52b569299e1d237968146da21233430ecbae3efb0e73b3c2dcc1bb61155"
     },
     {
       "bytes": 11183,
@@ -502,9 +502,9 @@
       "sha256": "9c883afa186dea74be4bbbf994449ec6c341d0219bc59ff496234217c023cfdf"
     },
     {
-      "bytes": 10673,
+      "bytes": 10657,
       "path": "docs/blueprint/FINITE_CERTIFICATES.md",
-      "sha256": "f919e4a1e5f9013faae9d66dce181bd342ad79dc3e731435b48368b1a2b76095"
+      "sha256": "086c22dda987bff8b4ce34153f9b6253d24e3a0a84392fc1b8d76a23d2613b84"
     },
     {
       "bytes": 8399,
@@ -512,9 +512,9 @@
       "sha256": "a00a77ef721a56ff4953acf671aa2610bb824873cd629f794a8b806f67a5f546"
     },
     {
-      "bytes": 55054,
+      "bytes": 51718,
       "path": "provenance/LITERATURE.md",
-      "sha256": "c78b2e667396dac742f70a66db2c5d076bdbf0e82f671d43aa37a35f1dca6e37"
+      "sha256": "05ab137d8ba81db1750f4b01aedcca1f8fdaf85b6099c3b407c24894e2e40325"
     },
     {
       "bytes": 38908,

@@ -8,14 +8,13 @@ Read with the [mathematical statements](SPEC.md) and the
 `SymmetricSubgroupAsymptotics.erdos_1162`, in
 [`Erdos1162Unconditional.lean`](formal/SymmetricSubgroupAsymptotics/Erdos1162Unconditional.lean),
 proves Erdős problem 1162, in the statement of formal-conjectures, without
-hypotheses. It applies `erdos_1162_of_cfsg_alone`, in
+hypotheses. It depends on the axioms `propext`, `Classical.choice`, and
+`Quot.sound` only. Its proof applies `erdos_1162_of_cfsg_alone`, in
 [`Erdos1162.lean`](formal/SymmetricSubgroupAsymptotics/Erdos1162.lean), to
 AxiomMath's proof of the classification of finite simple groups,
-`CFSGComparator.classification`. The only hypothesis of
-`erdos_1162_of_cfsg_alone` is the classification, stated as
-`TauCeti.ClassificationStatement`, and it depends on the axioms `propext`,
-`Classical.choice` and `Quot.sound` only. AxiomMath's `comparator.json`
-permits the same three axioms for its proof.
+`CFSGComparator.classification`. The theorem `erdos_1162_of_cfsg_alone`
+derives the statement from the classification as TauCeti states it.
+AxiomMath's `comparator.json` permits the same three axioms for its proof.
 
 Every published result that the argument uses is therefore proved in Lean,
 either in this repository or in Mathlib, TauCeti or AxiomMath's formalization.
@@ -31,13 +30,12 @@ answer is the explicit benchmark `M_n` of [SPEC.md](SPEC.md), Section 3.
 [`Statements.lean`](formal/SymmetricSubgroupAsymptotics/Statements.lean)
 states T1, T2 and T3. T2 and T3 follow from T1 (`allTargets_iff_T1`), and the
 Erdős statement follows from T1 (`Erdos1162.erdos_1162_of_T1`). The proof of
-`erdos_1162_of_cfsg_alone` proves T1 from the classification by
-`T1_of_cfsg_and_four_inputs`, after proving its four other inputs. No separate
-theorem states T1 from the classification alone.
+`erdos_1162_of_cfsg_alone` proves T1 from the classification and then applies
+`Erdos1162.erdos_1162_of_T1`. No separate theorem states T1 from the
+classification alone.
 
-`Erdos1162Unconditional.lean` imports the whole of AxiomMath's proof. The
-[Lean proof](formal/README.md) says what was compiled and how that file was
-checked.
+The [Lean proof](formal/README.md) says how to build the whole proof, together
+with AxiomMath's, and how it is checked.
 
 ## The manuscript
 

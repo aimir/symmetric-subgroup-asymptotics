@@ -335,11 +335,9 @@ The primitive generator/composition bounds and the complete primitive
 and small transitive normal-pair inputs remain explicit dependencies.
 The three-twentieths consequence retains complete degree6/12/18 pairs
 and the degree-nine equality owners; the actual degree18 head bound two
-closes the remaining index18 case. Separate degree54/162 relative-head
-seams are no longer needed for this route. The necessary high-action
-list still requires its original consumer/owner classification, and
-this manuscript argument is not a claim that its complete Lean assembly
-or those finite coverage inputs have been kernel checked.
+closes the remaining index18 case. This route needs no separate
+degree54/162 relative-head seams. The necessary high-action list
+requires its original consumer/owner classification.
 
 **PACK-MACRO.** Let Z_(b,c,t) count all packet subgroups in
 S_b×C3^c×A4^t, full on the displayed C3/A4 factors, whose residual J has
