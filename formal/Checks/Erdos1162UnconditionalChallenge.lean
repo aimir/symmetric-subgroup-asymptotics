@@ -32,6 +32,39 @@ theorem logb_subgroupCount :
           ((n : ℝ) ^ 2 / 16 + 7 / 8 * (n : ℝ) * Real.logb 2 n)| ≤ C * n :=
   AxiomCFSGConditional.logb_subgroupCount_of_cfsg CFSGComparator.classification
 
+/-- All but an `O(2^{-cn})` fraction of the subgroups of `S_n` have all orbits of length at most
+8. -/
+theorem card_orbit_gt_eight_le :
+    ∃ c K : ℝ, 0 < c ∧ 0 < K ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+      (Nat.card {H : Subgroup (Equiv.Perm (Fin n)) //
+          ∃ x : Fin n, 8 < (MulAction.orbit H x).ncard} : ℝ) ≤
+        K * (2 : ℝ) ^ (-c * (n : ℝ)) * subgroupCount n :=
+  AxiomCFSGConditional.card_orbit_gt_eight_le_of_cfsg CFSGComparator.classification
+
+/-- For even `n`, all but an `O(2^{-cn})` fraction of the subgroups of `S_n` are 2-groups. -/
+theorem card_not_isPGroup_two_le :
+    ∃ c K : ℝ, 0 < c ∧ 0 < K ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n → Even n →
+      (Nat.card {H : Subgroup (Equiv.Perm (Fin n)) // ¬ IsPGroup 2 H} : ℝ) ≤
+        K * (2 : ℝ) ^ (-c * (n : ℝ)) * subgroupCount n :=
+  AxiomCFSGConditional.card_not_isPGroup_two_le_of_cfsg CFSGComparator.classification
+
+/-- All but an `O(2^{-cn})` fraction of the subgroups of `S_n` are 2-groups or have a nilpotent
+normal subgroup of index 2. -/
+theorem card_not_isPGroup_two_or_nilpotent_le :
+    ∃ c K : ℝ, 0 < c ∧ 0 < K ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+      (Nat.card {H : Subgroup (Equiv.Perm (Fin n)) // ¬ (IsPGroup 2 H ∨
+          ∃ M : Subgroup H, M.Normal ∧ M.index = 2 ∧ Group.IsNilpotent M)} : ℝ) ≤
+        K * (2 : ℝ) ^ (-c * (n : ℝ)) * subgroupCount n :=
+  AxiomCFSGConditional.card_not_isPGroup_two_or_nilpotent_le_of_cfsg CFSGComparator.classification
+
+/-- The number of conjugacy classes of subgroups of `S_n` is at least
+`2^{n²/16 - (1/8) n log₂ n - O(n)}`. -/
+theorem logb_subgroupConjClassCount_ge :
+    ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+      (n : ℝ) ^ 2 / 16 - 1 / 8 * (n : ℝ) * Real.logb 2 n - C * n ≤
+        Real.logb 2 (subgroupConjClassCount n) :=
+  AxiomCFSGConditional.logb_subgroupConjClassCount_ge_of_cfsg CFSGComparator.classification
+
 /-- Erdős problem 1162, in the statement of formal-conjectures: the number of subgroups of the
 symmetric group of degree `n` is asymptotic to `erdos_1162.answer`. -/
 theorem erdos_1162 : (fun n : ℕ ↦ (Erdos1162.f n : ℝ)) ~[atTop] Erdos1162.erdos_1162.answer :=

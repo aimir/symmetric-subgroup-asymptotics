@@ -45,6 +45,8 @@ import SymmetricSubgroupAsymptotics.SimpleGroups.Bounds.BoundedDataThompson
 import SymmetricSubgroupAsymptotics.SimpleGroups.Bounds.SimpleDataNativeLie
 import SymmetricSubgroupAsymptotics.GroupTheory.AlmostAllSubgroupsCritical
 import SymmetricSubgroupAsymptotics.Analysis.SubgroupCountLogarithm
+import SymmetricSubgroupAsymptotics.GroupTheory.CriticalSubgroupStructure
+import SymmetricSubgroupAsymptotics.GroupTheory.SubgroupConjugacyClassCount
 
 /-!
 # The main theorems from the classification of finite simple groups
@@ -57,6 +59,14 @@ is `(1 + O(2^{-cn})) · exactBenchmark n`. The other theorems of this file follo
 - `noncriticalSubgroupCount_le_of_cfsg`: all but an `O(2^{-cn})` fraction of the subgroups of
   `S_n` are critical.
 - `logb_subgroupCount_of_cfsg`: `log₂ s_n = n²/16 + (7/8) n log₂ n + O(n)`.
+- `card_orbit_gt_eight_le_of_cfsg`: all but an `O(2^{-cn})` fraction of the subgroups of `S_n`
+  have all orbits of length at most 8.
+- `card_not_isPGroup_two_le_of_cfsg`: for even `n`, all but an `O(2^{-cn})` fraction of the
+  subgroups of `S_n` are 2-groups.
+- `card_not_isPGroup_two_or_nilpotent_le_of_cfsg`: all but an `O(2^{-cn})` fraction of the
+  subgroups of `S_n` are 2-groups or have a nilpotent normal subgroup of index 2.
+- `logb_subgroupConjClassCount_ge_of_cfsg`: the number of conjugacy classes of subgroups of `S_n`
+  is at least `2^{n²/16 - (1/8) n log₂ n - O(n)}`.
 - `erdos_1162_of_cfsg_alone`: the statement `erdos_1162` of google-deepmind/formal-conjectures,
   commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, with the answer `M_n`
   (`Erdos1162.erdos_1162.answer`).
@@ -235,6 +245,41 @@ theorem logb_subgroupCount_of_cfsg (hCFSG : TauCeti.ClassificationStatement.{0})
       |Real.logb 2 (subgroupCount n) -
           ((n : ℝ) ^ 2 / 16 + 7 / 8 * (n : ℝ) * Real.logb 2 n)| ≤ C * n :=
   logb_subgroupCount_of_T3 (T3_of_T1 (T1_of_cfsg hCFSG))
+
+/-- All but an `O(2^{-cn})` fraction of the subgroups of `S_n` have all orbits of length at most
+8, from the classification of finite simple groups. -/
+theorem card_orbit_gt_eight_le_of_cfsg (hCFSG : TauCeti.ClassificationStatement.{0}) :
+    ∃ c K : ℝ, 0 < c ∧ 0 < K ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+      (Nat.card {H : Subgroup (Equiv.Perm (Fin n)) //
+          ∃ x : Fin n, 8 < (MulAction.orbit H x).ncard} : ℝ) ≤
+        K * (2 : ℝ) ^ (-c * (n : ℝ)) * subgroupCount n :=
+  card_orbit_gt_eight_le_of_T1 (T1_of_cfsg hCFSG)
+
+/-- For even `n`, all but an `O(2^{-cn})` fraction of the subgroups of `S_n` are 2-groups, from
+the classification of finite simple groups. -/
+theorem card_not_isPGroup_two_le_of_cfsg (hCFSG : TauCeti.ClassificationStatement.{0}) :
+    ∃ c K : ℝ, 0 < c ∧ 0 < K ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n → Even n →
+      (Nat.card {H : Subgroup (Equiv.Perm (Fin n)) // ¬ IsPGroup 2 H} : ℝ) ≤
+        K * (2 : ℝ) ^ (-c * (n : ℝ)) * subgroupCount n :=
+  card_not_isPGroup_two_le_of_T1 (T1_of_cfsg hCFSG)
+
+/-- All but an `O(2^{-cn})` fraction of the subgroups of `S_n` are 2-groups or have a nilpotent
+normal subgroup of index 2, from the classification of finite simple groups. -/
+theorem card_not_isPGroup_two_or_nilpotent_le_of_cfsg
+    (hCFSG : TauCeti.ClassificationStatement.{0}) :
+    ∃ c K : ℝ, 0 < c ∧ 0 < K ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+      (Nat.card {H : Subgroup (Equiv.Perm (Fin n)) // ¬ (IsPGroup 2 H ∨
+          ∃ M : Subgroup H, M.Normal ∧ M.index = 2 ∧ Group.IsNilpotent M)} : ℝ) ≤
+        K * (2 : ℝ) ^ (-c * (n : ℝ)) * subgroupCount n :=
+  card_not_isPGroup_two_or_nilpotent_le_of_T1 (T1_of_cfsg hCFSG)
+
+/-- The number of conjugacy classes of subgroups of `S_n` is at least
+`2^{n²/16 - (1/8) n log₂ n - O(n)}`, from the classification of finite simple groups. -/
+theorem logb_subgroupConjClassCount_ge_of_cfsg (hCFSG : TauCeti.ClassificationStatement.{0}) :
+    ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+      (n : ℝ) ^ 2 / 16 - 1 / 8 * (n : ℝ) * Real.logb 2 n - C * n ≤
+        Real.logb 2 (subgroupConjClassCount n) :=
+  logb_subgroupConjClassCount_ge_of_T3 (T3_of_T1 (T1_of_cfsg hCFSG))
 
 /-- Erdős problem 1162, from the classification of finite simple groups. -/
 theorem erdos_1162_of_cfsg_alone (hCFSG : TauCeti.ClassificationStatement.{0}) :

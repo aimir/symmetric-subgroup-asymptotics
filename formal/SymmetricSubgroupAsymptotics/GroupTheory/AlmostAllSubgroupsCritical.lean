@@ -14,7 +14,8 @@ orbit that is a fixed point or an orbit of length 3 on which `H` acts as `S₃`.
 `criticalSubgroupCount_relative_error` shows that the number of critical subgroups is
 `(1 + O(2^{-cn})) · exactBenchmark n`, and needs no further hypothesis.
 `noncriticalSubgroupCount_le_of_T1` deduces from T1 that all but an `O(2^{-cn})` fraction of the
-subgroups of `S_n` are critical.
+subgroups of `S_n` are critical, and `card_not_le_of_T1` does the same for any property of all
+critical subgroups.
 -/
 
 set_option autoImplicit false
@@ -98,5 +99,23 @@ theorem noncriticalSubgroupCount_le_of_T1 (hT1 : T1) :
     _ = 2 * (K + A) * (2 : ℝ) ^ (-d * (n : ℝ)) * ((1 / 2) * exactBenchmark n) := by ring
     _ ≤ 2 * (K + A) * (2 : ℝ) ^ (-d * (n : ℝ)) * (s * exactBenchmark n) :=
         mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hshalf hL.le) (by positivity)
+
+/-- If T1 holds, then every property of all critical subgroups holds for all but an
+`O(2^{-cn})` fraction of the subgroups of `S_n`. -/
+theorem card_not_le_of_T1 (hT1 : T1) (P : ∀ n : ℕ, Subgroup (Equiv.Perm (Fin n)) → Prop)
+    (hP : ∀ n H, IsCriticalSubgroup n H → P n H) :
+    ∃ c K : ℝ, 0 < c ∧ 0 < K ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+      (Nat.card {H : Subgroup (Equiv.Perm (Fin n)) // ¬ P n H} : ℝ) ≤
+        K * (2 : ℝ) ^ (-c * (n : ℝ)) * subgroupCount n := by
+  obtain ⟨c, K, hc, hK, N, h⟩ := noncriticalSubgroupCount_le_of_T1 hT1
+  refine ⟨c, K, hc, hK, N, fun n hn ↦ le_trans ?_ (h n hn)⟩
+  have hle := Nat.card_le_card_of_injective
+    (fun H : {H : Subgroup (Equiv.Perm (Fin n)) // ¬ P n H} ↦
+      (⟨H.1, fun hH ↦ H.2 (hP n H.1 hH)⟩ :
+        {H : Subgroup (Equiv.Perm (Fin n)) // ¬ IsCriticalSubgroup n H}))
+    (fun a b hab ↦ Subtype.ext
+      (congrArg (fun x : {H : Subgroup (Equiv.Perm (Fin n)) // ¬ IsCriticalSubgroup n H} ↦ x.1)
+        hab))
+  exact_mod_cast hle
 
 end SymmetricSubgroupAsymptotics

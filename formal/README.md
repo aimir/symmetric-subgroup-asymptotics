@@ -11,11 +11,23 @@ symmetric group `S_n`:
 - `noncriticalSubgroupCount_le`: all but an `O(2^{-cn})` fraction of the subgroups of `S_n` are
   critical.
 - `logb_subgroupCount`: `log₂ s_n = n²/16 + (7/8) n log₂ n + O(n)`.
+- `card_orbit_gt_eight_le`: all but an `O(2^{-cn})` fraction of the subgroups of `S_n` have all
+  orbits of length at most 8.
+- `card_not_isPGroup_two_le`: for even `n`, all but an `O(2^{-cn})` fraction of the subgroups of
+  `S_n` are 2-groups.
+- `card_not_isPGroup_two_or_nilpotent_le`: all but an `O(2^{-cn})` fraction of the subgroups of
+  `S_n` are 2-groups or have a nilpotent normal subgroup of index 2.
+- `logb_subgroupConjClassCount_ge`: `S_n` has at least `2^{n²/16 - (1/8) n log₂ n - O(n)}`
+  conjugacy classes of subgroups.
 
 They depend on the axioms `propext`, `Classical.choice`, and `Quot.sound` only. The count of
 critical subgroups, `criticalSubgroupCount_relative_error` in
 `SymmetricSubgroupAsymptotics/GroupTheory/AlmostAllSubgroupsCritical.lean`, needs no hypothesis at
-all.
+all. Nor does the structure of the critical subgroups, in
+`SymmetricSubgroupAsymptotics/GroupTheory/CriticalSubgroupStructure.lean`: all their orbits have
+length at most 8 (`IsCriticalSubgroup.orbit_ncard_le_eight`), they are 2-groups when `n` is even
+(`IsCriticalSubgroup.isPGroup_two`), and they are 2-groups or have a nilpotent normal subgroup of
+index 2 when `n` is odd (`IsCriticalSubgroup.isPGroup_two_or_nilpotent`).
 
 The proof has two parts. Our theorem `T1_of_cfsg` (`SymmetricSubgroupAsymptotics/Erdos1162.lean`)
 proves T1 from the classification of finite simple groups, as TauCeti states it
@@ -68,17 +80,17 @@ The links `CFSG` and `Certificates` in this folder point into the AxiomMath depe
 module of ours, all of AxiomMath's proof of the classification, and the TauCeti and Mathlib modules
 they import, 250,082 Lake jobs in all. Then:
 
-1. `#print axioms` of the four theorems of `Erdos1162Unconditional.lean`, in a file that imports
+1. `#print axioms` of the eight theorems of `Erdos1162Unconditional.lean`, in a file that imports
    it, reports `propext`, `Classical.choice`, and `Quot.sound` for each.
-2. `Checks/Erdos1162Audit.lean` prints the axioms of 77 theorems: those of `Erdos1162.lean`,
-   `criticalSubgroupCount_relative_error`, and theorems that they use. All 77 depend on the same
+2. `Checks/Erdos1162Audit.lean` prints the axioms of 90 theorems: those of `Erdos1162.lean`,
+   `criticalSubgroupCount_relative_error`, and theorems that they use. All 90 depend on the same
    three axioms.
 3. `Checks/Erdos1162UnconditionalChallenge.lean` is `Erdos1162Unconditional.lean` with
    `import Comparator.Challenge` in place of `import Comparator.Solution`. AxiomMath's
    `Comparator/Challenge.lean` states `CFSGComparator.classification` with the proof `sorry`, and
    AxiomMath's `comparator.json` names `Comparator/Solution.lean` as its proof, with the permitted
    axioms `propext`, `Quot.sound`, and `Classical.choice`.
-   `Checks/Erdos1162UnconditionalChallengeAudit.lean` reports that the four theorems of this file
+   `Checks/Erdos1162UnconditionalChallengeAudit.lean` reports that the eight theorems of this file
    depend on `propext`, `sorryAx`, `Classical.choice`, and `Quot.sound`, with `sorryAx` from
    `Comparator.Challenge`.
 

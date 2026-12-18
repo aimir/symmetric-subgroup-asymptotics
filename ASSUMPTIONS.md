@@ -12,6 +12,15 @@ proves the main theorems without hypotheses:
 - `noncriticalSubgroupCount_le`: all but an O(2^(-cn)) fraction of the
   subgroups of S_n are critical.
 - `logb_subgroupCount`: log_2(s_n) = n^2/16 + (7/8) n log_2(n) + O(n).
+- `card_orbit_gt_eight_le`: all but an O(2^(-cn)) fraction of the subgroups
+  of S_n have all orbits of length at most 8.
+- `card_not_isPGroup_two_le`: for even n, all but an O(2^(-cn)) fraction of
+  the subgroups of S_n are 2-groups.
+- `card_not_isPGroup_two_or_nilpotent_le`: all but an O(2^(-cn)) fraction of
+  the subgroups of S_n are 2-groups or have a nilpotent normal subgroup of
+  index 2.
+- `logb_subgroupConjClassCount_ge`: S_n has at least
+  2^(n^2/16 - (1/8) n log_2(n) - O(n)) conjugacy classes of subgroups.
 - `erdos_1162`: Erdős problem 1162, in the statement of formal-conjectures.
 
 They depend on the axioms `propext`, `Classical.choice`, and `Quot.sound`
@@ -43,8 +52,14 @@ defines the critical subgroups through the families of
 
 T2 and T3 follow from T1 (`allTargets_iff_T1`). So do the Erdős statement
 (`Erdos1162.erdos_1162_of_T1`) and the bound for the noncritical subgroups
-(`noncriticalSubgroupCount_le_of_T1`). The formula for log_2(s_n) follows from
-T3 (`logb_subgroupCount_of_T3`).
+(`noncriticalSubgroupCount_le_of_T1`). The three structure bounds follow from
+it too (`card_not_le_of_T1`), because every critical subgroup has all orbits
+of length at most 8, is a 2-group when n is even, and is a 2-group or has a
+nilpotent normal subgroup of index 2 when n is odd
+([`CriticalSubgroupStructure.lean`](formal/SymmetricSubgroupAsymptotics/GroupTheory/CriticalSubgroupStructure.lean)).
+The formula for log_2(s_n) follows from T3 (`logb_subgroupCount_of_T3`), and
+so does the bound for the conjugacy classes, since each class has at most n!
+subgroups (`logb_subgroupConjClassCount_ge_of_T3`).
 
 The [Lean proof](formal/README.md) says how to build the whole proof, together
 with AxiomMath's, and how it is checked.
