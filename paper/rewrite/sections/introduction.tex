@@ -45,16 +45,14 @@ nilpotent. Corollary~\ref{cor:structure} describes the structure of a
 random subgroup, and Corollary~\ref{cor:order} answers the second
 question of Erd\H{o}s and Tur\'an: we prove that the logarithm of the
 order of a random subgroup is asymptotically normal, and calculate its
-mean and variance.
+mean and variance. Corollary~\ref{cor:order-moments} determines the mean
+and variance of the order itself.
 
 We also count the conjugacy classes of subgroups of $S_n$ up to a
 multiplicative $1+\mathcal{O}(2^{-cn})$ factor
 (Theorem~\ref{thm:conjugacy}), and prove the analogues of these
 corollaries for a random conjugacy class of subgroups
-(Corollaries~\ref{cor:conjugacy-random} and~\ref{cor:conjugacy-order}).
-Finally, we determine the mean and variance of the order itself, for a
-random subgroup and for a random conjugacy class
-(Corollary~\ref{cor:order-moments}).
+(Corollaries~\ref{cor:conjugacy-random}--\ref{cor:conjugacy-moments}).
 
 \subsection{The main result}\label{subsec:main}
 Each of the four transitive permutation groups $K\leq S_k$ in
@@ -263,18 +261,45 @@ Theorem~\ref{thm:almost-all-critical}, and not nilpotent by
 Corollary~\ref{cor:nilpotent}, while a critical subgroup with a fixed
 point is a $2$-group.
 
-We also prove the analogues of these corollaries for a random
+We also determine the mean and variance of the order $|G|$ itself. For
+$z\in\{0,\frac12\}$, put $\theta_z=\sum_{u=-\infty}^{\infty}2^{-(u+z)^2}$.
+The ratio $\theta_{1/2}/\theta_0$ differs from $1$ by less than
+$3\cdot10^{-6}$.
+
+\begin{corollary}\label{cor:order-moments}
+If $n=2m$ is even, then
+\begin{align*}
+ \mathbb E|G|&=\bigl(1+\mathcal{O}(n^{-1/4})\bigr)
+ \Bigl(\frac{\theta_{1/2}}{\theta_0}\Bigr)^{(-1)^m}2^{(3m+1)/4}\\
+ &\qquad\cdot\exp\Bigl(\Bigl(\frac7{\sqrt2}-4\Bigr)\sqrt{\frac m6}
+ +\frac{2^{-1/4}-1}2(96m)^{1/4}-\frac{17}{24}\Bigr),\\
+ \operatorname{Var}(|G|)&=\bigl(1+\mathcal{O}(n^{-1/4})\bigr)\,
+ 2^{(3m+2)/2}
+ \exp\Bigl(\frac52\sqrt{\frac m6}
+ +\frac{2^{-1/2}-1}2(96m)^{1/4}-\frac{35}{16}\Bigr).
+\end{align*}
+For odd $n=2m+1$, the same formulas hold with the right-hand sides
+multiplied by $3\cdot2^{-1/4}$ for the mean, and by $9\cdot2^{-1/2}$ for
+the variance.
+\end{corollary}
+
+Therefore,
+\[
+ \ln\Bigl(\frac{\operatorname{Var}(|G|)}{\mathbb E[|G|]^2}\Bigr)
+ =\Bigl(\frac{21}2-7\sqrt2\Bigr)\sqrt{\frac n{12}}+\mathcal{O}(n^{1/4}),
+\]
+where $21/2-7\sqrt2\approx0.60$. The standard deviation of $|G|$ is thus
+$\exp(\Theta(\sqrt n))$ times its mean, although $\log_2|G|$ is
+asymptotically normal with standard deviation $\Theta(n^{1/4})$.
+
+Finally, we prove the analogues of these corollaries for a random
 conjugacy class of subgroups of $S_n$, chosen uniformly, and a subgroup
-$G$ chosen uniformly in it (Corollaries~\ref{cor:conjugacy-random}
-and~\ref{cor:conjugacy-order}). Then $G$ is chosen with probability
-proportional to $|N_{S_n}(G)|$, which favors larger subgroups. The
-structure of $G$ is almost the same, and the logarithm of its order is
-again asymptotically normal, with a larger mean and variance. Finally,
-we determine the mean and variance of the order $|G|$ itself, for both
-ways of choosing $G$ (Corollary~\ref{cor:order-moments}). The standard
-deviation of $|G|$ is $\exp(\Theta(\sqrt n))$ times its mean, although
-$\log_2|G|$ is asymptotically normal with standard deviation
-$\Theta(n^{1/4})$.
+$G$ chosen uniformly in it
+(Corollaries~\ref{cor:conjugacy-random}--\ref{cor:conjugacy-moments}).
+Then $G$ is chosen with probability proportional to $|N_{S_n}(G)|$,
+which favors larger subgroups. The structure of $G$ is almost the same,
+and the logarithm of its order is again asymptotically normal, with a
+larger mean and variance.
 
 \subsection{The idea of the proof}\label{subsec:idea}
 Theorem~\ref{thm:critical-intro} gives the lower bound
@@ -450,12 +475,12 @@ two orbits that are fixed points or have action $S_3$.
 Appendix~\ref{sec:certificates} describes the finite computer checks,
 Appendix~\ref{sec:analysis} proves the two approximations of $s_n^*$,
 and Appendix~\ref{sec:random} proves
-Corollaries~\ref{cor:random}--\ref{cor:order} on random subgroups.
-Appendix~\ref{sec:weighted} runs the proof of Theorem~\ref{thm:main}
-with each subgroup $G$ weighted by $|N_{S_n}(G)|$, by a power of $|G|$,
-or by their product. It counts the conjugacy classes of subgroups of
-$S_n$, and proves the results on random conjugacy classes and on the
-mean and variance of $|G|$.
+Corollaries~\ref{cor:random}--\ref{cor:order-moments} on random
+subgroups. For Corollary~\ref{cor:order-moments}, it runs the proof of
+Theorem~\ref{thm:main} with each subgroup $G$ weighted by a power of
+$|G|$. Appendix~\ref{sec:conjugacy} counts the conjugacy classes of
+subgroups of $S_n$, by the same proof with each subgroup $G$ weighted
+by $|N_{S_n}(G)|$, and proves the results on random conjugacy classes.
 
 The accompanying supplement contains the detailed case analyses behind
 Sections~\ref{sec:nonbinary-alphabet}--\ref{sec:small-orbits}: the
