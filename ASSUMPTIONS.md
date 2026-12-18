@@ -5,16 +5,25 @@ Read with the [mathematical statements](SPEC.md) and the
 
 ## The Lean proof
 
-`SymmetricSubgroupAsymptotics.erdos_1162`, in
-[`Erdos1162Unconditional.lean`](formal/SymmetricSubgroupAsymptotics/Erdos1162Unconditional.lean),
-proves Erdős problem 1162, in the statement of formal-conjectures, without
-hypotheses. It depends on the axioms `propext`, `Classical.choice`, and
-`Quot.sound` only. Its proof applies `erdos_1162_of_cfsg_alone`, in
-[`Erdos1162.lean`](formal/SymmetricSubgroupAsymptotics/Erdos1162.lean), to
+[`Erdos1162Unconditional.lean`](formal/SymmetricSubgroupAsymptotics/Erdos1162Unconditional.lean)
+proves the main theorems without hypotheses:
+
+- `allTargets`: T1, T2 and T3 of [SPEC.md](SPEC.md).
+- `noncriticalSubgroupCount_le`: all but an O(2^(-cn)) fraction of the
+  subgroups of S_n are critical.
+- `logb_subgroupCount`: log_2(s_n) = n^2/16 + (7/8) n log_2(n) + O(n).
+- `erdos_1162`: Erdős problem 1162, in the statement of formal-conjectures.
+
+They depend on the axioms `propext`, `Classical.choice`, and `Quot.sound`
+only. Their proofs apply theorems of
+[`Erdos1162.lean`](formal/SymmetricSubgroupAsymptotics/Erdos1162.lean) to
 AxiomMath's proof of the classification of finite simple groups,
-`CFSGComparator.classification`. The theorem `erdos_1162_of_cfsg_alone`
-derives the statement from the classification as TauCeti states it.
-AxiomMath's `comparator.json` permits the same three axioms for its proof.
+`CFSGComparator.classification`. There `T1_of_cfsg` proves T1 from the
+classification as TauCeti states it, and the other theorems follow from T1.
+AxiomMath's `comparator.json` permits the same three axioms for its proof. The
+count of critical subgroups, `criticalSubgroupCount_relative_error` in
+[`AlmostAllSubgroupsCritical.lean`](formal/SymmetricSubgroupAsymptotics/GroupTheory/AlmostAllSubgroupsCritical.lean),
+needs no hypothesis at all.
 
 Every published result that the argument uses is therefore proved in Lean,
 either in this repository or in Mathlib, TauCeti or AxiomMath's formalization.
@@ -23,16 +32,19 @@ its license, in
 [`External/NOTICE`](formal/SymmetricSubgroupAsymptotics/External/NOTICE).
 
 What remains to be trusted is Lean's kernel, the three axioms, and the
-statement. [`Erdos1162Statement.lean`](formal/SymmetricSubgroupAsymptotics/Erdos1162Statement.lean)
+statements. [`Erdos1162Statement.lean`](formal/SymmetricSubgroupAsymptotics/Erdos1162Statement.lean)
 copies the definition of the subgroup count from formal-conjectures, and its
 answer is the explicit benchmark `M_n` of [SPEC.md](SPEC.md), Section 3.
-
 [`Statements.lean`](formal/SymmetricSubgroupAsymptotics/Statements.lean)
-states T1, T2 and T3. T2 and T3 follow from T1 (`allTargets_iff_T1`), and the
-Erdős statement follows from T1 (`Erdos1162.erdos_1162_of_T1`). The proof of
-`erdos_1162_of_cfsg_alone` proves T1 from the classification and then applies
-`Erdos1162.erdos_1162_of_T1`. No separate theorem states T1 from the
-classification alone.
+states T1, T2 and T3. `IsCriticalSubgroup`, in
+[`OrdinaryRemainderAssembly.lean`](formal/SymmetricSubgroupAsymptotics/GroupTheory/OrdinaryRemainderAssembly.lean),
+defines the critical subgroups through the families of
+[`CriticalFamilyAsymptotic.lean`](formal/SymmetricSubgroupAsymptotics/Counting/CriticalFamilyAsymptotic.lean).
+
+T2 and T3 follow from T1 (`allTargets_iff_T1`). So do the Erdős statement
+(`Erdos1162.erdos_1162_of_T1`) and the bound for the noncritical subgroups
+(`noncriticalSubgroupCount_le_of_T1`). The formula for log_2(s_n) follows from
+T3 (`logb_subgroupCount_of_T3`).
 
 The [Lean proof](formal/README.md) says how to build the whole proof, together
 with AxiomMath's, and how it is checked.

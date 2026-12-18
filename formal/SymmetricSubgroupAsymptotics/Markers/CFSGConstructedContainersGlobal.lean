@@ -2,9 +2,8 @@ import SymmetricSubgroupAsymptotics.Markers.CFSGConstructedSolubleContainersMome
 import SymmetricSubgroupAsymptotics.Markers.BoundedCoreFixedCutoffMarkedBound
 import SymmetricSubgroupAsymptotics.Markers.MarkedC4ActualGlobalMarkedMoment
 
-/-! The actual marked-C4 global bound uses the constructed soluble cover.
-No labelled-transitive-count input is needed in this branch. The separate
-nonsoluble pre-E7 menu in T1 still retains its transitive-count premise. -/
+/-! The global marked-C4 bound, from the constructed soluble cover. This
+bound needs no count of labelled transitive groups. -/
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false

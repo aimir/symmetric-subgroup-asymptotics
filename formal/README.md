@@ -1,15 +1,27 @@
 # Erdős problem 1162 in Lean 4.35.0
 
-`SymmetricSubgroupAsymptotics.erdos_1162` in `SymmetricSubgroupAsymptotics/Erdos1162Unconditional.lean`
-proves Erdős problem 1162, in the statement of formal-conjectures, without hypotheses: the number of
-subgroups of the symmetric group of degree `n` is asymptotic to `Erdos1162.erdos_1162.answer`. It
-depends on the axioms `propext`, `Classical.choice`, and `Quot.sound` only.
+`SymmetricSubgroupAsymptotics/Erdos1162Unconditional.lean` proves, without hypotheses, the following
+theorems of the namespace `SymmetricSubgroupAsymptotics`, about the number `s_n` of subgroups of the
+symmetric group `S_n`:
 
-The proof has two parts. Our theorem `erdos_1162_of_cfsg_alone`
-(`SymmetricSubgroupAsymptotics/Erdos1162.lean`) derives the statement from the classification of
-finite simple groups, as TauCeti states it (`TauCeti.ClassificationStatement`). AxiomMath's
-`CFSGComparator.classification` (`Comparator/Solution.lean` in AxiomMath/CFSG) proves that statement,
-and `erdos_1162` applies one to the other.
+- `erdos_1162`: Erdős problem 1162, in the statement of formal-conjectures. The number `s_n` is
+  asymptotic to `Erdos1162.erdos_1162.answer`.
+- `allTargets`: the targets T1, T2 and T3 of [`SPEC.md`](../SPEC.md). T1 says that `s_n` is
+  `(1 + O(2^{-cn})) · exactBenchmark n`.
+- `noncriticalSubgroupCount_le`: all but an `O(2^{-cn})` fraction of the subgroups of `S_n` are
+  critical.
+- `logb_subgroupCount`: `log₂ s_n = n²/16 + (7/8) n log₂ n + O(n)`.
+
+They depend on the axioms `propext`, `Classical.choice`, and `Quot.sound` only. The count of
+critical subgroups, `criticalSubgroupCount_relative_error` in
+`SymmetricSubgroupAsymptotics/GroupTheory/AlmostAllSubgroupsCritical.lean`, needs no hypothesis at
+all.
+
+The proof has two parts. Our theorem `T1_of_cfsg` (`SymmetricSubgroupAsymptotics/Erdos1162.lean`)
+proves T1 from the classification of finite simple groups, as TauCeti states it
+(`TauCeti.ClassificationStatement`), and the same file derives the other theorems from T1.
+AxiomMath's `CFSGComparator.classification` (`Comparator/Solution.lean` in AxiomMath/CFSG) proves
+that statement, and `Erdos1162Unconditional.lean` applies one to the other.
 
 ## Versions
 
@@ -29,8 +41,8 @@ proof from the classification. Its folder `SymmetricSubgroupAsymptotics/` contai
 | Path | Content |
 |---|---|
 | `Erdos1162Statement.lean` | The statement of formal-conjectures, copied, and its answer. |
-| `Erdos1162.lean` | `erdos_1162_of_cfsg_alone`: the statement from the classification. |
-| `Erdos1162Unconditional.lean` | `erdos_1162`: the statement without hypotheses. |
+| `Erdos1162.lean` | `T1_of_cfsg`: T1 from the classification, and the other main theorems from T1. |
+| `Erdos1162Unconditional.lean` | The main theorems without hypotheses. |
 | `Statements.lean` | The targets T1, T2 and T3 of [`SPEC.md`](../SPEC.md). |
 | `Counting/` | Exact counting, the critical model and its weights. |
 | `Analysis/` | Coefficients, saddle-point estimates and the transfer to T2 and T3. |
@@ -56,18 +68,18 @@ The links `CFSG` and `Certificates` in this folder point into the AxiomMath depe
 module of ours, all of AxiomMath's proof of the classification, and the TauCeti and Mathlib modules
 they import, 250,082 Lake jobs in all. Then:
 
-1. `#print axioms SymmetricSubgroupAsymptotics.erdos_1162`, in a file that imports
-   `SymmetricSubgroupAsymptotics.Erdos1162Unconditional`, reports `propext`, `Classical.choice`, and
-   `Quot.sound`.
-2. `Checks/Erdos1162Audit.lean` prints the axioms of `erdos_1162_of_cfsg_alone` and of 70 theorems
-   that it uses. All 71 depend on the same three axioms.
+1. `#print axioms` of the four theorems of `Erdos1162Unconditional.lean`, in a file that imports
+   it, reports `propext`, `Classical.choice`, and `Quot.sound` for each.
+2. `Checks/Erdos1162Audit.lean` prints the axioms of 77 theorems: those of `Erdos1162.lean`,
+   `criticalSubgroupCount_relative_error`, and theorems that they use. All 77 depend on the same
+   three axioms.
 3. `Checks/Erdos1162UnconditionalChallenge.lean` is `Erdos1162Unconditional.lean` with
    `import Comparator.Challenge` in place of `import Comparator.Solution`. AxiomMath's
    `Comparator/Challenge.lean` states `CFSGComparator.classification` with the proof `sorry`, and
    AxiomMath's `comparator.json` names `Comparator/Solution.lean` as its proof, with the permitted
    axioms `propext`, `Quot.sound`, and `Classical.choice`.
-   `Checks/Erdos1162UnconditionalChallengeAudit.lean` reports that this `erdos_1162` depends on
-   `propext`, `sorryAx`, `Classical.choice`, and `Quot.sound`, with `sorryAx` from
+   `Checks/Erdos1162UnconditionalChallengeAudit.lean` reports that the four theorems of this file
+   depend on `propext`, `sorryAx`, `Classical.choice`, and `Quot.sound`, with `sorryAx` from
    `Comparator.Challenge`.
 
 ## Building

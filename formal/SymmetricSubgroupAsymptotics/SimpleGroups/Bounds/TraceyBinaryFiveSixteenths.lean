@@ -8,10 +8,12 @@ public import SymmetricSubgroupAsymptotics.SimpleGroups.Bounds.TraceyBinaryFormu
 # The sharp binary fixed-section budget
 
 The exact Tracey formula proves the `5/16` bound in every degree except the
-nonsoluble `3 * 2^a` frontier.  The one additional visible literature input
-below is precisely the head bound supplied there by Tracey's minimally
-transitive orbit theorem (Corollary 3.12, together with the preceding
-`PSL₂` construction excluding the Mersenne prime three).
+nonsoluble `3 * 2^a` frontier. There the theorems below assume
+`TraceyBinaryExceptionalThreeInput`, a head bound that follows from Tracey's
+theorem on minimally transitive groups (Corollary 3.12, together with the
+preceding `PSL₂` construction excluding the Mersenne prime three). Lean proves
+this head bound in another way, as `traceyBinaryExceptionalThree_proved` in
+`TraceyExceptionalSmallProved`.
 -/
 
 set_option autoImplicit false
@@ -22,9 +24,9 @@ attribute [local instance] Fintype.ofFinite
 
 namespace SymmetricSubgroupAsymptotics
 
-/-- The sole exceptional consequence imported from Tracey's minimally
-transitive `3 * 2^a` orbit theorem.  It is stated on literal heads of
-subrepresentations; passage to arbitrary quotient sections is proved below. -/
+/-- The head bound at the nonsoluble `3 * 2^a` frontier, a consequence of
+Tracey's theorem on minimally transitive groups. It is stated on literal heads
+of subrepresentations; passage to arbitrary quotient sections is proved below. -/
 def TraceyBinaryExceptionalThreeInput : Prop :=
   ∀ (G : Type) [Group G] [Finite G]
     (X : Type) [Finite X] [MulAction G X] [FaithfulSMul G X]
