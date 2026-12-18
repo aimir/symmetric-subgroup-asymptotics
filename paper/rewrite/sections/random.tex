@@ -3,11 +3,43 @@
 Corollaries~\ref{cor:random}--\ref{cor:order}.}
 
 \subsection{The mean and variance of the order}
-Corollary~\ref{cor:order-moments} gives the mean and variance of $|G|$
-for a random subgroup $G$ of $S_n$. For a subgroup in a random
-conjugacy class, chosen as in Appendix~\ref{sec:conjugacy}, they are as
-follows, with $\theta_0$ and $\theta_{1/2}$ as defined before
-Corollary~\ref{cor:order-moments}.
+We now determine the mean and variance of the order $|G|$, first for a
+random subgroup $G$ of $S_n$, and then for a subgroup in a random
+conjugacy class, chosen as in Appendix~\ref{sec:conjugacy}. For
+$z\in\{0,\frac12\}$, put $\theta_z=\sum_{u=-\infty}^{\infty}2^{-(u+z)^2}$.
+The ratio $\theta_{1/2}/\theta_0$ differs from $1$ by less than
+$3\cdot10^{-6}$.
+
+\begin{corollary}\label{cor:order-moments}
+Let $G$ be a random subgroup of $S_n$, chosen uniformly. If $n=2m$ is
+even, then
+\begin{align*}
+ \mathbb E|G|&=\bigl(1+\mathcal{O}(n^{-1/4})\bigr)
+ \Bigl(\frac{\theta_{1/2}}{\theta_0}\Bigr)^{(-1)^m}2^{(3m+1)/4}\\
+ &\qquad\cdot\exp\Bigl(\Bigl(\frac7{\sqrt2}-4\Bigr)\sqrt{\frac m6}
+ +\frac{2^{-1/4}-1}2(96m)^{1/4}-\frac{17}{24}\Bigr),\\
+ \operatorname{Var}(|G|)&=\bigl(1+\mathcal{O}(n^{-1/4})\bigr)\,
+ 2^{(3m+2)/2}
+ \exp\Bigl(\frac52\sqrt{\frac m6}
+ +\frac{2^{-1/2}-1}2(96m)^{1/4}-\frac{35}{16}\Bigr).
+\end{align*}
+For odd $n=2m+1$, the same formulas hold with the right-hand sides
+multiplied by $3\cdot2^{-1/4}$ for the mean, and by $9\cdot2^{-1/2}$ for
+the variance.
+\end{corollary}
+
+Therefore,
+\[
+ \ln\Bigl(\frac{\operatorname{Var}(|G|)}{\mathbb E[|G|]^2}\Bigr)
+ =\Bigl(\frac{21}2-7\sqrt2\Bigr)\sqrt{\frac n{12}}+\mathcal{O}(n^{1/4}),
+\]
+where $21/2-7\sqrt2\approx0.60$. The standard deviation of $|G|$ is thus
+$\exp(\Theta(\sqrt n))$ times its mean, although $\log_2|G|$ is
+asymptotically normal with standard deviation $\Theta(n^{1/4})$, by
+Corollary~\ref{cor:order}.
+
+For a subgroup in a random conjugacy class, the mean and variance are as
+follows.
 
 \begin{corollary}\label{cor:conjugacy-moments}
 Let $G$ be a subgroup in a random conjugacy class of subgroups of
