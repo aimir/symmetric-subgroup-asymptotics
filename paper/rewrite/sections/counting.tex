@@ -1,32 +1,93 @@
 \section{Counting by one orbit}\label{sec:counting}
 In this section, we reduce Theorem~\ref{thm:almost-all-critical}, that
-almost all subgroups of $S_n$ are critical, to a bound for the number of
-noncritical subgroups of $S_n$ in terms of the numbers of subgroups of
-smaller symmetric groups. We first make the counting by one orbit of
-Section~\ref{subsec:idea} precise. We then define recurrence bounds,
-and show that such a bound for the noncritical subgroups implies
-Theorem~\ref{thm:almost-all-critical}. Next, we describe how to turn
-bounds for the subgroups with an orbit of a given action into recurrence
-bounds, even when these bounds are much weaker for some rare groups.
-Finally, we sort the noncritical subgroups into three classes, which
+almost all subgroups of $S_n$ are critical, to bounds for the numbers of
+subgroups with an orbit of a given action. We first define recurrence
+bounds, which bound the number of noncritical subgroups of $S_n$ in terms
+of the numbers of subgroups of smaller symmetric groups, and show that
+such a bound implies Theorem~\ref{thm:almost-all-critical} by induction
+on $n$. We then make the counting by one orbit of
+Section~\ref{subsec:idea} precise, and show how to turn bounds for the
+subgroups with an orbit of a given action into recurrence bounds, even
+when these bounds are much weaker for some rare groups. Finally, we sort
+the noncritical subgroups into three classes, which
 Sections~\ref{sec:nonbinary-alphabet}--\ref{sec:small-orbits} treat
 one at a time.
+
+\subsection{Recurrence bounds}\label{subsec:rb}
+For $n\geq0$, let $a_n=s_n/s_n^*$ be the ratio of the number of subgroups
+of $S_n$ to the main term. Here $a_0=1$, since $s_0=s_0^*=1$. Recall from
+Section~\ref{subsec:idea} that counting by one orbit bounds the number of
+subgroups of $S_n$ with an orbit of length $k$ and a given action by a
+sum over all subgroups of $S_{n-k}$. Divided by $s_n^*$, this bound
+involves the ratio $a_{n-k}$, which we do not yet know to be bounded,
+since this is what we are proving. Therefore, we bound the number of
+noncritical subgroups of $S_n$ in terms of the ratios $a_j$ for $j<n$, as
+follows.
+
+\begin{definition}\label{def:rb}
+For each $n\geq1$, let $\mathcal{G}_n$ be a set of subgroups of $S_n$.
+The sets $\mathcal{G}_n$ satisfy a \emph{recurrence bound} if there is a
+constant $c>0$ such that
+\[
+ |\mathcal{G}_n|=\mathcal{O}\bigl(2^{-cn}\max(a_0,a_1,\ldots,a_{n-1})\,s_n^*\bigr).
+\]
+\end{definition}
+
+We prove such a bound for the noncritical subgroups.
+
+\begin{theorem}\label{thm:main-estimate}
+The noncritical subgroups of $S_n$ satisfy a recurrence bound.
+\end{theorem}
+
+The proof takes up the rest of this section and
+Sections~\ref{sec:epimorphisms}--\ref{sec:small-orbits}. We first show
+that Theorem~\ref{thm:main-estimate} implies our main results. It makes
+no assumption on the ratios $a_0,\ldots,a_{n-1}$, so we can use it to
+bound them by induction on $n$.
+
+\begin{proposition}\label{prop:induction}
+Theorems~\ref{thm:critical-intro} and~\ref{thm:main-estimate} imply
+Theorems~\ref{thm:almost-all-critical} and~\ref{thm:main}.
+\end{proposition}
+
+\begin{proof}
+Recall that Theorem~\ref{thm:critical-intro} states that the critical
+subgroups of $S_n$ number $\bigl(1+\mathcal{O}(2^{-cn})\bigr)s_n^*$. By
+Theorem~\ref{thm:main-estimate}, the noncritical subgroups number
+$\mathcal{O}(2^{-cn}M_{n-1}s_n^*)$, where $M_j=\max(a_0,\ldots,a_j)$. Adding
+the two bounds and dividing by $s_n^*$, we find a constant $C$ such
+that, for all $n\geq1$,
+\[
+ a_n\leq1+C2^{-cn}+C2^{-cn}M_{n-1}\leq\bigl(1+2C2^{-cn}\bigr)M_{n-1},
+\]
+where the second inequality holds since $M_{n-1}\geq a_0=1$. Therefore,
+$M_n=\max(M_{n-1},a_n)\leq(1+2C2^{-cn})M_{n-1}$. Since the product
+$\prod_{j=1}^\infty(1+2C2^{-cj})$ converges, all the $M_n$, and therefore
+all the $a_n$, are bounded. By Theorem~\ref{thm:main-estimate}, the
+noncritical subgroups of $S_n$ therefore number
+$\mathcal{O}(2^{-cn}s_n^*)$.
+
+Together with Theorem~\ref{thm:critical-intro}, this gives
+$s_n=\bigl(1+\mathcal{O}(2^{-cn})\bigr)s_n^*$, which is
+Theorem~\ref{thm:main}. In particular, $s_n^*=\mathcal{O}(s_n)$, so the
+noncritical subgroups are an $\mathcal{O}(2^{-cn})$ fraction of the
+subgroups of $S_n$, which is Theorem~\ref{thm:almost-all-critical}.
+\end{proof}
 
 \subsection{Subgroups with an orbit of a given action}\label{subsec:given-action}
 Fix a transitive group $K\leq S_k$, where $1\leq k\leq n$. As in
 Section~\ref{subsec:idea}, we bound the number of subgroups of $S_n$ with
 at least one orbit of length $k$ on which they act as a conjugate of $K$.
 Later sections need this bound for subgroups with additional properties,
-so we only count the subgroups in a given set $\mathcal{G}$ of subgroups
-of $S_n$.
+so we only count the subgroups in a set $\mathcal{G}_n$ of subgroups of
+$S_n$ that is closed under conjugation in $S_n$. We fix such a set
+$\mathcal{G}_n$ for each $n\geq1$ for the rest of this section.
 
 \begin{lemma}\label{lem:one-orbit}
-Let $\mathcal{G}$ be a set of subgroups of $S_n$ that is closed under
-conjugation in $S_n$. For $H\leq S_{n-k}$, let $w(H,K)$ be the number of
-subgroups in $\mathcal{G}$ that act on the last $k$ points as $K$, and
-on the first $n-k$ points as $H$. Then the number of subgroups in
-$\mathcal{G}$ with an orbit of length $k$ on which they act as a
-conjugate of $K$ is at most
+For $H\leq S_{n-k}$, let $w(H,K)$ be the number of subgroups in
+$\mathcal{G}_n$ that act on the last $k$ points as $K$, and on the first
+$n-k$ points as $H$. Then the number of subgroups in $\mathcal{G}_n$ with
+an orbit of length $k$ on which they act as a conjugate of $K$ is at most
 \[
  \frac{n!}{(n-k)!\,|N_{S_k}(K)|}\sum_{H\leq S_{n-k}}w(H,K).
 \]
@@ -34,24 +95,24 @@ conjugate of $K$ is at most
 
 \begin{proof}
 As in Section~\ref{subsec:idea}, we count the pairs $(G,O)$, where
-$G\in\mathcal{G}$ and $O$ is an orbit of $G$ of length $k$ on which $G$
+$G\in\mathcal{G}_n$ and $O$ is an orbit of $G$ of length $k$ on which $G$
 acts as a conjugate of $K$. Each subgroup in the lemma appears in at
 least one pair. The set $O$ can be chosen in $\binom nk$ ways, and the
 action $K'$ of $G$ on $O$ is one of the $k!/|N_{S_k}(K)|$ conjugates of
 $K$ in $\Sym(O)$. Fix $O$ and $K'$, and choose $\pi\in S_n$ that maps $O$
-onto the last $k$ points and conjugates $K'$ to $K$. Since $\mathcal{G}$
-is closed under conjugation, conjugation by $\pi$ maps the subgroups in
-$\mathcal{G}$ with the orbit $O$ and the action $K'$ on it bijectively
-onto the subgroups in $\mathcal{G}$ that act on the last $k$ points as
-$K$. There are $\sum_{H\leq S_{n-k}}w(H,K)$ of these, and therefore the
-number of pairs is the bound in the lemma.
+onto the last $k$ points and conjugates $K'$ to $K$. Since
+$\mathcal{G}_n$ is closed under conjugation, conjugation by $\pi$ maps
+the subgroups in $\mathcal{G}_n$ with the orbit $O$ and the action $K'$
+on it bijectively onto the subgroups in $\mathcal{G}_n$ that act on the
+last $k$ points as $K$. There are $\sum_{H\leq S_{n-k}}w(H,K)$ of these,
+and therefore the number of pairs is the bound in the lemma.
 \end{proof}
 
 Each subgroup counted by $w(H,K)$ is a subgroup of $H\times K$ that
 projects onto both factors, that is, a subdirect product of $H$ and $K$.
 Recall from Section~\ref{subsec:idea} that $\sigma(H,K)$ is the number of
 subdirect products of $H$ and $K$. Hence $w(H,K)\leq\sigma(H,K)$, with
-equality if $\mathcal{G}$ contains all subgroups of $S_n$.
+equality if $\mathcal{G}_n$ contains all subgroups of $S_n$.
 
 To compare the bound of Lemma~\ref{lem:one-orbit} with the main term
 $s_n^*$, we write it as
@@ -60,11 +121,6 @@ $s_n^*$, we write it as
  \frac1{s_{n-k}^*}\sum_{H\leq S_{n-k}}w(H,K),\qquad\text{where}\qquad
  \omega(n,k)=\frac{n!\,s_{n-k}^*}{(n-k)!\,s_n^*}.
 \]
-For $n\geq0$, let $a_n=s_n/s_n^*$ be the ratio of the number of subgroups
-of $S_n$ to the main term. Here $a_0=1$, since $s_0=s_0^*=1$. The last
-factor is at most $a_{n-k}$ times the largest value of $w(H,K)$ for
-$H\leq S_{n-k}$.
-
 Section~\ref{subsec:idea} explained that $\omega(n,k)$ is at most about
 $2^{-\delta(n-k)/4}$, where $\delta=\lfloor n/2\rfloor-\lfloor(n-k)/2\rfloor$
 is the drop in the dimension of the vector space $V\cong\F_2^{\lfloor n/2\rfloor}$
@@ -115,10 +171,12 @@ logarithm is $\mathcal{O}(k\log(n))$, proving the lemma.
 \end{proof}
 
 Together, Lemmas~\ref{lem:one-orbit} and~\ref{lem:omega} make the
-heuristic of Section~\ref{subsec:idea} precise. Suppose that
-$w(H,K)\leq2^{d(n-k)/4}$ for every $H\leq S_{n-k}$, for some number $d$.
-Then the subgroups in $\mathcal{G}$ with an orbit of length $k$ on which
-they act as a conjugate of $K$ number at most
+heuristic of Section~\ref{subsec:idea} precise for the actions $K$ that
+have a uniform bound for $w(H,K)$. Suppose that $w(H,K)\leq2^{d(n-k)/4}$
+for every $H\leq S_{n-k}$, for some number $d$. Since there are
+$s_{n-k}=a_{n-k}s_{n-k}^*$ groups $H\leq S_{n-k}$, the subgroups in
+$\mathcal{G}_n$ with an orbit of length $k$ on which they act as a
+conjugate of $K$ then number at most
 \[
  2^{-(\delta-d)(n-k)/4-k^2/16+\mathcal{O}(k\log(n))}\,a_{n-k}\,s_n^*.
 \]
@@ -130,173 +188,60 @@ positive constant, then the bound is
 $\mathcal{O}(2^{-cn}a_{n-k}s_n^*)$ for a constant $c>0$, uniformly
 in $k$: for $k\leq n/2$ because of the factor
 $2^{-(\delta-d)(n-k)/4}$, and for $k>n/2$ because of the factor
-$2^{-k^2/16}$. If $d=\delta$, then the bound gains nothing over
+$2^{-k^2/16}$. Therefore, if every subgroup in $\mathcal{G}_n$ has an
+orbit on which it acts as a conjugate of one of finitely many such
+actions $K$, then adding their bounds shows that the sets
+$\mathcal{G}_n$ satisfy a recurrence bound. If $d=\delta$, then the bound gains nothing over
 $a_{n-k}s_n^*$ when $k$ is small. This happens for the orbits that cost
 nothing, such as the critical orbits.
 
-\subsection{Recurrence bounds}
-Adding bounds of this kind over the orbit lengths $k$ and the actions
-$K$ bounds the number of subgroups, divided by $s_n^*$, by a combination
-of the ratios $a_j=s_j/s_j^*$ for $j<n$ with exponentially small
-coefficients, and hence by an exponentially small multiple of the
-largest of these ratios.
-
-\begin{definition}\label{def:rb}
-For each $n\geq1$, let $\mathcal{G}_n$ be a set of subgroups of $S_n$.
-The sets $\mathcal{G}_n$ satisfy a \emph{recurrence bound} if there is a
-constant $c>0$ such that
-\[
- |\mathcal{G}_n|=\mathcal{O}\bigl(2^{-cn}\max(a_0,a_1,\ldots,a_{n-1})\,s_n^*\bigr).
-\]
-\end{definition}
-
-The rest of this section and
-Sections~\ref{sec:epimorphisms}--\ref{sec:small-orbits} establish the
-following theorem.
-
-\begin{theorem}\label{thm:main-estimate}
-The noncritical subgroups of $S_n$ satisfy a recurrence bound.
-\end{theorem}
-
-We now show that Theorem~\ref{thm:main-estimate} implies our main
-results. It makes no assumption on the ratios $a_0,\ldots,a_{n-1}$, so
-we can use it to bound them by induction on $n$.
-
-\begin{proposition}\label{prop:induction}
-Theorems~\ref{thm:critical-intro} and~\ref{thm:main-estimate} imply
-Theorems~\ref{thm:almost-all-critical} and~\ref{thm:main}.
-\end{proposition}
-
-\begin{proof}
-Recall that Theorem~\ref{thm:critical-intro} states that the critical
-subgroups of $S_n$ number $\bigl(1+\mathcal{O}(2^{-cn})\bigr)s_n^*$. By
-Theorem~\ref{thm:main-estimate}, the noncritical subgroups number
-$\mathcal{O}(2^{-cn}M_{n-1}s_n^*)$, where $M_j=\max(a_0,\ldots,a_j)$. Adding
-the two bounds and dividing by $s_n^*$, we find a constant $C$ such
-that, for all $n\geq1$,
-\[
- a_n\leq1+C2^{-cn}+C2^{-cn}M_{n-1}\leq\bigl(1+2C2^{-cn}\bigr)M_{n-1},
-\]
-where the second inequality holds since $M_{n-1}\geq a_0=1$. Therefore,
-$M_n=\max(M_{n-1},a_n)\leq(1+2C2^{-cn})M_{n-1}$, and by induction on $n$,
-\[
- M_n\leq\prod_{j=1}^\infty\bigl(1+2C2^{-cj}\bigr)
-\]
-for all $n$. The product converges, so the ratios $a_n$ are bounded, and by
-Theorem~\ref{thm:main-estimate}, the noncritical subgroups of $S_n$ number
-$\mathcal{O}(2^{-cn}s_n^*)$.
-
-Together with Theorem~\ref{thm:critical-intro}, this gives
-$s_n=\bigl(1+\mathcal{O}(2^{-cn})\bigr)s_n^*$, which is
-Theorem~\ref{thm:main}. In particular, $s_n^*=\mathcal{O}(s_n)$, so the
-noncritical subgroups are an $\mathcal{O}(2^{-cn})$ fraction of the
-subgroups of $S_n$, which is Theorem~\ref{thm:almost-all-critical}.
-\end{proof}
-
-\subsection{From one orbit to a recurrence bound}\label{subsec:one-orbit}
-Section~\ref{subsec:given-action} assumed a bound
-$w(H,K)\leq2^{d(n-k)/4}$ for every group $H\leq S_{n-k}$.
-For most noncritical actions $K$, no such bound holds: some rare groups
+However, for most noncritical actions $K$, no bound
+$w(H,K)\leq2^{d(n-k)/4}$ with $d<\delta$ holds for every group
+$H\leq S_{n-k}$. As Section~\ref{subsec:idea} explained, some rare groups
 $H$, such as the group generated by $\lfloor(n-k)/2\rfloor$ disjoint
-transpositions, have too many epimorphisms onto the quotients of $K$. We
-therefore allow the bound to depend on $H$, so that it may be much weaker
-for some rare groups $H$, and, for finitely many actions $K$, it may fail
-for a few groups $H$. We show that these groups $H$ only contribute an
-exponentially small multiple of $s_n^*$, using a moment bound and the
-upper bound of Roney-Dougal and Tracey.
+transpositions, have far more epimorphisms onto the quotients of $K$
+than most groups $H$. The next two subsections show that it suffices to
+have a bound that may be much weaker for a few rare groups $H$.
 
-The bound depends on $H$ through the following numbers. For finite
-groups $H$ and $R$, write $\tau(H,R)$ for the number of subgroups of $H\times R$ that project onto $H$. Every
-subdirect product of $H$ and $R$ is such a subgroup. Moreover, if $B$ is
-a quotient of $R$, with quotient map $\pi:R\to B$, then every
-homomorphism $\phi:H\to B$ gives the subgroup
-$\{(h,x):\phi(h)=\pi(x)\}$ of $H\times R$, which projects onto $H$ and
-determines $\phi$. Therefore,
+\subsection{Groups with many homomorphisms}\label{subsec:moments}
+The bounds for $w(H,K)$ in later sections come from Goursat's lemma,
+which gives $\sigma(H,K)=\sum_{N\lhd K}|\Epi(H,K/N)|$.
+Section~\ref{sec:epimorphisms} bounds each term by lifting the
+epimorphisms from $H$ onto a smaller group $B$, a quotient of $K/N$, to
+epimorphisms onto $K/N$. For most groups $H$, this gives a bound
+$C\,2^{d(n-k)/4}|\Epi(H,B)|$, where $C$ and $d$ do not depend on $H$.
+This bound still depends on $H$ through $|\Epi(H,B)|$, which is large
+for the rare groups $H$. To control these groups for many groups $B$ at
+once, we use the following numbers. For a group
+$H$ and an integer $v\geq0$, write $\tau(H,S_v)$ for the number of
+subgroups of $H\times S_v$ that project onto $H$.
+
+Let $B$ be a quotient of a subgroup $R$ of $S_v$, with quotient map
+$\pi:R\to B$. Distinct homomorphisms $\phi:H\to B$ give rise to distinct
+subgroups $\{(h,x)\in H\times R:\phi(h)=\pi(x)\}$ of $H\times S_v$, each
+of which projects onto $H$. Therefore,
 \begin{equation}\label{eq:tau}
- \sigma(H,R)\leq\tau(H,R)\qquad\text{and}\qquad|\Hom(H,B)|\leq\tau(H,R).
+ |\Hom(H,B)|\leq\tau(H,S_v)\qquad\text{if $B$ is a quotient of a subgroup of $S_v$.}
 \end{equation}
-If $R$ is a subgroup of $S_v$, then also $\tau(H,R)\leq\tau(H,S_v)$.
 
 The group $S_v$ contains the elementary abelian group
 $\F_2^{\lfloor v/2\rfloor}$ generated by $\lfloor v/2\rfloor$ disjoint
 transpositions, so $\tau(H,S_v)\geq2^{\lfloor v/2\rfloor d_2(H)}$
 by~\eqref{eq:tau}. For most groups $H\leq S_{n-k}$, $d_2(H)$ is about
-$(n-k)/4$, and this lower bound is about $2^{(v/2)(n-k)/4}$.
-A moment bound in the next subsection shows that $\tau(H,S_v)$ is
-rarely much larger. Therefore, in a bound for $w(H,K)$, a factor $\tau(H,S_v)$ typically adds
-$v/2$ to $d$.
+$(n-k)/4$, and this lower bound is about $2^{(v/2)(n-k)/4}$. The next
+lemma shows that $\tau(H,S_v)$ is indeed rarely much larger. Therefore,
+a factor $\tau(H,S_v)$ in a bound for $w(H,K)$ typically adds $v/2$ to
+the exponent $d$ of Section~\ref{subsec:given-action}.
 
-We now state the theorem. It applies to sets of actions $K$ of unbounded
-degree, and it allows a sum of bounds for $w(H,K)$, since these usually
-come from Goursat's lemma, $\sigma(H,K)=\sum_{N\lhd K}|\Epi(H,K/N)|$,
-with one bound for each normal subgroup $N$ of $K$.
-
-\begin{theorem}\label{thm:one-orbit}
-For each $n\geq1$, let $\mathcal{G}_n$ be a set of subgroups of $S_n$
-that is closed under conjugation in $S_n$, and define $w(H,K)$ by
-$\mathcal{G}_n$ as in Lemma~\ref{lem:one-orbit}. Let $\mathcal{K}$ be a
-set of transitive groups $K\leq S_k$, for various $k$, such that every subgroup in $\mathcal{G}_n$ has
-an orbit on which it acts as a conjugate of a group in $\mathcal{K}$.
-Let $\rho>0$, and suppose that each $K\in\mathcal{K}$, of degree $k$,
-comes with finitely many triples $(C_i,d_i,v_i)$, where $C_i\geq0$ and
-$d_i\geq0$ are numbers, $C_i$ may depend on $n$, and $v_i\geq0$ is an
-integer, such that the following hold.
-\begin{enumerate}[label=(\alph*)]
-\item For every $i$, $d_i+v_i/2\leq\lfloor k/2\rfloor-\rho k$.
-\item For all $n\geq k$ and $H\leq S_{n-k}$,
-\[
- w(H,K)\leq\sum_iC_i\,2^{d_i(n-k)/4}\,\tau(H,S_{v_i}).
-\]
-\item For every $\gamma>0$ and all large enough $n$,
-\[
- \sum_K\sum_i\frac{C_i}{|N_{S_k}(K)|}\leq2^{\gamma kn}\qquad\text{for }1\leq k\leq n,
-\]
-where $K$ runs over the groups in $\mathcal{K}$ of degree $k$.
-\end{enumerate}
-Then the sets $\mathcal{G}_n$ satisfy a recurrence bound. If
-$\mathcal{K}$ is finite, it suffices that the inequality in~(b) holds
-for all $H\leq S_{n-k}$ outside a set of
-$\mathcal{O}(2^{(1/16-c)(n-k)^2})$ subgroups, for a constant $c>0$.
-\end{theorem}
-
-Condition~(a) says that the $i^{\mathrm{th}}$ term in~(b) behaves like
-the bound $2^{d(n-k)/4}$ of Section~\ref{subsec:given-action} with
-$d=d_i+v_i/2$, and that this $d$ is smaller than $\lfloor k/2\rfloor$,
-and hence than $\lfloor n/2\rfloor-\lfloor(n-k)/2\rfloor$, by at least
-$\rho k$. For a finite set $\mathcal{K}$, it only requires that
-$d_i+v_i/2<\lfloor k/2\rfloor$, since $\rho$ can then be chosen small
-enough. In particular, if $\mathcal{K}$ is finite and each
-$K\in\mathcal{K}$ satisfies $w(H,K)\leq2^{d(n-k)/4}$ for all $H$, with
-$d<\lfloor k/2\rfloor$, as in Section~\ref{subsec:given-action}, then the
-theorem applies with the single triple $(1,d,0)$ for each $K$. For
-actions of large degree, the margin must grow with $k$, to absorb the
-factors $C_i$ in~(c) and the error term in the upper bound of Roney-Dougal and
-Tracey.
-
-Condition~(c) bounds the sum of the factors $C_i$ over the actions of
-each degree. It holds if $\mathcal{K}$ is finite and the $C_i$ are constants. More
-generally, since $k\leq n$, it holds if, for each $k$, the groups in
-$\mathcal{K}$ of degree $k$ have $2^{o(k^2)}$ triples in total, and each
-$C_i$ is at most $2^{o(k^2)+\mathcal{O}(k\log^2(n))}$.
-
-\notyet{The count of the transitive groups of each degree, which gives
-condition~(c) for the families of actions of unbounded degree, moves here
-from Section~\ref{S-sec:menu-mass} of the supplement.}
-
-The last statement of the theorem allows us to ignore a few groups $H$
-when $\mathcal{K}$ is finite. Section~\ref{sec:epimorphisms} uses it for
-the groups $H$ with a subgroup $F$ of bounded index for which $d_2(F)$
-or $d_3(F)$ is unusually large.
-
-\subsection{A moment bound}
-The next lemma bounds the sum of the $q^{\mathrm{th}}$ powers of
+The lemma bounds the sum of the $q^{\mathrm{th}}$ powers of
 $\tau(H,S_v)$ over all subgroups $H$ of $S_n$ by $s_{n+qv}$. By the
 bounds of Roney-Dougal and Tracey, $s_{n+qv}$ is larger than $s_n$ by a
 factor of at most about $2^{qvn/8+q^2v^2/16}$. Hence, for a constant
 $\eps>0$, the groups $H$ with $\tau(H,S_v)>2^{(v/8+\eps)n}$ number at
 most about $2^{q^2v^2/16-q\eps n}s_n$, and taking $q$ proportional to
 $n$ shows that they are a $2^{-\Omega(n^2)}$ fraction of the subgroups
-of $S_n$. The proof of Theorem~\ref{thm:one-orbit} makes this precise.
+of $S_n$. The proof of Theorem~\ref{thm:one-orbit} below makes this
+precise.
 
 \begin{lemma}\label{lem:moments}
 For all integers $n,v_1,v_2\geq0$ and every $H\leq S_n$,
@@ -329,6 +274,74 @@ it determines $H$ as its projection onto $S_n$. Therefore,
 \]
 \end{proof}
 
+\subsection{From one orbit to a recurrence bound}\label{subsec:one-orbit}
+We now combine the bound of Section~\ref{subsec:given-action} with the
+moment bound. The bounds for $w(H,K)$ that
+Section~\ref{sec:epimorphisms} derives from Goursat's lemma have one term
+for each normal subgroup of $K$, and each term has the form
+$C\,2^{d(n-k)/4}\tau(H,S_v)$. In general, we consider bounds of the form
+\begin{equation}\label{eq:w-bound}
+ w(H,K)\leq\sum_iC_i\,2^{d_i(n-k)/4}\,\tau(H,S_{v_i}),
+\end{equation}
+where the sum has finitely many terms, $C_i\geq0$ and $d_i\geq0$ are
+numbers, $C_i$ may depend on $n$, and $v_i\geq0$ is an integer. By
+Section~\ref{subsec:moments}, the $i^{\mathrm{th}}$ term is typically
+about $2^{(d_i+v_i/2)(n-k)/4}$. By Section~\ref{subsec:given-action}, it
+should therefore be negligible if $d_i+v_i/2$ is smaller than
+$\lfloor k/2\rfloor$, the smallest value of $\delta$, by a margin. The
+next theorem shows that this is the case, also for sets of actions $K$
+of unbounded degree, as long as the factors $C_i$ are not too large.
+
+\begin{theorem}\label{thm:one-orbit}
+Let $\mathcal{K}$ be a set of transitive groups such that, for every
+$n\geq1$, every subgroup in $\mathcal{G}_n$ has an orbit on which it acts
+as a conjugate of a group in $\mathcal{K}$. Let $\rho>0$, and suppose
+that each $K\in\mathcal{K}$, of degree $k$, has a bound of the
+form~\eqref{eq:w-bound} with the following properties.
+\begin{enumerate}[label=(\alph*)]
+\item For every $i$, $d_i+v_i/2\leq\lfloor k/2\rfloor-\rho k$.
+\item The bound holds for all $n\geq k$ and $H\leq S_{n-k}$.
+\item For every $\gamma>0$ and all large enough $n$,
+\[
+ \sum_{\substack{K\in\mathcal{K}\\\deg(K)=k}}\,\sum_i\frac{C_i}{|N_{S_k}(K)|}\leq2^{\gamma kn}\qquad\text{for }1\leq k\leq n.
+\]
+\end{enumerate}
+Then the sets $\mathcal{G}_n$ satisfy a recurrence bound. If
+$\mathcal{K}$ is finite, it suffices that the bound in~(b) holds for all
+but an $\mathcal{O}(2^{-c(n-k)^2})$ fraction of the groups
+$H\leq S_{n-k}$, for a constant $c>0$.
+\end{theorem}
+
+For a finite set $\mathcal{K}$, condition~(a) only requires that
+$d_i+v_i/2<\lfloor k/2\rfloor$, since $\rho$ can then be chosen small
+enough. In particular, if $\mathcal{K}$ is finite and each
+$K\in\mathcal{K}$ satisfies $w(H,K)\leq2^{d(n-k)/4}$ for all $H$, with
+$d<\lfloor k/2\rfloor$, as in Section~\ref{subsec:given-action}, then the
+theorem applies with a single term, with $C=1$ and $v=0$. For actions of
+large degree, the margin must grow with $k$, to absorb the factors $C_i$
+in~(c) and the error term in the upper bound of Roney-Dougal and Tracey.
+
+Condition~(c) bounds the sum of the factors $C_i$ over the actions of
+each degree. It holds if $\mathcal{K}$ is finite and the $C_i$ are
+constants. In general, we use a theorem of Lucchini, Menegazzo, and
+Morigi~\cite{LucchiniMenegazzoMorigi2000}: $S_k$ has at most
+$2^{\mathcal{O}(k^2/\sqrt{\log(k)})}$ transitive subgroups. Therefore,
+since $k\leq n$, condition~(c) holds if each $K\in\mathcal{K}$ of degree
+$k$ has a bound~\eqref{eq:w-bound} with $2^{o(k^2)}$ terms, each with
+$C_i\leq2^{o(k^2)+\mathcal{O}(k\log^2(n))}$.
+
+The last statement of the theorem allows us to ignore a few groups $H$
+when $\mathcal{K}$ is finite. Section~\ref{sec:epimorphisms} uses it for
+the groups $H$ with a subgroup $F$ of bounded index for which $d_2(F)$
+or $d_3(F)$ is unusually large.
+
+We prove Theorem~\ref{thm:one-orbit} in the next subsection.
+Section~\ref{sec:epimorphisms} then gives bounds of the
+form~\eqref{eq:w-bound}, and
+Sections~\ref{sec:nonbinary-alphabet}--\ref{sec:small-orbits} apply the
+theorem to the noncritical subgroups, which
+Section~\ref{subsec:classes} sorts into three classes.
+
 \subsection{Proof of Theorem~\ref{thm:one-orbit}}
 Recall that a recurrence bound for the sets $\mathcal{G}_n$ means that
 $|\mathcal{G}_n|=\mathcal{O}(2^{-cn}\max(a_0,\ldots,a_{n-1})\,s_n^*)$ for
@@ -344,26 +357,36 @@ orbit of length $k$, we have
  |\mathcal{G}_n|\leq\sum_K\frac{n!}{(n-k)!\,|N_{S_k}(K)|}\sum_{H\leq S_{n-k}}w(H,K),
 \]
 where $K$ runs over the groups in $\mathcal{K}$ of degree $k\leq n$. We
-bound $w(H,K)$ by~(b), and we bound the contribution of each term
-$C2^{d(n-k)/4}\tau(H,S_v)$ separately, where we drop the index $i$. By
-condition~(a), $2d+v\leq2\lfloor k/2\rfloor-2\rho k$. Since $d$ and $v$
-are nonnegative, this implies that $\rho\leq1/2$ and $v\leq(1-2\rho)k$.
-We split the sum over $H$ according to whether
-$\tau(H,S_v)\leq2^{(v+\rho k)(n-k)/8}$.
+bound $w(H,K)$ by~\eqref{eq:w-bound}, and we bound the contribution of
+each term $C2^{d(n-k)/4}\tau(H,S_v)$ separately, where we drop the index
+$i$. By condition~(a), $2d+v\leq2\lfloor k/2\rfloor-2\rho k$. Since $d$
+and $v$ are nonnegative, this implies that $\rho\leq1/2$ and
+$v\leq(1-2\rho)k$.
+
+We split the groups $H$ into three parts. The groups $H$ with
+$\tau(H,S_v)\leq2^{(v+\rho k)(n-k)/8}$ are the typical ones, and the
+moment bound shows that the others are rare. If $\mathcal{K}$ is finite
+and the bound~\eqref{eq:w-bound} fails for a few groups $H$, as the last
+statement of the theorem allows, we bound the contribution of these
+excluded groups separately.
 
 \paragraph{The groups $H$ with small $\tau(H,S_v)$.}
 There are $s_{n-k}=a_{n-k}s_{n-k}^*$ groups $H\leq S_{n-k}$, so the
 groups $H$ with $\tau(H,S_v)\leq2^{(v+\rho k)(n-k)/8}$ contribute at most
 \[
- \frac{n!}{(n-k)!\,|N_{S_k}(K)|}\,C\,2^{(2d+v+\rho k)(n-k)/8}\,a_{n-k}s_{n-k}^*
- =\omega(n,k)\,\frac{C}{|N_{S_k}(K)|}\,2^{(2d+v+\rho k)(n-k)/8}\,a_{n-k}s_n^*,
+ \frac{n!}{(n-k)!\,|N_{S_k}(K)|}\,C\,2^{(2d+v+\rho k)(n-k)/8}\,a_{n-k}s_{n-k}^*.
 \]
-where $\omega(n,k)=n!\,s_{n-k}^*/((n-k)!\,s_n^*)$ as in
-Section~\ref{subsec:given-action}. Here
-$2d+v+\rho k\leq2\lfloor k/2\rfloor-\rho k\leq2\delta-\rho k$, since
-$\delta=\lfloor n/2\rfloor-\lfloor(n-k)/2\rfloor\geq\lfloor k/2\rfloor$.
+Recall that Section~\ref{subsec:given-action} defined
+$\omega(n,k)=n!\,s_{n-k}^*/((n-k)!\,s_n^*)$, and that
 Lemma~\ref{lem:omega} states that
-$\log(\omega(n,k))\leq-\delta(n-k)/4-k^2/16+\mathcal{O}(k\log(n))$, so
+$\log(\omega(n,k))\leq-\delta(n-k)/4-k^2/16+\mathcal{O}(k\log(n))$, where
+$\delta=\lfloor n/2\rfloor-\lfloor(n-k)/2\rfloor$. So this contribution
+can be written as
+\[
+ \omega(n,k)\,\frac{C}{|N_{S_k}(K)|}\,2^{(2d+v+\rho k)(n-k)/8}\,a_{n-k}s_n^*.
+\]
+Here $2d+v+\rho k\leq2\lfloor k/2\rfloor-\rho k\leq2\delta-\rho k$, since
+$\delta\geq\lfloor k/2\rfloor$. Therefore,
 \[
  \log\bigl(\omega(n,k)\,2^{(2d+v+\rho k)(n-k)/8}\bigr)
  \leq-\frac{\rho k(n-k)}8-\frac{k^2}{16}+\mathcal{O}\bigl(k\log(n)\bigr)
@@ -371,8 +394,8 @@ $\log(\omega(n,k))\leq-\delta(n-k)/4-k^2/16+\mathcal{O}(k\log(n))$, so
 \]
 where the last step uses $\rho\leq1/2$. By~(c) with $\gamma=\rho/32$,
 the sum of $C/|N_{S_k}(K)|$ over the groups $K\in\mathcal{K}$ of degree
-$k$ and their triples is at most $2^{\rho kn/32}$. Therefore, these
-contributions add up to at most
+$k$ and the terms of their bounds is at most $2^{\rho kn/32}$. Therefore,
+these contributions add up to at most
 \[
  2^{-\rho kn/8+\rho kn/32+\mathcal{O}(k\log(n))}a_{n-k}s_n^*
  \leq2^{-\rho kn/16}\max(a_0,\ldots,a_{n-1})\,s_n^*
@@ -382,54 +405,62 @@ $\mathcal{O}(2^{-\rho n/16}\max(a_0,\ldots,a_{n-1})\,s_n^*)$.
 
 \paragraph{The groups $H$ with large $\tau(H,S_v)$.}
 If $v=0$, there are no such groups, since $\tau(H,S_0)=1$, so let
-$v\geq1$. We bound the contribution of these groups by
-Lemma~\ref{lem:moments}, which needs a bound for $s_{n-k+qv}$, and we
-compare the result with $s_n^*$. For the former, we use the upper bound
-of Roney-Dougal and Tracey, $s_j\leq2^{j^2/16+\beta j^{3/2}}$ for a
-constant $\beta$. For the latter, recall from Section~\ref{subsec:main}
-that $s_n^*=g_mb_n$, where $m=\lfloor n/2\rfloor$, $g_m\geq2^{\lfloor
-m^2/4\rfloor}$ and $b_n\geq n!\,c_m$. Moreover, $c_m\geq2^{-m}/m!$, the
-coefficient of $x^m$ in $\exp(x/2)$, since the other factor
-$\exp(x^2/6+x^4/384)$ in the definition~\eqref{eq:normalization} of the
-$c_j$ has nonnegative coefficients and constant term $1$. Therefore,
+$v\geq1$. For every integer $q\geq1$, each group $H$ with
+$\tau(H,S_v)>2^{(v+\rho k)(n-k)/8}$ satisfies
+$\tau(H,S_v)\leq2^{-(q-1)(v+\rho k)(n-k)/8}\,\tau(H,S_v)^q$, and by
+Lemma~\ref{lem:moments}, the sum of $\tau(H,S_v)^q$ over all
+$H\leq S_{n-k}$ is at most $s_{n-k+qv}$. Therefore, these groups
+contribute at most
+\[
+ \frac{n!}{(n-k)!\,|N_{S_k}(K)|}\,C\,2^{d(n-k)/4-(q-1)(v+\rho k)(n-k)/8}\,s_{n-k+qv}.
+\]
+A larger $q$ gives a smaller factor
+$2^{-(q-1)(v+\rho k)(n-k)/8}$, but a larger number $s_{n-k+qv}$. We
+first compare this bound with $s_n^*$, and then choose $q$.
+
+For $s_{n-k+qv}$, we use the upper bound of Roney-Dougal and Tracey,
+$s_j\leq2^{j^2/16+\beta j^{3/2}}$ for a constant $\beta$. For $s_n^*$,
+recall from Section~\ref{subsec:main} that $s_n^*=g_mb_n$, where
+$m=\lfloor n/2\rfloor$, $g_m\geq2^{\lfloor m^2/4\rfloor}$ and
+$b_n\geq n!\,c_m$. Moreover, $c_m\geq2^{-m}/m!$, the coefficient of $x^m$
+in $\exp(x/2)$, since the other factor $\exp(x^2/6+x^4/384)$ in the
+definition of the $c_j$ has nonnegative coefficients and constant
+term $1$. Therefore,
 \[
  \frac{n!}{(n-k)!\,s_n^*}\leq\frac{n!}{s_n^*}\leq\frac{2^m\,m!}{2^{\lfloor m^2/4\rfloor}}
  =2^{-n^2/16+\mathcal{O}(n\log(n))}.
 \]
-
-Let $q\geq1$ be an integer. Each group $H$ with
-$\tau(H,S_v)>2^{(v+\rho k)(n-k)/8}$ satisfies
-$\tau(H,S_v)\leq2^{-(q-1)(v+\rho k)(n-k)/8}\,\tau(H,S_v)^q$, so by
-Lemma~\ref{lem:moments}, these groups contribute at most
-\[
- \frac{n!}{(n-k)!\,|N_{S_k}(K)|}\,C\,2^{d(n-k)/4-(q-1)(v+\rho k)(n-k)/8}\,s_{n-k+qv}.
-\]
-By the two bounds above, the logarithm of this contribution divided by
-$s_n^*$ is at most
+By these two bounds, the logarithm of the contribution of these groups,
+divided by $s_n^*$, is at most
 \[
  \log\Bigl(\frac C{|N_{S_k}(K)|}\Bigr)+t+\beta(n-k+qv)^{3/2}+\mathcal{O}\bigl(n\log(n)\bigr),
 \]
-where
+where $t$ collects the leading exponents: $-n^2/16$ from $n!/s_n^*$,
+$(n-k+qv)^2/16$ from $s_{n-k+qv}$, and the exponent of the power of $2$
+in the contribution. That is,
 \[
  t=\frac{(n-k+qv)^2-n^2}{16}+\frac{d(n-k)}4-\frac{(q-1)(v+\rho k)(n-k)}8.
 \]
-Expanding the squares, with $n=(n-k)+k$, gives
+We now choose $q$ such that $t\leq-\Omega(n^2)$. Write $x=qv$ for the
+number of points that the moment bound adds. Expanding both squares in
+powers of $n-k$, with $n=(n-k)+k$, gives
 \[
- t=\frac{(2d+v-k)(n-k)}8-\frac{k^2}{16}+\frac{q^2v^2}{16}-\frac{(q-1)\rho k(n-k)}8.
+ t=\frac{(2d+v-k)(n-k)}8-\frac{k^2}{16}+\frac{x^2}{16}-\frac{(q-1)\rho k(n-k)}8.
 \]
-Since $2d+v-k\leq-2\rho k$, this implies
+By~(a), $2d+v-k\leq-2\rho k$. Moreover, $q\rho k(n-k)=xy$, where
+$y=\rho k(n-k)/v$. Therefore,
 \[
- t\leq-\frac{\rho k(n-k)}8-\frac{k^2}{16}+\frac{v^2}{16}\bigl(q^2-2qq_*\bigr),
- \qquad\text{where}\qquad q_*=\frac{\rho k(n-k)}{v^2}.
+ t\leq-\frac{\rho k(n-k)}8-\frac{k^2}{16}+\frac{x^2-2xy}{16}
+ =-\frac{\rho k(n-k)}8-\frac{k^2}{16}+\frac{(x-y)^2-y^2}{16}.
 \]
-We choose $q$ to be the smallest positive integer with $q\geq q_*$, so
-that $0\leq q-q_*\leq1$ and $q^2-2qq_*=(q-q_*)^2-q_*^2\leq1-q_*^2$. Put
-$y=\rho k(n-k)/v$. Then
+The last term is smallest when $x$ is close to $y$, so we choose $q$ to
+be the smallest positive integer with $qv\geq y$. Then $0\leq x-y\leq v$,
+and therefore
 \[
  t\leq-\frac{\rho k(n-k)}8-\frac{k^2-v^2}{16}-\frac{y^2}{16}.
 \]
-Since $v\leq(1-2\rho)k$, we have $k^2-v^2\geq2\rho k^2$ and $y\geq\rho(n-k)$.
-Moreover, $qv\leq(q_*+1)v=y+v$, so $n-k+qv\leq n+y$, and
+Since $v\leq(1-2\rho)k$, we have $k^2-v^2\geq2\rho k^2$ and
+$y\geq\rho(n-k)$. Moreover, $qv\leq y+v$, so $n-k+qv\leq n+y$, and
 $\beta(n+y)^{3/2}\leq2\beta n^{3/2}+2\beta y^{3/2}\leq
 y^2/32+\mathcal{O}(n^{3/2})$. Therefore,
 \[
@@ -437,31 +468,34 @@ y^2/32+\mathcal{O}(n^{3/2})$. Therefore,
  +\mathcal{O}(n^{3/2})\leq-\frac{\rho^2n^2}{32}+\mathcal{O}(n^{3/2}).
 \]
 By~(c) with $\gamma=\rho^2/64$, the sum of $C/|N_{S_k}(K)|$ over the
-groups $K\in\mathcal{K}$ of degree $k$ and their triples is at most
-$2^{\rho^2n^2/64}$. Summing over $k\leq n$, the groups $H$ with large
-$\tau(H,S_v)$ contribute at most $2^{-\rho^2n^2/64+\mathcal{O}(n^{3/2})}s_n^*$
-in total. Since $a_0=1$, this is
-$\mathcal{O}(2^{-\rho n/16}\max(a_0,\ldots,a_{n-1})\,s_n^*)$.
+groups $K\in\mathcal{K}$ of degree $k$ and the terms of their bounds is
+at most $2^{\rho^2n^2/64}$. Summing over $k\leq n$, the groups $H$ with
+large $\tau(H,S_v)$ contribute at most
+$2^{-\rho^2n^2/64+\mathcal{O}(n^{3/2})}s_n^*$ in total. Since $a_0=1$,
+this is $\mathcal{O}(2^{-\rho n/16}\max(a_0,\ldots,a_{n-1})\,s_n^*)$.
 
 \paragraph{The excluded groups $H$.}
-Finally, suppose that $\mathcal{K}$ is finite, and that the inequality
-in~(b) fails for some groups $H\leq S_{n-k}$, at most
-$\mathcal{O}(2^{(1/16-c)(n-k)^2})$ of them. The two bounds above apply
-to the other groups $H$. For the excluded groups, we use
-$w(H,K)\leq\sigma(H,K)$ from Section~\ref{subsec:given-action}. By Goursat's
-lemma, $\sigma(H,K)$ is at most the number of normal subgroups of $K$
-times the number of homomorphisms from $H$ to $K$. A homomorphism is
-determined by the images of a set of generators, and $H$ is generated by
-at most $\log|H|\leq n\log(n)$ elements, so
-$\sigma(H,K)\leq2^{\mathcal{O}(n\log(n))}$, since $K$ is one of finitely
-many groups. Together with the bound for $n!/s_n^*$ above, the excluded
-groups contribute at most
+It remains to prove the last statement of the theorem. So suppose that
+$\mathcal{K}$ is finite, and that the bound~\eqref{eq:w-bound} holds for
+all but an $\mathcal{O}(2^{-c(n-k)^2})$ fraction of the groups
+$H\leq S_{n-k}$. The two bounds above apply to the groups $H$ for which
+it holds. For the other groups $H$, we use $w(H,K)\leq\sigma(H,K)$. By
+Goursat's lemma, $\sigma(H,K)$ is a sum of numbers of epimorphisms from
+$H$ onto quotients of $K$, one for each normal subgroup of $K$. Each of
+them is at most $|K|^{n\log(n)}$, since a homomorphism is determined by
+the images of a set of generators, and $H$ is generated by at most
+$\log|H|\leq n\log(n)$ elements. Since $K$ is one of finitely many
+groups, $\sigma(H,K)\leq2^{\mathcal{O}(n\log(n))}$. There are
+$\mathcal{O}(2^{-c(n-k)^2}a_{n-k}s_{n-k}^*)$ excluded groups $H$, so, as
+for the groups $H$ with small $\tau(H,S_v)$, they contribute at most
 \[
- 2^{-n^2/16+(1/16-c)(n-k)^2+\mathcal{O}(n\log(n))}s_n^*
- \leq2^{-c(n-k)^2+\mathcal{O}(n\log(n))}s_n^*,
+ \omega(n,k)\,2^{-c(n-k)^2+\mathcal{O}(n\log(n))}a_{n-k}s_n^*
+ \leq2^{-c(n-k)^2+\mathcal{O}(n\log(n))}a_{n-k}s_n^*,
 \]
-which is $2^{-\Omega(n^2)}s_n^*$, since $k$ is bounded. Together, the
-three bounds prove the theorem.\qed
+where the inequality holds since $\log(\omega(n,k))\leq\mathcal{O}(k\log(n))$
+by Lemma~\ref{lem:omega}. Since $k$ is bounded, this is
+$\mathcal{O}(2^{-\rho n/16}\max(a_0,\ldots,a_{n-1})\,s_n^*)$. Together,
+the three bounds prove the theorem.\qed
 
 \subsection{Three classes of noncritical subgroups}\label{subsec:classes}
 We prove Theorem~\ref{thm:main-estimate} by sorting the noncritical
@@ -478,8 +512,13 @@ action $S_3$;
 with action $C_3$ or $A_4$, or at least two orbits that are fixed points
 or have action $S_3$.
 \end{enumerate}
-Sections~\ref{sec:nonbinary-alphabet}, \ref{sec:binary}
-and~\ref{sec:small-orbits} show that the subgroups in classes~$1$, $2$
-and~$3$ satisfy recurrence bounds. Since the three classes contain all
-noncritical subgroups, adding the three bounds proves
-Theorem~\ref{thm:main-estimate}.
+Since the three classes contain all noncritical subgroups, it suffices
+to show that the subgroups in each class satisfy a recurrence bound.
+Sections~\ref{sec:nonbinary-alphabet}, \ref{sec:binary},
+and~\ref{sec:small-orbits} do this for classes~$1$, $2$, and~$3$. Most of
+their bounds come from Theorem~\ref{thm:one-orbit}, with bounds of the
+form~\eqref{eq:w-bound} that Section~\ref{sec:epimorphisms} derives from
+bounds for the numbers of epimorphisms from $H$ onto the quotients of
+$K$. Some actions of small degree need other arguments: the regular
+action of $C_4$ leaves no margin in the simple bounds, and a single fixed
+point or orbit with action $S_3$ costs nothing when $n$ is odd.
