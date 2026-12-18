@@ -1,8 +1,139 @@
 \section{Weighted counts}\label{sec:weighted}
-\notyet{Proves Theorem~\ref{thm:conjugacy}, and the asymptotic formulas for
-the sums of $|G|^s$ over all subgroups and over conjugacy classes behind
-Corollary~\ref{cor:order-moments}, by the proof of
-Theorem~\ref{thm:main} with weights: where the weights enter, and what
-changes at each step. The weighted steps were proved against the proof
-as it stood in early December 2026, and must be checked again against
+In this appendix, we run the proof of Theorem~\ref{thm:main} with each
+subgroup $G$ of $S_n$ weighted by $|N_{S_n}(G)|$, by a power of $|G|$,
+or by their product. The first weight counts the conjugacy classes of
+subgroups of $S_n$, and the others give the moments of the order of a
+random subgroup, and of a subgroup in a random conjugacy class.
+
+\subsection{Conjugacy classes}
+Let $\bar s_n$ be the number of conjugacy classes of subgroups of $S_n$,
+so that $\bar s_3=4$. The conjugacy class of a subgroup $G$ has
+$n!/|N_{S_n}(G)|$ members, so $\bar s_n$ is the sum of
+$|N_{S_n}(G)|/n!$ over all subgroups $G$ of $S_n$.
+
+Recall that almost every critical subgroup $G$ with orbit actions
+$K_1,K_2,\ldots$ is the preimage of a subspace of $V$ in the product of
+the $K_i$. Since $V$ is abelian, such a subgroup $G$ is normal in this
+product, and for almost all of them, $N_{S_n}(G)$ is exactly this
+product. Therefore, the number of conjugacy classes of critical
+subgroups is asymptotically close to the sum of $|K_1||K_2|\cdots/n!$
+over the $s_n^*$ choices of the orbits, the actions $K_i$, and a
+subspace of $V$.
+
+The exponential formula evaluates this sum as it evaluated $b_n$. In
+the generating function of the numbers $c_j$, the exponent
+$x/2+x^2/6+x^4/384$ is the sum of $x^{k/2}/|N_{S_k}(K)|$ over the
+critical actions $K\leq S_k$, and the weights multiply each of these
+terms by $|K|$. Define rational numbers $\bar c_j$ accordingly by
+\[
+ \sum_{j=0}^\infty\bar c_jx^j=\exp\Bigl(x+\frac{7x^2}6+\frac{x^4}{12}\Bigr),
+\]
+and put $\bar c_{-1}=0$. A fixed point and an orbit of length $3$ with
+action $S_3$ have $|K|=|N_{S_k}(K)|$, so the sum is $g_m\bar c_m$ for
+$n=2m$, and $g_m(\bar c_m+\bar c_{m-1})$ for $n=2m+1$. We prove that,
+as for labeled subgroups, all but an exponentially small fraction of
+the conjugacy classes of subgroups of $S_n$ consist of critical
+subgroups.
+
+\begin{theorem}\label{thm:conjugacy}
+There is a constant $c>0$ such that
+\[
+ \bar s_n=\bigl(1+\mathcal{O}(2^{-cn})\bigr)\begin{cases}
+ g_m\,\bar c_m,&n=2m,\\[2pt]
+ g_m\,(\bar c_m+\bar c_{m-1}),&n=2m+1.
+ \end{cases}
+\]
+\end{theorem}
+
+In particular,
+$\log_2(\bar s_n)=n^2/16-\tfrac18n\log_2(n)+\mathcal{O}(n)$.
+
+\subsection{Random conjugacy classes}
+Choose a conjugacy class of subgroups of $S_n$ uniformly among
+all $\bar s_n$ classes, and a subgroup $G$ in it uniformly. Then each
+subgroup $G$ of $S_n$ is chosen with probability
+$|N_{S_n}(G)|/(n!\,\bar s_n)$. Since $|N_{S_n}(G)|\geq|G|$, this favors
+larger subgroups, but the structure of $G$ is almost the same as for a
+random subgroup.
+
+\begin{corollary}\label{cor:conjugacy-random}
+Let $G$ be a subgroup in a random conjugacy class of subgroups of
+$S_n$. Then Corollaries~\ref{cor:random}, \ref{cor:nilpotent},
+and~\ref{cor:structure} hold for $G$, with two changes: if $n$ is odd,
+then $G$ is nilpotent with probability
+$(3n/2)^{-1/4}\bigl(1+\mathcal{O}(n^{-1/4})\bigr)$, and if $n$ is even, then
+\[
+ \mathbb E\bigl[\log_2|Z(G)|\bigr]=\frac n8+\frac54\sqrt{\frac n6}
+ -\frac{(3n/2)^{1/4}}4-\frac{35}{24}+\mathcal{O}(n^{-1/4}).
+\]
+\end{corollary}
+
+The logarithm of the order is again asymptotically normal.
+
+\begin{corollary}\label{cor:conjugacy-order}
+Let $G$ be a subgroup in a random conjugacy class of subgroups of
+$S_n$. Put $\bar\gamma_n=-35/24$ if $n$ is even and
+$\bar\gamma_n=\log_2(3)-25/12$ if $n$ is odd. Then, as $n\to\infty$,
+\[
+ \mathbb E\bigl[\log_2|G|\bigr]=\frac{3n}8+\frac54\sqrt{\frac n6}
+ -\frac{(3n/2)^{1/4}}4+\bar\gamma_n+\mathcal{O}(n^{-1/4}),\qquad
+ \operatorname{Var}\bigl(\log_2|G|\bigr)=\frac78\sqrt{\frac n6}+\mathcal{O}(n^{1/4}),
+\]
+and $\bigl(\log_2|G|-\mathbb E[\log_2|G|]\bigr)/(49n/384)^{1/4}$
+converges in distribution to a standard normal random variable.
+\end{corollary}
+
+Compared with a random subgroup, the term of order $\sqrt n$ in the mean
+is larger by a factor $5\sqrt2/4$, and the variance by a factor
+$7\sqrt2/8$.
+
+\subsection{The mean and variance of the order}
+We now determine the mean and variance of the order $|G|$ itself,
+for both ways of choosing $G$. For $z\in\{0,\frac12\}$, put
+$\theta_z=\sum_{u=-\infty}^{\infty}2^{-(u+z)^2}$. The ratio
+$\theta_{1/2}/\theta_0$ differs from $1$ by less than $3\cdot10^{-6}$.
+
+\begin{corollary}\label{cor:order-moments}
+If $n=2m$ is even and $G$ is a random subgroup of $S_n$, then
+\begin{align*}
+ \mathbb E|G|&=\bigl(1+\mathcal{O}(n^{-1/4})\bigr)
+ \Bigl(\frac{\theta_{1/2}}{\theta_0}\Bigr)^{(-1)^m}2^{(3m+1)/4}\\
+ &\qquad\cdot\exp\Bigl(\Bigl(\frac7{\sqrt2}-4\Bigr)\sqrt{\frac m6}
+ +\frac{2^{-1/4}-1}2(96m)^{1/4}-\frac{17}{24}\Bigr),\\
+ \operatorname{Var}(|G|)&=\bigl(1+\mathcal{O}(n^{-1/4})\bigr)\,
+ 2^{(3m+2)/2}
+ \exp\Bigl(\frac52\sqrt{\frac m6}
+ +\frac{2^{-1/2}-1}2(96m)^{1/4}-\frac{35}{16}\Bigr).
+\end{align*}
+If $n=2m$ is even and $G$ is a subgroup in a random conjugacy class of
+subgroups of $S_n$, then
+\begin{align*}
+ \mathbb E|G|&=\bigl(1+\mathcal{O}(n^{-1/4})\bigr)
+ \Bigl(\frac{\theta_{1/2}}{\theta_0}\Bigr)^{(-1)^m}2^{(3m+1)/4}\\
+ &\qquad\cdot\exp\Bigl(\Bigl(\frac{13}{6\sqrt2}-\frac76\Bigr)\sqrt{3m}
+ +(2^{-1/4}-1)(3m)^{1/4}-\frac{71}{48}\Bigr),\\
+ \operatorname{Var}(|G|)&=\bigl(1+\mathcal{O}(n^{-1/4})\bigr)\,
+ 2^{(3m+2)/2}
+ \exp\Bigl(\frac{11}{12}\sqrt{3m}
+ +(2^{-1/2}-1)(3m)^{1/4}-\frac{143}{32}\Bigr).
+\end{align*}
+For odd $n=2m+1$, the same formulas hold with the right-hand sides
+multiplied by $3\cdot2^{-1/4}$ for the mean, and by $9\cdot2^{-1/2}$ for
+the variance.
+\end{corollary}
+
+In both cases, $\ln\bigl(\operatorname{Var}(|G|)/\mathbb E[|G|]^2\bigr)$
+is a positive constant times $\sqrt n$, up to an error
+$\mathcal{O}(n^{1/4})$. Therefore, the standard deviation of $|G|$ is
+$\exp(\Theta(\sqrt n))$ times its mean, although $\log_2|G|$ is
+asymptotically normal with standard deviation $\Theta(n^{1/4})$.
+
+\subsection{Proofs}
+\notyet{The proof of Theorem~\ref{thm:main} with weights: where the
+weights enter, and what changes at each step. Then the proofs of
+Theorem~\ref{thm:conjugacy} and
+Corollaries~\ref{cor:conjugacy-random}--\ref{cor:order-moments}, by the
+analysis of Appendix~\ref{sec:random} applied to the weighted main
+terms. The weighted steps were proved against the proof as it stood in
+early December 2026, and must be checked again against
 Sections~\ref{sec:critical}--\ref{sec:small-orbits}.}
