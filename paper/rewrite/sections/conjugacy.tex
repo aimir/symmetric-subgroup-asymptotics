@@ -1,11 +1,9 @@
 \section{Conjugacy classes of subgroups}\label{sec:conjugacy}
 In this appendix, we count the conjugacy classes of subgroups of $S_n$,
 and prove the analogues of
-Corollaries~\ref{cor:random}--\ref{cor:order-moments} for a random
-conjugacy class. The proofs run the proof of Theorem~\ref{thm:main}
-with each subgroup $G$ of $S_n$ weighted by $|N_{S_n}(G)|$, and by
-$|N_{S_n}(G)|\,|G|^s$ for the moments of the order, as
-Appendix~\ref{sec:random} does with the weight $|G|^s$.
+Corollaries~\ref{cor:random}--\ref{cor:order} for a random conjugacy
+class. The proofs run the proof of Theorem~\ref{thm:main} with each
+subgroup $G$ of $S_n$ weighted by $|N_{S_n}(G)|$.
 
 \subsection{The number of conjugacy classes}
 Let $\bar s_n$ be the number of conjugacy classes of subgroups of $S_n$,
@@ -89,43 +87,12 @@ Compared with a random subgroup, the term of order $\sqrt n$ in the mean
 is larger by a factor $5\sqrt2/4$, and the variance by a factor
 $7\sqrt2/8$.
 
-We now determine the mean and variance of the order $|G|$ itself, with
-$\theta_0$ and $\theta_{1/2}$ as defined before
-Corollary~\ref{cor:order-moments}.
-
-\begin{corollary}\label{cor:conjugacy-moments}
-Let $G$ be a subgroup in a random conjugacy class of subgroups of
-$S_n$. If $n=2m$ is even, then
-\begin{align*}
- \mathbb E|G|&=\bigl(1+\mathcal{O}(n^{-1/4})\bigr)
- \Bigl(\frac{\theta_{1/2}}{\theta_0}\Bigr)^{(-1)^m}2^{(3m+1)/4}\\
- &\qquad\cdot\exp\Bigl(\Bigl(\frac{13}{6\sqrt2}-\frac76\Bigr)\sqrt{3m}
- +(2^{-1/4}-1)(3m)^{1/4}-\frac{71}{48}\Bigr),\\
- \operatorname{Var}(|G|)&=\bigl(1+\mathcal{O}(n^{-1/4})\bigr)\,
- 2^{(3m+2)/2}
- \exp\Bigl(\frac{11}{12}\sqrt{3m}
- +(2^{-1/2}-1)(3m)^{1/4}-\frac{143}{32}\Bigr).
-\end{align*}
-For odd $n=2m+1$, the same formulas hold with the right-hand sides
-multiplied by $3\cdot2^{-1/4}$ for the mean, and by $9\cdot2^{-1/2}$ for
-the variance.
-\end{corollary}
-
-Therefore,
-\[
- \ln\Bigl(\frac{\operatorname{Var}(|G|)}{\mathbb E[|G|]^2}\Bigr)
- =\Bigl(\frac{39\sqrt2}4-13\Bigr)\sqrt{\frac n{12}}+\mathcal{O}(n^{1/4}),
-\]
-where $39\sqrt2/4-13\approx0.79$, compared with $21/2-7\sqrt2\approx0.60$
-for a random subgroup.
-
 \subsection{Proofs}
 \notyet{The proof of Theorem~\ref{thm:main} with each subgroup $G$
-weighted by $|N_{S_n}(G)|$ and by $|N_{S_n}(G)|\,|G|^s$, as in
-Appendix~\ref{sec:random}: where the weights enter, and what changes at
-each step. Then the proofs of Theorem~\ref{thm:conjugacy} and
-Corollaries~\ref{cor:conjugacy-random}--\ref{cor:conjugacy-moments}, by
-the analysis of Appendix~\ref{sec:random} applied to the weighted main
-terms. The weighted steps were proved against the proof as it stood in
+weighted by $|N_{S_n}(G)|$: where the weight enters, and what changes
+at each step. Then the proofs of Theorem~\ref{thm:conjugacy} and
+Corollaries~\ref{cor:conjugacy-random} and~\ref{cor:conjugacy-order},
+by the analysis of Appendix~\ref{sec:random} applied to the weighted
+main term. The weighted steps were proved against the proof as it stood in
 early December 2026, and must be checked again against
 Sections~\ref{sec:critical}--\ref{sec:small-orbits}.}
