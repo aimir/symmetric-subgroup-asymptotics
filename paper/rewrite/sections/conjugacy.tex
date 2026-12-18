@@ -6,9 +6,9 @@ class. The proofs run the proof of Theorem~\ref{thm:main} with each
 subgroup $G$ of $S_n$ weighted by $|N_{S_n}(G)|$.
 
 \subsection{The number of conjugacy classes}
-Let $\bar s_n$ be the number of conjugacy classes of subgroups of $S_n$,
-so that $\bar s_3=4$. The conjugacy class of a subgroup $G$ has
-$n!/|N_{S_n}(G)|$ members, so $\bar s_n$ is the sum of
+Let $\tilde s_n$ be the number of conjugacy classes of subgroups of $S_n$,
+so that $\tilde s_3=4$. The conjugacy class of a subgroup $G$ has
+$n!/|N_{S_n}(G)|$ members, so $\tilde s_n$ is the sum of
 $|N_{S_n}(G)|/n!$ over all subgroups $G$ of $S_n$.
 
 Recall that almost every critical subgroup $G$ with orbit actions
@@ -24,13 +24,13 @@ The exponential formula evaluates this sum as it evaluated $b_n$. In
 the generating function of the numbers $c_j$, the exponent
 $x/2+x^2/6+x^4/384$ is the sum of $x^{k/2}/|N_{S_k}(K)|$ over the
 critical actions $K\leq S_k$, and the weights multiply each of these
-terms by $|K|$. Define rational numbers $\bar c_j$ accordingly by
+terms by $|K|$. Define rational numbers $\tilde c_j$ accordingly by
 \[
- \sum_{j=0}^\infty\bar c_jx^j=\exp\Bigl(x+\frac{7x^2}6+\frac{x^4}{12}\Bigr),
+ \sum_{j=0}^\infty\tilde c_jx^j=\exp\Bigl(x+\frac{7x^2}6+\frac{x^4}{12}\Bigr),
 \]
-and put $\bar c_{-1}=0$. A fixed point and an orbit of length $3$ with
-action $S_3$ have $|K|=|N_{S_k}(K)|$, so the sum is $g_m\bar c_m$ for
-$n=2m$, and $g_m(\bar c_m+\bar c_{m-1})$ for $n=2m+1$. We prove that,
+and put $\tilde c_{-1}=0$. A fixed point and an orbit of length $3$ with
+action $S_3$ have $|K|=|N_{S_k}(K)|$, so the sum is $g_m\tilde c_m$ for
+$n=2m$, and $g_m(\tilde c_m+\tilde c_{m-1})$ for $n=2m+1$. We prove that,
 as for labeled subgroups, all but an exponentially small fraction of
 the conjugacy classes of subgroups of $S_n$ consist of critical
 subgroups.
@@ -38,21 +38,21 @@ subgroups.
 \begin{theorem}\label{thm:conjugacy}
 There is a constant $c>0$ such that
 \[
- \bar s_n=\bigl(1+\mathcal{O}(2^{-cn})\bigr)\begin{cases}
- g_m\,\bar c_m,&n=2m,\\[2pt]
- g_m\,(\bar c_m+\bar c_{m-1}),&n=2m+1.
+ \tilde s_n=\bigl(1+\mathcal{O}(2^{-cn})\bigr)\begin{cases}
+ g_m\,\tilde c_m,&n=2m,\\[2pt]
+ g_m\,(\tilde c_m+\tilde c_{m-1}),&n=2m+1.
  \end{cases}
 \]
 \end{theorem}
 
 In particular,
-$\log_2(\bar s_n)=n^2/16-\tfrac18n\log_2(n)+\mathcal{O}(n)$.
+$\log_2(\tilde s_n)=n^2/16-\tfrac18n\log_2(n)+\mathcal{O}(n)$.
 
 \subsection{Random conjugacy classes}
 Choose a conjugacy class of subgroups of $S_n$ uniformly among
-all $\bar s_n$ classes, and a subgroup $G$ in it uniformly. Then each
+all $\tilde s_n$ classes, and a subgroup $G$ in it uniformly. Then each
 subgroup $G$ of $S_n$ is chosen with probability
-$|N_{S_n}(G)|/(n!\,\bar s_n)$. Since $|N_{S_n}(G)|\geq|G|$, this favors
+$|N_{S_n}(G)|/(n!\,\tilde s_n)$. Since $|N_{S_n}(G)|\geq|G|$, this favors
 larger subgroups, but the structure of $G$ is almost the same as for a
 random subgroup.
 
@@ -72,11 +72,11 @@ The logarithm of the order is again asymptotically normal.
 
 \begin{corollary}\label{cor:conjugacy-order}
 Let $G$ be a subgroup in a random conjugacy class of subgroups of
-$S_n$. Put $\bar\gamma_n=-35/24$ if $n$ is even and
-$\bar\gamma_n=\log_2(3)-25/12$ if $n$ is odd. Then, as $n\to\infty$,
+$S_n$. Put $\tilde\gamma_n=-35/24$ if $n$ is even and
+$\tilde\gamma_n=\log_2(3)-25/12$ if $n$ is odd. Then, as $n\to\infty$,
 \[
  \mathbb E\bigl[\log_2|G|\bigr]=\frac{3n}8+\frac54\sqrt{\frac n6}
- -\frac{(3n/2)^{1/4}}4+\bar\gamma_n+\mathcal{O}(n^{-1/4}),\qquad
+ -\frac{(3n/2)^{1/4}}4+\tilde\gamma_n+\mathcal{O}(n^{-1/4}),\qquad
  \operatorname{Var}\bigl(\log_2|G|\bigr)=\frac78\sqrt{\frac n6}+\mathcal{O}(n^{1/4}),
 \]
 and $\bigl(\log_2|G|-\mathbb E[\log_2|G|]\bigr)/(49n/384)^{1/4}$
