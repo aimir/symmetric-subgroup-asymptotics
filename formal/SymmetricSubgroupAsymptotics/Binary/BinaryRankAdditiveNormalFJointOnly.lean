@@ -1,4 +1,5 @@
-import SymmetricSubgroupAsymptotics.Binary.BinaryRankAdditiveNormalFTopCriterion
+import SymmetricSubgroupAsymptotics.Binary.PrimeElementaryKernelQuotientJointBound
+import SymmetricSubgroupAsymptotics.Binary.NormalFPacketOfActualProduct
 
 /-! The actual rank-additive joint formula can use an independently
 proved centre bound on the SAME quotient. This avoids adding separate

@@ -1,5 +1,6 @@
 import SymmetricSubgroupAsymptotics.Assembly.CFSGSufficientSmallSocleOrders
-import SymmetricSubgroupAsymptotics.Primitive.PrimitiveDegreeSixActualNormalConsumers
+import SymmetricSubgroupAsymptotics.Primitive.SixPointGroupOrderConstraints
+import SymmetricSubgroupAsymptotics.Primitive.PrimitiveSimpleSocleExcludesSolubleNormal
 
 /-! Every original six-point normal-subgroup consumer, with its exact
 original quotient and generating data, from the sufficient order-square

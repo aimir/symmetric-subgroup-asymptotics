@@ -49,16 +49,6 @@ noncomputable def finiteData :
     PrimitiveAffineDegreeTwoPairedEightRow2QuotientGenerators.finiteGeneratorData
     PrimitiveAffineDegreeTwoPairedEightRow2QuotientSocles.topSocle
 
-/-- Full row resolution, uniformly over every retained actual tower. -/
-noncomputable def resolvedLiteralRowClosed
-    (hZmud : ZmudFaithfulCharacterTupleInput)
-    (lit : PreE7CharacterLiterature)
-    {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization DegreeTwoPairedEightSharedTops.top2 p) :
-    DegreeTwoPairTopResolvedRow DegreeTwoPairedEightSharedTops.top2
-      degreeTwoSixteenPairProfiles p :=
-  ((finiteData.rowData hZmud R).sixteenResolvedData lit).toResolvedRow
-
 end PrimitiveAffineDegreeTwoPairedEightRow2FinitePackage
 end PrimitiveAffineImprimitiveBlockTransfer
 end Non2UnipotentPrefixFiniteMenu
@@ -107,16 +97,6 @@ noncomputable def finiteData :
   DegreeTwoPairedEightStructuralFiniteRowData.ofCertificates coupledData
     PrimitiveAffineDegreeTwoPairedEightRow3QuotientGenerators.finiteGeneratorData
     PrimitiveAffineDegreeTwoPairedEightRow3QuotientSocles.topSocle
-
-/-- Full row resolution, uniformly over every retained actual tower. -/
-noncomputable def resolvedLiteralRowClosed
-    (hZmud : ZmudFaithfulCharacterTupleInput)
-    (lit : PreE7CharacterLiterature)
-    {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization DegreeTwoPairedEightSharedTops.top3 p) :
-    DegreeTwoPairTopResolvedRow DegreeTwoPairedEightSharedTops.top3
-      degreeTwoSixteenPairProfiles p :=
-  ((finiteData.rowData hZmud R).sixteenResolvedData lit).toResolvedRow
 
 end PrimitiveAffineDegreeTwoPairedEightRow3FinitePackage
 end PrimitiveAffineImprimitiveBlockTransfer
@@ -167,16 +147,6 @@ noncomputable def finiteData :
     PrimitiveAffineDegreeTwoPairedEightRow4QuotientGenerators.finiteGeneratorData
     PrimitiveAffineDegreeTwoPairedEightRow4QuotientSocles.topSocle
 
-/-- Full row resolution, uniformly over every retained actual tower. -/
-noncomputable def resolvedLiteralRowClosed
-    (hZmud : ZmudFaithfulCharacterTupleInput)
-    (lit : PreE7CharacterLiterature)
-    {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization DegreeTwoPairedEightSharedTops.top4 p) :
-    DegreeTwoPairTopResolvedRow DegreeTwoPairedEightSharedTops.top4
-      degreeTwoSixteenPairProfiles p :=
-  ((finiteData.rowData hZmud R).sixteenResolvedData lit).toResolvedRow
-
 end PrimitiveAffineDegreeTwoPairedEightRow4FinitePackage
 end PrimitiveAffineImprimitiveBlockTransfer
 end Non2UnipotentPrefixFiniteMenu
@@ -225,16 +195,6 @@ noncomputable def finiteData :
   DegreeTwoPairedEightStructuralFiniteRowData.ofCertificates coupledData
     PrimitiveAffineDegreeTwoPairedEightRow5QuotientGenerators.finiteGeneratorData
     PrimitiveAffineDegreeTwoPairedEightRow5QuotientSocles.topSocle
-
-/-- Full row resolution, uniformly over every retained actual tower. -/
-noncomputable def resolvedLiteralRowClosed
-    (hZmud : ZmudFaithfulCharacterTupleInput)
-    (lit : PreE7CharacterLiterature)
-    {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization DegreeTwoPairedEightSharedTops.top5 p) :
-    DegreeTwoPairTopResolvedRow DegreeTwoPairedEightSharedTops.top5
-      degreeTwoSixteenPairProfiles p :=
-  ((finiteData.rowData hZmud R).sixteenResolvedData lit).toResolvedRow
 
 end PrimitiveAffineDegreeTwoPairedEightRow5FinitePackage
 end PrimitiveAffineImprimitiveBlockTransfer
@@ -285,16 +245,6 @@ noncomputable def finiteData :
     PrimitiveAffineDegreeTwoPairedEightRow6QuotientGenerators.finiteGeneratorData
     PrimitiveAffineDegreeTwoPairedEightRow6QuotientSocles.topSocle
 
-/-- Full row resolution, uniformly over every retained actual tower. -/
-noncomputable def resolvedLiteralRowClosed
-    (hZmud : ZmudFaithfulCharacterTupleInput)
-    (lit : PreE7CharacterLiterature)
-    {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization DegreeTwoPairedEightSharedTops.top6 p) :
-    DegreeTwoPairTopResolvedRow DegreeTwoPairedEightSharedTops.top6
-      degreeTwoSixteenPairProfiles p :=
-  ((finiteData.rowData hZmud R).sixteenResolvedData lit).toResolvedRow
-
 end PrimitiveAffineDegreeTwoPairedEightRow6FinitePackage
 end PrimitiveAffineImprimitiveBlockTransfer
 end Non2UnipotentPrefixFiniteMenu
@@ -344,16 +294,6 @@ noncomputable def finiteData :
     PrimitiveAffineDegreeTwoPairedEightRow7QuotientGenerators.finiteGeneratorData
     PrimitiveAffineDegreeTwoPairedEightRow7QuotientSocles.topSocle
 
-/-- Full row resolution, uniformly over every retained actual tower. -/
-noncomputable def resolvedLiteralRowClosed
-    (hZmud : ZmudFaithfulCharacterTupleInput)
-    (lit : PreE7CharacterLiterature)
-    {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization DegreeTwoPairedEightSharedTops.top7 p) :
-    DegreeTwoPairTopResolvedRow DegreeTwoPairedEightSharedTops.top7
-      degreeTwoSixteenPairProfiles p :=
-  ((finiteData.rowData hZmud R).sixteenResolvedData lit).toResolvedRow
-
 end PrimitiveAffineDegreeTwoPairedEightRow7FinitePackage
 end PrimitiveAffineImprimitiveBlockTransfer
 end Non2UnipotentPrefixFiniteMenu
@@ -398,16 +338,6 @@ noncomputable def finiteData :
     DegreeTwoPairedEightStructuralFiniteRowData DegreeTwoPairedEightSharedTops.top8 :=
   DegreeTwoPairedEightStructuralFiniteRowData.ofCertificates coupledData
     PrimitiveAffineDegreeTwoPairedEightRow8QuotientGenerators.finiteGeneratorData topSocle
-
-/-- Full row resolution, uniformly over every retained actual tower. -/
-noncomputable def resolvedLiteralRowClosed
-    (hZmud : ZmudFaithfulCharacterTupleInput)
-    (lit : PreE7CharacterLiterature)
-    {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization DegreeTwoPairedEightSharedTops.top8 p) :
-    DegreeTwoPairTopResolvedRow DegreeTwoPairedEightSharedTops.top8
-      degreeTwoSixteenPairProfiles p :=
-  ((finiteData.rowData hZmud R).sixteenResolvedData lit).toResolvedRow
 
 end PrimitiveAffineDegreeTwoPairedEightRow8FinitePackage
 end PrimitiveAffineImprimitiveBlockTransfer
@@ -454,16 +384,6 @@ noncomputable def finiteData :
   DegreeTwoPairedEightStructuralFiniteRowData.ofCertificates coupledData
     PrimitiveAffineDegreeTwoPairedEightRow9QuotientGenerators.finiteGeneratorData topSocle
 
-/-- Full row resolution, uniformly over every retained actual tower. -/
-noncomputable def resolvedLiteralRowClosed
-    (hZmud : ZmudFaithfulCharacterTupleInput)
-    (lit : PreE7CharacterLiterature)
-    {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization DegreeTwoPairedEightSharedTops.top9 p) :
-    DegreeTwoPairTopResolvedRow DegreeTwoPairedEightSharedTops.top9
-      degreeTwoSixteenPairProfiles p :=
-  ((finiteData.rowData hZmud R).sixteenResolvedData lit).toResolvedRow
-
 end PrimitiveAffineDegreeTwoPairedEightRow9FinitePackage
 end PrimitiveAffineImprimitiveBlockTransfer
 end Non2UnipotentPrefixFiniteMenu
@@ -508,16 +428,6 @@ noncomputable def finiteData :
     DegreeTwoPairedEightStructuralFiniteRowData DegreeTwoPairedEightSharedTops.top10 :=
   DegreeTwoPairedEightStructuralFiniteRowData.ofCertificates coupledData
     PrimitiveAffineDegreeTwoPairedEightRow10QuotientGenerators.finiteGeneratorData topSocle
-
-/-- Full row resolution, uniformly over every retained actual tower. -/
-noncomputable def resolvedLiteralRowClosed
-    (hZmud : ZmudFaithfulCharacterTupleInput)
-    (lit : PreE7CharacterLiterature)
-    {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization DegreeTwoPairedEightSharedTops.top10 p) :
-    DegreeTwoPairTopResolvedRow DegreeTwoPairedEightSharedTops.top10
-      degreeTwoSixteenPairProfiles p :=
-  ((finiteData.rowData hZmud R).sixteenResolvedData lit).toResolvedRow
 
 end PrimitiveAffineDegreeTwoPairedEightRow10FinitePackage
 end PrimitiveAffineImprimitiveBlockTransfer
@@ -568,16 +478,6 @@ noncomputable def finiteData :
     PrimitiveAffineDegreeTwoPairedEightRow11QuotientGenerators.finiteGeneratorData
     PrimitiveAffineDegreeTwoPairedEightRow11QuotientSocles.topSocle
 
-/-- Full row resolution, uniformly over every retained actual tower. -/
-noncomputable def resolvedLiteralRowClosed
-    (hZmud : ZmudFaithfulCharacterTupleInput)
-    (lit : PreE7CharacterLiterature)
-    {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization DegreeTwoPairedEightSharedTops.top11 p) :
-    DegreeTwoPairTopResolvedRow DegreeTwoPairedEightSharedTops.top11
-      degreeTwoSixteenPairProfiles p :=
-  ((finiteData.rowData hZmud R).sixteenResolvedData lit).toResolvedRow
-
 end PrimitiveAffineDegreeTwoPairedEightRow11FinitePackage
 end PrimitiveAffineImprimitiveBlockTransfer
 end Non2UnipotentPrefixFiniteMenu
@@ -626,16 +526,6 @@ noncomputable def finiteData :
   DegreeTwoPairedEightStructuralFiniteRowData.ofCertificates coupledData
     PrimitiveAffineDegreeTwoPairedEightRow12QuotientGenerators.finiteGeneratorData
     PrimitiveAffineDegreeTwoPairedEightRow12QuotientSocles.topSocle
-
-/-- Full row resolution, uniformly over every retained actual tower. -/
-noncomputable def resolvedLiteralRowClosed
-    (hZmud : ZmudFaithfulCharacterTupleInput)
-    (lit : PreE7CharacterLiterature)
-    {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization DegreeTwoPairedEightSharedTops.top12 p) :
-    DegreeTwoPairTopResolvedRow DegreeTwoPairedEightSharedTops.top12
-      degreeTwoSixteenPairProfiles p :=
-  ((finiteData.rowData hZmud R).sixteenResolvedData lit).toResolvedRow
 
 end PrimitiveAffineDegreeTwoPairedEightRow12FinitePackage
 end PrimitiveAffineImprimitiveBlockTransfer
@@ -686,16 +576,6 @@ noncomputable def finiteData :
     PrimitiveAffineDegreeTwoPairedEightRow13QuotientGenerators.finiteGeneratorData
     PrimitiveAffineDegreeTwoPairedEightRow13QuotientSocles.topSocle
 
-/-- Full row resolution, uniformly over every retained actual tower. -/
-noncomputable def resolvedLiteralRowClosed
-    (hZmud : ZmudFaithfulCharacterTupleInput)
-    (lit : PreE7CharacterLiterature)
-    {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization DegreeTwoPairedEightSharedTops.top13 p) :
-    DegreeTwoPairTopResolvedRow DegreeTwoPairedEightSharedTops.top13
-      degreeTwoSixteenPairProfiles p :=
-  ((finiteData.rowData hZmud R).sixteenResolvedData lit).toResolvedRow
-
 end PrimitiveAffineDegreeTwoPairedEightRow13FinitePackage
 end PrimitiveAffineImprimitiveBlockTransfer
 end Non2UnipotentPrefixFiniteMenu
@@ -744,16 +624,6 @@ noncomputable def finiteData :
   DegreeTwoPairedEightStructuralFiniteRowData.ofCertificates coupledData
     PrimitiveAffineDegreeTwoPairedEightRow14QuotientGenerators.finiteGeneratorData
     PrimitiveAffineDegreeTwoPairedEightRow14QuotientSocles.topSocle
-
-/-- Full row resolution, uniformly over every retained actual tower. -/
-noncomputable def resolvedLiteralRowClosed
-    (hZmud : ZmudFaithfulCharacterTupleInput)
-    (lit : PreE7CharacterLiterature)
-    {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization DegreeTwoPairedEightSharedTops.top14 p) :
-    DegreeTwoPairTopResolvedRow DegreeTwoPairedEightSharedTops.top14
-      degreeTwoSixteenPairProfiles p :=
-  ((finiteData.rowData hZmud R).sixteenResolvedData lit).toResolvedRow
 
 end PrimitiveAffineDegreeTwoPairedEightRow14FinitePackage
 end PrimitiveAffineImprimitiveBlockTransfer
@@ -804,16 +674,6 @@ noncomputable def finiteData :
     PrimitiveAffineDegreeTwoPairedEightRow15QuotientGenerators.finiteGeneratorData
     PrimitiveAffineDegreeTwoPairedEightRow15QuotientSocles.topSocle
 
-/-- Full row resolution, uniformly over every retained actual tower. -/
-noncomputable def resolvedLiteralRowClosed
-    (hZmud : ZmudFaithfulCharacterTupleInput)
-    (lit : PreE7CharacterLiterature)
-    {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization DegreeTwoPairedEightSharedTops.top15 p) :
-    DegreeTwoPairTopResolvedRow DegreeTwoPairedEightSharedTops.top15
-      degreeTwoSixteenPairProfiles p :=
-  ((finiteData.rowData hZmud R).sixteenResolvedData lit).toResolvedRow
-
 end PrimitiveAffineDegreeTwoPairedEightRow15FinitePackage
 end PrimitiveAffineImprimitiveBlockTransfer
 end Non2UnipotentPrefixFiniteMenu
@@ -863,16 +723,6 @@ noncomputable def finiteData :
     PrimitiveAffineDegreeTwoPairedEightRow16QuotientGenerators.finiteGeneratorData
     PrimitiveAffineDegreeTwoPairedEightRow16QuotientSocles.topSocle
 
-/-- Full row resolution, uniformly over every retained actual tower. -/
-noncomputable def resolvedLiteralRowClosed
-    (hZmud : ZmudFaithfulCharacterTupleInput)
-    (lit : PreE7CharacterLiterature)
-    {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization DegreeTwoPairedEightSharedTops.top16 p) :
-    DegreeTwoPairTopResolvedRow DegreeTwoPairedEightSharedTops.top16
-      degreeTwoSixteenPairProfiles p :=
-  ((finiteData.rowData hZmud R).sixteenResolvedData lit).toResolvedRow
-
 end PrimitiveAffineDegreeTwoPairedEightRow16FinitePackage
 end PrimitiveAffineImprimitiveBlockTransfer
 end Non2UnipotentPrefixFiniteMenu
@@ -918,16 +768,6 @@ noncomputable def finiteData :
   DegreeTwoPairedEightStructuralFiniteRowData.ofCertificates coupledData
     PrimitiveAffineDegreeTwoPairedEightRow17QuotientGenerators.finiteGeneratorData topSocle
 
-/-- Full row resolution, uniformly over every retained actual tower. -/
-noncomputable def resolvedLiteralRowClosed
-    (hZmud : ZmudFaithfulCharacterTupleInput)
-    (lit : PreE7CharacterLiterature)
-    {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization DegreeTwoPairedEightSharedTops.top17 p) :
-    DegreeTwoPairTopResolvedRow DegreeTwoPairedEightSharedTops.top17
-      degreeTwoSixteenPairProfiles p :=
-  ((finiteData.rowData hZmud R).sixteenResolvedData lit).toResolvedRow
-
 end PrimitiveAffineDegreeTwoPairedEightRow17FinitePackage
 end PrimitiveAffineImprimitiveBlockTransfer
 end Non2UnipotentPrefixFiniteMenu
@@ -972,16 +812,6 @@ noncomputable def finiteData :
     DegreeTwoPairedEightStructuralFiniteRowData DegreeTwoPairedEightSharedTops.top18 :=
   DegreeTwoPairedEightStructuralFiniteRowData.ofCertificates coupledData
     PrimitiveAffineDegreeTwoPairedEightRow18QuotientGenerators.finiteGeneratorData topSocle
-
-/-- Full row resolution, uniformly over every retained actual tower. -/
-noncomputable def resolvedLiteralRowClosed
-    (hZmud : ZmudFaithfulCharacterTupleInput)
-    (lit : PreE7CharacterLiterature)
-    {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization DegreeTwoPairedEightSharedTops.top18 p) :
-    DegreeTwoPairTopResolvedRow DegreeTwoPairedEightSharedTops.top18
-      degreeTwoSixteenPairProfiles p :=
-  ((finiteData.rowData hZmud R).sixteenResolvedData lit).toResolvedRow
 
 end PrimitiveAffineDegreeTwoPairedEightRow18FinitePackage
 end PrimitiveAffineImprimitiveBlockTransfer
@@ -1032,16 +862,6 @@ noncomputable def finiteData :
     PrimitiveAffineDegreeTwoPairedEightRow19QuotientGenerators.finiteGeneratorData
     PrimitiveAffineDegreeTwoPairedEightRow19QuotientSocles.topSocle
 
-/-- Full row resolution, uniformly over every retained actual tower. -/
-noncomputable def resolvedLiteralRowClosed
-    (hZmud : ZmudFaithfulCharacterTupleInput)
-    (lit : PreE7CharacterLiterature)
-    {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization DegreeTwoPairedEightSharedTops.top19 p) :
-    DegreeTwoPairTopResolvedRow DegreeTwoPairedEightSharedTops.top19
-      degreeTwoSixteenPairProfiles p :=
-  ((finiteData.rowData hZmud R).sixteenResolvedData lit).toResolvedRow
-
 end PrimitiveAffineDegreeTwoPairedEightRow19FinitePackage
 end PrimitiveAffineImprimitiveBlockTransfer
 end Non2UnipotentPrefixFiniteMenu
@@ -1086,16 +906,6 @@ noncomputable def finiteData :
     DegreeTwoPairedEightStructuralFiniteRowData DegreeTwoPairedEightSharedTops.top20 :=
   DegreeTwoPairedEightStructuralFiniteRowData.ofCertificates coupledData
     PrimitiveAffineDegreeTwoPairedEightRow20QuotientGenerators.finiteGeneratorData topSocle
-
-/-- Full row resolution, uniformly over every retained actual tower. -/
-noncomputable def resolvedLiteralRowClosed
-    (hZmud : ZmudFaithfulCharacterTupleInput)
-    (lit : PreE7CharacterLiterature)
-    {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization DegreeTwoPairedEightSharedTops.top20 p) :
-    DegreeTwoPairTopResolvedRow DegreeTwoPairedEightSharedTops.top20
-      degreeTwoSixteenPairProfiles p :=
-  ((finiteData.rowData hZmud R).sixteenResolvedData lit).toResolvedRow
 
 end PrimitiveAffineDegreeTwoPairedEightRow20FinitePackage
 end PrimitiveAffineImprimitiveBlockTransfer
@@ -1146,16 +956,6 @@ noncomputable def finiteData :
     PrimitiveAffineDegreeTwoPairedEightRow21QuotientGenerators.finiteGeneratorData
     PrimitiveAffineDegreeTwoPairedEightRow21QuotientSocles.topSocle
 
-/-- Full row resolution, uniformly over every retained actual tower. -/
-noncomputable def resolvedLiteralRowClosed
-    (hZmud : ZmudFaithfulCharacterTupleInput)
-    (lit : PreE7CharacterLiterature)
-    {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization DegreeTwoPairedEightSharedTops.top21 p) :
-    DegreeTwoPairTopResolvedRow DegreeTwoPairedEightSharedTops.top21
-      degreeTwoSixteenPairProfiles p :=
-  ((finiteData.rowData hZmud R).sixteenResolvedData lit).toResolvedRow
-
 end PrimitiveAffineDegreeTwoPairedEightRow21FinitePackage
 end PrimitiveAffineImprimitiveBlockTransfer
 end Non2UnipotentPrefixFiniteMenu
@@ -1200,16 +1000,6 @@ noncomputable def finiteData :
     DegreeTwoPairedEightStructuralFiniteRowData DegreeTwoPairedEightSharedTops.top22 :=
   DegreeTwoPairedEightStructuralFiniteRowData.ofCertificates coupledData
     PrimitiveAffineDegreeTwoPairedEightRow22QuotientGenerators.finiteGeneratorData topSocle
-
-/-- Full row resolution, uniformly over every retained actual tower. -/
-noncomputable def resolvedLiteralRowClosed
-    (hZmud : ZmudFaithfulCharacterTupleInput)
-    (lit : PreE7CharacterLiterature)
-    {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization DegreeTwoPairedEightSharedTops.top22 p) :
-    DegreeTwoPairTopResolvedRow DegreeTwoPairedEightSharedTops.top22
-      degreeTwoSixteenPairProfiles p :=
-  ((finiteData.rowData hZmud R).sixteenResolvedData lit).toResolvedRow
 
 end PrimitiveAffineDegreeTwoPairedEightRow22FinitePackage
 end PrimitiveAffineImprimitiveBlockTransfer
@@ -1260,16 +1050,6 @@ noncomputable def finiteData :
     PrimitiveAffineDegreeTwoPairedEightRow23QuotientGenerators.finiteGeneratorData
     PrimitiveAffineDegreeTwoPairedEightStructuralTops.row23TopSocle
 
-/-- Full row resolution, uniformly over every retained actual tower. -/
-noncomputable def resolvedLiteralRowClosed
-    (hZmud : ZmudFaithfulCharacterTupleInput)
-    (lit : PreE7CharacterLiterature)
-    {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization DegreeTwoPairedEightSharedTops.top23 p) :
-    DegreeTwoPairTopResolvedRow DegreeTwoPairedEightSharedTops.top23
-      degreeTwoSixteenPairProfiles p :=
-  ((finiteData.rowData hZmud R).sixteenResolvedData lit).toResolvedRow
-
 end PrimitiveAffineDegreeTwoPairedEightRow23FinitePackage
 end PrimitiveAffineImprimitiveBlockTransfer
 end Non2UnipotentPrefixFiniteMenu
@@ -1318,16 +1098,6 @@ noncomputable def finiteData :
   DegreeTwoPairedEightStructuralFiniteRowData.ofCertificates coupledData
     PrimitiveAffineDegreeTwoPairedEightRow24QuotientGenerators.finiteGeneratorData
     PrimitiveAffineDegreeTwoPairedEightStructuralTops.row24TopSocle
-
-/-- Full row resolution, uniformly over every retained actual tower. -/
-noncomputable def resolvedLiteralRowClosed
-    (hZmud : ZmudFaithfulCharacterTupleInput)
-    (lit : PreE7CharacterLiterature)
-    {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization DegreeTwoPairedEightSharedTops.top24 p) :
-    DegreeTwoPairTopResolvedRow DegreeTwoPairedEightSharedTops.top24
-      degreeTwoSixteenPairProfiles p :=
-  ((finiteData.rowData hZmud R).sixteenResolvedData lit).toResolvedRow
 
 end PrimitiveAffineDegreeTwoPairedEightRow24FinitePackage
 end PrimitiveAffineImprimitiveBlockTransfer

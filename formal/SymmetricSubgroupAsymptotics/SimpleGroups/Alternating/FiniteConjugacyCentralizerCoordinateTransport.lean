@@ -1,6 +1,8 @@
 module
 
-public import SymmetricSubgroupAsymptotics.GroupTheory.FiniteConjugacyCentralizerCoordinates
+public import SymmetricSubgroupAsymptotics.GroupTheory.FiniteConjugacyCentralizerCard
+public import Mathlib.GroupTheory.Index
+public import SymmetricSubgroupAsymptotics.GroupTheory.FiniteConjugacyGeneratorInvariant
 
 @[expose] public section
 
@@ -61,60 +63,6 @@ theorem range_comp_mulEquiv (f : G →* K) (e : G ≃* H) :
     refine ⟨e x, ?_⟩
     simp only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
       e.symm_apply_apply]
-
-namespace FinitePairCentralizerCoordinateCertificate
-
-variable [Finite G] [Finite H] {C : Subgroup G} {w : ℕ}
-    (D : FinitePairCentralizerCoordinateCertificate C w)
-
-/-- Transport one reversible coordinate certificate to the corresponding
-centralizer in the literal target group. -/
-noncomputable def mapCentralizerEquiv (e : G ≃* H) (g : G)
-    (hC : C = Subgroup.centralizer ({g} : Set G)) :
-    FinitePairCentralizerCoordinateCertificate
-      (Subgroup.centralizer ({e g} : Set H)) w := by
-  subst C
-  let ce := centralizerSingletonMulEquiv e g
-  let transportedTop :
-      Subgroup.centralizer ({e g} : Set H) →* Equiv.Perm (Fin w) :=
-    D.top.comp ce.symm.toMonoidHom
-  exact {
-    top := transportedTop
-    kernelCard := D.kernelCard
-    topCard := D.topCard
-    claimedCard := D.claimedCard
-    kernelChart := (kerCompMulEquiv D.top ce).toEquiv.trans D.kernelChart
-    topChart := (MulEquiv.subgroupCongr
-      (range_comp_mulEquiv D.top ce)).toEquiv.trans D.topChart
-    product_card := D.product_card }
-
-end FinitePairCentralizerCoordinateCertificate
-
-namespace FiniteConjugacyCentralizerCoordinateChunk
-
-variable [Finite G] [Finite H] {c w : ℕ} {representative : Fin c → G}
-    (D : FiniteConjugacyCentralizerCoordinateChunk representative w)
-
-/-- Transport the whole checked conjugacy chunk to the corresponding literal
-group.  The class sum is preserved by the same equivalence. -/
-noncomputable def mapEquiv (e : G ≃* H) :
-    FiniteConjugacyCentralizerCoordinateChunk
-      (fun i => e (representative i)) w where
-  separated := by
-    intro i j hij
-    apply D.separated i j
-    have h := e.symm.toMonoidHom.map_isConj hij
-    simpa only [MulEquiv.coe_toMonoidHom, e.symm_apply_apply] using! h
-  centralizer i :=
-    (D.centralizer i).mapCentralizerEquiv e (representative i) rfl
-  claimed_class_sum := by
-    have hcard : Nat.card G = Nat.card H := Nat.card_congr e.toEquiv
-    change (∑ i : Fin c,
-      Nat.card H / (D.centralizer i).claimedCard) = Nat.card H
-    rw [← hcard]
-    exact D.claimed_class_sum
-
-end FiniteConjugacyCentralizerCoordinateChunk
 
 end SymmetricSubgroupAsymptotics
 

@@ -1,6 +1,50 @@
 module
 
-public import SymmetricSubgroupAsymptotics.SimpleGroups.CFSGSylowTwoNormalizerSolvable
+public import SymmetricSubgroupAsymptotics.SimpleGroups.CFSGSerreRootOperatorInvertible
+public import Mathlib.Tactic.IntervalCases
+public import SymmetricSubgroupAsymptotics.SimpleGroups.CFSGSerreModelRootGeneration
+public import SymmetricSubgroupAsymptotics.SimpleGroups.CFSGInvolutionOrder
+public import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGClassificationTransport
+public import Mathlib.GroupTheory.Index
+public import Mathlib.Algebra.Order.Ring.Abs
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.Janko.CFSGJ4Generation
+public import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGYSectionEvenOrder
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.Suzuki.CFSGSuzukiTorusElements
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Symplectic.CFSGSymplecticProjectiveRealization
+public import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGMatrixPairRotation
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.D.CFSGOrthogonalDProjectiveRealization
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.B.CFSGOrthogonalBProjectiveRealization
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.CFSGMatrixIdentityExtension
+public import Mathlib.Algebra.CharP.Basic
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.G2.CFSGGTwoModelEvenOrder
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.CFSGExceptionalGeckIntegralData
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoGeckModelEvenOrder
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.F4.CFSGFFourImageWeylWitness
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.TwistedE6.CFSGTwistedE6FixedA2
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoGeckWeylCharTwoRoots
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoGeckFieldRootSteps
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoRootStepCoordinates
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoGeckFieldWeylCartan
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoRootNegation
+public import Mathlib.Data.Fintype.Fin
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoGeckA2Braid
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoGeckFieldOpposition
+public import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.Serre.CFSGSerreQuadraticCanonicalRootAdditive
+public import SymmetricSubgroupAsymptotics.SimpleGroups.CFSGSerreQuadraticCanonicalTransport
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.TwistedE6.CFSGTwistedE6DerivedRootImages
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.TwistedD.CFSGTwistedDImageParity
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.Conway.CFSGCoThreeSelectedWordOrder
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.MatrixModelSelectedPointPeriodTwo
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.Suzuki.CFSGSuzPackedRows
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.Monster.CFSGMonsterSelectedDerivedInvolution
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.ReeG2.CFSGReeGTwoDerivedPairNormalizer
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.ReeF4.CFSGReeFFourMiddleDerivedFiveSurvival
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.ReeF4.CFSGReeFFourBinaryDerivedGeneration
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.TwistedA.CFSGTwistedAUnitaryProjectiveCover
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.TwistedA.CFSGTwistedA2FixedRadicalKernel
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.Triality.CFSGTrialityGeckGeneratedActionImage
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.Triality.CFSGTrialityGeckDerivedProjectiveImage
 public import SymmetricSubgroupAsymptotics.GroupTheory.FiniteGeneratorWord
 public import Mathlib.GroupTheory.Subgroup.Centralizer
 public import Mathlib.Tactic.Group
@@ -71,16 +115,6 @@ theorem join_eq_top_of_recovery (original : κ → G)
   apply top_unique
   rw [←hgen]
   exact C.closure_le.trans (combined_closure_le_join u v)
-
-theorem goodSylowTwo_of_recovery {G : Type} [Group G] [Finite G]
-    (hCFSG : CFSG.CFSGClassification) {ι κ τ : Type}
-    (original : κ → G) (hgen : Subgroup.closure (Set.range original)=⊤)
-    (u : ι → G) (v : τ → G) (Fu : Frame u) (Fv : Frame v)
-    (C : FiniteGeneratorWordCertificate original (Sum.elim u v)) :
-    CFSGReduction.GoodSylowPrime G 2 := by
-  exact CFSGReduction.goodSylowTwo_of_two_binary_subgroups hCFSG
-    (Subgroup.closure (Set.range u)) (Subgroup.closure (Set.range v))
-    Fu.isPGroup Fv.isPGroup (join_eq_top_of_recovery original hgen u v C)
 
 def pair (a z : G) : Bool → G
   | false => a

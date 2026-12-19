@@ -82,29 +82,6 @@ noncomputable def classify
     subst w
     exact .source (D.small t.action)
 
-/-- T1 after the general primitive/imprimitive split and actual minimal-block
-choice have been discharged.  What remains in `D` is precisely the local
-primitive classification and the already integrated source alternatives. -/
-theorem T1_of_preE7_primitiveComponentExhaustion
-    (lit : PreE7CharacterLiterature)
-    (hgen : PermutationSubgroupGeneratorBound)
-    (hRDT : MarkedC4.RDTMarkedC4ReductionInput)
-    (hTracey : TraceyBinaryFormulaInput)
-    (hExceptional : TraceyBinaryExceptionalThreeInput)
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    (hKP : KovacsPraegerAbelianizationBound)
-    (hLMM : LucchiniMenegazzoMorigiTransitiveCountInput)
-    (hOuter : SemisimpleOuterFactorPermutationBound)
-    (D : PreE7PrimitiveComponentExhaustionData)
-    (hcoarse : FusionCoarseEstimate (fun n => (subgroupCount n : ℝ)))
-    (hFS : FusariSpigaBinaryNormalSubgroupInput) : T1 :=
-  T1_of_preE7_primitiveCompression_or_sourceOrYonedaTop_data
-    lit hgen hRDT hTracey hExceptional hChief hWeight hPrimitive h18 hKP hLMM
-    hOuter D.classify hcoarse hFS
-
 end PreE7PrimitiveComponentExhaustionData
 
 end Non2UnipotentPrefixFiniteMenu

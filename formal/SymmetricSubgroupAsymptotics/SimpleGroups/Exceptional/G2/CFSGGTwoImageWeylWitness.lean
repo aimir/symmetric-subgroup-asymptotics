@@ -2,7 +2,9 @@ module
 
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.G2.CFSGGTwoImageRealization
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.G2.CFSGGTwoLongRootAction
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.CFSGProjectiveLinearEvenOrder
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.GroupTheory.OrderOfElement
 
 @[expose] public section
 
@@ -20,10 +22,6 @@ open CFSG.Models.Chevalley
  abbrev naturalActionImage (K : Type) [Field K] := (naturalImageAction K).range
  def imageLongWeyl (K : Type) [Field K] : naturalActionImage K :=
   (naturalImageAction K).rangeRestrict (naturalLongWeyl K)
-
- theorem imageLongWeyl_four (K : Type) [Field K] : imageLongWeyl K^4=1 := by
-  change ((naturalImageAction K).rangeRestrict (naturalLongWeyl K))^4=1
-  rw [←map_pow,naturalLongWeyl_four,map_one]
 
  private theorem action_val (K : Type) [Field K] (g : naturalGroup K)
     (y : (foldedBaseChange K).range) :
@@ -66,13 +64,5 @@ open CFSG.Models.Chevalley
   dsimp -failIfUnchanged only at hhentry
   rw [positive_root_negative_entry,negative_entry] at hhentry
   exact one_ne_zero hhentry
-
- theorem imageProjective_even_card (K : Type) [Field K] :
-    Even (Nat.card (naturalActionImage K⧸Subgroup.center (naturalActionImage K))) := by
-  let q := QuotientGroup.mk' (Subgroup.center (naturalActionImage K))
-  apply CFSGProjectiveLinearEvenOrder.even_card_of_nontrivial_fourth_root (q (imageLongWeyl K))
-  · intro h
-    exact imageLongWeyl_not_center K ((QuotientGroup.eq_one_iff _).mp h)
-  · rw [←map_pow,imageLongWeyl_four,map_one]
 
 end SymmetricSubgroupAsymptotics.CFSGGTwoSerreMatrices

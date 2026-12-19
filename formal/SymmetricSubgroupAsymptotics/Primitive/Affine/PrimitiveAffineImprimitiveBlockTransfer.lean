@@ -4,7 +4,6 @@ public import SymmetricSubgroupAsymptotics.GroupTheory.ActualBlockWreathEmbeddin
 public import SymmetricSubgroupAsymptotics.GroupTheory.MinimalNormalCompositionCharts
 public import SymmetricSubgroupAsymptotics.Primitive.Wreath.PermutationalWreathQuotient
 public import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineSolubleSource
-public import SymmetricSubgroupAsymptotics.GroupTheory.RefinedElementaryLayerEnvelope
 public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7CompleteSourceRankTailBridge
 public import Mathlib.Algebra.Module.ZMod
 
@@ -305,75 +304,6 @@ theorem quotientDegree_add_blockCount :
     _ = Nat.card block.Fibre * Nat.card block.Points := by
       rw [Nat.sub_add_cancel (by omega : 1 ≤ Nat.card block.Fibre)]
     _ = w := (width_eq block).symm
-
-/-- Dimension is always a valid uniform Schur-capacity bound for every
-literal descended section of the actual translation intersection.  Later
-numerical refinements may replace it by the smaller induced-module capacity,
-but no normal axis or extension datum is lost at this structural boundary. -/
-def dimensionCapacity :
-    ElementaryLayerSectionCapacityBound (elementaryChart block P).p
-      (QuotientGroup.mk' (E block P))
-      (elementaryChart block P).quotientRepresentation
-      (elementaryChart block P).originalKernelChart where
-  capacity := Module.finrank (ZMod (elementaryChart block P).p)
-    (elementaryChart block P).V
-  capacity_nonneg := by positivity
-  section_capacity := by
-    intro N
-    letI : Finite (chart block P).V := Finite.of_injective
-      (fun v : (chart block P).V =>
-        (chart block P).equiv.symm (Multiplicative.ofAdd v))
-      (chart block P).equiv.symm.injective
-    letI : Finite (TranslationSubmodule block P) :=
-      Finite.of_injective (TranslationSubmodule block P).subtype
-        (TranslationSubmodule block P).subtype_injective
-    letI : Finite (elementaryChart block P).V := by
-      change Finite (TranslationSubmodule block P)
-      infer_instance
-    letI : Finite (elementaryChart block P).quotientRepresentation :=
-      inferInstanceAs (Finite (elementaryChart block P).V)
-    exact elementaryLayer_section_capacity_le
-      (elementaryChart block P).p
-      (QuotientGroup.mk' (E block P))
-      (QuotientGroup.mk'_surjective (E block P))
-      (elementaryChart block P).quotientRepresentation
-      (elementaryChart block P).originalKernelChart N
-
-/-- The complete literal normal-axis weight of the original action transfers
-through the actual affine translation intersection to the faithful quotient
-action.  The same complementary permutation source `J` occurs on both sides;
-restricted extensions, transgressions and `H¹` fibres are already included
-in the one-layer envelope. -/
-theorem completeQuotientWeight_le_translationLayer
-    {b : ℕ} (J : Subgroup (Equiv.Perm (Fin b))) :
-    completeQuotientWeight (R := preE7NonPairAction w U) J ≤
-      elementaryLayerEnvelopeConstant (elementaryChart block P).p
-          (QuotientGroup.mk' (E block P))
-          (elementaryChart block P).quotientRepresentation
-          (elementaryChart block P).originalKernelChart *
-        ((elementaryChart block P).p : ℝ) ^
-          ((dimensionCapacity block P).capacity *
-            ((b : ℝ) / (elementaryChart block P).p)) *
-        completeQuotientWeight
-          (R := preE7NonPairAction w U ⧸ E block P) J := by
-  letI : Finite (chart block P).V := Finite.of_injective
-    (fun v : (chart block P).V =>
-      (chart block P).equiv.symm (Multiplicative.ofAdd v))
-    (chart block P).equiv.symm.injective
-  letI : Finite (TranslationSubmodule block P) :=
-    Finite.of_injective (TranslationSubmodule block P).subtype
-      (TranslationSubmodule block P).subtype_injective
-  letI : Finite (elementaryChart block P).V := by
-    change Finite (TranslationSubmodule block P)
-    infer_instance
-  letI : Finite (elementaryChart block P).quotientRepresentation :=
-    inferInstanceAs (Finite (elementaryChart block P).V)
-  exact (dimensionCapacity block P).completeQuotientWeight_le
-    (elementaryChart block P).p
-    (QuotientGroup.mk' (E block P))
-    (QuotientGroup.mk'_surjective (E block P))
-    (elementaryChart block P).quotientRepresentation
-    (elementaryChart block P).originalKernelChart J
 
 end PrimitiveAffineImprimitiveBlockTransfer
 

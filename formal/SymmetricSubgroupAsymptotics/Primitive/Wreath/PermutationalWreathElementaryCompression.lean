@@ -1,7 +1,6 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Primitive.Wreath.PermutationalWreathQuotient
-public import SymmetricSubgroupAsymptotics.GroupTheory.RefinedElementaryLayerEnvelope
 public import SymmetricSubgroupAsymptotics.GroupTheory.MinimalNormalCompositionCharts
 
 @[expose] public section
@@ -131,44 +130,6 @@ theorem quotientEmbedding_fullComponent
   refine ⟨QuotientGroup.mk' (kernel rho phi) a, ?_, ?_⟩
   · exact hai
   · exact congrArg phi had
-
-namespace ElementaryLayerSectionCapacityBound
-
-/-- Complete source transfer across one actual elementary wreath layer.
-Only the numerical Schur-capacity estimate is external to this theorem; the
-ambient kernel, its correlated module, the quotient, and every normal-axis
-incidence are the literal ones constructed above. -/
-theorem completeQuotientWeight_le
-    (hrho : Function.Injective rho)
-    (H : ElementaryLayerSectionCapacityBound p
-      (QuotientGroup.mk' (kernel rho phi))
-      (kernelElementaryChart rho phi e hrho).quotientRepresentation
-      (kernelElementaryChart rho phi e hrho).originalKernelChart)
-    {b : ℕ} (J : Subgroup (Equiv.Perm (Fin b))) :
-    completeQuotientWeight (R := A) J ≤
-      elementaryLayerEnvelopeConstant p
-          (QuotientGroup.mk' (kernel rho phi))
-          (kernelElementaryChart rho phi e hrho).quotientRepresentation
-          (kernelElementaryChart rho phi e hrho).originalKernelChart *
-        (p : ℝ) ^ (H.capacity * ((b : ℝ) / p)) *
-        completeQuotientWeight (R := A ⧸ kernel rho phi) J := by
-  let C := kernelElementaryChart (p := p) rho phi e hrho
-  letI : Finite V := Finite.of_injective
-    (fun v : V ↦ e (Multiplicative.ofAdd v)) e.injective
-  letI : Finite (ElementarySubmodule (p := p) rho phi e) :=
-    Finite.of_injective (ElementarySubmodule (p := p) rho phi e).subtype
-      (ElementarySubmodule (p := p) rho phi e).subtype_injective
-  letI : Finite C.V := by
-    change Finite (ElementarySubmodule (p := p) rho phi e)
-    infer_instance
-  letI : Finite C.quotientRepresentation :=
-    inferInstanceAs (Finite C.V)
-  exact H.completeQuotientWeight_le p
-    (QuotientGroup.mk' (kernel rho phi))
-    (QuotientGroup.mk'_surjective (kernel rho phi))
-    C.quotientRepresentation C.originalKernelChart J
-
-end ElementaryLayerSectionCapacityBound
 
 end Compression
 end PermutationalWreathProduct

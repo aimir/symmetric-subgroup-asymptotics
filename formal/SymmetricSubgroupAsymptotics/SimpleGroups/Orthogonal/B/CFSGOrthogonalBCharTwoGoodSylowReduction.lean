@@ -35,15 +35,4 @@ theorem model_goodSylow_or_remaining_without_typeA_suzuki_C_charTwoB (i : CFSG.I
     · exact Or.inl ⟨2,typeB_charTwo_goodSylowPrime r hr q hq⟩
     · exact Or.inr hq
 
-theorem aschbacherGuralnick_of_cfsg_and_remaining_without_typeA_suzuki_C_charTwoB
-    (hCFSG : CFSG.CFSGClassification)
-    (remaining : ∀(i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
-      ¬IsMulCommutative i.Model→RemainingGoodSylowIndexWithoutTypeASuzukiCCharTwoB i→
-        ∃p,GoodSylowPrime i.Model p) : MarkedC4.PublishedAschbacherGuralnickSolubleGeneration := by
-  apply aschbacherGuralnick_of_cfsg_goodSylow_models hCFSG
-  intro i _ _ hn
-  rcases model_goodSylow_or_remaining_without_typeA_suzuki_C_charTwoB i hn with h|h
-  · exact h
-  · exact remaining i hn h
-
 end SymmetricSubgroupAsymptotics.CFSGReduction

@@ -1,7 +1,8 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Binary.Carrier.BinaryCarrierMasterMenu
-public import SymmetricSubgroupAsymptotics.Binary.Carrier.BinaryCarrierMasterMenuEnergy
+public import SymmetricSubgroupAsymptotics.Binary.Carrier.BinaryCarrierStarIntermediateEnvelope
+public import SymmetricSubgroupAsymptotics.Binary.Carrier.BinaryCarrierDisplayedPairs
 public import SymmetricSubgroupAsymptotics.Binary.Carrier.BinaryCarrierWordEffectiveEnvelope
 
 @[expose] public section
@@ -52,52 +53,5 @@ theorem labels_bound (w : List Factor) (hc : CoveredWord w)
 
 /-- The scale corresponding to mass eight at each original position. -/
 def totalScale (w : List Factor) : ℝ := 2 * (w.length : ℝ)
-
-/-- The proved scalar menu supplies all color and pair obligations.
-Every original position contributes mass eight, including repetitions. -/
-def certifiedHistoryRows (w : List Factor) (hc : CoveredWord w) :
-    CertifiedHistoryRows w (totalScale w) :=
-  CertifiedHistoryRows.of_effectiveUpperRows w (totalScale w)
-    (fun h i => envelope (labels w hc h i))
-    (labels_bound w hc)
-    (fun h i => BinaryCarrierMasterMenuEnergy.color (labels w hc h i))
-    (fun _ _ => 8)
-    (fun _ _ => by norm_num)
-    (fun h i => BinaryCarrierMasterMenuEnergy.head_le (labels w hc h i))
-    (fun h i => BinaryCarrierMasterMenuEnergy.second_le (labels w hc h i))
-    (fun h a i _ => BinaryCarrierMasterMenuEnergy.pair_le
-      (labels w hc h a) (labels w hc h i))
-    (by
-      intro h
-      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
-        totalScale]
-      ring)
-
-/-- The sum still ranges over all original histories with their actual
-weights. The number of envelope labels does not enter its prefactor. -/
-theorem normalHistorySum_le_reserve (w : List Factor) (hc : CoveredWord w)
-    (v : AxisWeights w) (hv : WeightsNonnegative w v)
-    (R j ell : ℝ) (hj : 0 ≤ j ∧ j ≤ R) (hell : 0 ≤ ell ∧ ell ≤ R/2) :
-    (2 : ℝ)^(ell*(R/2-ell)+(j-ell)*(R-j)) * normalHistorySum w v (j-ell) 0 ell ≤
-      axisWeightProduct w v *
-        (2 : ℝ)^((R+4*totalScale w)^2/4 -
-          (25/82)*R*totalScale w - (29/164)*(totalScale w)^2) :=
-  BinaryCarrierWord.normalHistorySum_le_reserve w v hv (totalScale w)
-    (certifiedHistoryRows w hc) R j ell hj hell
-
-/-- The existing whole-word marked bound applies with its actual normal
-weight product and a separately supplied original factor-order bound. -/
-theorem markedSum_le_reserve (w : List Factor) (hc : CoveredWord w)
-    (b : ℕ) (hb : OrderBound w b) (v : AxisWeights w) (hv : WeightsNonnegative w v)
-    (P : Subgroup (Product w) → Prop)
-    (R j ell : ℝ) (hj : 0 ≤ j ∧ j ≤ R) (hell : 0 ≤ ell ∧ ell ≤ R/2) :
-    (2 : ℝ)^(ell*(R/2-ell)+(j-ell)*(R-j)) * markedSum w v P (j-ell) 0 ell ≤
-      (((binaryStructuredOrderConstant b *
-        (b*w.length+2)^(binaryStructuredOrderConstant b) : ℕ) : ℝ)^w.length) *
-        axisWeightProduct w v *
-          (2 : ℝ)^((R+4*totalScale w)^2/4 -
-            (25/82)*R*totalScale w - (29/164)*(totalScale w)^2) :=
-  BinaryCarrierWord.markedSum_le_reserve_of_orderBound w b hb v hv P (totalScale w)
-    (certifiedHistoryRows w hc) R j ell hj hell
 
 end SymmetricSubgroupAsymptotics.BinaryCarrierMasterMenuHistory

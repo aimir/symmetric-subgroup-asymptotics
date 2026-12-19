@@ -1,6 +1,5 @@
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoPrimitiveSixteenRowsAndLinearRelations
-import SymmetricSubgroupAsymptotics.GroupTheory.CyclicKernelNormalGenerators
-import SymmetricSubgroupAsymptotics.SimpleGroups.Alternating.AlternatingSymmetricNormalChain
+import SymmetricSubgroupAsymptotics.GroupTheory.FiniteNormalChainGenerators
 
 /-! The exact five-plane actions of the original row12/14 complements
 have cyclic kernels and images S5/A5. Their ambient normal subgroups need
@@ -136,28 +135,6 @@ theorem evenProjective14_surjective : Function.Surjective evenProjective14 := by
   have hp : p.1 ∈ projective14.range := by rw [projective14_range]; exact p.2
   obtain ⟨g, hg⟩ := hp
   exact ⟨g, Subtype.ext hg⟩
-
-theorem normal_generating_pairs12 :
-    ∀ N : Subgroup R12, N.Normal →
-      ∃ x : Fin 2 → R12, Subgroup.normalClosure (Set.range x) = N := by
-  letI := projective12_kernel_cyclic
-  exact normal_generating_pairs_of_cyclic_kernel_normal_total projective12
-    (MonoidHom.range_eq_top.mp projective12_range)
-    (AlternatingSymmetricNormalChain.symmetric_normal_total (X := Fin 5) (by norm_num))
-
-theorem normal_generating_pairs14 :
-    ∀ N : Subgroup R14, N.Normal →
-      ∃ x : Fin 2 → R14, Subgroup.normalClosure (Set.range x) = N := by
-  letI : IsCyclic evenProjective14.ker := by
-    have hk : evenProjective14.ker = projective14.ker := by
-      ext g
-      change evenProjective14 g = 1 ↔ projective14 g = 1
-      exact Subtype.ext_iff
-    rw [hk]
-    exact projective14_kernel_cyclic
-  exact normal_generating_pairs_of_cyclic_kernel_normal_total evenProjective14
-    evenProjective14_surjective
-    (AlternatingSymmetricNormalChain.alternating_normal_total (X := Fin 5) (by norm_num))
 
 theorem irreducible12 : AffineModel.Irreducible R12 :=
   irreducible_of_nonzero_orbit R12 a12 a12_mem a12_orbit

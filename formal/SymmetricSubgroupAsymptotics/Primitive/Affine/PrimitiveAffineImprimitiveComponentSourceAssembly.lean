@@ -110,26 +110,6 @@ noncomputable def consume
 
 end PreE7PrimitiveAffineExceptionalCellConsumerData
 
-/-- The proved generic capacity exhaustion plus the literal exceptional-cell
-consumer gives the complete construction-facing affine component source. -/
-noncomputable def preE7PrimitiveAffineImprimitiveComponentSourceData
-    (D : PublishedPrimitiveAffineSmallCatalogueData)
-    (hcomp : PrimitiveCompositionLengthInput)
-    (hTraceyHalf : TraceyAffineHalfInducedModuleInput)
-    (hTraceyLog : TraceyAffineInducedModuleInput)
-    (hTraceyRefined : TraceyRefinedInducedModuleInput)
-    (hTraceyPerm : TraceyPermutationGeneratorInput)
-    (exceptional : PreE7PrimitiveAffineExceptionalCellConsumerData) :
-    PreE7PrimitiveAffineImprimitiveComponentSourceData
-      hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm where
-  source := by
-    intro w U hw basePoint block P
-    exact match ComponentSource.capacityExhaustion
-        hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P D hcomp with
-      | .inl source => .inl source
-      | .inr h => exceptional.consume hTraceyHalf hTraceyLog hTraceyRefined
-          hTraceyPerm U hw basePoint block P h.down
-
 end PrimitiveAffineImprimitiveBlockTransfer
 end Non2UnipotentPrefixFiniteMenu
 end SymmetricSubgroupAsymptotics

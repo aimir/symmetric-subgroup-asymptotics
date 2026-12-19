@@ -184,36 +184,6 @@ theorem c3CompleteOrdinaryRatio_le_owner_add_residual
   exact (div_le_div_of_nonneg_right hcardR
     (exactBenchmark_pos (3+b)).le).trans_eq (by ring)
 
-/-- The finite high-owner rows and the closed residual row form one complete
-exponential forward estimate for the regular-C3 ordinary audit. -/
-noncomputable def c3CompleteOrdinary_exponentialForwardEstimate
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    (f : C3HighFirstOwnerIndex → ℕ → ℝ)
-    (hf : ∀ j b, 0 ≤ f j b)
-    (hdecay : ∀ j, ∃ C κ : ℝ, 0 < C ∧ 0 < κ ∧
-      ∀ᶠ b : ℕ in atTop, f j b ≤ C * (2 : ℝ) ^ (-κ * (b : ℝ)))
-    (hlocal : ∀ (j : C3HighFirstOwnerIndex) (n : ℕ)
-      (hn : c3HighFirstOwnerWidth j ≤ n),
-      (Nat.card (FusionWidthCanonicalFamily
-        (c3HighFirstOwnerAction j) hn
-        (c3HighFirstOwnerPredicate j
-          (n - c3HighFirstOwnerWidth j))) : ℝ) /
-          exactBenchmark n ≤
-        f j (n - c3HighFirstOwnerWidth j) *
-          ordinarySubgroupRatio (n - c3HighFirstOwnerWidth j)) :
-    OrdinaryFrontierClosure.ExponentialForwardEstimate
-      c3CompleteOrdinaryRatio := by
-  let Eowner := c3PhysicalStructuralOwner_exponentialForwardEstimate
-    hChief hWeight hPrimitive h18 f hf hdecay hlocal
-  let Eresidual := c3FinalResidual_exponentialForwardEstimate
-    hChief hWeight hPrimitive h18
-  exact OrdinaryFrontierClosure.ExponentialForwardEstimate.of_le
-    (OrdinaryFrontierClosure.ExponentialForwardEstimate.add Eowner Eresidual)
-    3 c3CompleteOrdinaryRatio_le_owner_add_residual
-
 end SymmetricSubgroupAsymptotics
 
 end

@@ -79,23 +79,4 @@ theorem subgroup_class_card_le_thirtySix
   · rw [hN]
     decide
 
-theorem subgroup_class_card_le_twoThousandThreeTwelve
-    (hp : p=2) (hN : Nat.card N=16)
-    (φ : H →* MulAut N) (hφ : Function.Injective φ)
-    (L : Subgroup (N ⋊[φ] H)) : Nat.card (ConjClasses L) ≤ 2312 := by
-  have hK : Nat.card (ZMod p)=2 := (Nat.card_zmod p).trans hp
-  have hA : Nat.card (Additive N)=16 := hN
-  have hd : Module.finrank (ZMod p) (Additive N)=4 :=
-    FiniteBinarySmallCentralizerBounds.finrank_eq_of_card_pow
-      (K := ZMod p) (V := Additive N) hK 4 (by simpa using! hA)
-  apply subgroup_class_card_le_of_linear_bounds (p := p) φ hφ 8 288
-  · intro e he
-    have hh := FiniteBinarySmallCentralizerBounds.fixed_card_le hK e he
-    simpa only [hd] using! hh
-  · exact FiniteBinarySmallCentralizerBounds.centralizer_card_le_twoEightyEight hK hA
-  · intro K hK
-    exact proper_subgroup_card_le 4 (by simpa using! hN) K hK
-  · rw [hN]
-    decide
-
 end SymmetricSubgroupAsymptotics.BinarySmallElementSemidirectClassBound

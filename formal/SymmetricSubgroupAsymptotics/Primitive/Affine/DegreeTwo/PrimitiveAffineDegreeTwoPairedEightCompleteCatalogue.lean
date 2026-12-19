@@ -46,23 +46,6 @@ noncomputable def completeRow (j : Fin 24) :
       (DegreeTwoPairedEightSharedTops.interface j) :=
   installedPairedEightCatalogue.complete remainingRows j
 
-/-- The existing ordinary finite catalogue, with every row supplied internally. -/
-noncomputable def finiteCatalogue : DegreeTwoPairedEightFiniteCatalogueData :=
-  DegreeTwoPairedEightFiniteCatalogueData.ofStructuralRows completeRow
-
-/-- Compatibility with the earlier boundary that supplied the first row separately. -/
-noncomputable def remainingFiniteRows : RemainingDegreeTwoPairedEightFiniteRowData :=
-  finiteCatalogue.toRemaining
-
-/-- Resolve every actual paired-eight tower using only its published character inputs. -/
-noncomputable def resolvedRow
-    (hZmud : ZmudFaithfulCharacterTupleInput) (lit : PreE7CharacterLiterature)
-    (j : Fin 24) {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization (DegreeTwoPairedEightSharedTops.interface j) p) :
-    DegreeTwoPairTopResolvedRow (DegreeTwoPairedEightSharedTops.interface j)
-      degreeTwoSixteenPairProfiles p :=
-  remainingRows.resolvedRow hZmud lit j R
-
 end DegreeTwoPairedEightCompleteCatalogue
 end PrimitiveAffineImprimitiveBlockTransfer
 end Non2UnipotentPrefixFiniteMenu

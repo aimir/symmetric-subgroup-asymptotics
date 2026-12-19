@@ -1,5 +1,10 @@
 import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineEightTopNormalizerHead
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeFour.PrimitiveAffineDegreeFourPairCanonicalSource
+import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineEightTransitiveMatch
+import SymmetricSubgroupAsymptotics.Binary.Plane.BinaryPlaneKernelClassification
+import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineZeroCoreCoinducedConsumer
+import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryLocalBinaryRadical
+import SymmetricSubgroupAsymptotics.GroupTheory.SylowPrimePowerTransitive
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeFour.PrimitiveAffineDegreeFourEightTopEligibility
 import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineEightTopRelativeHeads
 
 /-!
@@ -151,38 +156,6 @@ def degreeFourZeroCoreEightBounds_of_match
       (degreeFourZeroCoreTopStabilizerLocalMap block P hr hD x)
       (degreeFourZeroCoreTopStabilizerLocalMap_surjective block P hr hD x)
       (degreeFourZeroCoreTopStabilizerLocalTarget_card block P hr)
-      (binaryAffineLocalLinearRepresentation block P).ρ
-      ?_ (binaryAffineLocalLinearRepresentation_injective block P) B
-    change (chart block P).d = 2
-    exact (degreeFour_translationDimension block P hr).2
-
-/-- The nontrivial pair kernel is discharged using the actual descended
-local epimorphism and the fixed eight-point family. -/
-def degreeFourZeroCoreSixteenPairKernelNontrivialBounds_of_canonical
-    (published : DegreeEightCanonicalCatalogue.PublishedClassification)
-    (hr : Nat.card block.Fibre = 4) (hD : degreeFourTernaryCore block P = ⊥)
-    {I : Type} [Finite I] (F : BinaryPairFrame block.Top I)
-    (hker : F.top.ker ≠ ⊥) (hI : Nat.card I = 8) :
-    DegreeFourZeroCoreFiniteFrameBounds block P 10 := by
-  let M := degreeFourPairTopMatch block P published hr hD F hI
-  let T := (DegreeTwoPairedEightSharedTops.interface M.index).top
-  let eG := PermutationStabilizerTransport.groupEquiv F.top.range T
-    M.points M.conjugator M.matched
-  let i := (PermutationStabilizerTransport.pointEquiv M.points M.conjugator).symm 0
-  let f := degreeFourPairPointLocalMap block P hr hD F i
-  have hf : Function.Surjective f :=
-    degreeFourZeroCoreTopStabilizerLocalMap_surjective block P hr hD (F.frame (i, 0))
-  let q := F.descendedPointLocalMap hker i f hf (degreeFourLocalTarget_eligible block P hr)
-  have hq : Function.Surjective q :=
-    F.descendedPointLocalMap_surjective hker i f hf (degreeFourLocalTarget_eligible block P hr)
-  apply degreeFourZeroCoreSixteenPairKernelNontrivialBounds block P hr hD F hker hI i
-  · intro N _
-    exact PrimitiveAffineEightTopRelativeHeads.relativeHead_le_two_of_equiv 2 M.index eG N
-  · intro B
-    apply DegreeFourEightTopHeads.matched_head_le_two
-      (degreeFour_profilePrime_eq_two block P hr) F.top.range M
-      (degreeFourPairTopMatch_not_excluded block P hr hD F hker M)
-      q hq (degreeFourZeroCoreTopStabilizerLocalTarget_card block P hr)
       (binaryAffineLocalLinearRepresentation block P).ρ
       ?_ (binaryAffineLocalLinearRepresentation_injective block P) B
     change (chart block P).d = 2

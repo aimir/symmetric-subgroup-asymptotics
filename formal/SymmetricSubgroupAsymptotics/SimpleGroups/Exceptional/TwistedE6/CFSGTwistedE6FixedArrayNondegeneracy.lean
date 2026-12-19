@@ -2,7 +2,7 @@ module
 
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.TwistedE6.CFSGTwistedE6HeisenbergFixedPairing
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.TwistedE6.CFSGTwistedE6SignedArrayCoordinates
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.CFSGQuadraticSignedTracePairing
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.CFSGQuadraticTracePairing
 
 @[expose] public section
 
@@ -21,7 +21,7 @@ open CFSGHeisenbergCoordinateGroup CFSGCommutingParameterTwist
 open CFSGTwistedE6HeisenbergStableRootFamilies CFSGTwistedE6HeisenbergCoordinateTwist
 open CFSGTwistedE6HeisenbergTwistCompatibility CFSGTwistedE6HeisenbergFixedPairing
 open CFSGTwistedE6SignedArrayCoordinates CFSGQuadraticSignedFixedCoordinates
-open CFSGQuadraticTracePairing CFSGQuadraticSignedTracePairing
+open CFSGQuadraticTracePairing
 
 theorem firstCoefficient_involutive (q : CFSG.PrimePower) :
     Function.Involutive (coefficientMap (definingFieldAutomorphism q 2) partner firstWeight) := by

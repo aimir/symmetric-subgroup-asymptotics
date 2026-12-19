@@ -3,7 +3,6 @@ module
 public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7NoPairNoC3EarlierComparators
 public import SymmetricSubgroupAsymptotics.Binary.BinaryCharacterEnvelope
 public import SymmetricSubgroupAsymptotics.GroupTheory.KovacsPraegerAbelianization
-public import SymmetricSubgroupAsymptotics.Capacity.FusionQuotientComparator
 public import SymmetricSubgroupAsymptotics.GroupTheory.TrivialQuotientComparator
 
 @[expose] public section

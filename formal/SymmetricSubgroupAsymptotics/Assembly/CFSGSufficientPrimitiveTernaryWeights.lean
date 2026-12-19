@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Assembly.CFSGSufficientPrimitiveSocleQuotient
 import SymmetricSubgroupAsymptotics.GroupTheory.SemisimpleChiefWeightQuotientBound
-import SymmetricSubgroupAsymptotics.Primitive.PrimitiveSemisimpleMediumStrictHeadWithoutCatalogue
+import SymmetricSubgroupAsymptotics.Primitive.PrimitiveOuterOrderRoundingGap
 
 /-! The original bounded ternary targets follow from the sufficient hybrid.
 The newly relaxed least-index range starts at27, where valuation at most

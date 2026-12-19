@@ -69,34 +69,4 @@ theorem projectiveForkAut_root (negative : Bool) (i : Fin r) (t : K) :
   rw [elementaryForkAut_root]
   rfl
 
-def sourceDiagramAut : MulAut (Model (CartanMatrix.D r) K) := dDiagramAutomorphism r K
-
-theorem sourceDiagramAut_root (negative : Bool) (i : Fin r) (t : K) :
-    sourceDiagramAut K s (modelRoot (CartanMatrix.D r) K negative i t) =
-      modelRoot (CartanMatrix.D r) K negative (CFSG.Models.dTwist i) t := by
-  apply Subtype.ext
-  apply LinearEquiv.toLinearMap_injective
-  have h := conjugate_isRootElement (CartanMatrix.D r) K (dPermutation r) (d_preserves r)
-    negative i t (CFSGSerreLocalNilpotence.rootEquiv (CartanMatrix.D r) K negative i t)
-    (CFSGSerreLocalNilpotence.rootEquiv_isRootElement (CartanMatrix.D r) K negative i t)
-  exact h.trans (CFSGSerreLocalNilpotence.rootEquiv_isRootElement
-    (CartanMatrix.D r) K negative (CFSG.Models.dTwist i) t).symm
-
-/-- Covariance on the entire original group, not just its projective image. -/
-theorem sourceEquiv_diagram (g : Model (CartanMatrix.D r) K) :
-    projectiveForkAut K s (sourceEquivElementaryProjective K s g) =
-      sourceEquivElementaryProjective K s (sourceDiagramAut K s g) := by
-  let f := (projectiveForkAut K s).toMonoidHom.comp
-    (sourceEquivElementaryProjective K s).toMonoidHom
-  let h := (sourceEquivElementaryProjective K s).toMonoidHom.comp
-    (sourceDiagramAut K s).toMonoidHom
-  have he : f = h := by
-    apply MonoidHom.eq_of_eqOn_dense (rootSet_generate (CartanMatrix.D r) K)
-    rintro _ ⟨negative,i,t,rfl⟩
-    change projectiveForkAut K s
-        (sourceEquivElementaryProjective K s (modelRoot _ K negative i t)) =
-      sourceEquivElementaryProjective K s (sourceDiagramAut K s (modelRoot _ K negative i t))
-    rw [sourceDiagramAut_root,sourceEquiv_root,sourceEquiv_root,projectiveForkAut_root]
-  exact DFunLike.congr_fun he g
-
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDOriginalDiagramCovariance

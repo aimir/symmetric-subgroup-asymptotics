@@ -1,7 +1,6 @@
 module
 
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.CFSGUnitaryCompleteOuterBudget
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.CFSGUnitaryProperIndexOrderUpper
 
 @[expose] public section
 
@@ -60,20 +59,5 @@ theorem twistedA_admissible_outer_order_le_proper_index_square
     _ ≤ q.order^r*q.order^r := Nat.mul_le_mul_left _ h2q
     _ ≤ H.index*H.index := Nat.mul_le_mul hi hi
     _ = H.index^2 := (pow_two _).symm
-
-theorem twistedA_admissible_order_mul_outer_le_proper_index_log_power
-    (r : ℕ) (hr : 2 ≤ r) (q : CFSG.PrimePower) (hsmall : r=2 → q.order≠2)
-    [IsSimpleGroup (CFSG.Models.TwistedA r q)]
-    (hn : ¬ IsMulCommutative (CFSG.Models.TwistedA r q))
-    (H : Subgroup (CFSG.Models.TwistedA r q)) (hH : H≠⊤) :
-    Nat.card (CFSG.Models.TwistedA r q) *
-        Nat.card (Outer (CFSG.Models.TwistedA r q)) ≤ H.index^(4*Nat.log 2 H.index+3) := by
-  calc
-    Nat.card (CFSG.Models.TwistedA r q) *
-        Nat.card (Outer (CFSG.Models.TwistedA r q)) ≤
-        H.index^(4*Nat.log 2 H.index+1)*H.index^2 := Nat.mul_le_mul
-      (twistedA_admissible_order_le_proper_index_log_power r hr q hsmall H hH)
-      (twistedA_admissible_outer_order_le_proper_index_square r hr q hsmall hn H hH)
-    _ = H.index^(4*Nat.log 2 H.index+3) := by rw [←pow_add]
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedAUnitaryCoordinates

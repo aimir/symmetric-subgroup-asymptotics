@@ -151,39 +151,6 @@ theorem degreeTwelve_ternaryBlock_exists_retained_character
 
 end OriginalMinimalBlock
 
-/-- The high degree-twelve structural fork, strengthened in the `3 × 4`
-branch by the fact that its actual block kernel is a 3-group. -/
-theorem degreeTwelve_high_primeBase_or_fourPointFibre
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    {A Ω : Type} [Group A] [Finite A] [Finite Ω] [MulAction A Ω]
-    [FaithfulSMul A Ω] [MulAction.IsPretransitive A Ω]
-    (N : Subgroup A) [N.Normal]
-    (hDegree : Nat.card Ω = 12)
-    (hHigh : 3 * Nat.card Ω <
-      20 * Module.finrank (ZMod 3) (primeRelativeCharacters 3 N)) :
-    ∃ (ω₀ : Ω) (D : OriginalMinimalBlock (A := A) ω₀),
-      ((Nat.card D.Fibre = 3 ∧ Nat.card D.Points = 4 ∧
-          IsNaturalA4Action D.Top D.Points ∧ IsPGroup 3 D.topMap.ker ∧
-          Module.finrank (ZMod 3)
-            (normalChainRetainedCharacters (N ⊓ D.topMap.ker) N 3 inf_le_left) = 1) ∨
-        (Nat.card D.Fibre = 4 ∧ Nat.card D.Points = 3 ∧
-          Nat.card D.Top = 3)) ∧
-      Module.finrank (ZMod 3)
-        (primeRelativeCharacters 3 (originalNormalRange D.topMap N)) = 1 ∧
-      Module.finrank (ZMod 3) (primeRelativeCharacters 3 N) = 2 := by
-  obtain ⟨ω₀, D, c, horient, _hv, ht, hd⟩ :=
-    degreeTwelve_high_top_geometry
-      hChief hWeight hPrimitive h18 N hDegree hHigh
-  refine ⟨ω₀, D, ?_, ht, hd⟩
-  rcases horient with h34 | h43
-  · exact Or.inl ⟨h34.1, h34.2.1, h34.2.2,
-      D.degreeTwelve_ternaryBlock_kernel_isPGroup N h34.1 hd ht,
-      D.degreeTwelve_ternaryBlock_retained_finrank_eq_one N hd ht⟩
-  · exact Or.inr h43
-
 end SymmetricSubgroupAsymptotics
 
 end

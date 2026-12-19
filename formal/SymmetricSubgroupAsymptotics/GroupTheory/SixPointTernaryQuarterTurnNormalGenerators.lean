@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryMonomialOrbitUniform
-import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.LinearSemidirectSubgroupFullProjection
+import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.LinearSemidirectSubgroupKernelChart
 import SymmetricSubgroupAsymptotics.GroupTheory.SixPointTernaryAxesNormalGenerators
 
 /-! A signed quarter-turn on two ternary blocks has cyclic upper image C4.
@@ -81,58 +81,6 @@ theorem uniform : UniformSubrepresentationGeneratorBound
   refine ⟨0,i.val,?_⟩
   revert i
   decide +kernel
-
-/-- The displayed offset lift supplies surjectivity; it need not be a pure
-complement element and the translation subgroup need not be full. -/
-theorem normal_generating_pairs (P : Subgroup (Equiv.Perm (Fin 6)))
-    (hle : P ≤ literalAction.range) (lift : Model)
-    (hlift : literalAction lift ∈ P) (hgen : lift.right = gen) :
-    ∀ N : Subgroup P, N.Normal →
-      ∃ x : Fin 2 → P, Subgroup.normalClosure (Set.range x) = N := by
-  let K := P.comap literalAction
-  let pi : K →* P := (literalAction.comp K.subtype).codRestrict P (fun x => x.2)
-  have hpi : Function.Surjective pi := by
-    intro p
-    obtain ⟨g,hg⟩ := hle p.2
-    exact ⟨⟨g,by change literalAction g ∈ P; rw [hg]; exact p.2⟩,Subtype.ext hg⟩
-  have hsurj : Function.Surjective
-      (LinearSemidirectSubgroupKernelChart.projection linearAction K) := by
-    intro c
-    refine ⟨⟨lift ^ c.toAdd.val, K.pow_mem hlift _⟩,?_⟩
-    change (rightHom : Model →* Upper) (lift ^ c.toAdd.val) = c
-    rw [map_pow]
-    change lift.right ^ c.toAdd.val = c
-    rw [hgen]
-    revert c
-    decide +kernel
-  apply normal_generating_tuples_of_surjective pi hpi ?_
-  intro N hN
-  letI := hN
-  apply exists_normal_generating_tuple_of_normalGen_le N
-  apply LinearSemidirectSubgroupFullProjection.normalGen_le linearAction K hsurj 1 1 uniform
-  intro L hL
-  letI := hL
-  exact CoprimeCyclicQuotientSocles.normalGen_le_one_of_isCyclic L
-
-theorem normalGen_le (P : Subgroup (Equiv.Perm (Fin 6)))
-    (hle : P ≤ literalAction.range) (lift : Model)
-    (hlift : literalAction lift ∈ P) (hgen : lift.right = gen)
-    (N : Subgroup P) [N.Normal] : MarkedC4.normalGen N ≤ 2 := by
-  obtain ⟨x,hx⟩ := normal_generating_pairs P hle lift hlift hgen N inferInstance
-  exact normalGen_le_of_fin_tuple x hx
-
-theorem quotientSocle_of_original_natural
-    {X : Type} [Finite X] {U : Subgroup (Equiv.Perm X)}
-    (F : BinaryPairFrame U (Fin 6)) (hle : F.top.range ≤ literalAction.range)
-    (lift : Model) (hlift : literalAction lift ∈ F.top.range) (hgen : lift.right = gen)
-    (huniform : UniformSubrepresentationGeneratorBound
-      (permutationFunctionRepresentation (ZMod 2) U X) 1)
-    (N : Subgroup U) [N.Normal] : SocleNormalGeneratorBound (U ⧸ N) 3 := by
-  apply F.quotientSocle_of_uniform_pair_action 1 2
-    (F.uniform_pair_action_of_original 1 huniform) ?_ N
-  intro L hL
-  letI := hL
-  exact normalGen_le F.top.range hle lift hlift hgen L
 
 end SymmetricSubgroupAsymptotics.SixPointTernaryQuarterTurnNormalGenerators
 

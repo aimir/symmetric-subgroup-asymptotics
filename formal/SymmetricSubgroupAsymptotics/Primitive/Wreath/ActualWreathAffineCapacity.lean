@@ -3,7 +3,6 @@ module
 public import SymmetricSubgroupAsymptotics.Primitive.Wreath.ActualWreathCompressionTowerExistence
 public import SymmetricSubgroupAsymptotics.Primitive.AffineJointElementaryCapacity
 public import SymmetricSubgroupAsymptotics.GroupTheory.ChiefOrbitEvaluation
-public import SymmetricSubgroupAsymptotics.Primitive.InducedSubquotientGenerators
 public import SymmetricSubgroupAsymptotics.GroupTheory.DualGeneratorSchurCapacity
 
 @[expose] public section
@@ -528,73 +527,6 @@ theorem sectionQuotientIntertwiner_surjective :
     Function.Surjective (sectionQuotientIntertwiner S phi C N) :=
   (normalSpace S phi C N).mkQ_surjective
 
-/-- Every literal normal section has Schur capacity bounded by the same
-induced-module generator ceiling. -/
-theorem sharpSectionCapacity_le
-    (hTraceyHalf : TraceyAffineHalfInducedModuleInput)
-    (hTraceyLog : TraceyAffineInducedModuleInput)
-    (hI : 2 ≤ Fintype.card I) (i₀ : I) :
-    representationSchurCapacity
-      ((originalChart S phi C).sectionRepresentation
-        (pi S phi) (E S phi C).quotientRepresentation N).ρ ≤
-      (inducedCapacityCeiling
-        (Module.finrank (ZMod C.p) C.V) (Fintype.card I) : ℕ) := by
-  letI : FiniteDimensional (ZMod C.p)
-      (PermutationalWreathProduct.Compression.ElementarySubmodule (p := C.p)
-        S.rho phi C.equiv.symm) := inferInstance
-  letI : FiniteDimensional (ZMod (E S phi C).p) (E S phi C).V :=
-    (E S phi C).finiteDimensional
-  letI : FiniteDimensional (ZMod (E S phi C).p)
-      ((originalChart S phi C).sectionRepresentation
-        (pi S phi) (E S phi C).quotientRepresentation N) := by
-    change FiniteDimensional (ZMod (E S phi C).p)
-      ((E S phi C).V ⧸
-        (originalChart S phi C).normalSpace
-          (pi S phi) (E S phi C).quotientRepresentation N)
-    infer_instance
-  let Hhalf := Module.finrank (ZMod C.p) C.V * Fintype.card I / 2
-  let Hlog := traceyInducedGeneratorCeiling
-    (Module.finrank (ZMod C.p) C.V) (Fintype.card I)
-  let H := inducedCapacityCeiling
-    (Module.finrank (ZMod C.p) C.V) (Fintype.card I)
-  have hindex : 2 ≤ (S.topPointStabilizer i₀).index := by
-    rw [S.topPointStabilizer_index i₀]
-    exact hI
-  have hdual : UniformSubrepresentationGeneratorBound
-      (inducedRepresentation S phi C i₀).dual H := by
-    have hhalf := InducedSubquotientGenerators.dualInduced_uniform_half
-      (S.topPointStabilizer i₀) (localRepresentation S phi C i₀)
-      hTraceyHalf hindex
-    have hlog := InducedSubquotientGenerators.dualInduced_uniform
-      (S.topPointStabilizer i₀) (localRepresentation S phi C i₀)
-      hTraceyLog hindex
-    rcases le_total Hhalf Hlog with h | h
-    · simpa only [inducedRepresentation, H, Hhalf, Hlog,
-        inducedCapacityCeiling, S.topPointStabilizer_index i₀,
-        min_eq_left h] using! hhalf
-    · simpa only [inducedRepresentation, H, Hhalf, Hlog,
-        inducedCapacityCeiling, S.topPointStabilizer_index i₀,
-        min_eq_right h] using! hlog
-  have hgen : RepresentationGeneratedBy
-      (inflatedSectionRepresentation S phi C N).dual H :=
-    representationDual_generated_of_subquotient
-      hdual
-      (inducedIntertwiner S phi C i₀)
-      (inducedIntertwiner_injective S phi C i₀)
-      (sectionQuotientIntertwiner S phi C N)
-      (sectionQuotientIntertwiner_surjective S phi C N)
-  have hinflated : representationSchurCapacity
-      (inflatedSectionRepresentation S phi C N) ≤ H :=
-    representationSchurCapacity_le_of_dual_generated
-      (inflatedSectionRepresentation S phi C N) H hgen
-  have heq := representationSchurCapacity_comp
-    (QuotientGroup.mk' ((pi S phi).ker ⊔ N))
-    (QuotientGroup.mk'_surjective ((pi S phi).ker ⊔ N))
-    ((originalChart S phi C).sectionRepresentation
-      (pi S phi) (E S phi C).quotientRepresentation N).ρ
-  rw [← heq]
-  exact hinflated
-
 /-- The dual half of the common refined datum controls every literal normal
 section of the correlated elementary kernel. -/
 theorem sharpSectionCapacity_le_refined
@@ -704,33 +636,6 @@ private theorem affineCoefficient_le_primePower
     _ ≤ (p : ℝ) ^ traceyAffineCoefficientExponent a s Hlog g v p :=
       pow_le_pow_right₀ hbase hexp
 
-/-- The concrete joint-capacity input for one literal elementary step of an
-actual wreath-compression state.  The same induced-module ceiling controls
-both invariant intersections and every normal quotient section. -/
-noncomputable def jointCapacityInput
-    (hTraceyHalf : TraceyAffineHalfInducedModuleInput)
-    (hTraceyLog : TraceyAffineInducedModuleInput)
-    (hI : 2 ≤ Fintype.card I) (i₀ : I) :
-    AffineJointElementaryCapacityInput C.p
-      (pi S phi) (E S phi C).quotientRepresentation
-      (E S phi C).originalKernelChart where
-  H := inducedCapacityCeiling
-    (Module.finrank (ZMod C.p) C.V) (Fintype.card I)
-  g := S.generatorCount
-  v := S.sourceDegree
-  invariantCount := invariant_count_le S phi C hTraceyHalf hTraceyLog hI i₀
-  sectionGenerators := by
-    intro N
-    refine ⟨fun j => QuotientGroup.mk' ((pi S phi).ker ⊔ N.1)
-      (S.generators j), ?_⟩
-    exact quotient_generators_full ((pi S phi).ker ⊔ N.1)
-      S.generators S.generators_full
-  sharpSectionCapacity := by
-    intro N
-    letI : N.1.Normal := N.2
-    exact sharpSectionCapacity_le S phi C N.1 hTraceyHalf hTraceyLog hI i₀
-  sectionalRank := S.sectionalRank C.p
-
 /-- Joint elementary incidence using the common refined primal/dual tuple
 length. -/
 noncomputable def jointCapacityInputRefined
@@ -753,33 +658,6 @@ noncomputable def jointCapacityInputRefined
     letI : N.1.Normal := N.2
     exact sharpSectionCapacity_le_refined S phi C N.1 i₀ D
   sectionalRank := S.sectionalRank C.p
-
-/-- The concrete joint capacity carries a uniform prime-power coefficient
-bound with Tracey's logarithmic induced-module ceiling. -/
-theorem jointCapacity_coefficient_le
-    [Finite (E S phi C).quotientRepresentation]
-    (hTraceyHalf : TraceyAffineHalfInducedModuleInput)
-    (hTraceyLog : TraceyAffineInducedModuleInput)
-    (hI : 2 ≤ Fintype.card I) (i₀ : I) :
-    ((jointCapacityInput S phi C hTraceyHalf hTraceyLog hI i₀).toJointCapacity
-      (hpi := QuotientGroup.mk'_surjective (K S phi))).coefficient ≤
-      (C.p : ℝ) ^ traceyAffineCoefficientExponent
-        (Module.finrank (ZMod C.p) C.V) (Fintype.card I)
-        (traceyInducedGeneratorCeiling
-          (Module.finrank (ZMod C.p) C.V) (Fintype.card I))
-        S.generatorCount S.sourceDegree C.p := by
-  letI : Finite C.V := Module.finite_of_finite (ZMod C.p)
-  letI : Finite (E S phi C).V := Finite.of_injective
-    (PermutationalWreathProduct.Compression.ElementarySubmodule
-      (p := C.p) S.rho phi C.equiv.symm).subtype
-    (PermutationalWreathProduct.Compression.ElementarySubmodule
-      (p := C.p) S.rho phi C.equiv.symm).subtype_injective
-  dsimp only [AffineJointElementaryCapacityInput.toJointCapacity,
-    AffineJointElementaryCapacityInput.coefficient, jointCapacityInput]
-  apply affineCoefficient_le_primePower
-  · exact C.p_prime.one_le
-  · exact elementaryModule_card_le S phi C
-  · exact min_le_right _ _
 
 /-- The refined joint capacity keeps the same logarithmic coefficient
 ceiling, because the common refined tuple length is still below Tracey's

@@ -183,27 +183,4 @@ theorem genRank_le_sharpFloor_of_pair_family (j : CFSG.Index) (hj : PairFamily j
       cases j <;> simp_all only [PairFamily,RemainingModel,not_false_eq_true]
     exact (hnot hr).elim
 
-theorem genRank_le_sharpFloor_or_actual_remaining_model (hCFSG : CFSG.CFSGClassification)
-    (hsmall : n < 22) : MarkedC4.genRank J ≤ sharpFloor n ∨
-      ∃ j : CFSG.Index, RemainingModel j ∧ Nonempty (D.Simple ≃* j.Model) := by
-  have ht := block.degrees_ge_two.2
-  have hproduct : Nat.card block.Fibre * Nat.card block.Points = n := by
-    simpa only [Nat.card_fin] using! block.degree_product
-  have hr : Nat.card block.Fibre < 24 := by
-    have hh := (Nat.mul_le_mul_left (Nat.card block.Fibre) ht).trans_eq hproduct
-    omega
-  rcases PrimitiveSocleNonpairDegreeTwentyFour.pair_family_or_actual_remaining_of_degree_below_twenty_four
-    D hCFSG hr with ⟨j,hj,⟨e⟩⟩ | hm
-  · exact Or.inl (genRank_le_sharpFloor_of_pair_family J block D j hj e hsmall)
-  · exact Or.inr hm
-
-theorem exists_generating_finset_or_actual_remaining_model (hCFSG : CFSG.CFSGClassification)
-    (hsmall : n < 22) :
-    (∃ F : Finset J, Subgroup.closure (F : Set J) = ⊤ ∧ F.card ≤ sharpFloor n) ∨
-      ∃ j : CFSG.Index, RemainingModel j ∧ Nonempty (D.Simple ≃* j.Model) := by
-  rcases genRank_le_sharpFloor_or_actual_remaining_model J block D hCFSG hsmall with hg | hm
-  · obtain ⟨F,hcard,hgen⟩ := MarkedC4.genRank_spec (G := J)
-    exact Or.inl ⟨F,hgen,hcard.le.trans hg⟩
-  · exact Or.inr hm
-
 end SymmetricSubgroupAsymptotics.OriginalNonaffineBoundedSharpCFSGReduction

@@ -39,15 +39,4 @@ theorem simpleIndex_model_or_remaining (i : CFSG.Index) :
     intro _
     exact Or.inl (CFSGAlternatingOuterBound.simpleIndexBounds n hn)
 
-theorem publishedSimpleIndexBounds_of_cfsg_and_remaining_models
-    (hCFSG : CFSG.CFSGClassification)
-    (remaining : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
-      ¬ IsMulCommutative i.Model → RemainingSimpleIndexModel i →
-        ModelSimpleIndexBounds i) : PublishedSimpleIndexBounds := by
-  apply publishedSimpleIndexBounds_of_models hCFSG
-  intro i _ _ hn
-  rcases simpleIndex_model_or_remaining i hn with h | h
-  · exact h
-  · exact remaining i hn h
-
 end SymmetricSubgroupAsymptotics.CFSGReduction

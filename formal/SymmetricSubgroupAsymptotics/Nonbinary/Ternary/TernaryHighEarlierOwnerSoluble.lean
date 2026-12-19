@@ -1,7 +1,7 @@
 import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryHighOwnerCapacity
 import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.LinearThreeSolvable
 import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineHeadOrderBudget
-import SymmetricSubgroupAsymptotics.Primitive.PrimitiveSmallSocleSingleFactor
+import SymmetricSubgroupAsymptotics.Primitive.SimpleSocleQuotientOrderBudget
 import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleRawOneFactor
 import SymmetricSubgroupAsymptotics.GroupTheory.SemisimpleNormalIntersectionPerfect
 import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleRawONanScottProof
@@ -71,28 +71,5 @@ theorem TernaryHighEarlierOwner.isSolvable
     letI : Group.IsSolvable W.base := pgroup_soluble 2 Nat.prime_two W.base_isPGroup
     letI : Group.IsSolvable (A⧸W.base) := pgroup_soluble 3 Nat.prime_three W.quotient_three_group
     exact extension_soluble W.base
-
-/-- An older high owner of degree12 is actually imprimitive. No false
-strict-head inequality is asserted for arbitrary primitive degree12. -/
-theorem TernaryHighEarlierOwner.degreeTwelve_imprimitive
-    {A X : Type} [Group A] [Finite A] [Finite X] [MulAction A X]
-    [FaithfulSMul A X] (h : TernaryHighEarlierOwner A X)
-    (hindex : PrimitiveSocleRawStructure.PublishedSimpleIndexBounds)
-    (h12 : Nat.card X=12) : ¬MulAction.IsPreprimitive A X := by
-  intro hp
-  letI : MulAction.IsPreprimitive A X := hp
-  letI : Nontrivial X := Finite.one_lt_card_iff_nontrivial.mp (by omega)
-  letI : Group.IsSolvable A := h.isSolvable
-  cases Classical.choice (PrimitiveSocleRawStructure.publishedONanScottStructure A X) with
-  | inr P =>
-      have hh := P.degree_isPrimePow hp
-      rw [h12] at hh
-      exact (show ¬IsPrimePow (12 : ℕ) by decide) hh
-  | inl D =>
-      have hk := D.factorCount_one_of_degree_lt_twentyFive hindex (by omega)
-      letI : IsSimpleGroup (finiteGroupSocle A) := (D.oneFactorEquiv hk).isSimpleGroup
-      letI : Group.IsPerfect (finiteGroupSocle A) :=
-        Group.IsPerfect.top_iff.mp (D.chart.normal_subgroup_perfect ⊤)
-      exact Group.IsPerfect.not_isSolvable (finiteGroupSocle A) inferInstance
 
 end SymmetricSubgroupAsymptotics

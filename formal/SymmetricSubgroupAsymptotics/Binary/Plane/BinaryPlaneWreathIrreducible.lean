@@ -2,7 +2,7 @@ module
 
 public import SymmetricSubgroupAsymptotics.Binary.Plane.BinaryPlanePermutationAffineEquiv
 public import SymmetricSubgroupAsymptotics.Primitive.Wreath.PermutationalWreathAffineCoordinates
-public import SymmetricSubgroupAsymptotics.GroupTheory.FunctionBlockProjectionIrreducibility
+public import SymmetricSubgroupAsymptotics.GroupTheory.IrreducibleAbelianSemidirectNormalGenerators
 
 @[expose] public section
 
@@ -128,22 +128,6 @@ abbrev restrictedAction : C →* MulAut (I → V) := action.comp C.subtype
 def localLift (i : I) (r : Singer) : C :=
   ⟨localEmbedding i r, (Subgroup.zpowers_le.mpr (hloc i) :
     Subgroup.zpowers singer ≤ C.comap (localEmbedding i)) r.property⟩
-
-include hloc htrans in
-theorem irreducible : IrreducibleAbelianSemidirect.Irreducible (restrictedAction C) := by
-  apply functionBlock_irreducible_of_projection singerAction (restrictedAction C)
-    singer_irreducible (localLift C hloc) ?_ ?_
-    (fun i => ⟨localEmbedding i singer,hloc i⟩) ?_
-  · intro i r v
-    exact local_action_single (R := R) i r v
-  · intro i j
-    obtain ⟨g,hg⟩ := htrans i j
-    refine ⟨g,localAction ((g : W (R := R) (I := I)).left j),?_⟩
-    intro v
-    change action (g : W (R := R) (I := I)) (Pi.mulSingle i v) = _
-    rw [action_single,hg]
-  · intro i v
-    exact local_projection (R := R) i v
 
 theorem localAction_injective : Function.Injective localAction := by
   intro a b hab

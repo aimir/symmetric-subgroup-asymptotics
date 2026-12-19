@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.Primitive.Wreath.PermutationalWreathTransport
+import SymmetricSubgroupAsymptotics.Primitive.Wreath.PermutationalWreathProduct
 import Mathlib.Algebra.Group.Subgroup.Pointwise
 
 /-! A subgroup conjugacy supplies the exact equivariant chart needed for
@@ -21,9 +21,4 @@ theorem equivariant (b : B) (i : I) :
     (g * (b : Equiv.Perm I) * g⁻¹) (g i)
   simp only [Equiv.Perm.mul_apply, Equiv.Perm.inv_def, Equiv.symm_apply_apply]
 
-/-- Transport every actual correlated subgroup using the conjugating points. -/
-def wreathChart {A : Type} [Group A] :
-    PermutationalWreathProduct A B I ≃* PermutationalWreathProduct A D I :=
-  PermutationalWreathProduct.transport (groupChart B D g h) g
-    (equivariant B D g h)
 end SymmetricSubgroupAsymptotics.PermutationConjugateTopChart

@@ -1,6 +1,9 @@
 import SymmetricSubgroupAsymptotics.Assembly.CFSGSufficientPrimitiveSocleQuotient
-import SymmetricSubgroupAsymptotics.Primitive.PrimitiveDegreeFiveSocleQuotient
-import SymmetricSubgroupAsymptotics.Primitive.PrimitiveDegreeSixSocleOrder
+import SymmetricSubgroupAsymptotics.Primitive.SimpleSocleQuotientOrderBudget
+import SymmetricSubgroupAsymptotics.GroupTheory.PerfectSmallPermutationEmbedding
+import SymmetricSubgroupAsymptotics.Primitive.PrimitiveSemisimpleRoundingCompression
+import SymmetricSubgroupAsymptotics.Primitive.PrimitiveDegreeSixFiveDivisibility
+import SymmetricSubgroupAsymptotics.Primitive.PrimitiveDegreeSixRecognition
 
 /-! Actual five/six-point socle orders need only the unchanged order-square
 component of the sufficient boundary. All coset actions, literal full socles

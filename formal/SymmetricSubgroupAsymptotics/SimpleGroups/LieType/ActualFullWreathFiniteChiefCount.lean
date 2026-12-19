@@ -116,18 +116,4 @@ theorem card_le_trace_product
       have hh := hs.trans (Nat.mul_le_mul_right _ ih)
       simpa only [List.map_cons,List.prod_cons,Charge.multiplier,Nat.card_fin,Nat.mul_comm] using! hh
 
-/-- The same finite list of local costs works for EVERY faithful
-transitive top. The uniform constant is obtained from CFSG internally. -/
-theorem exists_uniform_chief_product (hCFSG : CFSG.CFSGClassification) (R : LocalGroup) :
-    ∃ c : ℝ,∃ charges : List Charge,1≤c ∧ Trace R charges ∧
-      ∀ (Q I : Type) [Group Q] [Finite Q] [Fintype I] [Nonempty I]
-        [MulAction Q I] [FaithfulSMul Q I] [MulAction.IsPretransitive Q I],
-        2≤Nat.card I → Nat.card (Family R.Carrier Q I)≤
-          (charges.map (Charge.multiplier c (Nat.card I))).prod := by
-  obtain ⟨c,hc,hbudget⟩ := CFSGWeakTransitiveGeneratorBound.exists_uniform_generator_budget hCFSG
-  obtain ⟨charges,htrace⟩ := exists_trace R
-  refine ⟨c,charges,hc,htrace,?_⟩
-  intro Q I _ _ _ _ _ _ _ hI
-  exact card_le_trace_product (Q := Q) (I := I) c hbudget hI htrace
-
 end SymmetricSubgroupAsymptotics.ActualFullWreathFiniteChiefCount

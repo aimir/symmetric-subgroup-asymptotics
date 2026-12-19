@@ -31,15 +31,4 @@ theorem model_goodSylow_or_remaining_without_classical_suzuki_E (i : CFSG.Index)
     letI : IsSimpleGroup (CFSG.Models.E8 q) := hsimple
     exact Or.inl ⟨q.prime,CFSGExceptionalGeckGoodSylow.typeE8_goodSylowPrime q⟩
 
-theorem aschbacherGuralnick_of_cfsg_and_remaining_without_classical_suzuki_E
-    (hCFSG : CFSG.CFSGClassification)
-    (remaining : ∀(i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
-      ¬IsMulCommutative i.Model → RemainingGoodSylowIndexWithoutClassicalSuzukiE i →
-        ∃p,GoodSylowPrime i.Model p) : MarkedC4.PublishedAschbacherGuralnickSolubleGeneration := by
-  apply aschbacherGuralnick_of_cfsg_goodSylow_models hCFSG
-  intro i _ _ hn
-  rcases model_goodSylow_or_remaining_without_classical_suzuki_E i hn with h | h
-  · exact h
-  · exact remaining i hn h
-
 end SymmetricSubgroupAsymptotics.CFSGReduction

@@ -1,6 +1,5 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Binary.Carrier.BinaryCarrierS16CertifiedAxisRouting
 public import SymmetricSubgroupAsymptotics.Binary.Carrier.BinaryCarrierS16TaggedPositiveRoutes
 
 @[expose] public section
@@ -30,7 +29,6 @@ namespace SymmetricSubgroupAsymptotics.BinaryS16DirectCertifiedOrbitProfile
 open SymmetricSubgroupAsymptotics
 open BinaryCarrierCertifiedRetention
 open BinaryCarrierProfileTransport
-open BinaryCarrierS16CertifiedAxisRouting
 open BinaryCarrierS16TaggedPositiveRoutes
 open BinaryCarrierS16RouteLocalCertificates
 open BinaryDegreeEightPhysicalAnalyticClosure

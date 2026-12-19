@@ -1,5 +1,4 @@
 import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineDegreeEightSixteenSocleGenerators
-import SymmetricSubgroupAsymptotics.Binary.BinaryAffineSmallCatalogueBridge
 import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineDegreeEightActualExceptionalLocal
 
 /-! Actual degree8-only whole-socle consumer. Translation and top types

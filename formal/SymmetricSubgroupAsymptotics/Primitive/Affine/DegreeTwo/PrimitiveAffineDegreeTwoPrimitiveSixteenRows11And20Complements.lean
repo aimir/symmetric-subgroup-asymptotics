@@ -1,6 +1,4 @@
 import SymmetricSubgroupAsymptotics.Binary.BinaryFanoHeptadRepresentation
-import SymmetricSubgroupAsymptotics.Binary.BinaryFanoHeptadNonzeroOrbit
-import SymmetricSubgroupAsymptotics.SimpleGroups.Alternating.AlternatingSymmetricNormalChain
 
 /-! The original row11/20 complements are surjective images of A8/A7
 under the exact heptad representation. These literal range equalities
@@ -45,21 +43,6 @@ theorem complementMap11_surjective : Function.Surjective complementMap11 :=
 theorem complementMap20_surjective : Function.Surjective complementMap20 :=
   (MulEquiv.subgroupCongr hom7_range).surjective.comp hom7.rangeRestrict_surjective
 
-theorem linear_normal_total11 (A B : Subgroup R11) (hA : A.Normal) (hB : B.Normal) :
-    A ≤ B ∨ B ≤ A :=
-  normalSubgroups_total_of_surjective (G := Source8) (H := R11)
-    complementMap11 complementMap11_surjective
-    (AlternatingSymmetricNormalChain.alternating_normal_total (X := Fin 8) (by norm_num)) A B hA hB
-
-theorem linear_normal_total20 (A B : Subgroup R20) (hA : A.Normal) (hB : B.Normal) :
-    A ≤ B ∨ B ≤ A :=
-  normalSubgroups_total_of_surjective (G := Source7) (H := R20)
-    complementMap20 complementMap20_surjective
-    (AlternatingSymmetricNormalChain.alternating_normal_total (X := Fin 7) (by norm_num)) A B hA hB
-
-theorem irreducible20 : AffineModel.Irreducible R20 :=
-  BinaryFanoHeptadNonzeroOrbit.irreducible R20 a20_mem b20_mem
-
 theorem conjugate_R20_le_R11 : R20.map (MulAut.conj chart11).toMonoidHom ≤ R11 := by
   rintro _ ⟨r, hr, rfl⟩
   rw [← hom7_range] at hr
@@ -67,9 +50,6 @@ theorem conjugate_R20_le_R11 : R20.map (MulAut.conj chart11).toMonoidHom ≤ R11
   change hom11 (include7 g) ∈ R11
   rw [← hom11_range]
   exact ⟨include7 g, rfl⟩
-
-theorem irreducible11 : AffineModel.Irreducible R11 :=
-  AffineModel.irreducible_of_conjugate_le R20 R11 chart11 irreducible20 conjugate_R20_le_R11
 
 end PrimitiveAffineDegreeTwoPrimitiveSixteenRows11And20Complements
 end SymmetricSubgroupAsymptotics

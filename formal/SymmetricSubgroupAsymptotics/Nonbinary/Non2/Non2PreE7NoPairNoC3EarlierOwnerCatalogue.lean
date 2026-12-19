@@ -1,6 +1,8 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7NoPairNoC3ConcreteInterface
+public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7NoPairNoC3PhysicalFrontier
+public import SymmetricSubgroupAsymptotics.Capacity.FusionCarrierIncidence
+public import SymmetricSubgroupAsymptotics.GroupTheory.GrowingMenuMassCertificate
 
 @[expose] public section
 

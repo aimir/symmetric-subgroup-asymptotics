@@ -2,7 +2,7 @@ module
 
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.F4.CFSGFFourE6GoodSylow
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.F4.CFSGFFourFullRootAction
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.F4.CFSGFFourModelEvenOrder
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.F4.CFSGFFourImageWeylWitness
 
 @[expose] public section
 

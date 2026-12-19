@@ -1,4 +1,18 @@
-import SymmetricSubgroupAsymptotics.Primitive.PrimitiveCompositionActualOrder
+import Mathlib.Data.Nat.Factorization.Basic
+import SymmetricSubgroupAsymptotics.GroupTheory.ChiefCompositionLength
+import Mathlib.GroupTheory.Index
+import Mathlib.Order.JordanHolder
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Fin
+import SymmetricSubgroupAsymptotics.GroupTheory.ChiefSeriesTransport
+import Mathlib.GroupTheory.GroupAction.Primitive
+import Mathlib.Analysis.SpecialFunctions.Log.Base
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import SymmetricSubgroupAsymptotics.GroupTheory.ChiefTernaryOrderBound
+import SymmetricSubgroupAsymptotics.GroupTheory.FaithfulFiniteActionImage
+import SymmetricSubgroupAsymptotics.Primitive.PrimitiveTernaryThreeTenthsWeight
+import Mathlib.GroupTheory.Perm.Finite
 import Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
 
 /-! Natural alternating/symmetric rows control every actual nontrivial
@@ -43,25 +57,4 @@ theorem quotient_card_le_two_of_symmetric_equiv
     _ ≤ (alternatingGroup (Fin n)).index := Subgroup.index_antitone hle
     _ = 2 := alternatingGroup.index_eq_two
 
-namespace PrimitiveCompositionCatalogueMatch
-variable {X : Type} [Finite X] (M : PrimitiveCompositionCatalogueMatch G X)
-
-/-- Both actual natural row kinds have every nontrivial normal quotient of
-order at most two, independently of either finite socle locator. -/
-theorem natural_quotient_card_le_two
-    (hn : (primitiveCompositionBoundRow M.row).kind≠.orderBound)
-    (E : Subgroup G) [E.Normal] (hE : E≠⊥) : Nat.card (G⧸E)≤2 := by
-  have hf : 5≤Nat.card X := by
-    have h := (primitiveCompositionBoundRow M.row).natural_degree hn
-    rwa [M.degree_eq] at h
-  cases hk : (primitiveCompositionBoundRow M.row).kind with
-  | orderBound => exact (hn hk).elim
-  | naturalAlternating =>
-      obtain ⟨e⟩ := M.alternating_equiv hk
-      exact quotient_card_le_two_of_alternating_equiv (Nat.card X) hf e E hE
-  | naturalSymmetric =>
-      obtain ⟨e⟩ := M.symmetric_equiv hk
-      exact quotient_card_le_two_of_symmetric_equiv (Nat.card X) hf e E hE
-
-end PrimitiveCompositionCatalogueMatch
 end SymmetricSubgroupAsymptotics

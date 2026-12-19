@@ -1,6 +1,8 @@
-import SymmetricSubgroupAsymptotics.GroupTheory.AffineIrreducibleNormalGenerators
+import SymmetricSubgroupAsymptotics.GroupTheory.AffineSimpleComplementNormalChain
+import SymmetricSubgroupAsymptotics.GroupTheory.NormalChainSocleGenerators
+import SymmetricSubgroupAsymptotics.GroupTheory.NormalGeneratorQuotientSocles
 import SymmetricSubgroupAsymptotics.Binary.BinaryBitmaskCoordinates
-import SymmetricSubgroupAsymptotics.GroupTheory.FiniteNormalRegistrySocleOfQuotientBounds
+import SymmetricSubgroupAsymptotics.GroupTheory.FiniteNormalRegistryQuotientSocle
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoPrimitiveSixteenInterfaces
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
@@ -248,30 +250,6 @@ theorem linear_normal_total (A B : Subgroup linearGroup)
   · right
     rw [h]
     exact le_top
-
-/-- Transport the affine normal-chain theorem along the actual action map. -/
-theorem top_normal_total (A B : Subgroup Top)
-    (hA : A.Normal) (hB : B.Normal) : A ≤ B ∨ B ≤ A :=
-  normalSubgroups_total_of_surjective modelEquiv.symm.toMonoidHom
-    modelEquiv.symm.surjective
-    (AffineModel.normal_total_of_irreducible_complement
-      linearGroup irreducible linear_normal_total) A B hA hB
-
-/-- Every actual normal quotient has a normally cyclic socle. -/
-theorem topSocle_one (N : {N : Subgroup Top // N.Normal}) :
-    SocleNormalGeneratorBound (Top ⧸ N.1) 1 := by
-  letI := N.2
-  exact quotientSocleNormalGeneratorBound_one_of_normal_total top_normal_total N.1
-
-/-- The two-position interface for the unchanged row-one top. -/
-theorem topSocle (N : {N : Subgroup Top // N.Normal}) :
-    SocleNormalGeneratorBound (Top ⧸ N.1) 2 :=
-  (topSocle_one N).mono (by decide)
-
-noncomputable def family :
-    DegreeTwoPrimitiveSixteenInterfaces.row1.normalRegistry.QuotientSocleGeneratorFamily 2 :=
-  Non2UnipotentPrefixFiniteMenu.FiniteNormalStateRegistry.QuotientSocleGeneratorFamily.ofQuotientBounds
-    DegreeTwoPrimitiveSixteenInterfaces.row1.normalRegistry topSocle
 
 end PrimitiveAffineDegreeTwoPrimitiveSixteenRow1AffineSocles
 end SymmetricSubgroupAsymptotics

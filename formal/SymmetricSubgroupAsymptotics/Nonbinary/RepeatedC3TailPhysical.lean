@@ -362,34 +362,6 @@ theorem modelSubgroup_tail :
     · exact ⟨profileHom G h, ⟨h,rfl⟩, rfl⟩
     · rfl
 
-/-- Once natural-A4 orbits are excluded, the actual simultaneous physical
-subgroup satisfies the sharp retained-tail rank cap. -/
-theorem modelSubgroup_tailRankCapped
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    (hnoA4 : ∀ o : OrbitProfileFromOrbits.Orbit G,
-      ¬ IsNaturalA4Action (OrbitProfileFromOrbits.orbitImage G o) o.orbit) :
-    TailRankCapped (regularCount G) (2 * tailDegree G / 9) (tailDegree G)
-      (modelSubgroup G) := by
-  unfold TailRankCapped TernaryProductGraphBound.TailRankCapped
-  rw [TernaryProductGraphBound.tail_of_classification, modelSubgroup_tail G]
-  have hrank := ternaryCharacterRank_noSmallOrbits hChief hPrimitive h18
-    (tailImage G) (tailImage_noSmallOrbits G hnoA4)
-  have hcongr : ternaryCharacterRank
-      (relabelSubgroup (tailIndex G).symm (tailImage G)) =
-        ternaryCharacterRank (tailImage G) := by
-    exact (ternaryCharacterRank_congr
-      ((tailImage G).equivMapOfInjective
-        (tailIndex G).symm.permCongrHom.toMonoidHom
-        (tailIndex G).symm.permCongr.injective)).symm
-  change ternaryCharacterRank
-      (relabelSubgroup (tailIndex G).symm (tailImage G)) ≤
-        2 * tailDegree G / 9
-  rw [hcongr]
-  exact (Nat.le_div_iff_mul_le (by norm_num : 0 < 9)).2 (by
-    simpa only [tailDegree, ternaryCharacterRank, Nat.mul_comm] using! hrank)
-
 /-- A literal `3/20` capacity on every normal pair in every retained tail
 orbit gives the sharp simultaneous tail cap.  This is the form used after
 the complete degree-three packet has been split from the pre-E7 residual. -/
@@ -446,28 +418,6 @@ theorem degree_eq :
       rw [Fintype.card_sigma]
       simp only [OrbitProfilePoints, Fintype.card_prod, Fintype.card_fin]
     _ = Fintype.card X := hcard
-
-/-- A physical group with at least one literal regular triple and no natural
-A4 orbit belongs to the exact original-weight assembled profile with its
-sharp tail cap. -/
-noncomputable def assembled
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    (hnoA4 : ∀ o : OrbitProfileFromOrbits.Orbit G,
-      ¬ IsNaturalA4Action (OrbitProfileFromOrbits.orbitImage G o) o.orbit) :
-    AssembledOrbitProfileOn
-      (modelPredicate (regularCount G) (2 * tailDegree G / 9) (tailDegree G)) X := by
-  let H := modelSubgroup G
-  let K := H.map
-    (orbitProfileProductAction
-      (RepeatedC3TailProfile.multiplicity (regularCount G))
-      (action (tailDegree G)))
-  refine ⟨G, chart G, K, ?_, ?_⟩
-  · exact ⟨H, modelSubgroup_tailRankCapped G hChief hPrimitive h18 hnoA4, rfl⟩
-  · dsimp only [K, H]
-    rw [modelSubgroup_action G]
-    exact relabelSubgroup_symm (chart G).symm G
 
 /-- The same exact original-weight physical assembly under the sharper
 `3/20` retained-tail capacity. -/

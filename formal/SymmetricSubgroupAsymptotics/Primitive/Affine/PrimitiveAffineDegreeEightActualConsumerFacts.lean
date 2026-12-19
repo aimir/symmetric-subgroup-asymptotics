@@ -1,6 +1,5 @@
 import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineDegreeEightCanonicalComplements
 import SymmetricSubgroupAsymptotics.Primitive.Affine.SmallAffineCanonicalFixedFacts
-import SymmetricSubgroupAsymptotics.Binary.BinaryAffineSmallCatalogueBridge
 
 /-! Degree8 consumer facts use the proved actual degree8 locator directly.
 They do not request the old bundled8/16 locator or any published16 input. -/

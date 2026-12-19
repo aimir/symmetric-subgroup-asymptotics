@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7Sns2NumericalClosure
+public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7Sns2SecondaryNumerics
 public import SymmetricSubgroupAsymptotics.Capacity.FusionAcceptedOrbitChartAt
 
 @[expose] public section
@@ -168,26 +168,6 @@ noncomputable def preE7NumericalSns2_emptyResidualChoices
   fun w U =>
     PreE7NumericalSns2ResidualChoice.emptyOfActionExhaustion
       hExhaustive w U
-
-/-- Publication-facing T1 boundary after the five family templates cover
-every retained pre-`E7` action. -/
-theorem T1_of_preE7_numericalSns2_actionExhaustion
-    (hTracey : TraceyBinaryFormulaInput)
-    (hExceptional : TraceyBinaryExceptionalThreeInput)
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    (hKP : KovacsPraegerAbelianizationBound)
-    (hLMM : LucchiniMenegazzoMorigiTransitiveCountInput)
-    (hExhaustive : PreE7NumericalSns2ActionExhaustion)
-    (hcoarse : FusionCoarseEstimate (fun n => (subgroupCount n : ℝ)))
-    (hFS : FusariSpigaBinaryNormalSubgroupInput)
-    (hOuter : SemisimpleOuterFactorPermutationBound) : T1 :=
-  T1_of_preE7_numericalSns2_residual
-    (preE7NumericalSns2_emptyResidualChoices hExhaustive)
-    hTracey hExceptional hChief hWeight hPrimitive h18 hKP hLMM hcoarse
-    hFS hOuter
 
 end Non2UnipotentPrefixFiniteMenu
 end SymmetricSubgroupAsymptotics

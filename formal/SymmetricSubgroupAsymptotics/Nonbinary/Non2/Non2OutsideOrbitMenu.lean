@@ -1,6 +1,9 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2OutsideOrbitPhysical
+public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2TransitiveActionClasses
+public import SymmetricSubgroupAsymptotics.Capacity.FusionOrbitProfileChart
+public import SymmetricSubgroupAsymptotics.Nonbinary.OrdinaryRemainderNaturality
+public import SymmetricSubgroupAsymptotics.Markers.RepeatedMarkerOwnerBound
 
 @[expose] public section
 
@@ -60,16 +63,6 @@ theorem non2OutsideWidth_le {n : ℕ}
   unfold non2OutsideWidth
   exact Nat.le_of_lt_succ i.1.1.2
 
-def non2OutsidePredicate {n : ℕ} (i : Non2OutsideActionLabel n) :=
-  fusionWidthOrdinaryRemainderPredicate (non2OutsideAction i)
-    (non2OutsideWidth_le i)
-
-theorem non2OutsidePredicate_natural {n : ℕ}
-    (i : Non2OutsideActionLabel n) :
-    FusionOrbitNatural (non2OutsideAction i) (non2OutsidePredicate i) :=
-  fusionWidthOrdinaryRemainderPredicate_natural
-    (non2OutsideAction i) (non2OutsideWidth_le i)
-
 /-- The outside remainder as a literal set of original permutation
 subgroups, rather than as an iterated subtype. -/
 def OutsideFitsSubgroupSetAt (n : ℕ) :
@@ -127,50 +120,6 @@ theorem selectedOutsideWidth_gt_two (N epsilon : ℕ)
     (H : OutsideFitsFamily N epsilon) :
     2 < selectedOutsideWidth N epsilon H :=
   selectedOutsideWidthAt_gt_two H
-
-/-- The selected orbit gives a representative of its exact width, and the
-whole original subgroup enters that representative's canonical family. -/
-theorem outsideFitsAt_selected_physical_cover {n : ℕ}
-    (H : OutsideFitsFamilyAt n) :
-    ∃ i : Non2OutsideActionLabel n,
-      non2OutsideWidth i = selectedOutsideWidthAt H ∧
-      H.1.1 ∈ FusionWidthCanonicalFamily (non2OutsideAction i)
-        (non2OutsideWidth_le i) (non2OutsidePredicate i) := by
-  let o : OutsideOrbit H.1.1 := selectedOutsideOrbitAt H
-  have hle : Nat.card o.1.orbit ≤ n := by
-    have hcard := Nat.card_le_card_of_injective
-      (Subtype.val : o.1.orbit → Fin n) Subtype.val_injective
-    simpa only [Nat.card_fin] using hcard
-  let d : Non2OutsideDegree n :=
-    ⟨⟨Nat.card o.1.orbit, Nat.lt_succ_of_le hle⟩,
-      outsideOrbit_card_gt_two H.1.1 o⟩
-  obtain ⟨i, eO, himage⟩ := Non2TransitiveActionClass.orbit_cover
-    H.1.1 o.1 (w := d.1.1) (by rfl) o.2.1
-  refine ⟨⟨d, i⟩, rfl, ?_⟩
-  exact FusionOrbitProfileChart.mem_widthCanonicalFamily_ordinary
-    H.1.1 H.1.2 o.1 (by rfl) (non2OutsideWidth_le ⟨d, i⟩)
-      i.representative eO himage
-
-/-- Every outside subgroup enters one member of the complete non-2 action
-menu.  There is no orbit multiplicity in this cover: one bad orbit is chosen
-only to produce the label, and the covered object is the original subgroup.
--/
-theorem outsideFits_physical_cover (N epsilon : ℕ)
-    (H : OutsideFitsFamily N epsilon) :
-    ∃ i : Non2OutsideActionLabel (2*N+epsilon),
-      H.1.1 ∈ FusionWidthCanonicalFamily (non2OutsideAction i)
-        (non2OutsideWidth_le i) (non2OutsidePredicate i) := by
-  obtain ⟨i, _, hi⟩ := outsideFitsAt_selected_physical_cover H
-  exact ⟨i, hi⟩
-
-theorem outsideFitsSubgroupSet_physical_cover (N epsilon : ℕ)
-    (H : Subgroup (Equiv.Perm (Fin (2*N+epsilon))))
-    (hH : H ∈ OutsideFitsSubgroupSet N epsilon) :
-    ∃ i : Non2OutsideActionLabel (2*N+epsilon),
-      H ∈ FusionWidthCanonicalFamily (non2OutsideAction i)
-        (non2OutsideWidth_le i) (non2OutsidePredicate i) := by
-  let H' : OutsideFitsFamily N epsilon := ⟨⟨H,hH.1⟩,hH.2⟩
-  simpa only [H'] using outsideFits_physical_cover N epsilon H'
 
 end RepeatedMarkerOwnerBound
 end SymmetricSubgroupAsymptotics

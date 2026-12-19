@@ -1,7 +1,7 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7RankTailNumericalRows
-public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7Sns2MainNumerics
+public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7NumericalOwnedPolynomialEnvelope
 
 @[expose] public section
 

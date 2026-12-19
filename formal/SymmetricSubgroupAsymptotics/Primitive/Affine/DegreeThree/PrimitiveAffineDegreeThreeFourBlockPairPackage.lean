@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeThree.PrimitiveAffineDegreeThreeSignedQuotientPairPackage
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeThree.PrimitiveAffineDegreeThreeSignedQuotientKernel
+import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineDegreeNineSocleGenerators
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoFourPairsGrowthPackage
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoFourPairsGrowthNumerics
 
@@ -77,18 +77,6 @@ noncomputable def degreeThreeFourBlockNonbinaryGrowthNumerics
   simpa only [G, degreeTwoFourPairLiteralGrowthPackage_package] using!
     (degreeTwoFourPairLiteralGrowthNumerics hgen hZmud lit published
       C.action hnonbinary C.pretransitive C.frame)
-
-/-- In the complementary binary branch, the frame supplied to the binary
-normal-axis theorem has the actual nonzero signed block kernel. -/
-theorem degreeThreeFourBlockBinaryFrame_kernel_ne_bot
-    (hr : Nat.card block.Fibre = 3)
-    (hs : Nat.card block.Points = 4)
-    (hcomponent : Nat.card block.Component = 6)
-    (hK : degreeNineLinearBlockKernel block P ≠ ⊥) :
-    (degreeThreeFourBlockPairChart block P hr hs hcomponent).frame.top.ker ≠
-      ⊥ :=
-  degreeThreeSignedQuotientPairChart_frame_top_ker_ne_bot
-    block P hr hs hcomponent hK
 
 end PrimitiveAffineImprimitiveBlockTransfer
 end Non2UnipotentPrefixFiniteMenu

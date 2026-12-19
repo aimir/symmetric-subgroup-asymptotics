@@ -53,33 +53,4 @@ theorem exists_generating_finset (j : CFSG.Index) (hj : PairFamily j)
   obtain ⟨F,hF,hgen⟩ := MarkedC4.genRank_spec (G := J)
   exact ⟨F,hgen,hF.le.trans (genRank_le_ceiling J block D j hj e i hbelow)⟩
 
-/-- The whole original nonaffine block branch now reduces to an actual
-unpaid factor witness. Only strictly smaller TRANSITIVE induction and
-classification are assumed; no published ordinary-generator bound is used. -/
-theorem genRank_le_ceiling_or_actual_remaining_model (hCFSG : CFSG.CFSGClassification)
-    (i : block.Points) (hbelow : SmallerTransitiveRankBound n) :
-    MarkedC4.genRank J ≤ traceyPermutationGeneratorCeiling n ∨
-      ∃ j : CFSG.Index, UnpaidModelAtLocalDegree (Nat.card block.Fibre) j ∧
-        Nonempty (D.Simple ≃* j.Model) := by
-  by_cases hlarge : 1024 ≤ Nat.card block.Fibre
-  · rcases OriginalNonaffineLargeFibreOrdinaryStep.genRank_le_ceiling_or_actual_remaining_model
-      J block D hCFSG i hlarge hbelow with h | ⟨j,hj,e⟩
-    · exact Or.inl h
-    · exact Or.inr ⟨j,Or.inl hj,e⟩
-  · obtain ⟨j,⟨e⟩⟩ := hCFSG.classify D.Simple
-    by_cases hj : PairFamily j
-    · exact Or.inl (genRank_le_ceiling J block D j hj e i hbelow)
-    · exact Or.inr ⟨j,Or.inr ⟨by omega,hj⟩,⟨e⟩⟩
-
-theorem exists_generating_finset_or_actual_remaining_model (hCFSG : CFSG.CFSGClassification)
-    (i : block.Points) (hbelow : SmallerTransitiveRankBound n) :
-    (∃ F : Finset J, Subgroup.closure (F : Set J) = ⊤ ∧
-      F.card ≤ traceyPermutationGeneratorCeiling n) ∨
-      ∃ j : CFSG.Index, UnpaidModelAtLocalDegree (Nat.card block.Fibre) j ∧
-        Nonempty (D.Simple ≃* j.Model) := by
-  rcases genRank_le_ceiling_or_actual_remaining_model J block D hCFSG i hbelow with h | h
-  · obtain ⟨F,hF,hgen⟩ := MarkedC4.genRank_spec (G := J)
-    exact Or.inl ⟨F,hgen,hF.le.trans h⟩
-  · exact Or.inr h
-
 end SymmetricSubgroupAsymptotics.OriginalNonaffinePairFamiliesAllDegreeOrdinaryStep

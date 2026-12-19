@@ -1,5 +1,4 @@
 import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.D.CFSGOrthogonalDOriginalRationalFirstActionSpan
-import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.D.CFSGOrthogonalDIntegralDoubledCoordinates
 import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.D.CFSGOrthogonalDSignedPathImages
 import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.FiniteIntegralRationalFamilyScaledRetraction
 
@@ -66,36 +65,5 @@ theorem coordinates_vector (j : BasisIndex r) :
   change (2:ℚ) • CFSGOrthogonalDUniformRationalFamily.coordinates r hr
     (rationalOrthogonalRepresentation r hr (vector r hr j).val)=_
   rw [rational_vector_image,CFSGOrthogonalDUniformRationalFamily.coordinates_matrix]
-
-theorem coordinates_cast (x : Source r) :
-    rationalCoordinates r hr x.val=fun j=>
-      (CFSGOrthogonalDIntegralDoubledCoordinates.coordinates r hr
-        (integralOrthogonalRepresentation r hr x) j:ℚ) := by
-  funext j
-  have h:=CFSGOrthogonalDIntegralDoubledCoordinates.cast_coordinates r hr
-    (integralOrthogonalRepresentation r hr x) j
-  have hcast:=CFSGSerreSquareZeroMatrix.integralRepresentation_cast (realizationData r hr) x
-  change (Int.castRingHom ℚ).mapMatrix (integralOrthogonalRepresentation r hr x)=
-    rationalOrthogonalRepresentation r hr x.val at hcast
-  rw [hcast] at h
-  exact h.symm
-
-theorem retraction_comp :
-    (FiniteIntegralFamilyScaledRetraction.retraction (vector r hr)
-      (CFSGOrthogonalDIntegralDoubledCoordinates.coordinates r hr)).comp
-        (integralOrthogonalRepresentation r hr)=(2:ℤ) • LinearMap.id :=
-  FiniteIntegralRationalFamilyScaledRetraction.retraction_comp_of_rational_span
-    (integralLattice (CartanMatrix.D r)) (integralOrthogonalRepresentation r hr)
-    (vector r hr) (CFSGOrthogonalDIntegralDoubledCoordinates.coordinates r hr)
-    (rationalCoordinates r hr) 2 (coordinates_vector r hr) (coordinates_cast r hr)
-    (CFSGOrthogonalDOriginalRationalFirstActionSpan.span_eq_top r hr)
-
-theorem baseChange_injective (K : Type*) [Field K] (h2 : (2:K)≠0) :
-    Function.Injective ((integralOrthogonalRepresentation r hr).baseChange K) :=
-  FiniteIntegralRationalFamilyScaledRetraction.baseChange_injective_of_rational_span
-    (integralLattice (CartanMatrix.D r)) (integralOrthogonalRepresentation r hr)
-    (vector r hr) (CFSGOrthogonalDIntegralDoubledCoordinates.coordinates r hr)
-    (rationalCoordinates r hr) 2 (coordinates_vector r hr) (coordinates_cast r hr)
-    (CFSGOrthogonalDOriginalRationalFirstActionSpan.span_eq_top r hr) K (by simpa using h2)
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDOriginalScaledRealization

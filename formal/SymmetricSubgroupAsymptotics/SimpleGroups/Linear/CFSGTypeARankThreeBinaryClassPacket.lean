@@ -1,5 +1,6 @@
 import SymmetricSubgroupAsymptotics.Binary.Four.BinaryFourProjectivePrimaryClassBound
-import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.CFSGTypeARankThreeCardTwo
+import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.SpecialLinearConjugacyFibre
+import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.CFSGTypeARankTwoCardTwo
 import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.CFSGTypeAOuterGcdCardinality
 import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.CFSGTypeAProperIndexOrderBudget
 import Mathlib.Data.Nat.Prime.Int
@@ -44,10 +45,6 @@ theorem proper_index_ge_eight (q : CFSG.PrimePower) (hq : q.order=2)
     (H : Subgroup (CFSG.Models.A 3 q)) (hH : H≠⊤) : 8≤H.index := by
   simpa only [hq] using!
     CFSGTypeAProperIndexOrderBudget.typeA_higher_field_power_le_proper_index 3 (by decide) q H hH
-
-theorem proper_index_dvd_20160 (q : CFSG.PrimePower) (hq : q.order=2)
-    (H : Subgroup (CFSG.Models.A 3 q)) : H.index ∣ 20160 := by
-  simpa only [CFSGTypeARankThreeCardTwo.order_eq_20160 q hq] using! H.index_dvd_card
 
 theorem scaled_class_cube_le_proper_index_of_twelve_le (q : CFSG.PrimePower) (hq : q.order=2)
     [IsSimpleGroup (CFSG.Models.A 3 q)]

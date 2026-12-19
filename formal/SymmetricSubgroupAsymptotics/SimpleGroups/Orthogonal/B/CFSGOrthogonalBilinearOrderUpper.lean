@@ -1,7 +1,7 @@
 module
 
 public import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.MatrixUnitBilinearIsometryOrderBound
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.D.CFSGOrthogonalDOriginalOrderUpper
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.D.CFSGOrthogonalDProjectiveRealization
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.D.CFSGOrthogonalDIndexPositiveSpace
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.TwistedD.CFSGTwistedDOriginalOrderUpper
 public import Mathlib.Tactic.Ring

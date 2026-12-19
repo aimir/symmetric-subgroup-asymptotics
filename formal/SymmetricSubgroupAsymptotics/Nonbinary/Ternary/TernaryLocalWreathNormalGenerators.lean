@@ -1,5 +1,7 @@
 import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernarySwapUpperNormalGenerators
-import SymmetricSubgroupAsymptotics.GroupTheory.PrimePairWreathNormalGenerators
+import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.LinearSemidirectUniformNormalGenerators
+import SymmetricSubgroupAsymptotics.GroupTheory.PermutationPolynomialOrbitGenerators
+import SymmetricSubgroupAsymptotics.GroupTheory.C2WreathNormalCoverQuotient
 
 /-! Two normal generators for the wreath of two ternary affine lines.
 The actual local C3 kernel covers every nontrivial local normal subgroup.
@@ -44,25 +46,6 @@ theorem local_kernel_ne_bot : (rightHom : Local →* Binary).ker ≠ ⊥ := by
   intro hbot
   have hm : localTranslation ∈ (rightHom : Local →* Binary).ker := rfl
   exact localTranslation_ne_one (Subgroup.mem_bot.mp (hbot ▸ hm))
-
-theorem normal_generating_pairs (N : Subgroup Model) (hN : N.Normal) :
-    ∃ x : Fin 2 → Model, Subgroup.normalClosure (Set.range x) = N := by
-  letI : Nontrivial Local := ⟨⟨localTranslation,1,localTranslation_ne_one⟩⟩
-  apply C2Wreath.normal_generating_tuples_of_local_normal_cover
-    (rightHom : Local →* Binary) rightHom_surjective local_center
-    local_kernel_ne_bot ?_ (by decide) (PrimePairWreathNormalGenerators.normal_generating_pairs 2)
-    N hN
-  intro K hK hKb
-  exact IrreducibleAbelianSemidirect.normal_cover inversionAction
-    inversionAction_injective (ternary_irreducible inversionAction) K hK hKb
-
-theorem normalGen_le (N : Subgroup Model) [N.Normal] : MarkedC4.normalGen N ≤ 2 := by
-  obtain ⟨x,hx⟩ := normal_generating_pairs N inferInstance
-  exact normalGen_le_of_fin_tuple x hx
-
-theorem quotientSocle (N : Subgroup Model) [N.Normal] :
-    SocleNormalGeneratorBound (Model ⧸ N) 2 :=
-  quotientSocleNormalGeneratorBound_of_normal_generating_tuples normal_generating_pairs N
 
 end SymmetricSubgroupAsymptotics.TernaryLocalWreathNormalGenerators
 

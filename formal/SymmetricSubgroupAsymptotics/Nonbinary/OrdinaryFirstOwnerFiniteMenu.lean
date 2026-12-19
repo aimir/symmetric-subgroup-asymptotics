@@ -1,7 +1,10 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Nonbinary.OrdinaryRemainderNaturality
-public import SymmetricSubgroupAsymptotics.Binary.BinaryFiniteEntryFusion
+public import SymmetricSubgroupAsymptotics.Binary.BinaryNormalFiniteEntry8
+public import SymmetricSubgroupAsymptotics.Binary.Carrier.BinaryCarrierOriginal
+public import SymmetricSubgroupAsymptotics.Binary.BinaryCharacterEnvelope
+public import SymmetricSubgroupAsymptotics.Capacity.FusionWidthPhysical
 public import SymmetricSubgroupAsymptotics.Capacity.FusionPhysicalUnion
 public import SymmetricSubgroupAsymptotics.Capacity.FusionPhysicalFilters
 
@@ -130,60 +133,5 @@ theorem ordinaryFirstOwner_card_le_physical {w b r : ℕ}
   exact Nat.card_le_card_of_injective f
     (fun H K h => Subtype.ext
       (congrArg (fun L : ordinaryFirstOwnerPhysicalFamily U Eligible i => L.1) h))
-
-/-- The first-owner family enters the original-action finite-menu bound
-with naturality proved from physical conjugacy invariance. The original
-normalizer, normal quotient, full source and all preceding exclusions remain.
-Coverage, branch estimates, class counts and moments are not conclusions. -/
-theorem binaryFiniteEntry_firstOwner_finite_menu {w b q₀ r : ℕ} {κ : Type*}
-    (carriers : κ → CheckedPermutationCarrier w q₀)
-    (U : Subgroup (Equiv.Perm (Fin w))) (hU : IsPGroup 2 U)
-    (Eligible : Fin r → Subgroup (Equiv.Perm (Fin (w+b))) → Prop)
-    (hEligible : ∀ i (s : Equiv.Perm (Fin (w+b))) H,
-      Eligible i (relabelSubgroup s H) ↔ Eligible i H) (i : Fin r)
-    (hcover : ∀ H : Subgroup (Equiv.Perm (Fin (w+b))),
-      ¬ IsCriticalSubgroup (w+b) H → FirstOwned Eligible i H →
-        H ∈ ordinaryFirstOwnerPhysicalFamily U Eligible i)
-    (Φ : {N : Subgroup U // N.Normal} → Subgroup (Equiv.Perm (Fin b)) → ℝ)
-    (D t M : {N : Subgroup U // N.Normal} → ℝ)
-    (q : {N : Subgroup U // N.Normal} → ℕ)
-    (hMaroti : NilpotentConjugacyClassInput)
-    (hentries : ∀ N : {N : Subgroup U // N.Normal}, BinaryFiniteEntry carriers U N.1)
-    (hD : ∀ N, 0≤D N) (ht : ∀ N, 0<t N) (hΦ : ∀ N J, 0≤Φ N J)
-    (hpair : ∀ (N : {N : Subgroup U // N.Normal})
-      (C : BinaryPhysicalPairCertificate U N.1),
-      (C.localCertificate.coverDegree : ℝ)+2*Module.finrank (ZMod 2) C.physicalCut+
-        4*representationSchurCapacity C.physicalRepresentation<w →
-      ∀ J, fusionSurvivingEpiCount U (ordinaryFirstOwnerLocalPredicate U Eligible i) N J≤
-        D N*Φ N J)
-    (hcharacter : ∀ (N : {N : Subgroup U // N.Normal})
-      (C : BinaryNormalCharacterCriterion (U ⧸ N.1) w) J,
-      (Nat.card ((U ⧸ N.1) ≃* (U ⧸ N.1)) : ℝ)*
-        (2 : ℝ)^(binaryCharacterSlope C.dimension*(b : ℝ))≤D N*Φ N J)
-    (hcarrier : ∀ (N : {N : Subgroup U // N.Normal}) j,
-      (carriers j).source=U → (carriers j).axis=N.1.map U.subtype →
-      ∀ J, fusionSurvivingEpiCount U (ordinaryFirstOwnerLocalPredicate U Eligible i) N J≤
-        D N*Φ N J)
-    (hq : ∀ N, 1≤q N)
-    (hmoment : ∀ N, (∑ J : Subgroup (Equiv.Perm (Fin b)), Φ N J^(q N))≤M N) :
-    (Nat.card {H : Subgroup (Equiv.Perm (Fin (w+b))) //
-      ¬ IsCriticalSubgroup (w+b) H ∧ FirstOwned Eligible i H} : ℝ)≤
-      ((w+b).factorial : ℝ) /
-        (b.factorial * (Nat.card (Subgroup.normalizer (U : Set (Equiv.Perm (Fin w)))) : ℝ)) *
-      ∑ N : {N : Subgroup U // N.Normal},
-        (D N/(t N)^(q N-1)*M N+(subgroupCount b : ℝ)*D N*t N) := by
-  have hlocal := binaryFiniteEntry_finite_menu carriers U hU
-    (ordinaryFirstOwnerLocalPredicate U Eligible i) Φ D hMaroti hentries
-    (ordinaryFirstOwnerLocalPredicate_natural U Eligible hEligible i)
-    t M q hD ht hΦ hpair hcharacter hcarrier hq hmoment
-  have hcount := ordinaryFirstOwner_card_le_physical U Eligible i hcover
-  rw [ordinaryFirstOwnerPhysicalFamily_card] at hcount
-  have hcountReal :
-      (Nat.card {H : Subgroup (Equiv.Perm (Fin (w+b))) //
-        ¬ IsCriticalSubgroup (w+b) H ∧ FirstOwned Eligible i H} : ℝ) ≤
-      (Nat.card (FusionOrbitFamily U (FusionAcceptedOrbitPredicate U
-        (ordinaryFirstOwnerLocalPredicate U Eligible i))) : ℝ) := by
-    exact_mod_cast hcount
-  exact hcountReal.trans hlocal
 
 end SymmetricSubgroupAsymptotics

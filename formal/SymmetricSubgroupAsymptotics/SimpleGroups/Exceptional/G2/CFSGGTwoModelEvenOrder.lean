@@ -32,23 +32,4 @@ open CFSG.Models.Chevalley
   obtain ⟨x,hx⟩ := h
   exact ⟨x,Subtype.ext hx⟩
 
- theorem serreTypeGTwo_even_card (K : Type) [Field K]
-    [IsSimpleGroup (Projective CartanMatrix.G₂ K)] :
-    Even (Nat.card (Projective CartanMatrix.G₂ K)) := by
-  let q := QuotientGroup.mk' (Subgroup.center (naturalActionImage K))
-  have hne : q (imageLongWeyl K)≠1 := by
-    intro h
-    exact imageLongWeyl_not_center K ((QuotientGroup.eq_one_iff _).mp h)
-  letI : Nontrivial (naturalActionImage K⧸Subgroup.center (naturalActionImage K)) :=
-    ⟨⟨q (imageLongWeyl K),1,hne⟩⟩
-  let e := CFSGSimpleProjectiveDescent.projectiveEquivOfSimple
-    (modelToNaturalImage K) (modelToNaturalImage_surjective K)
-  change Even (Nat.card (Model CartanMatrix.G₂ K⧸Subgroup.center (Model CartanMatrix.G₂ K)))
-  rw [Nat.card_congr e.toEquiv]
-  exact imageProjective_even_card K
-
- theorem typeGTwo_even_card (q : CFSG.PrimePower)
-    [IsSimpleGroup (CFSG.Models.G2 q)] : Even (Nat.card (CFSG.Models.G2 q)) :=
-  serreTypeGTwo_even_card q.Field
-
 end SymmetricSubgroupAsymptotics.CFSGGTwoSerreMatrices

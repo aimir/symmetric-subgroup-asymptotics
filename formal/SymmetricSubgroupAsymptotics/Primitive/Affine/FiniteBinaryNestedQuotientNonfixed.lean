@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.Primitive.Affine.FiniteSelfDualNestedQuotientGenerator
+import SymmetricSubgroupAsymptotics.Binary.BinaryInvariantCyclicQuotientGenerator
 import SymmetricSubgroupAsymptotics.Binary.BinaryNestedQuotientNonfixedCertificate
 
 /-!

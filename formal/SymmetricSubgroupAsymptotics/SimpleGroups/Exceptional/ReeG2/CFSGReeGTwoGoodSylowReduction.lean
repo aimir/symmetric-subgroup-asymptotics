@@ -24,15 +24,4 @@ theorem model_goodSylow_or_remaining_after_ReeGTwo (i : CFSG.Index)
     letI : IsSimpleGroup (CFSG.Models.ReeG2 m) := hsimple
     exact Or.inl ⟨3,CFSGReeGTwoOriginalGoodSylow.reeGTwo_goodSylowPrime m hm⟩
 
-theorem aschbacherGuralnick_of_cfsg_and_remaining_after_ReeGTwo
-    (hCFSG : CFSG.CFSGClassification)
-    (remaining : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
-      ¬ IsMulCommutative i.Model → RemainingGoodSylowIndexAfterReeGTwo i →
-        ∃ p, GoodSylowPrime i.Model p) : MarkedC4.PublishedAschbacherGuralnickSolubleGeneration := by
-  apply aschbacherGuralnick_of_cfsg_and_remaining_after_twistedE6 hCFSG
-  intro i _ _ hn _
-  rcases model_goodSylow_or_remaining_after_ReeGTwo i hn with h | h
-  · exact h
-  · exact remaining i hn h
-
 end SymmetricSubgroupAsymptotics.CFSGReduction

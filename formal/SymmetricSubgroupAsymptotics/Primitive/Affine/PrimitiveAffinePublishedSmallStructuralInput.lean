@@ -1,5 +1,11 @@
-import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineSmallCatalogueBridge
-import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffinePrimitiveConsumer
+import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineSmallPublishedCatalogue
+import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineFiniteDegreeSplit
+import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineDegreeNineSolvable
+import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineLargeSoConsumer
+import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffinePrimeDegreeSource
+import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineSolubleOddOrderSource
+import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineSolubleSmallCentralSource
+import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7SaprimDegreeFive
 import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineBottomFibre
 
 /-!
@@ -183,37 +189,6 @@ noncomputable def degreeFiveSource_of_publishedClassification
 
 namespace PublishedPrimitiveAffineSmallCatalogueData
 
-/-- The degree-`27` soluble complement ceiling is the checked maximum of the
-nine soluble published rows. -/
-theorem degreeTwentySeven_card_le
-    (D : PublishedPrimitiveAffineSmallCatalogueData)
-    (U : PreE7NonPairActionClass 27)
-    (hprimitive : MulAction.IsPreprimitive
-      (preE7NonPairAction 27 U) (Fin 27))
-    (P : PrimitiveAffineProfile (preE7NonPairAction 27 U) (Fin 27))
-    (x : Fin 27) (hsolvable : Group.IsSolvable (P.complement x)) :
-    Nat.card (P.complement x) ≤ 78 :=
-  PrimitiveAffineSmallCatalogueBridge.degreeTwentySeven_card_le
-    D.locator D.representativeFacts U hprimitive P x hsolvable
-
-/-- Assemble the former four-degree nonsoluble input from the published
-catalogue at `8`, `16`, `27` and the standard degree-`25` projective fact. -/
-noncomputable def nonsolubleCompositionInput
-    (D : PublishedPrimitiveAffineSmallCatalogueData)
-    (D25 : PublishedDegreeTwentyFiveLinearData) :
-    PublishedNonsolublePrimitiveAffineSmallCompositionInput where
-  degreeEight U P hprimitive x T hnonsolvable :=
-    PrimitiveAffineSmallCatalogueBridge.degreeEight_abelianLength_eq_zero
-      D.locator D.representativeFacts U hprimitive P x T hnonsolvable
-  degreeSixteen U P hprimitive x T hnonsolvable :=
-    PrimitiveAffineSmallCatalogueBridge.degreeSixteen_abelianLength_le_two
-      D.locator D.representativeFacts U hprimitive P x T hnonsolvable
-  degreeTwentyFive U P hprimitive x T hnonsolvable :=
-    D25.nonsolubleComposition U P hprimitive x T hnonsolvable
-  degreeTwentySeven U P hprimitive x T hnonsolvable :=
-    PrimitiveAffineSmallCatalogueBridge.degreeTwentySeven_abelianLength_le_one
-      D.locator D.representativeFacts U hprimitive P x T hnonsolvable
-
 /-- Assemble the degree-`25` soluble central input.  The all-quotients model
 is subsequently derived in Lean from this top datum. -/
 noncomputable def solubleCentralInput
@@ -223,64 +198,7 @@ noncomputable def solubleCentralInput
   degreeTwentyFiveProjectiveDatum U P hprimitive x hsolvable :=
     D25.solubleProjective U P hprimitive x hsolvable
 
-/-- Add the separately published degree-`81` order theorem to obtain the old
-two-degree odd exceptional interface. -/
-noncomputable def solubleOddInput
-    (D : PublishedPrimitiveAffineSmallCatalogueData)
-    (degreeEightyOne : ∀ (U : PreE7NonPairActionClass 81)
-      (P : PrimitiveAffineProfile (preE7NonPairAction 81 U) (Fin 81))
-      (_hprimitive : MulAction.IsPreprimitive
-        (preE7NonPairAction 81 U) (Fin 81))
-      (x : Fin 81), Group.IsSolvable (P.complement x) →
-        Nat.card (P.complement x) ≤ 81 ^ 3) :
-    PublishedSolublePrimitiveAffineExceptionalOrderInput where
-  degreeTwentySeven U P hprimitive x hsolvable :=
-    D.degreeTwentySeven_card_le U hprimitive P x hsolvable
-  degreeEightyOne := degreeEightyOne
-
 end PublishedPrimitiveAffineSmallCatalogueData
-
-/-- The exact published inputs imply the legacy finite-input package used by
-the exhaustive primitive-affine consumer. -/
-noncomputable def publishedPrimitiveAffineFiniteInput_of_structural
-    (small : PublishedPrimitiveAffineSmallCatalogueData)
-    (degree25 : PublishedDegreeTwentyFiveLinearData)
-    (degreeEightyOne : ∀ (U : PreE7NonPairActionClass 81)
-      (P : PrimitiveAffineProfile (preE7NonPairAction 81 U) (Fin 81))
-      (_hprimitive : MulAction.IsPreprimitive
-        (preE7NonPairAction 81 U) (Fin 81))
-      (x : Fin 81), Group.IsSolvable (P.complement x) →
-        Nat.card (P.complement x) ≤ 81 ^ 3)
-    (degreeFive : ∀ (U : PreE7NonPairActionClass 5)
-      (_P : PrimitiveAffineProfile (preE7NonPairAction 5 U) (Fin 5))
-      (_hprimitive : MulAction.IsPreprimitive
-        (preE7NonPairAction 5 U) (Fin 5)),
-        PreE7SaprimDegreeFiveSource 5 U ⊕ PLift (PreE7F20Source 5 U)) :
-    PublishedPrimitiveAffineFiniteInput where
-  nonsolubleSmall := small.nonsolubleCompositionInput degree25
-  solubleOdd := small.solubleOddInput degreeEightyOne
-  solubleCentral := small.solubleCentralInput degree25
-  degreeFive := degreeFive
-
-/-- **Published finite primitive-affine input.**  This is the requested
-inhabitant of `PublishedPrimitiveAffineFiniteInput`.  Every consumer field is
-derived from the four cited finite inputs; no epimorphism estimate, moment
-bound, or asymptotic statement is included in the literature boundary. -/
-noncomputable def PublishedPrimitiveAffineFiniteLiterature.toFiniteInput
-    (published : PublishedPrimitiveAffineFiniteLiterature) :
-    PublishedPrimitiveAffineFiniteInput :=
-  publishedPrimitiveAffineFiniteInput_of_structural
-    published.smallCatalogue
-    published.degreeTwentyFive
-    (HalasiMarotiSolubleIrreducibleCubeBound.degreeEightyOne
-      published.halasiMaroti)
-    (degreeFiveSource_of_publishedClassification published.degreeFive)
-
-/-- Canonical spelling used by the global primitive-affine assembly. -/
-noncomputable def publishedPrimitiveAffineFiniteInput
-    (published : PublishedPrimitiveAffineFiniteLiterature) :
-    PublishedPrimitiveAffineFiniteInput :=
-  published.toFiniteInput
 
 end Non2UnipotentPrefixFiniteMenu
 end SymmetricSubgroupAsymptotics

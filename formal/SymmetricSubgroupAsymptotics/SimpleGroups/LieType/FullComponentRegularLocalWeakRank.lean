@@ -1,5 +1,9 @@
 import SymmetricSubgroupAsymptotics.GroupTheory.ActualFullWreathFamily
-import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGWeakTransitiveGeneratorBound
+import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGPrimitiveSubquadraticCount
+import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGFiniteFamilyGeneration
+import SymmetricSubgroupAsymptotics.Primitive.OriginalNonaffineBlockSocleOrdinaryCost
+import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineUniformLocalCharge
+import SymmetricSubgroupAsymptotics.GroupTheory.WeakTransitiveDegreeInduction
 
 /-! Full local components give a transitive action on the REGULAR local
 set times the original block set. Local chief quotients need not retain
@@ -60,17 +64,5 @@ theorem rank_le_of_uniform [Finite H] [Finite D] [Finite I] [Nonempty I]
   have h := rank_of_faithful_transitive_action C (Nat.card (D × I)+1) hbelow
     H (D × I) hdegree (Nat.lt_succ_self _)
   simpa only [Nat.card_prod] using! h
-
-theorem exists_uniform_regular_rank (hCFSG : CFSG.CFSGClassification) :
-    ∃ C : ℝ,1≤C ∧ ∀ (H D Q I : Type) [Group H] [Finite H] [Group D] [Finite D]
-      [Group Q] [Finite I] [Nonempty I] [MulAction Q I] [FaithfulSMul Q I]
-      [MulAction.IsPretransitive Q I],
-      ∀ rho : H →* PermutationalWreathProduct D Q I,
-      Function.Injective rho → Function.Surjective (rightHom.comp rho) →
-      Compression.FullComponent rho → 2≤Nat.card I →
-      (MarkedC4.genRank H : ℝ)≤C*rate (Nat.card D*Nat.card I) := by
-  obtain ⟨C,hC,hbudget⟩ := CFSGWeakTransitiveGeneratorBound.exists_uniform_generator_budget hCFSG
-  exact ⟨C,hC,fun H D Q I _ _ _ _ _ _ _ _ _ _ rho hi ht hf hI =>
-    rank_le_of_uniform C hbudget rho hi ht hf hI⟩
 
 end SymmetricSubgroupAsymptotics.FullComponentRegularLocalWeakRank

@@ -1,4 +1,6 @@
-import SymmetricSubgroupAsymptotics.Markers.CFSGOrdinaryTableauCount
+import SymmetricSubgroupAsymptotics.Markers.CFSGOrdinaryTableauEnergy
+import SymmetricSubgroupAsymptotics.Markers.MarkedC4ActualTableauDensityEntropy
+import SymmetricSubgroupAsymptotics.Markers.MarkedC4ActualLogPeelingAndSelfCost
 
 /-! A local density-energy interface for the exact ordinary tableau
 incidence theorem. This keeps exceptional sectors in the SAME table rather

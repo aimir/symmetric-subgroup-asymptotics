@@ -1,7 +1,6 @@
 import SymmetricSubgroupAsymptotics.Assembly.CFSGSufficientPrimitiveCompression
 import SymmetricSubgroupAsymptotics.Assembly.CFSGSufficientSixPointConsumers
 import SymmetricSubgroupAsymptotics.Assembly.CFSGSufficientSmallQuotientCompression
-import SymmetricSubgroupAsymptotics.Primitive.PrimitiveSmallNonNineRoundingCompression
 
 /-! The exact old small-degree compression margins below27 use only the
 retained restricted sharp bound. The original degree9 source is handled

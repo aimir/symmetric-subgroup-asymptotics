@@ -1,6 +1,7 @@
 import SymmetricSubgroupAsymptotics.GroupTheory.CubicBinaryQuotientCoordinates
 import SymmetricSubgroupAsymptotics.GroupTheory.PermutationPolynomialOrbitGenerators
-import SymmetricSubgroupAsymptotics.GroupTheory.ProductBlockFrameTransitiveTop
+import SymmetricSubgroupAsymptotics.GroupTheory.ProductBlockFrameGenerators
+import SymmetricSubgroupAsymptotics.GroupTheory.TransitiveFourBinaryOrAlternating
 
 /-! The cubic used in the physical two-head coordinates is an element
 of the actual transitive three-point top, not an extra structural input. -/
@@ -27,11 +28,5 @@ theorem rotation_mem (T : Subgroup (Equiv.Perm (Fin 3)))
   · exact h ▸ T.inv_mem b.property
   · exact h ▸ T.mul_mem a.property b.property
   · exact h ▸ T.mul_mem b.property a.property
-
-theorem frame_rotation_mem {X A : Type} {U : Subgroup (Equiv.Perm X)}
-    (C : ProductBlockFrame U (Fin 3) A) [Nonempty A]
-    (htrans : ∀ x y : X,∃ u : U,(u : Equiv.Perm X) x=y) :
-    OddMarkerTernaryChart.rotation∈C.top.range :=
-  rotation_mem C.top.range (C.top_range_transitive htrans)
 
 end SymmetricSubgroupAsymptotics.ThreePointTransitiveCubicMembership

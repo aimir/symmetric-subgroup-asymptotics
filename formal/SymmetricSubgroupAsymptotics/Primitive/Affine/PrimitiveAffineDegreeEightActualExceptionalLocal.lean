@@ -1,7 +1,5 @@
 import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineBinaryExceptionalLocal
 import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineDegreeEightActualConsumerFacts
-import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineImprimitiveCapacityExhaustionBinarySmallReduced
-import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineImprimitiveSmallCatalogueCapacityBinarySmallReduced
 
 /-! Degree8-only actual local consumer. The proved degree8 locator supplies
 its exact orders directly; no degree16 locator or bundled small package is
@@ -20,10 +18,6 @@ namespace Non2UnipotentPrefixFiniteMenu
 namespace PrimitiveAffineImprimitiveBlockTransfer
 
 namespace DegreeEightActual
-
-namespace BinaryAffineExceptionalShape
-
-end BinaryAffineExceptionalShape
 
 variable {w : ℕ} {U : PreE7NonPairActionClass w}
   {basePoint : Fin w}

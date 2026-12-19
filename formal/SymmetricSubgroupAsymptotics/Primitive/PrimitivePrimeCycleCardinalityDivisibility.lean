@@ -1,4 +1,9 @@
-import SymmetricSubgroupAsymptotics.Primitive.PrimitivePrimeCycleCardinalityBand
+import Mathlib.GroupTheory.GroupAction.Jordan
+import Mathlib.GroupTheory.Perm.Cycle.Type
+import Mathlib.Data.Fintype.CardEmbedding
+import Mathlib.Data.Finite.Card
+import Mathlib.Tactic.NormNum
+import Lean.Elab.Tactic.Omega
 import Mathlib.GroupTheory.GroupAction.Quotient
 import Mathlib.Tactic.Ring
 

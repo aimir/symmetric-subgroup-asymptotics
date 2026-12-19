@@ -2,7 +2,7 @@ module
 
 public import CFSG.RankThree.PartTwo.Census.Carrier.ReeF4Inj
 public import CFSG.Adapters.TauCetiExceptional.BigCellG2Three
-public import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGEvenFiniteFieldFrobeniusNarrowE
+public import CFSG.LocalAnalysis.ComponentInitial.FieldFiniteAutomorphism
 public import CFSG.Adapters.TauCetiExceptional.EvenDegree
 public import CFSG.Adapters.TauCetiExceptional.EvenConj
 public import CFSG.Adapters.TauCetiExceptional.BigCellEndgameE

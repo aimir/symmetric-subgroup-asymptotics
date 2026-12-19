@@ -131,38 +131,6 @@ theorem preE7C3CoveredRatio_le_c3 (n : ℕ) :
   exact div_le_div_of_nonneg_right (by exact_mod_cast hcard)
     (exactBenchmark_pos n).le
 
-/-- The covered side inherits the fully assembled regular-`C3` estimate. -/
-noncomputable def preE7C3Covered_exponentialForwardEstimate
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    (hKP : KovacsPraegerAbelianizationBound) :
-    OrdinaryFrontierClosure.ExponentialForwardEstimate
-      preE7C3CoveredRatio :=
-  OrdinaryFrontierClosure.ExponentialForwardEstimate.of_le
-    (c3CompleteOrdinary_closedExponentialForwardEstimate
-      hChief hWeight hPrimitive h18 hKP) 0
-    (fun n _ => preE7C3CoveredRatio_le_c3 n)
-
-/-- A forward estimate for the exact complement after the regular-`C3` cut
-closes the whole non-pair pre-`E7` residual. -/
-noncomputable def preE7NonPair_exponentialForwardEstimate_of_noC3
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    (hKP : KovacsPraegerAbelianizationBound)
-    (P : OrdinaryFrontierClosure.ExponentialForwardEstimate
-      preE7NoPairNoC3ResidualRatio) :
-    OrdinaryFrontierClosure.ExponentialForwardEstimate
-      preE7NonPairResidualRatio := by
-  let E := OrdinaryFrontierClosure.ExponentialForwardEstimate.add
-    (preE7C3Covered_exponentialForwardEstimate
-      hChief hWeight hPrimitive h18 hKP) P
-  exact OrdinaryFrontierClosure.ExponentialForwardEstimate.of_le E 0
-    (fun n _ => by rw [preE7NonPairResidualRatio_eq_c3_partition])
-
 end Non2UnipotentPrefixFiniteMenu
 end SymmetricSubgroupAsymptotics
 

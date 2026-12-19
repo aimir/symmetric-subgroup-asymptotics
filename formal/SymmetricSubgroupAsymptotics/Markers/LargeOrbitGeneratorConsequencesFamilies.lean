@@ -44,25 +44,4 @@ theorem weight_ofFamily (v : ℕ → ℝ) (n : ℕ) (X : Fin n → Type)
 
 end ActionShape
 
-/-- The weighted bound for an arbitrary literal finite family of transitive
-point actions, still retaining its original correlated source. -/
-theorem family_generator_bound
-    (hgen : PrimitiveNormalGeneratorInput)
-    (hTracey : TraceyRefinedInducedModuleInput)
-    (hcomp : PrimitiveCompositionLengthInput)
-    (G : Type) [Group G] [Finite G] [Group.IsSolvable G]
-    (n : ℕ) (X : Fin n → Type)
-    [∀ i, Fintype (X i)] [∀ i, Nonempty (X i)]
-    (f : G →* ∀ i, Equiv.Perm (X i))
-    (hf : Function.Injective f)
-    (ht : ∀ i, letI : MulAction G (X i) :=
-      MulAction.compHom (X i) ((Pi.evalMonoidHom _ i).comp f)
-      MulAction.IsPretransitive G (X i)) :
-    (genRank G : ℝ) ≤ 128 * ∑ i, orbitWeight (Fintype.card (X i)) := by
-  have h := weighted_generator_bound hgen hTracey hcomp
-    (ActionShape.ofFamily n X) G (ActionShape.familyHom n X f)
-    (ActionShape.familyHom_injective n X f hf)
-    (ActionShape.familyHom_profile n X f ht)
-  simpa only [ActionShape.weight_ofFamily] using! h
-
 end SymmetricSubgroupAsymptotics.LargeOrbitGeneratorConsequences

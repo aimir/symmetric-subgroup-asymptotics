@@ -1,6 +1,7 @@
 module
 
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.G2.CFSGGTwoExceptionalCoefficientPilot
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.G2.CFSGGTwoExceptionalCoefficients
+public import Mathlib.Data.ZMod.Basic
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.G2.CFSGGTwoOriginalSevenProjection
 
 @[expose] public section
@@ -43,20 +44,5 @@ theorem baseChange_sourceOperator (neg : Bool) (i : Fin 2) (k : Fin 4) (x : Spac
       k.val (CFSGSerreQuadraticMatrix.baseChange realizationData K x)
   rw [CFSGSerreQuadraticMatrix.baseChange_operator,realizationData_fieldRoot,
     realizationData_fieldSecond]
-
-theorem short_long_divided_power [CharP K 3] (k : Fin 4) :
-    (sevenProjection K ((integralOperator A false 0 k.val).baseChange K
-      (fieldVectors K (Sum.inl (false,1))))).val=
-    targetOperator K false 0 k (sevenProjection K
-      (fieldVectors K (Sum.inl (false,1)))).val := by
-  rw [sevenProjection_val,sevenProjection_val,baseChange_sourceOperator]
-  change column K (sourceOperator K false 0 k
-      (CFSGSerreQuadraticMatrix.baseChange realizationData K
-        (fieldVectors K (Sum.inl (false,1)))))=
-    targetOperator K false 0 k (column K
-      (CFSGSerreQuadraticMatrix.baseChange realizationData K
-        (fieldVectors K (Sum.inl (false,1)))))
-  rw [baseChange_vectors]
-  exact CFSGGTwoExceptionalCoefficientPilot.field_coefficients K k
 
 end SymmetricSubgroupAsymptotics.CFSGGTwoOriginalExceptionalCoefficientBinding

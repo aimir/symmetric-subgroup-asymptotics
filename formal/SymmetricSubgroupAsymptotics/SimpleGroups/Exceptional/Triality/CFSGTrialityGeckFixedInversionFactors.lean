@@ -84,27 +84,4 @@ private theorem fixed_factor_values {G C : Type*} [Group G] [Group C]
   exact ⟨hb.symm.trans (congrArg (fun p => p.1.val) he),
     hv.symm.trans (congrArg (fun p => e p.2) he)⟩
 
-theorem fixed_cell_factors (K : Type) [Field K] (sigma : K ≃+* K)
-    (w : List (Fin 4))
-    (hW : unitTwist K sigma (wordUnit (CartanMatrix.D 4) (CartanMatrix.D_transpose 4)
-      D4_positive_definite Base Index K w) =
-      wordUnit (CartanMatrix.D 4) (CartanMatrix.D_transpose 4)
-        D4_positive_definite Base Index K w)
-    (b : borelEnvelope (CartanMatrix.D 4) (CartanMatrix.D_transpose 4)
-      D4_positive_definite Base Index K) (v : InversionPart K w)
-    (hfixed : unitTwist K sigma (b.val *
-      wordUnit (CartanMatrix.D 4) (CartanMatrix.D_transpose 4)
-        D4_positive_definite Base Index K w * inversionEmbedding K w v) =
-      b.val * wordUnit (CartanMatrix.D 4) (CartanMatrix.D_transpose 4)
-        D4_positive_definite Base Index K w * inversionEmbedding K w v) :
-    unitTwist K sigma b.val = b.val ∧
-      unitTwist K sigma (inversionEmbedding K w v) = inversionEmbedding K w v := by
-  let b' : borelEnvelope (CartanMatrix.D 4) (CartanMatrix.D_transpose 4)
-      D4_positive_definite Base Index K :=
-    ⟨unitTwist K sigma b.val, unitTwist_borel_mem K sigma b.val b.property⟩
-  let v' := inversionTwistElement K sigma w hW v
-  exact fixed_factor_values (unitTwist K sigma).toMonoidHom _ _
-    (inversionEmbedding K w) (borel_inversion_factors_injective K w) b b' v v'
-    rfl (inversionTwistElement_value K sigma w hW v) hW hfixed
-
 end SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedInversionFactors

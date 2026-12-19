@@ -118,37 +118,6 @@ def pureProfileIndex {n : ℕ}
     rw [G.2] at h
     omega
 
-/-- Every positive-tail packet member enters its simultaneous retained-tail
-profile with the sharp `3/20` cap. -/
-def positivePresentation
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    {n : ℕ} (G : PreE7SmallC3PacketPositive n) :
-    Σ p : RepeatedC3PositiveProfileIndex n,
-      AssembledOrbitProfileOn
-        (RepeatedC3TailProfile.modelPredicate p.c
-          (3 * p.m / 20) p.m) (Fin n) :=
-  ⟨positiveProfileIndex G,
-    repeatedC3Tail_packetAssembly hChief hWeight hPrimitive h18
-      G.1.1.1 G.1.2⟩
-
-theorem positivePresentation_injective
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    {n : ℕ} :
-    Function.Injective
-      (positivePresentation hChief hWeight hPrimitive h18
-        (n := n)) := by
-  intro G K h
-  apply Subtype.ext
-  apply Subtype.ext
-  apply Subtype.ext
-  exact congrArg (fun z => z.2.1) h
-
 /-- Every zero-tail packet member enters the honest one-colour pure profile. -/
 def purePresentation {n : ℕ} (G : PreE7SmallC3PacketPure n) :
     Σ p : RepeatedC3PureProfileIndex n,
@@ -164,33 +133,6 @@ theorem purePresentation_injective {n : ℕ} :
   apply Subtype.ext
   apply Subtype.ext
   exact congrArg (fun z => z.2.1) h
-
-theorem preE7SmallC3PacketPositive_card_le
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    (n : ℕ) :
-    Nat.card (PreE7SmallC3PacketPositive n) ≤
-      ∑ p : RepeatedC3PositiveProfileIndex n,
-        Nat.card (AssembledOrbitProfileOn
-          (RepeatedC3TailProfile.modelPredicate p.c
-            (3 * p.m / 20) p.m) (Fin n)) := by
-  letI : ∀ p : RepeatedC3PositiveProfileIndex n,
-      Finite (AssembledOrbitProfileOn
-        (RepeatedC3TailProfile.modelPredicate p.c
-          (3 * p.m / 20) p.m) (Fin n)) := fun _ => by
-    unfold AssembledOrbitProfileOn
-    infer_instance
-  calc
-    _ ≤ Nat.card (Σ p : RepeatedC3PositiveProfileIndex n,
-        AssembledOrbitProfileOn
-          (RepeatedC3TailProfile.modelPredicate p.c
-            (3 * p.m / 20) p.m) (Fin n)) :=
-      Nat.card_le_card_of_injective
-        (positivePresentation hChief hWeight hPrimitive h18)
-        (positivePresentation_injective hChief hWeight hPrimitive h18)
-    _ = _ := Nat.card_sigma
 
 theorem preE7SmallC3PacketPure_card_le (n : ℕ) :
     Nat.card (PreE7SmallC3PacketPure n) ≤

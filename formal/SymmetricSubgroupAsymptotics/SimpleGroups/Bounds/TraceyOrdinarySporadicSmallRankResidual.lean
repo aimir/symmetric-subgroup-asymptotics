@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Bounds.TraceyOrdinarySporadicPairResidual
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Bounds.TraceyOrdinaryRetainedIndexResidual
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.Janko.CFSGJ4Generation
 public import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleOneFactorTripleOrdinaryTail
 
@@ -50,55 +50,5 @@ theorem j4_genRank_le_ceiling
 
 variable {n : ℕ} (J : Subgroup (Equiv.Perm (Fin n)))
     [MulAction.IsPretransitive J (Fin n)]
-
-def ActualResidual : Prop :=
-  (MulAction.IsPreprimitive J (Fin n) ∧
-    ∃ D : NonaffineData J (Fin n), D.factorCount = 1 ∧
-      ∃ i : CFSG.Index, RemainingModel i ∧ Nonempty (D.Simple ≃* i.Model) ∧
-        (n < 32 ∨ (TraceyOrdinarySporadicPairResidual.RemainingPairModel i ∧
-          i ≠ .sporadic .j4))) ∨
-  (¬ MulAction.IsPreprimitive J (Fin n) ∧
-    ∃ x₀ : Fin n, ∃ block : OriginalMinimalBlock (A := J) x₀,
-      ∃ D : NonaffineData block.Component block.Fibre, Nat.card block.Fibre < 32 ∧
-        ∃ i : CFSG.Index, RemainingModel i ∧ Nonempty (D.Simple ≃* i.Model))
-
-include remaining in
-theorem actual_residual_of_failed_coarse
-    (hCFSG : CFSG.CFSGClassification) (hn : 2 ≤ n)
-    (hbad : traceyPermutationGeneratorCeiling n < MarkedC4.genRank J)
-    (hbelow : SmallerTransitiveRankBound n) : ActualResidual J := by
-  have hr := TraceyOrdinarySporadicPairResidual.actual_residual_of_failed_coarse
-    remaining J hCFSG hn hbad hbelow
-  rcases hr with ⟨hp,D,hk,i,hi,he,hm⟩ | hr
-  · left
-    refine ⟨hp,D,hk,i,hi,he,?_⟩
-    rcases hm with hsmall | hpair
-    · exact Or.inl hsmall
-    · by_cases hsmall : n < 32
-      · exact Or.inl hsmall
-      · refine Or.inr ⟨hpair,?_⟩
-        intro hij4
-        subst i
-        obtain ⟨e⟩ := he
-        have hh := j4_genRank_le_ceiling remaining D hk e
-          (by simpa only [Nat.card_fin] using! (show 32 ≤ n by omega))
-        exact not_lt_of_ge (by simpa only [Nat.card_fin] using! hh) hbad
-  · exact Or.inr hr
-
-include remaining in
-theorem traceyPermutation_or_actual_minimal_small_rank_residual
-    (hCFSG : CFSG.CFSGClassification) :
-    TraceyPermutationGeneratorInput ∨
-      ∃ n : ℕ, 2 ≤ n ∧ ∃ J : Subgroup (Equiv.Perm (Fin n)),
-        ∃ ht : MulAction.IsPretransitive J (Fin n),
-          letI := ht
-          traceyPermutationGeneratorCeiling n < MarkedC4.genRank J ∧
-          SmallerTransitiveRankBound n ∧ ActualResidual J := by
-  rcases TraceyOrdinarySporadicPairResidual.traceyPermutation_or_actual_minimal_pair_residual
-    remaining hCFSG with h | ⟨m,hm,L,ht,hbad,hbelow,_⟩
-  · exact Or.inl h
-  · letI := ht
-    exact Or.inr ⟨m,hm,L,ht,hbad,hbelow,
-      actual_residual_of_failed_coarse remaining L hCFSG hm hbad hbelow⟩
 
 end SymmetricSubgroupAsymptotics.TraceyOrdinarySporadicSmallRankResidual

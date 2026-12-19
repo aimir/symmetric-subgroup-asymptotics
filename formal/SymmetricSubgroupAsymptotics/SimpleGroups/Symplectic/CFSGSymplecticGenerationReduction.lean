@@ -2,7 +2,9 @@ module
 
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Symplectic.CFSGSymplecticTernaryModelGeneration
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Symplectic.CFSGSymplecticLargeFieldModelGeneration
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Symplectic.CFSGSymplecticBinaryGenerationReduction
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Symplectic.CFSGSymplecticBinaryRankDispatch
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.Suzuki.CFSGSuzukiTwoGeneration
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.CFSGTypeAModelGeneration
 
 @[expose] public section
 
@@ -28,30 +30,5 @@ theorem typeC_twoGenerated_of_index (r : ℕ) (q : CFSG.PrimePower)
         have hh := Nat.one_lt_pow (Nat.ne_of_gt q.exponent_pos) q.prime_isPrime.one_lt
         omega
       exact typeC_large_field_twoGenerated r hr q (by omega)
-
-def RemainingGenerationIndexWithoutTypeASuzukiC : CFSG.Index → Prop
-  | .C _ _ _ _ => False
-  | i => RemainingGenerationIndexWithoutTypeASuzukiBinaryC i
-
-theorem model_twoGenerated_or_remaining_without_typeA_suzuki_C (i : CFSG.Index)
-    [IsSimpleGroup i.Model] (hn : ¬IsMulCommutative i.Model) :
-    TwoGenerated i.Model ∨ RemainingGenerationIndexWithoutTypeASuzukiC i := by
-  cases i <;> try exact model_twoGenerated_or_remaining_without_typeA_suzuki_binaryC _ hn
-  case C r q hr hs hsimple =>
-    letI : IsSimpleGroup (CFSG.Models.C r q) := hsimple
-    exact Or.inl (typeC_twoGenerated_of_index r q hr hs)
-
-theorem finiteSimpleTwoGeneratorBound_of_cfsg_and_remaining_non_typeA_suzuki_C_models
-    (hCFSG : CFSG.CFSGClassification)
-    (remaining : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
-      IsCenterless i.Model → RemainingGenerationIndexWithoutTypeASuzukiC i →
-        TwoGenerated i.Model) :
-    ∀ (G : Type) [Group G] [Finite G], IsSimpleGroup G → IsCenterless G → TwoGenerated G := by
-  apply finiteSimpleTwoGeneratorBound_of_cfsg_and_remaining_non_typeA_suzuki_binaryC_models hCFSG
-  intro i _ _ hc _
-  rcases model_twoGenerated_or_remaining_without_typeA_suzuki_C i
-    (noncommutative_of_simple_centerless i.Model hc) with hgen | hremain
-  · exact hgen
-  · exact remaining i hc hremain
 
 end SymmetricSubgroupAsymptotics.CFSGReduction

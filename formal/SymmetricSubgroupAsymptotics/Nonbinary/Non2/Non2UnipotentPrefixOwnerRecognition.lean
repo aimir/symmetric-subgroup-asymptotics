@@ -1,7 +1,7 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2OriginalFusionFaithfulCover
-public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2OriginalFusionOwnerBridge
+public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2OwnerCapacityFrontier
 public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2UnipotentPrefixFiniteMenu
 
 @[expose] public section
@@ -100,43 +100,6 @@ def OwnerRecognizes {r : ℕ}
         ∀ b (J : Subgroup (Equiv.Perm (Fin b)))
           (β : GroupEpimorphism J (sourceAction i ⧸ N.1)),
           EarlierLocal Earlier i b (fusionFullGoursatEncode N J β).1
-
-/-- Once the UP owner recognizes the checked cut, every axis chooses the
-earlier-owner branch.  The capacity payload is used to prove recognition and
-is then deliberately not charged as a new recurrence row. -/
-noncomputable def axisOutcome_of_ownerRecognition
-    {r : ℕ}
-    (Earlier : ∀ d, Fin r → Subgroup (Equiv.Perm (Fin d)) → Prop)
-    (hTracey : TraceyBinaryFormulaInput)
-    (hExceptional : TraceyBinaryExceptionalThreeInput)
-    (hRecognizes : OwnerRecognizes Earlier hTracey hExceptional)
-    (i : ActionIndex)
-    (N : {N : Subgroup (sourceAction i) // N.Normal}) :
-    Non2OriginalFusionAxisOutcome (pairCount i) (sourceAction i) N
-      (EarlierLocal Earlier i) := by
-  let A := axisPayload hTracey hExceptional i N
-  exact .earlier (hRecognizes i N
-    (axisPayload_fixedCutUPCertified hTracey hExceptional i N))
-
-/-- Exact zero-payment conclusion for the appended residual owner. -/
-theorem residualEpiCount_eq_zero_of_ownerRecognition
-    {r b : ℕ}
-    (Earlier : ∀ d, Fin r → Subgroup (Equiv.Perm (Fin d)) → Prop)
-    (hTracey : TraceyBinaryFormulaInput)
-    (hExceptional : TraceyBinaryExceptionalThreeInput)
-    (hRecognizes : OwnerRecognizes Earlier hTracey hExceptional)
-    (i : ActionIndex)
-    (N : {N : Subgroup (sourceAction i) // N.Normal})
-    (J : Subgroup (Equiv.Perm (Fin b))) :
-    fusionSurvivingEpiCount (sourceAction i)
-        (ordinaryFirstOwnerLocalPredicate (sourceAction i)
-          (ownerOrResidualEligible Earlier (2 * pairCount i + b))
-          (Fin.last r)) N J = 0 := by
-  apply fusionSurvivingEpiCount_residual_eq_zero_of_earlierOwned
-    Earlier (sourceAction i) N J
-  intro β
-  exact hRecognizes i N
-    (axisPayload_fixedCutUPCertified hTracey hExceptional i N) b J β
 
 end Non2UnipotentPrefixFiniteMenu
 

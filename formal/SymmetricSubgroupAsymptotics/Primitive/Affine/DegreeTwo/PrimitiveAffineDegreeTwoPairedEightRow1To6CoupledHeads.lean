@@ -23,17 +23,6 @@ noncomputable def finiteCoupledHeadData :
   state := states
   registry := completeRegistry
 
-/-- Catalogue-facing semantic package for the selected paired-eight row.
-For every realization of the two successive pair frames, the generated
-table now bounds the three actual omega axes attached to every original
-normal subgroup. -/
-noncomputable def towerCoupledHeadData
-    {p : Non2UnipotentPrefixFiniteMenu.PreE7PairActionClass 16}
-    (R : Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.DegreeTwoPairTopTowerRealization
-        Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.DegreeTwoPairedEightSharedTops.top1 p) :
-    Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.DegreeTwoPairTopTowerCoupledHeadData R 4 :=
-  finiteCoupledHeadData.towerData R
-
 end SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoPairedEightRow1CoupledHeads
 
 end

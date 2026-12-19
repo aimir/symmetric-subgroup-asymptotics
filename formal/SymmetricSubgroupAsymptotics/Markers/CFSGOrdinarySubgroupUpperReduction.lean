@@ -110,37 +110,4 @@ theorem family_card_le_sum_inside
     exact congrArg (fun z : Σ i : I,{J : Subgroup G // P J ∧ J≤D i} => z.2.val) h
   exact (Nat.card_le_card_of_injective code hinj).trans_eq (by rw [Nat.card_sigma])
 
-/-- A concrete ordinary bounded-orbit soluble count, after removing all
-relative generation and core-recovery obligations. The remaining factors
-are the actual soluble-container menu and actual nilpotent subgroups. -/
-theorem bounded_soluble_card_le_menu_mul_nilpotent
-    (hDixon : MarkedC4.SolubleContainerOrder.PublishedDixonOrder) (C b : ℕ) :
-    Nat.card (OrbitCutoffFamilies.SolubleFamily C b) ≤
-      Nat.card (SolubleContainerCount.Index (Fin b)) * Nat.card (NilpotentSources b) *
-        (2^(2*b))^(OrdinaryNilpotentGeneration.nilpotentControlCutoff C * Nat.sqrt (2*b)) := by
-  letI : Fintype (SolubleContainerCount.Index (Fin b)) := Fintype.ofFinite _
-  have hcover (J : Subgroup (PermutationGroup b))
-      (hJ : Group.IsSolvable J ∧ OrbitCutoffFamilies.OrbitCutoff C J) :
-      ∃ i : SolubleContainerCount.Index (Fin b),
-        J≤SolubleContainerOrder.physicalContainer (Fin b) i := by
-    letI : Group.IsSolvable J := hJ.1
-    exact SolubleContainerOrder.cover (Fin b) J
-  have hu := family_card_le_sum_inside
-    (fun J : Subgroup (PermutationGroup b) => Group.IsSolvable J ∧ OrbitCutoffFamilies.OrbitCutoff C J)
-    (SolubleContainerOrder.physicalContainer (Fin b)) hcover
-  calc
-    _ ≤ ∑ i : SolubleContainerCount.Index (Fin b),
-        Nat.card (BoundedSolubleInside C b (SolubleContainerOrder.physicalContainer (Fin b) i)) := by
-      simpa only [BoundedSolubleInside,and_assoc] using! hu
-    _ ≤ ∑ _i : SolubleContainerCount.Index (Fin b),
-        Nat.card (NilpotentSources b) *
-          (2^(2*b))^(OrdinaryNilpotentGeneration.nilpotentControlCutoff C * Nat.sqrt (2*b)) := by
-      apply Finset.sum_le_sum
-      intro i _
-      apply (bounded_soluble_inside_card_le C b _).trans
-      apply Nat.mul_le_mul_left
-      apply Nat.pow_le_pow_left
-      simpa only [Fintype.card_fin] using! SolubleContainerOrder.physicalContainer_order (Fin b) hDixon i
-    _ = _ := by simp [Nat.card_eq_fintype_card,mul_assoc,mul_left_comm,mul_comm]
-
 end SymmetricSubgroupAsymptotics.CFSGOrdinarySubgroupUpperReduction

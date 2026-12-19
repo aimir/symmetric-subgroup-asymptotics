@@ -1,4 +1,5 @@
-import SymmetricSubgroupAsymptotics.GroupTheory.AutomorphismQuotientKernelCardinality
+import SymmetricSubgroupAsymptotics.GroupTheory.PrimeFrattiniGenerators
+import Mathlib.Algebra.Group.End
 import Mathlib.Algebra.Module.Equiv.Basic
 import Mathlib.Algebra.Group.Equiv.TypeTags
 
@@ -78,16 +79,5 @@ theorem groupAction_apply (a : MulAut N) (n : N) :
     (primeAbelianizationMap p N (Additive.ofMul n)))=
       Multiplicative.ofAdd (primeAbelianizationMap p N (Additive.ofMul (a n)))
   rw [linearAut_apply]
-
-theorem kernel_card_le_frattini_pow_primeRank (hN : IsPGroup p N) :
-    Nat.card (groupAction p N).ker≤(Nat.card (frattini N))^
-      Module.finrank (ZMod p) (PrimeCharacters p N) := by
-  apply AutomorphismQuotientKernelCardinality.card_le_frattini_pow_primeRank p hN
-  intro a n
-  have he := DFunLike.congr_fun a.property (primeAbelianizationGroupMap p N n)
-  change groupAction p N a.val (primeAbelianizationGroupMap p N n)=
-    primeAbelianizationGroupMap p N n at he
-  rw [groupAction_apply] at he
-  exact he
 
 end SymmetricSubgroupAsymptotics.PrimeFrattiniAutomorphismAction

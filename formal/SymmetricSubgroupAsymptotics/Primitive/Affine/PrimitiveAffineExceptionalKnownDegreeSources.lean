@@ -1,7 +1,6 @@
 import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineImprimitiveComponentSourceAssembly
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeFour.PrimitiveAffineDegreeFourFiveCharacterIntervalSource
 import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineDegreeEightSixteenCharacterIntervalSource
-import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineImprimitiveNonsolubleExceptionalSource
 import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineDegreeNineWholeCoreSource
 
 /-!
@@ -70,38 +69,6 @@ noncomputable def degreeNineResidualCharacterSource
   exact degreeNineWholeCoreCharacterIntervalSource block P hClifford
     hTraceyHalf hTraceyPerm hgen hZmud lit .acomp hr hs
       (Classical.choice (inferInstance : Nonempty block.Points))
-
-/-- The binary local degrees split on the literal complement.  Soluble
-complements use the checked character interval; nonsoluble complements use
-the published finite affine catalogue followed by the actual-wreath
-component transfer. -/
-noncomputable def degreeEightOrSixteenResidualSource
-    (hZmud : ZmudFaithfulCharacterTupleInput)
-    (lit : PreE7CharacterLiterature)
-    (hgen : PermutationSubgroupGeneratorBound)
-    (hClifford : CliffordHomogeneousRestriction.Input)
-    (hTraceyHalf : TraceyAffineHalfInducedModuleInput)
-    (hTraceyLog : TraceyAffineInducedModuleInput)
-    (hTraceyRefined : TraceyRefinedInducedModuleInput)
-    (hTraceyPerm : TraceyPermutationGeneratorInput)
-    (hSimpleGen : FiniteSimpleTwoGeneratorBound)
-    (published : PublishedPrimitiveAffineSmallCatalogueData)
-    (block : OriginalMinimalBlock
-      (A := preE7NonPairAction w U) basePoint)
-    (P : PrimitiveAffineProfile block.Component block.Fibre)
-    (hexception : ImprimitiveAffineCapacityException
-      (Nat.card block.Fibre) (Nat.card block.Points))
-    (hbinary : Nat.card block.Fibre = 8 ∨ Nat.card block.Fibre = 16) :
-    PreE7RankTailSourceOrYonedaTopData w U := by
-  letI : Nontrivial block.Fibre :=
-    Finite.one_lt_card_iff_nontrivial.mp block.degrees_ge_two.1
-  by_cases hsoluble : Group.IsSolvable (P.complement (origin block))
-  · exact binaryAffineExceptionalCharacterIntervalSource_of_capacityException
-      block P hZmud lit hgen hClifford hTraceyPerm published
-      hexception hbinary hsoluble
-  · exact degreeEightOrSixteenNonsolubleSource published hTraceyHalf
-      hTraceyLog hTraceyRefined hTraceyPerm hSimpleGen block P
-      hbinary hsoluble
 
 end PrimitiveAffineImprimitiveBlockTransfer
 end Non2UnipotentPrefixFiniteMenu

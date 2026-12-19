@@ -1,6 +1,7 @@
 module
 
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.CoprimeCyclicElementarySocleBounds
+public import SymmetricSubgroupAsymptotics.GroupTheory.CoprimeCyclicQuotientSocleBounds
+public import SymmetricSubgroupAsymptotics.GroupTheory.CoprimeCyclicElementarySocles
 public import Mathlib.GroupTheory.SemidirectProduct
 
 @[expose] public section
@@ -131,30 +132,6 @@ theorem translationRepresentation_generated {t : ℕ}
   rw [translationRepresentation_comp]
   exact RepresentationGeneratedBy.comp_of_surjective
     (linearRepresentation rho) (rightHom : Model rho →* R) rightHom_surjective hgen
-
-/-- The complement is the displayed group `R`; it need not be identified
-with its faithful image in a general linear group. -/
-theorem socle_of_surjective [Finite R] [IsCyclic R]
-    (hcop : Nat.Coprime p (Nat.card R)) (t : ℕ) (ht : 1 ≤ t)
-    (hgen : RepresentationGeneratedBy (linearRepresentation rho) t)
-    {Q : Type} [Group Q] (pi : Model rho →* Q) (hpi : Function.Surjective pi) :
-    SocleNormalGeneratorBound Q t := by
-  letI : IsCyclic (Model rho ⧸ translationKernel rho) :=
-    isCyclic_of_injective (complementEquiv rho).toMonoidHom (complementEquiv rho).injective
-  have hcopQuotient : Nat.Coprime p (Nat.card (Model rho ⧸ translationKernel rho)) := by
-    rw [Nat.card_congr (complementEquiv rho).toEquiv]
-    exact hcop
-  exact CoprimeCyclicElementarySocleBounds.of_surjective
-    (translationKernel rho) (translationChart rho) hcopQuotient t ht
-    (translationRepresentation_generated rho hgen) pi hpi
-
-theorem quotient [Finite R] [IsCyclic R]
-    (hcop : Nat.Coprime p (Nat.card R)) (t : ℕ) (ht : 1 ≤ t)
-    (hgen : RepresentationGeneratedBy (linearRepresentation rho) t)
-    (N : Subgroup (Model rho)) [N.Normal] :
-    SocleNormalGeneratorBound (Model rho ⧸ N) t :=
-  socle_of_surjective rho hcop t ht hgen
-    (QuotientGroup.mk' N) (QuotientGroup.mk'_surjective N)
 
 end LinearSemidirectCoprimeSocleBounds
 end SymmetricSubgroupAsymptotics

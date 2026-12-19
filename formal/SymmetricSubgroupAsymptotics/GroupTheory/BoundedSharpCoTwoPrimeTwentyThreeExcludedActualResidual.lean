@@ -72,24 +72,4 @@ theorem refine_original_nonaffine
   subst s
   exact PrimitiveSocleCoTwoPrimeTwentyThreeExclusion.not_coTwo_of_degree_le_ten D hdegree e
 
-theorem genRank_le_sharpFloor_or_actual_residual
-    (hCFSG : CFSG.CFSGClassification) (hlo : 4 ≤ n) (hhi : n ≤ 21)
-    (ht : MulAction.IsPretransitive J (Fin n)) :
-    MarkedC4.genRank J ≤ sharpFloor n ∨ ActualResidual J := by
-  rcases BoundedSharpCoOnePrimeElevenExcludedActualResidual.genRank_le_sharpFloor_or_actual_residual
-    J hCFSG hlo hhi ht with hpaid | hp | hb
-  · exact Or.inl hpaid
-  · exact Or.inr (Or.inl (refine_primitive J hhi hp))
-  · exact Or.inr (Or.inr (refine_original_nonaffine J hb))
-
-theorem exists_generating_finset_or_actual_residual
-    (hCFSG : CFSG.CFSGClassification) (hlo : 4 ≤ n) (hhi : n ≤ 21)
-    (ht : MulAction.IsPretransitive J (Fin n)) :
-    (∃ U : Finset J,Subgroup.closure (U : Set J)=⊤ ∧ U.card ≤ sharpFloor n) ∨
-      ActualResidual J := by
-  rcases genRank_le_sharpFloor_or_actual_residual J hCFSG hlo hhi ht with hpaid | hbad
-  · obtain ⟨U,hcard,hgen⟩ := MarkedC4.genRank_spec (G := J)
-    exact Or.inl ⟨U,hgen,hcard.le.trans hpaid⟩
-  · exact Or.inr hbad
-
 end SymmetricSubgroupAsymptotics.BoundedSharpCoTwoPrimeTwentyThreeExcludedActualResidual

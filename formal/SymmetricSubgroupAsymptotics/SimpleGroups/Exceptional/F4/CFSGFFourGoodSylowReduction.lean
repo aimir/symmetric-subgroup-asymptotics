@@ -24,15 +24,4 @@ theorem model_goodSylow_or_remaining_after_fFour (i : CFSG.Index)
     letI : IsSimpleGroup (CFSG.Models.F4 q) := hsimple
     exact Or.inl ⟨q.prime,CFSGFFourOriginalGoodSylow.typeFFour_goodSylowPrime q⟩
 
-theorem aschbacherGuralnick_of_cfsg_and_remaining_after_fFour
-    (hCFSG : CFSG.CFSGClassification)
-    (remaining : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
-      ¬ IsMulCommutative i.Model → RemainingGoodSylowIndexAfterFFour i →
-        ∃ p, GoodSylowPrime i.Model p) : MarkedC4.PublishedAschbacherGuralnickSolubleGeneration := by
-  apply aschbacherGuralnick_of_cfsg_and_remaining_after_triality hCFSG
-  intro i _ _ hn _
-  rcases model_goodSylow_or_remaining_after_fFour i hn with h | h
-  · exact h
-  · exact remaining i hn h
-
 end SymmetricSubgroupAsymptotics.CFSGReduction

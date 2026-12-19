@@ -2,7 +2,9 @@ module
 
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.F4.CFSGFFourImageWeylAction
 public import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.Serre.CFSGSerreQuadraticRootFixed
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.CFSGProjectiveLinearEvenOrder
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.GroupTheory.OrderOfElement
 
 @[expose] public section
 
@@ -51,14 +53,5 @@ theorem imageWeyl_not_center : imageWeyl K∉Subgroup.center (imageGroup K) := b
   have hv := congrArg Subtype.val he
   rw [long_root_image_action,hWy] at hv
   exact long_root_does_not_fix_weyl_root K hv
-
-theorem imageProjective_even_card :
-    Even (Nat.card (imageGroup K⧸Subgroup.center (imageGroup K))) := by
-  let q := QuotientGroup.mk' (Subgroup.center (imageGroup K))
-  apply CFSGProjectiveLinearEvenOrder.even_card_of_nontrivial_fourth_root (q (imageWeyl K))
-  · intro h
-    exact imageWeyl_not_center K ((QuotientGroup.eq_one_iff _).mp h)
-  · exact (map_pow q (imageWeyl K) 4).symm.trans
-      ((congrArg q (imageWeyl_four K)).trans (map_one q))
 
 end SymmetricSubgroupAsymptotics.CFSGFFourSerreMatrices

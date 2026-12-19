@@ -1,6 +1,5 @@
-import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineNonsolubleSmallSource
+import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineNonsolubleSmallNumerics
 import SymmetricSubgroupAsymptotics.Primitive.Affine.ChiefAbelianSeriesTransport
-import SymmetricSubgroupAsymptotics.Primitive.PrimitiveStrictHeadReceipt
 import SymmetricSubgroupAsymptotics.Primitive.Affine.SmallAffineChiefOrderSavingCertificate
 
 /-!
@@ -106,17 +105,6 @@ def strictHeadIndex : SmallAffineCatalogueRow → Fin 253
   | .degreeEight i => ⟨21 + i, by omega⟩
   | .degreeSixteen i => ⟨81 + i, by omega⟩
   | .degreeTwentySeven i => ⟨189 + i, by omega⟩
-
-/-- The small-affine table is literally a slice of the already checked
-`PrimitiveStrictHeadReceipt`, rather than a second unaudited order table. -/
-theorem strictHeadRow_spec (r : SmallAffineCatalogueRow) :
-    (primitiveStrictHeadRow r.strictHeadIndex).degree = r.degree ∧
-    (primitiveStrictHeadRow r.strictHeadIndex).catalogueIndex =
-      r.catalogueIndex ∧
-    (primitiveStrictHeadRow r.strictHeadIndex).quotientOrder =
-      r.complementOrder := by
-  rcases r with ⟨i⟩ | ⟨i⟩ | ⟨i⟩ <;>
-    fin_cases i <;> decide +kernel
 
 theorem degreeTwentySeven_order_le_of_solubleFlag
     (r : SmallAffineCatalogueRow) (hd : r.degree = 27)

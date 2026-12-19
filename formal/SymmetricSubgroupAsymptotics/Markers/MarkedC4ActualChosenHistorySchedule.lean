@@ -1,6 +1,7 @@
 import SymmetricSubgroupAsymptotics.Markers.MarkedC4ActualHistoryPriority
 import SymmetricSubgroupAsymptotics.Markers.MarkedC4ActualHistorySchedule
-import SymmetricSubgroupAsymptotics.Markers.MarkedC4ActualExcessHistoryUniversal
+import SymmetricSubgroupAsymptotics.Markers.MarkedC4RDTDegreeEightExceptional
+import SymmetricSubgroupAsymptotics.Markers.SmallPermutationQuotientAbelian
 
 /-! A fixed original normal-chain schedule carries only structural finite
 selection conditions. Its chosen-head property survives taking a suffix;
@@ -62,23 +63,5 @@ theorem head_maximum (D : Data n G) (hD : Chosen D) (M : Type) [Group M]
   intro i hi
   rw [priority_eq_current,priority_eq_current]
   exact hD 0 i (Nat.zero_le _)
-
-/-- The actual stopping branch, with no restriction on small original
-physical degrees; their quotients belong to the abelian block. -/
-theorem stop_caseI (h53 : ActualCaseIITargetStructure.PublishedProposition53Binary)
-    (hG : ∀ i,IsPGroup 2 (G i))
-    (htrans : ∀ i,∀ x y : Fin (n i),∃ g : G i,g.val x=y)
-    (D : Data n G) (hD : Chosen D) (M : Type) [Group M] (J : Family D M)
-    (hz : normalPriority (n 0) (G 0) ⟨(D.rows 0).val 0,D.normal 0 0⟩=0) :
-    ∀ i∈(Finset.univ : Finset (Fin (t+1))),
-      Nonabelian n G M J.val.val J.val.property Finset.univ i →
-      ∀ V : Subgroup (ActualExcessHistorySelection.Quotient n G M J.val.val
-        J.val.property Finset.univ i),V.Normal →(normalGen V : ℝ)≤(n i : ℝ)/4 := by
-  apply ActualExcessHistoryUniversal.caseI_of_zero n G M J.val.val J.val.property h53 hG htrans
-  intro i hi
-  have hm := head_maximum D hD M J i hi
-  rw [priority_eq_current,priority_eq_current,hz] at hm
-  rw [priority_eq_current]
-  exact Nat.eq_zero_of_le_zero hm
 
 end SymmetricSubgroupAsymptotics.MarkedC4.ActualChosenHistorySchedule

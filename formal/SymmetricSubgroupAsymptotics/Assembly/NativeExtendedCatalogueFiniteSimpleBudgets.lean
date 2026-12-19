@@ -1,6 +1,4 @@
 import SymmetricSubgroupAsymptotics.Assembly.NativeExtendedCatalogueNonaffinePrimitiveRank
-import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGSimpleAutomorphismPolylogBudget
-import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGUniformOuterLogBudget
 
 /-! Uniform finite-menu simple-factor budgets for the actual extended
 classification target. Only the chosen actual finite model is declared

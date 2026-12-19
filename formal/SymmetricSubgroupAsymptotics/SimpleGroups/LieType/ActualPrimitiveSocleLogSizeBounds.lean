@@ -1,6 +1,8 @@
 import SymmetricSubgroupAsymptotics.GroupTheory.FiniteModelPrimitiveOrdinaryBudget
 import SymmetricSubgroupAsymptotics.Analysis.FactorialLogSquaredSubquadraticCount
-import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGSimplePowerFullKernelBudget
+import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.SimplePowerFullSubdirectCount
+import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGNonaffinePrimitivePolylogRank
+import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGFiniteFamilyGeneration
 
 /-! SAME-D elementary size bounds for a genuine faithful local action. -/
 set_option autoImplicit false
@@ -40,10 +42,5 @@ theorem socle_log_le (hr : 2≤Nat.card X) :
       exact_mod_cast socle_power_le_factorial D)
   rw [Real.logb_pow] at hh
   exact hh.trans (FactorialLogSquaredSubquadraticCount.factorial_logb_le (Nat.card X) hr)
-
-theorem simple_card_le_factorial : Nat.card D.Simple≤(Nat.card X).factorial := by
-  obtain ⟨ell,hell⟩ := exists_leastProperIndex D.Simple
-  exact (CFSGSimplePowerFullKernelBudget.simple_card_le_least_index_factorial D ell hell).trans
-    (Nat.factorial_le (PrimitiveSocleLeastIndexDegreeComparison.least_index_le_degree D ell hell))
 
 end SymmetricSubgroupAsymptotics.ActualPrimitiveSocleLogSizeBounds

@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.GroupTheory.CentralExtensionScalarWordIndex
+import SymmetricSubgroupAsymptotics.GroupTheory.ScalarCentrePrimeFieldAction
+import SymmetricSubgroupAsymptotics.GroupTheory.ScalarWordDualAnnihilatorOrbitIndex
+import SymmetricSubgroupAsymptotics.GroupTheory.ActualNormalLayerOrbitIndex
+import SymmetricSubgroupAsymptotics.GroupTheory.CentralLayerOrbitCapacityNumerics
+import Mathlib.LinearAlgebra.Quotient.Card
 import SymmetricSubgroupAsymptotics.GroupTheory.SubgroupInvariantPuncturedSetOrbitIndex
 
 /-! A nonzero dual orbit stays in the punctured annihilator. The

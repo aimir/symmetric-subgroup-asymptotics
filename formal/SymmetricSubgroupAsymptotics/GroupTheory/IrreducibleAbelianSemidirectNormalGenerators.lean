@@ -1,7 +1,7 @@
 module
 
 public import SymmetricSubgroupAsymptotics.GroupTheory.SemidirectAbelianCentralizer
-public import SymmetricSubgroupAsymptotics.GroupTheory.NormalCoverGeneratorTransfer
+public import SymmetricSubgroupAsymptotics.GroupTheory.NormalGeneratorQuotientSocles
 
 @[expose] public section
 
@@ -92,23 +92,6 @@ theorem normal_cover (hφ : Function.Injective φ) (hirr : Irreducible φ)
   rintro g ⟨v, rfl⟩
   have hv : v ∈ S := by rw [hStop]; exact Subgroup.mem_top _
   exact hv
-
-theorem normal_generating_tuples [Nontrivial V]
-    (hφ : Function.Injective φ) (hirr : Irreducible φ)
-    {t : ℕ} (ht : 0 < t)
-    (hH : ∀ N : Subgroup H, N.Normal →
-      ∃ x : Fin t → H, Subgroup.normalClosure (Set.range x) = N) :
-    ∀ N : Subgroup (V ⋊[φ] H), N.Normal →
-      ∃ x : Fin t → V ⋊[φ] H, Subgroup.normalClosure (Set.range x) = N := by
-  obtain ⟨v, hv⟩ := exists_ne (1 : V)
-  have hd : (inl v : V ⋊[φ] H) ∈ (rightHom : V ⋊[φ] H →* H).ker := by
-    rw [MonoidHom.mem_ker, rightHom_inl]
-  have hd1 : (inl v : V ⋊[φ] H) ≠ 1 := by
-    intro h
-    exact hv (inl_injective (h.trans (map_one inl).symm))
-  exact normal_generating_tuples_of_kernel_normal_cover
-    (rightHom : V ⋊[φ] H →* H) rightHom_surjective (inl v) hd hd1
-    (normal_cover φ hφ hirr) ht hH
 
 end IrreducibleAbelianSemidirect
 end SymmetricSubgroupAsymptotics

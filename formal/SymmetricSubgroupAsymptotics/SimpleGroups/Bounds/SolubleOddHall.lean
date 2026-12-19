@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.GroupTheory.NormalTwoKernelOddHall
+import SymmetricSubgroupAsymptotics.GroupTheory.CyclicQuotientOddHall
 import SymmetricSubgroupAsymptotics.Binary.BinaryBySymmetricThree
 
 /-!

@@ -3,7 +3,8 @@ import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.CFSGTypeAIndexReindex
 import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.CFSGTypeAOuterCardinality
 import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.CFSGPSLTwoPermutationDegree
 import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.CFSGPSLTwoOuterBound
-import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.FieldRankIndexOrderNumerics
+import Mathlib.Data.Nat.Log
+import Mathlib.Tactic.Linarith
 
 /-! A literal order-plus-outer budget for EVERY proper subgroup of the
 original A model, including rank one. The higher-rank original root
@@ -74,32 +75,5 @@ theorem typeA_rank_one_order_outer_le_index_eleven (q : CFSG.PrimePower)
       _ ≤ (H.index^2)^4 := Nat.pow_le_pow_left hqm2 4
       _ = H.index^8 := by rw [←pow_mul]
   exact (Nat.mul_le_mul hs ho).trans_eq (by rw [←pow_add])
-
-theorem typeA_order_mul_outer_le_proper_index_log_power
-    (r : ℕ) (hr : 1 ≤ r) (q : CFSG.PrimePower)
-    [IsSimpleGroup (CFSG.Models.A r q)]
-    (H : Subgroup (CFSG.Models.A r q)) (hH : H≠⊤) :
-    Nat.card (CFSG.Models.A r q)*Nat.card (Outer (CFSG.Models.A r q)) ≤
-      H.index^(4*Nat.log 2 H.index+23) := by
-  have hm : 2 ≤ H.index := H.one_lt_index_of_ne_top hH
-  by_cases hone : r=1
-  · subst r
-    exact (typeA_rank_one_order_outer_le_index_eleven q H hH).trans
-      (Nat.pow_le_pow_right (by omega) (by omega))
-  · have hr2 : 2 ≤ r := by omega
-    have hq : 2 ≤ q.order := q.prime_isPrime.two_le.trans
-      (Nat.le_self_pow (Nat.ne_of_gt q.exponent_pos) q.prime)
-    have hi := typeA_higher_field_power_le_proper_index r hr2 q H hH
-    have hs : Nat.card (CFSG.Models.A r q) ≤ H.index^(4*Nat.log 2 H.index+1) :=
-      (typeA_order_le_matrix_power r q).trans
-        ((Nat.pow_le_pow_right (by omega : 0<q.order)
-          (by nlinarith : (r+1)^2≤2*(r+1)^2)).trans
-          (FieldRankIndexOrderNumerics.matrix_power_le_index_log_power q.order r H.index hq hr2 hi))
-    calc
-      Nat.card (CFSG.Models.A r q)*Nat.card (Outer (CFSG.Models.A r q)) ≤
-          H.index^(4*Nat.log 2 H.index+1)*H.index^2 := Nat.mul_le_mul hs
-        (typeA_higher_outer_card_le_index_square r hr2 q H hH)
-      _ = H.index^(4*Nat.log 2 H.index+3) := by rw [←pow_add]
-      _ ≤ H.index^(4*Nat.log 2 H.index+23) := Nat.pow_le_pow_right (by omega) (by omega)
 
 end SymmetricSubgroupAsymptotics.CFSGTypeAProperIndexOrderBudget

@@ -1,5 +1,4 @@
 import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineDegreeEightSixteenCharacterIntervalSource
-import SymmetricSubgroupAsymptotics.Binary.BinaryAffineSmallCatalogueBridge
 import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineDegreeEightActualSocleGenerators
 
 /-! Complete source for the actual degree8 exceptional cells, keeping

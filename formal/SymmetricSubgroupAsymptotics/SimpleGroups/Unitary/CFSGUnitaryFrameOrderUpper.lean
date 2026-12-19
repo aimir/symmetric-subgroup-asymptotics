@@ -2,7 +2,7 @@ import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.CFSGUnitarySignedHermit
 import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.CFSGQuadraticHermitianScaledBasis
 import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.FiniteHermitianScaledSpecialOrderBound
 import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.CFSGUnitarySpecialIsometryEquiv
-import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.CFSGUnitaryOriginalOrderUpper
+import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.CFSGUnitaryRankTwoTorus
 
 /-! A sharp universal order envelope for the ORIGINAL unitary models.
 The signed matrix is normalized by t^r, actual Gram--Schmidt gives its

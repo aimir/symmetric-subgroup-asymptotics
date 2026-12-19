@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Binary.Four.BinaryFourAugmentationActions
 import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7SmallModelToolkit
-import SymmetricSubgroupAsymptotics.GroupTheory.DirectProductNormalGenerators
+import SymmetricSubgroupAsymptotics.GroupTheory.FiniteNormalChainGenerators
 import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
 
 /-! The actual Klein-by-three complement has a normal chain. This follows
@@ -126,12 +126,6 @@ theorem binary_subgroup_total (A B : Subgroup (Multiplicative Scalar)) : A ≤ B
   rcases A.eq_bot_or_eq_top_of_prime_card with h | h
   · left; rw [h]; exact bot_le
   · right; rw [h]; exact le_top
-
-theorem product_normalGen_le_two (N : Subgroup (Complement × Multiplicative Scalar))
-    [N.Normal] : MarkedC4.normalGen N ≤ 2 := by
-  obtain ⟨x, hx⟩ := normal_generating_pairs_prod_of_normal_total normal_total
-    (fun A B _ _ => binary_subgroup_total A B) N inferInstance
-  exact normalGen_le_of_fin_tuple x hx
 
 end BinaryKleinTernaryNormalChain
 end SymmetricSubgroupAsymptotics

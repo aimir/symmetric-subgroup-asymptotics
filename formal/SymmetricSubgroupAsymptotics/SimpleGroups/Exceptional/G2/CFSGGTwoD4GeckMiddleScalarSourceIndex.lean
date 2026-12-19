@@ -1,4 +1,8 @@
-import SymmetricSubgroupAsymptotics.GroupTheory.CentralExtensionScalarWordIndex
+import SymmetricSubgroupAsymptotics.GroupTheory.ScalarCentrePrimeFieldAction
+import SymmetricSubgroupAsymptotics.GroupTheory.ScalarWordDualAnnihilatorOrbitIndex
+import SymmetricSubgroupAsymptotics.GroupTheory.ActualNormalLayerOrbitIndex
+import SymmetricSubgroupAsymptotics.GroupTheory.CentralLayerOrbitCapacityNumerics
+import Mathlib.LinearAlgebra.Quotient.Card
 import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.CentralExtensionScalarPairingTransport
 import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.G2.CFSGGTwoD4GeckMiddleScalarTorus
 
@@ -41,25 +45,5 @@ theorem scalar_words (hthree : (3 : K) ≠ 0) (a : Kˣ) (b : K) :
 
 def highestElement : sourceNormalizer K :=
   ((radicalEquiv K).symm (central K (Multiplicative.ofAdd (1 : K)))).val
-
-theorem source_index_le_of_highest_motion (hthree : (3 : K) ≠ 0)
-    (p : ℕ) [Fact p.Prime] [CharP K p]
-    (M : Subgroup (sourceNormalizer K)) (hM : highestElement K ∉ M) :
-    Nat.card K^2*(Nat.card K-1) ≤ M.index :=
-  CentralExtensionScalarWordIndex.index_le_of_scalar_words (radical K) (sourceData K hthree)
-    p 2 (by simp only [Module.finrank_fintype_fun_eq_card,Fintype.card_fin])
-    (scalarAction K hthree) (scalarAction_apply K hthree)
-    (fun a => ⟨scalarTorus K a,scalar_words K hthree a⟩) M hM
-
-theorem degree_le_of_highest_motion (hthree : (3 : K) ≠ 0)
-    (p : ℕ) [Fact p.Prime] [CharP K p]
-    {X : Type*} [Finite X] [MulAction (sourceNormalizer K) X]
-    (x : X) (hx : highestElement K • x ≠ x) :
-    Nat.card K^2*(Nat.card K-1) ≤ Nat.card X := by
-  calc
-    _ ≤ (MulAction.stabilizer (sourceNormalizer K) x).index :=
-      source_index_le_of_highest_motion K hthree p _ hx
-    _ = (MulAction.orbit (sourceNormalizer K) x).ncard := MulAction.index_stabilizer _ _
-    _ ≤ Nat.card X := Set.ncard_le_card _
 
 end SymmetricSubgroupAsymptotics.CFSGGTwoD4GeckMiddleScalarSourceIndex

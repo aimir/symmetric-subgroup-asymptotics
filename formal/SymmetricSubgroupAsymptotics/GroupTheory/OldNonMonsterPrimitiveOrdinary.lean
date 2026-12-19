@@ -1,6 +1,5 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Primitive.PrimitiveOrdinaryLieCFSGReduction
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Bounds.TraceyOrdinaryRetainedIndexResidual
 public import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleTitsCompleteOrdinary
 public import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleJFourCompleteOrdinary

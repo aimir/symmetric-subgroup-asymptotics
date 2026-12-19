@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.Markers.CFSGSolubleWreathContainersRate
-import SymmetricSubgroupAsymptotics.Markers.MarkedC4ConstructedLargeOrbitMoment
+import SymmetricSubgroupAsymptotics.Markers.MarkedC4ContainerRelativeEncoding
 
 /-! The actual constructed soluble cover pays the large-orbit marked
 encoding without a labelled-transitive-count hypothesis. Each original

@@ -1,6 +1,11 @@
 import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.Mathieu.CFSGMathieuTwelveActualRepresentation
 import SymmetricSubgroupAsymptotics.GroupTheory.SimpleTwoGeneratorConjugateNormalClosure
-import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.Mathieu.TwelvePointTernarySylowNormalizerSolvable
+import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.Mathieu.PrimeFrattiniSmallRankAutomorphismDivisor
+import SymmetricSubgroupAsymptotics.GroupTheory.FiniteNormalizerCardDivisor
+import SymmetricSubgroupAsymptotics.GroupTheory.BurnsideTwoPrimeSolvability
+import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGGoodSylowOfTwoPSubgroups
+import Mathlib.GroupTheory.Perm.Centralizer
+import Mathlib.NumberTheory.Divisors
 import Mathlib.Tactic.FinCases
 
 /-! The inherited simple pinned M12 presentation has good Sylow prime3.
@@ -79,24 +84,5 @@ theorem conjugate_zpowers_sup_eq_top [IsSimpleGroup Model] :
   rw [sup_comm]
   exact SimpleTwoGeneratorConjugateNormalClosure.zpowers_sup_eq_top
     pinnedX pinnedY pinnedX_square pinnedY_ne_one presentation_pair_closure
-
-theorem goodSylowPrime [Finite Model] [IsSimpleGroup Model] :
-    CFSGReduction.GoodSylowPrime Model 3 := by
-  letI : MulAction Model (Fin 12) := MulAction.compHom (Fin 12)
-    CFSGMathieuTwelveActualRepresentation.permutationRepresentation
-  letI : FaithfulSMul Model (Fin 12) := {
-    eq_of_smul_eq_smul := fun {a b} hab =>
-      CFSGMathieuTwelveActualRepresentation.permutationRepresentation_injective
-        (Equiv.Perm.ext hab) }
-  apply TwelvePointTernarySylowNormalizerSolvable.goodSylowPrime_of_two_p_subgroups
-    (Subgroup.zpowers (pinnedX * pinnedY * pinnedX⁻¹)) conjugate_zpowers_isPGroup
-    CFSGMathieuTwelveActualRepresentation.card_dvd pinnedY pinnedY_order
-  · have he : MulAction.toPermHom Model (Fin 12) pinnedY =
-        CFSGMathieuTwelveActualRepresentation.permutationRepresentation pinnedY := by
-      ext i
-      rfl
-    rw [he]
-    exact pinnedY_cycleType
-  · exact conjugate_zpowers_sup_eq_top
 
 end SymmetricSubgroupAsymptotics.CFSGMathieuTwelveGoodSylowThree

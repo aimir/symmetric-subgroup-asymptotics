@@ -2,7 +2,7 @@ module
 
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.D.CFSGOrthogonalDRootBasisAction
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Symplectic.CFSGSymplecticSimpleWeyl
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.CFSGMatrixDisjointPairRotations
+public import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGMatrixPairRotationAction
 
 @[expose] public section
 
@@ -33,18 +33,6 @@ theorem chainWeylMatrix_rotation (r : ℕ) (i : Fin r) :
       (1 + (-1 : K) • CFSGSymplecticSerreMatrices.positive K (r + 1) i.castSucc) = _ at hs
   simpa only [chainWeylMatrix, hp, hn, neg_one_smul, one_smul,
     ← sub_eq_add_neg] using hs
-
-theorem chainWeylMatrix_four (r : ℕ) (i : Fin r) : chainWeylMatrix K r i ^ 4 = 1 := by
-  have hi : i.castSucc ≠ i.succ := by
-    intro h
-    have hv := congrArg Fin.val h
-    change i.val = i.val + 1 at hv
-    omega
-  rw [chainWeylMatrix_rotation]
-  apply CFSGMatrixPairRotation.disjoint_rotation_four
-  · exact fun h => hi (Sum.inl.inj h)
-  · exact fun h => hi (Sum.inr.inj h)
-  all_goals intro h; cases h
 
 theorem chainWeylMatrix_nonscalar (r : ℕ) (i : Fin r) (c : K) :
     chainWeylMatrix K r i ≠ c • (1 : Mat K (r + 1)) := by

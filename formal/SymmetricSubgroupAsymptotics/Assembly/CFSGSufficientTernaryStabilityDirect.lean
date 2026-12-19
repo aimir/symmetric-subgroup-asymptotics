@@ -1,9 +1,6 @@
 import SymmetricSubgroupAsymptotics.Assembly.CFSGSufficientSmallPrimitiveHeadsDirect
 import SymmetricSubgroupAsymptotics.Assembly.CFSGSufficientTenTwelveHeads
-import SymmetricSubgroupAsymptotics.GroupTheory.TransitiveTernaryRelaxedStabilityWithoutCatalogue
-import SymmetricSubgroupAsymptotics.GroupTheory.TransitiveTernaryStabilityAwayFromTen
-import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryRelaxedHighImprimitiveDegrees
-import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryRelaxedHighActionDegrees
+import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryRelaxedStabilityArithmetic
 
 /-! Direct actual-head forwarding; the ordinary primitive normal-generator input is absent.
 

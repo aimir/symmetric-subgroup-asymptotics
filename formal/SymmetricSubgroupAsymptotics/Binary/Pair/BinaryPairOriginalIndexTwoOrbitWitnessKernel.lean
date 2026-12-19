@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairOriginalRadicalDisplacements
+import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairOriginalCoordinateRepresentation
 import SymmetricSubgroupAsymptotics.Binary.IntrinsicRadicalIndexTwoOrbitWitnessKernel
 
 /-! Original pair coordinates retain the whole radical when applying the

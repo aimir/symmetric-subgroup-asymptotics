@@ -42,30 +42,6 @@ noncomputable def
   | .inl block => .inl block.toSemisimpleCompressionData
   | .inr source => .inr source
 
-/-- T1 with the exact global block lifting discharged. -/
-theorem T1_of_preE7_actualBlockCompression_or_sourceOrYonedaTop_data
-    (lit : PreE7CharacterLiterature)
-    (hgen : PermutationSubgroupGeneratorBound)
-    (hRDT : MarkedC4.RDTMarkedC4ReductionInput)
-    (hTracey : TraceyBinaryFormulaInput)
-    (hExceptional : TraceyBinaryExceptionalThreeInput)
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    (hKP : KovacsPraegerAbelianizationBound)
-    (hLMM : LucchiniMenegazzoMorigiTransitiveCountInput)
-    (hOuter : SemisimpleOuterFactorPermutationBound)
-    (D : ∀ w (t : PreE7NumericalTerminalIndex w),
-      PreE7ActualBlockCompressionOrSourceOrYonedaTopData w t.action)
-    (hcoarse : FusionCoarseEstimate (fun n => (subgroupCount n : ℝ)))
-    (hFS : FusariSpigaBinaryNormalSubgroupInput) : T1 :=
-  T1_of_preE7_semisimpleCompression_or_sourceOrYonedaTop_data
-    lit hgen hRDT hTracey hExceptional hChief hWeight hPrimitive h18 hKP hLMM
-    hOuter
-    (fun w t => (D w t).toCompressionOrSourceOrYonedaTopData)
-    hcoarse hFS
-
 /-- Final local structural alternatives.  Primitive actions use their own
 local quotient; imprimitive actions use one actual minimal block; all affine,
 soluble and exceptional branches may instead supply an already integrated
@@ -88,32 +64,6 @@ noncomputable def
   | .imprimitive data => .inl data.toSemisimpleCompressionData
   | .source data => .inr data
 
-/-- T1 after all global compression and exact-block arguments have been
-discharged.  The remaining exhaustion theorem is local on a primitive action
-or an actual primitive block component. -/
-theorem T1_of_preE7_localCompression_or_sourceOrYonedaTop_data
-    (lit : PreE7CharacterLiterature)
-    (hgen : PermutationSubgroupGeneratorBound)
-    (hRDT : MarkedC4.RDTMarkedC4ReductionInput)
-    (hTracey : TraceyBinaryFormulaInput)
-    (hExceptional : TraceyBinaryExceptionalThreeInput)
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    (hKP : KovacsPraegerAbelianizationBound)
-    (hLMM : LucchiniMenegazzoMorigiTransitiveCountInput)
-    (hOuter : SemisimpleOuterFactorPermutationBound)
-    (D : ∀ w (t : PreE7NumericalTerminalIndex w),
-      PreE7LocalCompressionOrSourceOrYonedaTopData w t.action)
-    (hcoarse : FusionCoarseEstimate (fun n => (subgroupCount n : ℝ)))
-    (hFS : FusariSpigaBinaryNormalSubgroupInput) : T1 :=
-  T1_of_preE7_semisimpleCompression_or_sourceOrYonedaTop_data
-    lit hgen hRDT hTracey hExceptional hChief hWeight hPrimitive h18 hKP hLMM
-    hOuter
-    (fun w t => (D w t).toCompressionOrSourceOrYonedaTopData)
-    hcoarse hFS
-
 /-- Primitive-socle-facing final alternatives.  The uniform branches retain
 the factor count, least index and outer order; only the bounded almost-simple
 branch uses a direct finite certificate. -/
@@ -133,31 +83,6 @@ noncomputable def
   | .primitive data => .primitive data.toPrimitiveLocalCompressionData
   | .imprimitive data => .imprimitive data.toLocalCompressionData
   | .source data => .source data
-
-/-- T1 from the exact primitive-socle compression certificate or an already
-integrated affine/soluble/exceptional/Yoneda source. -/
-theorem T1_of_preE7_primitiveCompression_or_sourceOrYonedaTop_data
-    (lit : PreE7CharacterLiterature)
-    (hgen : PermutationSubgroupGeneratorBound)
-    (hRDT : MarkedC4.RDTMarkedC4ReductionInput)
-    (hTracey : TraceyBinaryFormulaInput)
-    (hExceptional : TraceyBinaryExceptionalThreeInput)
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    (hKP : KovacsPraegerAbelianizationBound)
-    (hLMM : LucchiniMenegazzoMorigiTransitiveCountInput)
-    (hOuter : SemisimpleOuterFactorPermutationBound)
-    (D : ∀ w (t : PreE7NumericalTerminalIndex w),
-      PreE7PrimitiveCompressionOrSourceOrYonedaTopData w t.action)
-    (hcoarse : FusionCoarseEstimate (fun n => (subgroupCount n : ℝ)))
-    (hFS : FusariSpigaBinaryNormalSubgroupInput) : T1 :=
-  T1_of_preE7_localCompression_or_sourceOrYonedaTop_data
-    lit hgen hRDT hTracey hExceptional hChief hWeight hPrimitive h18 hKP hLMM
-    hOuter
-    (fun w t => (D w t).toLocalCompressionOrSourceOrYonedaTopData)
-    hcoarse hFS
 
 end Non2UnipotentPrefixFiniteMenu
 end SymmetricSubgroupAsymptotics

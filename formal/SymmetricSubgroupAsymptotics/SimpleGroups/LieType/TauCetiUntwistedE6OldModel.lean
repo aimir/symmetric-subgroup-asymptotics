@@ -2,7 +2,7 @@ import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.TauCetiUniformE6Origina
 import SymmetricSubgroupAsymptotics.External.CFSG.Parameters
 import CFSG.Adapters.TauCetiExceptional.MinusculeBridgeE
 import CFSG.Adapters.TauCetiExceptional.BigCellG2Three
-import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGEvenFiniteFieldFrobeniusNarrowE
+import CFSG.LocalAnalysis.ComponentInitial.FieldFiniteAutomorphism
 import CFSG.Adapters.TauCetiExceptional.EvenDegree
 import CFSG.Adapters.TauCetiExceptional.EvenConj
 import CFSG.Adapters.TauCetiExceptional.BigCellEndgameE

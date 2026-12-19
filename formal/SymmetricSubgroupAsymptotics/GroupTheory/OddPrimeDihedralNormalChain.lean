@@ -1,6 +1,7 @@
 module
 
-public import SymmetricSubgroupAsymptotics.GroupTheory.DihedralFiveNormalChain
+public import SymmetricSubgroupAsymptotics.GroupTheory.NormalChainSocleGenerators
+public import Mathlib.GroupTheory.SpecificGroups.Dihedral
 public import SymmetricSubgroupAsymptotics.GroupTheory.FiniteNormalChainGenerators
 
 @[expose] public section

@@ -2,7 +2,7 @@ import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.Native.NativeFinitePair
 import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.Native.CFSGNativeGTwoFFourCarrierData
 import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.TauCetiNativeGTwoTwoGeneration
 import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.TauCetiNativeFFourTwoGenerationExceptTwo
-import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.TauCetiNativeGTwoFFourSolubleGeneration
+import SymmetricSubgroupAsymptotics.SimpleGroups.CFSGSemisimpleSolubleGeneration
 import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.TauCetiNativeGTwoFFourLeastIndexSquare
 import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.TauCetiNativeFFourFieldTwoAllFactorCoarse
 
@@ -22,14 +22,6 @@ theorem goodSylow (i : Index) : ∃ p, GoodSylowPrime (Model i) p := by
   | finite j => exact NativeFinitePairModelPayload.goodSylow j
   | g2 q hv => exact ⟨q.p, TauCetiNativeGTwoFFourGoodSylow.nativeGTwo_goodSylowPrime q hv⟩
   | f4 q hv => exact ⟨q.p, TauCetiNativeGTwoFFourGoodSylow.nativeFFour_goodSylowPrime q hv⟩
-
-theorem soluble_plus_one (i : Index) :
-    ∃ (N : Subgroup (Model i)) (g : Model i), Group.IsSolvable N ∧
-      Subgroup.closure (({g} : Set (Model i)) ∪ N) = ⊤ := by
-  cases i with
-  | finite j => exact NativeFinitePairModelPayload.soluble_plus_one j
-  | g2 q hv => exact TauCetiNativeGTwoFFourSolubleGeneration.g2_soluble_plus_one q hv
-  | f4 q hv => exact TauCetiNativeGTwoFFourSolubleGeneration.f4_soluble_plus_one q hv
 
 theorem sufficient_index (i : Index) [IsSimpleGroup (Model i)]
     (ell : ℕ) (hell : LeastProperIndex (Model i) ell) :

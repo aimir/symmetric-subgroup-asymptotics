@@ -1,6 +1,7 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Nonbinary.SmallC.C1LowNormalized
+public import SymmetricSubgroupAsymptotics.Nonbinary.SmallC.C1LowCone
+public import SymmetricSubgroupAsymptotics.Capacity.FusionArbitraryWidth
 public import SymmetricSubgroupAsymptotics.GroupTheory.PrimeRelativeCharacters
 public import SymmetricSubgroupAsymptotics.Capacity.FusionPhysicalCount
 
@@ -79,15 +80,5 @@ theorem ternaryPhysicalPredicate_low_natural (m : ℕ)
   intro c H hH
   exact (ternaryPhysicalPredicate_low_iff m P _).mpr
     (h c H ((ternaryPhysicalPredicate_low_iff m P H).mp hH))
-
-/-- The low-cone numerical row is installed for every original natural
-surviving family, without a separate low-cone invariance assumption. -/
-theorem c1Low_physical_normalized_of_natural (m : ℕ)
-    (P : Subgroup (TernaryCyclic×Equiv.Perm (Fin m)) → Prop)
-    (hP : FusionOrbitNatural ternaryRegularAction (TernaryPhysicalPredicate P)) :
-    (Nat.card (FusionOrbitFamily ternaryRegularAction
-      (TernaryPhysicalPredicate (C1LowGraphPredicate m P))):ℝ)/exactBenchmark (m+3) ≤
-        c1LowKernel m*((subgroupCount m:ℝ)/exactBenchmark m) :=
-  c1Low_physical_normalized m P (ternaryPhysicalPredicate_low_natural m P hP)
 
 end SymmetricSubgroupAsymptotics

@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.CFSGFiniteImageCoordinateSpan
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.F4.CFSGFFourIntegralRealization
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.F4.CFSGFFourE6NormSimpleCoefficientPilot
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.F4.CFSGFFourE6NormQuotientStepEntries
@@ -20,7 +20,7 @@ open CFSG.Models.Chevalley CFSGFFourSerreMatrices
 open CFSGExceptionalNormTwoBases CFSGExceptionalCartanPositiveDefinite
 open CFSGNormTwoRootPairing CFSGNormTwoGeckColumns
 open CFSGFFourE6NormQuotientCoefficientPilot CFSGFFourE6NormSimpleCoefficientPilot
-open CFSGFFourE6NormQuotientStepEntries CFSGFiniteImageCoordinateSpan
+open CFSGFFourE6NormQuotientStepEntries
 local instance : DecidableEq (Roots CartanMatrix.E₆):=Classical.decEq _
 local notation "A" => CartanMatrix.F₄
 
@@ -85,10 +85,5 @@ theorem coordinates_generator (i:Fin 4) :
 
 def simpleSpace : Submodule ℚ (RationalLie A) :=
   Submodule.span ℚ (Set.range (fun i:Fin 4=>generator A (.E i)))
-
-theorem rationalRepresentation_injective_on_simpleSpace :
-    Set.InjOn rationalRepresentation (simpleSpace:Set (RationalLie A)) :=
-  injective_on_span rationalRepresentation.toLinearMap (fun i:Fin 4=>generator A (.E i))
-    coordinates coordinates_generator
 
 end SymmetricSubgroupAsymptotics.CFSGFFourOriginalSimpleImageCoordinates

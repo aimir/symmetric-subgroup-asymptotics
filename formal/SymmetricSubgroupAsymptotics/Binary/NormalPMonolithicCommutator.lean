@@ -1,5 +1,6 @@
 import SymmetricSubgroupAsymptotics.GroupTheory.NormalPSubgroupSimpleFixed
-import SymmetricSubgroupAsymptotics.GroupTheory.RepresentationNormalCoinvariantSchurHead
+import SymmetricSubgroupAsymptotics.GroupTheory.RepresentationCoinvariantHead
+import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineBottomFibre
 
 /-! Rigidity from an irreducible normal-p fixed space.
 If the actual fixed space is a simple subrepresentation, it is contained
@@ -109,30 +110,6 @@ theorem fixed_le_commutator_of_not_le_fixed [Finite V] (hP : IsPGroup p P)
     (hE : ¬ E ≤ fixed rho P) : fixed rho P ≤ commutator rho P E :=
   fixed_le_of_ne_bot rho P hP hatom (commutator rho P E)
     (fun h => hE ((commutator_eq_bot_iff rho P E).mp h))
-
-/-- This is the precise vanishing used in a middle-layer Hom estimate.
-Both the source E and the target action remain the original ones. -/
-theorem intertwiner_kills_fixed [Finite V] (hP : IsPGroup p P)
-    (hatom : IsAtom (fixed rho P)) (E : Subrepresentation rho)
-    (hE : ¬ E ≤ fixed rho P)
-    {W : Type} [AddCommGroup W] [Module (ZMod p) W]
-    (sigma : Representation (ZMod p) G W)
-    (hfix : ∀ (g : P) (w : W), sigma g w = w)
-    (f : E.toRepresentation.IntertwiningMap sigma)
-    (v : V) (hv : v ∈ fixed rho P) :
-    f ⟨v, commutator_le rho P E
-      (fixed_le_commutator_of_not_le_fixed rho P hP hatom E hE hv)⟩ = 0 := by
-  have hc := fixed_le_commutator_of_not_le_fixed rho P hP hatom E hE hv
-  obtain ⟨u, hu, heq⟩ := Submodule.mem_map.mp hc
-  let descended := intertwiningNormalCoinvariantsEquiv
-    E.toRepresentation sigma P hfix f
-  have hu0 : f u = 0 := by
-    change descended
-      (Representation.Coinvariants.mk (E.toRepresentation.comp P.subtype) u) = 0
-    rw [(Representation.Coinvariants.mk_eq_zero _).mpr hu]
-    exact map_zero descended
-  have hueq : u = ⟨v, commutator_le rho P E hc⟩ := Subtype.ext heq
-  exact hueq ▸ hu0
 
 end SymmetricSubgroupAsymptotics.NormalPMonolithicCommutator
 

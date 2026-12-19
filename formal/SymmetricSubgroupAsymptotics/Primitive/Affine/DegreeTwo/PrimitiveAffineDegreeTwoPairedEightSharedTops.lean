@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoPairedEightAffineLiteralTops
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoPairedEightNaturalTops
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoPairTopCatalogues
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoRelativeKernelAnchor
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoPairedEightTop
 
 /-!
@@ -39,19 +39,6 @@ noncomputable def interface : Fin 24 → DegreeTwoPairTopFiniteInterface 8 :=
   Fin.cases top17 <| Fin.cases top18 <| Fin.cases top19 <| Fin.cases top20 <|
   Fin.cases top21 <| Fin.cases top22 <| Fin.cases top23 <|
   Fin.cases top24 Fin.elim0
-
-/-- Fill the paired-eight field of the count-sixteen catalogue with the
-reused complete interfaces.  Only the three genuinely degree-sixteen
-families remain to be supplied by the width-16 producer. -/
-noncomputable def sixteenCatalogue
-    (zero16 : Fin 29 → DegreeTwoPairTopFiniteInterface 16)
-    (twoAffine16 : Fin 15 → DegreeTwoPairTopFiniteInterface 16)
-    (primitive16 : Fin 20 → DegreeTwoPairTopFiniteInterface 16) :
-    DegreeTwoSixteenPairTopFiniteCatalogue where
-  paired8 := interface
-  zero16 := zero16
-  twoAffine16 := twoAffine16
-  primitive16 := primitive16
 
 end DegreeTwoPairedEightSharedTops
 end PrimitiveAffineImprimitiveBlockTransfer

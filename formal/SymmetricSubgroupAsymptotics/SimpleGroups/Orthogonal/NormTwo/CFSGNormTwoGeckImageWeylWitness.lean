@@ -3,7 +3,9 @@ module
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoGeckNoncentralMatrix
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoGeckImageFourthCoefficient
 public import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.Serre.CFSGSerreQuadraticRootFixed
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.CFSGProjectiveLinearEvenOrder
+public import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.GroupTheory.OrderOfElement
 
 @[expose] public section
 
@@ -87,18 +89,5 @@ theorem imageWeyl_not_center (i : Fin r) :
   have hv := congrArg Subtype.val he
   rw [action_val,hWy] at hv
   exact CFSGNormTwoGeckNoncentralMatrix.root_does_not_fix_weyl_root A hs hp b s K i hv
-
-theorem imageProjective_even_card (i : Fin r) :
-    Even (Nat.card (imageGroup A hs hp b s hsimple K⧸
-      Subgroup.center (imageGroup A hs hp b s hsimple K))) := by
-  let q := QuotientGroup.mk' (Subgroup.center (imageGroup A hs hp b s hsimple K))
-  apply CFSGProjectiveLinearEvenOrder.even_card_of_nontrivial_fourth_root
-    (q (imageWeyl A hs hp b s hsimple K i))
-  · intro h
-    exact imageWeyl_not_center A hs hp b s hsimple K i ((QuotientGroup.eq_one_iff _).mp h)
-  · have hw : (imageWeyl A hs hp b s hsimple K i)^4=1 :=
-      imageWeyl_four A hs hp b s hsimple K i
-    exact (map_pow q (imageWeyl A hs hp b s hsimple K i) 4).symm.trans
-      ((congrArg q hw).trans (map_one q))
 
 end SymmetricSubgroupAsymptotics.CFSGNormTwoGeckImageWeylWitness

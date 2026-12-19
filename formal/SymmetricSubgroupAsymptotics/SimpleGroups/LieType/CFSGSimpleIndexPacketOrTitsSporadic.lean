@@ -103,19 +103,4 @@ theorem model_packet_or_remaining (i : CFSG.Index)
 variable {G X : Type} [Group G] [Finite G] [Finite X] [MulAction G X]
     (D : NonaffineData G X)
 
-theorem factor_packet_or_actual_remaining_model (hCFSG : CFSG.CFSGClassification) :
-    (∀ ell : ℕ, LeastProperIndex D.Simple ell →
-      ell^2 < Nat.card D.Simple ∧
-        SufficientOuterOrderBudget ell (Nat.card (Outer D.Simple))) ∨
-      ∃ i : CFSG.Index, RemainingModel i ∧ Nonempty (D.Simple ≃* i.Model) := by
-  obtain ⟨i, ⟨e⟩⟩ := hCFSG.classify D.Simple
-  letI : Finite i.Model := Finite.of_equiv D.Simple e.toEquiv
-  letI : IsSimpleGroup i.Model := e.symm.isSimpleGroup
-  have hn : ¬ IsMulCommutative i.Model := by
-    intro h
-    exact D.noncommutative ((isMulCommutative_congr e).mpr h)
-  rcases model_packet_or_remaining i hn with hb | hi
-  · exact Or.inl (sufficientSimpleIndexBounds_of_mulEquiv e hb)
-  · exact Or.inr ⟨i, hi, ⟨e⟩⟩
-
 end SymmetricSubgroupAsymptotics.CFSGSimpleIndexPacketOrTitsSporadic

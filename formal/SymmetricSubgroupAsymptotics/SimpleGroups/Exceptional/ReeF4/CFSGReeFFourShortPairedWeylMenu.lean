@@ -1,6 +1,9 @@
 module
 
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.ReeF4.CFSGReeFFourFixedOrderUpper
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.ReeF4.CFSGReeFFourFinitePairedWeylMenu
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.ReeF4.CFSGReeFFourFixedDiagonalCardinality
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.F4.CFSGFFourE6FixedPositiveCardinality
+public import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.FiniteFourFactorCoverCardinality
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.ReeF4.CFSGReeFFourWeightedBruhatNumerics
 
 @[expose] public section
@@ -23,7 +26,7 @@ open CFSGSignedCartanReflections CFSGNormTwoCoordinateLatticeWord
 open CFSGExceptionalCartanPositiveDefinite
 open CFSGReeFFourFieldParameters CFSGReeFFourFixedModelEquivalence
 open CFSGReeFFourFixedPositiveFamilies CFSGReeFFourFixedBruhatCover
-open CFSGReeFFourPairedModelWords CFSGReeFFourFixedOrderUpper
+open CFSGReeFFourPairedModelWords
 
 def shortLength (i : Fin 16) : ℕ := if i.val=15 then 8 else (i.val+1)/2
 

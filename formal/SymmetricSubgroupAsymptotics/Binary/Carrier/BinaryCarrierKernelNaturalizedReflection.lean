@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Binary.Carrier.BinaryCarrierTransportNaturality
+public import SymmetricSubgroupAsymptotics.Binary.Carrier.BinaryCarrierVaryingAxisRecovery
 
 @[expose] public section
 
@@ -30,7 +30,6 @@ open scoped Classical
 namespace SymmetricSubgroupAsymptotics.BinaryCarrierKernelNaturalizedReflection
 
 open SymmetricSubgroupAsymptotics
-open BinaryCarrierTransportNaturality
 
 variable {ι : Type*} [Finite ι] [DecidableEq ι]
   {U₁ U₂ P₁ P₂ Q₁ Q₂ : ι → Type*}
@@ -117,86 +116,6 @@ def refl
   · rfl
 
 end QuotientSquare
-
-/-- Kernel-first simultaneous reflection.  The complete source relation is
-recovered after, and only after, every local quotient square has been built
-from the replacement kernels exposed by target equality. -/
-theorem source_map_eq_of_transport_map_eq
-    (alpha₁ : ∀ i, U₁ i →* Q₁ i)
-    (alpha₂ : ∀ i, U₂ i →* Q₂ i)
-    (beta₁ : ∀ i, P₁ i →* Q₁ i)
-    (beta₂ : ∀ i, P₂ i →* Q₂ i)
-    (eU : ∀ i, U₁ i ≃* U₂ i)
-    (eP : ∀ i, P₁ i ≃* P₂ i)
-    (H : Subgroup (∀ i, U₁ i)) (K : Subgroup (∀ i, U₂ i))
-    (haxisH : ∀ i, carrierAxis H i = (alpha₁ i).ker)
-    (haxisK : ∀ i, carrierAxis K i = (alpha₂ i).ker)
-    (beta₂Surjective : ∀ i, Function.Surjective (beta₂ i))
-    (naturalize : KernelNaturalizer
-      alpha₁ alpha₂ beta₁ beta₂ eU eP)
-    (htarget :
-      (carrierTransport alpha₁ beta₁ H).map
-          (productEquiv eP).toMonoidHom =
-        carrierTransport alpha₂ beta₂ K) :
-    H.map (productEquiv eU).toMonoidHom = K := by
-  have hkernel := replacementKernels_map_eq_of_transport_map_eq
-    alpha₁ alpha₂ beta₁ beta₂ eP H K
-    haxisH haxisK htarget
-  let S : ∀ i, QuotientSquare (alpha₁ i) (alpha₂ i)
-      (beta₁ i) (beta₂ i) (eU i) (eP i) :=
-    fun i => naturalize i (hkernel i)
-  have haxisMapped : ∀ i, (alpha₂ i).ker ≤
-      carrierAxis (H.map (productEquiv eU).toMonoidHom) i := by
-    intro i
-    rw [← (S i).alphaKer_map_eq,← haxisH i]
-    exact (carrierAxis_map_productEquiv eU H i).le
-  exact BinaryCarrierTransportNaturality.source_map_eq_of_carrierTransport_map_eq
-    alpha₁ alpha₂ beta₁ beta₂ eU eP
-    (fun i => (S i).quotientEquiv)
-    (fun i => (S i).alpha_intertwine)
-    (fun i => (S i).beta_intertwine)
-    beta₂Surjective H K haxisMapped
-    (fun i => (haxisK i).ge) htarget
-
-/-- Displayed-ambient form of kernel-first reflection.  The compatible
-replacement-product square is cancelled through the faithful right-hand
-embedding before any quotient equivalence is constructed. -/
-theorem source_map_eq_of_ambientTransport_map_eq
-    {D₁ D₂ : Type*} [Group D₁] [Group D₂]
-    (alpha₁ : ∀ i, U₁ i →* Q₁ i)
-    (alpha₂ : ∀ i, U₂ i →* Q₂ i)
-    (beta₁ : ∀ i, P₁ i →* Q₁ i)
-    (beta₂ : ∀ i, P₂ i →* Q₂ i)
-    (eU : ∀ i, U₁ i ≃* U₂ i)
-    (eP : ∀ i, P₁ i ≃* P₂ i)
-    (H : Subgroup (∀ i, U₁ i)) (K : Subgroup (∀ i, U₂ i))
-    (haxisH : ∀ i, carrierAxis H i = (alpha₁ i).ker)
-    (haxisK : ∀ i, carrierAxis K i = (alpha₂ i).ker)
-    (beta₂Surjective : ∀ i, Function.Surjective (beta₂ i))
-    (naturalize : KernelNaturalizer
-      alpha₁ alpha₂ beta₁ beta₂ eU eP)
-    (embed₁ : (∀ i, P₁ i) →* D₁)
-    (embed₂ : (∀ i, P₂ i) →* D₂)
-    (embed₂Injective : Function.Injective embed₂)
-    (eD : D₁ ≃* D₂)
-    (hembed : eD.toMonoidHom.comp embed₁ =
-      embed₂.comp (productEquiv eP).toMonoidHom)
-    (htarget :
-      ((carrierTransport alpha₁ beta₁ H).map embed₁).map
-          eD.toMonoidHom =
-        (carrierTransport alpha₂ beta₂ K).map embed₂) :
-    H.map (productEquiv eU).toMonoidHom = K := by
-  apply source_map_eq_of_transport_map_eq
-    alpha₁ alpha₂ beta₁ beta₂ eU eP H K
-    haxisH haxisK beta₂Surjective naturalize
-  apply Subgroup.map_injective (f := embed₂) embed₂Injective
-  calc
-    ((carrierTransport alpha₁ beta₁ H).map
-        (productEquiv eP).toMonoidHom).map embed₂ =
-        ((carrierTransport alpha₁ beta₁ H).map embed₁).map
-          eD.toMonoidHom := by
-      rw [Subgroup.map_map,Subgroup.map_map,hembed]
-    _ = (carrierTransport alpha₂ beta₂ K).map embed₂ := htarget
 
 end SymmetricSubgroupAsymptotics.BinaryCarrierKernelNaturalizedReflection
 

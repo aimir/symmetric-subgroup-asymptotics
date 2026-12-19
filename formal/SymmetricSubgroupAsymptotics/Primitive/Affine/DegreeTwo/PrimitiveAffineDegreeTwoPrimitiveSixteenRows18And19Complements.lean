@@ -1,5 +1,4 @@
 import SymmetricSubgroupAsymptotics.Binary.BinaryFiveFrameRepresentation
-import SymmetricSubgroupAsymptotics.SimpleGroups.Alternating.AlternatingSymmetricNormalChain
 import SymmetricSubgroupAsymptotics.SimpleGroups.Alternating.AlternatingGeneratorBridge
 
 /-! Exact symmetric/alternating sources for the original row18/19
@@ -124,21 +123,6 @@ theorem complementMap18_surjective : Function.Surjective complementMap18 :=
 
 theorem complementMap19_surjective : Function.Surjective complementMap19 :=
   (MulEquiv.subgroupCongr evenHom_range).surjective.comp evenHom.rangeRestrict_surjective
-
-theorem linear_normal_total18 (A B : Subgroup R18) (hA : A.Normal) (hB : B.Normal) :
-    A ≤ B ∨ B ≤ A :=
-  normalSubgroups_total_of_surjective complementMap18 complementMap18_surjective
-    (AlternatingSymmetricNormalChain.symmetric_normal_total (by norm_num)) A B hA hB
-
-theorem linear_normal_total19 (A B : Subgroup R19) (hA : A.Normal) (hB : B.Normal) :
-    A ≤ B ∨ B ≤ A := by
-  have hchain : ∀ K L : Subgroup (alternatingGroup (Fin 5)),
-      K.Normal → L.Normal → K ≤ L ∨ L ≤ K :=
-    AlternatingSymmetricNormalChain.alternating_normal_total
-      (X := Fin 5) (by norm_num)
-  exact normalSubgroups_total_of_surjective
-    (G := alternatingGroup (Fin 5)) (H := R19)
-    complementMap19 complementMap19_surjective hchain A B hA hB
 
 theorem irreducible18 : AffineModel.Irreducible R18 := by
   have hle : PrimitiveAffineDegreeTwoPrimitiveSixteenRow1AffineSocles.linearGroup ≤ R18 := by

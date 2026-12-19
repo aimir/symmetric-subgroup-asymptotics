@@ -1,6 +1,7 @@
 module
 
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.G2.CFSGGTwoExceptionalCoefficientPilot
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.G2.CFSGGTwoExceptionalCoefficients
+public import Mathlib.Data.ZMod.Basic
 
 @[expose] public section
 

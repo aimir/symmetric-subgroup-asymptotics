@@ -1,8 +1,8 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7NoPairNoC3EarlierOwnerCatalogue
-public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7NonPairConcreteInterface
-public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7NoPairNoC3AdditiveTailInterface
+public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7NonPairMenuMassAggregation
+public import SymmetricSubgroupAsymptotics.GroupTheory.GrowingQuotientAdditiveTail
 public import SymmetricSubgroupAsymptotics.Nonbinary.SmallC.C1DegreeNineSourcePatternRelabel
 public import SymmetricSubgroupAsymptotics.Markers.RepeatedMarkerOwnerBound
 
@@ -565,55 +565,6 @@ noncomputable def preE7NoPairNoC3AxisComparatorChoice
       Fin.eq_last_of_not_lt ho
     simpa only [howner] using Residual w U
 
-/-- Assemble the actual earlier-family catalogue and any independently proved
-terminal retained-cell envelope into the cover-parametric additive interface.
-This is the replacement for the obsolete all-multiplicative core export. -/
-noncomputable def preE7NoPairNoC3_localAdditiveAxisData_of_residual
-    (Residual : ∀ w (U : PreE7NonPairActionClass w),
-      PreE7NoPairNoC3AxisComparatorChoice w
-        (Fin.last preE7NoPairNoC3EarlierOwnerCount, U)) :
-    PreE7NoPairNoC3LocalAdditiveAxisData
-      preE7NoPairNoC3EarlierOwnerCount where
-  P := preE7NoPairNoC3CertifiedFirstOwnerPredicate
-    preE7NoPairNoC3EarlierFamilyAction
-  P_natural := preE7NoPairNoC3CertifiedFirstOwnerPredicate_natural _
-  physical_cover :=
-    preE7NoPairNoC3_certifiedOwnerOrResidual_physical_cover _
-  R := fun w j =>
-    (preE7NoPairNoC3AxisComparatorChoice Residual w j.1 j.2).R
-  groupR := fun w j =>
-    (preE7NoPairNoC3AxisComparatorChoice Residual w j.1 j.2).groupR
-  finiteR := fun w j =>
-    (preE7NoPairNoC3AxisComparatorChoice Residual w j.1 j.2).finiteR
-  C := fun w j =>
-    (preE7NoPairNoC3AxisComparatorChoice Residual w j.1 j.2).C
-  tailCoefficient := fun w j =>
-    (preE7NoPairNoC3AxisComparatorChoice Residual w j.1 j.2).tailCoefficient
-  v := fun w j =>
-    (preE7NoPairNoC3AxisComparatorChoice Residual w j.1 j.2).v
-  eta := fun w j =>
-    (preE7NoPairNoC3AxisComparatorChoice Residual w j.1 j.2).eta
-  delta := fun w j =>
-    (preE7NoPairNoC3AxisComparatorChoice Residual w j.1 j.2).delta
-  cutoff := fun w j =>
-    (preE7NoPairNoC3AxisComparatorChoice Residual w j.1 j.2).cutoff
-  alpha := fun w j =>
-    (preE7NoPairNoC3AxisComparatorChoice Residual w j.1 j.2).alpha
-  theta := fun w j =>
-    (preE7NoPairNoC3AxisComparatorChoice Residual w j.1 j.2).theta
-  action := fun w j =>
-    (preE7NoPairNoC3AxisComparatorChoice Residual w j.1 j.2).action
-  action_injective := fun w j =>
-    (preE7NoPairNoC3AxisComparatorChoice Residual w j.1 j.2).action_injective
-  coefficient_nonneg := fun w j =>
-    (preE7NoPairNoC3AxisComparatorChoice Residual w j.1 j.2).coefficient_nonneg
-  tail_nonneg := fun w j =>
-    (preE7NoPairNoC3AxisComparatorChoice Residual w j.1 j.2).tail_nonneg
-  alpha_eq := fun w j =>
-    (preE7NoPairNoC3AxisComparatorChoice Residual w j.1 j.2).alpha_eq
-  axis_envelope := fun w j =>
-    (preE7NoPairNoC3AxisComparatorChoice Residual w j.1 j.2).axis_envelope
-
 /-- Forgetting the no-regular-`C3` conjunct recovers the broader non-pair
 first-owner predicate. -/
 theorem preE7NoPairNoC3FirstOwnerPredicate_implies_nonPair
@@ -646,71 +597,6 @@ theorem preE7NoPairNoC3_ownedEnvelope_of_nonPair
   (fusionSurvivingEpiCount_mono
     (preE7NoPairNoC3FirstOwnerPredicate_implies_nonPair Earlier i)
     N J).trans (h J)
-
-/-- Structural restriction of an already checked broad non-pair owner datum.
-The actual earlier-owner predicates are unchanged; only their complete-source
-domain is narrowed by the no-regular-`C3` conjunct. -/
-noncomputable def PreE7NoPairNoC3EarlierComparatorCore.ofNonPairOwnerData
-    {r : ℕ} (D : PreE7NonPairOwnerComparatorData r) :
-    PreE7NoPairNoC3EarlierComparatorCore r where
-  Earlier := D.Earlier
-  earlier_natural := D.earlier_natural
-  R := D.R
-  groupR := D.groupR
-  finiteR := D.finiteR
-  Owned := D.Owned
-  v := D.v
-  action := D.action
-  action_injective := D.action_injective
-  owned_envelope := by
-    intro w i b N hN J
-    exact preE7NoPairNoC3_ownedEnvelope_of_nonPair
-      (ownerOrResidualEligible D.Earlier) i N
-      (D.owned_envelope w i b N hN) J
-
-/-- Numerical decoration transported unchanged from the broad non-pair datum
-to its narrowed structural core. -/
-noncomputable def PreE7NoPairNoC3OwnerNumerics.ofNonPairOwnerData
-    {r : ℕ} (D : PreE7NonPairOwnerComparatorData r) :
-    PreE7NoPairNoC3OwnerNumerics
-      (PreE7NoPairNoC3EarlierComparatorCore.ofNonPairOwnerData D) where
-  C := D.C
-  eta := D.eta
-  delta := D.delta
-  cutoff := D.cutoff
-  alpha := D.alpha
-  coefficient_nonneg := D.coefficient_nonneg
-  alpha_eq := D.alpha_eq
-
-/-- Complete restriction of a broad non-pair owner datum.  This is the
-canonical route by which the actual 53-family catalogue, once constructed on
-its original source, enters the final no-pair/no-`C3` frontier. -/
-noncomputable def PreE7NonPairOwnerComparatorData.restrictNoC3
-    {r : ℕ} (D : PreE7NonPairOwnerComparatorData r) :
-    PreE7NoPairNoC3OwnerData r :=
-  (PreE7NoPairNoC3EarlierComparatorCore.ofNonPairOwnerData D).withNumerics
-    (PreE7NoPairNoC3OwnerNumerics.ofNonPairOwnerData D)
-
-@[simp] theorem PreE7NonPairOwnerComparatorData.restrictNoC3_Earlier
-    {r : ℕ} (D : PreE7NonPairOwnerComparatorData r) :
-    D.restrictNoC3.Earlier = D.Earlier := rfl
-
-@[simp] theorem PreE7NonPairOwnerComparatorData.restrictNoC3_Owned
-    {r : ℕ} (D : PreE7NonPairOwnerComparatorData r) :
-    D.restrictNoC3.Owned = D.Owned := rfl
-
-@[simp] theorem PreE7NonPairOwnerComparatorData.restrictNoC3_C
-    {r : ℕ} (D : PreE7NonPairOwnerComparatorData r) :
-    D.restrictNoC3.C = D.C := rfl
-
-@[simp] theorem PreE7NonPairOwnerComparatorData.restrictNoC3_parameters
-    {r : ℕ} (D : PreE7NonPairOwnerComparatorData r) :
-    D.restrictNoC3.v = D.v ∧
-      D.restrictNoC3.eta = D.eta ∧
-      D.restrictNoC3.delta = D.delta ∧
-      D.restrictNoC3.cutoff = D.cutoff ∧
-      D.restrictNoC3.alpha = D.alpha := by
-  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 end Non2UnipotentPrefixFiniteMenu
 end SymmetricSubgroupAsymptotics

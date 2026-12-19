@@ -1,5 +1,4 @@
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeThree.PrimitiveAffineDegreeThreeFourBlockTwoSignTopFrame
-import SymmetricSubgroupAsymptotics.Primitive.Affine.CentralBinaryCompleteQuotientComparison
 import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineProjectiveCentralQuotients
 import SymmetricSubgroupAsymptotics.Binary.BinaryCoverage
 import SymmetricSubgroupAsymptotics.GroupTheory.NormalOrderTwo
@@ -144,63 +143,6 @@ structure CentralBinaryGlobalComparison
   productQuotient : Q →* (A × C2Local)
   productQuotient_surjective : Function.Surjective productQuotient
 
-namespace CentralBinaryGlobalComparison
-
-variable {Q R : Type*} {A : Type}
-  [Group Q] [Finite Q] [Group R] [Finite R] [Group A] [Finite A]
-  (D : CentralBinaryGlobalComparison Q R A)
-
-/-- Descend one central binary extension through every literal normal
-quotient.  Projective centrality and the binary kernel bound survive the
-descent, while postcomposing the two fixed comparator quotients supplies the
-required quotient maps at every axis. -/
-noncomputable def toCompleteComparison :
-    CentralBinaryCompleteComparison Q R where
-  quotient := fun M => by
-    letI : M.1.Normal := M.2
-    let image := ProjectiveCentralQuotient.normalImage
-      D.projection D.projection_surjective M
-    letI : image.1.Normal := image.2
-    let projectionM : (R ⧸ M.1) →* (A ⧸ image.1) :=
-      ProjectiveCentralQuotient.map
-        D.projection D.projection_surjective M
-    let kernelEmbedding := binaryEmbeddingOfCardLETwo projectionM.ker
-      ((ProjectiveCentralQuotient.card_kernel_le
-          D.projection D.projection_surjective M).trans
-        D.kernel_card_le_two)
-    exact
-      { A := A ⧸ image.1
-        projection := projectionM
-        projection_surjective :=
-          ProjectiveCentralQuotient.map_surjective
-            D.projection D.projection_surjective M
-        central_kernel :=
-          ProjectiveCentralQuotient.central_kernel
-            D.projection D.projection_surjective M D.central_kernel
-        kernelCharacter := kernelEmbedding.1
-        kernelCharacter_injective := kernelEmbedding.2
-        baseQuotient := (QuotientGroup.mk' image.1).comp D.baseQuotient
-        baseQuotient_surjective :=
-          (QuotientGroup.mk'_surjective image.1).comp
-            D.baseQuotient_surjective
-        productQuotient :=
-          ((QuotientGroup.mk' image.1).prodMap (MonoidHom.id C2Local)).comp
-            D.productQuotient
-        productQuotient_surjective :=
-          ((QuotientGroup.mk'_surjective image.1).prodMap
-            Function.surjective_id).comp D.productQuotient_surjective }
-
-/-- Complete quotient weight comparison obtained directly from the global
-central-binary extension data. -/
-theorem completeQuotientWeight_le {b : ℕ}
-    (J : Subgroup (Equiv.Perm (Fin b))) :
-    completeQuotientWeight (R := R) J ≤
-      ((D.toCompleteComparison).coefficient : ℝ) *
-        completeQuotientWeight (R := Q) J :=
-  D.toCompleteComparison.completeQuotientWeight_le J
-
-end CentralBinaryGlobalComparison
-
 namespace DegreeThreeFourBlockTwoSignComparator
 
 /-- The fixed `QStar` product has the two quotient maps needed to control a
@@ -249,25 +191,6 @@ noncomputable def centralD8C2GlobalComparison
       Function.surjective_id).comp qStarToWreathC2_surjective
   productQuotient := qStarToD8C2C2
   productQuotient_surjective := qStarToD8C2C2_surjective
-
-/-- Convert a complete comparison against the abstract product underlying
-`QStar` to the literal faithful degree-ten permutation comparator. -/
-theorem completeQuotientWeight_le_literalQStar_of_global
-    {R A : Type} [Group R] [Finite R] [Group A] [Finite A]
-    (D : CentralBinaryGlobalComparison QStarGroup R A)
-    {b : ℕ} (J : Subgroup (Equiv.Perm (Fin b))) :
-    completeQuotientWeight (R := R) J ≤
-      ((D.toCompleteComparison).coefficient : ℝ) *
-        completeQuotientWeight (R := QStar) J := by
-  calc
-    completeQuotientWeight (R := R) J ≤
-        ((D.toCompleteComparison).coefficient : ℝ) *
-          completeQuotientWeight (R := QStarGroup) J :=
-      D.completeQuotientWeight_le J
-    _ = ((D.toCompleteComparison).coefficient : ℝ) *
-          completeQuotientWeight (R := QStar) J := by
-      rw [Non2UnipotentPrefixFiniteMenu.completeQuotientWeight_congr
-        qStarEquiv J]
 
 end DegreeThreeFourBlockTwoSignComparator
 end SymmetricSubgroupAsymptotics

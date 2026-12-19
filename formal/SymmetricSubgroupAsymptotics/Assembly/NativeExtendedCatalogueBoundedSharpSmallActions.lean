@@ -15,7 +15,6 @@ set_option Elab.async false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.NativeExtendedCatalogueBoundedSharp.SevenPointTransitiveSimpleOrderDichotomy
-open _root_.SymmetricSubgroupAsymptotics.SevenPointTransitiveSimpleOrderDichotomy
 local instance : Fact (Nat.Prime 7) := ⟨by decide⟩
 private theorem divisor_receipt : ∀ k : Fin 121, k.val ∣ 120 → k.val % 7=1 →
     k.val=1 ∨ k.val=8 ∨ k.val=15 ∨ k.val=120 := by decide +kernel
@@ -74,7 +73,6 @@ theorem card_eq_168_or_2520 (hclass : CFSGCatalogueWithNativeGTwoFFour.Classific
 end SymmetricSubgroupAsymptotics.NativeExtendedCatalogueBoundedSharp.SevenPointTransitiveSimpleOrderDichotomy
 
 namespace SymmetricSubgroupAsymptotics.NativeExtendedCatalogueBoundedSharp.PrimitiveDegreeSevenOrdinaryGeneratorsWithoutIndexInput
-open _root_.SymmetricSubgroupAsymptotics.PrimitiveDegreeSevenOrdinaryGeneratorsWithoutIndexInput
 open PrimitiveSocleRawStructure
 local instance : Fact (Nat.Prime 7) := ⟨by decide⟩
 
@@ -141,7 +139,6 @@ theorem genRank_le_three (hclass : CFSGCatalogueWithNativeGTwoFFour.Classificati
 end SymmetricSubgroupAsymptotics.NativeExtendedCatalogueBoundedSharp.PrimitiveDegreeSevenOrdinaryGeneratorsWithoutIndexInput
 
 namespace SymmetricSubgroupAsymptotics.NativeExtendedCatalogueBoundedSharp.EightPointHalfDegreeCompleteCFSG
-open _root_.SymmetricSubgroupAsymptotics.EightPointHalfDegreeCompleteCFSG
 open _root_.SymmetricSubgroupAsymptotics.EightPointHalfDegreeFiniteModelReduction
 
 theorem no_primitive_sporadic_counterexample_eight (hclass : CFSGCatalogueWithNativeGTwoFFour.Classification) :
@@ -233,12 +230,6 @@ private theorem prime_of_prime_power_band (p d n : ℕ) (hp : p.Prime)
     rw [hd] at heq
     norm_num at heq
     omega
-
-section Nonaffine
-variable {G X : Type} [Group G] [Finite G] [Finite X] [MulAction G X]
-    (D : NonaffineData G X)
-
-end Nonaffine
 
 theorem genRank_le_sharpFloor_or_actual_residual
     (hclass : CFSGCatalogueWithNativeGTwoFFour.Classification) (n : ℕ) (hlo : 11 ≤ n) (hhi : n ≤ 21)
@@ -481,7 +472,6 @@ theorem genRank_le_four_or_sporadic_counterexample
 end SymmetricSubgroupAsymptotics.NativeExtendedCatalogueBoundedSharp.EightPointHalfDegreeFiniteModelReduction
 
 namespace SymmetricSubgroupAsymptotics.NativeExtendedCatalogueBoundedSharp.NinePointHalfDegreeCompleteCFSG
-open _root_.SymmetricSubgroupAsymptotics.NinePointHalfDegreeCompleteCFSG
 theorem genRank_le_four (hclass : CFSGCatalogueWithNativeGTwoFFour.Classification)
     (J : Subgroup (Equiv.Perm (Fin 9))) : MarkedC4.genRank J≤4 := by
   have hbelow : ∀ k : ℕ,k<9→∀L : Subgroup (Equiv.Perm (Fin k)),
@@ -528,7 +518,6 @@ theorem genRank_le_four (hclass : CFSGCatalogueWithNativeGTwoFFour.Classificatio
 end SymmetricSubgroupAsymptotics.NativeExtendedCatalogueBoundedSharp.NinePointHalfDegreeCompleteCFSG
 
 namespace SymmetricSubgroupAsymptotics.NativeExtendedCatalogueBoundedSharp.PrimitiveTenOrdinaryGeneratorsFromNineCFSG
-open _root_.SymmetricSubgroupAsymptotics.PrimitiveTenOrdinaryGeneratorsFromNineCFSG
 theorem genRank_le_five (hclass : CFSGCatalogueWithNativeGTwoFFour.Classification)
     (J : Subgroup (Equiv.Perm (Fin 10))) (hp : MulAction.IsPreprimitive J (Fin 10)) :
     MarkedC4.genRank J≤5 := by
@@ -546,7 +535,6 @@ theorem genRank_le_five (hclass : CFSGCatalogueWithNativeGTwoFFour.Classificatio
 end SymmetricSubgroupAsymptotics.NativeExtendedCatalogueBoundedSharp.PrimitiveTenOrdinaryGeneratorsFromNineCFSG
 
 namespace SymmetricSubgroupAsymptotics.NativeExtendedCatalogueBoundedSharp.TenPointMinimalFailureDegreeNineOrTen
-open _root_.SymmetricSubgroupAsymptotics.TenPointMinimalFailureDegreeNineOrTen
 open _root_.SymmetricSubgroupAsymptotics.EightPointHalfDegreeFiniteModelReduction
 
 theorem degree_eq_nine_or_ten (hclass : CFSGCatalogueWithNativeGTwoFFour.Classification)
@@ -560,7 +548,6 @@ theorem degree_eq_nine_or_ten (hclass : CFSGCatalogueWithNativeGTwoFFour.Classif
 end SymmetricSubgroupAsymptotics.NativeExtendedCatalogueBoundedSharp.TenPointMinimalFailureDegreeNineOrTen
 
 namespace SymmetricSubgroupAsymptotics.NativeExtendedCatalogueBoundedSharp.TenPointGlobalCounterexampleCompleteCFSG
-open _root_.SymmetricSubgroupAsymptotics.TenPointGlobalCounterexampleCompleteCFSG
 open _root_.SymmetricSubgroupAsymptotics.EightPointHalfDegreeFiniteModelReduction
 
  theorem no_primitive_sporadic_counterexample_ten (hclass : CFSGCatalogueWithNativeGTwoFFour.Classification) :
@@ -584,7 +571,6 @@ open _root_.SymmetricSubgroupAsymptotics.EightPointHalfDegreeFiniteModelReductio
 end SymmetricSubgroupAsymptotics.NativeExtendedCatalogueBoundedSharp.TenPointGlobalCounterexampleCompleteCFSG
 
 namespace SymmetricSubgroupAsymptotics.NativeExtendedCatalogueBoundedSharp.TenPointHalfDegreeFiniteModelReduction
-open _root_.SymmetricSubgroupAsymptotics.TenPointHalfDegreeFiniteModelReduction
 open PrimitiveSocleRawStructure PermutationOrdinarySmallerActions
 open PrimitiveSocleLargeOneFactorOrdinaryCFSGReduction
 open _root_.SymmetricSubgroupAsymptotics.EightPointHalfDegreeFiniteModelReduction

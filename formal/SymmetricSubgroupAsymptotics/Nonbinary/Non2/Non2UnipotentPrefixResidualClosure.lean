@@ -1,7 +1,6 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2UnipotentPrefixPhysicalOwner
-public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2NoSelectedResidual
 public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2OutsideOrbitMenu
 public import SymmetricSubgroupAsymptotics.Markers.RepeatedMarkerOwnerBound
 
@@ -245,24 +244,6 @@ structure O02AfterE7Residual
     RepeatedMarkerOrbitProfiles.orbitCount subgroup 1 +
       RepeatedMarkerOrbitProfiles.orbitCount subgroup 3 = 0
   nontrivialTwoResidual : terminalTwoResidual subgroup ≠ ⊥
-
-/-- Full O02 exhaustion after E7, including nonabelian proper subdirect
-products: the selected branch is E7-owned, while the remaining simultaneous
-orbit image is a `2`-group and has trivial literal `O^2` residual. -/
-theorem o02AfterE7Residual_isEmpty
-    (hTracey : TraceyBinaryFormulaInput)
-    (hExceptional : TraceyBinaryExceptionalThreeInput)
-    (n : ℕ) :
-    IsEmpty (O02AfterE7Residual hTracey hExceptional n) := by
-  refine ⟨?_⟩
-  intro S
-  have hfits : RepeatedMarkerOrbitProfiles.Fits S.subgroup :=
-    S.toAfterE7Residual.fits hTracey hExceptional
-  let T : NoSelectedNonbinaryResidual (Fin n) :=
-    ⟨S.subgroup, hfits, S.markerFree, S.nontrivialTwoResidual⟩
-  letI : IsEmpty (NoSelectedNonbinaryResidual (Fin n)) :=
-    noSelectedNonbinaryResidual_isEmpty (Fin n)
-  exact isEmptyElim T
 
 end Non2UnipotentPrefixFiniteMenu
 end SymmetricSubgroupAsymptotics

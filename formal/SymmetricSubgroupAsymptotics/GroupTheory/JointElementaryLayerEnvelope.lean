@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.GroupTheory.RefinedElementaryLayerEnvelope
+public import SymmetricSubgroupAsymptotics.GroupTheory.FixedTargetElementaryLayerEnvelope
 
 @[expose] public section
 
@@ -106,48 +106,6 @@ structure ElementaryLayerJointCapacityBound where
 namespace ElementaryLayerJointCapacityBound
 
 include hπ
-
-/-- Compatibility constructor from the older section-capacity package.
-It retains the fixed top literally, but uses the complete finite axis sum as
-a uniform fibre bound.  Affine applications replace this coarse coefficient
-by the sharper induced-module fibre estimate; the constructor is useful for
-all already established elementary rows and for regression checks of the
-joint regrouping. -/
-noncomputable def ofSectionBound
-    (H : ElementaryLayerSectionCapacityBound p π A E) :
-    ElementaryLayerJointCapacityBound p π hπ A E where
-  capacity := H.capacity
-  capacity_nonneg := H.capacity_nonneg
-  section_capacity := H.section_capacity
-  coefficient := elementaryLayerEnvelopeConstant p π A E
-  coefficient_nonneg := by
-    unfold elementaryLayerEnvelopeConstant
-    exact Finset.sum_nonneg (fun N _ => by
-      exact mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _))
-  fixed_top_fibre := by
-    intro D
-    unfold elementaryLayerEnvelopeConstant
-    let P : {N : Subgroup G // N.Normal} → Prop :=
-      fun N ↦ elementaryLayerTopAxis π hπ N = D
-    let c : {N : Subgroup G // N.Normal} → ℝ :=
-      elementaryLayerAxisCoefficient p π A E
-    have hsplit := Fintype.sum_subtype_add_sum_subtype P c
-    have hrest : 0 ≤ ∑ N : {N : {N : Subgroup G // N.Normal} // ¬ P N},
-        c N.1 := Finset.sum_nonneg (fun N _ ↦
-          elementaryLayerAxisCoefficient_nonneg p π A E N.1)
-    have hle : (∑ N : {N : {N : Subgroup G // N.Normal} // P N}, c N.1) ≤
-        ∑ N : {N : Subgroup G // N.Normal}, c N :=
-      (le_add_of_nonneg_right hrest).trans hsplit.le
-    simpa only [P, c] using! hle
-
-/-- Forgetting the fixed-top fibre still gives the section-capacity datum
-used by the one-axis Schur estimate. -/
-def sectionBound
-    (H : ElementaryLayerJointCapacityBound p π hπ A E) :
-    ElementaryLayerSectionCapacityBound p π A E where
-  capacity := H.capacity
-  capacity_nonneg := H.capacity_nonneg
-  section_capacity := H.section_capacity
 
 /-- One axis, retaining the exact top quotient indexed by its literal top
 normal subgroup. -/

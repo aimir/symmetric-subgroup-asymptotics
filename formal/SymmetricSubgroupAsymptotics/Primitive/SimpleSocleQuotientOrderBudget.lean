@@ -1,5 +1,4 @@
 import SymmetricSubgroupAsymptotics.GroupTheory.NonabelianSimpleProperIndex
-import SymmetricSubgroupAsymptotics.Primitive.PrimitiveBoundedCataloguePublishedLocator
 import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleRawOneFactor
 import SymmetricSubgroupAsymptotics.Primitive.PrimitiveRelativeHeadOrderBudgets
 

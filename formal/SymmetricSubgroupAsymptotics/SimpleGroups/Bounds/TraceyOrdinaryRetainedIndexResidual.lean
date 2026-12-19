@@ -19,7 +19,7 @@ open scoped Classical
 namespace SymmetricSubgroupAsymptotics.TraceyOrdinaryRetainedIndexResidual
 open PrimitiveSocleRawStructure TraceyStrictlySmallerTransitiveActions
 open PrimitiveSocleLargeOneFactorOrdinaryCFSGReduction
-open TransitiveOrdinaryLieCFSGReduction CFSGReduction
+open CFSGReduction
 
 private theorem model_packet_of_retained
     (remaining : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
@@ -32,20 +32,6 @@ private theorem model_packet_of_retained
   · cases i <;> try { exact False.elim hi }
     case tits => exact remaining .tits hn (by trivial)
     case sporadic s hfinite hsimple => exact remaining (.sporadic s) hn (by trivial)
-
-private theorem packet_of_retained
-    (hCFSG : CFSG.CFSGClassification)
-    (remaining : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
-      ¬ IsMulCommutative i.Model → RemainingSufficientSimpleIndexAfterReeFFourOuter i →
-        ModelBoundsAfterReeFFourIndexSquare i) : SufficientSimpleIndexBounds := by
-  intro G _ _ _ hn
-  obtain ⟨i, ⟨e⟩⟩ := hCFSG.classify G
-  letI : Finite i.Model := Finite.of_equiv G e.toEquiv
-  letI : IsSimpleGroup i.Model := e.symm.isSimpleGroup
-  have hni : ¬ IsMulCommutative i.Model := by
-    intro hc
-    exact hn ((isMulCommutative_congr e).mpr hc)
-  exact sufficientSimpleIndexBounds_of_mulEquiv e (model_packet_of_retained remaining i hni)
 
 /-- All multiplicities at least two are paid by the same actual index
 packet. Below degree 32 the actual least index must be five, so its
@@ -93,56 +79,5 @@ def NarrowActualFiniteModelResidual : Prop :=
     ∃ x₀ : Fin n, ∃ block : OriginalMinimalBlock (A := J) x₀,
       ∃ D : NonaffineData block.Component block.Fibre, Nat.card block.Fibre < 32 ∧
         ∃ i : CFSG.Index, RemainingModel i ∧ Nonempty (D.Simple ≃* i.Model))
-
-theorem narrow_residual_of_failed_coarse
-    (hCFSG : CFSG.CFSGClassification)
-    (remaining : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
-      ¬ IsMulCommutative i.Model → RemainingSufficientSimpleIndexAfterReeFFourOuter i →
-        ModelBoundsAfterReeFFourIndexSquare i)
-    (hn : 2 ≤ n) (hbad : traceyPermutationGeneratorCeiling n < MarkedC4.genRank J)
-    (hbelow : SmallerTransitiveRankBound n) : NarrowActualFiniteModelResidual J := by
-  have hindex := packet_of_retained hCFSG remaining
-  have hres := TraceyOrdinaryGlobalFiniteModelCounterexample.minimal_counterexample_has_actual_finite_model
-    hCFSG n hn J hbad hbelow
-  rcases hres with ⟨hprimitive, D, i, hi, he⟩ | ⟨hprimitive, x₀, block, D, i, hi, he⟩
-  · left
-    refine ⟨hprimitive, D, ?_, i, hi, he⟩
-    by_contra hk
-    letI : Nontrivial (Fin n) := Finite.one_lt_card_iff_nontrivial.mp
-      (by simpa only [Nat.card_fin] using! (show 1 < n by omega))
-    letI : MulAction.IsPreprimitive J (Fin n) := hprimitive
-    obtain ⟨ell, hell⟩ := exists_leastProperIndex D.Simple
-    obtain ⟨horder, houter⟩ := hindex D.Simple D.noncommutative ell hell
-    have hbound := multifactor_genRank_le_ceiling_of_actual_packet D ell hell
-      (by have hpos := D.factorCount_pos; omega) horder houter
-      (by simpa only [Nat.card_fin] using! hbelow)
-    exact not_lt_of_ge (by simpa only [Nat.card_fin] using! hbound) hbad
-  · right
-    refine ⟨hprimitive, x₀, block, D, ?_, i, hi, he⟩
-    by_contra hsmall
-    letI : Fintype block.Points := Fintype.ofFinite _
-    obtain ⟨ell, hell⟩ := exists_leastProperIndex D.Simple
-    obtain ⟨horder, houter⟩ := hindex D.Simple D.noncommutative ell hell
-    have hbound := OriginalNonaffineThirtyTwoOrdinaryStep.genRank_le_ceiling_of_actual_packet
-      J block D block.base (by omega) hbelow ell hell horder houter
-    exact not_lt_of_ge hbound hbad
-
-theorem traceyPermutation_or_actual_minimal_narrow_finite_model
-    (hCFSG : CFSG.CFSGClassification)
-    (remaining : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
-      ¬ IsMulCommutative i.Model → RemainingSufficientSimpleIndexAfterReeFFourOuter i →
-        ModelBoundsAfterReeFFourIndexSquare i) :
-    TraceyPermutationGeneratorInput ∨
-      ∃ n : ℕ, 2 ≤ n ∧ ∃ J : Subgroup (Equiv.Perm (Fin n)),
-        ∃ ht : MulAction.IsPretransitive J (Fin n),
-          letI := ht
-          traceyPermutationGeneratorCeiling n < MarkedC4.genRank J ∧
-          SmallerTransitiveRankBound n ∧ NarrowActualFiniteModelResidual J := by
-  rcases TraceyOrdinaryGlobalFiniteModelCounterexample.traceyPermutation_or_actual_minimal_finite_model
-    hCFSG with h | ⟨n, hn, J, ht, hbad, hbelow, _⟩
-  · exact Or.inl h
-  · letI := ht
-    exact Or.inr ⟨n, hn, J, ht, hbad, hbelow,
-      narrow_residual_of_failed_coarse J hCFSG remaining hn hbad hbelow⟩
 
 end SymmetricSubgroupAsymptotics.TraceyOrdinaryRetainedIndexResidual

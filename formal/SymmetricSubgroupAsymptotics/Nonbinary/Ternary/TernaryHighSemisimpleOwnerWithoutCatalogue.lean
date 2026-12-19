@@ -1,8 +1,46 @@
-import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryRelaxedHighActionDegrees
-import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryDegreeTwentySevenReductionWithoutCatalogue
-import SymmetricSubgroupAsymptotics.GroupTheory.DegreeSixHighStructuralOwnerWithoutCatalogue
-import SymmetricSubgroupAsymptotics.GroupTheory.DegreeTwelveImprimitiveStructuralOwnerWithoutCatalogue
-import SymmetricSubgroupAsymptotics.Primitive.PrimitiveSmallNonNineRoundingCompression
+import SymmetricSubgroupAsymptotics.Nonbinary.SmallC.C1ImprimitiveNumerics
+import SymmetricSubgroupAsymptotics.GroupTheory.OriginalMinimalBlock
+import SymmetricSubgroupAsymptotics.GroupTheory.PermutationChiefWeight
+import SymmetricSubgroupAsymptotics.Primitive.PrimitiveTernaryThreeTenthsWeight
+import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryRelaxedStabilityArithmetic
+import SymmetricSubgroupAsymptotics.GroupTheory.SemisimpleChiefWeightQuotientBound
+import SymmetricSubgroupAsymptotics.Primitive.PrimitiveOuterOrderRoundingGap
+import SymmetricSubgroupAsymptotics.Primitive.SmallAbelianQuotientPermutationSix
+import SymmetricSubgroupAsymptotics.Primitive.SmallPrimeTransitiveNormalQuotientDivisor
+import SymmetricSubgroupAsymptotics.Primitive.PrimitiveSimpleSocleExcludesSolubleNormal
+import SymmetricSubgroupAsymptotics.Primitive.PrimitiveNaturalSocleQuotient
+import SymmetricSubgroupAsymptotics.GroupTheory.FiniteGeneratorEquivWordCertificate
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoPrimitiveSixteenInterfaces
+import SymmetricSubgroupAsymptotics.GroupTheory.CoinducedOrbitFixedHead
+import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairTernaryOrbitHead
+import SymmetricSubgroupAsymptotics.GroupTheory.PrimeRelativeHeadNormalGenerators
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoPrimitiveSixteenRowsAndLinearRelations
+import SymmetricSubgroupAsymptotics.Primitive.Affine.MetacyclicGeneratorPair
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoPrimitiveSixteenRows12And14Complements
+import SymmetricSubgroupAsymptotics.GroupTheory.PermutationPolynomialOrbitGenerators
+import Mathlib.Data.Fin.Embedding
+import SymmetricSubgroupAsymptotics.GroupTheory.OddPrimeDihedralNormalChain
+import Mathlib.GroupTheory.NoncommCoprod
+import SymmetricSubgroupAsymptotics.Primitive.Affine.QuotientSocleRelativeHead
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoPrimitiveSixteenRows11And20Complements
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoPrimitiveSixteenRows13And15Complements
+import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryPlaneDihedralAffineNormalGenerators
+import SymmetricSubgroupAsymptotics.GroupTheory.PermutationFunctionSelfDual
+import SymmetricSubgroupAsymptotics.Primitive.Affine.PermutationStabilizerTransport
+import SymmetricSubgroupAsymptotics.GroupTheory.CoinducedGroupLocalTransport
+import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineZeroCoreCoinducedConsumer
+import SymmetricSubgroupAsymptotics.Primitive.PrimitiveEightCanonicalMatch
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoPairedEightRow19AffineTop
+import SymmetricSubgroupAsymptotics.GroupTheory.PerfectSmallPermutationEmbedding
+import SymmetricSubgroupAsymptotics.Primitive.PrimitiveSemisimpleRoundingCompression
+import SymmetricSubgroupAsymptotics.Primitive.PrimitiveDegreeSixFiveDivisibility
+import SymmetricSubgroupAsymptotics.Primitive.PrimitiveDegreeSixRecognition
+import SymmetricSubgroupAsymptotics.Primitive.SixPointGroupOrderConstraints
+import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSoclePointTransport
+import SymmetricSubgroupAsymptotics.Primitive.DegreeNineTransitiveNormalQuotient
+import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineSmallTernaryConsumers
+import SymmetricSubgroupAsymptotics.GroupTheory.LocalSemisimpleMarginCompression
+import SymmetricSubgroupAsymptotics.Primitive.PrimitiveDegreeSevenElevenRoundingCompression
 
 /-! The high frontier without the composition catalogue retains the original
 six structural owners and adds only actual nonaffine primitive degree10/12.
@@ -35,83 +73,5 @@ private theorem high_primitive_ten_twelve_nonaffine
       have hh := P.small_ternaryRelativeHead_strict inferInstance (by omega)
         (by omega) (by omega) N
       omega
-
-/-- Every high action has an existing intrinsic owner or one of the two
-new actual primitive semisimple owners. No global strict-head assertion is
-assumed for the two boundary degrees. -/
-theorem ternaryHigh_earlierOwner_or_semisimple_without_catalogue
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r/3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hgen : PrimitiveNormalGeneratorInput) (hindex : PublishedSimpleIndexBounds)
-    (published8 : Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.DegreeEightCanonicalCatalogue.PublishedClassification)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    {A X : Type} [Group A] [Finite A] [Finite X] [MulAction A X]
-    [FaithfulSMul A X] [MulAction.IsPretransitive A X]
-    (N : Subgroup A) [N.Normal]
-    (hhigh : 3*Nat.card X<20*Module.finrank (ZMod 3) (primeRelativeCharacters 3 N)) :
-    TernaryHighEarlierOwner A X ∨ TernaryHighPrimitiveSemisimpleOwner A X := by
-  have hdegree := ternaryHigh_action_degree_menu_without_catalogue
-    hChief hWeight hgen hindex published8 h18 N hhigh
-  have htwo : 2≤Nat.card X := by
-    rcases hdegree with h|h|h|h|h|h|h <;> omega
-  letI : Nontrivial X := Finite.one_lt_card_iff_nontrivial.mp htwo
-  have htop := transitiveTernaryHead_relaxed_stability_without_catalogue
-    hChief hgen hindex published8 h18 (X := X) N
-  rcases hdegree with h3|h4|h6|h9|h10|h12|h27
-  · exact Or.inl (Or.inl (degreeThree_rankOne_isPGroup h3 N (by
-      norm_num [h3,ternaryRelaxedStabilityBound,ternaryStabilityBound] at htop hhigh
-      omega)))
-  · exact Or.inl (Or.inr (Or.inl (degreeFour_rankOne_isNaturalA4 h4 N (by
-      norm_num [h4,ternaryRelaxedStabilityBound,ternaryStabilityBound] at htop hhigh
-      omega))))
-  · rcases degreeSix_high_structuralOwner_without_catalogue
-      hgen hindex published8 N h6 hhigh with hOdd|hCyclic
-    · exact Or.inl (Or.inr (Or.inr (Or.inl hOdd)))
-    · exact Or.inl (Or.inr (Or.inr (Or.inr (Or.inl hCyclic))))
-  · exact Or.inl (Or.inl (degreeNine_rankTwo_isPGroup_without_catalogue
-      hChief hgen hindex published8 h18 N h9 (by
-        norm_num [h9,ternaryRelaxedStabilityBound,ternaryStabilityBound] at htop hhigh
-        omega)))
-  · have hp : MulAction.IsPreprimitive A X := by
-      by_contra hnp
-      have hh := ternaryHigh_imprimitive_degree_menu_without_catalogue
-        hChief hWeight hgen hindex published8 h18 N hnp hhigh
-      rcases hh with h|h|h|h|h <;> omega
-    letI : MulAction.IsPreprimitive A X := hp
-    exact Or.inr ⟨hp,Or.inl h10,
-      high_primitive_ten_twelve_nonaffine (Or.inl h10) N hhigh⟩
-  · by_cases hp : MulAction.IsPreprimitive A X
-    · letI : MulAction.IsPreprimitive A X := hp
-      exact Or.inr ⟨hp,Or.inr h12,
-        high_primitive_ten_twelve_nonaffine (Or.inr h12) N hhigh⟩
-    · rcases OriginalMinimalBlock.degreeTwelve_high_imprimitive_structuralOwner_without_catalogue
-        hChief hWeight hgen hindex published8 h18 N hp h12 hhigh with hPrime|hNine
-      · exact Or.inl (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl hPrime)))))
-      · exact Or.inl (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr hNine)))))
-  · have hp : ¬MulAction.IsPreprimitive A X := by
-      intro hp
-      letI : MulAction.IsPreprimitive A X := hp
-      have hh := primitiveTernaryStrictHead_awayFromTenTwelve_without_catalogue
-        hgen hindex published8 A X (by omega) (by omega) (by omega) (by omega) N
-      omega
-    exact Or.inl (Or.inl (highDegreeTwentySeven_imprimitive_isPGroup_without_catalogue
-      hChief hgen hindex published8 h18 N hp h27 hhigh))
-
-/-- The semantic owner constructs its literal semisimple normal kernel and
-faithful quotient comparator at the original width. -/
-def TernaryHighPrimitiveSemisimpleOwner.compression
-    {A X : Type} [Group A] [Finite A] [Finite X] [MulAction A X]
-    [FaithfulSMul A X]
-    (h : TernaryHighPrimitiveSemisimpleOwner A X)
-    (hindex : PublishedSimpleIndexBounds)
-    (published8 : Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.DegreeEightCanonicalCatalogue.PublishedClassification) :
-    LocalSemisimpleRoundingCompressionData A (Nat.card X) := by
-  letI : Nontrivial X := Finite.one_lt_card_iff_nontrivial.mp (by
-    rcases h.2.1 with h10|h12 <;> omega)
-  letI : MulAction.IsPreprimitive A X := h.1
-  exact (Classical.choice h.2.2).smallNonNineRoundingCompression hindex published8
-    (by rcases h.2.1 with h|h <;> omega)
-    (by rcases h.2.1 with h|h <;> omega)
-    (by rcases h.2.1 with h|h <;> omega)
 
 end SymmetricSubgroupAsymptotics

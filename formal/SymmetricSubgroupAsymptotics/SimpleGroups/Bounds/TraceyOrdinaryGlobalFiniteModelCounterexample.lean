@@ -1,6 +1,25 @@
 module
 
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Bounds.TransitiveOrdinaryLieCFSGReduction
+public import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineCoarseOrdinaryComplete
+public import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleRawONanScottProof
+public import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleSmallMultipleStrictOrdinary
+public import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSoclePairFamiliesCompleteOrdinary
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.CFSGExceptionalThirtyTwoProperIndex
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.TwistedD.CFSGTwistedDPointRadicalIndex
+public import SymmetricSubgroupAsymptotics.Primitive.SimpleModelMinimumIndexDegreeTransport
+public import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleTwistedDAllDegreeOrdinary
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.CFSGUnitaryBinaryRankThreeFrattiniHead
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.CFSGUnitaryCoprimeOuterCardinality
+public import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleFFourAllDegreeOrdinary
+public import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleGTwoAllDegreeOrdinary
+public import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleTrialityAllDegreeOrdinary
+public import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleReeGTwoAllDegreeOrdinary
+public import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleReeFFourAllDegreeOrdinary
+public import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleUnitaryCompleteOrdinary
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Bounds.OriginalAffineArbitraryTopOrdinaryStep
+public import SymmetricSubgroupAsymptotics.Primitive.OriginalNonaffinePairFamiliesAllDegreeOrdinaryStep
+public import SymmetricSubgroupAsymptotics.Primitive.OriginalNonaffineSmallUnitaryBlockOrdinaryStep
+public import SymmetricSubgroupAsymptotics.Primitive.OriginalNonaffineUnitaryBlockOrdinaryStep
 public import Mathlib.Data.Nat.Find
 
 @[expose] public section
@@ -16,7 +35,7 @@ set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.TraceyOrdinaryGlobalFiniteModelCounterexample
-open TraceyStrictlySmallerTransitiveActions TransitiveOrdinaryLieCFSGReduction
+open TraceyStrictlySmallerTransitiveActions
 
 theorem exists_minimal_counterexample
     (n : ℕ) (hn : 2 ≤ n) (J : Subgroup (Equiv.Perm (Fin n)))
@@ -36,36 +55,5 @@ theorem exists_minimal_counterexample
   intro k hk K hk2 hKtrans
   by_contra hK
   exact Nat.find_min hex hk ⟨hk2,K,hKtrans,lt_of_not_ge hK⟩
-
-theorem minimal_counterexample_has_actual_finite_model
-    (hCFSG : CFSG.CFSGClassification) (n : ℕ) (hn : 2 ≤ n)
-    (J : Subgroup (Equiv.Perm (Fin n))) [MulAction.IsPretransitive J (Fin n)]
-    (hbad : traceyPermutationGeneratorCeiling n < MarkedC4.genRank J)
-    (hbelow : SmallerTransitiveRankBound n) : ActualFiniteModelResidual J := by
-  rcases genRank_le_ceiling_or_actual_finite_model J hCFSG hn hbelow with h | h
-  · exact (not_lt_of_ge h hbad).elim
-  · exact h
-
-theorem traceyPermutation_or_actual_minimal_finite_model
-    (hCFSG : CFSG.CFSGClassification) :
-    TraceyPermutationGeneratorInput ∨
-      ∃ n : ℕ, 2 ≤ n ∧ ∃ J : Subgroup (Equiv.Perm (Fin n)),
-        ∃ ht : MulAction.IsPretransitive J (Fin n),
-          letI := ht
-          traceyPermutationGeneratorCeiling n < MarkedC4.genRank J ∧
-          SmallerTransitiveRankBound n ∧ ActualFiniteModelResidual J := by
-  by_cases hall : ∀ n : ℕ, 2 ≤ n → ∀ J : Subgroup (Equiv.Perm (Fin n)),
-      MulAction.IsPretransitive J (Fin n) →
-        MarkedC4.genRank J ≤ traceyPermutationGeneratorCeiling n
-  · left
-    intro n J hn ht
-    obtain ⟨S,hS,hgen⟩ := MarkedC4.genRank_spec (G := J)
-    exact ⟨S,hgen,hS.le.trans (hall n hn J ht)⟩
-  · push_neg at hall
-    obtain ⟨n,hn,J,ht,hbad⟩ := hall
-    obtain ⟨m,_,hm,H,hHtrans,hHbad,hSmaller⟩ := exists_minimal_counterexample n hn J ht hbad
-    letI := hHtrans
-    exact Or.inr ⟨m,hm,H,hHtrans,hHbad,hSmaller,
-      minimal_counterexample_has_actual_finite_model hCFSG m hm H hHbad hSmaller⟩
 
 end SymmetricSubgroupAsymptotics.TraceyOrdinaryGlobalFiniteModelCounterexample

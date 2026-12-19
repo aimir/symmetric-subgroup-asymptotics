@@ -1,4 +1,3 @@
-import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineImprimitiveSmallCatalogueAccepted
 import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineDegreeEightActualComponentCapacity
 
 /-! The accepted degree8 capacity cells use actual degree8 facts only.

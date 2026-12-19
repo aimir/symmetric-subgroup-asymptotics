@@ -60,29 +60,4 @@ theorem genRank_le_four_of_actual_index_square
     ArithmeticFunction.cardFactors (Nat.card (Outer D.Simple)) + MarkedC4.genRank block.Top at hsource
   omega
 
-theorem genRank_le_sharpFloor_or_actual_remaining_model (hCFSG : CFSG.CFSGClassification)
-    (hr : Nat.card block.Fibre = 5) (ht : Nat.card block.Points = 2) :
-    MarkedC4.genRank J ≤ sharpFloor n ∨
-      ∃ j : CFSG.Index, RemainingModel j ∧ Nonempty (D.Simple ≃* j.Model) := by
-  rcases CFSGSimpleIndexPacketOrTitsSporadic.factor_packet_or_actual_remaining_model
-    D hCFSG with hp | hremaining
-  · obtain ⟨ell,hell⟩ := exists_leastProperIndex D.Simple
-    have hg := genRank_le_four_of_actual_index_square J block D hr ht ell hell (hp ell hell).1
-    have hn : n = 10 := by
-      have hh := block.degree_product
-      simpa only [hr,ht,Nat.card_fin] using! hh.symm
-    have hf : 4 ≤ sharpFloor n := by
-      simpa only [hn] using! SmallPrimeTopSharpFloorCertificates.four_le_sharpFloor_ten
-    exact Or.inl (hg.trans hf)
-  · exact Or.inr hremaining
-
-theorem exists_generating_finset_or_actual_remaining_model (hCFSG : CFSG.CFSGClassification)
-    (hr : Nat.card block.Fibre = 5) (ht : Nat.card block.Points = 2) :
-    (∃ F : Finset J, Subgroup.closure (F : Set J) = ⊤ ∧ F.card ≤ sharpFloor n) ∨
-      ∃ j : CFSG.Index, RemainingModel j ∧ Nonempty (D.Simple ≃* j.Model) := by
-  rcases genRank_le_sharpFloor_or_actual_remaining_model J block D hCFSG hr ht with hg | hm
-  · obtain ⟨F,hcard,hgen⟩ := MarkedC4.genRank_spec (G := J)
-    exact Or.inl ⟨F,hgen,hcard.le.trans hg⟩
-  · exact Or.inr hm
-
 end SymmetricSubgroupAsymptotics.OriginalNonaffineFiveByTwoSharpCFSGReduction

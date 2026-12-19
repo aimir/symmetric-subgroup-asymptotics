@@ -2,7 +2,6 @@ module
 
 public import SymmetricSubgroupAsymptotics.Binary.Plane.BinaryPlaneWreathIrreducible
 public import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryPermutationWreathEmbedding
-public import SymmetricSubgroupAsymptotics.Binary.IrreducibleAbelianSemidirectSubgroup
 
 @[expose] public section
 
@@ -77,47 +76,7 @@ variable [Finite R]
 
 instance : Finite (W (R := R) (I := I)) := Finite.of_injective wreathMap wreathMap_injective
 
-theorem normal_generating_tuples (C : Subgroup (W (R := R) (I := I)))
-    (hsurj : Function.Surjective
-      ((PermutationalWreathProduct.rightHom : W (R := R) (I := I) →* R).comp C.subtype))
-    (c : R) (i : I) (hcycle : ∀ j : I, ∃ n : ℕ, c^n • i = j)
-    (a : ℕ) (ha : ∀ N : Subgroup R, N.Normal → MarkedC4.normalGen N ≤ a) :
-    ∀ N : Subgroup C, N.Normal →
-      ∃ x : Fin (2+a) → C, Subgroup.normalClosure (Set.range x) = N := by
-  let f := (wreathMap (R := R) (I := I)).comp C.subtype
-  let J := f.range
-  let e : C ≃* J := MulEquiv.ofBijective f.rangeRestrict
-    ⟨fun _ _ h => (wreathMap_injective.comp Subtype.val_injective)
-      (congrArg Subtype.val h),f.rangeRestrict_surjective⟩
-  have hb : Function.Surjective
-      ((PermutationalWreathProduct.rightHom :
-        TernaryPermutationWreathEmbedding.W (R := R) (I := I) →* R).comp J.subtype) := by
-    intro r
-    obtain ⟨g,hg⟩ := hsurj r
-    exact ⟨f.rangeRestrict g,hg⟩
-  exact normal_generating_tuples_of_surjective e.symm.toMonoidHom e.symm.surjective
-    (TernaryPermutationWreathEmbedding.normal_generating_tuples J hb c i hcycle a ha)
-
 abbrev Model := PermutationalWreathAffineCoordinates.Model (R := R) (I := I) localAction
-abbrev actualImage (K : Subgroup (Model (R := R) (I := I))) :=
-  IrreducibleAbelianSemidirectSubgroup.Image action K
-
-theorem affine_normal_generating_tuples [Nonempty I] [FaithfulSMul R I]
-    (K : Subgroup (Model (R := R) (I := I)))
-    (hloc : ∀ i : I, localEmbedding i singer ∈ actualImage K)
-    (htrans : ∀ i j : I, ∃ g : actualImage K,
-      (g : W (R := R) (I := I)).right • i = j)
-    (hsurj : Function.Surjective
-      ((PermutationalWreathProduct.rightHom : W (R := R) (I := I) →* R).comp
-        (actualImage K).subtype))
-    (c : R) (i : I) (hcycle : ∀ j : I, ∃ n : ℕ, c^n • i = j)
-    (a : ℕ) (ha : ∀ N : Subgroup R, N.Normal → MarkedC4.normalGen N ≤ a) :
-    ∀ N : Subgroup K, N.Normal →
-      ∃ x : Fin (2+a) → K, Subgroup.normalClosure (Set.range x) = N :=
-  IrreducibleAbelianSemidirectSubgroup.normal_generating_tuples action K
-    (BinaryPlaneWreathIrreducible.action_injective.comp Subtype.val_injective)
-    (BinaryPlaneWreathIrreducible.irreducible (actualImage K) hloc htrans)
-    (by omega) (normal_generating_tuples (actualImage K) hsurj c i hcycle a ha)
 
 end SymmetricSubgroupAsymptotics.BinaryPlaneWreathNormalGenerators
 

@@ -289,49 +289,6 @@ noncomputable def
   | .inl owner => .inl owner
   | .inr cells => .inr cells.toJointTopCellSourceData
 
-/-- T1 now requires the terminal dichotomy only after ordinary, B6, Y1,
-and SNS2 ownership have all been tested. -/
-theorem T1_of_preE7_numericalRankTail_ownerOrJointTop_data
-    (lit : PreE7CharacterLiterature)
-    (hTracey : TraceyBinaryFormulaInput)
-    (hExceptional : TraceyBinaryExceptionalThreeInput)
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    (hKP : KovacsPraegerAbelianizationBound)
-    (hLMM : LucchiniMenegazzoMorigiTransitiveCountInput)
-    (D : ∀ w (t : PreE7NumericalTerminalIndex w),
-      PreE7NumericalRankTailOwnerOrJointTopData w t.action)
-    (hcoarse : FusionCoarseEstimate (fun n => (subgroupCount n : ℝ)))
-    (hFS : FusariSpigaBinaryNormalSubgroupInput)
-    (hOuter : SemisimpleOuterFactorPermutationBound) : T1 :=
-  T1_of_preE7_numericalRankTail_residual lit
-    (preE7NumericalRankTail_ownerOrJointTopResidualChoices D)
-    hTracey hExceptional hChief hWeight hPrimitive h18 hKP hLMM hcoarse
-    hFS hOuter
-
-/-- Equivalent T1 boundary from explicit Yoneda-top-family data. -/
-theorem T1_of_preE7_numericalRankTail_ownerOrYonedaTop_data
-    (lit : PreE7CharacterLiterature)
-    (hTracey : TraceyBinaryFormulaInput)
-    (hExceptional : TraceyBinaryExceptionalThreeInput)
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    (hKP : KovacsPraegerAbelianizationBound)
-    (hLMM : LucchiniMenegazzoMorigiTransitiveCountInput)
-    (D : ∀ w (t : PreE7NumericalTerminalIndex w),
-      PreE7NumericalRankTailOwnerOrYonedaTopData w t.action)
-    (hcoarse : FusionCoarseEstimate (fun n => (subgroupCount n : ℝ)))
-    (hFS : FusariSpigaBinaryNormalSubgroupInput)
-    (hOuter : SemisimpleOuterFactorPermutationBound) : T1 :=
-  T1_of_preE7_numericalRankTail_ownerOrJointTop_data lit
-    hTracey hExceptional hChief hWeight hPrimitive h18 hKP hLMM
-    (fun w t => (D w t).toOwnerOrJointTopData)
-    hcoarse hFS hOuter
-
 end Non2UnipotentPrefixFiniteMenu
 end SymmetricSubgroupAsymptotics
 

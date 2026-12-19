@@ -1,7 +1,7 @@
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeFour.PrimitiveAffineDegreeFourNonzeroCore
 import SymmetricSubgroupAsymptotics.GroupTheory.TransitiveDerangement
 import SymmetricSubgroupAsymptotics.Primitive.Affine.CyclicQuotientOfSupZPowers
-import SymmetricSubgroupAsymptotics.GroupTheory.NormalTwoKernelOddHall
+import SymmetricSubgroupAsymptotics.GroupTheory.CyclicQuotientOddHall
 
 /-!
 # The actual soluble subgroup for the degree-four Tracey formula
@@ -352,31 +352,6 @@ theorem degreeFourTraceyOddLayer_card_odd
   have : 2 ∣ C.p := Nat.prime_two.dvd_of_dvd_pow hdiv
   change 2 ∣ 3 at this
   norm_num at this
-
-/-- The Schur--Zassenhaus construction applied to the literal binary and
-ternary layers produces the actual `2`-complement required by Tracey's
-theorem.  Its image modulo the binary layer still contains the whole
-correlated ternary core. -/
-theorem exists_degreeFourTraceyTwoComplement
-    (hTraceyPerm : TraceyPermutationGeneratorInput)
-    (hr : Nat.card block.Fibre = 4)
-    (hs : 2 ≤ Nat.card block.Points) :
-    ∃ P₂ : Subgroup (degreeFourTraceySubgroup block P hTraceyPerm hs),
-      IsTwoComplement P₂ ∧
-        (degreeFourTraceyCoreSubgroup block P hTraceyPerm hs).map
-            (QuotientGroup.mk'
-              (degreeFourTraceyTranslationSubgroup
-                block P hTraceyPerm hs)) ≤
-          P₂.map
-            (QuotientGroup.mk'
-              (degreeFourTraceyTranslationSubgroup
-                block P hTraceyPerm hs)) := by
-  exact exists_isTwoComplement_mapping_over_normalLayer
-    (degreeFourTraceyTranslationSubgroup block P hTraceyPerm hs)
-    (degreeFourTraceyCoreSubgroup block P hTraceyPerm hs)
-    (degreeFourTraceyTranslation_le_core block P hTraceyPerm hs)
-    (degreeFourTraceyTranslation_card_two_pow block P hTraceyPerm hr hs)
-    (degreeFourTraceyOddLayer_card_odd block P hTraceyPerm hr hs)
 
 end PrimitiveAffineImprimitiveBlockTransfer
 end Non2UnipotentPrefixFiniteMenu

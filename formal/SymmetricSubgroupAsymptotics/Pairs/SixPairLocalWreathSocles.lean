@@ -1,9 +1,10 @@
 import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryLocalWreathNormalGenerators
-import SymmetricSubgroupAsymptotics.GroupTheory.C2WreathGeneration
 import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairUniformQuotientSocles
 import SymmetricSubgroupAsymptotics.GroupTheory.FiniteNormalChainGenerators
-import SymmetricSubgroupAsymptotics.SimpleGroups.Alternating.AlternatingSymmetricNormalChain
-import SymmetricSubgroupAsymptotics.Binary.BinarySixPointSymmetricMatrixBlocks
+import SymmetricSubgroupAsymptotics.GroupTheory.NormalChainSocleGenerators
+import SymmetricSubgroupAsymptotics.GroupTheory.SchurIsotypicGenerators
+import SymmetricSubgroupAsymptotics.Binary.BinaryBitmaskCoordinates
+import SymmetricSubgroupAsymptotics.GroupTheory.LiteralPolynomialSpanWitness
 
 /-! The full two-block ternary local wreath image on six physical pairs.
 The explicit image cover carries the all-normal bound two. Its pair
@@ -58,8 +59,6 @@ def pairChart : ZMod 3 ⊕ ZMod 3 ≃ Fin 6 where
 def literalAction : Model →* Equiv.Perm (Fin 6) :=
   pairChart.permCongrHom.toMonoidHom.comp (C2Wreath.action localAction)
 
-def firstTranslation : Model := C2Wreath.firstFactor translation
-def firstReflection : Model := C2Wreath.firstFactor reflection
 def blockSwap : Model := inr C2Wreath.gen
 
 theorem local_decomposition (g : Local) :
@@ -68,62 +67,9 @@ theorem local_decomposition (g : Local) :
   revert v b
   decide +kernel
 
-theorem range_le (K : Subgroup (Equiv.Perm (Fin 6)))
-    (ht : literalAction firstTranslation ∈ K)
-    (hr : literalAction firstReflection ∈ K)
-    (hs : literalAction blockSwap ∈ K) : literalAction.range ≤ K := by
-  have hfirst (a : Local) : C2Wreath.firstFactor a ∈ K.comap literalAction := by
-    rw [local_decomposition a, map_mul, map_pow, map_pow]
-    exact (K.comap literalAction).mul_mem
-      ((K.comap literalAction).pow_mem ht a.left.toAdd.val)
-      ((K.comap literalAction).pow_mem hr a.right.toAdd.val)
-  rintro _ ⟨g,rfl⟩
-  exact C2Wreath.mem_of_first_and_swap (K.comap literalAction) hfirst hs g
-
-theorem generated_range {ι : Type*} (codes : ι → Model)
-    (ht : literalAction firstTranslation ∈
-      Subgroup.closure (Set.range (fun i => literalAction (codes i))))
-    (hr : literalAction firstReflection ∈
-      Subgroup.closure (Set.range (fun i => literalAction (codes i))))
-    (hs : literalAction blockSwap ∈
-      Subgroup.closure (Set.range (fun i => literalAction (codes i)))) :
-    Subgroup.closure (Set.range (fun i => literalAction (codes i))) = literalAction.range := by
-  apply le_antisymm
-  · apply (Subgroup.closure_le _).mpr
-    rintro _ ⟨i,rfl⟩
-    exact ⟨codes i,rfl⟩
-  · exact range_le _ ht hr hs
-
 def regularRotation : Model := inl (translation,translation)
 def regularReflection : Model :=
   inl (translation ^ 2 * reflection,translation ^ 2 * reflection) * blockSwap
-
-theorem regularRotation_action : literalAction regularRotation =
-    BinarySixPointSymmetricMatrixBlocks.rotation := by decide +kernel
-
-theorem regularReflection_action : literalAction regularReflection =
-    BinarySixPointSymmetricMatrixBlocks.reflection := by decide +kernel
-
-theorem image_normalGen (L : Subgroup literalAction.range) (hL : L.Normal) :
-    MarkedC4.normalGen L ≤ 2 := by
-  letI := hL
-  obtain ⟨x,hx⟩ := normal_generating_tuples_of_surjective literalAction.rangeRestrict
-    literalAction.rangeRestrict_surjective TernaryLocalWreathNormalGenerators.normal_generating_pairs L hL
-  exact normalGen_le_of_fin_tuple x hx
-
-theorem quotientSocle {U : Subgroup (Equiv.Perm (Fin 12))}
-    (F : BinaryPairFrame U (Fin 6)) (himage : F.top.range = literalAction.range)
-    (N : Subgroup U) [N.Normal] : SocleNormalGeneratorBound (U ⧸ N) 3 := by
-  let c : F.top.range := ⟨literalAction regularRotation, by rw [himage]; exact ⟨_,rfl⟩⟩
-  let b : F.top.range := ⟨literalAction regularReflection, by rw [himage]; exact ⟨_,rfl⟩⟩
-  apply F.quotientSocle_of_uniform_pair_action 1 2
-    (BinarySixPointSymmetricMatrixBlocks.uniform_subgroup F.top.range c b
-      regularRotation_action regularReflection_action) ?_ N
-  intro L hL
-  letI := hL
-  let e : F.top.range ≃* literalAction.range := MulEquiv.subgroupCongr himage
-  exact CoprimeKernelQuotientSocles.normalGen_image_bound
-    e.symm.toMonoidHom e.symm.surjective 2 image_normalGen L
 
 end SymmetricSubgroupAsymptotics.SixPairLocalWreathSocles
 

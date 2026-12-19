@@ -2,7 +2,8 @@ module
 
 public import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleRawSimpleIndex
 public import SymmetricSubgroupAsymptotics.GroupTheory.NonabelianSimpleProperIndex
-public import SymmetricSubgroupAsymptotics.Primitive.PrimitiveTernaryThreeTenthsPublished
+public import SymmetricSubgroupAsymptotics.GroupTheory.ChiefCompositionLength
+public import Mathlib.Order.JordanHolder
 public import Mathlib.GroupTheory.GroupAction.Quotient
 
 @[expose] public section
@@ -37,27 +38,5 @@ theorem simple_cosetAction_injective (H : Subgroup T) (hH : H≠⊤) :
     · exact (hH (top_le_iff.mp (h ▸ H.normalCore_le))).elim
   apply (MonoidHom.ker_eq_bot_iff _).mp
   rw [←Subgroup.normalCore_eq_ker H,hcore]
-
-/-- The same336-row actual-order correspondence can be applied to the
-least-index primitive coset action of the actual simple factor. -/
-theorem compositionMatch_at_leastIndex
-    (catalogue : PublishedPrimitiveCompositionCatalogueCorrespondence)
-    (hnc : ¬ IsMulCommutative T) {ell : ℕ}
-    (hell : LeastProperIndex T ell) (hsmall : ell<45) :
-    ∃ H : Subgroup T,H≠⊤ ∧ H.index=ell ∧
-      Nonempty (PrimitiveCompositionCatalogueMatch T (T⧸H)) := by
-  obtain ⟨H,hH,hi⟩ := hell.1
-  have hi5 : 5≤ell := nonabelianSimple_leastProperIndex_five_le
-    (fun hc => hnc (isMulCommutative_iff.mpr hc)) hell.1
-  letI : FaithfulSMul T (T⧸H) :=
-    ⟨fun {_ _} h => simple_cosetAction_injective H hH (Equiv.ext h)⟩
-  letI : Nontrivial (T⧸H) := Finite.one_lt_card_iff_nontrivial.mp (by
-    rw [←H.index_eq_card,hi]
-    omega)
-  letI : MulAction.IsPreprimitive T (T⧸H) := by
-    apply (MulAction.isCoatom_stabilizer_iff_preprimitive T ((1 : T) : T⧸H)).mp
-    rw [MulAction.stabilizer_quotient]
-    exact hell.isCoatom H hH hi
-  exact ⟨H,hH,hi,catalogue T (T⧸H) (by rw [←H.index_eq_card,hi]; exact hsmall)⟩
 
 end SymmetricSubgroupAsymptotics.PrimitiveSocleRawStructure

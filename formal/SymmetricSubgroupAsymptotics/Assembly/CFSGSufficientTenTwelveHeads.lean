@@ -1,5 +1,7 @@
 import SymmetricSubgroupAsymptotics.Assembly.CFSGSufficientPrimitiveSocleQuotient
-import SymmetricSubgroupAsymptotics.Primitive.PrimitiveTenTwelveHeadCapacity
+import SymmetricSubgroupAsymptotics.GroupTheory.SemisimpleChiefWeightQuotientBound
+import SymmetricSubgroupAsymptotics.Primitive.PrimitiveOuterOrderRoundingGap
+import SymmetricSubgroupAsymptotics.Primitive.SmallAbelianQuotientPermutationSix
 
 /-! The actual high10/12 quotient and six-point comparator survive the
 weaker sufficient boundary: all relevant least indices are at most12.

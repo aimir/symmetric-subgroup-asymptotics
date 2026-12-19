@@ -71,31 +71,6 @@ theorem originalProjection_normalizer_map [Finite K] [Nontrivial (Fin r)]
   exact normalizer_map_eq_of_central_p_separation f (originalProjection_surjective A hd hs hp ho K i)
     P hP (originalProjection_kernel_eq_center A hd hs hp ho K i).le R hR
 
-theorem original_negative_weyl_join_eq_root_join [Finite K] [Nontrivial (Fin r)]
-    (ε : Fin r→ℤ) (hε : ∀j,ε j*ε j=1) (hA : ∀i j,ε i*|A i j|=A j i*ε j)
-    (hidentity : ∀w : List (Fin r),wordUnit A hs hp b₀ s₀ K w∈
-      Subgroup.normalizer (rootGroup A hs hp b₀ s₀ K false : Set _)→wordLinear A hs hp b₀ s₀ w=1)
-    (p : ℕ) [Fact p.Prime] [CharP K p]
-    [IsSimpleGroup (Projective (cartan b₀ s₀) K)] (i j : Fin r) :
-    Subgroup.normalizer (originalNegative A hd hs hp ho K i : Set _)⊔
-      originalWeylRootGroup A hd hs hp ho K i j=
-    Subgroup.normalizer (originalNegative A hd hs hp ho K i : Set _)⊔
-      originalSimpleRootGroup A hd hs hp ho K i j := by
-  let H := ElementaryGroup A hd hs hp ho K
-  let U := rootGroup A hs hp b₀ s₀ K false
-  let V := rootGroup A hs hp b₀ s₀ K true
-  have hjoin : U⊔V=H := positive_sup_negative A hs hp b₀ s₀ K
-  have hVH : V≤H := by rw [←hjoin]; exact le_sup_right
-  have hVp : IsPGroup p (V.subgroupOf H) :=
-    (rootGroup_isPGroup A hd hs hp ho s₀ K p true).of_injective
-      (Subgroup.subgroupOfEquivOfLe hVH).toMonoidHom (Subgroup.subgroupOfEquivOfLe hVH).injective
-  have hh := congrArg (fun S=>S.map (originalProjection A hd hs hp ho K i))
-    (elementary_negative_weyl_join_eq_root_join A hd hs hp ho K j)
-  dsimp (config := { failIfUnchanged := false }) only at hh
-  rw [Subgroup.map_sup,Subgroup.map_sup,
-    originalProjection_normalizer_map A hd hs hp ho K ε hε hA hidentity p i _ hVp] at hh
-  exact hh
-
 theorem original_opposite_normalizer_intersection [Finite K] [Nontrivial (Fin r)]
     (ε : Fin r→ℤ) (hε : ∀j,ε j*ε j=1) (hA : ∀i j,ε i*|A i j|=A j i*ε j)
     (hidentity : ∀w : List (Fin r),wordUnit A hs hp b₀ s₀ K w∈

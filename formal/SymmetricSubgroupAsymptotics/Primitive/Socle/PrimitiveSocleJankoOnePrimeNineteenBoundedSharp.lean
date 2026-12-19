@@ -21,16 +21,6 @@ open PrimitiveSocleRawStructure CFSGReduction TraceySharpHalfDegreeNumerics
   rw [Nat.card_congr e.toEquiv]
   exact CFSGJankoOneSelectedPrimeNineteen.nineteen_dvd_card
 
- theorem genRank_le_sharpFloor_of_jankoOne
-    {G X : Type} [Group G] [Finite G] [Finite X] [MulAction G X] [FaithfulSMul G X]
-    (D : NonaffineData G X) (hCFSG : CFSG.CFSGClassification) (hhi : Nat.card X ≤ 21)
-    (e : D.Simple ≃* CFSG.Models.Presentations.J1.Model) :
-    MarkedC4.genRank G ≤ sharpFloor (Nat.card X) := by
-  obtain ⟨S,hS,hcard⟩ := CFSGGeneration.of_mulEquiv e.symm CFSGGeneration.j1_twoGenerated
-  exact PrimitiveSocleLargePrimePairBoundedSharp.genRank_le_sharpFloor_of_prime
-    D hCFSG hhi 19 (by decide) (by decide) (simple_nineteen_dvd D e)
-      ((MarkedC4.genRank_le hS).trans hcard)
-
  theorem not_jankoOne_of_degree_le_ten
     {G X : Type} [Group G] [Finite G] [Finite X] [MulAction G X] [FaithfulSMul G X]
     (D : NonaffineData G X) (hsmall : Nat.card X ≤ 10)

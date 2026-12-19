@@ -32,14 +32,4 @@ theorem no_cumulative_actual_top_obstruction {G X : Type} [Group G] [Finite G] [
   rintro ⟨w⟩
   exact no_actual_sporadic_obstruction ⟨w.val⟩
 
-theorem elementary_sylow_genRank_le_three (hCFSG : CFSG.CFSGClassification)
-    {G X : Type} [Group G] [Finite G] [Finite X] [MulAction G X]
-    [FaithfulSMul G X] [MulAction.IsPretransitive G X]
-    (P : Sylow 2 G) (hel : ∀ g : P, g^2=1) (hdegree : Nat.card X=8) :
-    MarkedC4.genRank G≤3 := by
-  rcases ElementarySylowEightFaithfulActionOrdinary.genRank_le_three_or_actual_sporadic
-    hCFSG P hel hdegree with hp | hbad
-  · exact hp
-  · exact (no_actual_sporadic_obstruction hbad).elim
-
 end SymmetricSubgroupAsymptotics.ElementarySylowEightActualTopObstructionFalse

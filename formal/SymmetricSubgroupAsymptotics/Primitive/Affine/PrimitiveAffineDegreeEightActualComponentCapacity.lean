@@ -1,4 +1,3 @@
-import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineImprimitiveSmallCatalogueCapacity
 import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineDegreeEightActualConsumerFacts
 
 /-! Actual degree8 order/composition consequences for the unchanged

@@ -52,22 +52,4 @@ theorem half_field_square_le_order (q : CFSG.PrimePower) (hq : 3 ≤ q.order) :
   have hsq : q.order^2 ≤ Nat.card (CFSG.Models.A 1 q) := by omega
   exact (Nat.pow_le_pow_left (show (q.order+1)/2 ≤ q.order by omega) 2).trans hsq
 
-theorem component_class_cube (q : CFSG.PrimePower) (hq : 13 ≤ q.order)
-    (hp : q.prime≠2) :
-    (Nat.card (ConjClasses (CFSG.Models.A 1 q))*Nat.card (Outer (CFSG.Models.A 1 q)))^3 ≤
-      5^((q.order+1)/2-1) := by
-  by_cases hbig : 17 ≤ q.order
-  · exact CFSGTypeARankOneSharpClassCube.component_class_cube q hbig
-  · have he : q.exponent=1 := odd_small_exponent_one q.prime q.exponent q.prime_isPrime
-      q.exponent_pos hp hq (show q.order ≤ 16 by omega)
-    have hc : Nat.card (ConjClasses (CFSG.Models.A 1 q)) ≤ 10 := by
-      have h := twice_class_card_le q hp
-      omega
-    have ho : Nat.card (Outer (CFSG.Models.A 1 q)) ≤ 2 := by
-      have h := CFSGPSLTwoOuterBound.typeA_rank_one_outer_card q
-      omega
-    have hbound := Nat.pow_le_pow_left (Nat.mul_le_mul hc ho) 3
-    have hpow : 5^6 ≤ 5^((q.order+1)/2-1) := Nat.pow_le_pow_right (by decide) (by omega)
-    exact hbound.trans ((by decide : (10*2)^3 ≤ 5^6).trans hpow)
-
 end SymmetricSubgroupAsymptotics.CFSGTypeARankOneOddClassCube

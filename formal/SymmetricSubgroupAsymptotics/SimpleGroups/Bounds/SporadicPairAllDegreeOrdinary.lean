@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Bounds.TraceyOrdinarySporadicPairResidual
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Bounds.TraceyOrdinaryRetainedIndexResidual
 public import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleSufficientPairAllDegreeOrdinary
 public import SymmetricSubgroupAsymptotics.Primitive.OriginalNonaffineTinyPairBlockOrdinaryStep
 

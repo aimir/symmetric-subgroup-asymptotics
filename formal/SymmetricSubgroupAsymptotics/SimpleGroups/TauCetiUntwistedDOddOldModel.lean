@@ -2,7 +2,9 @@ import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.TauCetiSpinDStatedPr
 import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.D.TauCetiOrthogonalDNaturalOmegaComparison
 import SymmetricSubgroupAsymptotics.SimpleGroups.FrobeniusFixedSubfieldGaloisEquivalence
 import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.D.CFSGOrthogonalDElementaryFieldEquivalence
-import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.D.CFSGOrthogonalDOriginalProjectiveEquivalence
+import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.D.CFSGOrthogonalDOriginalScaledRealization
+import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGIntegerMatrixTensorEquiv
+import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.D.CFSGOrthogonalDProjectiveRealization
 import SymmetricSubgroupAsymptotics.External.CFSG.Parameters
 
 /-! The actual validated odd-characteristic Spin-D carrier is the literal
@@ -49,24 +51,5 @@ def naturalEquiv (r : ℕ) (q : TauCeti.PrimePower)
   exact (TauCetiSpinDStatedProjective.typeDGroupEquivStatedProj_of_valid r q hv).trans
     ((TauCetiOrthogonalDNaturalOmegaComparison.projectiveEquivStated hr).symm.trans
       (CFSGOrthogonalDElementaryFieldEquivalence.projectiveEquiv (coefficientEquiv r q hv) r))
-
-def equiv (r : ℕ) (q : TauCeti.PrimePower) (hv : (LieTypeIndex.D r q).Valid)
-    (hp : q.p≠2) :
-    ValidLieTypeIndex.Group (⟨.D r q,hv⟩ : ValidLieTypeIndex)≃*
-      Projective (CartanMatrix.D r) (oldPrimePower q).Field := by
-  have hr : 4 ≤ r:=hv.1
-  have hs : r-4+4=r:=by omega
-  have hOld:=CFSGOrthogonalDOriginalProjectiveEquivalence.projectiveEquivElementaryProjective
-    (oldPrimePower q).Field (two_ne_zero q hp) (r-4)
-  rw [hs] at hOld
-  exact (naturalEquiv r q hv).trans hOld.symm
-
-def equivOfEq (d : ValidLieTypeIndex) (r : ℕ) (q : TauCeti.PrimePower)
-    (hd : d.val=LieTypeIndex.D r q) (hp : q.p≠2) :
-    d.Group≃*Projective (CartanMatrix.D r) (oldPrimePower q).Field := by
-  rcases d with ⟨d,hv⟩
-  change d=LieTypeIndex.D r q at hd
-  subst d
-  exact equiv r q hv hp
 
 end SymmetricSubgroupAsymptotics.TauCetiUntwistedDOddOldModel

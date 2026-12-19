@@ -155,16 +155,4 @@ theorem degree_ge_twenty_four_of_nonpair (j : CFSG.Index) (e : D.Simple ≃* j.M
   | tits => exact (hremaining trivial).elim
   | sporadic s => exact (hremaining trivial).elim
 
-theorem pair_family_or_actual_remaining_of_degree_below_twenty_four
-    (hCFSG : CFSG.CFSGClassification) (hsmall : Nat.card X < 24) :
-    (∃ j : CFSG.Index, PairFamily j ∧ Nonempty (D.Simple ≃* j.Model)) ∨
-      ∃ j : CFSG.Index, RemainingModel j ∧ Nonempty (D.Simple ≃* j.Model) := by
-  obtain ⟨j,⟨e⟩⟩ := hCFSG.classify D.Simple
-  by_cases hp : PairFamily j
-  · exact Or.inl ⟨j,hp,⟨e⟩⟩
-  by_cases hr : RemainingModel j
-  · exact Or.inr ⟨j,hr,⟨e⟩⟩
-  have hh := degree_ge_twenty_four_of_nonpair D j e hp hr
-  omega
-
 end SymmetricSubgroupAsymptotics.PrimitiveSocleNonpairDegreeTwentyFour

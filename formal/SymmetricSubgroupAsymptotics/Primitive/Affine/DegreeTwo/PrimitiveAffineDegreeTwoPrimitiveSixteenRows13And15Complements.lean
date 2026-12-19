@@ -133,28 +133,6 @@ theorem complementMap13_surjective : Function.Surjective complementMap13 :=
 theorem complementMap15_surjective : Function.Surjective complementMap15 :=
   (MulEquiv.subgroupCongr evenHom15_range).surjective.comp evenHom15.rangeRestrict_surjective
 
-theorem linear_normal_total13 (A B : Subgroup R13) (hA : A.Normal) (hB : B.Normal) :
-    A ≤ B ∨ B ≤ A :=
-  normalSubgroups_total_of_surjective (G := Equiv.Perm (Fin 5)) (H := R13)
-    complementMap13 complementMap13_surjective
-    (AlternatingSymmetricNormalChain.symmetric_normal_total (X := Fin 5) (by norm_num)) A B hA hB
-
-theorem linear_normal_total15 (A B : Subgroup R15) (hA : A.Normal) (hB : B.Normal) :
-    A ≤ B ∨ B ≤ A :=
-  normalSubgroups_total_of_surjective (G := alternatingGroup (Fin 5)) (H := R15)
-    complementMap15 complementMap15_surjective
-    (AlternatingSymmetricNormalChain.alternating_normal_total (X := Fin 5) (by norm_num)) A B hA hB
-
-theorem irreducible13 : AffineModel.Irreducible R13 := by
-  change AffineModel.Irreducible (Subgroup.closure ({hom13 sourceCycle, hom13 source13} : Set LinearGroup))
-  rw [hom13_alpha, hom13_beta]
-  exact PrimitiveAffineDegreeTwoPrimitiveSixteenRows16And17Complements.irreducible_pair _ _
-
-theorem irreducible15 : AffineModel.Irreducible R15 := by
-  change AffineModel.Irreducible (Subgroup.closure ({hom15 sourceCycle, hom15 source15} : Set LinearGroup))
-  rw [hom15_alpha, hom15_beta]
-  exact PrimitiveAffineDegreeTwoPrimitiveSixteenRows16And17Complements.irreducible_pair _ _
-
 end PrimitiveAffineDegreeTwoPrimitiveSixteenRows13And15Complements
 end SymmetricSubgroupAsymptotics
 

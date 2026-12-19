@@ -1,9 +1,10 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Capacity.FusionCarrierSubdirectCapacity
+public import SymmetricSubgroupAsymptotics.Capacity.FusionCarrierIncidence
 public import SymmetricSubgroupAsymptotics.Capacity.FusionEpimorphismLifts
 public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2LiftBound
-public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7NoPairNoC3ConcreteInterface
+public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7NoPairNoC3PhysicalFrontier
+public import SymmetricSubgroupAsymptotics.GroupTheory.GrowingMenuMassCertificate
 
 @[expose] public section
 
@@ -107,39 +108,6 @@ theorem fusionCarrierAcceptedEpi_card_le_topCells
   fusionCarrierAcceptedEpi_card_le_of_retainedCells C J Accepted
     (fun γ => (fusionCarrierTopQuotientMap M τ hτ γ.1, flag γ)) Z
     (fusionCarrierTopCell_fibre_card_le M τ hτ (fun γ => γ.1) flag Z h)
-
-/-- The literal pullback core determines every retained flag: reading a
-flag off the core recovers the flag of the epimorphism which produced it. -/
-def fusionCarrierCoreFlag
-    {w q b : ℕ}
-    (C : CheckedPermutationCarrier w q)
-    (J : Subgroup (Equiv.Perm (Fin b)))
-    (Accepted : Subgroup (C.carrier × Equiv.Perm (Fin b)) → Prop)
-    {A : Type*} (flag : FusionCarrierAcceptedEpi C J Accepted → A)
-    (H : Subgroup (C.carrier × J)) : Option A :=
-  if h : ∃ γ : FusionCarrierAcceptedEpi C J Accepted,
-      fusionCarrierSubdirectGraph C J γ.1 = H then
-    some (flag (Classical.choose h))
-  else none
-
-theorem fusionCarrierCoreFlag_core
-    {w q b : ℕ}
-    (C : CheckedPermutationCarrier w q)
-    (J : Subgroup (Equiv.Perm (Fin b)))
-    (Accepted : Subgroup (C.carrier × Equiv.Perm (Fin b)) → Prop)
-    {A : Type*} (flag : FusionCarrierAcceptedEpi C J Accepted → A)
-    (γ : FusionCarrierAcceptedEpi C J Accepted) :
-    fusionCarrierCoreFlag C J Accepted flag
-        (fusionCarrierSubdirectGraph C J γ.1) = some (flag γ) := by
-  have h : ∃ δ : FusionCarrierAcceptedEpi C J Accepted,
-      fusionCarrierSubdirectGraph C J δ.1 =
-        fusionCarrierSubdirectGraph C J γ.1 := ⟨γ, rfl⟩
-  unfold fusionCarrierCoreFlag
-  rw [dif_pos h]
-  have hγ : Classical.choose h = γ :=
-    Subtype.ext (fusionCarrierSubdirectGraph_injective C J
-      (Classical.choose_spec h))
-  rw [hγ]
 
 /-! ### One abelian layer -/
 
@@ -528,68 +496,6 @@ theorem axisYonedaCell_joint_capacity (T : AxisYonedaTower K R)
   T.tower.card_flag_mul_bound_le_capacity J
 
 end AxisCells
-
-/-- Rejected-axis retained cells for the narrowed pre-E7 predicate, from an
-explicit dichotomy on every literal axis: either the axis is owned by the
-earlier-owner catalogue, or its carrier quotient has an abelian-layer
-tower down to a fixed comparator top.  Nonabelian chief factors must
-therefore be owned.  The joint capacity is the tower capacity. -/
-noncomputable def PreE7NoPairNoC3RetainedCellData.ofAbelianYonedaTowers
-    {r : ℕ} (D : PreE7NoPairNoC3OwnerData r)
-    (carrier : ∀ w i N,
-      FusionAxisCarrier (preE7NonPairFirstOwnerAction w i) N)
-    (Accepted : ∀ w i b N,
-      Subgroup ((carrier w i N).checked.carrier ×
-        Equiv.Perm (Fin b)) → Prop)
-    (accept_inverse : ∀ w i b N
-        (J : Subgroup (Equiv.Perm (Fin b)))
-        (gamma : GroupEpimorphism J (carrier w i N).checked.quotient),
-      (carrier w i N).checked.carrierInverseSurvival
-          (carrier w i N).source_eq
-          (preE7NoPairNoC3FirstOwnerPredicate
-            (ownerOrResidualEligible D.Earlier) w i b)
-          (fusionQuotientGraph
-            (carrier w i N).checked.beta J gamma.1) →
-        Accepted w i b N
-          (fusionQuotientGraph
-            (carrier w i N).checked.beta J gamma.1))
-    (tower : ∀ w i b N, ¬ D.Owned w i b N →
-      AxisYonedaTower (carrier w i N) (D.R w i))
-    (capacity : ∀ w i b N (h : ¬ D.Owned w i b N)
-        (J : Subgroup (Equiv.Perm (Fin b))),
-      ((tower w i b N h).tower.capacity J : ℝ) ≤
-        D.C w i b N * (2 : ℝ) ^ (D.eta w i * b)) :
-    PreE7NoPairNoC3RetainedCellData D :=
-  let choice : ∀ w (i : PreE7NonPairFirstOwnerIndex (r + 1) w) b
-      (N : {N : Subgroup (preE7NonPairFirstOwnerAction w i) // N.Normal}),
-      Option (AxisYonedaTower (carrier w i N) (D.R w i)) :=
-    fun w i b N => if h : D.Owned w i b N then none else some (tower w i b N h)
-  { carrier := carrier
-    Accepted := Accepted
-    accept_inverse := accept_inverse
-    Flag := fun w i b N J => axisYonedaFlag (carrier w i N) (choice w i b N) J
-    flag_finite := fun w i b N J =>
-      axisYonedaFlag_finite (carrier w i N) (choice w i b N) J
-    cell := fun w i b N J =>
-      axisYonedaCell (carrier w i N) (choice w i b N) J (Accepted w i b N)
-    fibreBound := fun w i b N J =>
-      axisYonedaFibreBound (carrier w i N) (choice w i b N) J (Accepted w i b N)
-    fibre_card := fun w i b N J x =>
-      axisYonedaCell_fibre_card_le (carrier w i N) (choice w i b N) J
-        (Accepted w i b N) x
-    joint_capacity := by
-      intro w i b N h J
-      have hchoice : choice w i b N = some (tower w i b N h) := dif_neg h
-      have hcap := axisYonedaCell_joint_capacity (carrier w i N)
-        (tower w i b N h) J (Accepted w i b N)
-      have hcapR : ((Nat.card (axisYonedaFlag (carrier w i N)
-            (some (tower w i b N h)) J) *
-          axisYonedaFibreBound (carrier w i N) (some (tower w i b N h)) J
-            (Accepted w i b N) : ℕ) : ℝ) ≤
-          D.C w i b N * (2 : ℝ) ^ (D.eta w i * b) :=
-        (Nat.cast_le.mpr hcap).trans (capacity w i b N h J)
-      simp only [hchoice]
-      exact hcapR }
 
 end Non2UnipotentPrefixFiniteMenu
 

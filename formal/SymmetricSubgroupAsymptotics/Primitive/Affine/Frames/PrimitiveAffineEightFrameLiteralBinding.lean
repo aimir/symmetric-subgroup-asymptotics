@@ -1,6 +1,11 @@
 import SymmetricSubgroupAsymptotics.Binary.BinaryConjugacyTransport
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeFour.PrimitiveAffineDegreeFourZeroCoreTopEquiv
-import SymmetricSubgroupAsymptotics.Primitive.Affine.Frames.PrimitiveAffineEightFrameSparseEmbeddedCatalogue
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeFour.PrimitiveAffineDegreeFourZeroCoreFiniteFrameSource
+import SymmetricSubgroupAsymptotics.Primitive.Affine.FiniteNormalJoinWordRegistry
+import SymmetricSubgroupAsymptotics.GroupTheory.RepresentationCoinvariantFiniteCertificate
+import SymmetricSubgroupAsymptotics.Binary.BinaryCoordinateDisplacementCertificate
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeFour.PrimitiveAffineDegreeFourZeroCoreResidualAssembly
+import SymmetricSubgroupAsymptotics.Primitive.Affine.Frames.PrimitiveAffineEightFrameFullFrameEmbedding
 
 /-!
 # Literal binding obligations for an eight-block frame row
@@ -209,55 +214,6 @@ structure DegreeFourZeroCoreEightLiteralFrameMatch
     (fullTranslationFrameRepresentation block P).IntertwiningMap
       (representation.comp groupEquiv.toMonoidHom)
   fullFrameEmbedding_injective : Function.Injective fullFrameEmbedding
-
-namespace DegreeFourZeroCoreEightLiteralFrameMatch
-
-/-- Attach the generated sparse top and module registries after the two
-literal matching obligations have been discharged.  This constructor makes
-the proof boundary explicit: the finite row supplies every argument after
-`frameMatch`; no catalogue fact is used by the numerical consumer. -/
-noncomputable def toSparseEmbeddedRow
-    {ModelGroup ModelModule : Type}
-    [Group ModelGroup] [Finite ModelGroup]
-    [AddCommGroup ModelModule]
-    [Module (ZMod P.p) ModelModule]
-    [FiniteDimensional (ZMod P.p) ModelModule]
-    [Finite ModelModule]
-    (representation : Representation
-      (ZMod P.p) ModelGroup ModelModule)
-    (groupEquiv : DegreeFourComplementQuotient block P ≃* ModelGroup)
-    (frameMatch : DegreeFourZeroCoreEightLiteralFrameMatch
-      block P ModelGroup ModelModule representation groupEquiv)
-    {classCount : ℕ}
-    (representative : Fin classCount → ModelGroup)
-    (conjugacyCover : FiniteConjugacyCardinalCover representative)
-    {TopIndex AmbientIndex GeneratorIndex : Type}
-    [Finite TopIndex]
-    (ambient : AmbientIndex → ModelGroup)
-    (stateGenerators : TopIndex → GeneratorIndex → ModelGroup)
-    (top : FiniteTopRelativeBinaryRankWordRegistry
-      (rank := 2) conjugacyCover ambient stateGenerators)
-    (moduleRegistry : FiniteFrameModuleCyclicOrbitDisplacementRegistry
-      representation 2) :
-    DegreeFourZeroCoreEightSparseEmbeddedRow block P where
-  ModelGroup := ModelGroup
-  ModelModule := ModelModule
-  representation := representation
-  groupEquiv := groupEquiv
-  fullFrameEmbedding := frameMatch.fullFrameEmbedding
-  fullFrameEmbedding_injective := frameMatch.fullFrameEmbedding_injective
-  classCount := classCount
-  representative := representative
-  conjugacyCover := conjugacyCover
-  TopIndex := TopIndex
-  AmbientIndex := AmbientIndex
-  GeneratorIndex := GeneratorIndex
-  ambient := ambient
-  stateGenerators := stateGenerators
-  top := top
-  moduleRegistry := moduleRegistry
-
-end DegreeFourZeroCoreEightLiteralFrameMatch
 
 end PrimitiveAffineImprimitiveBlockTransfer
 end Non2UnipotentPrefixFiniteMenu

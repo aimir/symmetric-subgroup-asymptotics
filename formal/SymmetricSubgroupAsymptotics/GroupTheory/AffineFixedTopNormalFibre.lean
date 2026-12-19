@@ -1,7 +1,6 @@
 module
 
 public import SymmetricSubgroupAsymptotics.GroupTheory.ImageKernelSubgroupFibres
-public import SymmetricSubgroupAsymptotics.GroupTheory.KernelCocycleGeneratorBound
 public import SymmetricSubgroupAsymptotics.Binary.OriginalKernelNormalSubrepresentation
 public import SymmetricSubgroupAsymptotics.GroupTheory.JointElementaryLayerEnvelope
 
@@ -47,39 +46,6 @@ theorem natCard_le_mul_of_fibre_le
       simp [Nat.card_eq_fintype_card]
 
 variable {G B : Type} [Group G] [Finite G] [Group B] [Finite B]
-
-/-- Exact image/kernel subgroup fibres are bounded by the kernel raised to
-the length of a generating tuple of the literal image.  Empty fibres are
-included, and no normality condition is used in this enlargement. -/
-theorem fixedImageKernelSubgroupFibre_card_le_generator_power
-    (pi : G →* B) (D : Subgroup B) (I : Subgroup G)
-    (hI : I ≤ pi.ker) [(I.subgroupOf (D.comap pi)).Normal]
-    (d : ℕ) (generators : Fin d → D)
-    (hgen : Subgroup.closure (Set.range generators) = ⊤) :
-    Nat.card (FixedImageKernelSubgroupFibre pi D I) ≤
-      Nat.card
-        (QuotientGroup.lift (I.subgroupOf (D.comap pi))
-          (pi.subgroupComap D)
-          (imageKernel_le_restrictedKernel pi D I hI)).ker ^ d := by
-  classical
-  by_cases hnonempty : Nonempty (FixedImageKernelSubgroupFibre pi D I)
-  · let H₀ : FixedImageKernelSubgroupFibre pi D I := Classical.choice hnonempty
-    let s₀ := fixedImageKernelLiftEquiv pi D I hI H₀
-    rw [Nat.card_congr (fixedImageKernelLiftEquiv pi D I hI),
-      Nat.card_congr
-        (homomorphicLiftEquivCocycle
-          (QuotientGroup.lift (I.subgroupOf (D.comap pi))
-            (pi.subgroupComap D)
-            (imageKernel_le_restrictedKernel pi D I hI))
-          (MonoidHom.id D) s₀)]
-    exact kernelCocycle_card_le_generator_power
-      (QuotientGroup.lift (I.subgroupOf (D.comap pi))
-        (pi.subgroupComap D)
-        (imageKernel_le_restrictedKernel pi D I hI))
-      s₀.1 d generators hgen
-  · haveI : IsEmpty (FixedImageKernelSubgroupFibre pi D I) :=
-      not_nonempty_iff.mp hnonempty
-    simp
 
 variable (pi : G →* B) (hpi : Function.Surjective pi)
 

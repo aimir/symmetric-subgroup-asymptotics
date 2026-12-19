@@ -1,5 +1,6 @@
 import SymmetricSubgroupAsymptotics.Pairs.ScalarFourRepeatedHeadModel
-import SymmetricSubgroupAsymptotics.Pairs.CubicAllNormalB6Envelope
+import SymmetricSubgroupAsymptotics.Pairs.CubicKernelCoordinateEnvelope
+import SymmetricSubgroupAsymptotics.Pairs.CubicOriginalNormalQuotientChart
 
 /-! The actual repeated-head fiber-product kernel in simultaneous vector
 coordinates. This supplies the all-normal source, without listing normals. -/
@@ -99,14 +100,6 @@ theorem scalar_nonzero : ∃ j : Fin 2, ∃ p : top.ker,
   change coord 0 p = Multiplicative.ofAdd ((1 : ZMod 2),0) at hp
   rw [hp]
   decide +kernel
-
-/-- Every actual normal quotient of the repeated-head model has a B6
-certificate, using only the existing explicit KP published input. -/
-def allNormalB6Certificate (hKP : KovacsPraegerAbelianizationBound)
-    (N : Subgroup G) [N.Normal] :
-    PreE7B6QuotientCertificate (G ⧸ N) :=
-  CubicAllNormalB6Envelope.quotientCertificate top headed.top_surjective
-    kernelModule originalKernelChart kernelCoordinates scalar_nonzero hKP N
 
 end ScalarFourRepeatedHeadModel
 end SymmetricSubgroupAsymptotics

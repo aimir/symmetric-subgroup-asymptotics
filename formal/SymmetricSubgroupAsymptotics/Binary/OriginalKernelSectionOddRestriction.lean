@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.Binary.OriginalKernelSectionGeneration
-import SymmetricSubgroupAsymptotics.Binary.RepresentationFixedFreeQuotient
+import SymmetricSubgroupAsymptotics.GroupTheory.OriginalEquivariantQuotientEmbedding
 import SymmetricSubgroupAsymptotics.GroupTheory.CyclicSocleQuotientTools
 
 /-! The exact original kernel section may be restricted to an odd subgroup
@@ -51,25 +51,5 @@ def sectionProjectionOnBase (hpi : Function.Surjective pi) :
 theorem sectionProjectionOnBase_surjective (hpi : Function.Surjective pi) :
     Function.Surjective (E.sectionProjectionOnBase pi A N hpi) :=
   E.sectionProjection_surjective pi A N
-
-/-- No fixed vectors survive in the arbitrary original kernel section
-under a finite subgroup of invertible order. -/
-theorem sectionFixedFreeOnOdd (hpi : Function.Surjective pi)
-    (O : Subgroup B) [Finite O] [NeZero (Nat.card O : ZMod 2)]
-    (hfixed : ∀ a : A, (∀ o : O, A.ρ (o : B) a=a) → a=0) :
-    ∀ v : E.sectionModule pi A N,
-      (∀ o : O, (E.sectionRepresentation pi A N).ρ
-        (sectionTop pi N hpi (o : B)) v=v) → v=0 := by
-  let sigma : Representation (ZMod 2) O (E.sectionModule pi A N) :=
-    (E.sectionRepresentation pi A N).ρ.comp ((sectionTop pi N hpi).comp O.subtype)
-  let q : Representation.IntertwiningMap (A.ρ.comp O.subtype) sigma :=
-    { toLinearMap := (E.sectionProjectionOnBase pi A N hpi).toLinearMap
-      isIntertwining' o := by
-        apply LinearMap.ext
-        intro a
-        exact Representation.IntertwiningMap.isIntertwining _ _
-          (E.sectionProjectionOnBase pi A N hpi) (o : B) a }
-  exact RepresentationFixedFreeQuotient.of_surjective (A.ρ.comp O.subtype) sigma q
-    (E.sectionProjectionOnBase_surjective pi A N hpi) hfixed
 
 end SymmetricSubgroupAsymptotics.OriginalKernelModuleChart

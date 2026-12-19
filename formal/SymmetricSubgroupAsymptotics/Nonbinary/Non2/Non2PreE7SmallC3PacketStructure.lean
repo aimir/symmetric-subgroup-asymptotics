@@ -1,7 +1,6 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Nonbinary.RepeatedC3TailPhysical
-public import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryHighActionDegrees
 public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7PhysicalFrontier
 public import SymmetricSubgroupAsymptotics.Nonbinary.SmallC.C3PhysicalOwnerFusionCover
 
@@ -84,84 +83,6 @@ private theorem tailHigh_large_isViolation
     have heq := tailOrbit_card_eq_ambient G q
     unfold PairCountLabel.sourceDegree at hd
     omega
-
-/-- Every normal pair in the retained tail obeys the sharp `3/20`
-capacity.  The proof uses the checked finite high-action degree menu and the
-literal definition of the pre-E7 violation predicate. -/
-theorem repeatedC3Tail_local_threeTwentieths
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    {n : ℕ} (G : Subgroup (Equiv.Perm (Fin n)))
-    (hpacket : AllPreE7ViolationOrbitsDegreeThree G)
-    (q : OrbitProfileFromOrbits.Orbit (tailImage G))
-    (N : Subgroup (OrbitProfileFromOrbits.orbitImage (tailImage G) q))
-    (hN : N.Normal) :
-    letI := hN
-    20 * Module.finrank (ZMod 3) (primeRelativeCharacters 3 N) ≤
-      3 * Nat.card q.orbit := by
-  letI : N.Normal := hN
-  letI : MulAction.IsPretransitive
-      (OrbitProfileFromOrbits.orbitImage (tailImage G) q) q.orbit :=
-    orbitImage_pretransitive (tailImage G) q
-  letI : Nonempty q.orbit := ⟨⟨q.out, by
-    rw [q.orbit_eq_orbit_out Quotient.out_eq']
-    exact MulAction.mem_orbit_self q.out⟩⟩
-  by_contra hcap
-  have hhigh : 3 * Nat.card q.orbit <
-      20 * Module.finrank (ZMod 3) (primeRelativeCharacters 3 N) := by
-    omega
-  have hmenu := ternaryHigh_action_rank_menu
-    hChief hWeight hPrimitive h18 N hhigh
-  rcases hmenu with h3 | h4 | h6 | h9 | h12 | h27
-  · have hp : IsPGroup 3
-        (OrbitProfileFromOrbits.orbitImage (tailImage G) q) :=
-      degreeThree_rankOne_isPGroup h3.1 N h3.2
-    have hp' := hp.map (orbitEquiv G q).permCongrHom.toMonoidHom
-    change IsPGroup 3
-      (relabelSubgroup (orbitEquiv G q)
-        (OrbitProfileFromOrbits.orbitImage (tailImage G) q)) at hp'
-    rw [relabel_orbitImage G q] at hp'
-    exact (ambientOrbit G q).2 ⟨by
-      rw [← tailOrbit_card_eq_ambient G q]
-      exact h3.1, hp'⟩
-  · have hbad := tailHigh_large_isViolation G q N hhigh (by omega) (by omega)
-    have hdegree := hpacket (ambientOrbit G q).1 hbad
-    rw [← tailOrbit_card_eq_ambient G q] at hdegree
-    omega
-  · have hbad := tailHigh_large_isViolation G q N hhigh (by omega) (by omega)
-    have hdegree := hpacket (ambientOrbit G q).1 hbad
-    rw [← tailOrbit_card_eq_ambient G q] at hdegree
-    omega
-  · have hbad := tailHigh_large_isViolation G q N hhigh (by omega) (by omega)
-    have hdegree := hpacket (ambientOrbit G q).1 hbad
-    rw [← tailOrbit_card_eq_ambient G q] at hdegree
-    omega
-  · have hbad := tailHigh_large_isViolation G q N hhigh (by omega) (by omega)
-    have hdegree := hpacket (ambientOrbit G q).1 hbad
-    rw [← tailOrbit_card_eq_ambient G q] at hdegree
-    omega
-  · have hbad := tailHigh_large_isViolation G q N hhigh (by omega) (by omega)
-    have hdegree := hpacket (ambientOrbit G q).1 hbad
-    rw [← tailOrbit_card_eq_ambient G q] at hdegree
-    omega
-
-/-- The complete original physical subgroup therefore enters the simultaneous
-repeated-`C3` model with the `3/20` tail cap. -/
-noncomputable def repeatedC3Tail_packetAssembly
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    {n : ℕ} (G : Subgroup (Equiv.Perm (Fin n)))
-    (hpacket : AllPreE7ViolationOrbitsDegreeThree G) :
-    AssembledOrbitProfileOn
-      (RepeatedC3TailProfile.modelPredicate (regularCount G)
-        (3 * tailDegree G / 20) (tailDegree G)) (Fin n) :=
-  assembled_threeTwentieths G
-    (repeatedC3Tail_local_threeTwentieths
-      hChief hWeight hPrimitive h18 G hpacket)
 
 end Non2UnipotentPrefixFiniteMenu
 end SymmetricSubgroupAsymptotics

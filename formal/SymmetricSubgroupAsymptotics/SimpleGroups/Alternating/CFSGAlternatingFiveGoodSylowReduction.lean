@@ -27,17 +27,4 @@ theorem model_goodSylow_or_remaining_without_classical_suzuki_E_A5
       exact Or.inl ⟨2, CFSGAlternatingFiveGoodSylow.goodSylowPrime⟩
     · exact Or.inr h
 
-theorem aschbacherGuralnick_of_cfsg_and_remaining_without_classical_suzuki_E_A5
-    (hCFSG : CFSG.CFSGClassification)
-    (remaining : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
-      ¬ IsMulCommutative i.Model →
-        RemainingGoodSylowIndexWithoutClassicalSuzukiEAndA5 i →
-        ∃ p, GoodSylowPrime i.Model p) :
-    MarkedC4.PublishedAschbacherGuralnickSolubleGeneration := by
-  apply aschbacherGuralnick_of_cfsg_goodSylow_models hCFSG
-  intro i _ _ hn
-  rcases model_goodSylow_or_remaining_without_classical_suzuki_E_A5 i hn with h | h
-  · exact h
-  · exact remaining i hn h
-
 end SymmetricSubgroupAsymptotics.CFSGReduction

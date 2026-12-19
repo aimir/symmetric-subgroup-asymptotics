@@ -1,5 +1,4 @@
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoPairedEightCoupledCatalogue
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoPairedEightStructuralFiniteAdapter
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoPairedEightRowFinitePackage
 
 /-!
@@ -69,16 +68,6 @@ noncomputable def completeRow
   if hj : j.val < 2 then generatedPairedEightFirstTwo j hj
   else F.row j (Nat.le_of_not_gt hj)
 
-/-- The complete finite dispatcher feeds the existing resolved-row endpoint. -/
-noncomputable def resolvedRow
-    (F : RemainingDegreeTwoPairedEightAfterTwoData)
-    (hZmud : ZmudFaithfulCharacterTupleInput) (lit : PreE7CharacterLiterature)
-    (j : Fin 24) {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization (DegreeTwoPairedEightSharedTops.interface j) p) :
-    DegreeTwoPairTopResolvedRow (DegreeTwoPairedEightSharedTops.interface j)
-      degreeTwoSixteenPairProfiles p :=
-  (((F.completeRow j).rowData hZmud R).sixteenResolvedData lit).toResolvedRow
-
 end RemainingDegreeTwoPairedEightAfterTwoData
 
 /-- The third row is discharged by the uniform module and two-chain proofs. -/
@@ -104,15 +93,6 @@ noncomputable def toAfterTwo (F : RemainingDegreeTwoPairedEightAfterThreeData) :
   row j _ := if hj : j.val < 3 then generatedPairedEightFirstThree j hj
     else F.row j (Nat.le_of_not_gt hj)
 
-noncomputable def resolvedRow
-    (F : RemainingDegreeTwoPairedEightAfterThreeData)
-    (hZmud : ZmudFaithfulCharacterTupleInput) (lit : PreE7CharacterLiterature)
-    (j : Fin 24) {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization (DegreeTwoPairedEightSharedTops.interface j) p) :
-    DegreeTwoPairTopResolvedRow (DegreeTwoPairedEightSharedTops.interface j)
-      degreeTwoSixteenPairProfiles p :=
-  F.toAfterTwo.resolvedRow hZmud lit j R
-
 end RemainingDegreeTwoPairedEightAfterThreeData
 
 /-- A generic remaining-row boundary avoids a new assembly proof per installed prefix. -/
@@ -130,17 +110,6 @@ noncomputable def completeWith {installed : ℕ}
     DegreeTwoPairedEightStructuralFiniteRowData (DegreeTwoPairedEightSharedTops.interface j) :=
   if hj : j.val < installed then installedRows j hj else F.row j (Nat.le_of_not_gt hj)
 
-noncomputable def resolvedWith {installed : ℕ}
-    (F : RemainingDegreeTwoPairedEightAfterData installed)
-    (installedRows : ∀ (j : Fin 24), j.val < installed →
-      DegreeTwoPairedEightStructuralFiniteRowData (DegreeTwoPairedEightSharedTops.interface j))
-    (hZmud : ZmudFaithfulCharacterTupleInput) (lit : PreE7CharacterLiterature)
-    (j : Fin 24) {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization (DegreeTwoPairedEightSharedTops.interface j) p) :
-    DegreeTwoPairTopResolvedRow (DegreeTwoPairedEightSharedTops.interface j)
-      degreeTwoSixteenPairProfiles p :=
-  (((F.completeWith installedRows j).rowData hZmud R).sixteenResolvedData lit).toResolvedRow
-
 end RemainingDegreeTwoPairedEightAfterData
 
 noncomputable def generatedPairedEightFirstFour
@@ -155,15 +124,6 @@ noncomputable def generatedPairedEightFirstFour
 /-- Twenty finite packages remain after the four installed rows. -/
 abbrev RemainingDegreeTwoPairedEightAfterFourData := RemainingDegreeTwoPairedEightAfterData 4
 
-noncomputable def RemainingDegreeTwoPairedEightAfterFourData.resolvedRow
-    (F : RemainingDegreeTwoPairedEightAfterFourData)
-    (hZmud : ZmudFaithfulCharacterTupleInput) (lit : PreE7CharacterLiterature)
-    (j : Fin 24) {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization (DegreeTwoPairedEightSharedTops.interface j) p) :
-    DegreeTwoPairTopResolvedRow (DegreeTwoPairedEightSharedTops.interface j)
-      degreeTwoSixteenPairProfiles p :=
-  F.resolvedWith generatedPairedEightFirstFour hZmud lit j R
-
 noncomputable def generatedPairedEightFirstFive
     (j : Fin 24) (hj : j.val < 5) :
     DegreeTwoPairedEightStructuralFiniteRowData (DegreeTwoPairedEightSharedTops.interface j) := by
@@ -175,15 +135,6 @@ noncomputable def generatedPairedEightFirstFive
 
 /-- Nineteen finite packages remain after the five installed rows. -/
 abbrev RemainingDegreeTwoPairedEightAfterFiveData := RemainingDegreeTwoPairedEightAfterData 5
-
-noncomputable def RemainingDegreeTwoPairedEightAfterFiveData.resolvedRow
-    (F : RemainingDegreeTwoPairedEightAfterFiveData)
-    (hZmud : ZmudFaithfulCharacterTupleInput) (lit : PreE7CharacterLiterature)
-    (j : Fin 24) {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization (DegreeTwoPairedEightSharedTops.interface j) p) :
-    DegreeTwoPairTopResolvedRow (DegreeTwoPairedEightSharedTops.interface j)
-      degreeTwoSixteenPairProfiles p :=
-  F.resolvedWith generatedPairedEightFirstFive hZmud lit j R
 
 /-- The existing prefix is one input to the generic partial-catalogue dispatcher. -/
 noncomputable def generatedPairedEightFirstFiveCatalogue :
@@ -225,15 +176,6 @@ theorem installedPairedEightCatalogue_covered_card :
 
 /-- The remaining boundary excludes exactly the nineteen installed packages. -/
 abbrev RemainingInstalledPairedEightData := installedPairedEightCatalogue.Remaining
-
-noncomputable def RemainingInstalledPairedEightData.resolvedRow
-    (F : RemainingInstalledPairedEightData)
-    (hZmud : ZmudFaithfulCharacterTupleInput) (lit : PreE7CharacterLiterature)
-    (j : Fin 24) {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization (DegreeTwoPairedEightSharedTops.interface j) p) :
-    DegreeTwoPairTopResolvedRow (DegreeTwoPairedEightSharedTops.interface j)
-      degreeTwoSixteenPairProfiles p :=
-  installedPairedEightCatalogue.resolvedRow F hZmud lit j R
 
 end PrimitiveAffineImprimitiveBlockTransfer
 end Non2UnipotentPrefixFiniteMenu

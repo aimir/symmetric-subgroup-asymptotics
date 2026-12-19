@@ -1,7 +1,6 @@
 module
 
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoGeckParameterTripleColumns
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoGeckPairingUnitColumns
 
 @[expose] public section
 

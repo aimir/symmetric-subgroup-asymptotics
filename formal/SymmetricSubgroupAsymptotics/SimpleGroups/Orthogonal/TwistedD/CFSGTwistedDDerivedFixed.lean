@@ -1,8 +1,9 @@
 module
 
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.TwistedD.CFSGTwistedDDerivedPairedRoots
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.TwistedD.CFSGTwistedDCenterFixed
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.CFSGCentralCocycleDerived
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.D.CFSGOrthogonalDCenterCardinality
+public import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGCentralCocyclePGroup
+public import Mathlib.GroupTheory.Abelianization.Defs
 
 @[expose] public section
 
@@ -26,17 +27,6 @@ theorem derived_preimage_le_fixed_preimage (s : ℕ) (q : CFSG.PrimePower) :
   obtain ⟨g, hg⟩ := hu
   exact ⟨g.val, hg⟩
 
-theorem preimage_kernel_fixed (s : ℕ) (q : CFSG.PrimePower)
-    (u : naturalFixedPreimage s q)
-    (hu : CFSGTwistedDFixedCentralCocycle.preimageToImage s q u = 1) :
-    naturalAutomorphism (q.Extension 2) (s + 2) (definingFieldAutomorphism q 2) u.val = u.val := by
-  have hν := congrArg Subtype.val hu
-  have hz : u.val ∈ Subgroup.center (elementaryRootGroup (q.Extension 2) (s + 4)) := by
-    rw [← elementaryImageAction_ker (q.Extension 2) s]
-    exact hν
-  exact CFSGTwistedDCenterFixed.center_fixed (q.Extension 2) s
-    (definingFieldAutomorphism q 2) u.val hz
-
 theorem image_mem_commutator (s : ℕ) (q : CFSG.PrimePower)
     (u : naturalDerivedPreimage s q) :
     CFSGTwistedDFixedCentralCocycle.preimageToImage s q
@@ -56,25 +46,5 @@ theorem image_mem_commutator (s : ℕ) (q : CFSG.PrimePower)
     apply Subtype.ext
     exact hg.symm
   exact he.symm ▸ hm
-
-theorem derived_preimage_fixed (s : ℕ) (q : CFSG.PrimePower)
-    (u : naturalDerivedPreimage s q) :
-    naturalAutomorphism (q.Extension 2) (s + 2) (definingFieldAutomorphism q 2) u.val = u.val := by
-  let v : naturalFixedPreimage s q :=
-    ⟨u.val, derived_preimage_le_fixed_preimage s q u.property⟩
-  exact CFSGCentralCocycleDerived.fixed_over_commutator
-    (naturalAutomorphism (q.Extension 2) (s + 2) (definingFieldAutomorphism q 2))
-    (naturalFixedPreimage s q)
-    (fun x => naturalFixedPreimage_central_difference s q x.val x.property)
-    (CFSGTwistedDFixedCentralCocycle.preimageToImage s q)
-    (CFSGTwistedDFixedCentralCocycle.preimageToImage_surjective s q)
-    (preimage_kernel_fixed s q) v (image_mem_commutator s q u)
-
-theorem derived_preimage_matrix_fixed (s : ℕ) (q : CFSG.PrimePower)
-    (u : naturalDerivedPreimage s q) :
-    matrixTwist (q.Extension 2) (s + 2) (definingFieldAutomorphism q 2)
-      (u.val.val : Mat (q.Extension 2) (s + 4)) = (u.val.val : Mat (q.Extension 2) (s + 4)) :=
-  congrArg (fun x : elementaryRootGroup (q.Extension 2) (s + 4) => (x.val : Mat (q.Extension 2) (s + 4)))
-    (derived_preimage_fixed s q u)
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedDDerivedFixed

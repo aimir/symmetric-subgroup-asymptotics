@@ -1,7 +1,8 @@
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeFour.PrimitiveAffineDegreeFourA4OriginalGroupChart
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeFour.PrimitiveAffineDegreeFourS4OriginalGroupChart
 import SymmetricSubgroupAsymptotics.Binary.Four.BinaryFourOriginalScalarCharts
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeFour.PrimitiveAffineDegreeFourPairFrameSource
+import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryLocalBinaryRadical
+import SymmetricSubgroupAsymptotics.GroupTheory.SylowPrimePowerTransitive
 
 /-! The actual original correlated translation module in the canonical
 A4/S4 eight-coordinate action. All local maps and scalar transport are

@@ -1,6 +1,5 @@
 import SymmetricSubgroupAsymptotics.Markers.CFSGConstructedSolubleContainersMoment
 import SymmetricSubgroupAsymptotics.Markers.BoundedCoreFixedCutoffMarkedBound
-import SymmetricSubgroupAsymptotics.Markers.MarkedC4ActualGlobalMarkedMoment
 
 /-! The global marked-C4 bound, from the constructed soluble cover. This
 bound needs no count of labelled transitive groups. -/

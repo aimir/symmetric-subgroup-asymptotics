@@ -431,10 +431,9 @@ publisher link supplies the original paper's bibliographic record. This is
 the precise transitive-count input used in the argument: it concerns actual
 subgroups. Its statement locator is RDT's introduction, p.2.
 Lean proves, from the classification, the weaker subquadratic labelled count
-that the proof uses, as
-`CFSGTransitiveSubquadraticCount.transitiveCountInput_proved`, and
-`CFSGTransitiveCountT1Reduction` applies it. Lean does not prove the
-quantitative rate displayed above.
+that the proof uses, as `NativeExtendedCatalogueLMM.transitiveCountInput_proved`,
+and `T1_of_cfsg` applies it. Lean does not prove the quantitative rate
+displayed above.
 
 **LIT-TRANSITIVE-CATALOGUE.**
 D. F. Holt and G. Royle, *A census of small transitive groups and

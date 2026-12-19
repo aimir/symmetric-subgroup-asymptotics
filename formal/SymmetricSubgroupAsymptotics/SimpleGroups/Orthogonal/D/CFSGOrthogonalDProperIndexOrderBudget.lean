@@ -1,6 +1,5 @@
 module
 
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.D.CFSGOrthogonalDOriginalOrderUpper
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.D.CFSGOrthogonalDIndexStarLower
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.D.CFSGOrthogonalDFourOuterCardinality
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.D.CFSGOrthogonalDOuterCardinality
@@ -16,7 +15,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDProperIndexOrderBudget
-open CFSGOrthogonalDOriginalOrderUpper CFSGOrthogonalDSerreMatrices
+open CFSGOrthogonalDSerreMatrices
 open CFSGReduction PrimitiveSocleRawStructure
 
 theorem matrix_power_le_index_log_power (q r m : ℕ) (hq : 2≤q) (hr : 4≤r)
@@ -84,25 +83,5 @@ theorem typeD_outer_card_le_proper_index_square (r : ℕ) (hr : 4≤r) (q : CFSG
     _ =q.order^6 := (pow_succ q.order 5).symm
     _ =(q.order^3)^2 := by rw [←pow_mul]
     _ ≤H.index^2 := Nat.pow_le_pow_left hi 2
-
-theorem typeD_order_mul_outer_le_proper_index_log_power
-    (r : ℕ) (hr : 4≤r) (q : CFSG.PrimePower)
-    [IsSimpleGroup (CFSG.Models.D r q)]
-    (H : Subgroup (CFSG.Models.D r q)) (hH : H≠⊤) :
-    Nat.card (CFSG.Models.D r q)*Nat.card (Outer (CFSG.Models.D r q))≤
-      H.index^(4*Nat.log 2 H.index+23) := by
-  have hq : 2≤q.order := q.prime_isPrime.two_le.trans
-    (Nat.le_self_pow (Nat.ne_of_gt q.exponent_pos) q.prime)
-  have hi := typeD_field_power_le_proper_index r hr q H hH
-  have hm : 2≤H.index := hq.trans
-    ((Nat.le_self_pow (by omega : r-1≠0) q.order).trans hi)
-  calc
-    Nat.card (CFSG.Models.D r q)*Nat.card (Outer (CFSG.Models.D r q))≤
-        H.index^(4*Nat.log 2 H.index+10)*H.index^2 := Nat.mul_le_mul
-      ((typeD_order_le_matrix_power r hr q).trans
-        (matrix_power_le_index_log_power q.order r H.index hq hr hi))
-      (typeD_outer_card_le_proper_index_square r hr q H hH)
-    _ =H.index^(4*Nat.log 2 H.index+12) := by rw [←pow_add]
-    _ ≤H.index^(4*Nat.log 2 H.index+23) := Nat.pow_le_pow_right (by omega) (by omega)
 
 end SymmetricSubgroupAsymptotics.CFSGOrthogonalDProperIndexOrderBudget

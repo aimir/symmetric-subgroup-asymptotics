@@ -51,12 +51,4 @@ theorem card_le_quotient_mul
   exact (card_fibre_le phi hphi H C i).trans
     (Nat.pow_le_pow_right Nat.card_pos (Nat.mul_le_mul_left _ hnat))
 
-include hphi in
-theorem exists_cfsg_recurrence (hCFSG : CFSG.CFSGClassification) (hI : 2≤Nat.card I) :
-    ∃ c : ℝ,1≤c ∧ Nat.card (Family R Q I)≤Nat.card (Family R' Q I)*
-      (Nat.card phi.ker)^(Nat.card I *
-        exponentCeiling (Module.finrank (ZMod C.p) C.V) (Nat.card R') (Nat.card I) c) := by
-  obtain ⟨c,hc,hbudget⟩ := CFSGWeakTransitiveGeneratorBound.exists_uniform_generator_budget hCFSG
-  exact ⟨c,hc,card_le_quotient_mul phi hphi C c hbudget hI⟩
-
 end SymmetricSubgroupAsymptotics.ActualFullWreathElementaryRecurrence

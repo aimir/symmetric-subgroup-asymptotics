@@ -45,15 +45,4 @@ theorem fixed_matrix_preserves_fixed_vectors (K : Type) [Field K] (s : ℕ) (σ 
   rw [hM, hv] at h
   exact h.symm
 
-theorem derived_preserves_fixed_vectors (s : ℕ) (q : CFSG.PrimePower)
-    (u : naturalDerivedPreimage s q) (v : Index (s + 4) → q.Extension 2)
-    (hv : vectorTwist (q.Extension 2) (s + 2)
-      (CFSGSerreOrdinaryTwists.definingFieldAutomorphism q 2) v = v) :
-    vectorTwist (q.Extension 2) (s + 2) (CFSGSerreOrdinaryTwists.definingFieldAutomorphism q 2)
-      ((u.val.val : Mat (q.Extension 2) (s + 4)) *ᵥ v) =
-        (u.val.val : Mat (q.Extension 2) (s + 4)) *ᵥ v :=
-  fixed_matrix_preserves_fixed_vectors (q.Extension 2) (s + 2)
-    (CFSGSerreOrdinaryTwists.definingFieldAutomorphism q 2) _
-    (CFSGTwistedDDerivedFixed.derived_preimage_matrix_fixed s q u) v hv
-
 end SymmetricSubgroupAsymptotics.CFSGTwistedDFixedVectorAction

@@ -1,6 +1,5 @@
 import SymmetricSubgroupAsymptotics.Binary.BinaryIrreducibleQuadraticBases
 import SymmetricSubgroupAsymptotics.Binary.RankOneSquareZeroCentralizer
-import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.LinearCentralizerTwoPairEvaluation
 import Mathlib.Tactic.NormNum
 
 /-! Actual binary spaces of cardinal8 and16 have nonidentity
@@ -97,41 +96,5 @@ theorem centralizer_card_le_eight (hK : Nat.card K=2) (hV : Nat.card V=8)
     have hb := RankOneSquareZeroCentralizer.card_le hK N hN hr e heN
     simpa only [hk,hkdim] using! hb
   · exact False.elim (BinaryIrreducibleQuadraticBases.not_finrank_three hK e hquad hd)
-
-theorem centralizer_card_le_twoEightyEight (hK : Nat.card K=2) (hV : Nat.card V=16)
-    (e : V ≃ₗ[K] V) (he : e ≠ 1) :
-    Nat.card {a : V ≃ₗ[K] V // Commute e a} ≤ 288 := by
-  letI : FiniteDimensional K V := Module.Finite.of_finite
-  have hd : Module.finrank K V=4 := finrank_eq_of_card_pow hK 4 (by simpa using! hV)
-  rcases independent_triple_or_quadratic hK e with ⟨v,hv⟩ | hinv | hquad
-  · have hb := LinearCentralizerTripleEvaluation.card_le_of_independent_triple e v hv
-    rw [hV,hd] at hb
-    exact hb.trans (by decide)
-  · let N := e.toLinearMap-LinearMap.id
-    have hN : ∀v : V, N (N v)=0 := difference_square_zero hK e hinv
-    have heN (v : V) : e v=v+N v := by change e v=v+(e v-v); abel
-    have hrpos : 0 < Module.finrank K N.range := difference_range_pos e he
-    have hrle := SquareZeroLinearBasisPairs.twice_range_finrank_le N hN
-    have hr : Module.finrank K N.range=1 ∨ Module.finrank K N.range=2 := by
-      rw [hd] at hrle
-      omega
-    rcases hr with hr | hr
-    · have hkdim : Module.finrank K N.ker=3 := by
-        have hh := N.finrank_range_add_finrank_ker
-        rw [hr,hd] at hh
-        omega
-      have hk : Nat.card N.ker=8 := by
-        rw [Module.natCard_eq_pow_finrank (K := K) (V := N.ker),hK,hkdim]
-        decide
-      have hb := RankOneSquareZeroCentralizer.card_le hK N hN hr e heN
-      simpa only [hk,hkdim] using! hb
-    · obtain ⟨b,hb0,hb2⟩ := SquareZeroLinearBasisPairs.exists_basis_difference_pairs N hN hr hd e heN
-      have hb := LinearCentralizerTwoPairEvaluation.card_le_of_basis_difference_pairs b e hb0 hb2
-      rw [hV] at hb
-      exact hb.trans (by decide)
-  · obtain ⟨b,hb0,hb2⟩ := BinaryIrreducibleQuadraticBases.exists_basis_pairs hK e hquad hd
-    have hb := LinearCentralizerTwoPairEvaluation.card_le_of_basis_pairs b e hb0 hb2
-    rw [hV] at hb
-    exact hb.trans (by decide)
 
 end SymmetricSubgroupAsymptotics.FiniteBinarySmallCentralizerBounds

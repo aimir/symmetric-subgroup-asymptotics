@@ -332,25 +332,6 @@ theorem not_firstOwned_e7UPResidual_of_selectedUPPairOrbit
     hTracey hExceptional i hn] at hmem
   exact hmem
 
-/-- Exact zero payment for every axis after the concrete E7-UP-H/C owner is
-placed before the appended residual branch. -/
-theorem residualEpiCount_eq_zero_after_e7UPPhysicalOwner
-    (hTracey : TraceyBinaryFormulaInput)
-    (hExceptional : TraceyBinaryExceptionalThreeInput)
-    {b : ℕ} (i : ActionIndex)
-    (N : {N : Subgroup (sourceAction i) // N.Normal})
-    (J : Subgroup (Equiv.Perm (Fin b))) :
-    fusionSurvivingEpiCount (sourceAction i)
-        (ordinaryFirstOwnerLocalPredicate (sourceAction i)
-          (ownerOrResidualEligible
-            (e7UPPhysicalOwnerMenu hTracey hExceptional)
-            (2 * pairCount i + b))
-          (Fin.last 2)) N J = 0 :=
-  residualEpiCount_eq_zero_of_ownerRecognition
-    (e7UPPhysicalOwnerMenu hTracey hExceptional)
-    hTracey hExceptional
-    (e7UPPhysicalOwnerMenu_recognizes hTracey hExceptional) i N J
-
 end Non2UnipotentPrefixFiniteMenu
 end SymmetricSubgroupAsymptotics
 

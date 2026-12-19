@@ -1,6 +1,9 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleTypeDCompleteOneFactorOrdinaryTail
+public import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleModelPairOrdinaryTail
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.D.CFSGOrthogonalDGenerationModels
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.D.CFSGOrthogonalDProperIndexOrderBudget
+public import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGClassicalSufficientSimpleIndexReduction
 public import SymmetricSubgroupAsymptotics.GroupTheory.SmallSharpOuterPairNumerics
 
 @[expose] public section

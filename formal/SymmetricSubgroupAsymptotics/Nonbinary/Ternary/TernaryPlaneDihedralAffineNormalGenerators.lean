@@ -1,4 +1,5 @@
-import SymmetricSubgroupAsymptotics.GroupTheory.DihedralNormalGenerators
+import SymmetricSubgroupAsymptotics.GroupTheory.MetacyclicNormalGenerators
+import Mathlib.GroupTheory.SpecificGroups.Dihedral
 
 /-! Two normal generators for the actual ternary affine models
 `F₃² ⋊ C₄` and `F₃² ⋊ D₈`.  The quarter-turn is irreducible over F₃.
@@ -126,36 +127,6 @@ def modelEquiv {H : Type} [Group H] (f : H →* LinearGroup)
     apply MulEquiv.ext
     intro v
     rfl)
-
-theorem model_normal_generating_pairs {H : Type} [Group H]
-    (f : H →* LinearGroup) (hf : Function.Injective f)
-    (hJ : quarterTurn ∈ f.range)
-    (hH : ∀ N : Subgroup H, N.Normal →
-      ∃ x : Fin 2 → H, Subgroup.normalClosure (Set.range x) = N) :
-    ∀ N : Subgroup (Multiplicative Vector ⋊[linearAction f] H), N.Normal →
-      ∃ x : Fin 2 → Multiplicative Vector ⋊[linearAction f] H,
-        Subgroup.normalClosure (Set.range x) = N := by
-  have hR := normal_generating_tuples_of_surjective f.rangeRestrict
-    f.rangeRestrict_surjective hH
-  have hAff := AffineModel.normal_generating_tuples_of_irreducible_complement
-    f.range (irreducible_of_quarterTurn f.range hJ) e0 (by decide +kernel)
-    (by decide : 0 < 2) hR
-  exact normal_generating_tuples_of_surjective (modelEquiv f hf).symm.toMonoidHom
-    (modelEquiv f hf).symm.surjective hAff
-
-theorem modelFour_normal_generating_pairs :
-    ∀ N : Subgroup ModelFour, N.Normal →
-      ∃ x : Fin 2 → ModelFour, Subgroup.normalClosure (Set.range x) = N :=
-  model_normal_generating_pairs rotationHom rotationHom_injective
-    ⟨Multiplicative.ofAdd 1, rotationHom_one⟩
-    (normal_generating_pairs_of_cyclic_kernel (MonoidHom.id C4))
-
-theorem modelEight_normal_generating_pairs :
-    ∀ N : Subgroup ModelEight, N.Normal →
-      ∃ x : Fin 2 → ModelEight, Subgroup.normalClosure (Set.range x) = N :=
-  model_normal_generating_pairs dihedralHom dihedralHom_injective
-    ⟨DihedralGroup.r 1, dihedralHom_r_one⟩
-    (DihedralNormalGenerators.normal_generating_pairs 4)
 
 end TernaryPlaneDihedralAffineNormalGenerators
 end SymmetricSubgroupAsymptotics

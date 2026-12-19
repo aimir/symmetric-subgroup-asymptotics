@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.Pairs.SixPairFiveCycleUniversalColumn
-import SymmetricSubgroupAsymptotics.Pairs.SixPairFiveCycleAllNormalB6
+import SymmetricSubgroupAsymptotics.Pairs.SixPairPrimitiveAllNormalB6
 
 /-! The common five-cycle polynomial applies to EVERY mover of its unique
 fixed point. Matrix data are therefore proved, rather than supplied per
@@ -20,13 +20,5 @@ theorem matrix (q : Equiv.Perm (Fin 6)) (hq : q 5≠5) (i x : Fin 6) :
   · exact column3 q hq x
   · exact column4 q hq x
   · exact column5 q hq x
-
-def actionCertificate
-    {U : Subgroup (Equiv.Perm (Fin 12))} (F : BinaryPairFrame U (Fin 6))
-    (h6 : PublishedPrimitiveDegreeSixClassification) (hZmud : ZmudFaithfulCharacterTupleInput)
-    (a b : U) (ha : F.top a=SixPointFiveCyclePrimitive.cycle) (hb : F.top b 5≠5) :
-    PreE7B6ActionCertificate U :=
-  SixPairFiveCycleAllNormalB6.actionCertificate F h6 hZmud a b (F.top b) ha rfl hb
-    (matrix (F.top b) hb)
 
 end SymmetricSubgroupAsymptotics.SixPairFiveCycleUniversalPolynomial

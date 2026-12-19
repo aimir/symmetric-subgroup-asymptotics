@@ -39,18 +39,6 @@ theorem simple_eleven_dvd
   rw [Nat.card_congr e.toEquiv]
   exact CFSGHNSelectedProductSquarePrimeEleven.eleven_dvd_card hn
 
-set_option maxRecDepth 4096 in
-theorem genRank_le_sharpFloor_of_hn
-    {G X : Type} [Group G] [Finite G] [Finite X] [MulAction G X] [FaithfulSMul G X]
-    (D : NonaffineData G X) (hCFSG : CFSG.CFSGClassification) (hhi : Nat.card X ≤ 21)
-    (e : D.Simple ≃* CFSG.Models.MatrixGroups.HN.Model) :
-    MarkedC4.genRank G ≤ sharpFloor (Nat.card X) := by
-  have hhead : MarkedC4.genRank D.Simple ≤ 2 :=
-    @pair_head_transport D.Simple CFSG.Models.MatrixGroups.HN.Model D.group
-      (inferInstance : Group CFSG.Models.MatrixGroups.HN.Model) e CFSGGeneration.hn_twoGenerated
-  exact PrimitiveSocleLargePrimePairBoundedSharp.genRank_le_sharpFloor_of_prime
-    D hCFSG hhi 11 (by decide) (by decide) (simple_eleven_dvd D e) hhead
-
 theorem not_hn_of_degree_le_ten
     {G X : Type} [Group G] [Finite G] [Finite X] [MulAction G X] [FaithfulSMul G X]
     (D : NonaffineData G X) (hsmall : Nat.card X ≤ 10)

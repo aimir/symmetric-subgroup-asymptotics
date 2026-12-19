@@ -1,6 +1,8 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoSixPairSelectedWitness
+public import SymmetricSubgroupAsymptotics.GroupTheory.FiniteConjugacyCentralizerCard
+public import SymmetricSubgroupAsymptotics.GroupTheory.FiniteConjugacyGeneratorInvariant
+public import SymmetricSubgroupAsymptotics.Primitive.Affine.FiniteNormalJoinWordRegistry
 public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7B6RankTailInstance
 public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7PairPayload
 
@@ -46,66 +48,6 @@ def preE7SixPairNonPairAction
     preE7NonPairAction 12 (preE7SixPairNonPairAction p) =
       preE7PairAction 6 p :=
   rfl
-
-/-- One kernel-checked literal physical action.  The finite cardinalities are
-fields because selected actions have different numbers of generators,
-conjugacy classes, and normal states. -/
-structure PrimitiveAffineDegreeTwoSixPairCheckedLiteralAction where
-  G : Subgroup (Equiv.Perm (Fin 12))
-  ambientCount : ℕ
-  classCount : ℕ
-  normalCount : ℕ
-  normalGeneratorWidth : ℕ
-  ambient : Fin ambientCount → G
-  representative : Fin classCount → G
-  stateGenerators : Fin normalCount → Fin normalGeneratorWidth → G
-  checked : PrimitiveAffineDegreeTwoSixPairSelectedWitness
-    G ambient representative stateGenerators
-
-/-- One complete owner row.  The point relabelling is the literal
-degree-twelve catalogue correspondence; `source` is present only after all
-normal quotient rows have received their character, binary-target, or
-repeated-head certificates. -/
-structure PrimitiveAffineDegreeTwoSixPairOwnerRow
-    (p : PreE7PairActionClass 6) where
-  literal : PrimitiveAffineDegreeTwoSixPairCheckedLiteralAction
-  pointRelabel : Equiv.Perm (Fin 12)
-  correspondence :
-    relabelSubgroup pointRelabel literal.G = preE7PairAction 6 p
-  source : PreE7B6SourceData 12 (preE7SixPairNonPairAction p)
-
-/-- The fully constructed finite table.  This contains data for every row,
-but makes no catalogue-coverage assertion. -/
-structure PrimitiveAffineDegreeTwoSixPairOwnerTable where
-  representative : Fin 182 → PreE7PairActionClass 6
-  row : ∀ i, PrimitiveAffineDegreeTwoSixPairOwnerRow (representative i)
-
-/-- Published degree-twelve transitive-catalogue locator, restricted to
-faithful transitive actions with six two-point blocks and full local `C2`.
-It identifies a chosen action-class representative with a row of the
-independently checked 182-row table. -/
-def PublishedDegreeTwoSixPairCatalogueLocator
-    (T : PrimitiveAffineDegreeTwoSixPairOwnerTable) : Prop :=
-  ∀ p : PreE7PairActionClass 6, ∃ i : Fin 182, p = T.representative i
-
-/-- The checked table and the published locator give an actual B6 source on
-every six-pair representative. -/
-theorem exists_degreeTwoSixPairSource
-    (T : PrimitiveAffineDegreeTwoSixPairOwnerTable)
-    (published : PublishedDegreeTwoSixPairCatalogueLocator T)
-    (p : PreE7PairActionClass 6) :
-    Nonempty (PreE7B6SourceData 12 (preE7SixPairNonPairAction p)) := by
-  obtain ⟨i, rfl⟩ := published p
-  exact ⟨(T.row i).source⟩
-
-/-- Canonical dispatcher after the physical representative has been fixed.
-No owner precedence or action census is used here. -/
-noncomputable def degreeTwoSixPairSource
-    (T : PrimitiveAffineDegreeTwoSixPairOwnerTable)
-    (published : PublishedDegreeTwoSixPairCatalogueLocator T)
-    (p : PreE7PairActionClass 6) :
-    PreE7B6SourceData 12 (preE7SixPairNonPairAction p) :=
-  Classical.choice (exists_degreeTwoSixPairSource T published p)
 
 end Non2UnipotentPrefixFiniteMenu
 end SymmetricSubgroupAsymptotics

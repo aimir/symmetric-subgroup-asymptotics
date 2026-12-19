@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.SimpleGroups.Bounds.TraceyExceptionalThreeFromRaw
+import SymmetricSubgroupAsymptotics.SimpleGroups.Bounds.PermutationHeadSubgroupRestriction
 import SymmetricSubgroupAsymptotics.SimpleGroups.Bounds.TraceySolublePermutationFormulaProof
 import SymmetricSubgroupAsymptotics.SimpleGroups.Bounds.TraceySylowIndices
 

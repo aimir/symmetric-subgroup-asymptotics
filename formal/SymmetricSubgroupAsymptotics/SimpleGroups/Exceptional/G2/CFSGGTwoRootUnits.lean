@@ -63,11 +63,4 @@ variable (R : Type*) [CommRing R]
     negativeSecond,Matrix.transpose_zero,smul_zero,add_zero,neg_one_smul,one_smul,
     sub_neg_eq_add,mul_assoc]
 
- theorem longWeyl_four (K : Type) [Field K] : longWeyl K^4=1 := by
-  apply Units.ext
-  change (longWeyl K : Mat K)^4=1
-  rw [longWeyl_val]
-  change CFSGOrthogonalDSerreMatrices.chainWeylMatrix K 3 (1:Fin 3)^4=1
-  exact CFSGOrthogonalDSerreMatrices.chainWeylMatrix_four K 3 1
-
 end SymmetricSubgroupAsymptotics.CFSGGTwoSerreMatrices

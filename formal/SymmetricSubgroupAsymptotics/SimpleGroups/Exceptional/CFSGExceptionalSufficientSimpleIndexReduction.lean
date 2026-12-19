@@ -47,15 +47,4 @@ theorem sufficientSimpleIndex_model_or_remaining_after_exceptional_E (i : CFSG.I
     exact ⟨typeE8_leastIndex_square_lt q ell hell,
       serreTypeE8_sufficient_outer_budget q.Field q.prime ell hell⟩
 
-theorem sufficientSimpleIndexBounds_of_cfsg_and_remaining_after_exceptional_E
-    (hCFSG : CFSG.CFSGClassification)
-    (remaining : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
-      ¬ IsMulCommutative i.Model → RemainingSufficientSimpleIndexAfterExceptionalE i →
-        ModelSufficientSimpleIndexBounds i) : SufficientSimpleIndexBounds := by
-  apply sufficientSimpleIndexBounds_of_cfsg_and_remaining_nonclassical_models hCFSG
-  intro i _ _ hn _
-  rcases sufficientSimpleIndex_model_or_remaining_after_exceptional_E i hn with h | h
-  · exact h
-  · exact remaining i hn h
-
 end SymmetricSubgroupAsymptotics.CFSGReduction

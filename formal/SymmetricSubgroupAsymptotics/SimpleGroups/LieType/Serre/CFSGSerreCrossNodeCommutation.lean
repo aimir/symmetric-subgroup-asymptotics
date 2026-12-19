@@ -1,6 +1,5 @@
 module
 
-public import SymmetricSubgroupAsymptotics.SimpleGroups.CFSGSerreRootDirection
 public import SymmetricSubgroupAsymptotics.SimpleGroups.CFSGSerreGeneratorRelations
 public import SymmetricSubgroupAsymptotics.SimpleGroups.CFSGSerreModelRootGeneration
 

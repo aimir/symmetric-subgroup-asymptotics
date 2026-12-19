@@ -1,7 +1,6 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Binary.Degree.BinaryDegree16CarrierRouting
-public import SymmetricSubgroupAsymptotics.Binary.BinaryTransitivePowerSevenBoundary
 public import SymmetricSubgroupAsymptotics.Capacity.FusionActualOrbitCharts
 
 @[expose] public section
@@ -253,22 +252,6 @@ theorem carrierResidual_all_supported_slots {n : ℕ}
   rcases W.direct_or_supported_slot with hdirect | hslot
   · exact False.elim (hH.2 ⟨W,hdirect⟩)
   · exact hslot
-
-/-- A residual carrier orbit is automatically beyond the already completed
-small-order boundary.  Thus the physical split introduces no duplicate
-ownership with the order-at-most-256 degree-sixteen recurrence. -/
-theorem carrierResidual_action_order_gt {n : ℕ}
-    {H : Subgroup (Equiv.Perm (Fin n))}
-    (hH : H ∈ carrierResidualFamily n) (W : OrbitWitness H) :
-    256 < Nat.card W.action := by
-  by_contra hlarge
-  have hcard : Nat.card W.action ≤ 256 := Nat.le_of_not_gt hlarge
-  let C : BinaryOrderSevenCharacterSelection W.action :=
-    BinaryTransitivePowerSevenBoundary.selectionOfDegree
-      4 (by decide) W.action (by norm_num) (by simpa using! hcard)
-  have haccepted : BinaryDegree16SplitFrontier.AcceptedAxis W.action W.axis :=
-    Or.inr ⟨C ⟨W.axis,inferInstance⟩⟩
-  exact hH.2 ⟨W,DirectOwner.accepted haccepted⟩
 
 /-- Every physical subgroup is either directly owned or lies in the exact
 all-carrier residual family. -/

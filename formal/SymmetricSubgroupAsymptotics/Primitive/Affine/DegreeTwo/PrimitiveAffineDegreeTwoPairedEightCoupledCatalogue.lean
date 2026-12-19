@@ -73,16 +73,6 @@ variable (F : DegreeTwoPairedEightFiniteCatalogueData)
 noncomputable def coupled : DegreeTwoPairedEightCoupledCatalogueData where
   row := fun j ↦ (F.row j).coupled
 
-/-- Dispatch the finite declarations to a full semantic row without any
-slot-specific representation premise. -/
-noncomputable def rowData
-    (hZmud : ZmudFaithfulCharacterTupleInput)
-    (j : Fin 24) {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization (DegreeTwoPairedEightSharedTops.interface j) p) :
-    DegreeTwoPairTopTowerRelativeKernelOrbitRowData
-      (DegreeTwoPairedEightSharedTops.interface j) degreeTwoSixteenPairProfiles p R :=
-  (F.row j).rowData hZmud R
-
 end DegreeTwoPairedEightFiniteCatalogueData
 
 namespace DegreeTwoPairedEightCoupledCatalogueData
@@ -99,26 +89,6 @@ noncomputable def ofGeneratedRow1
     · exact C.row j hj
 
 variable (C : DegreeTwoPairedEightCoupledCatalogueData)
-
-/-- Install the finite registry for one catalogue slot on an arbitrary
-actual two-frame realization. -/
-noncomputable def towerData
-    (j : Fin 24) {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization (DegreeTwoPairedEightSharedTops.interface j) p) :
-    DegreeTwoPairTopTowerCoupledHeadData R 4 :=
-  (C.row j).towerData R
-
-include C in
-/-- Catalogue-wide fixed-row dispatch: the same structural bridge closes
-all twenty-four raw fixed-omega inequalities. -/
-theorem rawKernelOmega_invariants_finrank_le_four
-    (j : Fin 24) {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization (DegreeTwoPairedEightSharedTops.interface j) p)
-    (N : {N : Subgroup (preE7PairAction 16 p) // N.Normal}) :
-    Module.finrank (ZMod 2)
-        (binaryKernelOmegaConjugationRepresentation
-          (R.rawQuotientMap N)).invariants ≤ 4 :=
-  (C.row j).rawKernelOmega_invariants_finrank_le R N
 
 end DegreeTwoPairedEightCoupledCatalogueData
 end PrimitiveAffineImprimitiveBlockTransfer

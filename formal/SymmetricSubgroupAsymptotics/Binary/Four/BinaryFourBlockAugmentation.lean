@@ -1,5 +1,6 @@
 import SymmetricSubgroupAsymptotics.Binary.Four.BinaryFourAffineImage
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoZeroSixteenInterfaces
+import SymmetricSubgroupAsymptotics.GroupTheory.FiniteConjugacyCentralizerCardinalCover
+import Mathlib.Data.List.FinRange
 
 /-! Explicit coordinates for the common augmentation translation module
 of the zero16 rows9 and11. A fixed local gauge and change of origin make
@@ -144,25 +145,6 @@ def cPerm : Equiv.Perm (Fin 16) :=
 
 def basisVector (i : Fin 6) : Coordinates := Pi.single i 1
 def correction : Coordinates := ![1, 1, 0, 1, 0, 0]
-
-theorem original_u : uPerm = DegreeTwoZeroSixteenInterfaces.row9Generators 1 := by
-  apply Equiv.ext; intro i; revert i; decide +kernel
-theorem original_v : vPerm = DegreeTwoZeroSixteenInterfaces.row9Generators 2 := by
-  apply Equiv.ext; intro i; revert i; decide +kernel
-theorem original_t : translations (Multiplicative.ofAdd (basisVector 2)) =
-    DegreeTwoZeroSixteenInterfaces.row9Generators 3 := by
-  apply Equiv.ext; intro i; revert i; decide +kernel
-theorem original_c : translations (Multiplicative.ofAdd correction) * cPerm =
-    DegreeTwoZeroSixteenInterfaces.row9Generators 0 := by
-  apply Equiv.ext; intro i; revert i; decide +kernel
-theorem original_extra : translations (Multiplicative.ofAdd (basisVector 5)) =
-    DegreeTwoZeroSixteenInterfaces.row11Generators 4 := by
-  apply Equiv.ext; intro i; revert i; decide +kernel
-
-theorem shared_generators (i : Fin 4) :
-    DegreeTwoZeroSixteenInterfaces.row11Generators i.castSucc =
-      DegreeTwoZeroSixteenInterfaces.row9Generators i := by
-  fin_cases i <;> rfl
 
 theorem conjugate_u (x : Coordinates) :
     uPerm * translations (Multiplicative.ofAdd x) * uPerm⁻¹ =

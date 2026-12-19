@@ -1,7 +1,6 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Nonbinary.SmallC.C1DegreeNineRankBudget
-public import SymmetricSubgroupAsymptotics.Capacity.FusionSourceRestriction
 public import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryThreeGroupPhysicalOwner
 
 @[expose] public section
@@ -132,31 +131,6 @@ theorem degreeNine_rankBudget_ternaryPGroup_physical_owner_bound
     _ = D * ((b : ℝ) + 1) *
         (2 : ℝ) ^ (c1EarlierExponent .degreeNine * b) := by
       rfl
-
-/-- If the rank budget is part of the source-restricted predicate, the
-surviving-map bridge required above is automatic. -/
-theorem degreeNine_rankBudget_sourceRestricted_physical_owner_bound
-    (U : Subgroup (Equiv.Perm (Fin 9)))
-    [MulAction.IsPretransitive U (Fin 9)] (hU : IsPGroup 3 U)
-    (b : ℕ) (P : Subgroup (U × Equiv.Perm (Fin b)) → Prop)
-    (hRestricted : FusionOrbitNatural U
-      (FusionSourceRestrictedPredicate U P C1DegreeNineRankBudget)) :
-    ∃ D : ℝ, 0 ≤ D ∧
-      (Nat.card (FusionOrbitFamily U
-          (FusionAcceptedOrbitPredicate U
-            (FusionSourceRestrictedPredicate U P
-              C1DegreeNineRankBudget))) : ℝ) /
-          exactBenchmark (b + 9) ≤
-        c1EarlierKernel b .degreeNine D
-            (Nat.card (Subgroup.normalizer
-              (U : Set (Equiv.Perm (Fin 9)))) : ℝ) *
-          ((subgroupCount b : ℝ) / exactBenchmark b) := by
-  apply degreeNine_rankBudget_ternaryPGroup_physical_owner_bound
-    U hU b (FusionSourceRestrictedPredicate U P C1DegreeNineRankBudget)
-      hRestricted
-  intro N J β h
-  exact fusionSourceRestrictedPredicate_encode_source U P
-    C1DegreeNineRankBudget N J β h
 
 end SymmetricSubgroupAsymptotics
 

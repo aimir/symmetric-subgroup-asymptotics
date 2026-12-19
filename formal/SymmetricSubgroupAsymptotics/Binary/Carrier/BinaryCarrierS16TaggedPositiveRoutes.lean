@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Binary.Carrier.BinaryCarrierS16CertifiedAxisRouting
+public import SymmetricSubgroupAsymptotics.Binary.Carrier.BinaryCarrierCertifiedRetention
 public import SymmetricSubgroupAsymptotics.Binary.Degree.BinaryDegreeEightSixteenPhysicalDecoration
 
 @[expose] public section

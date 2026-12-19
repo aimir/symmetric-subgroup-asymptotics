@@ -24,15 +24,4 @@ theorem model_goodSylow_or_remaining_after_twistedE6 (i : CFSG.Index)
     letI : IsSimpleGroup (CFSG.Models.TwistedE6 q) := hsimple
     exact Or.inl ⟨q.prime,CFSGTwistedE6OriginalGoodSylow.typeTwistedE6_goodSylowPrime q⟩
 
-theorem aschbacherGuralnick_of_cfsg_and_remaining_after_twistedE6
-    (hCFSG : CFSG.CFSGClassification)
-    (remaining : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
-      ¬ IsMulCommutative i.Model → RemainingGoodSylowIndexAfterTwistedE6 i →
-        ∃ p, GoodSylowPrime i.Model p) : MarkedC4.PublishedAschbacherGuralnickSolubleGeneration := by
-  apply aschbacherGuralnick_of_cfsg_and_remaining_after_fFour hCFSG
-  intro i _ _ hn _
-  rcases model_goodSylow_or_remaining_after_twistedE6 i hn with h | h
-  · exact h
-  · exact remaining i hn h
-
 end SymmetricSubgroupAsymptotics.CFSGReduction

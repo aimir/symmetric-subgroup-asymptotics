@@ -1,6 +1,8 @@
 module
 
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.Triality.CFSGTrialityGeckDerivedCenterImage
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.Triality.CFSGTrialityGeckPositiveDerivedEquiv
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.Triality.CFSGTrialityGeckShortLowestCommutant
+public import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGInjectiveCenterImage
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.Triality.CFSGTrialityGeckOriginalIndexSquare
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.D.CFSGOrthogonalDIndexSylowCenterFamily
 
@@ -16,7 +18,7 @@ set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalRootFamily
 open CFSGTrialityGeckOriginalIndexSquare CFSGTrialityGeckOriginalOrderLower
-open CFSGTrialityGeckFixedPositiveImageSylow CFSGTrialityGeckDerivedCenterImage
+open CFSGTrialityGeckFixedPositiveImageSylow
 open CFSGTrialityGeckDerivedLongLine CFSGTrialityGeckDerivedProjectiveImage
 open CFSGTrialityGeckDerivedSylowNormalizer CFSGOrthogonalDIndexSylowCenterFamily
 local instance (q : CFSG.PrimePower) : Fact q.prime.Prime := ⟨q.prime_isPrime⟩
@@ -50,17 +52,6 @@ theorem originalProjection_sylow_injective (q : CFSG.PrimePower)
     (imagePositiveSylow q) (oppositeSylow q) (oppositeSylows_disjoint q)
   exact (originalProjectiveImageEquiv q).symm.injective.comp hi
 
-theorem originalSylow_centerImage (q : CFSG.PrimePower)
-    [IsSimpleGroup (CFSG.Models.TrialityD4 q)] :
-    centerImage (originalSylow q : Subgroup (CFSG.Models.TrialityD4 q))=originalLongLine q := by
-  have he := restricted_center_image (originalProjection q)
-    (imagePositiveSylow q : Subgroup (DerivedImage q)) (originalProjection_sylow_injective q)
-  change ((Subgroup.center (imagePositiveSylow q)).map
-      (imagePositiveSylow q : Subgroup (DerivedImage q)).subtype).map (originalProjection q)=
-    centerImage ((imagePositiveSylow q : Subgroup (DerivedImage q)).map (originalProjection q)) at he
-  rw [sylow_center_image] at he
-  exact he.symm
-
 private theorem conjugate_center_family_stable {G : Type*} [Group G] [Finite G]
     (p : ℕ) [Fact p.Prime] (P : Sylow p G) (R : Subgroup G)
     (hR : centerImage (P : Subgroup G)=R) (f : MulAut G) (g : G) :
@@ -71,14 +62,5 @@ private theorem conjugate_center_family_stable {G : Type*} [Group G] [Finite G]
   refine ⟨h,?_⟩
   rw [Subgroup.map_map]
   exact hh
-
-theorem automorphism_maps_original_conjugate_line (q : CFSG.PrimePower)
-    [IsSimpleGroup (CFSG.Models.TrialityD4 q)]
-    (f : MulAut (CFSG.Models.TrialityD4 q)) (g : CFSG.Models.TrialityD4 q) :
-    ∃h : CFSG.Models.TrialityD4 q,
-      ((originalLongLine q).map (MulAut.conj g).toMonoidHom).map f.toMonoidHom=
-        (originalLongLine q).map (MulAut.conj h).toMonoidHom := by
-  exact conjugate_center_family_stable q.prime (originalSylow q) (originalLongLine q)
-    (originalSylow_centerImage q) f g
 
 end SymmetricSubgroupAsymptotics.CFSGTrialityGeckOriginalRootFamily

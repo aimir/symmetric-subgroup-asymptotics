@@ -150,65 +150,6 @@ noncomputable def finiteGeneratorData :
         Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.DegreeTwoPairedEightSharedTops.top1 where
   certificate := finiteTable.subrepresentation_certificate _ _
 
-/-- Uniform finite-state conclusion: every nonfixed simple row in every
-nested paired-eight state quotient is bounded by one dual-generator layer,
-namely its dimension over its Schur division ring. Ordinary cases use
-the cyclic-dual certificate; the exceptions use a binary plane or certified
-fixed upper layers. -/
-theorem nestedQuotient_nonfixed_schurSocleMultiplicity_le_end_finrank
-    (i j : Fin 11) (hij : states i ≤ states j)
-    {A : Type} [AddCommGroup A] [Module (ZMod 2) A] [Finite A]
-    (sigma : Representation (ZMod 2) Top A)
-    (S : Submodule (ZMod 2)[Top] sigma.asModule)
-    [Finite S] [IsSimpleModule (ZMod 2)[Top] S]
-    (hnonfixed : ¬ representationSubmoduleFixed sigma S) :
-    schurSocleMultiplicity
-        (k := ZMod 2) (R := (ZMod 2)[Top])
-        (A := (nestedQuotientRepresentation
-          (states i) (states j) hij).asModule) (X := S) ≤
-      Module.finrank (Module.End (ZMod 2)[Top] S) S := by
-  exact finiteGeneratorData.subrepresentationQuotient_comp_nonfixed_le_end_finrank
-    (MonoidHom.id Top) Function.surjective_id
-    (states i) (states j) hij sigma S hnonfixed
-
-/-- Catalogue-free semantic form of the finite theorem.  Completeness of
-the eleven-state registry selects the two endpoints of an arbitrary nested
-pair, after which the checked quotient table supplies the bound. -/
-theorem subrepresentationQuotient_nonfixed_schurSocleMultiplicity_le_end_finrank
-    (A B : Subrepresentation representation) (hAB : A ≤ B)
-    {X : Type} [AddCommGroup X] [Module (ZMod 2) X] [Finite X]
-    (sigma : Representation (ZMod 2) Top X)
-    (S : Submodule (ZMod 2)[Top] sigma.asModule)
-    [Finite S] [IsSimpleModule (ZMod 2)[Top] S]
-    (hnonfixed : ¬ representationSubmoduleFixed sigma S) :
-    schurSocleMultiplicity
-        (k := ZMod 2) (R := (ZMod 2)[Top])
-        (A := (nestedQuotientRepresentation A B hAB).asModule) (X := S) ≤
-      Module.finrank (Module.End (ZMod 2)[Top] S) S := by
-  exact finiteGeneratorData.subrepresentationQuotient_comp_nonfixed_le_end_finrank
-    (MonoidHom.id Top) Function.surjective_id A B hAB sigma S hnonfixed
-
-/-- The semantic quotient bound survives pullback along any surjective group
-map.  This is the form consumed by an original pair action: the finite state
-quotient lives over the literal top, while its action on the actual quotient
-group is obtained by inflation. -/
-theorem subrepresentationQuotient_comp_nonfixed_le_end_finrank
-    {H X : Type} [Group H]
-    (gamma : H →* Top) (hgamma : Function.Surjective gamma)
-    (A B : Subrepresentation representation) (hAB : A ≤ B)
-    [AddCommGroup X] [Module (ZMod 2) X] [Finite X]
-    (sigma : Representation (ZMod 2) H X)
-    (S : Submodule (ZMod 2)[H] sigma.asModule)
-    [Finite S] [IsSimpleModule (ZMod 2)[H] S]
-    (hnonfixed : ¬ representationSubmoduleFixed sigma S) :
-    schurSocleMultiplicity
-        (k := ZMod 2) (R := (ZMod 2)[H])
-        (A := (inflatedRepresentation gamma (nestedQuotientRepresentation A B hAB)).asModule)
-        (X := S) ≤
-      Module.finrank (Module.End (ZMod 2)[H] S) S := by
-  exact finiteGeneratorData.subrepresentationQuotient_comp_nonfixed_le_end_finrank
-    gamma hgamma A B hAB sigma S hnonfixed
-
 end PrimitiveAffineDegreeTwoPairedEightRow1QuotientGenerators
 end SymmetricSubgroupAsymptotics
 

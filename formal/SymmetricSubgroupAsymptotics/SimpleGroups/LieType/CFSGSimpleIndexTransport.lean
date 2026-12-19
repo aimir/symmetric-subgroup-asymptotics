@@ -77,18 +77,4 @@ theorem simpleIndexBounds_of_mulEquiv {G H : Type} [Group G] [Group H]
   have h := hH ell (leastProperIndex_of_mulEquiv e ell hell)
   simpa only [Nat.card_congr e.toEquiv, outer_card_congr e] using! h
 
-/-- Reducing this published input to CFSG leaves only concrete-family
-inequalities. Those inequalities are not supplied by classification itself. -/
-theorem publishedSimpleIndexBounds_of_models (hCFSG : CFSG.CFSGClassification)
-    (models : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
-      ¬ IsMulCommutative i.Model → ∀ ell : ℕ, LeastProperIndex i.Model ell →
-        ell ^ 2 < Nat.card i.Model ∧
-          (Nat.card (Outer i.Model) : ℝ) ≤ 3 * Real.logb 2 ell) :
-    PublishedSimpleIndexBounds := by
-  intro G _ _ _ hG
-  exact of_nonabelian_simple_models hCFSG
-    (fun H => ∀ ell : ℕ, LeastProperIndex H ell →
-      ell ^ 2 < Nat.card H ∧ (Nat.card (Outer H) : ℝ) ≤ 3 * Real.logb 2 ell)
-    (fun e => simpleIndexBounds_of_mulEquiv e) models G hG
-
 end SymmetricSubgroupAsymptotics.CFSGReduction

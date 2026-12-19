@@ -1,7 +1,7 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Binary.Degree.BinaryDegreeEightPhysicalDecoration
-public import SymmetricSubgroupAsymptotics.Binary.Carrier.BinaryCarrierCrossVariableWordReconstruction
+public import SymmetricSubgroupAsymptotics.Binary.Carrier.BinaryCarrierVaryingAxisRecovery
 public import SymmetricSubgroupAsymptotics.Binary.Carrier.BinaryCarrierRoutedProfileAxisClosure
 public import SymmetricSubgroupAsymptotics.Binary.Carrier.BinaryCarrierSourceExtraction
 public import SymmetricSubgroupAsymptotics.GroupTheory.OrbitProfileFromOrbits
@@ -39,7 +39,6 @@ namespace SymmetricSubgroupAsymptotics.BinaryCarrierCanonicalOrbitPhysicalEncodi
 open SymmetricSubgroupAsymptotics
 open BinaryCarrierActualDecoratedProducer
 open BinaryCarrierActualDecoratedTransport
-open BinaryCarrierCrossVariableWordReconstruction
 open BinaryCarrierDependentVariableWordProducer
 open BinaryCarrierMixtureCompletion
 open BinaryCarrierParameterProfiles
@@ -185,81 +184,6 @@ theorem retainedBinTarget_injective {N Cold : ℕ}
     (fun c ↦ PhysicalFamily
       (N - binSupport c.1) c.1.1.1 c.1.1.2 (Fin (2 * N))) b) h
 
-/-- Specialization of `ambient_eq_of_blockwise_target_eq` to the literal
-simultaneous carrier subgroup.  In an application, `physicalize d` is the
-fixed profile-display/action/relabel map determined by the mixed block table
-`d`.  Its injectivity is precisely the fixed-chart injectivity already used
-by `physicalTransport_injective`.
-
-This formulation is deliberately blockwise: equality of a physical subgroup
-need not compare two unrelated choices of profile display. -/
-theorem variableCarrierTarget_eq_of_blockwise_target_eq
-    {Actual : Type*} {N Cold : ℕ}
-    {I : Type*} [Finite I] [DecidableEq I]
-    {U : I → Type*} [∀ i, Group (U i)]
-    {kappa : I → Type*} {V : ∀ i, kappa i → Type*}
-    [∀ i j, Group (V i j)]
-    {Q : Actual → I → Type*} [∀ x i, Group (Q x i)]
-    (C : ∀ i, Subgroup (∀ j, V i j))
-    (source : Actual → Subgroup (∀ i, U i))
-    (alpha : ∀ x i, U i →* Q x i)
-    (beta : ∀ x i, C i →* Q x i)
-    (blocks : Actual → CanonicalBlockTable N Cold)
-    (target : Actual → Target N Cold)
-    (physicalize : CanonicalBlockTable N Cold →
-      Subgroup (∀ i j, V i j) → Target N Cold)
-    (target_eq : ∀ x, target x = physicalize (blocks x)
-      (variableCarrierTarget C source Q alpha beta x))
-    (physicalize_injective : ∀ d, Function.Injective (physicalize d))
-    {x y : Actual}
-    (hblocks : blocks x = blocks y)
-    (htarget : target x = target y) :
-    variableCarrierTarget C source Q alpha beta x =
-      variableCarrierTarget C source Q alpha beta y :=
-  ambient_eq_of_blockwise_target_eq blocks
-    (variableCarrierTarget C source Q alpha beta) target physicalize
-    target_eq physicalize_injective hblocks htarget
-
-/-- Version adapted to `ProfileDisplay.physicalTarget`.  The fixed-chart map
-is naturally defined on full displayed ambient subgroups, so the fullness
-proof is bundled before applying blockwise injectivity and forgotten again
-afterwards. -/
-theorem variableCarrierTarget_eq_of_blockwise_full_target_eq
-    {Actual : Type*} {N Cold : ℕ}
-    {I : Type*} [Finite I] [DecidableEq I]
-    {U : I → Type*} [∀ i, Group (U i)]
-    {kappa : I → Type*} {V : ∀ i, kappa i → Type*}
-    [∀ i j, Group (V i j)]
-    {Q : Actual → I → Type*} [∀ x i, Group (Q x i)]
-    (C : ∀ i, Subgroup (∀ j, V i j))
-    (source : Actual → Subgroup (∀ i, U i))
-    (alpha : ∀ x i, U i →* Q x i)
-    (beta : ∀ x i, C i →* Q x i)
-    (ambientFull : ∀ x, CarrierDisplayedFull
-      (variableCarrierTarget C source Q alpha beta x))
-    (blocks : Actual → CanonicalBlockTable N Cold)
-    (target : Actual → Target N Cold)
-    (physicalize : CanonicalBlockTable N Cold →
-      CarrierTransportTarget (V := V) → Target N Cold)
-    (target_eq : ∀ x, target x = physicalize (blocks x)
-      ⟨variableCarrierTarget C source Q alpha beta x, ambientFull x⟩)
-    (physicalize_injective : ∀ d, Function.Injective (physicalize d))
-    {x y : Actual}
-    (hblocks : blocks x = blocks y)
-    (htarget : target x = target y) :
-    variableCarrierTarget C source Q alpha beta x =
-      variableCarrierTarget C source Q alpha beta y := by
-  have hfull :
-      (⟨variableCarrierTarget C source Q alpha beta x, ambientFull x⟩ :
-          CarrierTransportTarget (V := V)) =
-        ⟨variableCarrierTarget C source Q alpha beta y, ambientFull y⟩ :=
-    ambient_eq_of_blockwise_target_eq blocks
-      (fun z ↦
-        (⟨variableCarrierTarget C source Q alpha beta z, ambientFull z⟩ :
-          CarrierTransportTarget (V := V)))
-      target physicalize target_eq physicalize_injective hblocks htarget
-  exact congrArg Subtype.val hfull
-
 /-- A total inverse on the range of an injective map.  The `Nonempty`
 assumption is needed only away from the range; every value used by the
 physical encoding lies in the range. -/
@@ -291,91 +215,5 @@ def physicalEncodingOfJointInjective
   recover := fun d t => inverseOfInjective (fun x => (blocks x,target x)) (d,t)
   recover_encode := fun x =>
     inverseOfInjective_apply (fun z => (blocks z,target z)) hinjective x
-
-/-- The exact cross-chart hypotheses not supplied by the one-subgroup orbit
-construction above.
-
-The unchanged coordinates are required to be literal identity carriers:
-`identityKernel` expresses their replacement kernels as pullbacks along a
-fixed surjective evaluation.  Thus the checked comap-injectivity theorem
-recovers those axes rather than charging them to the block decoration. -/
-structure FibreOnePhysicalInput
-    (Actual RouteData : Type*) (N Cold : ℕ)
-    (I : Type*) [Finite I] [DecidableEq I]
-    (U : I → Type*) [∀ i, Group (U i)]
-    (κ : I → Type*) (V : ∀ i, κ i → Type*) [∀ i j, Group (V i j)]
-    (Q : Actual → I → Type*) [∀ x i, Group (Q x i)]
-    (C : ∀ i, Subgroup (∀ j, V i j)) where
-  changed : I → Prop
-  source : Actual → Subgroup (∀ i, U i)
-  axis : Actual → ∀ i, Subgroup (U i)
-  route : Actual → RouteData
-  alpha : ∀ x i, U i →* Q x i
-  beta : ∀ x i, C i →* Q x i
-  blocks : Actual → CanonicalBlockTable N Cold
-  target : Actual → Target N Cold
-  sourceAxis : ∀ x i, carrierAxis (source x) i = axis x i
-  alphaKernel : ∀ x i, (alpha x i).ker = axis x i
-  eval : ∀ i, ¬ changed i → C i →* U i
-  evalSurjective : ∀ i hi, Function.Surjective (eval i hi)
-  identityKernel : ∀ x i (hi : ¬ changed i),
-    (beta x i).ker = (axis x i).comap (eval i hi)
-  blocksChangedData :
-    RecoversChangedData changed axis route blocks
-  targetReflectsAmbient : ∀ {x y}, blocks x = blocks y → target x = target y →
-    variableCarrierTarget C source Q alpha beta x =
-      variableCarrierTarget C source Q alpha beta y
-  fixedDataReconstruct : ∀ ⦃x y : Actual⦄,
-    (∀ i, axis x i = axis y i) → route x = route y →
-    variableCarrierTarget C source Q alpha beta x =
-      variableCarrierTarget C source Q alpha beta y → x = y
-
-namespace FibreOnePhysicalInput
-
-variable {Actual RouteData : Type*} {N Cold : ℕ}
-  {I : Type*} [Finite I] [DecidableEq I]
-  {U : I → Type*} [∀ i, Group (U i)]
-  {κ : I → Type*} {V : ∀ i, κ i → Type*} [∀ i j, Group (V i j)]
-  {Q : Actual → I → Type*} [∀ x i, Group (Q x i)]
-  {C : ∀ i, Subgroup (∀ j, V i j)}
-  (P : FibreOnePhysicalInput Actual RouteData N Cold I U κ V Q C)
-
-/-- Block decoration plus the common physical target is injective.  The proof
-first invokes exact replacement-kernel recovery, including fibre-one recovery
-of every unchanged identity axis, and then the fixed-data inverse. -/
-theorem blocks_target_injective :
-    Function.Injective (fun x => (P.blocks x,P.target x)) := by
-  intro x y h
-  have hblocks : P.blocks x = P.blocks y := congrArg Prod.fst h
-  have htarget : P.target x = P.target y := congrArg Prod.snd h
-  have hambient := P.targetReflectsAmbient hblocks htarget
-  obtain ⟨haxis,hroute⟩ :=
-    axes_routes_eq_of_decoration_target_eq
-      C P.source Q P.alpha P.beta P.changed P.axis P.route P.blocks
-      P.sourceAxis P.alphaKernel P.eval P.evalSurjective P.identityKernel
-      P.blocksChangedData hblocks hambient
-  exact P.fixedDataReconstruct haxis hroute hambient
-
-/-- The complete physical encoding obtained from the canonical block table,
-the simultaneous carrier target, and unchanged-axis fibre-one recovery. -/
-def toPhysicalEncoding [Nonempty Actual] {hN : 4 ≤ N} :
-    PhysicalEncoding Actual N Cold hN :=
-  physicalEncodingOfJointInjective P.blocks P.target P.blocks_target_injective
-
-/-- Consequently the whole finite retained-background sector has one bounded
-block-decoration factor and the exact retained-bin sum. -/
-theorem card_le_bound_mul_sum
-    (P : FibreOnePhysicalInput Actual RouteData N Cold I U κ V Q C)
-    [Nonempty Actual] [Finite Actual]
-    {hN : 4 ≤ N} :
-    Nat.card Actual ≤
-      (2 * N + 2) ^ (6 * (2 * Cold)) *
-        ∑ b : RetainedBin N Cold,
-          Nat.card (PhysicalFamily
-            (N - binSupport b.1) b.1.1.1 b.1.1.2 (Fin (2 * N))) :=
-  BinaryDegreeEightPhysicalDecoration.PhysicalEncoding.card_le_bound_mul_sum
-    (hN := hN) (toPhysicalEncoding (hN := hN) P)
-
-end FibreOnePhysicalInput
 
 end SymmetricSubgroupAsymptotics.BinaryCarrierCanonicalOrbitPhysicalEncoding

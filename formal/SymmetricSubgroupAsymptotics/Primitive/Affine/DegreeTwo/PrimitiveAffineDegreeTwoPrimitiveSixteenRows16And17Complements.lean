@@ -1,6 +1,4 @@
 import SymmetricSubgroupAsymptotics.Primitive.Affine.SixPointAlternatingSymmetricGenerators
-import SymmetricSubgroupAsymptotics.SimpleGroups.Alternating.AlternatingSymmetricNormalChain
-import SymmetricSubgroupAsymptotics.GroupTheory.AffineIrreducibleConjugation
 
 /-! Exact six-point deleted-module sources for the original row16/17
 linear complements. The basis changes are displayed four-bit maps. -/
@@ -102,39 +100,6 @@ theorem complementMap16_surjective : Function.Surjective complementMap16 :=
 
 theorem complementMap17_surjective : Function.Surjective complementMap17 :=
   (MulEquiv.subgroupCongr evenHom17_range).surjective.comp evenHom17.rangeRestrict_surjective
-
-theorem linear_normal_total16 (A B : Subgroup R16) (hA : A.Normal) (hB : B.Normal) :
-    A ≤ B ∨ B ≤ A :=
-  normalSubgroups_total_of_surjective (G := Equiv.Perm (Fin 6)) (H := R16)
-    complementMap16 complementMap16_surjective
-    (AlternatingSymmetricNormalChain.symmetric_normal_total (X := Fin 6) (by norm_num)) A B hA hB
-
-theorem linear_normal_total17 (A B : Subgroup R17) (hA : A.Normal) (hB : B.Normal) :
-    A ≤ B ∨ B ≤ A :=
-  normalSubgroups_total_of_surjective (G := alternatingGroup (Fin 6)) (H := R17)
-    complementMap17 complementMap17_surjective
-    (AlternatingSymmetricNormalChain.alternating_normal_total (X := Fin 6) (by norm_num)) A B hA hB
-
-/-- Any second generator may be added: the displayed five-cycle already
-acts irreducibly after the given basis change. -/
-theorem irreducible_pair (e : LinearGroup) (β : Equiv.Perm (Fin 6)) :
-    AffineModel.Irreducible
-      (Subgroup.closure ({conjugateHom e alpha, conjugateHom e β} : Set LinearGroup)) := by
-  let S := Subgroup.closure ({conjugateHom e alpha, conjugateHom e β} : Set LinearGroup)
-  apply AffineModel.irreducible_of_conjugate_le
-    PrimitiveAffineDegreeTwoPrimitiveSixteenRow1AffineSocles.linearGroup S e
-    PrimitiveAffineDegreeTwoPrimitiveSixteenRow1AffineSocles.irreducible
-  apply Subgroup.map_le_iff_le_comap.mpr
-  apply (Subgroup.closure_le _).mpr
-  rintro _ ⟨i, rfl⟩
-  fin_cases i
-  change (MulAut.conj e) PrimitiveAffineDegreeTwoPrimitiveSixteenRow1AffineSocles.cycle ∈ S
-  have ha : conjugateHom e alpha ∈ S := Subgroup.subset_closure (by simp)
-  have hi := S.inv_mem ha
-  simpa only [conjugateHom, MonoidHom.comp_apply, hom_alpha, map_inv, inv_inv] using! hi
-
-theorem irreducible16 : AffineModel.Irreducible R16 := irreducible_pair chart16 beta16
-theorem irreducible17 : AffineModel.Irreducible R17 := irreducible_pair chart17 beta17
 
 end PrimitiveAffineDegreeTwoPrimitiveSixteenRows16And17Complements
 end SymmetricSubgroupAsymptotics

@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoPairTopCatalogues
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoRelativeKernelAnchor
 
 /-! Generated literal interfaces for the pinned pair-top action family.
 The generator arrays are theorem data; registry completeness is

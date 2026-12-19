@@ -1,8 +1,6 @@
 module
 
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.Tits.CFSGTitsIntrinsicFiveAction
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.ReeF4.CFSGReeFFourMiddleGradedOriginalImage
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.ReeF4.CFSGReeFFourMiddlePositiveCommutatorIntersection
 
 @[expose] public section
 
@@ -19,7 +17,7 @@ namespace SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicFiveFaithful
 open CFSGTitsIntrinsicFiveAction CFSGTitsIntrinsicMiddleRadical CFSGTitsMiddleWeylRecovery
 open CFSGTitsIntrinsicMiddleSquare CFSGReeFFourMiddleDerivedFiveWord
 open CFSGReeFFourMiddleDerivedFiveSurvival CFSGReeFFourMiddleDerivedFiveRootWords
-open CFSGReeFFourMiddleGradedOriginalImage CFSGReeFFourMiddleGradedDerivedAction
+open CFSGReeFFourMiddleGradedDerivedAction
 open CFSGReeFFourMiddleGradedKernel CFSGReeFFourMiddlePositiveKernelIntersection
 open CFSGReeFFourMiddlePositiveIntersectionNormalizer CFSGReeFFourFixedPositiveFamilies
 open CFSGReeFFourOriginalPositiveSylow CFSGReeFFourDerivedAmbientHom
@@ -49,17 +47,6 @@ theorem fiveElement_original_value : fiveElement=originalFiveWord 0 := by
 
 def cSource : D := (derivedPositiveCommutator 0).val
 
-private theorem cSource_mem_intersection : cSource∈sourceIntersection :=
-  CFSGReeFFourMiddlePositiveCommutatorIntersection.positiveCommutator_mem_intersection 0
-
-def commutatorPoint : middleRadical :=
-  ⟨derivedReeHom 0 cSource,by
-    rw [←sourceIntersection_image]
-    exact ⟨cSource,cSource_mem_intersection,rfl⟩⟩
-
-private theorem commutatorPoint_original_value :
-    (commutatorPoint : CFSG.Models.Tits)=kernelToOriginal 0 (kernelCommutator 0) := rfl
-
 private theorem original_kernel_point_moved (m : ℕ) :
     CFSGReeFFourMiddleGradedDerivedAction.fiveAction m (kernelCommutator m)≠kernelCommutator m := by
   intro he
@@ -77,27 +64,6 @@ private theorem aut_apply_eq_self {G : Type*} [Group G] (F : MulAut G)
 private theorem conjugate_fixed_transport {G : Type*} [Group G] (a b c d : G)
     (ha : a=b) (hc : c=d) (h : a*c*a⁻¹=c) : b*d*b⁻¹=d := by
   simpa only [ha,hc] using! h
-
-theorem fiveAction_ne_one : CFSGTitsIntrinsicFiveAction.fiveAction≠1 := by
-  intro he
-  have hp := aut_apply_eq_self CFSGTitsIntrinsicFiveAction.fiveAction he commutatorPoint
-  have hc : fiveElement*(commutatorPoint : CFSG.Models.Tits)*fiveElement⁻¹=commutatorPoint :=
-    (CFSGTitsIntrinsicFiveAction.fiveAction_val commutatorPoint).symm.trans
-      (congrArg Subtype.val hp)
-  have hi : kernelToOriginal 0
-      (CFSGReeFFourMiddleGradedDerivedAction.fiveAction 0 (kernelCommutator 0))=
-      kernelToOriginal 0 (kernelCommutator 0) := by
-    calc
-      _=originalFiveWord 0*kernelToOriginal 0 (kernelCommutator 0)*(originalFiveWord 0)⁻¹ :=
-        kernelToOriginal_fiveAction 0 (kernelCommutator 0)
-      _=kernelToOriginal 0 (kernelCommutator 0) :=
-        conjugate_fixed_transport (G := CFSG.Models.Tits) fiveElement (originalFiveWord 0)
-          (commutatorPoint : CFSG.Models.Tits) (kernelToOriginal 0 (kernelCommutator 0))
-          fiveElement_original_value commutatorPoint_original_value hc
-  exact original_kernel_point_moved 0 (kernelToOriginal_injective 0 hi)
-
-theorem fiveAction_order : orderOf CFSGTitsIntrinsicFiveAction.fiveAction=5 :=
-  orderOf_eq_prime CFSGTitsIntrinsicFiveAction.fiveAction_pow_five fiveAction_ne_one
 
 theorem cyclic_le_carrier : Subgroup.zpowers fiveElement≤middleCarrier :=
   Subgroup.zpowers_le.mpr fiveElement_mem_carrier
@@ -127,9 +93,5 @@ private theorem cyclic_injective {G H : Type*} [Group G] [Finite G] [Group H]
 
 private theorem cyclicAction_generator : cyclicAction
     ⟨fiveElement,Subgroup.mem_zpowers fiveElement⟩=CFSGTitsIntrinsicFiveAction.fiveAction := rfl
-
-theorem cyclicAction_injective : Function.Injective cyclicAction :=
-  cyclic_injective fiveElement CFSGTitsIntrinsicFiveAction.fiveAction cyclicAction
-    fiveElement_order fiveAction_order cyclicAction_generator
 
 end SymmetricSubgroupAsymptotics.CFSGTitsIntrinsicFiveFaithful

@@ -103,46 +103,4 @@ theorem parameters : GrowingQuotientParameterBound preE7CharacterRho
   simpa only [degree,delta,cutoff,SemisimpleRoundingFusionData.degree,
     SemisimpleRoundingFusionData.delta,SemisimpleRoundingFusionData.cutoff,zero_add] using! h
 
-theorem physical
-    (hindex : PrimitiveSocleRawStructure.PublishedSimpleIndexBounds)
-    (published8 : PrimitiveAffineImprimitiveBlockTransfer.DegreeEightCanonicalCatalogue.PublishedClassification) :
-    GrowingQuotientPhysicalBound ratio 10 coefficient divisor degree
-      (fun _ _ => 0) delta cutoff cutoff := by
-  apply growingQuotientPhysicalBound_of_local ratio 10 (by decide) sector action predicate
-    coefficient divisor degree (fun _ _ => 0) delta cutoff cutoff
-    (Filter.Eventually.of_forall (fun _ => le_rfl)) ?_ ?_
-  · intro n G hG
-    obtain ⟨j,hn,hmem⟩ := c3PhysicalHighSemisimpleOwner_finiteFusionCover hindex published8 G hG
-    let w := c3SemisimpleHighWidth j.1
-    have hw : w=10 ∨ w=12 := by
-      dsimp [w,c3SemisimpleHighWidth]
-      split <;> simp
-    let i : Index w := ⟨c3HighSemisimpleAction j,hw,⟨c3HighSemisimpleCompression j⟩⟩
-    let k : GrowingQuotientPhysicalIndex (ι := Index) 10 n :=
-      ⟨⟨w,Finset.mem_Ico.mpr ⟨by rcases hw with h|h <;> omega,by omega⟩⟩,i⟩
-    exact ⟨k,hmem⟩
-  · apply growingQuotientLocalPhysicalBound_of_completeSource 10 action predicate source
-      coefficient divisor degree (fun _ _ => 0) delta cutoff cutoff
-      (fun w i => (data w i).paddedAction)
-      (fun w i => (data w i).paddedAction_injective)
-      (fun _ _ _ _ _ _ => trivial)
-      (fun w i b => (data w i).coefficient_nonneg b)
-      (fun _ _ => rfl) (fun _ _ => by simp) ?_
-    intro w i b J
-    exact (data w i).source_bound b (predicate w i b) J
-
-/-- Complete actual-sector forward estimate with no unproved owner premise. -/
-def forwardEstimate
-    (hindex : PrimitiveSocleRawStructure.PublishedSimpleIndexBounds)
-    (published8 : PrimitiveAffineImprimitiveBlockTransfer.DegreeEightCanonicalCatalogue.PublishedClassification)
-    (hOuter : SemisimpleOuterFactorPermutationBound)
-    (hcoarse : FusionCoarseEstimate (fun n => (subgroupCount n : ℝ))) :
-    OrdinaryFrontierClosure.ExponentialForwardEstimate ratio :=
-  growingQuotient_exponentialForwardEstimate ratio 10 coefficient divisor degree
-    (fun _ _ => 0) delta cutoff cutoff
-    (by norm_num [preE7CharacterRho]) (by norm_num [preE7CharacterRho]) (by decide)
-    (fun w i b => (data w i).coefficient_nonneg b)
-    (fun w i => lt_of_lt_of_le (by norm_num : (0 : ℝ)<1) (divisor_one_le w i))
-    parameters (mass hOuter) hcoarse (physical hindex published8)
-
 end SymmetricSubgroupAsymptotics.C3HighSemisimpleForward

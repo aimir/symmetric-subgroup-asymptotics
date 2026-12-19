@@ -1,4 +1,6 @@
-import SymmetricSubgroupAsymptotics.Primitive.LargePrimeSocleQuotientGenerators
+import SymmetricSubgroupAsymptotics.Primitive.SingleCycleNormalizerQuotientGenerators
+import SymmetricSubgroupAsymptotics.Primitive.TenPointHalfDegreeCompleteCFSG
+import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleBelowTwentyFiveSingleFactorWithoutIndexInput
 import SymmetricSubgroupAsymptotics.Primitive.BoundedSharpMathieuAndJFourExcludedActualResidual
 
 /-! A genuine prime>=11 in the original paired simple factor pays all
@@ -39,27 +41,6 @@ private theorem fixed_budget_pays (n p : ℕ) (hlo : 11 ≤ n) (hhi : n ≤ 21) 
     exact (by omega : 3+fixedBudget (n-p) ≤ 8).trans
       (by simpa only [hn] using! TinyPrimeTopSharpFloorNumerics.eight_le_sharpFloor_twenty_one)
 
-/-- Generic original-D installer: prime divisibility and actual head2
-are proved inputs, not outer/order/degree catalogue assumptions. -/
-theorem genRank_le_sharpFloor_of_prime
-    {G X : Type} [Group G] [Finite G] [Finite X] [MulAction G X] [FaithfulSMul G X]
-    (D : NonaffineData G X) (hCFSG : CFSG.CFSGClassification) (hhi : Nat.card X ≤ 21)
-    (p : ℕ) (hp : p.Prime) (hplo : 11 ≤ p) (hpdiv : p ∣ Nat.card D.Simple)
-    (hhead : MarkedC4.genRank D.Simple ≤ 2) :
-    MarkedC4.genRank G ≤ sharpFloor (Nat.card X) := by
-  letI : Fact p.Prime := ⟨hp⟩
-  have hd := PrimitiveSocleElevenPointTitsExclusion.simple_card_dvd_degree_factorial D
-  have hple : p ≤ Nat.card X := hp.dvd_factorial.mp (hpdiv.trans hd)
-  have hnot : ¬p^2 ∣ Nat.card D.Simple := by
-    have htable : ∀ q : Fin 22, q.val.Prime → 11 ≤ q.val → ¬q.val^2 ∣ Nat.factorial 21 := by
-      decide +kernel
-    intro hh
-    exact htable ⟨p,by omega⟩ hp hplo
-      (hh.trans (hd.trans (Nat.factorial_dvd_factorial hhi)))
-  have hb := LargePrimeSocleQuotientGenerators.nonaffine_genRank_le_fixedBudget
-    (p := p) (X := X) hCFSG D (by omega) hhead hpdiv hnot (by omega) (by omega)
-  exact hb.trans (fixed_budget_pays (Nat.card X) p (by omega) hhi hplo)
-
 def LargePrimePairTag : CFSG.Sporadic → Prop
   | .j3 | .he | .hs | .mcl => True
   | _ => False
@@ -86,20 +67,5 @@ theorem model_pair (s : CFSG.Sporadic) (hs : LargePrimePairTag s) :
   case he => exact CFSGGeneration.he_twoGenerated
   case hs => exact CFSGGeneration.hs_twoGenerated
   case mcl => exact CFSGGeneration.mcl_twoGenerated
-
-theorem genRank_le_sharpFloor_of_model
-    {G X : Type} [Group G] [Finite G] [Finite X] [MulAction G X] [FaithfulSMul G X]
-    (D : NonaffineData G X) (hCFSG : CFSG.CFSGClassification) (hhi : Nat.card X ≤ 21)
-    (s : CFSG.Sporadic) (hs : LargePrimePairTag s) (e : D.Simple ≃* s.Model) :
-    MarkedC4.genRank G ≤ sharpFloor (Nat.card X) := by
-  have hn : ¬IsMulCommutative s.Model := fun hc =>
-    D.noncommutative ((isMulCommutative_congr e).mpr hc)
-  obtain ⟨hp,hplo,hpdiv⟩ := model_prime s hs hn
-  have hd : selectedPrime s ∣ Nat.card D.Simple := by
-    rw [Nat.card_congr e.toEquiv]
-    exact hpdiv
-  obtain ⟨S,hS,hcard⟩ := CFSGGeneration.of_mulEquiv e.symm (model_pair s hs)
-  exact genRank_le_sharpFloor_of_prime D hCFSG hhi (selectedPrime s) hp hplo hd
-    ((MarkedC4.genRank_le hS).trans hcard)
 
 end SymmetricSubgroupAsymptotics.PrimitiveSocleLargePrimePairBoundedSharp

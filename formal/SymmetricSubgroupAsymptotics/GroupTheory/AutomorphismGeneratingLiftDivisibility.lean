@@ -1,4 +1,5 @@
-import SymmetricSubgroupAsymptotics.GroupTheory.AutomorphismQuotientKernelCardinality
+import SymmetricSubgroupAsymptotics.GroupTheory.PrimeFrattiniGenerators
+import Mathlib.Algebra.Group.End
 import Mathlib.GroupTheory.GroupAction.Quotient
 
 /-! A quotient-trivial automorphism group acts freely on the lifts of a

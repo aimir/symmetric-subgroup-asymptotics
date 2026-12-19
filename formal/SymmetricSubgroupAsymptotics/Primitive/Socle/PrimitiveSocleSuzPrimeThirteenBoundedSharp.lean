@@ -37,23 +37,6 @@ private theorem pair_head_transport {A B : Type} [Group A] [Group B]
 def ExpandedLargePrimePairTag (s : CFSG.Sporadic) : Prop :=
   PrimitiveSocleRuPrimeThirteenBoundedSharp.ExpandedLargePrimePairTag s ∨ s=.suz
 
-theorem genRank_le_sharpFloor_of_suz
-    {G X : Type} [Group G] [Finite G] [Finite X] [MulAction G X] [FaithfulSMul G X]
-    (D : NonaffineData G X) (hCFSG : CFSG.CFSGClassification) (hhi : Nat.card X ≤ 21)
-    (e : D.Simple ≃* CFSG.Models.MatrixGroups.Suz.Model) :
-    MarkedC4.genRank G ≤ sharpFloor (Nat.card X) := by
-  have hn : ¬IsMulCommutative CFSG.Models.MatrixGroups.Suz.Model :=
-    @noncommutative_transport D.Simple CFSG.Models.MatrixGroups.Suz.Model D.group
-      (inferInstance : Group CFSG.Models.MatrixGroups.Suz.Model) e D.noncommutative
-  have hd : 13 ∣ Nat.card D.Simple := by
-    rw [Nat.card_congr e.toEquiv]
-    exact CFSGSuzSelectedProductPrimeThirteen.thirteen_dvd_card hn
-  have hhead : MarkedC4.genRank D.Simple ≤ 2 :=
-    @pair_head_transport D.Simple CFSG.Models.MatrixGroups.Suz.Model D.group
-      (inferInstance : Group CFSG.Models.MatrixGroups.Suz.Model) e CFSGGeneration.suz_twoGenerated
-  exact PrimitiveSocleLargePrimePairBoundedSharp.genRank_le_sharpFloor_of_prime
-    D hCFSG hhi 13 (by decide) (by decide) hd hhead
-
 theorem not_suz_of_degree_le_ten
     {G X : Type} [Group G] [Finite G] [Finite X] [MulAction G X] [FaithfulSMul G X]
     (D : NonaffineData G X) (hsmall : Nat.card X ≤ 10)
@@ -66,15 +49,5 @@ theorem not_suz_of_degree_le_ten
   have h13 : 13 ≤ Nat.card X := (show Nat.Prime 13 by decide).dvd_factorial.mp
     ((CFSGSuzSelectedProductPrimeThirteen.thirteen_dvd_card hn).trans hd)
   omega
-
-theorem genRank_le_sharpFloor_of_expanded_model
-    {G X : Type} [Group G] [Finite G] [Finite X] [MulAction G X] [FaithfulSMul G X]
-    (D : NonaffineData G X) (hCFSG : CFSG.CFSGClassification) (hhi : Nat.card X ≤ 21)
-    (s : CFSG.Sporadic) (hs : ExpandedLargePrimePairTag s) (e : D.Simple ≃* s.Model) :
-    MarkedC4.genRank G ≤ sharpFloor (Nat.card X) := by
-  rcases hs with hs | rfl
-  · exact PrimitiveSocleRuPrimeThirteenBoundedSharp.genRank_le_sharpFloor_of_expanded_model
-      D hCFSG hhi s hs e
-  · exact genRank_le_sharpFloor_of_suz D hCFSG hhi e
 
 end SymmetricSubgroupAsymptotics.PrimitiveSocleSuzPrimeThirteenBoundedSharp

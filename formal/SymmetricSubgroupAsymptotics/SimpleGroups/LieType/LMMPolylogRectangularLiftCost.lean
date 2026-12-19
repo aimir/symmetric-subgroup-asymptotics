@@ -1,4 +1,5 @@
-import SymmetricSubgroupAsymptotics.GroupTheory.WeakTransitivePolylogAbsorption
+import SymmetricSubgroupAsymptotics.Analysis.FactorialUniformPolylogSubquadraticCount
+import SymmetricSubgroupAsymptotics.Primitive.ImprimitiveTopLogarithmicScaling
 
 /-! The whole-base lift rectangle with any fixed logarithmic power.
 Power2 is the actual simple-kernel/top-rank contribution. The finite

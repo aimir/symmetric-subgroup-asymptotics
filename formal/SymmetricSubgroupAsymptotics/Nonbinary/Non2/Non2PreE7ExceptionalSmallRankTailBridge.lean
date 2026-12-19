@@ -23,13 +23,6 @@ noncomputable def PreE7S3ExceptionalSource.toRankTailOwnerSource
     PreE7RankTailOwnerSourceData w i :=
   .ordinary .s3exc (.completeSource S.numericalData)
 
-noncomputable def PreE7FiveExceptionalSource.toRankTailOwnerSource
-    {kind : PreE7FiveExceptionalKind}
-    {w : ℕ} {i : PreE7NonPairActionClass w}
-    (S : PreE7FiveExceptionalSource kind w i) :
-    PreE7RankTailOwnerSourceData w i :=
-  .ordinary .fiveExc (.package S.numericalPackage)
-
 end Non2UnipotentPrefixFiniteMenu
 end SymmetricSubgroupAsymptotics
 

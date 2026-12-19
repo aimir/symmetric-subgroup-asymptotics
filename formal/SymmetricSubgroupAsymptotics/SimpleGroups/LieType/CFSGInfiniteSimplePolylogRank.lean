@@ -79,22 +79,4 @@ theorem simple_rank_or_remaining (i : CFSG.Index) (e : D.Simple ≃* i.Model)
 
 variable [FaithfulSMul G X] [Nontrivial X] [MulAction.IsPreprimitive G X]
 
-theorem primitive_rank_or_actual_finite_model (hCFSG : CFSG.CFSGClassification) :
-    (MarkedC4.genRank G : ℝ) ≤ 25*(Real.logb 2 (Nat.card X : ℝ))^2+
-      4*Real.logb 2 (Nat.card X : ℝ)+2 ∨
-      ∃ i : CFSG.Index, RemainingModel i ∧ Nonempty (D.Simple ≃* i.Model) := by
-  obtain ⟨i,⟨e⟩⟩ := hCFSG.classify D.Simple
-  obtain ⟨ell,hell⟩ := exists_leastProperIndex D.Simple
-  rcases simple_rank_or_remaining D i e ell hell with hr | hi
-  · letI : Finite i.Model := Finite.of_equiv D.Simple e.toEquiv
-    letI : IsSimpleGroup i.Model := e.symm.isSimpleGroup
-    have hn : ¬ IsMulCommutative i.Model := by
-      intro h
-      exact D.noncommutative ((isMulCommutative_congr e).mpr h)
-    rcases CFSGSimpleIndexPacketOrTitsSporadic.model_packet_or_remaining i hn with hb | hi
-    · obtain ⟨ho,ha⟩ := sufficientSimpleIndexBounds_of_mulEquiv e hb ell hell
-      exact Or.inl (primitive_rank_le_of_simple_packet D ell hell ho ha hr)
-    · exact Or.inr ⟨i,hi,⟨e⟩⟩
-  · exact Or.inr ⟨i,hi,⟨e⟩⟩
-
 end SymmetricSubgroupAsymptotics.CFSGInfiniteSimplePolylogRank

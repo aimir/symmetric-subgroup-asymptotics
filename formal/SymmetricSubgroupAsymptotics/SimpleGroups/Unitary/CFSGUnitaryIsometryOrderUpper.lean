@@ -1,7 +1,8 @@
 module
 
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.Hermitian.CFSGHermitianIsometryOrderBound
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.CFSGUnitaryOriginalOrderUpper
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.TwistedA.CFSGTwistedAUnitaryProjectiveCover
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.CFSGUnitaryRankTwoTorus
 public import Mathlib.Algebra.Ring.Parity
 
 @[expose] public section

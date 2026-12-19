@@ -3,7 +3,6 @@ import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.CFSGTypeAOuterGcdCardina
 import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.CFSGTypeAMinimumIndexLower
 import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.CFSGTypeALeastIndexSquare
 import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleRawChart
-import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.RankTwoClassCubeNumerics
 import Mathlib.Data.Nat.Prime.Int
 
 /-! Actual rank-two A class/outer capacity for all field orders at least
@@ -42,31 +41,5 @@ theorem field_fourth_le_card (q:CFSG.PrimePower) [IsSimpleGroup (CFSG.Models.A 2
   have hi := CFSGTypeAMinimumIndexLower.order_power_le_leastProperIndex 2 (by decide) q ell hell
   have hs := CFSGTypeALeastIndexSquare.typeA_leastProperIndex_square_lt_card 2 (by decide) q ell hell
   exact (Nat.pow_le_pow_left hi 2).trans hs.le
-
-theorem component_class_cube (q:CFSG.PrimePower) (hq:3≤q.order)
-    [IsSimpleGroup (CFSG.Models.A 2 q)] :
-    (Nat.card (ConjClasses (CFSG.Models.A 2 q))*Nat.card (Outer (CFSG.Models.A 2 q)))^3 ≤
-      5^(q.order^2-1) := by
-  have hc := class_card_le q
-  have ho := CFSGTypeAOuterGcdCardinality.typeA_higher_outer_card_le_gcd 2 (by decide) q
-  by_cases hfour:4≤q.order
-  · exact (Nat.pow_le_pow_left (Nat.mul_le_mul hc ho) 3).trans
-      (RankTwoClassCubeNumerics.cubic_budget_of_four_le q.order q.exponent
-        ((q.order-1).gcd 3) hfour
-        (RankTwoClassCubeNumerics.twice_exponent_le_prime_power q.prime q.exponent
-          q.prime_isPrime.two_le q.exponent_pos)
-        (Nat.gcd_le_right _ (by decide)))
-  · have heq:q.order=3 := by omega
-    have he:q.exponent=1 :=
-      (Nat.Prime.pow_inj' q.prime_isPrime (by decide : Nat.Prime 3)
-        q.exponent_pos.ne' (by decide : (1:ℕ)≠0)
-        (show q.prime^q.exponent=3^1 from heq)).2
-    have hc':Nat.card (ConjClasses (CFSG.Models.A 2 q))≤15 := by
-      simpa only [heq] using! hc
-    have ho':Nat.card (Outer (CFSG.Models.A 2 q))≤2 := by
-      simpa only [heq,he] using! ho
-    rw [heq]
-    exact (Nat.pow_le_pow_left (Nat.mul_le_mul hc' ho') 3).trans
-      (by decide : (15*2)^3≤5^(3^2-1))
 
 end SymmetricSubgroupAsymptotics.CFSGTypeARankTwoClassCube

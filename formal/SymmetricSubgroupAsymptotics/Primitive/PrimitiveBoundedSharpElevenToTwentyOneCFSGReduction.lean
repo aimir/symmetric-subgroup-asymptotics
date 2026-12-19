@@ -137,45 +137,4 @@ theorem genRank_le_sharpFloor_of_pair_family (j : CFSG.Index) (hj : PairFamily j
     exact (hnot hr).elim
 end Nonaffine
 
-theorem genRank_le_sharpFloor_or_actual_residual
-    (hCFSG : CFSG.CFSGClassification) (n : ℕ) (hlo : 11 ≤ n) (hhi : n ≤ 21)
-    (J : Subgroup (Equiv.Perm (Fin n))) (hprimitive : MulAction.IsPreprimitive J (Fin n)) :
-    MarkedC4.genRank J ≤ sharpFloor n ∨
-      (n = 16 ∧ Nonempty (PrimitiveAffineProfile J (Fin n))) ∨
-      ∃ D : NonaffineData J (Fin n), ∃ j : CFSG.Index,
-        RemainingModel j ∧ Nonempty (D.Simple ≃* j.Model) := by
-  letI : Nontrivial (Fin n) := Finite.one_lt_card_iff_nontrivial.mp
-    (by simpa only [Nat.card_fin] using! (show 1 < n by omega))
-  letI : MulAction.IsPreprimitive J (Fin n) := hprimitive
-  obtain ⟨P⟩ := publishedONanScottStructure J (Fin n)
-  cases P with
-  | inr P =>
-      by_cases h16 : n = 16
-      · exact Or.inr (Or.inl ⟨h16,⟨P⟩⟩)
-      obtain ⟨d,hd⟩ := P.degree_eq_prime_power (⟨0,by omega⟩ : Fin n)
-      have hp := prime_of_prime_power_band P.p d n P.p_prime hd hlo hhi h16
-      have hg := PrimitiveAffinePrimeOrdinaryGenerators.genRank_le_two P hprimitive hp
-      exact Or.inl (hg.trans ((by decide : 2 ≤ 5).trans (five_le_sharpFloor_of_band n hlo hhi)))
-  | inl D =>
-      rcases PrimitiveSocleNonpairDegreeTwentyFour.pair_family_or_actual_remaining_of_degree_below_twenty_four
-        D hCFSG (by simpa only [Nat.card_fin] using! (show n < 24 by omega)) with ⟨j,hj,⟨e⟩⟩ | hm
-      · have hlow : 11 ≤ Nat.card (Fin n) := by simpa only [Nat.card_fin] using! hlo
-        have hhigh : Nat.card (Fin n) ≤ 21 := by simpa only [Nat.card_fin] using! hhi
-        have hg := genRank_le_sharpFloor_of_pair_family D j hj e hlow hhigh
-        exact Or.inl (by simpa only [Nat.card_fin] using! hg)
-      · obtain ⟨j,hj,e⟩ := hm
-        exact Or.inr (Or.inr ⟨D,j,hj,e⟩)
-
-theorem exists_generating_finset_or_actual_residual
-    (hCFSG : CFSG.CFSGClassification) (n : ℕ) (hlo : 11 ≤ n) (hhi : n ≤ 21)
-    (J : Subgroup (Equiv.Perm (Fin n))) (hprimitive : MulAction.IsPreprimitive J (Fin n)) :
-    (∃ F : Finset J, Subgroup.closure (F : Set J) = ⊤ ∧ F.card ≤ sharpFloor n) ∨
-      (n = 16 ∧ Nonempty (PrimitiveAffineProfile J (Fin n))) ∨
-      ∃ D : NonaffineData J (Fin n), ∃ j : CFSG.Index,
-        RemainingModel j ∧ Nonempty (D.Simple ≃* j.Model) := by
-  rcases genRank_le_sharpFloor_or_actual_residual hCFSG n hlo hhi J hprimitive with hg | hr
-  · obtain ⟨F,hcard,hgen⟩ := MarkedC4.genRank_spec (G := J)
-    exact Or.inl ⟨F,hgen,hcard.le.trans hg⟩
-  · exact Or.inr hr
-
 end SymmetricSubgroupAsymptotics.PrimitiveBoundedSharpElevenToTwentyOneCFSGReduction

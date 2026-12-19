@@ -1,5 +1,6 @@
 import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairCompleteMomentLift
-import SymmetricSubgroupAsymptotics.GroupTheory.SquarefreeGroupSocleOne
+import SymmetricSubgroupAsymptotics.GroupTheory.SolubleSocleSemisimple
+import Mathlib.GroupTheory.SpecificGroups.ZGroup
 import SymmetricSubgroupAsymptotics.Primitive.PrimitiveTwelvePairActualSource
 
 /-! Universal actual twelve-pair source, retaining the top itself as a

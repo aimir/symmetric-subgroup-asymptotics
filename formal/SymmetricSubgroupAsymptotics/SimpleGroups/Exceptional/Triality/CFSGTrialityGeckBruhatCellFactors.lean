@@ -1,6 +1,7 @@
 module
 
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.Triality.CFSGTrialityGeckBorelNegativeIntersection
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.Triality.CFSGTrialityGeckBorelTwist
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.Triality.CFSGTrialityGeckBruhatBlockUniqueness
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoCoordinateWeylIntersectionFactor
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoGeckIntegralWord
 public import Mathlib.Tactic.Group
@@ -20,7 +21,7 @@ open CFSGTrialityD4NormTwo CFSGTrialityGeckDiagramCovariance
 open CFSGNormTwoGeckBorelEnvelope CFSGNormTwoGeckPositivePGroup
 open CFSGNormTwoCoordinateWeylIntersectionFactor CFSGNormTwoGeckWeylWordDegree
 open CFSGNormTwoCoordinateRootHeightQuotient
-open CFSGNormTwoGeckIntegralWord CFSGTrialityGeckBorelNegativeIntersection
+open CFSGNormTwoGeckIntegralWord
 
 theorem shifted_product_factors_injective {G C : Type*} [Group G] [Group C]
     (B V : Subgroup G) (W : G) (e : C →* G) (hei : Function.Injective e)
@@ -57,20 +58,5 @@ theorem inversionEmbedding_injective (K : Type) [Field K] (w : List (Fin 4)) :
     Function.Injective (inversionEmbedding K w) := by
   intro v u he
   exact Subtype.ext (Subtype.ext he)
-
-theorem borel_inversion_factors_injective (K : Type) [Field K] (w : List (Fin 4)) :
-    Function.Injective (fun p :
-      borelEnvelope (CartanMatrix.D 4) (CartanMatrix.D_transpose 4)
-        D4_positive_definite Base Index K × InversionPart K w =>
-      (p.1.val : (Matrix GeckIndex GeckIndex K)ˣ) *
-        wordUnit (CartanMatrix.D 4) (CartanMatrix.D_transpose 4)
-          D4_positive_definite Base Index K w * inversionEmbedding K w p.2) := by
-  apply shifted_product_factors_injective _
-    (rootGroup (CartanMatrix.D 4) (CartanMatrix.D_transpose 4)
-      D4_positive_definite Base Index K true) _ _
-    (inversionEmbedding_injective K w) (borel_negative_disjoint K)
-  intro v
-  rw [word_eq_canonicalWord]
-  exact v.property
 
 end SymmetricSubgroupAsymptotics.CFSGTrialityGeckBruhatCellFactors

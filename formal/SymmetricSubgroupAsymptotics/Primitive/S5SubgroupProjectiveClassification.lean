@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.SimpleGroups.Alternating.AlternatingSymmetricNormalChain
+import SymmetricSubgroupAsymptotics.GroupTheory.NormalChainSocleGenerators
 import SymmetricSubgroupAsymptotics.Assembly.PublishedBurnsideTwoPrimeSolvability
 import Mathlib.GroupTheory.IndexNormal
 import Mathlib.Tactic.NormNum

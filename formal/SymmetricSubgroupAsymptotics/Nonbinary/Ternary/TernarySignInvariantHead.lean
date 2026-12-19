@@ -2,7 +2,6 @@ module
 
 public import SymmetricSubgroupAsymptotics.GroupTheory.RepresentationCoordinateHeads
 public import SymmetricSubgroupAsymptotics.GroupTheory.RepresentationElementHead
-public import SymmetricSubgroupAsymptotics.Nonbinary.RepresentationQuotientElementHead
 public import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernarySignResolution
 
 @[expose] public section
@@ -102,67 +101,6 @@ theorem representationCharacterHead_eq_zero_of_nontrivial_sign_coordinates
       (A := W i) (χ i) (hχ i) S]
   · simp only [Finset.sum_const_zero]
     omega
-
-/-- A quotient of a coordinate-separated ternary sign module still has zero
-invariant-character head.  Invariant forms pull back along the supplied
-actual equivariant surjection, so no equivariant section is required. -/
-theorem representationQuotientCharacterHead_eq_zero_of_nontrivial_sign_coordinates
-    {V Q ι : Type} [AddCommGroup V] [Module (ZMod 3) V]
-    [FiniteDimensional (ZMod 3) V] [Fintype ι]
-    [AddCommGroup Q] [Module (ZMod 3) Q]
-    (W : ι → Type)
-    [∀ i, AddCommGroup (W i)] [∀ i, Module (ZMod 3) (W i)]
-    [∀ i, FiniteDimensional (ZMod 3) (W i)]
-    (ρ : Representation (ZMod 3) B V) (σ : Representation (ZMod 3) B Q)
-    (χ : ∀ _ : ι, B →* Multiplicative (ZMod 2))
-    (hχ : ∀ i, χ i ≠ 1)
-    (f : ∀ i, ρ.IntertwiningMap (@ternarySignRepresentation B (W i) _ _ _ (χ i)))
-    (hf : Function.Injective (fun v i => f i v))
-    (q : ρ.IntertwiningMap σ) (hq : Function.Surjective q) :
-    Module.finrank (ZMod 3)
-      (primeActionCharacters (A := B) (G := Multiplicative Q) 3
-        (representationGroupAction σ)) = 0 := by
-  have hsource := representationCharacterHead_eq_zero_of_nontrivial_sign_coordinates
-    W ρ χ hχ f hf
-  have hquotient := representationQuotientCharacterHead_le_source ρ σ q hq
-  rw [hsource] at hquotient
-  exact Nat.eq_zero_of_le_zero hquotient
-
-/-- Exact subquotient interface for the block-kernel application.  The
-ambient coordinate maps restrict to the actual retained subrepresentation,
-and every actual equivariant quotient of it has zero ternary head. -/
-theorem subrepresentationQuotientCharacterHead_eq_zero_of_nontrivial_sign_coordinates
-    {V Q ι : Type} [AddCommGroup V] [Module (ZMod 3) V]
-    [FiniteDimensional (ZMod 3) V] [Fintype ι]
-    [AddCommGroup Q] [Module (ZMod 3) Q]
-    (W : ι → Type)
-    [∀ i, AddCommGroup (W i)] [∀ i, Module (ZMod 3) (W i)]
-    [∀ i, FiniteDimensional (ZMod 3) (W i)]
-    (ρ : Representation (ZMod 3) B V) (M : Subrepresentation ρ)
-    (σ : Representation (ZMod 3) B Q)
-    (χ : ∀ _ : ι, B →* Multiplicative (ZMod 2))
-    (hχ : ∀ i, χ i ≠ 1)
-    (f : ∀ i, ρ.IntertwiningMap (@ternarySignRepresentation B (W i) _ _ _ (χ i)))
-    (hf : Function.Injective (fun v i => f i v))
-    (q : M.toRepresentation.IntertwiningMap σ) (hq : Function.Surjective q) :
-    Module.finrank (ZMod 3)
-      (primeActionCharacters (A := B) (G := Multiplicative Q) 3
-        (representationGroupAction σ)) = 0 := by
-  let inclusion : M.toRepresentation.IntertwiningMap ρ := {
-    toLinearMap := M.toSubmodule.subtype
-    isIntertwining' := fun _ => rfl
-  }
-  let fM : ∀ i, M.toRepresentation.IntertwiningMap
-      (@ternarySignRepresentation B (W i) _ _ _ (χ i)) :=
-    fun i => (f i).comp inclusion
-  have hfM : Function.Injective (fun v i => fM i v) := by
-    intro v w hvw
-    apply Subtype.ext
-    apply hf
-    funext i
-    exact congrFun hvw i
-  exact representationQuotientCharacterHead_eq_zero_of_nontrivial_sign_coordinates
-    W M.toRepresentation σ χ hχ fM hfM q hq
 
 end SymmetricSubgroupAsymptotics
 

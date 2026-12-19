@@ -1,4 +1,3 @@
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoPairTopRelativeKernelOrbitRows
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoPairTopQuotientGeneratorData
 
 /-!
@@ -41,23 +40,6 @@ noncomputable def ofCertificates
   quotientGenerators := quotientGenerators
   topSocle := topSocle
 
-/-- Finite top, quotient-generator, and coupled-head declarations construct
-the entire paired-eight orbit row for every tower realization. -/
-noncomputable def rowData
-    (hZmud : ZmudFaithfulCharacterTupleInput)
-    {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization D p) :
-    DegreeTwoPairTopTowerRelativeKernelOrbitRowData
-      D degreeTwoSixteenPairProfiles p R :=
-  DegreeTwoPairTopTowerRelativeKernelOrbitRowData.ofOrdinaryRelativeRawSocleSchurCapacity hZmud 2 4
-      (by decide +kernel)
-      degreeTwoSixteenPairProfiles_capacity
-      (fun N ↦
-        (F.topSocle.data (R.topNormalState N)).quotientSocleGenerator)
-      (fun N ↦
-        F.quotientGenerators.omegaSocle_schurCapacity_le_four
-          F.coupled R N)
-
 end DegreeTwoPairedEightFiniteRowData
 
 /-- Variant of the finite paired-eight package for named large tops whose
@@ -86,24 +68,6 @@ noncomputable def ofCertificates
   coupled := coupled
   quotientGenerators := quotientGenerators
   topSocle := topSocle
-
-/-- The structural all-normal socle theorem feeds the same universal
-paired-tower converter as a generated normal-state family. -/
-noncomputable def rowData
-    (hZmud : ZmudFaithfulCharacterTupleInput)
-    {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization D p) :
-    DegreeTwoPairTopTowerRelativeKernelOrbitRowData
-      D degreeTwoSixteenPairProfiles p R :=
-  DegreeTwoPairTopTowerRelativeKernelOrbitRowData.ofOrdinaryRelativeRawSocleSchurCapacity hZmud 2 4
-      (by decide +kernel)
-      degreeTwoSixteenPairProfiles_capacity
-      (fun N ↦ F.topSocle
-        ⟨D.normalRegistry.state (R.topNormalState N),
-          D.normalRegistry.state_normal (R.topNormalState N)⟩)
-      (fun N ↦
-        F.quotientGenerators.omegaSocle_schurCapacity_le_four
-          F.coupled R N)
 
 end DegreeTwoPairedEightStructuralFiniteRowData
 
@@ -136,15 +100,6 @@ structure Remaining (F : DegreeTwoPairedEightPartialCatalogueData D) : Type 1 wh
 noncomputable def complete (F : DegreeTwoPairedEightPartialCatalogueData D)
     (R : F.Remaining) (j : Fin n) : DegreeTwoPairedEightStructuralFiniteRowData (D j) :=
   if hj : j ∈ F.covered then F.row j hj else R.row j hj
-
-/-- Assemble every actual tower from the disjoint installed/remaining cover. -/
-noncomputable def resolvedRow (F : DegreeTwoPairedEightPartialCatalogueData D)
-    (rest : F.Remaining)
-    (hZmud : ZmudFaithfulCharacterTupleInput) (lit : PreE7CharacterLiterature)
-    (j : Fin n) {p : PreE7PairActionClass 16}
-    (R : DegreeTwoPairTopTowerRealization (D j) p) :
-    DegreeTwoPairTopResolvedRow (D j) degreeTwoSixteenPairProfiles p :=
-  (((F.complete rest j).rowData hZmud R).sixteenResolvedData lit).toResolvedRow
 
 end DegreeTwoPairedEightPartialCatalogueData
 

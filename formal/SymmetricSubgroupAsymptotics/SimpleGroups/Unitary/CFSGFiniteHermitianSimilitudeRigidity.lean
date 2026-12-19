@@ -1,6 +1,7 @@
 module
 
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.CFSGSesquilinearSimilitudeRigidity
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.CFSGSesquilinearKernelRigidity
+public import Mathlib.LinearAlgebra.Basis.Defs
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.Hermitian.CFSGHermitianPairTransport
 public import Mathlib.LinearAlgebra.Dual.Basis
 
@@ -73,15 +74,5 @@ theorem hermitianDuality_smul [Finite K] (sigma : K ≃+* K)
   intro w
   change hermitianPair sigma H (a • v) w = sigma a * hermitianPair sigma H v w
   simpa only [one_smul, mul_one] using! hermitianPair_smul sigma H a 1 v w
-
-theorem exists_multiplier_and_field_commute [Finite K] (sigma tau : K ≃+* K)
-    (H : (Matrix I I K)ˣ) (e : (I → K) ≃ₛₗ[tau.toRingHom] (I → K))
-    (he : ∀ v w, hermitianPair sigma H (e v) (e w) = 0 ↔ hermitianPair sigma H v w = 0)
-    (i₀ i₁ : I) (hne : i₀ ≠ i₁) :
-    ∃ c : K, c ≠ 0 ∧
-      (∀ v w, hermitianPair sigma H (e v) (e w) = c * tau (hermitianPair sigma H v w)) ∧
-      Function.Commute sigma tau :=
-  CFSGSesquilinearSimilitudeRigidity.exists_multiplier_and_field_commute sigma tau
-    (hermitianDuality sigma H) (hermitianDuality_smul sigma H) e he i₀ i₁ hne
 
 end SymmetricSubgroupAsymptotics.CFSGFiniteHermitianSimilitudeRigidity

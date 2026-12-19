@@ -1,4 +1,5 @@
-import SymmetricSubgroupAsymptotics.SimpleGroups.Bounds.TraceyExceptionalOrbitNumerics
+import SymmetricSubgroupAsymptotics.SimpleGroups.Bounds.TraceyBinaryFiveSixteenths
+import Mathlib.Data.Nat.Choose.Sum
 import SymmetricSubgroupAsymptotics.SimpleGroups.Bounds.TraceySolublePermutationFormulaRaw
 
 /-! Exact soluble-formula arithmetic for the exceptional odd part three. -/

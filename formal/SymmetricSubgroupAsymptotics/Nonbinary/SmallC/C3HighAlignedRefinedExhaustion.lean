@@ -88,65 +88,6 @@ theorem c3HighAligned_ternaryPGroup_localRow
       exact c3HighAligned_degreeTwentySeven_ternaryPGroup_localRow
         ⟨⟨C3HighWidthLabel.twentySeven, owner, i⟩, hj⟩ hk rfl
 
-/-- Exhaustion: every refined aligned cell reaches one of the ternary
-p-group, natural-`A4`, degree-six, prime-base or binary-nine rows. -/
-theorem c3HighRefinedAligned_localRow
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    (hKP : KovacsPraegerAbelianizationBound)
-    (j : C3HighRefinedAlignedIndex) :
-    C3HighAlignedLocalRow j.1 := by
-  obtain ⟨j, hj⟩ := j
-  cases hk : c3PhysicalOwnerKindEquiv j.1.2.1 with
-  | ternaryPGroup =>
-      exact c3HighAligned_ternaryPGroup_localRow hChief hPrimitive h18 j hk
-        (fun hw => hj ⟨hw, hk⟩)
-  | naturalA4 => exact c3HighAligned_naturalA4_localRow j hk
-  | degreeSix =>
-      obtain ⟨D, hD, h⟩ := c3HighAligned_degreeSix_local_bound hPrimitive hKP j hk
-      exact C3HighAlignedLocalRow.of_kernel j .degreeSix D hD h
-  | degreeTwelve =>
-      obtain ⟨r, D, hD, h⟩ :=
-        c3HighAligned_degreeTwelve_local_bound hChief hWeight hPrimitive h18 j hk
-      exact C3HighAlignedLocalRow.of_kernel j r D hD h
-
-/-- The complete high-C3 structural-owner continuation, with no remaining
-local-row hypothesis. -/
-noncomputable def c3PhysicalStructuralOwner_closedExponentialForwardEstimate
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    (hKP : KovacsPraegerAbelianizationBound) :
-    OrdinaryFrontierClosure.ExponentialForwardEstimate
-      c3PhysicalStructuralOwnerRatio :=
-  let hrow := c3HighRefinedAligned_localRow hChief hWeight hPrimitive h18 hKP
-  c3PhysicalStructuralOwner_refinedExponentialForwardEstimate
-    hChief hWeight hPrimitive h18
-    (fun j => Classical.choose (hrow j))
-    (fun j => (Classical.choose_spec (hrow j)).1)
-    (fun j => (Classical.choose_spec (hrow j)).2.1)
-    (fun j => (Classical.choose_spec (hrow j)).2.2)
-
-/-- The complete regular-C3 ordinary audit: the closed high-owner
-continuation together with the closed residual row. -/
-noncomputable def c3CompleteOrdinary_closedExponentialForwardEstimate
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    (hKP : KovacsPraegerAbelianizationBound) :
-    OrdinaryFrontierClosure.ExponentialForwardEstimate
-      c3CompleteOrdinaryRatio :=
-  OrdinaryFrontierClosure.ExponentialForwardEstimate.of_le
-    (OrdinaryFrontierClosure.ExponentialForwardEstimate.add
-      (c3PhysicalStructuralOwner_closedExponentialForwardEstimate
-        hChief hWeight hPrimitive h18 hKP)
-      (c3FinalResidual_exponentialForwardEstimate hChief hWeight hPrimitive h18))
-    3 c3CompleteOrdinaryRatio_le_owner_add_residual
-
 end SymmetricSubgroupAsymptotics
 
 end

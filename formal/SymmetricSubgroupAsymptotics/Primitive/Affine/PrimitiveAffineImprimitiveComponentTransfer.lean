@@ -1,7 +1,6 @@
 import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineImprimitiveBlockTransfer
 import SymmetricSubgroupAsymptotics.Primitive.Wreath.ActualWreathAffineCapacity
 import SymmetricSubgroupAsymptotics.Primitive.Wreath.ActualWreathCompressionTrace
-import SymmetricSubgroupAsymptotics.Primitive.PrimitiveCompositionLengthTransport
 import SymmetricSubgroupAsymptotics.Primitive.Affine.RelativeCompleteSourcePreE7Bridge
 import SymmetricSubgroupAsymptotics.SimpleGroups.Bounds.TraceyAffineInducedModuleInput
 import SymmetricSubgroupAsymptotics.SimpleGroups.Bounds.TraceyRefinedAffineInput
@@ -266,30 +265,6 @@ the faithful action of the actual top on the original blocks. -/
 noncomputable def envelope :
     RelativeCompleteSourceEnvelope (preE7NonPairAction w U) :=
   (tower hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P).envelope
-
-/-- The actual affine exponent is bounded by the published primitive
-composition-length expression.  The composition series is transported from
-the literal block fibre to `Fin r`; no project-owned density premise is used. -/
-theorem envelope_eta_le_primitiveCompositionBound
-    (hcomp : PrimitiveCompositionLengthInput) :
-    (envelope hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P).eta ≤
-      fixedTargetCompositionGamma *
-        ((Nat.card block.Points : ℝ) / 2) *
-          ((8 / 3 : ℝ) * Real.logb 2 (Nat.card block.Fibre) - 4 / 3) := by
-  obtain ⟨t, htower⟩ :=
-    (trace hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P).envelope_eta_le_some_compositionLength
-  have ht := PrimitiveCompositionLengthInput.bound_of_equiv hcomp
-    (Nat.card block.Fibre) block.degrees_ge_two.1
-    (Finite.equivFin block.Fibre) block.Component
-    block.component_preprimitive t
-  have hfactor : 0 ≤ fixedTargetCompositionGamma *
-      ((Fintype.card block.Points : ℝ) / 2) := by
-    apply mul_nonneg
-    · exact div_nonneg (Real.logb_nonneg (by norm_num) (by norm_num))
-        (by norm_num)
-    · positivity
-  simpa only [Fintype.card_eq_nat_card] using!
-    htower.trans (mul_le_mul_of_nonneg_left ht hfactor)
 
 end ComponentSource
 

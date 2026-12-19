@@ -1,7 +1,10 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Binary.Degree.BinaryDegreeEightBaseRoutes
-public import SymmetricSubgroupAsymptotics.Binary.BinaryFiniteEntryCoverage8
+public import SymmetricSubgroupAsymptotics.Binary.BinaryNormalCoverage8
+public import SymmetricSubgroupAsymptotics.Binary.BinaryNormalFiniteEntry8
+public import SymmetricSubgroupAsymptotics.Certificates.Pair8.Installed8T
+public import SymmetricSubgroupAsymptotics.Certificates.Character8.Characters8T
 public import SymmetricSubgroupAsymptotics.Binary.Carrier.BinaryCarrierOriginal
 
 @[expose] public section
@@ -369,57 +372,5 @@ abbrev AnalyticOwner
     (U : Subgroup (Equiv.Perm (Fin 8)))
     (N : Subgroup U) [N.Normal] : Prop :=
   DirectOwner U N ∨ CarrierOwner U N
-
-/-- Complete finite and analytic closure for every literal normal axis of
-every transitive binary degree-eight action. -/
-theorem complete_axis_analytic
-    (U : Subgroup (Equiv.Perm (Fin 8))) (hU : IsPGroup 2 U)
-    (ht : PermutationSubgroupTransitive U)
-    (N : Subgroup U) [N.Normal] : AnalyticOwner U N := by
-  obtain ⟨i,g,hg,howner,_hweight⟩ :=
-    BinaryFiniteEntryCoverage8.complete U hU ht N
-  rcases howner with hbase | hentry
-  · obtain ⟨b,hb⟩ := (mem_baseIndices_iff i).mp hbase
-    subst i
-    exact Or.inr (.base b g hg)
-  · rcases hentry with hpair | hrest
-    · exact Or.inl (.pair i g hg hpair)
-    · rcases hrest with hcharacter | hcarrier
-      · exact Or.inl (.character i g hg hcharacter)
-      · obtain ⟨e,hsource,haxis⟩ := hcarrier
-        exact Or.inr (.exceptional i g hg e hsource haxis)
-
-/-- Counting-ready form: every degree-eight axis is either direct or already
-packaged as one exact routed carrier slot. -/
-theorem complete_axis_direct_or_routed
-    (U : Subgroup (Equiv.Perm (Fin 8))) (hU : IsPGroup 2 U)
-    (ht : PermutationSubgroupTransitive U)
-    (N : Subgroup U) [N.Normal] :
-    DirectOwner U N ∨ Nonempty (RoutedCarrier U N) := by
-  rcases complete_axis_analytic U hU ht N with hdirect | hcarrier
-  · exact Or.inl hdirect
-  · exact Or.inr hcarrier.routed
-
-/-- Final local interface on the unchanged original action. -/
-theorem complete_axis_direct_or_slot
-    (U : Subgroup (Equiv.Perm (Fin 8))) (hU : IsPGroup 2 U)
-    (ht : PermutationSubgroupTransitive U)
-    (N : Subgroup U) [N.Normal] :
-    DirectOwner U N ∨ Nonempty (AxisSlot U N) := by
-  rcases complete_axis_direct_or_routed U hU ht N with hdirect | hrouted
-  · exact Or.inl hdirect
-  · obtain ⟨R⟩ := hrouted
-    exact Or.inr ⟨R.originalAxisSlot⟩
-
-/-- Final support-sensitive degree-eight interface. -/
-theorem complete_axis_direct_or_classified_slot
-    (U : Subgroup (Equiv.Perm (Fin 8))) (hU : IsPGroup 2 U)
-    (ht : PermutationSubgroupTransitive U)
-    (N : Subgroup U) [N.Normal] :
-    DirectOwner U N ∨
-      Nonempty {S : AxisSlot U N // S.HasNoncritical ∨ S.IsPureE8} := by
-  rcases complete_axis_analytic U hU ht N with hdirect | hcarrier
-  · exact Or.inl hdirect
-  · exact Or.inr hcarrier.classifiedAxisSlot
 
 end SymmetricSubgroupAsymptotics.BinaryDegreeEightPhysicalAnalyticClosure

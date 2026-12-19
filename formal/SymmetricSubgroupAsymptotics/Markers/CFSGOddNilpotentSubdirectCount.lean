@@ -1,9 +1,9 @@
-import SymmetricSubgroupAsymptotics.Markers.CFSGOrdinarySubdirectCount
+import SymmetricSubgroupAsymptotics.Markers.CFSGOrdinarySelectedTableau
+import SymmetricSubgroupAsymptotics.Markers.MarkedC4ActualMenuCaseIRow
 import SymmetricSubgroupAsymptotics.Markers.CFSGOrdinaryTableauEnergyCount
 import SymmetricSubgroupAsymptotics.Markers.CFSGOrdinaryExceptionalDensityEnergy
 import SymmetricSubgroupAsymptotics.Markers.CFSGOddNilpotentSharpNormalRank
 import SymmetricSubgroupAsymptotics.Markers.CFSGOddNilpotentOrderDensity
-import SymmetricSubgroupAsymptotics.Markers.CFSGOrdinaryTernarySubdirectCount
 
 /-! Count ALL actual odd-nilpotent subdirect sources using their SAME
 faithful transitive factor actions. The mixed-prime normal-rank and order

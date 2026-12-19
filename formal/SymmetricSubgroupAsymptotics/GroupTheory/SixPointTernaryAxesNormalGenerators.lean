@@ -1,6 +1,5 @@
 import SymmetricSubgroupAsymptotics.Pairs.SixPairLocalWreathSocles
-import SymmetricSubgroupAsymptotics.GroupTheory.SymmetricThreeSubgroupNormalGenerators
-import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairDiagonalUniform
+import SymmetricSubgroupAsymptotics.GroupTheory.NaturalFourNormalChains
 
 /-! Sum and difference coordinates give two faithful affine-line axes for
 the scalar-and-swap ternary action on two blocks. Every actual subgroup
@@ -79,55 +78,6 @@ theorem localAction_injective : Function.Injective localAction := by
     revert u a v b
     decide +kernel
   exact h
-
-/-- The retained coordinates are jointly faithful on every actual subgroup
-of the two-axis model, including all diagonal and offset correlations. -/
-theorem subgroup_normal_generating_pairs (K : Subgroup Model) :
-    ∀ N : Subgroup K, N.Normal →
-      ∃ x : Fin 2 → K, Subgroup.normalClosure (Set.range x) = N := by
-  let f : K →* Equiv.Perm (Fin 3) :=
-    localAction.comp ((MonoidHom.fst Local Local).comp K.subtype)
-  let g : K →* Equiv.Perm (Fin 3) :=
-    localAction.comp ((MonoidHom.snd Local Local).comp K.subtype)
-  apply SymmetricThreeSubgroupNormalGenerators.normal_generating_pairs_of_pair f g
-  intro x y h
-  apply Subtype.ext
-  apply Prod.ext
-  · exact localAction_injective (congrArg Prod.fst h)
-  · exact localAction_injective (congrArg Prod.snd h)
-
-/-- Pull back the actual image subgroup before taking any normal quotient.
-Surjectivity transfers its two coordinate generators to the original P. -/
-theorem normal_generating_pairs (P : Subgroup (Equiv.Perm (Fin 6)))
-    (hle : P ≤ literalAction.range) :
-    ∀ N : Subgroup P, N.Normal →
-      ∃ x : Fin 2 → P, Subgroup.normalClosure (Set.range x) = N := by
-  let K := P.comap literalAction
-  let pi : K →* P := (literalAction.comp K.subtype).codRestrict P (fun x => x.2)
-  have hpi : Function.Surjective pi := by
-    intro p
-    obtain ⟨g,hg⟩ := hle p.2
-    exact ⟨⟨g,by change literalAction g ∈ P; rw [hg]; exact p.2⟩,Subtype.ext hg⟩
-  exact normal_generating_tuples_of_surjective pi hpi
-    (subgroup_normal_generating_pairs K)
-
-theorem normalGen_le (P : Subgroup (Equiv.Perm (Fin 6)))
-    (hle : P ≤ literalAction.range) (N : Subgroup P) [N.Normal] :
-    MarkedC4.normalGen N ≤ 2 := by
-  obtain ⟨x,hx⟩ := normal_generating_pairs P hle N inferInstance
-  exact normalGen_le_of_fin_tuple x hx
-
-theorem quotientSocle_of_original_natural
-    {X : Type} [Finite X] {U : Subgroup (Equiv.Perm X)}
-    (F : BinaryPairFrame U (Fin 6)) (hle : F.top.range ≤ literalAction.range)
-    (huniform : UniformSubrepresentationGeneratorBound
-      (permutationFunctionRepresentation (ZMod 2) U X) 1)
-    (N : Subgroup U) [N.Normal] : SocleNormalGeneratorBound (U ⧸ N) 3 := by
-  apply F.quotientSocle_of_uniform_pair_action 1 2
-    (F.uniform_pair_action_of_original 1 huniform) ?_ N
-  intro L hL
-  letI := hL
-  exact normalGen_le F.top.range hle L
 
 end SymmetricSubgroupAsymptotics.SixPointTernaryAxesNormalGenerators
 

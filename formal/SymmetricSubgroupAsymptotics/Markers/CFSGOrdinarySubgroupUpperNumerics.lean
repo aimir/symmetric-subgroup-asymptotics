@@ -36,22 +36,6 @@ theorem container_tuple_power_le (K b : ℕ) :
   have hm := mul_le_mul_of_nonneg_left hs (show 0≤2*(b : ℝ)*(K : ℝ) by positivity)
   nlinarith
 
-/-- Dixon is already proved in the project. Thus the ordinary bounded
-soluble-to-nilpotent count needs no retained order-theorem premise. -/
-theorem bounded_soluble_real_card_le (C b : ℕ) :
-    (Nat.card (OrbitCutoffFamilies.SolubleFamily C b) : ℝ) ≤
-      (Nat.card (SolubleContainerCount.Index (Fin b)) : ℝ) *
-        (Nat.card (NilpotentSources b) : ℝ) *
-          (2 : ℝ)^(4*(OrdinaryNilpotentGeneration.nilpotentControlCutoff C : ℝ)*b*Real.sqrt b) := by
-  have h := bounded_soluble_card_le_menu_mul_nilpotent
-    ElementaryDixonOrderProof.WithoutCatalogue.dixonOrder_of_primitive_inputs C b
-  calc
-    _ ≤ (Nat.card (SolubleContainerCount.Index (Fin b)) : ℝ) *
-        (Nat.card (NilpotentSources b) : ℝ) *
-          (((2^(2*b))^(OrdinaryNilpotentGeneration.nilpotentControlCutoff C*Nat.sqrt (2*b)) : ℕ) : ℝ) := by
-      exact_mod_cast h
-    _ ≤ _ := mul_le_mul_of_nonneg_left (container_tuple_power_le _ _) (by positivity)
-
 /-- The final one-generator step preserves the sharp quadratic term.
 Its only multiplicity is the actual symmetric-group order n!. -/
 theorem ordinary_upper_at_degree_of_soluble_estimate

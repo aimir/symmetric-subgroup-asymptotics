@@ -1,4 +1,6 @@
-import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.CFSGSevenTargetsReeFFourOuter
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.CFSGSevenTargetsReeFFourGoodSylow
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.ReeF4.CFSGReeFFourIndexSquareSufficientSimpleIndex
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.ReeF4.CFSGReeFFourCompleteSufficientSimpleIndex
 import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.Tits.CFSGTitsOriginalIndexSquare
 
 /-! The actual Tits least-index square is proved. Its remaining numerical
@@ -30,47 +32,3 @@ theorem modelBoundsAfterReeFFourSquare_of_after_Tits_square
     exact ⟨CFSGTitsOriginalIndexSquare.index_square hn ell hell, h ell hell⟩
 
 end SymmetricSubgroupAsymptotics.CFSGReduction
-
-namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
-open MarkedC4 MarkedC4.OrdinaryNilpotentGeneration
-
-theorem T1_of_four_published_inputs_cfsg_and_remaining_after_Tits_indexSquare
-    (lit : PreE7CharacterPublishedInputs)
-    (hExceptionalOrbits : TraceyCorollaryThreeTwelveRawInput)
-    (hLMM : LucchiniMenegazzoMorigiTransitiveCountInput)
-    (hTracey : TraceyPublished2018PermutationInputBundle)
-    (hCFSG : CFSG.CFSGClassification)
-    (remainingGoodSylow : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
-      ¬IsMulCommutative i.Model → CFSGReduction.RemainingGoodSylowIndexAfterReeFFour i →
-        ∃ p, CFSGReduction.GoodSylowPrime i.Model p)
-    (remainingSimpleIndex : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
-      ¬IsMulCommutative i.Model →
-        CFSGReduction.RemainingSufficientSimpleIndexAfterReeFFourOuter i →
-          CFSGReduction.ModelBoundsAfterTitsIndexSquare i) : T1 :=
-  T1_of_four_published_inputs_cfsg_and_remaining_after_ReeFFour_outer
-    lit hExceptionalOrbits hLMM hTracey hCFSG remainingGoodSylow
-    (by
-      intro i hfinite hsimple hn hi
-      letI := hfinite
-      letI := hsimple
-      exact CFSGReduction.modelBoundsAfterReeFFourSquare_of_after_Tits_square
-        i hn (remainingSimpleIndex i hn hi))
-
-theorem allTargets_of_four_published_inputs_cfsg_and_remaining_after_Tits_indexSquare
-    (lit : PreE7CharacterPublishedInputs)
-    (hExceptionalOrbits : TraceyCorollaryThreeTwelveRawInput)
-    (hLMM : LucchiniMenegazzoMorigiTransitiveCountInput)
-    (hTracey : TraceyPublished2018PermutationInputBundle)
-    (hCFSG : CFSG.CFSGClassification)
-    (remainingGoodSylow : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
-      ¬IsMulCommutative i.Model → CFSGReduction.RemainingGoodSylowIndexAfterReeFFour i →
-        ∃ p, CFSGReduction.GoodSylowPrime i.Model p)
-    (remainingSimpleIndex : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
-      ¬IsMulCommutative i.Model →
-        CFSGReduction.RemainingSufficientSimpleIndexAfterReeFFourOuter i →
-          CFSGReduction.ModelBoundsAfterTitsIndexSquare i) : AllTargets :=
-  allTargets_iff_T1.mpr
-    (T1_of_four_published_inputs_cfsg_and_remaining_after_Tits_indexSquare
-      lit hExceptionalOrbits hLMM hTracey hCFSG remainingGoodSylow remainingSimpleIndex)
-
-end SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu

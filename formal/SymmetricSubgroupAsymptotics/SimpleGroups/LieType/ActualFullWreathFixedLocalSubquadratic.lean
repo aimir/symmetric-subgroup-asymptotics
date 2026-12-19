@@ -125,36 +125,4 @@ theorem trace_product_eventually (c : ℝ) (hc : 0 ≤ c) {R : LocalGroup} {char
         (fun δ hδ => ih δ hδ) ε hε
       simpa only [List.map_cons,List.prod_cons,Nat.cast_mul] using! hh
 
-theorem fixed_local_family_eventually (hCFSG : CFSG.CFSGClassification) (R : LocalGroup)
-    (ε : ℝ) (hε : 0 < ε) :
-    ∃ N : ℕ, ∀ (Q I : Type) [Group Q] [Finite Q] [Fintype I] [Nonempty I]
-      [MulAction Q I] [FaithfulSMul Q I] [MulAction.IsPretransitive Q I],
-      2 ≤ Nat.card I → N ≤ Nat.card I →
-      (Nat.card (Family R.Carrier Q I) : ℝ) ≤ (2 : ℝ)^(ε*(Nat.card I : ℝ)^2) := by
-  obtain ⟨c,charges,hc,htrace,hbound⟩ := exists_uniform_chief_product hCFSG R
-  obtain ⟨N,hN⟩ := eventually_atTop.mp (trace_product_eventually c (by linarith only [hc]) htrace ε hε)
-  refine ⟨N,?_⟩
-  intro Q I _ _ _ _ _ _ _ htwo hlarge
-  have hh : (Nat.card (Family R.Carrier Q I) : ℝ) ≤
-      ((charges.map (Charge.multiplier c (Nat.card I))).prod : ℝ) := by
-    exact_mod_cast hbound Q I htwo
-  exact hh.trans (hN (Nat.card I) hlarge)
-
-/-- The threshold depends only on the actual finite local group and ε.
-Finiteness of the top and nonemptiness of the point set are derived from
-the faithful finite action and the chosen threshold. -/
-theorem fixed_local_group_subquadratic (hCFSG : CFSG.CFSGClassification)
-    (R : Type) [Group R] [Finite R] (ε : ℝ) (hε : 0 < ε) :
-    ∃ N : ℕ,∀ (Q I : Type) [Group Q] [Fintype I]
-      [MulAction Q I] [FaithfulSMul Q I] [MulAction.IsPretransitive Q I],
-      N≤Nat.card I →
-      (Nat.card (Family R Q I) : ℝ)≤(2 : ℝ)^(ε*(Nat.card I : ℝ)^2) := by
-  obtain ⟨N,hN⟩ := fixed_local_family_eventually hCFSG (ofType R) ε hε
-  refine ⟨max 2 N,?_⟩
-  intro Q I _ _ _ _ _ hlarge
-  have htwo : 2≤Nat.card I := (le_max_left 2 N).trans hlarge
-  letI : Nontrivial I := Finite.one_lt_card_iff_nontrivial.mp (by omega : 1<Nat.card I)
-  letI : Finite Q := Finite.of_injective (MulAction.toPermHom Q I) MulAction.toPerm_injective
-  exact hN Q I htwo ((le_max_right 2 N).trans hlarge)
-
 end SymmetricSubgroupAsymptotics.ActualFullWreathFixedLocalSubquadratic

@@ -1,7 +1,8 @@
 module
 
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.TwistedD.CFSGTwistedDNaturalA2Action
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.CFSGProjectiveLinearEvenOrder
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.GroupTheory.OrderOfElement
 public import SymmetricSubgroupAsymptotics.SimpleGroups.CFSGSimpleProjectiveDescent
 
 @[expose] public section
@@ -50,41 +51,5 @@ theorem image_weyl_not_center :
   rw [elementaryImageAction_ker (q.Extension 2) s] at hk
   exact naturalWeyl_commutator_not_center (q.Extension 2) s
     (coordinate s 0) (coordinate s 2) (coordinate_ne s (by decide)) hk
-
-theorem image_projective_even_card :
-    Even (Nat.card ((derivedImageAction s q).range ⧸
-      Subgroup.center (derivedImageAction s q).range)) := by
-  let Q := QuotientGroup.mk' (Subgroup.center (derivedImageAction s q).range)
-  apply CFSGProjectiveLinearEvenOrder.even_card_of_nontrivial_fourth_root
-    (Q ((derivedImageAction s q).rangeRestrict (weylWord s q)))
-  · intro h
-    exact image_weyl_not_center s q ((QuotientGroup.eq_one_iff _).mp h)
-  · exact (map_pow Q ((derivedImageAction s q).rangeRestrict (weylWord s q)) 4).symm.trans
-      ((congrArg Q (image_weyl_four s q)).trans (map_one Q))
-
-theorem twistedD_even_card_shift
-    [IsSimpleGroup (CFSG.Models.TwistedD (s + 4) q)] :
-    Even (Nat.card (CFSG.Models.TwistedD (s + 4) q)) := by
-  let f := derivedImageAction s q
-  let Q := QuotientGroup.mk' (Subgroup.center f.range)
-  have hne : Q (f.rangeRestrict (weylWord s q)) ≠ 1 := by
-    intro h
-    exact image_weyl_not_center s q ((QuotientGroup.eq_one_iff _).mp h)
-  letI : Nontrivial (f.range ⧸ Subgroup.center f.range) :=
-    ⟨⟨Q (f.rangeRestrict (weylWord s q)), 1, hne⟩⟩
-  let e := CFSGSimpleProjectiveDescent.projectiveEquivOfSimple
-    f.rangeRestrict f.rangeRestrict_surjective
-  change Even (Nat.card (Derived s q ⧸ Subgroup.center (Derived s q)))
-  rw [Nat.card_congr e.toEquiv]
-  exact image_projective_even_card s q
-
-theorem twistedD_even_card (r : ℕ) (hr : 4 ≤ r) (q : CFSG.PrimePower)
-    [IsSimpleGroup (CFSG.Models.TwistedD r q)] :
-    Even (Nat.card (CFSG.Models.TwistedD r q)) := by
-  obtain ⟨s, hs⟩ := Nat.exists_eq_add_of_le hr
-  have he : r = s + 4 := by omega
-  clear hs
-  subst r
-  exact twistedD_even_card_shift s q
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedDFixedA2

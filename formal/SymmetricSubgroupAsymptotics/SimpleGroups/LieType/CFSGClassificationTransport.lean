@@ -1,6 +1,7 @@
 module
 
-public import SymmetricSubgroupAsymptotics.External.CFSG.Classification
+public import SymmetricSubgroupAsymptotics.External.CFSG.Index
+public import Mathlib.Algebra.Group.TransferInstance
 public import SymmetricSubgroupAsymptotics.GroupTheory.SemisimpleNormalChart
 
 @[expose] public section
@@ -27,12 +28,6 @@ namespace SymmetricSubgroupAsymptotics.CFSGReduction
 structure SimpleModelWitness (G : Type*) [Group G] where
   index : CFSG.Index
   equiv : G ≃* index.Model
-
-/-- The single Type-0 classification hypothesis provides witnesses in all universes. -/
-noncomputable def simpleModelWitness (hCFSG : CFSG.CFSGClassification)
-    (G : Type*) [Group G] [Finite G] [IsSimpleGroup G] : SimpleModelWitness G := by
-  exact ⟨Classical.choose (hCFSG.classify G),
-    Classical.choice (Classical.choose_spec (hCFSG.classify G))⟩
 
 namespace SimpleModelWitness
 
@@ -91,34 +86,5 @@ theorem SimpleModelWitness.not_cyclic {G : Type*} [Group G]
     change IsMulCommutative (Multiplicative (ZMod p))
     infer_instance
   exact hG ((isMulCommutative_congr W.equiv).mpr hc)
-
-/-- A property transported by isomorphism follows from its concrete simple-model
-cases. The model cases may use finiteness and simplicity transported from the
-source; global finiteness or simplicity of every indexed construction is not needed. -/
-theorem of_simple_models (hCFSG : CFSG.CFSGClassification)
-    (P : (G : Type) → [Group G] → Prop)
-    (transport : ∀ {G H : Type} [Group G] [Group H], (G ≃* H) → P H → P G)
-    (models : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model], P i.Model)
-    (G : Type) [Group G] [Finite G] [IsSimpleGroup G] : P G := by
-  let W := simpleModelWitness hCFSG G
-  letI := W.finite_model
-  letI := W.simple_model
-  exact transport W.equiv (models W.index)
-
-/-- The nonabelian specialization exposes exactly the family-level obligations. -/
-theorem of_nonabelian_simple_models (hCFSG : CFSG.CFSGClassification)
-    (P : (G : Type) → [Group G] → Prop)
-    (transport : ∀ {G H : Type} [Group G] [Group H], (G ≃* H) → P H → P G)
-    (models : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
-      ¬ IsMulCommutative i.Model → P i.Model)
-    (G : Type) [Group G] [Finite G] [IsSimpleGroup G]
-    (hG : ¬ IsMulCommutative G) : P G := by
-  let W := simpleModelWitness hCFSG G
-  letI := W.finite_model
-  letI := W.simple_model
-  have hn : ¬ IsMulCommutative W.index.Model := by
-    intro hm
-    exact hG ((isMulCommutative_congr W.equiv).mpr hm)
-  exact transport W.equiv (models W.index hn)
 
 end SymmetricSubgroupAsymptotics.CFSGReduction

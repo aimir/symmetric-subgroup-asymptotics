@@ -1,5 +1,7 @@
 import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineDimensionOrder
-import SymmetricSubgroupAsymptotics.Markers.SolublePrimitiveOrderBound
+import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffinePublishedSmallStructuralInput
+import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleRawONanScott
+import Mathlib.Order.JordanHolder
 import Mathlib.Data.Nat.Log
 
 /-! The large affine step in Dixon's order bound only needs elementary
@@ -58,27 +60,5 @@ theorem affine_cubic_order
       (P.degree_eq_prime_pow_finrank C.equiv x).symm
   exact (Nat.pow_le_pow_left (P.card_le_degree_pow_finrank_succ C.equiv x) 3).trans
     (degree_dimension_cubic_bound _ _ hn hd)
-
-theorem primitive_order
-    (catalogue : PublishedPrimitiveCompositionCatalogueCorrespondence)
-    (hstructure : PrimitiveSocleRawStructure.PublishedONanScottStructure)
-    (G X : Type) [Group G] [Finite G] [Finite X] [MulAction G X]
-    [FaithfulSMul G X] [MulAction.IsPreprimitive G X] [Nontrivial X]
-    [Group.IsSolvable G] : Nat.card G ^ 3 ≤ 24^(Nat.card X-1) := by
-  by_cases hn : Nat.card X < 45
-  · exact SolublePermutationOrderProof.bounded_primitive_order catalogue G X hn
-  obtain ⟨D⟩ := hstructure G X
-  cases D with
-  | inl D =>
-    let i : Fin D.factorCount := ⟨0,D.factorCount_pos⟩
-    let f : finiteGroupSocle G →* D.Simple :=
-      (Pi.evalMonoidHom (fun _ : Fin D.factorCount => D.Simple) i).comp
-        D.socleEquiv.toMonoidHom
-    have hf : Function.Surjective f := by
-      intro s
-      exact ⟨D.socleEquiv.symm (fun _ => s),by simp [f]⟩
-    have hs : Group.IsSolvable D.Simple := solvable_of_surjective hf
-    exact (D.noncommutative ⟨⟨IsSimpleGroup.comm_iff_isSolvable.mpr hs⟩⟩).elim
-  | inr P => exact affine_cubic_order G X P (by omega)
 
 end SymmetricSubgroupAsymptotics.ElementaryDixonOrderProof

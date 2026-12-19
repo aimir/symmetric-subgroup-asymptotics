@@ -97,32 +97,6 @@ theorem c3PhysicalStructuralOwnerBranch_relabel_iff
               rw [relabelSubgroup_trans]
       _ = relabelSubgroup e G := by rw [hc]
 
-/-- The strict high inequality classifies every complete physical owner into
-one of the four action branches. -/
-theorem c3PhysicalStructuralOwner_branch_cover
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    {n : ℕ} {G : Subgroup (Equiv.Perm (Fin n))}
-    (hG : C3PhysicalStructuralOwner n G) :
-    ∃ k, C3PhysicalStructuralOwnerBranch k n G := by
-  rcases hG with ⟨b, e, H, hphysical, hfull, o, N, hN, hHigh, hOwner⟩
-  let A := OrbitProfileFromOrbits.orbitImage (C3ComplementSource b H) o
-  letI : MulAction.IsPretransitive A o.orbit :=
-    orbitImage_pretransitive (C3ComplementSource b H) o
-  letI : N.Normal := hN
-  rcases ternaryHigh_action_owned_menu hChief hWeight hPrimitive h18
-      (A := A) (Ω := o.orbit) N hHigh with hThree | hA4 | hSix | hTwelve
-  · exact ⟨.ternaryPGroup,
-      b, e, H, hphysical, hfull, o, N, hN, hHigh, hOwner, hThree⟩
-  · exact ⟨.naturalA4,
-      b, e, H, hphysical, hfull, o, N, hN, hHigh, hOwner, hA4⟩
-  · exact ⟨.degreeSix,
-      b, e, H, hphysical, hfull, o, N, hN, hHigh, hOwner, hSix⟩
-  · exact ⟨.degreeTwelve,
-      b, e, H, hphysical, hfull, o, N, hN, hHigh, hOwner, hTwelve⟩
-
 def c3PhysicalOwnerKindEquiv : Fin 4 ≃ C3PhysicalOwnerKind :=
   (Fintype.equivFin C3PhysicalOwnerKind).symm
 
@@ -135,38 +109,6 @@ theorem c3PhysicalStructuralBranchMenu_natural :
   intro m n hmn e i G
   exact c3PhysicalStructuralOwnerBranch_relabel_iff
     (c3PhysicalOwnerKindEquiv i) hmn e G
-
-theorem c3PhysicalStructuralBranchMenu_cover
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    {n : ℕ} {G : Subgroup (Equiv.Perm (Fin n))}
-    (hG : C3PhysicalStructuralOwner n G) :
-    ∃ i, c3PhysicalStructuralBranchMenu n i G := by
-  obtain ⟨k, hk⟩ := c3PhysicalStructuralOwner_branch_cover
-    hChief hWeight hPrimitive h18 hG
-  exact ⟨c3PhysicalOwnerKindEquiv.symm k, by
-    simpa only [c3PhysicalStructuralBranchMenu,
-      Equiv.apply_symm_apply] using hk⟩
-
-theorem c3TrivialHigh_enters_physicalStructuralBranchMenu
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    (b n : ℕ)
-    (e : TernaryCyclic ⊕ Fin b ≃ Fin n)
-    (P : Subgroup (ternaryRegularAction × Equiv.Perm (Fin b)) → Prop)
-    (H : Subgroup (ternaryRegularAction × Equiv.Perm (Fin b)))
-    (hH : C3TrivialHighPredicate b P H) :
-    ∃ i, c3PhysicalStructuralBranchMenu n i
-      (relabelSubgroup e
-        (H.map (fusionOrbitAction ternaryRegularAction))) := by
-  apply c3PhysicalStructuralBranchMenu_cover
-    hChief hWeight hPrimitive h18
-  exact c3TrivialHigh_enters_physicalStructuralOwner
-    hChief hWeight hPrimitive h18 b n e P H hH
 
 end SymmetricSubgroupAsymptotics
 

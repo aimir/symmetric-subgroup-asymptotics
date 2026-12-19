@@ -2,7 +2,8 @@ import SymmetricSubgroupAsymptotics.GroupTheory.ActualBlockWreathEmbedding
 import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineComplementRepresentationCore
 import SymmetricSubgroupAsymptotics.Primitive.Wreath.PermutationalWreathLinearRepresentation
 import SymmetricSubgroupAsymptotics.GroupTheory.ElementaryNormalModuleGenerators
-import SymmetricSubgroupAsymptotics.GroupTheory.FunctionBlockOrbitUniform
+import SymmetricSubgroupAsymptotics.GroupTheory.RepresentationPolynomialGeneratorBound
+import Mathlib.LinearAlgebra.Basis.Defs
 import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 
 /-! Actual prime-field translation coordinates in affine blocks of any

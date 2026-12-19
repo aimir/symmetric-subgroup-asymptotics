@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.Primitive.PrimitiveBoundedCataloguePublishedLocator
+import SymmetricSubgroupAsymptotics.GroupTheory.SemisimpleNormalChart
 import SymmetricSubgroupAsymptotics.GroupTheory.FiniteNormalChainGenerators
 import SymmetricSubgroupAsymptotics.GroupTheory.NormalGeneratorTypeSharing
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
@@ -25,19 +25,6 @@ theorem six_not_two_power (d : ℕ) : 6 ≠ 2 ^ d := by
   · have h3 : 3 ≤ d := by omega
     have h8 : (8 : ℕ) ≤ 2 ^ d := pow_le_pow_right₀ (by decide : (1 : ℕ) ≤ 2) h3
     omega
-
-/-- Only the already stored receipt rows are inspected; their cardinalities
-still cross exactly the existing published catalogue boundary. -/
-theorem six_receipt_outer_le_two : ∀ i : Fin 116,
-    (primitiveBoundedIndexRow i).degree = 6 →
-      (primitiveBoundedIndexRow i).outerOrder ≤ 2 := by
-  decide +kernel
-
-/-- The same existing degree-six rows have group order divisible by five. -/
-theorem six_receipt_five_dvd_groupOrder : ∀ i : Fin 116,
-    (primitiveBoundedIndexRow i).degree = 6 →
-      5 ∣ (primitiveBoundedIndexRow i).groupOrder := by
-  decide +kernel
 
 theorem subgroup_total_of_card_le_two {Q : Type} [Group Q] [Finite Q]
     (hcard : Nat.card Q ≤ 2) (A B : Subgroup Q) : A ≤ B ∨ B ≤ A := by
@@ -71,54 +58,12 @@ theorem normal_total_of_unique_minimal_small_quotient
   · exact Or.inl (by rw [← hAc,← hBc]; exact Subgroup.comap_mono h)
   · exact Or.inr (by rw [← hAc,← hBc]; exact Subgroup.comap_mono h)
 
-variable {L : Type} [Group L] [Finite L] [MulAction L (Fin 6)]
-    [FaithfulSMul L (Fin 6)] [MulAction.IsPreprimitive L (Fin 6)]
-    (D : ExactPrimitiveSemisimpleOuterLogProfile L 6)
-    (catalogue : PublishedBoundedPrimitiveCatalogueClassification)
-
-theorem factorCount_eq_one : D.profile.factorCount = 1 := by
-  have hp := D.profile.factorCount_pos
-  have h5 := D.profile.leastIndex_five_le
-  have hl := D.profile.primitive_index_lower
-  by_contra hn
-  have h2 : 2 ≤ D.profile.factorCount := by omega
-  have h25 : 25 ≤ D.profile.leastIndex ^ D.profile.factorCount := by
-    calc
-      25 = (5 : ℕ) ^ 2 := rfl
-      _ ≤ D.profile.leastIndex ^ 2 := Nat.pow_le_pow_left h5 2
-      _ ≤ D.profile.leastIndex ^ D.profile.factorCount :=
-        pow_le_pow_right₀ (by omega : 1 ≤ D.profile.leastIndex) h2
-  omega
-
-include catalogue in
-theorem socle_quotient_card_le_two : Nat.card (L ⧸ D.profile.E) ≤ 2 := by
-  have hone := factorCount_eq_one D
-  obtain ⟨M⟩ := catalogue L (Fin 6) D.profile.E D.profile.chart
-    (by simp) (by simp) (D.oneFactor_socle_nontrivial hone)
-    (D.oneFactor_socle_le hone) (D.factorCount_eq_chart.symm.trans hone)
-  exact M.quotientOrder_eq.trans_le
-    (six_receipt_outer_le_two M.row (by simpa using! M.degree_eq))
-
-include D catalogue in
-theorem five_dvd_card : 5 ∣ Nat.card L := by
-  have hone := factorCount_eq_one D
-  obtain ⟨M⟩ := catalogue L (Fin 6) D.profile.E D.profile.chart
-    (by simp) (by simp) (D.oneFactor_socle_nontrivial hone)
-    (D.oneFactor_socle_le hone) (D.factorCount_eq_chart.symm.trans hone)
-  rw [M.groupOrder_eq]
-  exact six_receipt_five_dvd_groupOrder M.row (by simpa using! M.degree_eq)
-
-include D catalogue in
-theorem normal_total (A B : Subgroup L) (hA : A.Normal) (hB : B.Normal) :
-    A ≤ B ∨ B ≤ A :=
-  normal_total_of_unique_minimal_small_quotient D.profile.E
-    (D.oneFactor_socle_le (factorCount_eq_one D))
-    (socle_quotient_card_le_two D catalogue) A B hA hB
-
-include D catalogue in
-theorem normal_generating_singletons (N : Subgroup L) (hN : N.Normal) :
-    ∃ x : Fin 1 → L, Subgroup.normalClosure (Set.range x) = N :=
-  normal_generating_singletons_of_finite_normal_total (normal_total D catalogue) N hN
+variable {L : Type}
+    [Group L]
+    [Finite L]
+    [MulAction L (Fin 6)]
+    [FaithfulSMul L (Fin 6)]
+    [MulAction.IsPreprimitive L (Fin 6)]
 
 end SymmetricSubgroupAsymptotics.PrimitiveSixExactProfileNormalGenerators
 

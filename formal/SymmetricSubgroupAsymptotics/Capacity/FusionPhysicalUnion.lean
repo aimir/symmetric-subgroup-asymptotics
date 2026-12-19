@@ -2,7 +2,6 @@ module
 
 public import SymmetricSubgroupAsymptotics.Capacity.FusionKernelAssembly
 public import SymmetricSubgroupAsymptotics.Capacity.FusionOrbitDeletion
-public import SymmetricSubgroupAsymptotics.Capacity.FusionContinuationRow
 
 @[expose] public section
 
@@ -93,126 +92,6 @@ def fusionPhysicalMenuHot (v : ∀ i, {N : Subgroup (U i) // N.Normal} → ℕ)
   ∑ i, ∑ N : {N : Subgroup (U i) // N.Normal},
     fusionMenuHotKernel (fun m => (subgroupCount m : ℝ)) (n-2*h i) (h i) (v i N)
       (D i N) (fusionPhysicalMenuDivisor h U i) (e i N)
-
-def fusionPhysicalMenuRow
-    (D e : ∀ i, {N : Subgroup (U i) // N.Normal} → ℝ) (n b : ℕ) : ℝ :=
-  fusionFiniteColdRow (fun j : FusionPhysicalMenuAxis h U => h j.1)
-    (fun j => D j.1 j.2) (fun j => fusionPhysicalMenuDivisor h U j.1)
-    (fun j => 16*e j.1 j.2) n b
-
-/-- A finite actual covering menu gives the normalized forward recurrence.
-Coverage, local surviving epi envelopes, and same-source moments are the
-only family inputs. The original action/normal index is preserved in the
-hot error and the cold row. Overlapping entries are allowed in this upper
-bound; global disjoint ownership is a separate application obligation. -/
-theorem fusionPhysicalUnion_recurrence
-    (hh : ∀ i, 0<h i) (n : ℕ) (hn : ∀ i, 2*h i≤n)
-    (F : Set (Subgroup (Equiv.Perm (Fin n))))
-    (P : ∀ i, Subgroup (U i × Equiv.Perm (Fin (n-2*h i))) → Prop)
-    (hP : ∀ i, FusionOrbitNatural (U i) (P i))
-    (hcover : ∀ H∈F, ∃ i, H∈FusionCanonicalFamily (U i) (hn i) (P i))
-    (v : ∀ i, {N : Subgroup (U i) // N.Normal} → ℕ)
-    (D e : ∀ i, {N : Subgroup (U i) // N.Normal} → ℝ)
-    (Φ : ∀ i, {N : Subgroup (U i) // N.Normal} →
-      Subgroup (Equiv.Perm (Fin (n-2*h i))) → ℝ)
-    (hD : ∀ i N, 0≤D i N) (he : ∀ i N, 0≤e i N)
-    (hΦ : ∀ i N J, 0≤Φ i N J)
-    (henvelope : ∀ i N J, fusionSurvivingEpiCount (U i) (P i) N J ≤
-      fusionLocalFactor (n-2*h i) (h i) (v i N) (D i N) (e i N)*Φ i N J)
-    (hmoment : ∀ i N q, 1≤q → (∑ J, Φ i N J^q) ≤
-      (subgroupCount (n-2*h i+q*v i N) : ℝ)) :
-    (Nat.card F : ℝ)/exactBenchmark n ≤
-      fusionPhysicalMenuHot h U v D e n +
-      ∑ b ∈ Finset.range n, fusionPhysicalMenuRow h U D e n b *
-        ((subgroupCount b : ℝ)/exactBenchmark b) := by
-  have hcard := fusionPhysicalUnion_card_le F
-    (fun i => FusionCanonicalFamily (U i) (hn i) (P i)) hcover
-  have hcardR : (Nat.card F : ℝ) ≤
-      ∑ i, (Nat.card (FusionCanonicalFamily (U i) (hn i) (P i)) : ℝ) := by
-    exact_mod_cast hcard
-  have hlocal (i : ι) :
-      (Nat.card (FusionCanonicalFamily (U i) (hn i) (P i)) : ℝ)/exactBenchmark n ≤
-      ∑ N : {N : Subgroup (U i) // N.Normal},
-        (fusionMenuHotKernel (fun m => (subgroupCount m : ℝ)) (n-2*h i) (h i) (v i N)
-          (D i N) (fusionPhysicalMenuDivisor h U i) (e i N) +
-        fusionColdKernel (n-2*h i) (h i) (D i N) (fusionPhysicalMenuDivisor h U i) (16*e i N) *
-          ((subgroupCount (n-2*h i) : ℝ)/exactBenchmark (n-2*h i))) := by
-    rw [fusionCanonicalFamily_card]
-    have hfin : Fintype.ofFinite (Subgroup (Equiv.Perm (Fin (n-2*h i)))) =
-        (inferInstance : Fintype (Subgroup (Equiv.Perm (Fin (n-2*h i))))) :=
-      Subsingleton.elim _ _
-    have haxes : Fintype.ofFinite (Subgroup (U i)) =
-        (inferInstance : Fintype (Subgroup (U i))) := Subsingleton.elim _ _
-    have hx := fusionPhysical_kernel_bound (U i) (n-2*h i) (P i) (hP i)
-      (v i) (D i) (e i) (Φ i) (hD i) (he i) (hΦ i) (henvelope i) (by rw [hfin]; exact hmoment i)
-    rw [haxes] at hx
-    simpa only [Nat.sub_add_cancel (hn i),fusionPhysicalMenuDivisor] using hx
-  calc
-    _ ≤ (∑ i, (Nat.card (FusionCanonicalFamily (U i) (hn i) (P i)) : ℝ))/
-        exactBenchmark n := div_le_div_of_nonneg_right hcardR (exactBenchmark_pos n).le
-    _ = ∑ i, (Nat.card (FusionCanonicalFamily (U i) (hn i) (P i)) : ℝ)/
-        exactBenchmark n := Finset.sum_div _ _ _
-    _ ≤ ∑ i, ∑ N : {N : Subgroup (U i) // N.Normal},
-        (fusionMenuHotKernel (fun m => (subgroupCount m : ℝ)) (n-2*h i) (h i) (v i N)
-          (D i N) (fusionPhysicalMenuDivisor h U i) (e i N) +
-        fusionColdKernel (n-2*h i) (h i) (D i N) (fusionPhysicalMenuDivisor h U i) (16*e i N) *
-          ((subgroupCount (n-2*h i) : ℝ)/exactBenchmark (n-2*h i))) :=
-      Finset.sum_le_sum (fun i _ => hlocal i)
-    _ = _ := by
-      simp only [Finset.sum_add_distrib]
-      congr 1
-      unfold fusionPhysicalMenuRow
-      rw [fusionFiniteColdRow_weighted_sum
-        (fun j : FusionPhysicalMenuAxis h U => h j.1)
-        (fun j => D j.1 j.2) (fun j => fusionPhysicalMenuDivisor h U j.1)
-        (fun j => 16*e j.1 j.2) (fun j => hh j.1) _ n (fun j => hn j.1)]
-      rw [Fintype.sum_sigma]
-
-/-- The installed physical continuation row is nonnegative. -/
-theorem fusionPhysicalMenuRow_nonneg
-    (D e : ∀ i, {N : Subgroup (U i) // N.Normal} → ℝ)
-    (hD : ∀ i N, 0≤D i N) (n b : ℕ) : 0≤fusionPhysicalMenuRow h U D e n b :=
-  fusionFiniteColdRow_nonneg (fun j : FusionPhysicalMenuAxis h U => h j.1)
-    (fun j => D j.1 j.2) (fun j => fusionPhysicalMenuDivisor h U j.1)
-    (fun j => 16*e j.1 j.2) (fun j => hD j.1 j.2)
-    (fun j => fusionPhysicalMenuDivisor_pos h U j.1) n b
-
-/-- Every entry deletes its original positive width from the actual degree. -/
-theorem fusionPhysicalMenuRow_forward
-    (D e : ∀ i, {N : Subgroup (U i) // N.Normal} → ℝ)
-    (hh : ∀ i, 0<h i) {n b : ℕ} (hnb : n≤b) :
-    fusionPhysicalMenuRow h U D e n b=0 :=
-  fusionFiniteColdRow_forward (fun j : FusionPhysicalMenuAxis h U => h j.1)
-    (fun j => D j.1 j.2) (fun j => fusionPhysicalMenuDivisor h U j.1)
-    (fun j => 16*e j.1 j.2) (fun j => hh j.1) hnb
-
-/-- The very same physical cold row has an exponentially small aggregate. -/
-theorem fusionPhysicalMenuRow_decay
-    (D e : ∀ i, {N : Subgroup (U i) // N.Normal} → ℝ)
-    (hh : ∀ i, 0<h i) (hD : ∀ i N, 0≤D i N) (he : ∀ i N, 0<e i N) :
-    ∃ C κ : ℝ, 0<C ∧ 0<κ ∧ ∀ᶠ n : ℕ in atTop,
-      ∑ b ∈ Finset.range n, fusionPhysicalMenuRow h U D e n b ≤
-        C*(2:ℝ)^(-κ*(n:ℝ)) :=
-  fusionFiniteColdRow_decay (fun j : FusionPhysicalMenuAxis h U => h j.1)
-    (fun j => D j.1 j.2) (fun j => fusionPhysicalMenuDivisor h U j.1)
-    (fun j => 16*e j.1 j.2) (fun j => hh j.1) (fun j => hD j.1 j.2)
-    (fun j => fusionPhysicalMenuDivisor_pos h U j.1) (fun j => by
-      have := he j.1 j.2
-      positivity)
-
-/-- Contractivity is proved from local gaps before assuming any bound on
-normalized total subgroup counts. -/
-theorem fusionPhysicalMenuRow_contractive
-    (D e : ∀ i, {N : Subgroup (U i) // N.Normal} → ℝ)
-    (hh : ∀ i, 0<h i) (hD : ∀ i N, 0≤D i N) (he : ∀ i N, 0<e i N) :
-    ∀ᶠ n : ℕ in atTop,
-      ∑ b ∈ Finset.range n, fusionPhysicalMenuRow h U D e n b ≤ 1/2 :=
-  fusionFiniteColdRow_contractive (fun j : FusionPhysicalMenuAxis h U => h j.1)
-    (fun j => D j.1 j.2) (fun j => fusionPhysicalMenuDivisor h U j.1)
-    (fun j => 16*e j.1 j.2) (fun j => hh j.1) (fun j => hD j.1 j.2)
-    (fun j => fusionPhysicalMenuDivisor_pos h U j.1) (fun j => by
-      have := he j.1 j.2
-      positivity)
 
 /-- The installed physical hot error is quadratically negligible. The
 published coarse asymptotic is exposed as the only global counting input. -/

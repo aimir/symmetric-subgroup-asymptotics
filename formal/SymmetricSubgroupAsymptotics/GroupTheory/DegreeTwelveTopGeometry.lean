@@ -1,6 +1,5 @@
 module
 
-public import SymmetricSubgroupAsymptotics.GroupTheory.DegreeTwelveBlockReduction
 public import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryDegreeFourClosure
 
 @[expose] public section
@@ -60,49 +59,6 @@ theorem transitiveThreePoint_threePGroup_card
     omega
   have hkOne : k = 1 := by omega
   simpa only [hkOne, pow_one] using hk
-
-/-- The full high degree-twelve reduction with the literal top action
-identified in both surviving orientations. -/
-theorem degreeTwelve_high_top_geometry
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    {A Ω : Type} [Group A] [Finite A] [Finite Ω] [MulAction A Ω]
-    [FaithfulSMul A Ω] [MulAction.IsPretransitive A Ω]
-    (N : Subgroup A) [N.Normal]
-    (hDegree : Nat.card Ω = 12)
-    (hHigh : 3 * Nat.card Ω <
-      20 * Module.finrank (ZMod 3) (primeRelativeCharacters 3 N)) :
-    ∃ (ω₀ : Ω) (D : OriginalMinimalBlock (A := A) ω₀)
-        (c : ActualChiefSeries D.Component),
-      ((Nat.card D.Fibre = 3 ∧ Nat.card D.Points = 4 ∧
-          IsNaturalA4Action D.Top D.Points) ∨
-        (Nat.card D.Fibre = 4 ∧ Nat.card D.Points = 3 ∧
-          Nat.card D.Top = 3)) ∧
-      actualChiefSeriesTernaryWeight c = 1 ∧
-      Module.finrank (ZMod 3)
-        (primeRelativeCharacters 3 (originalNormalRange D.topMap N)) = 1 ∧
-      Module.finrank (ZMod 3) (primeRelativeCharacters 3 N) = 2 := by
-  obtain ⟨ω₀, D, c, horient, hv, ht, hd⟩ :=
-    degreeTwelve_high_minimalBlock_data
-      hChief hWeight hPrimitive h18 N hDegree hHigh
-  letI : MulAction.IsPretransitive D.Top D.Points := D.top_pretransitive
-  letI : FaithfulSMul D.Top D.Points := D.top_faithful
-  letI : Finite D.Top := D.top_finite
-  letI : Nonempty D.Points := ⟨D.base⟩
-  let T := originalNormalRange D.topMap N
-  have hTRank : Module.finrank (ZMod 3)
-      (primeRelativeCharacters 3 T) = 1 := by
-    simpa only [T] using ht
-  refine ⟨ω₀, D, c, ?_, hv, ht, hd⟩
-  rcases horient with h34 | h43
-  · exact Or.inl ⟨h34.1, h34.2,
-      degreeFour_rankOne_isNaturalA4 h34.2 T hTRank⟩
-  · have hP : IsPGroup 3 D.Top :=
-      degreeThree_rankOne_isPGroup h43.2 T hTRank
-    exact Or.inr ⟨h43.1, h43.2,
-      transitiveThreePoint_threePGroup_card h43.2 hP⟩
 
 end SymmetricSubgroupAsymptotics
 

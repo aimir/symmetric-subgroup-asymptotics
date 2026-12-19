@@ -82,34 +82,6 @@ noncomputable def preE7NumericalRankTail_exponentialForwardEstimate
     (preE7NumericalRankTail_secondary lit Residual hLMM hcoarse hFS hOuter)
     (preE7NumericalRankTail_physicalBound lit Residual)
 
-/-- Publication-facing T1 boundary after all presently integrated numerical
-and correlated rank-tail owners have been discharged. -/
-theorem T1_of_preE7_numericalRankTail_residual
-    (lit : PreE7CharacterLiterature)
-    (Residual : PreE7NumericalRankTailResidualData)
-    (hTracey : TraceyBinaryFormulaInput)
-    (hExceptional : TraceyBinaryExceptionalThreeInput)
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    (hKP : KovacsPraegerAbelianizationBound)
-    (hLMM : LucchiniMenegazzoMorigiTransitiveCountInput)
-    (hcoarse : FusionCoarseEstimate (fun n => (subgroupCount n : ℝ)))
-    (hFS : FusariSpigaBinaryNormalSubgroupInput)
-    (hOuter : SemisimpleOuterFactorPermutationBound) : T1 := by
-  let Epacket := preE7SmallC3Packet_exponentialForwardEstimate
-    hChief hWeight hPrimitive h18
-  let Elarge := preE7NumericalRankTail_exponentialForwardEstimate lit Residual
-    hLMM hcoarse hFS hOuter
-  let Esum := OrdinaryFrontierClosure.ExponentialForwardEstimate.add
-    Epacket Elarge
-  let Eresidual := OrdinaryFrontierClosure.ExponentialForwardEstimate.of_le
-    Esum 0 (fun n _ => le_of_eq
-      (preE7NoPairNoC3ResidualRatio_eq_packet_add_large n))
-  exact T1_of_preE7_noPairNoC3_estimate hTracey hExceptional hChief hWeight
-    hPrimitive h18 hKP Eresidual
-
 end Non2UnipotentPrefixFiniteMenu
 end SymmetricSubgroupAsymptotics
 

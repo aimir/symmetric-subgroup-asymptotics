@@ -1,5 +1,7 @@
 import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7ExceptionalSmallRankTailBridge
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeThree.PrimitiveAffineDegreeThreeFourBlockBinaryForwardTerminal
+import SymmetricSubgroupAsymptotics.GroupTheory.JointElementaryLayerEnvelope
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeThree.PrimitiveAffineDegreeThreeFourBlockPairPackage
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeThree.PrimitiveAffineDegreeThreeFourBlockPartialAssembly
 
 /-!
 # The honest sign-isotype split in the four-block local-S3 cell
@@ -342,123 +344,6 @@ theorem degreeThreeFourBlockSignedIsotype_injective_of_count_eq_four
       (DegreeThreeFourBlockSignedIsotypeProfile.coordinateSign_injective_of_isotypeCount_eq_four
           (degreeThreeFourBlockSignedIsotypeProfile
             block P hr hs hcomponent) hfour)
-
-/-- Output of the corrected split.  Ordinary source data can be installed
-in the current T1 residual catalogue.  Forward data is kept separate until
-the ordinary recurrence assembler admits a source-summed forward row. -/
-abbrev DegreeThreeFourBlockSignedSourceOrForwardData :=
-  PreE7RankTailSourceOrYonedaTopData w U ⊕
-    PreE7NumericalRankTailForwardResidualChoice w U
-
-/-- Every valid endpoint of the four-character split.
-
-The diagonal forward constructor takes the exact terminal data itself.  Its
-`positiveForward` field is where a diagonal reversible marker construction
-must be supplied.  Thus this constructor cannot be inhabited merely from a
-bare binary pair route. -/
-inductive DegreeThreeFourBlockSignedIsotypeResolution
-    (hr : Nat.card block.Fibre = 3)
-    (hs : Nat.card block.Points = 4)
-    (hcomponent : Nat.card block.Component = 6)
-    (hbinary : IsPGroup 2
-      (degreeThreeFourBlockPairChart block P hr hs hcomponent).action)
-    (C : DegreeThreeFourBlockSignedIsotypeProfile) : Type 2
-  | diagonalOwner
-      (hdiagonal : C.isotypeCount = 1)
-      (source : ComparatorAbelianTowerCertificateSourceData .s3cent w U)
-  | diagonalForward
-      (hdiagonal : C.isotypeCount = 1)
-      (data : DegreeThreeFourBlockBinaryExactTerminalForwardData
-        block P hr hs hcomponent hbinary)
-  | twoSignOwner
-      (htwo : C.isotypeCount = 2)
-      (source : PreE7S3TwoSource w U)
-  | singletonOwner
-      (hfour : C.isotypeCount = 4)
-      (source : PreE7S3ExceptionalSource w U)
-  | nonDiagonalDirect
-      (hnondiagonal : C.isotypeCount ≠ 1)
-      (source : PreE7RankTailSourceOrYonedaTopData w U)
-  | nonDiagonalOddForward
-      (hnondiagonal : C.isotypeCount ≠ 1)
-      (source : PreE7NumericalRankTailForwardResidualChoice w U)
-
-namespace DegreeThreeFourBlockSignedIsotypeResolution
-
-variable
-  {hr : Nat.card block.Fibre = 3}
-  {hs : Nat.card block.Points = 4}
-  {hcomponent : Nat.card block.Component = 6}
-  {hbinary : IsPGroup 2
-    (degreeThreeFourBlockPairChart block P hr hs hcomponent).action}
-  {C : DegreeThreeFourBlockSignedIsotypeProfile}
-
-/-- Forget the structural branch after preserving whether the result is an
-ordinary residual source or a genuine forward recurrence. -/
-noncomputable def sourceOrForward
-    (hTraceyHalf : TraceyAffineHalfInducedModuleInput)
-    (hTraceyLog : TraceyAffineInducedModuleInput)
-    (hTraceyRefined : TraceyRefinedInducedModuleInput)
-    (hTraceyPerm : TraceyPermutationGeneratorInput)
-    (R : DegreeThreeFourBlockSignedIsotypeResolution
-      block P hr hs hcomponent hbinary C) :
-    DegreeThreeFourBlockSignedSourceOrForwardData (w := w) (U := U) := by
-  cases R with
-  | diagonalOwner _ S =>
-      exact .inl (.inl (.ordinary .s3cent (.comparator (by decide) S)))
-  | diagonalForward _ A =>
-      exact .inr (A.forwardResidualChoice block P hTraceyHalf hTraceyLog
-        hTraceyRefined hTraceyPerm)
-  | twoSignOwner _ S =>
-      exact .inl (.inl (.ordinary .s3two
-        (.small (PreE7S3LocalAdditiveSource.numericalData S))))
-  | singletonOwner _ S =>
-      exact .inl (.inl S.toRankTailOwnerSource)
-  | nonDiagonalDirect _ S => exact .inl S
-  | nonDiagonalOddForward _ S => exact .inr S
-
-/-- If all three held owner constructions have been built from the literal
-action, the finite sign-isotype trichotomy selects the correct one. -/
-noncomputable def ownerOfCases
-    (C : DegreeThreeFourBlockSignedIsotypeProfile)
-    (diagonal : C.isotypeCount = 1 →
-      ComparatorAbelianTowerCertificateSourceData .s3cent w U)
-    (twoSign : C.isotypeCount = 2 → PreE7S3TwoSource w U)
-    (singleton : C.isotypeCount = 4 → PreE7S3ExceptionalSource w U) :
-    DegreeThreeFourBlockSignedIsotypeResolution
-      block P hr hs hcomponent hbinary C := by
-  if h₁ : C.isotypeCount = 1 then
-    exact .diagonalOwner h₁ (diagonal h₁)
-  else if h₂ : C.isotypeCount = 2 then
-    exact .twoSignOwner h₂ (twoSign h₂)
-  else
-    have h₄ : C.isotypeCount = 4 :=
-      (C.cases.resolve_left h₁).resolve_left h₂
-    exact .singletonOwner h₄ (singleton h₄)
-
-end DegreeThreeFourBlockSignedIsotypeResolution
-
-/-- Narrow concrete theorem boundary.  It retains the actual sign partition
-and returns a route whose constructor is compatible with that partition.
-Unlike the obsolete universal marker statement, it exposes the non-diagonal
-actions which must use an owner, a direct deficit, or an odd continuation. -/
-abbrev DegreeThreeFourBlockSignedIsotypeClassification :=
-  ∀ {w : ℕ} (U : PreE7NonPairActionClass w)
-    (basePoint : Fin w)
-    (block : OriginalMinimalBlock
-      (A := preE7NonPairAction w U) basePoint)
-    (P : PrimitiveAffineProfile block.Component block.Fibre)
-    [Nontrivial block.Fibre]
-    (hr : Nat.card block.Fibre = 3)
-    (hs : Nat.card block.Points = 4)
-    (hcomponent : Nat.card block.Component = 6)
-    (_hK : degreeNineLinearBlockKernel block P ≠ ⊥)
-    (hbinary : IsPGroup 2
-      (degreeThreeFourBlockPairChart block P hr hs hcomponent).action),
-    Nonempty (DegreeThreeFourBlockSignedIsotypeResolution
-      block P hr hs hcomponent hbinary
-        (degreeThreeFourBlockSignedIsotypeProfile
-          block P hr hs hcomponent))
 
 end PrimitiveAffineImprimitiveBlockTransfer
 end Non2UnipotentPrefixFiniteMenu

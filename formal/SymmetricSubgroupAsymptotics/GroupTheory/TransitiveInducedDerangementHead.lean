@@ -1,6 +1,7 @@
 module
 
-public import SymmetricSubgroupAsymptotics.GroupTheory.InducedElementOrbitCount
+public import SymmetricSubgroupAsymptotics.GroupTheory.InducedElementOrbitHead
+public import SymmetricSubgroupAsymptotics.GroupTheory.InducedDoubleCosetIndices
 public import SymmetricSubgroupAsymptotics.GroupTheory.TransitiveDerangement
 
 @[expose] public section
@@ -62,38 +63,6 @@ theorem cyclicOrbitCount_mul_two_le_of_fixedBy_eq_empty
       rw [← Nat.card_sigma]
       exact Nat.card_congr
         (MulAction.selfEquivSigmaOrbits' (Subgroup.zpowers g) X).symm
-
-/-- Every subrepresentation of an original induced two-space has head at
-most the original subgroup index. -/
-theorem inducedTwoSpace_subrepresentationHead_le_index
-    {p : ℕ} [Fact p.Prime]
-    {G V : Type} [Group G] [Finite G]
-    [AddCommGroup V] [Module (ZMod p) V]
-    [FiniteDimensional (ZMod p) V]
-    (H : Subgroup G) (rho : Representation (ZMod p) H V)
-    (hdim : Module.finrank (ZMod p) V = 2)
-    (hindex : 2 ≤ H.index)
-    (M : Subrepresentation (Representation.ind H.subtype rho)) :
-    Module.finrank (ZMod p)
-        (M.toRepresentation.IntertwiningMap
-          (Representation.trivial (ZMod p) G (ZMod p))) ≤ H.index := by
-  let X := G ⧸ H
-  have hcard_ne_one : Nat.card X ≠ 1 := by
-    change H.index ≠ 1
-    omega
-  have hnotSubsingleton : ¬ Subsingleton X := by
-    intro hsub
-    exact hcard_ne_one
-      (Nat.card_eq_one_iff_unique.mpr ⟨hsub, inferInstance⟩)
-  letI : Nontrivial X :=
-    not_subsingleton_iff_nontrivial.mp hnotSubsingleton
-  obtain ⟨g, hg⟩ := exists_fixedBy_eq_empty_of_pretransitive G X
-  have hhead := induced_subrepresentationCharacterHead_le_cyclicOrbitCount
-    (p := p) H rho g M
-  have hcycles := cyclicOrbitCount_mul_two_le_of_fixedBy_eq_empty g hg
-  rw [(representationCharacterHeadEquiv M.toRepresentation).finrank_eq,
-    hdim] at hhead
-  exact hhead.trans (by simpa only [X] using! hcycles)
 
 /-- Restricting an original induced representation to a subgroup does not
 invalidate the literal cyclic-orbit head bound.  The subrepresentation need

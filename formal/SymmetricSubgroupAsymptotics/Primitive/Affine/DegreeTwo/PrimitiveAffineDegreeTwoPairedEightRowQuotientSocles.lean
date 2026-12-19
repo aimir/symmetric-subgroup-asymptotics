@@ -1,7 +1,8 @@
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoPairedEightRow1To16NormalStates
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoPairedEightTop
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoPairedEightRowNaturalModule
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoPairTopStructuralAnchor
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoBinaryKernelAnchor
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoRelativeKernelAnchor
 import SymmetricSubgroupAsymptotics.GroupTheory.NormalChainSocleGenerators
 import Mathlib.Order.Fin.Basic
 import SymmetricSubgroupAsymptotics.Primitive.SocleNormalGeneratorNumber
@@ -264,16 +265,6 @@ noncomputable def family :
         (fun M : Subgroup SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.Top ↦
           FiniteRelativeSocleGeneratorData SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.Top M 2) hj)
       (topStateData j)
-
-/-- Concrete row-1 Schur data.  The realization is arbitrary because both
-finite inputs depend only on the literal top selected by the catalogue. -/
-noncomputable def schurData
-    {p : PreE7PairActionClass 8}
-    {R : DegreeTwoPairTopRealization SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.DegreeTwoPairedEightSharedTops.top1 p} :
-    DegreeTwoPairTopSchurData SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.DegreeTwoPairedEightSharedTops.top1 p R :=
-  DegreeTwoPairTopSchurData.ofUniform 2 2 family (by
-    change UniformSubrepresentationGeneratorBound SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.representation 2
-    exact SymmetricSubgroupAsymptotics.PrimitiveAffineDegreeTwoPairedEightRow1NaturalModule.uniform)
 
 end DegreeTwoPairedEightRow1QuotientSocles
 end PrimitiveAffineImprimitiveBlockTransfer

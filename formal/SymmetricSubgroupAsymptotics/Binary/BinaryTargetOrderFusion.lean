@@ -266,34 +266,6 @@ theorem original_envelope (hU : IsPGroup 2 U) (b : ℕ)
     simpa only [prefixDegree, liftConstant, gapParameter, momentWeight, hc] using
       B.original_survivingEpiCount_le_localFactor hU P J
 
-/-- Original physical pointing keeps its actual normalizer divisor for
-both branches. No marker or quotient normalizer replaces that divisor. -/
-theorem physical_kernel_bound (hU : IsPGroup 2 U) (b : ℕ)
-    (P : Subgroup (U × Equiv.Perm (Fin b)) → Prop) (hP : FusionOrbitNatural U P)
-    (hexcluded : ∀ N, C N = none → ∀ J, fusionSurvivingEpiCount U P N J = 0) :
-    (Nat.card (FusionOrbitFamily U (FusionAcceptedOrbitPredicate U P)) : ℝ) /
-      exactBenchmark (b+2*h) ≤
-      ∑ N : {N : Subgroup U // N.Normal},
-        (fusionMenuHotKernel (fun n => (subgroupCount n : ℝ)) b h (C.prefixDegree N)
-          (C.liftConstant N)
-          (Nat.card (Subgroup.normalizer (U : Set (Equiv.Perm (Fin (2*h))))) : ℝ)
-          (C.gapParameter N) +
-        fusionColdKernel b h (C.liftConstant N)
-          (Nat.card (Subgroup.normalizer (U : Set (Equiv.Perm (Fin (2*h))))) : ℝ)
-          (16*C.gapParameter N) * ((subgroupCount b : ℝ)/exactBenchmark b)) := by
-  have hfin : Fintype.ofFinite (Subgroup (Equiv.Perm (Fin b))) =
-      (inferInstance : Fintype (Subgroup (Equiv.Perm (Fin b)))) := Subsingleton.elim _ _
-  have haxes : Fintype.ofFinite (Subgroup U) =
-      (inferInstance : Fintype (Subgroup U)) := Subsingleton.elim _ _
-  have hbound := fusionPhysical_kernel_bound U b P hP C.prefixDegree C.liftConstant C.gapParameter
-    (fun N J => C.momentWeight N J) C.liftConstant_nonneg
-    (fun N => (C.gapParameter_pos N).le) (fun N J => C.momentWeight_nonneg N J)
-    (C.original_envelope hU b P hexcluded) (fun N q hq => by
-      rw [hfin]
-      exact C.momentWeight_moment_le N b q hq)
-  rw [haxes] at hbound
-  exact hbound
-
 end BinaryPairOrderSelection
 
 section Menu
@@ -301,51 +273,6 @@ section Menu
 variable {ι : Type*} [Fintype ι] (h : ι → ℕ)
     (U : ∀ i, Subgroup (Equiv.Perm (Fin (2*h i))))
     (C : ∀ i, BinaryPairOrderSelection (U i))
-
-/-- A literal finite cover gives the original-weight recurrence using
-proved pair/order envelopes and moments. No class-count input occurs. -/
-theorem binaryPairOrderSelection_recurrence
-    (hU : ∀ i, IsPGroup 2 (U i)) (hh : ∀ i, 0<h i) (n : ℕ)
-    (hn : ∀ i, 2*h i≤n) (F : Set (Subgroup (Equiv.Perm (Fin n))))
-    (P : ∀ i, Subgroup (U i × Equiv.Perm (Fin (n-2*h i))) → Prop)
-    (hP : ∀ i, FusionOrbitNatural (U i) (P i))
-    (hcover : ∀ H∈F, ∃ i, H∈FusionCanonicalFamily (U i) (hn i) (P i))
-    (hexcluded : ∀ i N, C i N = none → ∀ J,
-      fusionSurvivingEpiCount (U i) (P i) N J = 0) :
-    (Nat.card F : ℝ)/exactBenchmark n ≤
-      fusionPhysicalMenuHot h U (fun i => (C i).prefixDegree)
-        (fun i => (C i).liftConstant) (fun i => (C i).gapParameter) n +
-      ∑ b ∈ Finset.range n,
-        fusionPhysicalMenuRow h U (fun i => (C i).liftConstant)
-          (fun i => (C i).gapParameter) n b *
-        ((subgroupCount b : ℝ)/exactBenchmark b) :=
-  fusionPhysicalUnion_recurrence h U hh n hn F P hP hcover
-    (fun i => (C i).prefixDegree) (fun i => (C i).liftConstant)
-    (fun i => (C i).gapParameter) (fun i N J => (C i).momentWeight N J)
-    (fun i => (C i).liftConstant_nonneg) (fun i N => ((C i).gapParameter_pos N).le)
-    (fun i N J => (C i).momentWeight_nonneg N J)
-    (fun i => (C i).original_envelope (hU i) (n-2*h i) (P i) (hexcluded i))
-    (fun i N q hq => (C i).momentWeight_moment_le N (n-2*h i) q hq)
-
-/-- The actual continuation row contracts from the strict local gaps,
-without assuming a bound on the normalized total subgroup count. -/
-theorem binaryPairOrderSelection_row_contractive (hh : ∀ i, 0<h i) :
-    ∀ᶠ n : ℕ in atTop,
-      ∑ b ∈ Finset.range n,
-        fusionPhysicalMenuRow h U (fun i => (C i).liftConstant)
-          (fun i => (C i).gapParameter) n b ≤ 1/2 :=
-  fusionPhysicalMenuRow_contractive h U (fun i => (C i).liftConstant)
-    (fun i => (C i).gapParameter) hh (fun i => (C i).liftConstant_nonneg)
-    (fun i => (C i).gapParameter_pos)
-
-theorem binaryPairOrderSelection_row_decay (hh : ∀ i, 0<h i) :
-    ∃ A κ : ℝ, 0<A ∧ 0<κ ∧ ∀ᶠ n : ℕ in atTop,
-      ∑ b ∈ Finset.range n,
-        fusionPhysicalMenuRow h U (fun i => (C i).liftConstant)
-          (fun i => (C i).gapParameter) n b ≤ A*(2:ℝ)^(-κ*(n:ℝ)) :=
-  fusionPhysicalMenuRow_decay h U (fun i => (C i).liftConstant)
-    (fun i => (C i).gapParameter) hh (fun i => (C i).liftConstant_nonneg)
-    (fun i => (C i).gapParameter_pos)
 
 /-- Hot decay keeps the same explicit global coarse estimate as the
 existing physical fusion theorem. It is not inferred from a local axis. -/

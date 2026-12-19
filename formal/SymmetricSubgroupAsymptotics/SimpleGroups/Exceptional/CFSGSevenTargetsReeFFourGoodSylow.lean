@@ -1,4 +1,37 @@
-import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.CFSGSevenTargetsTraceyPublished2018Bundle
+import SymmetricSubgroupAsymptotics.Assembly.CFSGSufficientT1FromActualConsumersDirect
+import SymmetricSubgroupAsymptotics.Assembly.SemisimpleOuterFactorAutSquare
+import SymmetricSubgroupAsymptotics.Binary.S8TransitiveCanonicalCoverage
+import SymmetricSubgroupAsymptotics.Capacity.CharacterLiteratureProvedBinary
+import SymmetricSubgroupAsymptotics.Markers.CFSGConstructedContainersGlobal
+import SymmetricSubgroupAsymptotics.Markers.CFSGOrdinarySubgroupUpperFromSoluble
+import SymmetricSubgroupAsymptotics.Markers.DegreeSixThreeByTwoClassificationProof
+import SymmetricSubgroupAsymptotics.Markers.DegreeSixThreePairClassificationProof
+import SymmetricSubgroupAsymptotics.Nonbinary.ZmudFaithfulCharacterProof
+import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGClassicalSufficientSimpleIndexReduction
+import SymmetricSubgroupAsymptotics.Assembly.CFSGSufficientAffineConsumerOrderAssembly
+import SymmetricSubgroupAsymptotics.Assembly.CFSGSufficientPrimitiveWeightsOrder
+import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.CFSGUnitaryGoodSylowReductionCurrent
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.CFSGExceptionalSufficientSimpleIndexReduction
+import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.CFSGUnitarySquareSufficientSimpleIndex
+import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.CFSGUnitaryRankTwoSufficientSimpleIndex
+import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.TwistedD.CFSGTwistedDGoodSylowModelReduction
+import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.TwistedD.CFSGTwistedDSquareSufficientSimpleIndex
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.Triality.CFSGTrialityGoodSylowReduction
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.F4.CFSGFFourGoodSylowReduction
+import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.TwistedD.CFSGTwistedDCompleteSufficientSimpleIndex
+import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.CFSGUnitaryCompleteSufficientSimpleIndex
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.Triality.CFSGTrialityIndexSquareSufficientSimpleIndex
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.TwistedE6.CFSGTwistedE6GoodSylowReduction
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.F4.CFSGFFourTwistedE6IndexSquaresSufficientSimpleIndex
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.TwistedE6.CFSGTwistedE6CompleteSufficientSimpleIndex
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.Triality.CFSGTrialityCompleteSufficientSimpleIndex
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.F4.CFSGFFourCompleteSufficientSimpleIndex
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.G2.CFSGGTwoIndexSquareSufficientSimpleIndex
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.G2.CFSGGTwoCompleteSufficientSimpleIndex
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.ReeG2.CFSGReeGTwoGoodSylowReduction
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.ReeG2.CFSGReeGTwoIndexSquareSufficientSimpleIndex
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.ReeG2.CFSGReeGTwoCompleteSufficientSimpleIndex
+import SymmetricSubgroupAsymptotics.SimpleGroups.Bounds.TraceyPublished2018PermutationBundle
 import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.ReeF4.CFSGReeFFourOriginalGoodSylow
 
 /-! The original ReeF4 family is removed from the good-Sylow callback.
@@ -30,42 +63,3 @@ theorem goodSylow_callback_after_ReeFFour
     exact ⟨hi,fun m hm he => hree ⟨m,hm,he⟩⟩
 
 end SymmetricSubgroupAsymptotics.CFSGReduction
-
-namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
-open MarkedC4 MarkedC4.OrdinaryNilpotentGeneration
-
-theorem T1_of_four_published_inputs_cfsg_and_remaining_after_ReeFFour_goodSylow
-    (lit : PreE7CharacterPublishedInputs)
-    (hExceptionalOrbits : TraceyCorollaryThreeTwelveRawInput)
-    (hLMM : LucchiniMenegazzoMorigiTransitiveCountInput)
-    (hTracey : TraceyPublished2018PermutationInputBundle)
-    (hCFSG : CFSG.CFSGClassification)
-    (remainingGoodSylow : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
-      ¬IsMulCommutative i.Model → CFSGReduction.RemainingGoodSylowIndexAfterReeFFour i →
-        ∃ p, CFSGReduction.GoodSylowPrime i.Model p)
-    (remainingSimpleIndex : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
-      ¬IsMulCommutative i.Model →
-        CFSGReduction.RemainingSufficientSimpleIndexAfterReeGTwoOuter i →
-          CFSGReduction.ModelBoundsAfterReeGTwoIndexSquare i) : T1 :=
-  T1_of_four_published_inputs_cfsg_and_remaining_with_tracey2018_bundle
-    lit hExceptionalOrbits hLMM hTracey hCFSG
-    (CFSGReduction.goodSylow_callback_after_ReeFFour remainingGoodSylow) remainingSimpleIndex
-
-theorem allTargets_of_four_published_inputs_cfsg_and_remaining_after_ReeFFour_goodSylow
-    (lit : PreE7CharacterPublishedInputs)
-    (hExceptionalOrbits : TraceyCorollaryThreeTwelveRawInput)
-    (hLMM : LucchiniMenegazzoMorigiTransitiveCountInput)
-    (hTracey : TraceyPublished2018PermutationInputBundle)
-    (hCFSG : CFSG.CFSGClassification)
-    (remainingGoodSylow : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
-      ¬IsMulCommutative i.Model → CFSGReduction.RemainingGoodSylowIndexAfterReeFFour i →
-        ∃ p, CFSGReduction.GoodSylowPrime i.Model p)
-    (remainingSimpleIndex : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
-      ¬IsMulCommutative i.Model →
-        CFSGReduction.RemainingSufficientSimpleIndexAfterReeGTwoOuter i →
-          CFSGReduction.ModelBoundsAfterReeGTwoIndexSquare i) : AllTargets :=
-  allTargets_iff_T1.mpr
-    (T1_of_four_published_inputs_cfsg_and_remaining_after_ReeFFour_goodSylow
-      lit hExceptionalOrbits hLMM hTracey hCFSG remainingGoodSylow remainingSimpleIndex)
-
-end SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu

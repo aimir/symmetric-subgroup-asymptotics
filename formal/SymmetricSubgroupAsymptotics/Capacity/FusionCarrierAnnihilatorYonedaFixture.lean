@@ -84,50 +84,6 @@ abbrev source : Subgroup (Equiv.Perm (Fin 3)) := ⊤
 def signEpi : GroupEpimorphism source signCarrier.quotient :=
   ⟨signTop, signTop_surjective⟩
 
-/-- The literal pullback core of the sign epimorphism. -/
-abbrev core : Subgroup (signCarrier.carrier × source) :=
-  fusionCarrierSubdirectGraph signCarrier source signEpi
-
-theorem diagonal_mem_core (g : (⊤ : Subgroup (Equiv.Perm (Fin 3)))) :
-    ((g, g) : signCarrier.carrier × source) ∈ core := by
-  change signTop g = signTop g
-  rfl
-
-/-- The literal core is nonabelian. -/
-theorem core_not_commutative : ¬ ∀ x y : core, x * y = y * x := by
-  intro h
-  let a : (⊤ : Subgroup (Equiv.Perm (Fin 3))) := ⟨Equiv.swap 0 1, Subgroup.mem_top _⟩
-  let c : (⊤ : Subgroup (Equiv.Perm (Fin 3))) := ⟨Equiv.swap 1 2, Subgroup.mem_top _⟩
-  have hac := congrArg (fun z : core => ((z.1.1 : (⊤ : Subgroup _)) :
-    Equiv.Perm (Fin 3))) (h ⟨(a, a), diagonal_mem_core a⟩ ⟨(c, c), diagonal_mem_core c⟩)
-  have hne : Equiv.swap (0 : Fin 3) 1 * Equiv.swap 1 2 ≠
-      Equiv.swap 1 2 * Equiv.swap 0 1 := by
-    decide
-  exact hne hac
-
-/-- The literal core is a proper subdirect product: both projections are
-full, but an odd carrier element over the trivial source element is
-missing, so it is not the direct product of its projections. -/
-theorem core_proper_subdirect :
-    Function.Surjective (Prod.fst ∘ core.subtype) ∧
-      Function.Surjective (Prod.snd ∘ core.subtype) ∧
-      core ≠ ⊤ := by
-  refine ⟨fusionCarrierSubdirectGraph_fst_surjective signCarrier source signEpi,
-    fusionCarrierSubdirectGraph_snd_surjective signCarrier source signEpi, ?_⟩
-  intro htop
-  let a : (⊤ : Subgroup (Equiv.Perm (Fin 3))) := ⟨Equiv.swap 0 1, Subgroup.mem_top _⟩
-  have hmem : ((a, 1) : signCarrier.carrier × source) ∈ core := by
-    rw [htop]
-    exact Subgroup.mem_top _
-  have hval := congrArg Subtype.val (show signTop a = signTop 1 from hmem)
-  rw [signTop_apply, map_one] at hval
-  have hswap : (Equiv.swap (0 : Fin 2) 1) ≠ 1 := by decide
-  exact hswap (signPerm_swap.symm.trans hval)
-
-/-- The first Goursat axis of the literal core is the literal sign kernel. -/
-theorem core_axis : core.goursatFst = signTop.ker :=
-  fusionCarrierSubdirectGraph_axis signCarrier source signEpi
-
 /-! ### One abelian layer to the trivial top -/
 
 /-- The carrier quotient. -/
@@ -172,24 +128,6 @@ def signTower : AbelianYonedaTower T Q
 /-- The accepted family used by the fixture: every sign-carrier epimorphism. -/
 abbrev Accepted : Subgroup (signCarrier.carrier × Equiv.Perm (Fin 3)) → Prop :=
   fun _ => True
-
-/-- Every retained layer datum is read off the literal pullback core. -/
-theorem flag_from_core
-    (γ : FusionCarrierAcceptedEpi signCarrier source Accepted) :
-    fusionCarrierCoreFlag signCarrier source Accepted
-        (fun δ => signTower.flag source δ.1.1)
-        (fusionCarrierSubdirectGraph signCarrier source γ.1) =
-      some (signTower.flag source γ.1.1) :=
-  fusionCarrierCoreFlag_core signCarrier source Accepted
-    (fun δ => signTower.flag source δ.1.1) γ
-
-/-- The bottom map of the layer is the literal core's carrier coordinate
-pushed to the layer target. -/
-theorem layer_bottom_from_core
-    (x : signCarrier.carrier × source) (hx : x ∈ core) :
-    QuotientGroup.mk' (⊤ : Subgroup Q) (signEpi.1 x.2) =
-      QuotientGroup.mk' (⊤ : Subgroup Q) (signCarrier.beta x.1) := by
-  rw [show signCarrier.beta x.1 = signEpi.1 x.2 from hx]
 
 /-- The annihilator-aware incidence on the sign carrier. -/
 theorem sign_incidence :

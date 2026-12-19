@@ -1,7 +1,8 @@
 module
 
 public import SymmetricSubgroupAsymptotics.GroupTheory.GrowingMenuMassEntryCertificate
-public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7ConcreteInterface
+public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7PhysicalFrontier
+public import SymmetricSubgroupAsymptotics.Capacity.FusionCarrierIncidence
 
 @[expose] public section
 
@@ -96,135 +97,6 @@ theorem preE7FirstOwnerIndex_subquadratic
       mul_le_mul_of_nonneg_left (hcount w) (by positivity)
     _ = (((r + 1 : ℕ) : ℝ) * B) *
         (2 : ℝ) ^ (ε * (w : ℝ) ^ 2) := by ring
-
-/-- The exact complete axis-envelope entry divided by its original action
-normalizer.  This abbreviation prevents a consumer from silently changing
-either the literal normal-axis sum or the action weight. -/
-abbrev preE7WeightedAxisEntry {r : ℕ}
-    (D : PreE7OwnerComparatorData r)
-    (w : ℕ) (i : PreE7FirstOwnerIndex (r + 1) w) (b : ℕ) : ℝ :=
-  fusionAxisEnvelopeTotal
-      (preE7FirstOwnerAction w i)
-      (fusionOwnerCapacityCoefficient b
-        (preE7FirstOwnerAction w i)
-        (D.Owned w i b) (D.C w i b) (D.eta w i)) /
-    (Nat.card (Subgroup.normalizer
-      (preE7FirstOwnerAction w i :
-        Set (Equiv.Perm (Fin w)))) : ℝ)
-
-/-- The remaining action consumers need only prove this one-entry estimate.
-All action-class, fixed-owner and finite-width aggregation is discharged by
-`preE7PolynomialSubquadraticMenuMassBound`. -/
-def PreE7PolynomialSubquadraticEntryMassBound {r : ℕ}
-    (D : PreE7OwnerComparatorData r) : Prop :=
-  PolynomialSubquadraticMenuEntryBound 3
-    (fun w i b => fusionAxisEnvelopeTotal
-      (preE7FirstOwnerAction w i)
-      (fusionOwnerCapacityCoefficient b
-        (preE7FirstOwnerAction w i)
-        (D.Owned w i b) (D.C w i b) (D.eta w i)))
-    (fun w i =>
-      (Nat.card (Subgroup.normalizer
-        (preE7FirstOwnerAction w i :
-          Set (Equiv.Perm (Fin w)))) : ℝ))
-
-/-- An even simpler consumer-facing target before division by the original
-normalizer.  Since every normalizer contains the identity, this numerator
-bound implies `PreE7PolynomialSubquadraticEntryMassBound`. -/
-def PreE7PolynomialSubquadraticAxisEnvelopeBound {r : ℕ}
-    (D : PreE7OwnerComparatorData r) : Prop :=
-  PolynomialSubquadraticMenuNumeratorBound 3
-    (fun w i b => fusionAxisEnvelopeTotal
-      (preE7FirstOwnerAction w i)
-      (fusionOwnerCapacityCoefficient b
-        (preE7FirstOwnerAction w i)
-        (D.Owned w i b) (D.C w i b) (D.eta w i)))
-
-theorem preE7EntryMassBound_of_axisEnvelopeBound
-    {r : ℕ} (D : PreE7OwnerComparatorData r)
-    (haxis : PreE7PolynomialSubquadraticAxisEnvelopeBound D) :
-    PreE7PolynomialSubquadraticEntryMassBound D := by
-  apply polynomialSubquadraticMenuEntryBound_of_numerator _ _
-  · intro w i b
-    apply fusionAxisEnvelopeTotal_nonneg
-    intro N
-    exact fusionOwnerCapacityCoefficient_nonneg
-      (preE7FirstOwnerAction w i) (D.Owned w i b) (D.C w i b)
-      (D.eta w i) (D.coefficient_nonneg w i b) N
-  · intro w i
-    exact_mod_cast (Nat.card_pos (α :=
-      Subgroup.normalizer
-        (preE7FirstOwnerAction w i : Set (Equiv.Perm (Fin w)))))
-  · exact haxis
-
-/-- Complete pre-E7 menu-mass aggregation.  It preserves the literal action,
-all literal normal axes, the owner-or-capacity coefficient and the original
-normalizer divisor. -/
-theorem preE7PolynomialSubquadraticMenuMassBound
-    {r : ℕ} (D : PreE7OwnerComparatorData r)
-    (hLMM : LucchiniMenegazzoMorigiTransitiveCountInput)
-    (hentry : PreE7PolynomialSubquadraticEntryMassBound D) :
-    PolynomialSubquadraticMenuMassBound 3
-      (fun w i b => fusionAxisEnvelopeTotal
-        (preE7FirstOwnerAction w i)
-        (fusionOwnerCapacityCoefficient b
-          (preE7FirstOwnerAction w i)
-          (D.Owned w i b) (D.C w i b) (D.eta w i)))
-      (fun w i =>
-        (Nat.card (Subgroup.normalizer
-          (preE7FirstOwnerAction w i :
-            Set (Equiv.Perm (Fin w)))) : ℝ)) :=
-  polynomialSubquadraticMenuMassBound_of_index_entry _ _
-    (preE7FirstOwnerIndex_subquadratic hLMM r) hentry
-
-/-- Complete aggregation directly from an unweighted axis-envelope bound.
-The original normalizer remains in the resulting mass even though the proof
-uses only its elementary lower bound by one. -/
-theorem preE7PolynomialSubquadraticMenuMassBound_of_axisEnvelope
-    {r : ℕ} (D : PreE7OwnerComparatorData r)
-    (hLMM : LucchiniMenegazzoMorigiTransitiveCountInput)
-    (haxis : PreE7PolynomialSubquadraticAxisEnvelopeBound D) :
-    PolynomialSubquadraticMenuMassBound 3
-      (fun w i b => fusionAxisEnvelopeTotal
-        (preE7FirstOwnerAction w i)
-        (fusionOwnerCapacityCoefficient b
-          (preE7FirstOwnerAction w i)
-          (D.Owned w i b) (D.C w i b) (D.eta w i)))
-      (fun w i =>
-        (Nat.card (Subgroup.normalizer
-          (preE7FirstOwnerAction w i :
-            Set (Equiv.Perm (Fin w)))) : ℝ)) :=
-  preE7PolynomialSubquadraticMenuMassBound D hLMM
-    (preE7EntryMassBound_of_axisEnvelopeBound D haxis)
-
-/-- Constructor for the numerical package after the action consumers prove
-the one-entry mass estimate and the already separate parameter inequalities. -/
-noncomputable def PreE7NumericalCertificate.ofEntryMass
-    {r : ℕ} (D : PreE7OwnerComparatorData r)
-    (rho : ℝ) (rho_pos : 0 < rho) (rho_le_eighth : rho ≤ 1 / 8)
-    (parameters : GrowingQuotientParameterBound rho
-      D.v D.eta D.delta D.cutoff D.alpha)
-    (hLMM : LucchiniMenegazzoMorigiTransitiveCountInput)
-    (hentry : PreE7PolynomialSubquadraticEntryMassBound D) :
-    PreE7NumericalCertificate D where
-  rho := rho
-  rho_pos := rho_pos
-  rho_le_eighth := rho_le_eighth
-  parameters := parameters
-  menuMass := preE7PolynomialSubquadraticMenuMassBound D hLMM hentry
-
-/-- Numerical package constructor from the unweighted axis-envelope estimate.
-This is the shortest endpoint for branch-local action consumers. -/
-noncomputable def PreE7NumericalCertificate.ofAxisEnvelope
-    {r : ℕ} (D : PreE7OwnerComparatorData r)
-    (rho : ℝ) (rho_pos : 0 < rho) (rho_le_eighth : rho ≤ 1 / 8)
-    (parameters : GrowingQuotientParameterBound rho
-      D.v D.eta D.delta D.cutoff D.alpha)
-    (hLMM : LucchiniMenegazzoMorigiTransitiveCountInput)
-    (haxis : PreE7PolynomialSubquadraticAxisEnvelopeBound D) :
-    PreE7NumericalCertificate D :=
-  PreE7NumericalCertificate.ofEntryMass D rho rho_pos rho_le_eighth
-    parameters hLMM (preE7EntryMassBound_of_axisEnvelopeBound D haxis)
 
 end Non2UnipotentPrefixFiniteMenu
 end SymmetricSubgroupAsymptotics

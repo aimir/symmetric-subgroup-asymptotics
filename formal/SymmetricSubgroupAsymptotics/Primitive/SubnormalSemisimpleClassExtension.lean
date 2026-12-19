@@ -56,15 +56,6 @@ variable {G Q : Type} [Group G] [Group Q] [Finite G]
     [∀i,Group (S i)] [∀i,Finite (S i)] [∀i,IsSimpleGroup (S i)]
     (e : f.ker ≃* ∀i,S i)
 
-omit [Finite G] [∀i,Finite (S i)] in
-theorem kernelCoordinates_eq_coordinate_product
-    (hn : ∀i, ¬ IsMulCommutative (S i)) (H : Subgroup G) (hH : H.IsSubnormal) :
-    CFSGCompositionExtension.kernelCoordinates f S e H =
-      Subgroup.pi Set.univ (fun i =>
-        (CFSGCompositionExtension.kernelCoordinates f S e H).map (Pi.evalMonoidHom S i)) :=
-  CFSGSubnormalSimpleProduct.subnormal_eq_coordinate_product S hn _
-    (CFSGCompositionExtension.kernelCoordinates_subnormal f S e H hH)
-
 include e in
 theorem subnormal_class_card_le_kernel_mul_range (H : Subgroup G) (hH : H.IsSubnormal) :
     Nat.card (ConjClasses H) ≤

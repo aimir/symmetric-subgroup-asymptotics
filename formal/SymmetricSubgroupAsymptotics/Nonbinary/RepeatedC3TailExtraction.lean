@@ -3,7 +3,7 @@ module
 public import Mathlib.Algebra.Group.Action.Sigma
 public import SymmetricSubgroupAsymptotics.Nonbinary.RepeatedC3TailProfile
 public import SymmetricSubgroupAsymptotics.Nonbinary.OutsideOrbitTernaryChart
-public import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryNoSmallOrbitRank
+public import SymmetricSubgroupAsymptotics.Nonbinary.SmallC.C1DegreeNineSourceRank
 public import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryHighOwnerCapacity
 
 @[expose] public section
@@ -211,28 +211,6 @@ theorem relabel_orbitImage
     apply ((orbitEquiv G q).permCongr).injective
     rw [orbitEquiv_action G q h]
     exact (((orbitEquiv G q).permCongr).apply_symm_apply _).symm
-
-/-- The tail has exactly the original nonregular orbits and inherits the
-absence of natural A4 orbits. -/
-theorem tailImage_noSmallOrbits
-    (hnoA4 : ∀ o : Orbit G,
-      ¬ IsNaturalA4Action (OrbitProfileFromOrbits.orbitImage G o) o.orbit) :
-    NoRegularC3OrNaturalA4Orbits (tailImage G) := by
-  intro q
-  constructor
-  · intro hregular
-    apply (ambientOrbit G q).2
-    refine ⟨(Nat.card_congr (orbitEquiv G q)).symm.trans hregular.1, ?_⟩
-    have hp := hregular.2.map (orbitEquiv G q).permCongrHom.toMonoidHom
-    change IsPGroup 3
-      (relabelSubgroup (orbitEquiv G q)
-        (OrbitProfileFromOrbits.orbitImage (tailImage G) q)) at hp
-    rwa [relabel_orbitImage G q] at hp
-  · intro hA4
-    have hA4' := TernaryHighEarlierOwner.naturalA4_relabel
-      (orbitEquiv G q) (OrbitProfileFromOrbits.orbitImage (tailImage G) q) hA4
-    rw [relabel_orbitImage G q] at hA4'
-    exact hnoA4 (ambientOrbit G q).1 hA4'
 
 end RepeatedC3TailExtraction
 end SymmetricSubgroupAsymptotics

@@ -1,10 +1,8 @@
 import SymmetricSubgroupAsymptotics.GroupTheory.DegreeEighteenNineByTwoHead
 import SymmetricSubgroupAsymptotics.GroupTheory.DegreeEighteenThreeBySixHead
-import SymmetricSubgroupAsymptotics.Primitive.PrimitiveDegreeSixChiefPublished
 import SymmetricSubgroupAsymptotics.Primitive.PrimitiveSmallExceptionalSocleFactors
 import SymmetricSubgroupAsymptotics.Assembly.CFSGSufficientSmallPrimitiveHeadsDirect
 import SymmetricSubgroupAsymptotics.Assembly.CFSGSufficientSmallExceptionalHeads
-import SymmetricSubgroupAsymptotics.GroupTheory.DegreeSixHighStructuralOwnerWithoutCatalogue
 
 /-! Direct actual-head forwarding; the ordinary primitive normal-generator input is absent.
 

@@ -1,7 +1,7 @@
 module
 
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.Triality.CFSGTrialityGeckOuterParameterChart
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.Triality.CFSGTrialityGeckShortComplementFixedFactor
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.Triality.CFSGTrialityGeckShortComplementUnique
 
 @[expose] public section
 
@@ -15,7 +15,7 @@ set_option Elab.async false
 noncomputable section
 open scoped Classical
 namespace SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedShortComplementFactor
-open CFSGTrialityGeckOuterParameterChart CFSGTrialityGeckShortComplementFixedFactor
+open CFSGTrialityGeckOuterParameterChart
 open CFSGTrialityGeckShortComplementFactor CFSGTrialityGeckShortComplement
 open CFSGTrialityGeckFixedRootWords CFSGTrialityGeckShortParameterWeyl
 open CFSGTrialityGeckMatrixTwist CFSGTrialityGeckRootSubgroupTwist
@@ -60,14 +60,5 @@ theorem exists_short_orbit_of_outer_fixed (K : Type) [Field K] (σ : K ≃+* K)
   · rw [h1, h2, h0]
   · rw [← ha, outerProductHom_explicit]
     simp only [shortOrbit, h1, h2]
-
-theorem exists_fixed_positive_short_factor (K : Type) [Field K] (σ : K ≃+* K)
-    (u : (Matrix GeckIndex GeckIndex K)ˣ) (hu : u ∈ Positive K)
-    (hfix : unitTwist K σ u = u) :
-    ∃ c ∈ shortComplement K, ∃ t : K,
-      unitTwist K σ c = c ∧ σ (σ (σ t)) = t ∧ u = c * shortOrbit K σ false t := by
-  obtain ⟨c, hc, o, ho, hcfix, hofix, he⟩ := exists_fixed_short_factors K σ u hu hfix
-  obtain ⟨t, ht, hot⟩ := exists_short_orbit_of_outer_fixed K σ o ho hofix
-  exact ⟨c, hc, t, hcfix, ht, he.trans (congrArg (fun x => c * x) hot)⟩
 
 end SymmetricSubgroupAsymptotics.CFSGTrialityGeckFixedShortComplementFactor

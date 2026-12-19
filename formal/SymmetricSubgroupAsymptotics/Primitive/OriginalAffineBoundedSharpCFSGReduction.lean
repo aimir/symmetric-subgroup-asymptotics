@@ -1,8 +1,10 @@
-import SymmetricSubgroupAsymptotics.Binary.OriginalBinaryBoundedSharpStep
+import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleElevenPointTitsExclusion
+import SymmetricSubgroupAsymptotics.GroupTheory.OddBlockOrdinaryGeneratorInduction
+import SymmetricSubgroupAsymptotics.Primitive.Wreath.ActualWreathPrimeOrderCoprimeDivisorBudget
 import SymmetricSubgroupAsymptotics.GroupTheory.OriginalTernaryBoundedSharpStep
-import SymmetricSubgroupAsymptotics.Primitive.OriginalFourPointBoundedSharpStep
+import SymmetricSubgroupAsymptotics.GroupTheory.OriginalFourPointSharedChooseCost
 import SymmetricSubgroupAsymptotics.Primitive.OriginalAffineFiveSevenBoundedSharpStep
-import SymmetricSubgroupAsymptotics.Primitive.OriginalAffineNineBoundedSharpStep
+import SymmetricSubgroupAsymptotics.Primitive.OddAffinePairQuotientOrdinaryRank
 
 /-! Bounded ORIGINAL affine minimal-block sharp reduction. Literal
 prime-power local-degree arithmetic leaves sizes2/3/4/5/7/8/9. Their
@@ -54,43 +56,5 @@ theorem affine_fibre_cases (hsmall : n < 22) :
   · omega
   · omega
   · omega
-
-include P in
-theorem genRank_le_sharpFloor_or_sixteen_or_sporadic_counterexample
-    (hCFSG : CFSG.CFSGClassification) (hsmall : n < 22) :
-    MarkedC4.genRank J ≤ sharpFloor n ∨ n = 16 ∨
-      Nonempty (PrimitiveSporadicCounterexample 10) := by
-  rcases affine_fibre_cases J block P hsmall with h2 | h3 | h4 | h5 | h7 | h8 | h9
-  · exact OriginalBinaryBoundedSharpStep.genRank_le_sharpFloor_or_sixteen_or_sporadic_counterexample
-      J block hCFSG h2 hsmall
-  · rcases OriginalTernaryBoundedSharpStep.genRank_le_sharpFloor_or_sporadic_counterexample
-      J block hCFSG h3 hsmall with hpaid | hbad
-    · exact Or.inl hpaid
-    · exact Or.inr (Or.inr (EightPointFaithfulActionHalfDegreeReduction.counterexample_mono
-        (by decide : 8 ≤ 10) hbad))
-  · exact OriginalFourPointBoundedSharpStep.genRank_le_sharpFloor_or_sixteen_or_sporadic_counterexample
-      J block P hCFSG h4 hsmall
-  · exact Or.inl (OriginalAffineFiveSevenBoundedSharpStep.genRank_le_sharpFloor J block P (Or.inl h5) hsmall)
-  · exact Or.inl (OriginalAffineFiveSevenBoundedSharpStep.genRank_le_sharpFloor J block P (Or.inr h7) hsmall)
-  · have hproduct : 8*Nat.card block.Points = n := by
-      simpa only [h8,Nat.card_fin] using! block.degree_product
-    have ht := block.degrees_ge_two.2
-    exact Or.inr (Or.inl (by omega))
-  · rcases OriginalAffineNineBoundedSharpStep.genRank_le_sharpFloor_or_sporadic_counterexample
-      J block P hCFSG h9 hsmall with hpaid | hbad
-    · exact Or.inl hpaid
-    · exact Or.inr (Or.inr (EightPointFaithfulActionHalfDegreeReduction.counterexample_mono
-        (by decide : 8 ≤ 10) hbad))
-
-include P in
-theorem exists_generating_finset_or_sixteen_or_sporadic_counterexample
-    (hCFSG : CFSG.CFSGClassification) (hsmall : n < 22) :
-    (∃ S : Finset J, Subgroup.closure (S : Set J) = ⊤ ∧ S.card ≤ sharpFloor n) ∨ n = 16 ∨
-      Nonempty (PrimitiveSporadicCounterexample 10) := by
-  rcases genRank_le_sharpFloor_or_sixteen_or_sporadic_counterexample J block P hCFSG hsmall with hpaid | h16 | hbad
-  · obtain ⟨S,hcard,hgen⟩ := MarkedC4.genRank_spec (G := J)
-    exact Or.inl ⟨S,hgen,hcard.le.trans hpaid⟩
-  · exact Or.inr (Or.inl h16)
-  · exact Or.inr (Or.inr hbad)
 
 end SymmetricSubgroupAsymptotics.OriginalAffineBoundedSharpCFSGReduction

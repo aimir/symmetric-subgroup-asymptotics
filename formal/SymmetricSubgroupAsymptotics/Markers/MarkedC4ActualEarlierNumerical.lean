@@ -1,4 +1,9 @@
-import SymmetricSubgroupAsymptotics.Markers.MarkedC4ActualGlobalMarkedMoment
+import SymmetricSubgroupAsymptotics.Markers.MarkedC4ActualBoundedBinaryError
+import SymmetricSubgroupAsymptotics.Markers.MarkedC4OrdinarySubgroupUpper
+import SymmetricSubgroupAsymptotics.Markers.MarkedC4BoundedOrdinaryRelativeNumerics
+import SymmetricSubgroupAsymptotics.Markers.MarkedC4SolubleContainerOrder
+import SymmetricSubgroupAsymptotics.Markers.MarkedC4ContainerRelativeEncoding
+import SymmetricSubgroupAsymptotics.Markers.MarkedC4AschbacherGuralnickSolubleGeneration
 import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7RankTailSourceDichotomyClosure
 
 /-! Source-catalogue numerical threading without the old project-owned RDT
@@ -45,30 +50,3 @@ noncomputable def PreE7RankTailOwnerSourceData.toActionOwnerMarked
       exact source.rankTailActionOwner hM4
 
 end SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
-
-namespace SymmetricSubgroupAsymptotics.MarkedC4.ActualEarlierNumerical
-open RDTOriginalWordStructure RDTNormalFInterface OrdinaryNilpotentGeneration
-open LargeOrbitOrdinaryGeneration SolubleContainerCount SolubleContainerOrder
-open Non2UnipotentPrefixFiniteMenu
-
-def actionOwner
-    (hsub : PublishedSolubleSubdirectHeight) (hseven : PublishedTheoremSeven)
-    (hKPgen : KovacsPraegerAbelianizationBound)
-    (hKP : KovacsPraegerBinaryAbelianQuotientBound) (h55 : PublishedTheorem55Binary)
-    (h53 : ActualCaseIITargetStructure.PublishedProposition53Binary)
-    (h57 : RDTExcessStructure.PublishedTheorem57Binary)
-    (h8 : RDTDegreeEightExceptional.PublishedDegreeEightExceptional)
-    (hderived : RDTDerivedNormalQuarter.PublishedDerivedNormalQuarterBinary)
-    (rdt46 : RDTTheorem46BinaryInput)
-    (hodd : OrdinarySubgroupUpper.PublishedTheoremOneUpper)
-    (h62 : PublishedProposition62) (h86 : PublishedTheorem86Representatives)
-    (hDixon : PublishedDixonOrder)
-    (hAG : PublishedAschbacherGuralnickSolubleGeneration)
-    (lit : PreE7CharacterLiterature) (hgen : PermutationSubgroupGeneratorBound)
-    {w : ℕ} {U : PreE7NonPairActionClass w} (S : PreE7RankTailOwnerSourceData w U) :
-    PreE7NumericalRankTailActionOwner w U :=
-  S.toActionOwnerMarked lit hgen
-    (ActualGlobalMarkedMoment.marked_bound hsub hseven hKPgen hKP h55 h53 h57 h8 hderived
-      rdt46 hodd h62 h86 hDixon hAG)
-
-end SymmetricSubgroupAsymptotics.MarkedC4.ActualEarlierNumerical

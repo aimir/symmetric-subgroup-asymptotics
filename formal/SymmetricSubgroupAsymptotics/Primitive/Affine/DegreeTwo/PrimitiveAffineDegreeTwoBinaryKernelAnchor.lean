@@ -1,6 +1,6 @@
 import SymmetricSubgroupAsymptotics.Binary.BinaryCharacterEnvelope
 import SymmetricSubgroupAsymptotics.Capacity.FusionEpimorphismTransport
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoPairRelativeAnchorLabels
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoPairTopImporter
 
 /-!
 # Binary-kernel anchors for the degree-two pair lift

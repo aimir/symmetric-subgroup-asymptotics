@@ -1,4 +1,5 @@
-import SymmetricSubgroupAsymptotics.GroupTheory.WeakTransitivePolylogAbsorption
+import SymmetricSubgroupAsymptotics.Analysis.FactorialUniformPolylogSubquadraticCount
+import SymmetricSubgroupAsymptotics.Primitive.ImprimitiveTopLogarithmicScaling
 
 /-! Scalar conversion of the complete literal-support/subdirect count.
 The automorphism input has the actual cubic logarithmic loss; no

@@ -1,6 +1,8 @@
 module
 
-public import SymmetricSubgroupAsymptotics.GroupTheory.AffineIrreducibleNormalGenerators
+public import SymmetricSubgroupAsymptotics.GroupTheory.AffineSimpleComplementNormalChain
+public import SymmetricSubgroupAsymptotics.GroupTheory.NormalChainSocleGenerators
+public import SymmetricSubgroupAsymptotics.GroupTheory.NormalGeneratorQuotientSocles
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
 @[expose] public section
@@ -98,21 +100,6 @@ theorem quotientSocle_two_of_cyclic_kernel
   quotientSocleNormalGeneratorBound_of_normal_generating_tuples
     (normal_generating_pairs_of_cyclic_kernel f) N
 
-namespace AffineModel
-
-/-- A faithful irreducible affine extension of an actual metacyclic
-complement still needs just two ambient normal generators. -/
-theorem normal_generating_pairs_of_irreducible_cyclic_kernel
-    {p d : ℕ} [Fact p.Prime] (R : Subgroup (GLV p d))
-    (hirr : Irreducible R) (v : V p d) (hv : v ≠ 0)
-    {Q : Type} [Group Q] [IsCyclic Q]
-    (f : R →* Q) [IsCyclic f.ker] :
-    ∀ N : Subgroup (Aff R), N.Normal →
-      ∃ x : Fin 2 → Aff R, Subgroup.normalClosure (Set.range x) = N :=
-  normal_generating_tuples_of_irreducible_complement R hirr v hv (by decide)
-    (normal_generating_pairs_of_cyclic_kernel f)
-
-end AffineModel
 end SymmetricSubgroupAsymptotics
 
 end

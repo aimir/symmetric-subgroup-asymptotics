@@ -1,6 +1,7 @@
 module
 
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.D.CFSGOrthogonalDIndexMiddleAction
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.D.CFSGOrthogonalDIndexMiddlePlane
+public import Mathlib.Tactic.FinCases
 
 @[expose] public section
 
@@ -15,7 +16,7 @@ open scoped Matrix
 namespace SymmetricSubgroupAsymptotics.CFSGOrthogonalDIndexPartialFlagUpper
 open CFSGOrthogonalDSerreMatrices CFSGOrthogonalDIndexUnipotent
 open CFSGOrthogonalDIndexPrefixNormalizer CFSGOrthogonalDIndexPrefixPerpendicular
-open CFSGOrthogonalDIndexMiddlePlane CFSGOrthogonalDIndexMiddleAction
+open CFSGOrthogonalDIndexMiddlePlane
 variable (K : Type) [Field K]
 
 theorem normalizer_upper_of_middle_zero (s : ℕ)

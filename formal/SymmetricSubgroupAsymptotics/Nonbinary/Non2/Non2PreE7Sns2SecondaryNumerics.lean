@@ -1,7 +1,6 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Nonbinary.GrowingQuotientExceptionalAggregation
-public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7Sns2MainNumerics
 public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7NumericalOwnedTailPolynomialEnvelope
 
 @[expose] public section

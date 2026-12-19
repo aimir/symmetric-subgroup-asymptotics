@@ -62,8 +62,4 @@ theorem d_preserves (n : ℕ) (i j : Fin n) :
   simp only [CartanMatrix.D, Matrix.of_apply, hdiag, dTwist_chain,
     dTwist_fork, dTwist_terminal]
 
-def dDiagramAutomorphism (n : ℕ) (K : Type) [Field K] :
-    MulAut (CFSG.Models.Chevalley.Model (CartanMatrix.D n) K) :=
-  modelAutomorphism (CartanMatrix.D n) K (dPermutation n) (d_preserves n)
-
 end SymmetricSubgroupAsymptotics.CFSGSerreDiagram

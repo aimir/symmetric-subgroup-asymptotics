@@ -1,4 +1,5 @@
-import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.RankOneSharpClassCubeNumerics
+import SymmetricSubgroupAsymptotics.GroupTheory.RankOneSharpOrderCubeNumerics
+import Mathlib.Data.Nat.Prime.Basic
 
 /-! Shared scalar packets for actual prime-field and binary-power PSL2
 bounds, plus two odd-power certificates. These are field parameters,

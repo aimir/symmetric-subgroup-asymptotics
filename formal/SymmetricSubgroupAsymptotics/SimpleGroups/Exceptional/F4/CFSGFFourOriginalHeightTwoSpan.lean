@@ -1,7 +1,6 @@
 module
 
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.F4.CFSGFFourOriginalFiftyTwoFamily
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.CFSGSerreSimpleBracketLowering
 
 @[expose] public section
 
@@ -14,7 +13,7 @@ set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.CFSGFFourOriginalHeightTwoSpan
 open CFSG.Models.Chevalley CFSGFFourOriginalFiftyTwoFamily
-open CFSGSerreLocalNilpotence CFSGSerreSignedRootWeights CFSGSerreSimpleBracketLowering
+open CFSGSerreLocalNilpotence CFSGSerreSignedRootWeights
 local notation "A" => CartanMatrix.F₄
 local notation "L" => RationalLie A
 
@@ -104,16 +103,5 @@ theorem simple_bracket_mem_family (neg:Bool) (i j:Fin 4) :
     rw [←path_four]
     exact path_mem neg 4
   · simpa only [lie_self] using (positiveFamilySpace neg).zero_mem
-
-theorem opposite_simple_bracket_mem_simpleSpace (neg:Bool) (k i j:Fin 4) :
-    ⁅oppositeVector A neg k,⁅rootVector A neg i,rootVector A neg j⁆⁆∈signedSimpleSpace neg := by
-  rw [opposite_simple_bracket]
-  apply (signedSimpleSpace neg).add_mem
-  · split_ifs
-    · exact (signedSimpleSpace neg).smul_mem _ (Submodule.subset_span ⟨j,rfl⟩)
-    · exact (signedSimpleSpace neg).zero_mem
-  · split_ifs
-    · exact (signedSimpleSpace neg).smul_mem _ (Submodule.subset_span ⟨i,rfl⟩)
-    · exact (signedSimpleSpace neg).zero_mem
 
 end SymmetricSubgroupAsymptotics.CFSGFFourOriginalHeightTwoSpan

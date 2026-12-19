@@ -1,7 +1,8 @@
 import SymmetricSubgroupAsymptotics.Primitive.OriginalNonaffineBoundedHeadSmallLocalOrdinaryStep
 import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleYSectionOrdinaryTail
 import SymmetricSubgroupAsymptotics.Primitive.Socle.PrimitiveSocleYSectionOrdinaryFromSeventeen
-import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.Tits.CFSGTitsSevenOrdinaryGenerators
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.ReeF4.CFSGReeFFourBinaryDerivedGeneration
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.ReeF4.CFSGReeFFourBinaryOuterSaving
 
 /-! Thin SAME-source Y/Tits block consumers. The genuine original model
 heads are supplied internally. The numerical callback is EXACTLY the one
@@ -58,22 +59,5 @@ theorem y_genRank_le_ceiling (i : block.Points)
   obtain ⟨horder,houter⟩ := actual_packet remaining J block D (.sporadic s) (by trivial) (by rfl) e ell hell
   exact OriginalNonaffineBoundedHeadSmallLocalOrdinaryStep.genRank_le_ceiling J block D i
     hsmall (Or.inr ⟨hr,by omega⟩) hbelow ell hell horder houter
-
-/-- Actual Tits, local degrees18..31. The bound uses the checked original
-seven-generator family and FULL central quotient, not a generating pair. -/
-theorem tits_genRank_le_ceiling (i : block.Points)
-    (hr : 18 ≤ Nat.card block.Fibre) (hsmall : Nat.card block.Fibre < 32)
-    (e : D.Simple ≃* CFSG.Index.tits.Model)
-    (hbelow : SmallerTransitiveRankBound n) :
-    MarkedC4.genRank J ≤ traceyPermutationGeneratorCeiling n := by
-  have hsimple : MarkedC4.genRank D.Simple ≤ 7 := by
-    obtain ⟨S,hS,hcard⟩ := CFSGGeneration.generators_card_le_of_surjective
-      e.symm.toMonoidHom e.symm.surjective
-      CFSGTitsSevenOrdinaryGenerators.exists_tits_generating_finset
-    exact (MarkedC4.genRank_le hS).trans hcard
-  obtain ⟨ell,hell⟩ := exists_leastProperIndex D.Simple
-  obtain ⟨horder,houter⟩ := actual_packet remaining J block D .tits (by trivial) (by rfl) e ell hell
-  exact OriginalNonaffineBoundedHeadSmallLocalOrdinaryStep.genRank_le_ceiling J block D i
-    hsmall (Or.inr ⟨hr,hsimple⟩) hbelow ell hell horder houter
 
 end SymmetricSubgroupAsymptotics.OriginalNonaffineYAndTitsSmallBlockOrdinaryStep

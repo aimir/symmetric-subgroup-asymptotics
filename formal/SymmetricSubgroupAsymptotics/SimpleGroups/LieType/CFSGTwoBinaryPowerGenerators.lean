@@ -1,4 +1,48 @@
-import SymmetricSubgroupAsymptotics.SimpleGroups.CFSGSylowTwoNormalizerSolvable
+import SymmetricSubgroupAsymptotics.SimpleGroups.CFSGSerreRootOperatorInvertible
+import Mathlib.Tactic.IntervalCases
+import SymmetricSubgroupAsymptotics.SimpleGroups.CFSGSerreModelRootGeneration
+import SymmetricSubgroupAsymptotics.SimpleGroups.CFSGInvolutionOrder
+import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGClassificationTransport
+import Mathlib.GroupTheory.Index
+import Mathlib.Algebra.Order.Ring.Abs
+import Mathlib.Logic.Equiv.Fin.Basic
+import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.Janko.CFSGJ4Generation
+import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGYSectionEvenOrder
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.Suzuki.CFSGSuzukiTorusElements
+import SymmetricSubgroupAsymptotics.SimpleGroups.Symplectic.CFSGSymplecticProjectiveRealization
+import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGMatrixPairRotation
+import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.D.CFSGOrthogonalDProjectiveRealization
+import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.B.CFSGOrthogonalBProjectiveRealization
+import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.CFSGMatrixIdentityExtension
+import Mathlib.Algebra.CharP.Basic
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.G2.CFSGGTwoModelEvenOrder
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.CFSGExceptionalGeckIntegralData
+import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoGeckModelEvenOrder
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.F4.CFSGFFourImageWeylWitness
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.TwistedE6.CFSGTwistedE6FixedA2
+import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoGeckWeylCharTwoRoots
+import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoGeckFieldRootSteps
+import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoRootStepCoordinates
+import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoGeckFieldWeylCartan
+import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoRootNegation
+import Mathlib.Data.Fintype.Fin
+import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoGeckA2Braid
+import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoGeckFieldOpposition
+import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.Serre.CFSGSerreQuadraticCanonicalRootAdditive
+import SymmetricSubgroupAsymptotics.SimpleGroups.CFSGSerreQuadraticCanonicalTransport
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.TwistedE6.CFSGTwistedE6DerivedRootImages
+import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.TwistedD.CFSGTwistedDImageParity
+import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.Conway.CFSGCoThreeSelectedWordOrder
+import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.MatrixModelSelectedPointPeriodTwo
+import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.Suzuki.CFSGSuzPackedRows
+import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.Monster.CFSGMonsterSelectedDerivedInvolution
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.ReeG2.CFSGReeGTwoDerivedPairNormalizer
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.ReeF4.CFSGReeFFourMiddleDerivedFiveSurvival
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.ReeF4.CFSGReeFFourBinaryDerivedGeneration
+import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.TwistedA.CFSGTwistedAUnitaryProjectiveCover
+import SymmetricSubgroupAsymptotics.SimpleGroups.Unitary.TwistedA.CFSGTwistedA2FixedRadicalKernel
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.Triality.CFSGTrialityGeckGeneratedActionImage
+import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.Triality.CFSGTrialityGeckDerivedProjectiveImage
 import SymmetricSubgroupAsymptotics.SimpleGroups.NoncommutativeTwoFibreGenerators
 
 /-! A reusable certificate interface for whole-element binary powers.
@@ -19,68 +63,5 @@ theorem zpowers_isPGroup_two_of_pow {G : Type*} [Group G]
     exact orderOf_dvd_of_pow_eq_one hpow
   obtain ⟨j, _, hj⟩ := (Nat.dvd_prime_pow Nat.prime_two).mp hd
   exact IsPGroup.of_card hj
-
-theorem goodSylowTwo_of_two_power_generators {G : Type} [Group G] [Finite G]
-    (hCFSG : CFSG.CFSGClassification) (x y : G) (k l : ℕ)
-    (hx : x ^ (2 ^ k) = 1) (hy : y ^ (2 ^ l) = 1)
-    (hgen : Subgroup.closure ({x, y} : Set G) = ⊤) : GoodSylowPrime G 2 := by
-  apply goodSylowTwo_of_two_binary_subgroups hCFSG
-    (Subgroup.zpowers x) (Subgroup.zpowers y)
-    (zpowers_isPGroup_two_of_pow x k hx) (zpowers_isPGroup_two_of_pow y l hy)
-  apply top_unique
-  rw [← hgen]
-  apply (Subgroup.closure_le _).mpr
-  intro z hz
-  rcases Set.mem_insert_iff.mp hz with hzx | hz
-  · subst z
-    exact Subgroup.mem_sup_left (Subgroup.mem_zpowers x)
-  · have hz : z = y := Set.mem_singleton_iff.mp hz
-    subst z
-    exact Subgroup.mem_sup_right (Subgroup.mem_zpowers y)
-
-/-- This single interface applies to all eight literal matrix models.
-Its two power equations must be supplied by whole-matrix certificates. -/
-theorem matrix_model_goodSylowTwo_of_binary_powers
-    (hCFSG : CFSG.CFSGClassification) (p n : ℕ) (a b : Array String)
-    [Finite (CFSG.Models.MatrixData.Model p n a b)]
-    (hn : ¬IsMulCommutative (CFSG.Models.MatrixData.Model p n a b))
-    (k l : ℕ)
-    (ha : CFSG.Models.MatrixData.matrix p n a ^ (2 ^ k) = 1)
-    (hb : CFSG.Models.MatrixData.matrix p n b ^ (2 ^ l) = 1) :
-    GoodSylowPrime (CFSG.Models.MatrixData.Model p n a b) 2 := by
-  obtain ⟨x, hx, y, hy, hxa, hyb, hgen⟩ :=
-    NoncommutativeTwoFibreGenerators.matrix_model_generators p n a b hn
-  let C := Subgroup.closure (CFSG.Models.MatrixData.generators p n a b)
-  let xm : C := ⟨x, Subgroup.subset_closure hx⟩
-  let ym : C := ⟨y, Subgroup.subset_closure hy⟩
-  have hxpow : xm ^ (2 ^ k) = 1 := by
-    apply Subtype.ext
-    apply Units.ext
-    change (x : Matrix (Fin n) (Fin n) (ZMod p)) ^ (2 ^ k) = 1
-    rw [hxa]
-    exact ha
-  have hypow : ym ^ (2 ^ l) = 1 := by
-    apply Subtype.ext
-    apply Units.ext
-    change (y : Matrix (Fin n) (Fin n) (ZMod p)) ^ (2 ^ l) = 1
-    rw [hyb]
-    exact hb
-  apply goodSylowTwo_of_two_power_generators hCFSG xm ym k l hxpow hypow
-  let H : Subgroup C := Subgroup.closure ({xm, ym} : Set C)
-  have hCH : C ≤ H.map C.subtype := by
-    change Subgroup.closure (CFSG.Models.MatrixData.generators p n a b) ≤ H.map C.subtype
-    rw [← hgen]
-    apply (Subgroup.closure_le _).mpr
-    intro z hz
-    rcases Set.mem_insert_iff.mp hz with rfl | hz
-    · exact ⟨xm, Subgroup.subset_closure (Set.mem_insert _ _), rfl⟩
-    · have hz : z = y := Set.mem_singleton_iff.mp hz
-      subst z
-      exact ⟨ym, Subgroup.subset_closure (Set.mem_insert_of_mem _ rfl), rfl⟩
-  apply top_unique
-  intro z _
-  obtain ⟨w, hw, he⟩ := hCH z.property
-  have he' : w = z := Subtype.ext he
-  exact he' ▸ hw
 
 end SymmetricSubgroupAsymptotics.CFSGReduction

@@ -1,6 +1,5 @@
 import SymmetricSubgroupAsymptotics.Nonbinary.SmallC.C3CompletePhysicalContinuation
 import SymmetricSubgroupAsymptotics.Nonbinary.SmallC.C3ActualResidualForwardEstimate
-import SymmetricSubgroupAsymptotics.Nonbinary.SmallC.C3HighAlignedRefinedExhaustionWithoutCatalogue
 import SymmetricSubgroupAsymptotics.Nonbinary.SmallC.C3HighSemisimpleForwardEstimate
 
 /-! The complete original c=1 family splits into the unchanged old physical
@@ -139,28 +138,5 @@ theorem c3CompleteOrdinaryRatio_le_three_sectors (n : ℕ) (hn : 3≤n) :
     C3HighSemisimpleForward.ratio c3ActualFinalResidualRatio
   rw [if_pos (by omega),if_pos (by omega),hsub]
   exact (div_le_div_of_nonneg_right hhR (exactBenchmark_pos (3+b)).le).trans_eq (by ring)
-
-/-- The unchanged complete regular-C3 family has a complete forward estimate
-without C336 or an unproved strict-head/high-owner input. -/
-def c3CompleteOrdinary_closedExponentialForwardEstimate_without_catalogue
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r/3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hgen : PrimitiveNormalGeneratorInput)
-    (hindex : PrimitiveSocleRawStructure.PublishedSimpleIndexBounds)
-    (published8 : Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.DegreeEightCanonicalCatalogue.PublishedClassification)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    (hKP : KovacsPraegerAbelianizationBound)
-    (hOuter : Non2UnipotentPrefixFiniteMenu.SemisimpleOuterFactorPermutationBound)
-    (hcoarse : FusionCoarseEstimate (fun n => (subgroupCount n : ℝ))) :
-    OrdinaryFrontierClosure.ExponentialForwardEstimate c3CompleteOrdinaryRatio :=
-  OrdinaryFrontierClosure.ExponentialForwardEstimate.of_le
-    (OrdinaryFrontierClosure.ExponentialForwardEstimate.add
-      (OrdinaryFrontierClosure.ExponentialForwardEstimate.add
-        (c3PhysicalStructuralOwner_closedExponentialForwardEstimate_without_catalogue
-          hChief hWeight hgen hindex published8 h18 hKP)
-        (C3HighSemisimpleForward.forwardEstimate hindex published8 hOuter hcoarse))
-      (c3ActualFinalResidual_exponentialForwardEstimate
-        hChief hWeight hgen hindex published8 h18))
-    3 c3CompleteOrdinaryRatio_le_three_sectors
 
 end SymmetricSubgroupAsymptotics

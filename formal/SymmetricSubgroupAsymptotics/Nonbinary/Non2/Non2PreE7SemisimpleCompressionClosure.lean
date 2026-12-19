@@ -38,29 +38,6 @@ noncomputable def
   | .inl compression => .inl (compression.toRankTailOwnerSource hOuter)
   | .inr source => source
 
-/-- T1 from the post-compression source exhaustion theorem. -/
-theorem T1_of_preE7_semisimpleCompression_or_sourceOrYonedaTop_data
-    (lit : PreE7CharacterLiterature)
-    (hgen : PermutationSubgroupGeneratorBound)
-    (hRDT : MarkedC4.RDTMarkedC4ReductionInput)
-    (hTracey : TraceyBinaryFormulaInput)
-    (hExceptional : TraceyBinaryExceptionalThreeInput)
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    (hKP : KovacsPraegerAbelianizationBound)
-    (hLMM : LucchiniMenegazzoMorigiTransitiveCountInput)
-    (hOuter : SemisimpleOuterFactorPermutationBound)
-    (D : ∀ w (t : PreE7NumericalTerminalIndex w),
-      PreE7CompressionOrSourceOrYonedaTopData w t.action)
-    (hcoarse : FusionCoarseEstimate (fun n => (subgroupCount n : ℝ)))
-    (hFS : FusariSpigaBinaryNormalSubgroupInput) : T1 :=
-  T1_of_preE7_rankTail_sourceOrYonedaTop_data lit hgen hRDT
-    hTracey hExceptional hChief hWeight hPrimitive h18 hKP hLMM
-    (fun w t => (D w t).toSourceOrYonedaTopData hOuter)
-    hcoarse hFS hOuter
-
 end Non2UnipotentPrefixFiniteMenu
 end SymmetricSubgroupAsymptotics
 

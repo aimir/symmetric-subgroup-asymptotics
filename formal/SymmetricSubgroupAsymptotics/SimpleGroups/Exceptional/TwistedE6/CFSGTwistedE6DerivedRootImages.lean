@@ -1,10 +1,10 @@
 module
 
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.TwistedE6.CFSGTwistedE6A2CanonicalAction
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.TwistedE6.CFSGTwistedE6FixedA2
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoGeckAdjacentWeylConjugacy
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoGeckOrthogonalColumns
 public import SymmetricSubgroupAsymptotics.SimpleGroups.CFSGSerreQuadraticCanonicalTransport
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.CFSGQuadraticWeylDerivedRoot
+public import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.Serre.CFSGSerreQuadraticCanonicalRootAdditive
 
 @[expose] public section
 
@@ -52,26 +52,5 @@ private theorem adjacent_rational_sign (neg : Bool) :
   simpa only [E6Data,canonicalWeyl_transportSource,fieldRoot_transportSource] using!
     CFSGNormTwoGeckAdjacentWeylConjugacy.rational_adjacent_sign CartanMatrix.E₆
       CartanMatrix.E₆_transpose E6_positive_definite E6Base E6Index 1 3 adjacent_pairing neg
-
-theorem natural_derived_root_word (q : CFSG.PrimePower) (h2 : (2:q.Extension 2)≠0) (neg : Bool) :
-    ⁅(naturalWeyl q 0)^2,naturalRoot q neg 1 (halfParameter q)⁆=naturalRoot q neg 1 1 := by
-  apply Subtype.ext
-  change ⁅(canonicalWeyl E6Data (q.Extension 2) 1)^2,
-      canonicalRoot E6Data (q.Extension 2) neg 3 (halfParameter q)⁆=
-    canonicalRoot E6Data (q.Extension 2) neg 3 1
-  have hh := canonical_weyl_square_commutator E6Data 1 3 neg (adjacent_rational_sign neg)
-    (q.Extension 2) (halfParameter q)
-  have hp : -(2*halfParameter q)=1 := by
-    dsimp only [halfParameter]
-    field_simp [h2]
-  simpa only [hp] using! hh
-
-theorem derivedRoot_image (q : CFSG.PrimePower) (h2 : (2:q.Extension 2)≠0) (neg : Bool) :
-    derivedImageAction q (derivedRootLift q neg)=imageAction q (root q neg 1 1 (one_fixed q)) := by
-  change imageAction q
-      ⁅(weyl q 0)^2,root q neg 1 (halfParameter q) (halfParameter_fixed q)⁆=_
-  rw [map_commutatorElement,map_pow,imageAction_weyl_eq_canonical,
-    imageAction_root_eq_canonical,imageAction_root_eq_canonical]
-  rw [←map_pow,←map_commutatorElement,natural_derived_root_word q h2 neg]
 
 end SymmetricSubgroupAsymptotics.CFSGTwistedE6FixedA2

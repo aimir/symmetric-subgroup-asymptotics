@@ -3,7 +3,10 @@ module
 public import SymmetricSubgroupAsymptotics.GroupTheory.DegreeTwentySevenClosure
 public import SymmetricSubgroupAsymptotics.GroupTheory.FaithfulFiniteActionImage
 public import SymmetricSubgroupAsymptotics.GroupTheory.OutsideOrbitDegreeThree
-public import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryHighImprimitiveDegrees
+public import SymmetricSubgroupAsymptotics.Nonbinary.SmallC.C1ImprimitiveNumerics
+public import SymmetricSubgroupAsymptotics.GroupTheory.PermutationChiefWeight
+public import SymmetricSubgroupAsymptotics.Primitive.PrimitiveTernaryThreeTenthsWeight
+public import SymmetricSubgroupAsymptotics.GroupTheory.TransitiveTernaryStability
 
 @[expose] public section
 

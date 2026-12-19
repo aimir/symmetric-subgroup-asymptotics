@@ -1,5 +1,6 @@
-import SymmetricSubgroupAsymptotics.Primitive.CoordinateDependencyMonomialAction
-import SymmetricSubgroupAsymptotics.Primitive.ActualComplementCocycleChartTransport
+import Mathlib.GroupTheory.GroupAction.Basic
+import Mathlib.Algebra.Group.Subgroup.Ker
+import Mathlib.GroupTheory.GroupAction.ConjAct
 import SymmetricSubgroupAsymptotics.Primitive.Wreath.PermutationalWreathQuotient
 
 /-! Construct monomial twists for the EXACT baseline-conjugation action
@@ -10,7 +11,6 @@ set_option autoImplicit false
 set_option Elab.async false
 noncomputable section
 namespace SymmetricSubgroupAsymptotics.ActualWreathComplementMonomialCoordinates
-open ActualComplementSubgroupCocycleCode ActualComplementCocycleChartTransport
 
 section MovingCoordinate
 variable {D T X : Type*} [Group D] [Group T] [MulAction T X]
@@ -43,63 +43,6 @@ structure Chart where
   top_compatible : ∀ (g : E) (x : X), (xi g).right • x=pi g • x
   coordinate_compatible : ∀ (n : pi.ker) (x : X), iota (e n x)=(xi n.val).left x
 
-theorem coordinate_conjugation (L0 : Family pi) (C : Chart pi e xi iota)
-    (q : Q) (f : X → A) (x : X) :
-    iota ((coordinateAction pi L0 e q f) (q • x))=
-      (xi (sectionHom pi L0 q)).left (q • x)*iota (f x)*
-        ((xi (sectionHom pi L0 q)).left (q • x))⁻¹ := by
-  let s : E := sectionHom pi L0 q
-  let n : pi.ker := e.symm f
-  let z : pi.ker := MulAut.conjNormal s n
-  have hvalue : coordinateAction pi L0 e q f=e z := rfl
-  have hfix (y : X) : (xi n.val).right • y=y := by
-    rw [C.top_compatible]
-    have hn : pi n.val=1 := n.property
-    rw [hn,one_smul]
-  have hmove : (xi s).right • x=q • x := by
-    rw [C.top_compatible]
-    exact congrArg (fun r : Q => r • x) (section_right_inverse pi L0 q)
-  have hmap : xi z.val=xi s*xi n.val*(xi s)⁻¹ := by
-    change xi (s*n.val*s⁻¹)=xi s*xi n.val*(xi s)⁻¹
-    rw [map_mul,map_mul,map_inv]
-  have hncoord : (xi n.val).left x=iota (f x) := by
-    calc
-      _=iota (e n x) := (C.coordinate_compatible n x).symm
-      _=iota (f x) := congrArg (fun v : X → A => iota (v x)) (e.apply_symm_apply f)
-  calc
-    _=iota (e z (q • x)) := congrArg (fun v : X → A => iota (v (q • x))) hvalue
-    _=(xi z.val).left (q • x) := C.coordinate_compatible z (q • x)
-    _=(xi s*xi n.val*(xi s)⁻¹).left (q • x) := congrArg (fun w => w.left (q • x)) hmap
-    _=(xi s).left (q • x)*(xi n.val).left x*((xi s).left (q • x))⁻¹ := by
-      simpa only [hmove] using! conj_left_at_moved (xi s) (xi n.val) hfix x
-    _=_ := by rw [hncoord]
-
-theorem coordinate_dependency (L0 : Family pi) (C : Chart pi e xi iota) :
-    CoordinateDependencyMonomialAction.Depends (coordinateAction pi L0 e) := by
-  intro q f g x hfg
-  apply C.iota_injective
-  rw [coordinate_conjugation pi e xi iota L0 C,
-    coordinate_conjugation pi e xi iota L0 C,hfg]
-
-def actualTwist (L0 : Family pi) (C : Chart pi e xi iota) (q : Q) (x : X) : MulAut A :=
-  CoordinateDependencyMonomialAction.twist (coordinateAction pi L0 e)
-    (coordinate_dependency pi e xi iota L0 C) q x
-
-/-- The action here is EXACTLY the actual transported baseline action. -/
-theorem monomial_law (L0 : Family pi) (C : Chart pi e xi iota)
-    (q : Q) (f : X → A) (x : X) :
-    (coordinateAction pi L0 e q f) (q • x)=actualTwist pi e xi iota L0 C q x (f x) :=
-  CoordinateDependencyMonomialAction.monomial_law (coordinateAction pi L0 e)
-    (coordinate_dependency pi e xi iota L0 C) q f x
-
-/-- The constructed twist is literal conjugation by the actual moving
-component, seen through the actual injective local coefficient map. -/
-theorem actualTwist_conjugation (L0 : Family pi) (C : Chart pi e xi iota)
-    (q : Q) (x : X) (a : A) :
-    iota (actualTwist pi e xi iota L0 C q x a)=
-      (xi (sectionHom pi L0 q)).left (q • x)*iota a*
-        ((xi (sectionHom pi L0 q)).left (q • x))⁻¹ :=
-  coordinate_conjugation pi e xi iota L0 C q (fun _ : X => a) x
 end ActualChart
 
 section FullWreath
@@ -131,15 +74,6 @@ def fullWreathChart : Chart
   top_compatible g x := rfl
   coordinate_compatible n x := rfl
 
-def fullTwist (L0 : Family (PermutationalWreathProduct.rightHom (D := D) (Q := Q) (I := X)))
-    (q : Q) (x : X) : MulAut D :=
-  actualTwist _ fullBaseChart (MonoidHom.id W) (MonoidHom.id D) L0 fullWreathChart q x
-
-theorem full_wreath_monomial_law
-    (L0 : Family (PermutationalWreathProduct.rightHom (D := D) (Q := Q) (I := X)))
-    (q : Q) (f : X → D) (x : X) :
-    (coordinateAction _ L0 fullBaseChart q f) (q • x)=fullTwist L0 q x (f x) :=
-  monomial_law _ fullBaseChart (MonoidHom.id W) (MonoidHom.id D) L0 fullWreathChart q f x
 end FullWreath
 
 end SymmetricSubgroupAsymptotics.ActualWreathComplementMonomialCoordinates

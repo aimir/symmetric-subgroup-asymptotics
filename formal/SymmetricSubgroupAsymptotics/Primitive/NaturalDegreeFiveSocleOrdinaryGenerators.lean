@@ -87,21 +87,4 @@ theorem genRank_le_two_of_actual_index_square (ell : ℕ) (hell : LeastProperInd
   have hg := PrimitiveSocleOneFactorOrdinaryRecurrence.genRank_le_simple_add_actual_quotient D hk
   omega
 
-theorem genRank_le_sharpFloor_or_actual_remaining_model (hCFSG : CFSG.CFSGClassification) :
-    MarkedC4.genRank J ≤ sharpFloor 5 ∨
-      ∃ j : CFSG.Index, RemainingModel j ∧ Nonempty (D.Simple ≃* j.Model) := by
-  rcases CFSGSimpleIndexPacketOrTitsSporadic.factor_packet_or_actual_remaining_model D hCFSG with hp | hm
-  · obtain ⟨ell,hell⟩ := exists_leastProperIndex D.Simple
-    exact Or.inl ((genRank_le_two_of_actual_index_square J D ell hell (hp ell hell).1).trans
-      two_le_sharpFloor_five)
-  · exact Or.inr hm
-
-theorem exists_generating_finset_or_actual_remaining_model (hCFSG : CFSG.CFSGClassification) :
-    (∃ F : Finset J, Subgroup.closure (F : Set J) = ⊤ ∧ F.card ≤ sharpFloor 5) ∨
-      ∃ j : CFSG.Index, RemainingModel j ∧ Nonempty (D.Simple ≃* j.Model) := by
-  rcases genRank_le_sharpFloor_or_actual_remaining_model J D hCFSG with hg | hm
-  · obtain ⟨F,hcard,hgen⟩ := MarkedC4.genRank_spec (G := J)
-    exact Or.inl ⟨F,hgen,hcard.le.trans hg⟩
-  · exact Or.inr hm
-
 end SymmetricSubgroupAsymptotics.NaturalDegreeFiveSocleOrdinaryGenerators

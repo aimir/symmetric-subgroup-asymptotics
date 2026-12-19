@@ -1,4 +1,6 @@
-import SymmetricSubgroupAsymptotics.GroupTheory.ScalarFourCentralColdTwoCount
+import SymmetricSubgroupAsymptotics.GroupTheory.ScalarFourHeadCount
+import SymmetricSubgroupAsymptotics.GroupTheory.NaturalFourNormalChains
+import SymmetricSubgroupAsymptotics.GroupTheory.NormalGeneratorTypeSharing
 import SymmetricSubgroupAsymptotics.GroupTheory.FiniteTopKernelRankHotTail
 
 /-! The complete source sum for an actual central-repeat target. The hot
@@ -45,17 +47,4 @@ theorem raw_summed_count_of_cold
   rw [← Finset.sum_filter_add_sum_filter_not Finset.univ hot]
   exact add_le_add hh hcold
 
-theorem raw_summed_count_two (D : ScalarFourCentralTopCoordinates Q T c d)
-    (hc : c≤2) (hd : d≤2)
-    (f : T →* Equiv.Perm (Fin 3)) (hf : Function.Injective f)
-    (hZmud : ZmudFaithfulCharacterTupleInput) (lit : PreE7CharacterLiterature)
-    (m : ℕ) (hQ : Nat.card Q≤2^m) (b : ℕ) :
-    (∑ J : Subgroup (Equiv.Perm (Fin b)), (Nat.card (GroupEpimorphism J Q) : ℝ)) ≤
-      (Nat.factorial b : ℝ)^(m+Nat.card T) *
-        ((2 : ℝ)^(-((rankTail51Tilt b : ℝ)*(51/200)*b))*
-          (subgroupCount (b+2*rankTail51Tilt b) : ℝ)) +
-      (subgroupCount b : ℝ)*(D.coldCoefficient*(2 : ℝ)^(coldSlopeTwo*b)) := by
-  exact raw_summed_count_of_cold (T := T) D.coldCoefficient coldSlopeTwo
-    (by unfold coldCoefficient; positivity)
-    (fun b J hJ => D.cold_envelope_two hc hd f hf hZmud lit b J hJ) m hQ b
 end SymmetricSubgroupAsymptotics.ScalarFourCentralTopCoordinates

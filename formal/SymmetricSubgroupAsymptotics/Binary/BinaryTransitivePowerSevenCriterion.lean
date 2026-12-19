@@ -1,7 +1,7 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Binary.BinarySevenCharacterEnvelope
-public import SymmetricSubgroupAsymptotics.Binary.BinaryTransitiveCentralCriterion
+public import SymmetricSubgroupAsymptotics.Binary.FaithfulTransitiveCentralCard
 
 @[expose] public section
 
@@ -47,25 +47,6 @@ theorem binarySeven_character_gap_power_degree (k z : ℕ)
 variable {G X : Type*} [Group G] [Finite G]
     [MulAction G X] [FaithfulSMul G X] [MulAction.IsPretransitive G X]
     [Finite X] [Nonempty X]
-
-/-- The original faithful transitive action determines the central rank.
-The group need not be binary for this algebraic criterion alone. -/
-def binaryTransitivePower_sevenCharacterCriterion (k : ℕ) (hk : 4≤k)
-    (hdegree : Nat.card X=2^k) (hlarge : 2^k<Nat.card G) :
-    BinarySevenCharacterCriterion G (2^k) where
-  dimension := Module.finrank (ZMod 2) (Additive (binaryCentralOmega G))
-  cardinal := binaryCentralOmega_card_eq_pow_finrank
-  gap := binarySeven_character_gap_power_degree k _ hk
-    (binaryCentralOmega_finrank_lt_of_nonregular (G := G) (X := X) k hdegree
-      (by simpa only [hdegree] using hlarge))
-
-/-- The literal original bottom quotient is transported only by quotientBot. -/
-def binaryTransitivePower_botSevenCharacterCriterion (k : ℕ) (hk : 4≤k)
-    (U : Subgroup (Equiv.Perm (Fin (2^k))))
-    [MulAction.IsPretransitive U (Fin (2^k))] (hlarge : 2^k<Nat.card U) :
-    BinarySevenCharacterCriterion (U⧸(⊥:Subgroup U)) (2^k) :=
-  (binaryTransitivePower_sevenCharacterCriterion (G := U) (X := Fin (2^k))
-    k hk (Nat.card_fin _) hlarge).transport (QuotientGroup.quotientBot (G := U)).symm
 
 end SymmetricSubgroupAsymptotics
 

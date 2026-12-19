@@ -1,12 +1,7 @@
 {
   "upstream_commit": "25507f8795f2e499b392f3312a576538e1c5ef78",
-  "transformation": "Import module paths CFSG[.*] are prefixed with SymmetricSubgroupAsymptotics.External.. For Lean 4.35.0 each file is a module: `module`, `public import`, and its body in `@[expose] public section`; Models/Sporadic.lean states its Fintype instance explicitly instead of deriving it. The upstream root module CFSG.lean and its audit CFSG/Audit.lean are not used. Mathematical declarations unchanged.",
+  "transformation": "Import module paths CFSG[.*] are prefixed with SymmetricSubgroupAsymptotics.External.. For Lean 4.35.0 each file is a module: `module`, `public import`, and its body in `@[expose] public section`; Models/Sporadic.lean states its Fintype instance explicitly instead of deriving it. The upstream root module CFSG.lean, its audit CFSG/Audit.lean and its classification statement CFSG/Classification.lean are not used. Mathematical declarations unchanged.",
   "files": {
-    "CFSG/Classification.lean": {
-      "upstream_sha256": "fdd086d935abe80028ee4fc479577f2c7f07e5e9ee9ce50da14885a3672827a0",
-      "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Classification.lean",
-      "local_sha256": "14aefe97a7891c445154a2c947171408bfa9c3effa06f60a794c698c25836cf2"
-    },
     "CFSG/Index.lean": {
       "upstream_sha256": "7e12dc89e8012468765d9e7f8923ace24b05637524433e2a4cb39fe6b878f0f4",
       "local_path": "formal/SymmetricSubgroupAsymptotics/External/CFSG/Index.lean",

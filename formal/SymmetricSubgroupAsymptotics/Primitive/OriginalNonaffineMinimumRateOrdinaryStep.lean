@@ -88,30 +88,4 @@ theorem genRank_le_ceiling_of_actual_packet (i : block.Points)
   change (MarkedC4.genRank J : ℝ) ≤ (traceyPermutationGeneratorCeiling n : ℝ) at hh
   exact_mod_cast hh
 
-/-- The final minimum-rate reduction supplies every available model packet
-itself. Only the literal remaining model tag and SAME factor equivalence
-are returned; no user callback on models is added. -/
-theorem genRank_le_ceiling_or_actual_remaining_model (hCFSG : CFSG.CFSGClassification)
-    (i : block.Points) (hr : 128 ≤ Nat.card block.Fibre)
-    (hbelow : SmallerTransitiveRankBound n) :
-    MarkedC4.genRank J ≤ traceyPermutationGeneratorCeiling n ∨
-      ∃ j : CFSG.Index, RemainingModel j ∧ Nonempty (D.Simple ≃* j.Model) := by
-  rcases CFSGSimpleIndexPacketOrTitsSporadic.factor_packet_or_actual_remaining_model D hCFSG with
-    hpacket | hremaining
-  · obtain ⟨ell,hell⟩ := exists_leastProperIndex D.Simple
-    obtain ⟨horder,houter⟩ := hpacket ell hell
-    exact Or.inl (genRank_le_ceiling_of_actual_packet J block D i hr hbelow ell hell horder houter)
-  · exact Or.inr hremaining
-
-theorem exists_generating_finset_or_actual_remaining_model (hCFSG : CFSG.CFSGClassification)
-    (i : block.Points) (hr : 128 ≤ Nat.card block.Fibre)
-    (hbelow : SmallerTransitiveRankBound n) :
-    (∃ F : Finset J, Subgroup.closure (F : Set J) = ⊤ ∧
-      F.card ≤ traceyPermutationGeneratorCeiling n) ∨
-      ∃ j : CFSG.Index, RemainingModel j ∧ Nonempty (D.Simple ≃* j.Model) := by
-  rcases genRank_le_ceiling_or_actual_remaining_model J block D hCFSG i hr hbelow with h | h
-  · obtain ⟨F,hcard,hgen⟩ := MarkedC4.genRank_spec (G := J)
-    exact Or.inl ⟨F,hgen,hcard.le.trans h⟩
-  · exact Or.inr h
-
 end SymmetricSubgroupAsymptotics.OriginalNonaffineMinimumRateOrdinaryStep

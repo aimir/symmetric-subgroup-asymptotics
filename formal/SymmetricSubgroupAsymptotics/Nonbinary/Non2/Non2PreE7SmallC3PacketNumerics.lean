@@ -147,69 +147,6 @@ private theorem pureProfile_normalized_le {n : ℕ}
   push_cast at h ⊢
   exact div_le_div_of_nonneg_right h (exactBenchmark_pos n).le
 
-theorem preE7SmallC3PacketRatio_recurrence
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    (n : ℕ) :
-    preE7SmallC3PacketRatio n ≤ preE7SmallC3PureScalar n +
-      ∑ m ∈ Finset.range n,
-        preE7SmallC3PositiveKernel n m * ordinarySubgroupRatio m := by
-  have hpure := preE7SmallC3PacketPure_card_le n
-  have hpos := preE7SmallC3PacketPositive_card_le
-    hChief hWeight hPrimitive h18 n
-  have hsplit := preE7SmallC3Packet_card_eq n
-  have hcard : (Nat.card (PreE7SmallC3PacketSubgroupSet n) : ℝ) ≤
-      (∑ p : RepeatedC3PureProfileIndex n,
-        Nat.card (AssembledOrbitProfileOn
-          (RepeatedC3PureProfile.modelPredicate p.c) (Fin n))) +
-      ∑ p : RepeatedC3PositiveProfileIndex n,
-        Nat.card (AssembledOrbitProfileOn
-          (RepeatedC3TailProfile.modelPredicate p.c
-            (3 * p.m / 20) p.m) (Fin n)) := by
-    exact_mod_cast (show Nat.card (PreE7SmallC3PacketSubgroupSet n) ≤ _ by
-      rw [hsplit]
-      exact Nat.add_le_add hpure hpos)
-  have hbench := exactBenchmark_pos n
-  apply (div_le_div_of_nonneg_right hcard hbench.le).trans
-  rw [add_div]
-  push_cast
-  rw [Finset.sum_div, Finset.sum_div]
-  have hpure' :
-      (∑ p : RepeatedC3PureProfileIndex n,
-        (Nat.card (AssembledOrbitProfileOn
-          (RepeatedC3PureProfile.modelPredicate p.c) (Fin n)) : ℝ) /
-            exactBenchmark n) ≤ preE7SmallC3PureScalar n := by
-    unfold preE7SmallC3PureScalar
-    exact Finset.sum_le_sum (fun p _ => by
-      simpa only [Nat.cast_add, Nat.cast_one] using! pureProfile_normalized_le p)
-  have hpos' :
-      (∑ p : RepeatedC3PositiveProfileIndex n,
-        (Nat.card (AssembledOrbitProfileOn
-          (RepeatedC3TailProfile.modelPredicate p.c
-            (3 * p.m / 20) p.m) (Fin n)) : ℝ) /
-              exactBenchmark n) ≤
-        ∑ m ∈ Finset.range n,
-          preE7SmallC3PositiveKernel n m * ordinarySubgroupRatio m := by
-    calc
-      _ ≤ ∑ p : RepeatedC3PositiveProfileIndex n,
-          preE7SmallC3PositiveCoefficient p * ordinarySubgroupRatio p.m :=
-        Finset.sum_le_sum (fun p _ => positiveProfile_normalized_le p)
-      _ = _ := by
-        unfold preE7SmallC3PositiveKernel
-        symm
-        simp_rw [Finset.sum_mul]
-        rw [Finset.sum_comm]
-        apply Finset.sum_congr rfl
-        intro p _
-        have hpm : (p.m : ℕ) < n := by
-          have hc : 0 < (p.c : ℕ) := p.c_pos
-          have hn := p.degree_eq
-          omega
-        simp [hpm]
-  exact add_le_add hpure' hpos'
-
 theorem preE7SmallC3PositiveKernel_nonneg (n m : ℕ) :
     0 ≤ preE7SmallC3PositiveKernel n m := by
   unfold preE7SmallC3PositiveKernel preE7SmallC3PositiveCoefficient
@@ -689,56 +626,6 @@ theorem pureScalar_eventually :
         (inv_nonneg.mpr euler_positive.le)
     _ ≤ _ := mul_le_mul_of_nonneg_left hpow
       (inv_nonneg.mpr euler_positive.le)
-
-/-- Complete forward estimate for the global degree-three packet.  Its
-positive tails recurse only to their literal smaller complement degree; the
-empty-tail endpoint is the exponentially decaying scalar. -/
-noncomputable def preE7SmallC3Packet_exponentialForwardEstimate
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound) :
-    OrdinaryFrontierClosure.ExponentialForwardEstimate
-      preE7SmallC3PacketRatio := by
-  let es := eventually_atTop.mp pureScalar_eventually
-  let er := eventually_atTop.mp positiveKernel_row_eventually
-  let Ns : ℕ := es.choose
-  let Nr : ℕ := er.choose
-  have hs := es.choose_spec
-  have hr := er.choose_spec
-  let Cs : ℝ := eulerProduct⁻¹
-  let Cr : ℝ := 4 * eulerProduct⁻¹ ^ 2 * (2 : ℝ) ^ 11
-  refine
-    { scalar := preE7SmallC3PureScalar
-      kernel := preE7SmallC3PositiveKernel
-      threshold := max Ns Nr
-      rate := 1 / 1000
-      scalarConst := Cs
-      rowConst := Cr
-      rate_pos := by norm_num
-      scalarConst_pos := by dsimp [Cs]; positivity [euler_positive]
-      rowConst_nonneg := by dsimp [Cr]; positivity [euler_positive]
-      kernel_nonneg := ?_
-      recurrence := ?_
-      scalar_decay := ?_
-      row_decay := ?_ }
-  · intro n hn m hm
-    exact preE7SmallC3PositiveKernel_nonneg n m
-  · intro n hn
-    exact preE7SmallC3PacketRatio_recurrence
-      hChief hWeight hPrimitive h18 n
-  · intro n hn
-    exact hs n ((le_max_left Ns Nr).trans hn)
-  · intro n hn
-    have hrow := hr n ((le_max_right Ns Nr).trans hn)
-    have hn0 : (0 : ℝ) ≤ n := by positivity
-    have hpow :
-        (2 : ℝ) ^ (-(1 / 500 : ℝ) * n) ≤
-          (2 : ℝ) ^ (-(1 / 1000 : ℝ) * n) := by
-      apply Real.rpow_le_rpow_of_exponent_le (by norm_num : (1 : ℝ) ≤ 2)
-      nlinarith
-    exact hrow.trans (mul_le_mul_of_nonneg_left hpow
-      (by positivity [euler_positive]))
 
 end Non2UnipotentPrefixFiniteMenu
 end SymmetricSubgroupAsymptotics

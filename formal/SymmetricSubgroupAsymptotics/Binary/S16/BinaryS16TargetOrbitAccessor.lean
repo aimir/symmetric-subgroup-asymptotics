@@ -1,7 +1,7 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Binary.Carrier.BinaryCarrierOriginalLabelTargetAccessors
-public import SymmetricSubgroupAsymptotics.Binary.S16.BinaryS16TargetCastAccessor
+public import SymmetricSubgroupAsymptotics.Binary.S16.BinaryS16DirectPhysicalTarget
 
 @[expose] public section
 
@@ -28,7 +28,6 @@ open BinaryCarrierOriginalLabelTargetAccessors
 open BinaryCarrierOriginalLabelWordTarget
 open BinaryCarrierProfileTransport
 open BinaryS16DirectPhysicalTarget
-open BinaryS16TargetCastAccessor
 
 variable {N : ℕ} (C : BinaryS16DirectFixedSupportClosure.SupportIndex N)
 

@@ -1,7 +1,6 @@
 module
 
 public import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineImprimitiveBlockTransfer
-public import SymmetricSubgroupAsymptotics.Primitive.Affine.ElementaryGroupSocle
 public import SymmetricSubgroupAsymptotics.Primitive.Affine.FiniteSocleNormalGenerators
 public import SymmetricSubgroupAsymptotics.GroupTheory.NormalGeneratorTypeSharing
 public import SymmetricSubgroupAsymptotics.GroupTheory.PrimePrimarySocleTypeSharing
@@ -404,43 +403,6 @@ theorem degreeNine_translationSection_commutator_full_of_relativeHead_zero
       (degreeNineTranslationImage_pow_three block P hr N x)
   · exact hzero
 
-/-- Every quotient translation image is its own socle. -/
-theorem degreeNineTranslationImage_socle_eq_top
-    (hr : Nat.card block.Fibre = 9)
-    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U)) :
-    finiteGroupSocle (degreeNineTranslationImage block P N) = ⊤ := by
-  letI : IsMulCommutative (degreeNineTranslationImage block P N) :=
-    IsMulCommutative.of_comm fun x y =>
-      (degreeNineTranslationImage_commute block P N x y).eq
-  exact finiteGroupSocle_eq_top_of_prime_exponent
-    (degreeNineTranslationImage block P N) 3 (by norm_num)
-      (degreeNineTranslationImage_pow_three block P hr N)
-
-/-- Any subgroup of the quotient translation image is commutative and has
-exponent three.  This is the reusable form needed for the socle cut. -/
-theorem degreeNineTranslationSubgroup_socle_eq_top
-    (hr : Nat.card block.Fibre = 9)
-    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U))
-    (H : Subgroup (preE7NonPairAction w U ⧸ N.1))
-    (hH : H ≤ degreeNineTranslationImage block P N) :
-    finiteGroupSocle H = ⊤ := by
-  have hcomm : ∀ x y : H, x * y = y * x := by
-    intro x y
-    apply Subtype.ext
-    let x' : degreeNineTranslationImage block P N := ⟨x.1, hH x.2⟩
-    let y' : degreeNineTranslationImage block P N := ⟨y.1, hH y.2⟩
-    change x.1 * y.1 = y.1 * x.1
-    simpa only [x', y'] using! congrArg Subtype.val
-      (degreeNineTranslationImage_commute block P N x' y').eq
-  letI : IsMulCommutative H := IsMulCommutative.of_comm hcomm
-  apply finiteGroupSocle_eq_top_of_prime_exponent H 3 (by norm_num)
-  intro x
-  apply Subtype.ext
-  let x' : degreeNineTranslationImage block P N := ⟨x.1, hH x.2⟩
-  change x.1 ^ 3 = 1
-  simpa only [x'] using! congrArg Subtype.val
-    (degreeNineTranslationImage_pow_three block P hr N x')
-
 /-- Passing the actual translation intersection to a normal quotient cannot
 increase its order. -/
 theorem degreeNine_translationImage_card_le
@@ -462,16 +424,6 @@ theorem degreeNine_socle_inter_translationImage_card_le
       9 ^ Nat.card block.Points :=
   (MarkedC4.natCard_le_of_subgroup_le _ _ inf_le_right).trans
     (degreeNine_translationImage_card_le block P hr N)
-
-/-- The translation-intersection term in the socle filtration is elementary
-abelian of exponent three, hence is its own finite-group socle. -/
-theorem degreeNine_socle_inter_translationImage_socle_eq_top
-    (hr : Nat.card block.Fibre = 9)
-    (N : DegreeNineSocleNormalAxis (preE7NonPairAction w U)) :
-    finiteGroupSocle
-      ↥(finiteGroupSocle (preE7NonPairAction w U ⧸ N.1) ⊓
-        degreeNineTranslationImage block P N) = ⊤ :=
-  degreeNineTranslationSubgroup_socle_eq_top block P hr N _ inf_le_right
 
 /-- The image term in the socle filtration over the retained translation
 subgroup. -/

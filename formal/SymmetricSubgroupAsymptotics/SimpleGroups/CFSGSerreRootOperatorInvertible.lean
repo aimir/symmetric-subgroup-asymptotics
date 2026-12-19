@@ -2,7 +2,9 @@ module
 
 public import SymmetricSubgroupAsymptotics.SimpleGroups.CFSGSerreDividedPowerLocalFiniteness
 public import SymmetricSubgroupAsymptotics.SimpleGroups.CFSGSerreLocallyUnipotent
-public import SymmetricSubgroupAsymptotics.SimpleGroups.CFSGSerreRootDirection
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+public import Mathlib.GroupTheory.Solvable
 
 @[expose] public section
 
@@ -85,9 +87,5 @@ theorem rootElement_lifts (negative : Bool) (i : Fin n) (t : K) :
 theorem rootEquiv_mem_model (negative : Bool) (i : Fin n) (t : K) :
     rootEquiv A K negative i t ∈ subgroup A K :=
   Subgroup.subset_closure ⟨negative, i, t, rfl⟩
-
-theorem rootEquiv_commute (negative : Bool) (i : Fin n) (a b : K) :
-    Commute (rootEquiv A K negative i a) (rootEquiv A K negative i b) :=
-  rootElements_commute A K negative i a b _ _ rfl rfl
 
 end SymmetricSubgroupAsymptotics.CFSGSerreLocalNilpotence

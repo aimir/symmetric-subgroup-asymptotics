@@ -131,13 +131,4 @@ theorem genRank_le_three_of_pair_family (j : CFSG.Index) (hj : PairFamily j)
   | tits => exact hj.elim
   | sporadic s => exact hj.elim
 
-theorem genRank_le_three_or_actual_remaining_model (hCFSG : CFSG.CFSGClassification)
-    (hdegree : Nat.card X = 8) (hnotSixteen : ¬16 ∣ Nat.card G) :
-    MarkedC4.genRank G ≤ 3 ∨
-      ∃ j : CFSG.Index, RemainingModel j ∧ Nonempty (D.Simple ≃* j.Model) := by
-  rcases PrimitiveSocleNonpairDegreeTwentyFour.pair_family_or_actual_remaining_of_degree_below_twenty_four
-    D hCFSG (by omega) with ⟨j,hj,⟨e⟩⟩ | hm
-  · exact Or.inl (genRank_le_three_of_pair_family D j hj e hdegree hnotSixteen)
-  · exact Or.inr hm
-
 end SymmetricSubgroupAsymptotics.PrimitiveSoclePairedDegreeEightOrdinary

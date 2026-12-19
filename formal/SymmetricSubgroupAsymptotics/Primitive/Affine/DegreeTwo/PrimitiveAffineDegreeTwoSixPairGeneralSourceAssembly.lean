@@ -1,5 +1,4 @@
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoPairTopCatalogues
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoSixPairSourceCatalogue
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoRelativeKernelAnchor
 
 /-! The exact six-pair residual endpoint accepts any already integrated
 source/Yoneda alternative on the ACTUAL representative. This permits
@@ -29,9 +28,6 @@ def degreeTwoSixPairGeneralSource_of_table
   have hi : p=T.representative i := Classical.choose_spec (coverage p)
   rw [hi]
   exact T.source i
-
-def degreeTwoSixPairGeneralSource_of_B6 (source : DegreeTwoSixPairRepresentativeB6Source) :
-    DegreeTwoSixPairRepresentativeSource := fun p => .inl (.b6 (source p))
 
 namespace PrimitiveAffineImprimitiveBlockTransfer.DegreeTwoGeneralSourceResidualAssembly
 

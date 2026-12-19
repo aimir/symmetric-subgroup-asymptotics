@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGTwoBinaryPowerGenerators
-import SymmetricSubgroupAsymptotics.SimpleGroups.CFSGMatrixOddRotationBinaryFrames
+import SymmetricSubgroupAsymptotics.SimpleGroups.CFSGOddRotationBinaryFrames
 import SymmetricSubgroupAsymptotics.GroupTheory.SylowTwoNormalizerOfOddOrderSolvability
 
 /-! Exact checked binary-power and Bray proof bodies, isolating their sole

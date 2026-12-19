@@ -1,4 +1,5 @@
-import SymmetricSubgroupAsymptotics.GroupTheory.C2WreathNormalCover
+import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7C2Wreath
+import SymmetricSubgroupAsymptotics.GroupTheory.NormalGeneratorQuotientSocles
 
 /-! Lift a local normal-cover epimorphism through the actual two-point
 wreath product. The literal kernel is retained, and a positive uniform
@@ -58,40 +59,6 @@ theorem mapLocal_ker (π : A →* Q) :
     apply SemidirectProduct.ext
     · exact Prod.ext hv.1 hv.2
     · rfl
-
-theorem normal_generating_tuples_of_local_normal_cover [Nontrivial A]
-    (π : A →* Q) (hπ : Function.Surjective π)
-    (hcenter : Subgroup.center A = ⊥) (hker : π.ker ≠ ⊥)
-    (hcover : ∀ K : Subgroup A, K.Normal → K ≠ ⊥ → π.ker ≤ K)
-    {t : ℕ} (ht : 0 < t)
-    (hQ : ∀ M : Subgroup (W Q), M.Normal →
-      ∃ x : Fin t → W Q, Subgroup.normalClosure (Set.range x) = M) :
-    ∀ N : Subgroup (W A), N.Normal →
-      ∃ x : Fin t → W A, Subgroup.normalClosure (Set.range x) = N := by
-  obtain ⟨a, ha, ha1⟩ := π.ker.bot_or_exists_ne_one.resolve_left hker
-  have hw : (inl (a, 1) : W A) ∈ (mapLocal π).ker := by
-    rw [mapLocal_ker]
-    exact ⟨(a, 1), ⟨ha, π.ker.one_mem⟩, rfl⟩
-  have hw1 : (inl (a, 1) : W A) ≠ 1 := by
-    intro h
-    exact ha1 (congrArg (fun g : W A ↦ g.left.1) h)
-  apply normal_generating_tuples_of_kernel_normal_cover
-    (mapLocal π) (mapLocal_surjective π hπ) (inl (a, 1)) hw hw1 ?_ ht hQ
-  intro N hN hNb
-  rw [mapLocal_ker]
-  exact product_normal_cover hcenter π.ker hcover N hN hNb
-
-theorem quotientSocle_of_local_normal_cover [Nontrivial A]
-    (π : A →* Q) (hπ : Function.Surjective π)
-    (hcenter : Subgroup.center A = ⊥) (hker : π.ker ≠ ⊥)
-    (hcover : ∀ K : Subgroup A, K.Normal → K ≠ ⊥ → π.ker ≤ K)
-    {t : ℕ} (ht : 0 < t)
-    (hQ : ∀ M : Subgroup (W Q), M.Normal →
-      ∃ x : Fin t → W Q, Subgroup.normalClosure (Set.range x) = M)
-    (N : Subgroup (W A)) [N.Normal] :
-    SocleNormalGeneratorBound (W A ⧸ N) t :=
-  quotientSocleNormalGeneratorBound_of_normal_generating_tuples
-    (normal_generating_tuples_of_local_normal_cover π hπ hcenter hker hcover ht hQ) N
 
 end C2Wreath
 end SymmetricSubgroupAsymptotics

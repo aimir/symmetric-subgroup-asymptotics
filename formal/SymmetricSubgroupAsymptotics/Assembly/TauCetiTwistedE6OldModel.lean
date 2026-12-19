@@ -2,7 +2,7 @@ import SymmetricSubgroupAsymptotics.Assembly.TauCetiTwistedE6OriginalAdjointFixe
 import CFSG.Adapters.TauCetiExceptional.TwistedE6Push
 import Lean.Elab.Tactic.Omega
 import CFSG.Adapters.TauCetiExceptional.BigCellG2Three
-import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGEvenFiniteFieldFrobeniusNarrowE
+import CFSG.LocalAnalysis.ComponentInitial.FieldFiniteAutomorphism
 import CFSG.Adapters.TauCetiExceptional.EvenDegree
 import CFSG.Adapters.TauCetiExceptional.EvenConj
 import CFSG.Adapters.TauCetiExceptional.BigCellEndgameE

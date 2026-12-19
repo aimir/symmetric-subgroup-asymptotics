@@ -96,33 +96,4 @@ theorem join_eq_top (a b : G) (m : ℕ)
     subst x
     exact hbH
 
-/-- The binary-power equation is a whole-element certificate premise.
-No particular model is claimed to satisfy it by this generic theorem. -/
-theorem goodSylowPrime {G : Type} [Group G] [Finite G]
-    (hCFSG : CFSG.CFSGClassification) (a b : G) (m k : ℕ)
-    (ha : a^2=1) (hrotation : (a*(b⁻¹*a*b))^(2*m+1)=1)
-    (hc : (brayElement a b m)^(2^k)=1)
-    (hgen : Subgroup.closure ({a,b} : Set G)=⊤) : GoodSylowPrime G 2 := by
-  let c := brayElement a b m
-  have ha' : a^(2^(k+1))=1 := by
-    rw [pow_succ,Nat.mul_comm (2^k) 2,pow_mul,ha,one_pow]
-  have hc' : c^(2^(k+1))=1 := by
-    change (brayElement a b m)^(2^(k+1))=1
-    rw [pow_succ,pow_mul,hc,one_pow]
-  let F : Frame (pair a c) :=
-    { exponent := k+1
-      power i := by
-        cases i with
-        | false => exact ha'
-        | true => exact hc'
-      commute i j := by
-        cases i <;> cases j
-        · exact Commute.refl _
-        · exact bray_commute a b m ha hrotation
-        · exact (bray_commute a b m ha hrotation).symm
-        · exact Commute.refl _ }
-  let U := Subgroup.closure (Set.range (pair a c))
-  exact goodSylowTwo_of_two_binary_subgroups hCFSG U (U.map (MulAut.conj b⁻¹).toMonoidHom)
-    F.isPGroup (F.isPGroup.map _) (join_eq_top a b m hgen)
-
 end SymmetricSubgroupAsymptotics.CFSGOddRotationBinaryFrames

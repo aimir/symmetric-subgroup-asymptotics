@@ -1,5 +1,6 @@
 import SymmetricSubgroupAsymptotics.GroupTheory.IndependentSpanComplementCardinality
-import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.LinearCentralizerTwoPairEvaluation
+import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.LinearCentralizerSparseEvaluation
+import Mathlib.Tactic.FinCases
 
 /-! Two actual independent two-vector strings constrain the second free
 image to the complement of the first image plane. This counts sparse

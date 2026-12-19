@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.GroupTheory.FaithfulBinaryPlaneOrderSixNoncommutative
+import SymmetricSubgroupAsymptotics.Binary.Plane.BinaryPlaneOrderThreeRepresentation
 
 /-! Kernel-checked cardinality and local binary-plane comparisons.
 This narrow replacement keeps the older declarations unchanged. The new
@@ -147,58 +147,6 @@ noncomputable def representationEquiv_of_card_three_or_six_at
   by_cases h3 : Nat.card G = 3
   · exact binaryPlaneRepresentationEquiv_of_card_three rho sigma h3 hV hW hrho hsigma
   · exact representationEquiv_of_card_six rho sigma (hG.resolve_left h3) hV hW hrho hsigma
-
-theorem not_commutative_of_card_six
-    {G V : Type} [Group G] [Finite G]
-    [AddCommGroup V] [Module (ZMod 2) V]
-    [FiniteDimensional (ZMod 2) V]
-    (rho : Representation (ZMod 2) G V)
-    (hG : Nat.card G = 6)
-    (hV : Module.finrank (ZMod 2) V = 2)
-    (hrho : Function.Injective rho) :
-    ¬ IsMulCommutative G := by
-  let e : V ≃ₗ[ZMod 2] OrderThreeBinaryPlane :=
-    LinearEquiv.ofFinrankEq V OrderThreeBinaryPlane (by
-      rw [hV, Module.finrank_pi]
-      simp)
-  let phi := coordinateGeneralLinearRepresentation rho e
-  have hphi : Function.Injective phi := by
-    intro g h hgh
-    apply hrho
-    have hunits : representationGeneralLinear rho g =
-        representationGeneralLinear rho h := by
-      apply (LinearMap.GeneralLinearGroup.congrLinearEquiv e).injective
-      simpa only [phi, coordinateGeneralLinearRepresentation,
-        MonoidHom.comp_apply] using! hgh
-    simpa only [representationGeneralLinear] using! congrArg Units.val hunits
-  let glEquiv := Matrix.GeneralLinearGroup.toLin
-    (n := Fin 2) (R := ZMod 2)
-  letI : Finite BinaryPlaneGL :=
-    Finite.of_surjective glEquiv glEquiv.surjective
-  have hbij : Function.Bijective phi :=
-    (Nat.bijective_iff_injective_and_card phi).mpr
-      ⟨hphi, hG.trans card.symm⟩
-  intro hcomm
-  apply binaryPlaneGL_not_isMulCommutative
-  refine { is_comm.comm := fun A B => ?_ }
-  obtain ⟨a, rfl⟩ := hbij.surjective A
-  obtain ⟨b, rfl⟩ := hbij.surjective B
-  rw [← map_mul, ← map_mul, hcomm.is_comm.comm a b]
-
-theorem not_commutative_of_card_six_at
-    {p : ℕ} [Fact p.Prime]
-    {G V : Type} [Group G] [Finite G]
-    [AddCommGroup V] [Module (ZMod p) V]
-    [FiniteDimensional (ZMod p) V]
-    (hp : p = 2)
-    (rho : Representation (ZMod p) G V)
-    (hG : Nat.card G = 6)
-    (hV : Module.finrank (ZMod p) V = 2)
-    (hrho : Function.Injective rho) :
-    ¬ IsMulCommutative G := by
-  subst p
-  exact not_commutative_of_card_six
-    rho hG hV hrho
 
 end SymmetricSubgroupAsymptotics.BinaryPlaneKernelClassification
 

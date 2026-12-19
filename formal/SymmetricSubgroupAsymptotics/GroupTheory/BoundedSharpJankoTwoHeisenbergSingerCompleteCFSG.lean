@@ -45,20 +45,4 @@ theorem not_actual_residual (hhi : n ≤ 21) : ¬ActualResidual J := by
   · exact not_primitive_residual J hhi hp
   · exact not_original_nonaffine_residual J hb
 
-theorem genRank_le_sharpFloor
-    (hCFSG : CFSG.CFSGClassification) (hlo : 4 ≤ n) (hhi : n ≤ 21)
-    (ht : MulAction.IsPretransitive J (Fin n)) :
-    MarkedC4.genRank J ≤ sharpFloor n := by
-  rcases BoundedSharpCoTwoPrimeTwentyThreeExcludedActualResidual.genRank_le_sharpFloor_or_actual_residual
-    J hCFSG hlo hhi ht with hpaid | hbad
-  · exact hpaid
-  · exact False.elim (not_actual_residual J hhi hbad)
-
-theorem exists_generating_finset
-    (hCFSG : CFSG.CFSGClassification) (hlo : 4 ≤ n) (hhi : n ≤ 21)
-    (ht : MulAction.IsPretransitive J (Fin n)) :
-    ∃ U : Finset J,Subgroup.closure (U : Set J)=⊤ ∧ U.card ≤ sharpFloor n := by
-  obtain ⟨U,hcard,hgen⟩ := MarkedC4.genRank_spec (G := J)
-  exact ⟨U,hgen,hcard.le.trans (genRank_le_sharpFloor J hCFSG hlo hhi ht)⟩
-
 end SymmetricSubgroupAsymptotics.BoundedSharpJankoTwoHeisenbergSingerCompleteCFSG

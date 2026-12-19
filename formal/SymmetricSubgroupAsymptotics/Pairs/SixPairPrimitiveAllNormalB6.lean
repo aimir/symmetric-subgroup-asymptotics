@@ -1,4 +1,10 @@
-import SymmetricSubgroupAsymptotics.Primitive.PrimitiveSixOriginalQuotientDichotomy
+import SymmetricSubgroupAsymptotics.GroupTheory.NormalChainSocleGenerators
+import SymmetricSubgroupAsymptotics.GroupTheory.FiniteNormalChainGenerators
+import SymmetricSubgroupAsymptotics.Primitive.PrimitiveSixSocleMapBridge
+import SymmetricSubgroupAsymptotics.Binary.OriginalKernelElementaryChart
+import SymmetricSubgroupAsymptotics.Binary.OriginalKernelSectionUniform
+import SymmetricSubgroupAsymptotics.Binary.OriginalKernelSmallTopQuotientCard
+import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoSixPairCharacterOnlySource
 import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairLargeSectionCharacter
 import SymmetricSubgroupAsymptotics.Binary.Pair.BinaryPairUniformQuotientSocles
 
@@ -59,26 +65,5 @@ private theorem kernel_uniform
       (permutationFunctionRepresentation (ZMod 2) F.top.range (Fin 6)) :=
     { toLinearMap := F.kernelSpace.subtype, isIntertwining' _ := rfl }
   exact hu.of_injective j (fun _ _ h => Subtype.ext h)
-
-/-- No finite normal menu or per-normal source bound is an input. -/
-def actionCertificate [MulAction.IsPreprimitive F.top.range (Fin 6)]
-    (h6 : PublishedPrimitiveDegreeSixClassification)
-    (hZmud : ZmudFaithfulCharacterTupleInput)
-    (hu : UniformSubrepresentationGeneratorBound
-      (permutationFunctionRepresentation (ZMod 2) F.top.range (Fin 6)) 1) :
-    PreE7B6ActionCertificate U where
-  blockChart := sixPairBlockChart F
-  preserves := sixPairBlockChart_preserves F
-  quotient N := by
-    letI := N.2
-    letI : Finite (kernelModule F) := by
-      change Finite F.kernelSpace
-      infer_instance
-    letI : FiniteDimensional (ZMod 2) (kernelModule F) := by
-      change FiniteDimensional (ZMod 2) F.kernelSpace
-      infer_instance
-    exact PrimitiveSixOriginalQuotientDichotomy.quotientCertificate
-      h6 F.top.rangeRestrict F.top.rangeRestrict_surjective (kernelModule F)
-      (originalKernelChart F) (kernel_uniform F hu) hZmud N.1
 
 end SymmetricSubgroupAsymptotics.SixPairPrimitiveAllNormalB6

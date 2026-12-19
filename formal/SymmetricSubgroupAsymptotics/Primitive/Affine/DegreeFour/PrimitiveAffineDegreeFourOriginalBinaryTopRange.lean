@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeFour.PrimitiveAffineDegreeFourOriginalBinaryTopInjection
-import SymmetricSubgroupAsymptotics.Primitive.Affine.OriginalRetainedTopQuotientEvaluation
+import SymmetricSubgroupAsymptotics.GroupTheory.OriginalRetainedTopQuotientEquiv
 
 /-! Actual normal binary image of the named top injection. -/
 set_option autoImplicit false

@@ -1,4 +1,6 @@
-import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGTransitiveSubquadraticCount
+import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGPrimitiveSubquadraticCount
+import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGUniformPrimitiveWreathFamilyCount
+import SymmetricSubgroupAsymptotics.Counting.LabelledTransitiveBlockCodeCardinality
 import SymmetricSubgroupAsymptotics.Assembly.NativeExtendedCatalogueWeakGeneratorBudget
 import SymmetricSubgroupAsymptotics.Assembly.NativeExtendedCatalogueFiniteSimpleBudgets
 
@@ -165,7 +167,6 @@ theorem bounded_permutation_locals (remaining : NativeExtendedCatalogueLMMNumeri
 end SymmetricSubgroupAsymptotics.NativeExtendedCatalogueLMM.ActualFullWreathFiniteLocalMenuSubquadratic
 
 namespace SymmetricSubgroupAsymptotics.NativeExtendedCatalogueLMM.CFSGActualAffineWreathLargeLocal
-open _root_.SymmetricSubgroupAsymptotics.CFSGActualAffineWreathLargeLocal
 theorem uniform_large_local (remaining : NativeExtendedCatalogueLMMNumericalCallback) (hclass : CFSGCatalogueWithNativeGTwoFFour.Classification) (ε : ℝ) (hε : 0<ε) :
     ∃ R0 : ℕ, ∀ {R X : Type} [Group R] [Finite R] [Finite X] [MulAction R X]
       [FaithfulSMul R X] (P : PrimitiveAffineProfile R X) (x : X),
@@ -212,7 +213,6 @@ theorem uniform_large_local (remaining : NativeExtendedCatalogueLMMNumericalCall
 end SymmetricSubgroupAsymptotics.NativeExtendedCatalogueLMM.CFSGActualAffineWreathLargeLocal
 
 namespace SymmetricSubgroupAsymptotics.NativeExtendedCatalogueLMM.CFSGPrimitiveSocleQuotientFactorLogBudget
-open _root_.SymmetricSubgroupAsymptotics.CFSGPrimitiveSocleQuotientFactorLogBudget
 open PrimitiveSocleRawStructure CFSGReduction
 
 theorem exists_uniform_budget (remaining : NativeExtendedCatalogueLMMNumericalCallback) (hclass : CFSGCatalogueWithNativeGTwoFFour.Classification) :
@@ -261,7 +261,6 @@ theorem exists_uniform_budget (remaining : NativeExtendedCatalogueLMMNumericalCa
 end SymmetricSubgroupAsymptotics.NativeExtendedCatalogueLMM.CFSGPrimitiveSocleQuotientFactorLogBudget
 
 namespace SymmetricSubgroupAsymptotics.NativeExtendedCatalogueLMM.CFSGActualPrimitiveSocleWreathFactorCount
-open _root_.SymmetricSubgroupAsymptotics.CFSGActualPrimitiveSocleWreathFactorCount
 open PrimitiveSocleRawStructure
 
 theorem exists_uniform_envelope (remaining : NativeExtendedCatalogueLMMNumericalCallback) (hclass : CFSGCatalogueWithNativeGTwoFFour.Classification) :
@@ -295,7 +294,6 @@ theorem exists_uniform_envelope (remaining : NativeExtendedCatalogueLMMNumerical
 end SymmetricSubgroupAsymptotics.NativeExtendedCatalogueLMM.CFSGActualPrimitiveSocleWreathFactorCount
 
 namespace SymmetricSubgroupAsymptotics.NativeExtendedCatalogueLMM.CFSGActualSimpleAutomorphismLogBudget
-open _root_.SymmetricSubgroupAsymptotics.CFSGActualSimpleAutomorphismLogBudget
 open PrimitiveSocleRawStructure
 
 theorem exists_uniform_budget (remaining : NativeExtendedCatalogueLMMNumericalCallback) (hclass : CFSGCatalogueWithNativeGTwoFFour.Classification) :
@@ -341,7 +339,6 @@ theorem exists_uniform_budget (remaining : NativeExtendedCatalogueLMMNumericalCa
 end SymmetricSubgroupAsymptotics.NativeExtendedCatalogueLMM.CFSGActualSimpleAutomorphismLogBudget
 
 namespace SymmetricSubgroupAsymptotics.NativeExtendedCatalogueLMM.CFSGActualNonaffineWreathLargeLocal
-open _root_.SymmetricSubgroupAsymptotics.CFSGActualNonaffineWreathLargeLocal
 open PrimitiveSocleRawStructure
 
 theorem uniform_large_local (remaining : NativeExtendedCatalogueLMMNumericalCallback) (hclass : CFSGCatalogueWithNativeGTwoFFour.Classification) (ε : ℝ) (hε : 0<ε) :
@@ -391,7 +388,6 @@ theorem uniform_large_local (remaining : NativeExtendedCatalogueLMMNumericalCall
 end SymmetricSubgroupAsymptotics.NativeExtendedCatalogueLMM.CFSGActualNonaffineWreathLargeLocal
 
 namespace SymmetricSubgroupAsymptotics.NativeExtendedCatalogueLMM.CFSGActualPrimitiveWreathLargeLocal
-open _root_.SymmetricSubgroupAsymptotics.CFSGActualPrimitiveWreathLargeLocal
 open PrimitiveSocleRawStructure
 
 theorem uniform_large_local (remaining : NativeExtendedCatalogueLMMNumericalCallback) (hclass : CFSGCatalogueWithNativeGTwoFFour.Classification) (ε : ℝ) (hε : 0<ε) :

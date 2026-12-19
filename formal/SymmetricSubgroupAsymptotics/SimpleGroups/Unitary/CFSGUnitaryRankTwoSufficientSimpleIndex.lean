@@ -34,15 +34,4 @@ theorem modelBounds_or_remaining_after_unitary_rankTwo (i : CFSG.Index)
       exact twistedA_rankTwo_sufficient_outer_budget q (by have := hsmall rfl; omega) ell hell
     · exact Or.inr htwo
 
-theorem sufficientSimpleIndexBounds_of_cfsg_after_unitary_rankTwo
-    (hCFSG : CFSG.CFSGClassification)
-    (remaining : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
-      ¬ IsMulCommutative i.Model → RemainingSufficientSimpleIndexAfterUnitaryRankTwo i →
-        ModelBoundsAfterUnitarySquare i) : SufficientSimpleIndexBounds := by
-  apply sufficientSimpleIndexBounds_of_cfsg_after_unitary_square hCFSG
-  intro i _ _ hn _
-  rcases modelBounds_or_remaining_after_unitary_rankTwo i hn with h | h
-  · exact h
-  · exact remaining i hn h
-
 end SymmetricSubgroupAsymptotics.CFSGReduction

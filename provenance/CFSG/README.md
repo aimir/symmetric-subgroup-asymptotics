@@ -26,11 +26,10 @@ uses.
 ## The copied models
 
 The models in `External/CFSG/` are copied from `cfsgStatement` commit
-`25507f8795f2e499b392f3312a576538e1c5ef78`, with its classification statement
-`CFSG.CFSGClassification`, which the proof does not assume. Imports beginning
-with `CFSG` are prefixed by `SymmetricSubgroupAsymptotics.External.`, and each
-file is a Lean 4.35.0 module. The upstream root module and its audit are not
-used. Mathematical declarations retain their upstream namespace and
+`25507f8795f2e499b392f3312a576538e1c5ef78`. Imports beginning with `CFSG` are
+prefixed by `SymmetricSubgroupAsymptotics.External.`, and each file is a Lean
+4.35.0 module. The upstream root module, its audit and its classification
+statement `CFSG/Classification.lean` are not used. Mathematical declarations retain their upstream namespace and
 definitions. The [source map](source-map.json) pins every copied file and its
 upstream original.
 

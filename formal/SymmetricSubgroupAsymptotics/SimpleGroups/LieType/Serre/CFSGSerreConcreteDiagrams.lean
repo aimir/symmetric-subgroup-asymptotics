@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.Serre.CFSGSerreDiagramModel
+public import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.Serre.CFSGSerreDiagramRootConjugacy
 public import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.Serre.CFSGSerreTwistGraphProjection
 public import SymmetricSubgroupAsymptotics.External.CFSG.Models.LieFamilies
 public import Mathlib.Data.Fin.Rev
@@ -46,17 +46,5 @@ theorem triality_preserves (i j : Fin 4) :
     CartanMatrix.D 4 (trialityPermutation i) (trialityPermutation j) =
       CartanMatrix.D 4 i j := by
   fin_cases i <;> fin_cases j <;> decide
-
-def typeADiagramAutomorphism (n : ℕ) (K : Type) [Field K] :
-    MulAut (CFSG.Models.Chevalley.Model (CartanMatrix.A n) K) :=
-  modelAutomorphism (CartanMatrix.A n) K Fin.revPerm (typeA_reverse_preserves n)
-
-def e6DiagramAutomorphism (K : Type) [Field K] :
-    MulAut (CFSG.Models.Chevalley.Model CartanMatrix.E₆ K) :=
-  modelAutomorphism CartanMatrix.E₆ K e6Permutation e6_preserves
-
-def trialityDiagramAutomorphism (K : Type) [Field K] :
-    MulAut (CFSG.Models.Chevalley.Model (CartanMatrix.D 4) K) :=
-  modelAutomorphism (CartanMatrix.D 4) K trialityPermutation triality_preserves
 
 end SymmetricSubgroupAsymptotics.CFSGSerreDiagram

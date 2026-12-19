@@ -75,41 +75,4 @@ theorem orderBound (masters : List Master) : OrderBound (word masters) 12 := by
   | nil => exact True.intro
   | cons m masters ih => exact ⟨factor_card_le m, ih⟩
 
-/-- Mass eight is attached to EACH original position, even when factors
-or envelope labels repeat. The total physical scale is twice the length. -/
-def certifiedHistoryRows (masters : List Master) :
-    CertifiedHistoryRows (word masters) (2 * (masters.length : ℝ)) := by
-  simpa only [totalScale, word_length] using
-    BinaryCarrierMasterMenuHistory.certifiedHistoryRows (word masters) (covered_word masters)
-
-theorem normalHistorySum_le_reserve (masters : List Master)
-    (v : AxisWeights (word masters)) (hv : WeightsNonnegative (word masters) v)
-    (R j ell : ℝ) (hj : 0 ≤ j ∧ j ≤ R) (hell : 0 ≤ ell ∧ ell ≤ R/2) :
-    (2 : ℝ)^(ell*(R/2-ell)+(j-ell)*(R-j)) *
-        normalHistorySum (word masters) v (j-ell) 0 ell ≤
-      axisWeightProduct (word masters) v *
-        (2 : ℝ)^((R+4*(2*(masters.length : ℝ)))^2/4 -
-          (25/82)*R*(2*(masters.length : ℝ)) - (29/164)*(2*(masters.length : ℝ))^2) :=
-  BinaryCarrierWord.normalHistorySum_le_reserve (word masters) v hv
-    (2*(masters.length : ℝ)) (certifiedHistoryRows masters) R j ell hj hell
-
-/-- The complete original marked sum, with the original weight product
-and uniform polynomial factor still visible. No bound on these weights
-or implication for a global ordinary remainder is assumed. -/
-theorem markedSum_le_reserve (masters : List Master)
-    (v : AxisWeights (word masters)) (hv : WeightsNonnegative (word masters) v)
-    (P : Subgroup (Product (word masters)) → Prop)
-    (R j ell : ℝ) (hj : 0 ≤ j ∧ j ≤ R) (hell : 0 ≤ ell ∧ ell ≤ R/2) :
-    (2 : ℝ)^(ell*(R/2-ell)+(j-ell)*(R-j)) *
-        markedSum (word masters) v P (j-ell) 0 ell ≤
-      (((binaryStructuredOrderConstant 12 *
-        (12*masters.length+2)^(binaryStructuredOrderConstant 12) : ℕ) : ℝ)^masters.length) *
-        axisWeightProduct (word masters) v *
-          (2 : ℝ)^((R+4*(2*(masters.length : ℝ)))^2/4 -
-            (25/82)*R*(2*(masters.length : ℝ)) - (29/164)*(2*(masters.length : ℝ))^2) := by
-  simpa only [word_length] using
-    BinaryCarrierWord.markedSum_le_reserve_of_orderBound
-      (word masters) 12 (orderBound masters) v hv P
-      (2*(masters.length : ℝ)) (certifiedHistoryRows masters) R j ell hj hell
-
 end SymmetricSubgroupAsymptotics.BinaryCarrierMasterWords16

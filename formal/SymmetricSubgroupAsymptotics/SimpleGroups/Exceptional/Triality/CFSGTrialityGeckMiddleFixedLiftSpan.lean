@@ -72,31 +72,4 @@ theorem fixed_fullEnvelope_lifts (q : CFSG.PrimePower) (c : Fin 8 → q.Extensio
     (normOrbit (q.Extension 3) q.order) hlift _ hm
   exact ⟨u,congrArg Multiplicative.toAdd hu⟩
 
-theorem derived_raisedEnvelope_lifts (q : CFSG.PrimePower) (c : Fin 7 → q.Extension 3)
-    (hc : c ∈ raisedEnvelope q) :
-    ∃ u : derivedMiddle q, firstLayer middleWeight u.val = raisedTensorCoordinates (q.Extension 3) c := by
-  have hq : 2 ≤ q.order := q.prime_isPrime.two_le.trans
-    (Nat.le_self_pow (Nat.ne_of_gt q.exponent_pos) q.prime)
-  let L := (raisedTensorCoordinates (q.Extension 3)).restrictScalars (F q)
-  let v := fun t : q.Extension 3 =>
-    normOrbit (q.Extension 3) q.order t - cubeCoefficient (q.Extension 3) zeroCube
-  have hfun : v = L ∘ augmentationCurve q.order := by
-    funext t
-    exact normOrbit_difference_coordinates _ _ hq t
-  have hspan : Submodule.span (F q) (Set.range v) = (raisedEnvelope q).map L := by
-    rw [hfun, Set.range_comp, Submodule.span_image, augmentationCurve_base_span]
-  have hm : raisedTensorCoordinates (q.Extension 3) c ∈ Submodule.span (F q) (Set.range v) := by
-    rw [hspan]
-    exact ⟨c,hc,rfl⟩
-  have hlift : ∀ (a : F q) (t : q.Extension 3), ∃ u : derivedMiddle q,
-      derivedMiddleFirstLayerHom q u = Multiplicative.ofAdd (a • v t) := by
-    intro a t
-    refine ⟨⟨commutatorMiddleWord q a t,commutatorMiddleWord_mem_derivedMiddle q a t⟩,?_⟩
-    apply congrArg Multiplicative.ofAdd
-    change firstLayer middleWeight (commutatorMiddleWord q a t) =
-      a.val • (normOrbit (q.Extension 3) q.order t - cubeCoefficient (q.Extension 3) zeroCube)
-    exact commutatorMiddleWord_firstLayer q a t
-  obtain ⟨u,hu⟩ := CFSGAdditiveImageScalarSpan.span_lifts (derivedMiddleFirstLayerHom q) v hlift _ hm
-  exact ⟨u,congrArg Multiplicative.toAdd hu⟩
-
 end SymmetricSubgroupAsymptotics.CFSGTrialityGeckMiddleFixedLiftSpan

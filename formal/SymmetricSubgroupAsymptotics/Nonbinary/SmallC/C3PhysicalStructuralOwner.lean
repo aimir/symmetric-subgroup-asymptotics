@@ -88,57 +88,6 @@ theorem c3PhysicalStructuralOwnerMenu_natural :
   intro m n hmn e i G
   exact c3PhysicalStructuralOwner_relabel_iff hmn e G
 
-/-- The classification-facing high-C3 theorem now lands on the complete
-physical subgroup, with any chosen outer chart. -/
-theorem c3TrivialHigh_enters_physicalStructuralOwner
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    (b n : ℕ)
-    (e : TernaryCyclic ⊕ Fin b ≃ Fin n)
-    (P : Subgroup (ternaryRegularAction × Equiv.Perm (Fin b)) → Prop)
-    (H : Subgroup (ternaryRegularAction × Equiv.Perm (Fin b)))
-    (hH : C3TrivialHighPredicate b P H) :
-    C3PhysicalStructuralOwner n
-      (relabelSubgroup e
-        (H.map (fusionOrbitAction ternaryRegularAction))) := by
-  obtain ⟨o, N, hN, hHigh⟩ :=
-    c3TrivialHigh_actualOrbit_witness b P H hH
-  let A := OrbitProfileFromOrbits.orbitImage (C3ComplementSource b H) o
-  letI : MulAction.IsPretransitive A o.orbit :=
-    orbitImage_pretransitive (C3ComplementSource b H) o
-  letI : N.Normal := hN
-  rcases ternaryHigh_earlierOwner_or_capacity
-      hChief hWeight hPrimitive h18 (A := A) (Ω := o.orbit) N with
-    hOwner | hCapacity
-  · exact ⟨b, e, H, rfl, hH.1.1, o, N, hN, hHigh, hOwner⟩
-  · exact False.elim ((Nat.not_lt_of_ge hCapacity) hHigh)
-
-/-- First ownership by the appended residual branch is impossible for a
-high trivial-axis C3 state.  This is the first required application of the
-general owner-or-capacity interface. -/
-theorem not_firstOwned_residual_of_c3TrivialHigh
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    (b n : ℕ)
-    (e : TernaryCyclic ⊕ Fin b ≃ Fin n)
-    (P : Subgroup (ternaryRegularAction × Equiv.Perm (Fin b)) → Prop)
-    (H : Subgroup (ternaryRegularAction × Equiv.Perm (Fin b)))
-    (hH : C3TrivialHighPredicate b P H) :
-    ¬ FirstOwned
-        (ownerOrResidualEligible c3PhysicalStructuralOwnerMenu n)
-        (Fin.last 1)
-        (relabelSubgroup e
-          (H.map (fusionOrbitAction ternaryRegularAction))) := by
-  rw [firstOwned_ownerOrResidual_last_iff]
-  push Not
-  refine ⟨0, ?_⟩
-  exact c3TrivialHigh_enters_physicalStructuralOwner
-    hChief hWeight hPrimitive h18 b n e P H hH
-
 end SymmetricSubgroupAsymptotics
 
 end

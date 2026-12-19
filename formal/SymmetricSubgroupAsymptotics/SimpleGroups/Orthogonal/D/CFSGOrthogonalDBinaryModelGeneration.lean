@@ -2,7 +2,9 @@ module
 
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.D.CFSGOrthogonalDBinaryGeneration
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.D.CFSGOrthogonalDProjectiveRealization
-public import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGSimpleGenerationReduction
+public import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGClassificationTransport
+public import SymmetricSubgroupAsymptotics.SimpleGroups.CFSGSporadicGeneration
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Alternating.CFSGAlternatingGeneration
 public import Mathlib.Algebra.CharP.CharAndCard
 
 @[expose] public section

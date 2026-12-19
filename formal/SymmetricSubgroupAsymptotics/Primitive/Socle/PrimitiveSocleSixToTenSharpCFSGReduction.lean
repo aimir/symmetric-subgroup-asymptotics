@@ -162,23 +162,4 @@ theorem genRank_le_small_of_pair_family (j : CFSG.Index) (hj : PairFamily j)
   | tits => exact hj.elim
   | sporadic s => exact hj.elim
 
-theorem genRank_le_sharpFloor_or_actual_remaining_model (hCFSG : CFSG.CFSGClassification)
-    (hlo : 6 ≤ Nat.card X) (hhi : Nat.card X ≤ 10) :
-    MarkedC4.genRank G ≤ sharpFloor (Nat.card X) ∨
-      ∃ j : CFSG.Index, RemainingModel j ∧ Nonempty (D.Simple ≃* j.Model) := by
-  rcases PrimitiveSocleNonpairDegreeTwentyFour.pair_family_or_actual_remaining_of_degree_below_twenty_four
-    D hCFSG (by omega) with ⟨j,hj,⟨e⟩⟩ | hm
-  · exact Or.inl ((genRank_le_small_of_pair_family D j hj e hlo hhi).trans
-      (smallRank_le_sharpFloor (Nat.card X) hlo hhi))
-  · exact Or.inr hm
-
-theorem exists_generating_finset_or_actual_remaining_model (hCFSG : CFSG.CFSGClassification)
-    (hlo : 6 ≤ Nat.card X) (hhi : Nat.card X ≤ 10) :
-    (∃ F : Finset G, Subgroup.closure (F : Set G) = ⊤ ∧ F.card ≤ sharpFloor (Nat.card X)) ∨
-      ∃ j : CFSG.Index, RemainingModel j ∧ Nonempty (D.Simple ≃* j.Model) := by
-  rcases genRank_le_sharpFloor_or_actual_remaining_model D hCFSG hlo hhi with hg | hm
-  · obtain ⟨F,hcard,hgen⟩ := MarkedC4.genRank_spec (G := G)
-    exact Or.inl ⟨F,hgen,hcard.le.trans hg⟩
-  · exact Or.inr hm
-
 end SymmetricSubgroupAsymptotics.PrimitiveSocleSixToTenSharpCFSGReduction

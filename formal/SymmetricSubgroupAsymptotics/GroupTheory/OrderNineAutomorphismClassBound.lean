@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.GroupTheory.FiniteLinearPlaneFixedSpace
+import SymmetricSubgroupAsymptotics.GroupTheory.FiniteLinearPlaneClassBound
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import Mathlib.Algebra.Module.ZMod
 import Mathlib.Algebra.Group.Equiv.TypeTags
@@ -49,21 +49,5 @@ theorem class_card_le_ten [Finite N] [Finite H]
   have hρ : Function.Injective ρ := automorphismLinear_injective.comp hφ
   have hA : Nat.card (Additive N)=9 := hN
   exact FiniteLinearPlaneClassBound.class_card_le_ten ρ hA hρ
-
-theorem fixed_card_le_three [Finite N]
-    (hN : Nat.card N = 9) (hnc : ¬ IsCyclic N)
-    (φ : H →* MulAut N) (hφ : Function.Injective φ)
-    (h : H) (hh : h ≠ 1) : Nat.card {n : N // φ h n=n} ≤ 3 := by
-  letI : Module Scalar (Additive N) := ternaryModule hN hnc
-  let ρ : H →* (Additive N ≃ₗ[Scalar] Additive N) := automorphismLinear.comp φ
-  have hρ : Function.Injective ρ := automorphismLinear_injective.comp hφ
-  have he : ρ h ≠ 1 := fun he => hh (hρ (he.trans ρ.map_one.symm))
-  have hA : Nat.card (Additive N)=9 := hN
-  let e : {n : N // φ h n=n} ≃ {v : Additive N // ρ h v=v} := {
-    toFun := fun n => ⟨Additive.ofMul n.val, congrArg Additive.ofMul n.property⟩
-    invFun := fun v => ⟨v.val.toMul, congrArg Additive.toMul v.property⟩
-    left_inv := fun _ => rfl
-    right_inv := fun _ => rfl }
-  exact (Nat.card_congr e).trans_le (FiniteLinearPlaneFixedSpace.fixed_card_le_three hA (ρ h) he)
 
 end SymmetricSubgroupAsymptotics.OrderNineAutomorphismClassBound

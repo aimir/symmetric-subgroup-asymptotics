@@ -41,19 +41,4 @@ theorem simpleIndex_model_or_remaining_without_suzuki_pslTwo (i : CFSG.Index)
       exact Or.inl (typeA_rank_one_simpleIndexBounds q (hs rfl))
     · exact Or.inr he
 
-theorem publishedSimpleIndexBounds_of_cfsg_and_remaining_non_suzuki_pslTwo_models
-    (hCFSG : CFSG.CFSGClassification)
-    (remaining : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
-      ¬IsMulCommutative i.Model→RemainingSimpleIndexModelWithoutSuzukiPSLTwo i→
-        ModelSimpleIndexBounds i) : PublishedSimpleIndexBounds := by
-  apply publishedSimpleIndexBounds_of_cfsg_and_remaining_non_suzuki_models hCFSG
-  intro i _ _ hn hi
-  cases i <;> try exact remaining _ hn hi
-  case A r q hr hs hfinite hsimple =>
-    by_cases he : r=1
-    · subst r
-      letI : IsSimpleGroup (CFSG.Models.A 1 q) := hsimple
-      exact typeA_rank_one_simpleIndexBounds q (hs rfl)
-    · exact remaining (.A r q hr hs) hn he
-
 end SymmetricSubgroupAsymptotics.CFSGReduction

@@ -1,6 +1,12 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryFourAugmentationAffineImage
+public import SymmetricSubgroupAsymptotics.Nonbinary.Ternary.TernaryA4InvariantSubmodules
+public import SymmetricSubgroupAsymptotics.GroupTheory.AffineSimpleComplementNormalChain
+public import SymmetricSubgroupAsymptotics.GroupTheory.NormalChainSocleGenerators
+public import SymmetricSubgroupAsymptotics.GroupTheory.NormalGeneratorQuotientSocles
+public import SymmetricSubgroupAsymptotics.GroupTheory.NaturalFourNormalChains
+public import SymmetricSubgroupAsymptotics.GroupTheory.CoprimeKernelQuotientSocles
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Linear.LinearSemidirectCoprimeSocleBounds
 public import Mathlib.GroupTheory.Perm.Closure
 
 @[expose] public section

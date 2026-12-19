@@ -1,5 +1,4 @@
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoThreePairsClassification
-import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoPairSelfEnvelope
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoPairQuotientPackage
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoRawExceptionalGrowth
 import SymmetricSubgroupAsymptotics.Primitive.Affine.DegreeTwo.PrimitiveAffineDegreeTwoFourPairsLiteralEnvelope
@@ -50,72 +49,6 @@ def PublishedDegreeTwoThreePairRepresentativeClassification : Prop :=
   ∀ p : PreE7PairActionClass 3,
     Nonempty (PublishedDegreeTwoThreePairModel
       (preE7ThreePairNonPairAction p))
-
-namespace PublishedThreePairEasyModel
-
-/-- The raw complete quotient moment for an easy row is the target's own
-moment.  The compression is carried by the separately retained faithful
-action below. -/
-noncomputable def quotientSummedPackage
-    {U : PreE7NonPairActionClass 6}
-    (M : PublishedThreePairEasyModel U) :
-    PreE7DegreeTwoPairQuotientSummedPackage
-      (preE7NonPairAction 6 U) := by
-  let E := preE7DegreeTwoPairQuotientSelfEnvelope
-    (preE7NonPairAction 6 U)
-  cases M with
-  | cyclicSix e =>
-      exact
-        { envelope := E
-          v := 5
-          action := cyclicSixComparatorAction.comp e.toMonoidHom
-          action_injective := cyclicSixComparatorAction_injective.comp
-            e.injective }
-  | alternatingFour e =>
-      exact
-        { envelope := E
-          v := 4
-          action := A4.subtype.comp e.toMonoidHom
-          action_injective := Subtype.val_injective.comp e.injective }
-  | symmetricThree e =>
-      exact
-        { envelope := E
-          v := 3
-          action := e.toMonoidHom
-          action_injective := e.injective }
-  | symmetricThreeTimesTwo e =>
-      exact
-        { envelope := E
-          v := 5
-          action := s3c2Action.comp e.toMonoidHom
-          action_injective := s3c2Action_injective.comp e.injective }
-  | abstractSymmetricFour e =>
-      exact
-        { envelope := E
-          v := 4
-          action := e.toMonoidHom
-          action_injective := e.injective }
-
-/-- The wrapper around the identity complete-moment envelope does not change
-its zero exceptional term.  This proposition is proved by row cases without
-destructing the data-valued growth package below. -/
-theorem quotientSummedPackage_exceptionalRaw
-    {U : PreE7NonPairActionClass 6}
-    (M : PublishedThreePairEasyModel U) :
-    M.quotientSummedPackage.envelope.exceptionalRaw = fun _ => 0 := by
-  cases M <;>
-    rfl
-
-/-- Easy rows have no correlated exceptional term. -/
-noncomputable def quotientGrowthPackage
-    {U : PreE7NonPairActionClass 6}
-    (M : PublishedThreePairEasyModel U) :
-    PreE7DegreeTwoPairQuotientGrowthPackage
-      (preE7NonPairAction 6 U) :=
-  PreE7DegreeTwoPairQuotientGrowthPackage.ofZero
-    M.quotientSummedPackage M.quotientSummedPackage_exceptionalRaw
-
-end PublishedThreePairEasyModel
 
 namespace PublishedThreePairCentralModel
 
@@ -168,27 +101,6 @@ noncomputable def quotientGrowthPackage
 
 end PublishedThreePairCentralModel
 
-namespace PublishedDegreeTwoThreePairModel
-
-noncomputable def quotientGrowthPackage
-    {U : PreE7NonPairActionClass 6}
-    (M : PublishedDegreeTwoThreePairModel U) :
-    PreE7DegreeTwoPairQuotientGrowthPackage
-      (preE7NonPairAction 6 U) :=
-  match M with
-  | .easy M => M.quotientGrowthPackage
-  | .central M => M.quotientGrowthPackage
-
-end PublishedDegreeTwoThreePairModel
-
-/-- Representative package selected by the published degree-six slice. -/
-noncomputable def degreeTwoThreePairRepresentativeGrowthPackage
-    (published : PublishedDegreeTwoThreePairRepresentativeClassification)
-    (p : PreE7PairActionClass 3) :
-    PreE7DegreeTwoPairQuotientGrowthPackage (preE7PairAction 3 p) := by
-  simpa only [preE7ThreePairNonPairAction_literal] using!
-    (Classical.choice (published p)).quotientGrowthPackage
-
 /-- Dispatch the same representative row to its already checked physical
 owner source. -/
 noncomputable def degreeTwoThreePairRepresentativeSource
@@ -237,18 +149,6 @@ noncomputable def threePairRepresentativeChart
     { representative := p
       sourceEquiv := (BinaryPairFrame.sourceRelabelEquiv (U := A) c).trans
         (MulEquiv.subgroupCongr hc') }
-
-/-- Literal actual-target package for a nonbinary three-pair action. -/
-noncomputable def degreeTwoThreePairLiteralGrowthPackage
-    (published : PublishedDegreeTwoThreePairRepresentativeClassification)
-    (A : Subgroup (Equiv.Perm (Fin 6)))
-    (hA : ¬ IsPGroup 2 A)
-    (htrans : MulAction.IsPretransitive A (Fin 6))
-    (F : BinaryPairFrame A (Fin 3)) :
-    PreE7DegreeTwoPairQuotientGrowthPackage A := by
-  let C := threePairRepresentativeChart A hA htrans F
-  exact (degreeTwoThreePairRepresentativeGrowthPackage published
-    C.representative).comapEquiv C.sourceEquiv
 
 /-- Action-facing source for the original minimal block, using the same
 representative classification as the literal package. -/

@@ -99,15 +99,4 @@ theorem exists_binary_generating_subgroups (arms : Arms) :
   · exact different_arms_commute arms 2 0 (by decide) 0 1
   · exact different_arms_commute arms 1 2 (by decide) 1 0
 
-/-- No finite ambient Y-group is assumed. Only the literal full-centre
-quotient is finite, as inherited at a CFSG-model application. -/
-theorem goodSylowPrime (arms : Arms) [Finite (SimpleSection arms)]
-    (hCFSG : CFSG.CFSGClassification) : GoodSylowPrime (SimpleSection arms) 2 := by
-  obtain ⟨U,V,hU,hV,hgen⟩ := exists_binary_generating_subgroups arms
-  let q : commutator (CFSG.Models.YGroups.Group arms) →* SimpleSection arms :=
-    QuotientGroup.mk' (Subgroup.center (commutator (CFSG.Models.YGroups.Group arms)))
-  have hq : Function.Surjective q := QuotientGroup.mk'_surjective _
-  apply goodSylowTwo_of_two_binary_subgroups hCFSG (U.map q) (V.map q) (hU.map q) (hV.map q)
-  rw [←Subgroup.map_sup,hgen,Subgroup.map_top_of_surjective q hq]
-
 end SymmetricSubgroupAsymptotics.CFSGYBinaryDerivedFrames

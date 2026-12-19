@@ -1,5 +1,5 @@
 import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.HigmanSims.HigmanSimsActualNumericalPayload
-import SymmetricSubgroupAsymptotics.SimpleGroups.LieType.CFSGSolubleSylowNormalizerT1Reduction
+import SymmetricSubgroupAsymptotics.SimpleGroups.CFSGRemainingSolubleSylowNormalizerModels
 
 /-! Remove ONLY HS from numerical21. The normalizer12 callback and all
 other inputs are unchanged. The actual numerical payload has no callback. -/
@@ -48,37 +48,3 @@ theorem simpleIndex_callback_after_hs_numerical
   · exact remaining i hn ⟨hi,hm⟩
 
 end SymmetricSubgroupAsymptotics.CFSGReduction
-
-namespace SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu
-
-theorem T1_of_three_published_inputs_cfsg_and_remaining_after_hs_numerical
-    (lit : PreE7CharacterPublishedInputs)
-    (hExceptionalOrbits : TraceyCorollaryThreeTwelveRawInput)
-    (hTracey : TraceyPermutationGeneratorInput)
-    (hCFSG : CFSG.CFSGClassification)
-    (remainingNormalizerPairs : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
-      ¬IsMulCommutative i.Model → CFSGReduction.RemainingGoodSylowIndexAfterJankoTwoDihedral i →
-        ∃ p, SolubleSylowNormalizerGeneration.SolubleSylowNormalizerPrime i.Model p)
-    (remainingSimpleIndex : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
-      ¬IsMulCommutative i.Model → CFSGReduction.RemainingSufficientSimpleIndexAfterHigmanSimsNumerical i →
-        CFSGReduction.ModelBoundsAfterMathieuTwentyFourIndexSquare i) : T1 :=
-  T1_of_three_published_inputs_cfsg_and_remaining_soluble_normalizer_pairs
-    lit hExceptionalOrbits hTracey hCFSG remainingNormalizerPairs
-    (CFSGReduction.simpleIndex_callback_after_hs_numerical remainingSimpleIndex)
-
-theorem allTargets_of_three_published_inputs_cfsg_and_remaining_after_hs_numerical
-    (lit : PreE7CharacterPublishedInputs)
-    (hExceptionalOrbits : TraceyCorollaryThreeTwelveRawInput)
-    (hTracey : TraceyPermutationGeneratorInput)
-    (hCFSG : CFSG.CFSGClassification)
-    (remainingNormalizerPairs : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
-      ¬IsMulCommutative i.Model → CFSGReduction.RemainingGoodSylowIndexAfterJankoTwoDihedral i →
-        ∃ p, SolubleSylowNormalizerGeneration.SolubleSylowNormalizerPrime i.Model p)
-    (remainingSimpleIndex : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
-      ¬IsMulCommutative i.Model → CFSGReduction.RemainingSufficientSimpleIndexAfterHigmanSimsNumerical i →
-        CFSGReduction.ModelBoundsAfterMathieuTwentyFourIndexSquare i) : AllTargets :=
-  allTargets_iff_T1.mpr
-    (T1_of_three_published_inputs_cfsg_and_remaining_after_hs_numerical
-      lit hExceptionalOrbits hTracey hCFSG remainingNormalizerPairs remainingSimpleIndex)
-
-end SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu

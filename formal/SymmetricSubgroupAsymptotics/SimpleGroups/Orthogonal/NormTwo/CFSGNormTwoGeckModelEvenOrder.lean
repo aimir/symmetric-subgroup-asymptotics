@@ -46,25 +46,4 @@ theorem originalToImage_surjective : Function.Surjective (originalToImage A hs h
   obtain ⟨x,hx⟩ := h
   exact ⟨x,Subtype.ext hx⟩
 
-theorem original_even_card [IsSimpleGroup (Projective (cartan b s) K)] (i : Fin r) :
-    Even (Nat.card (Projective (cartan b s) K)) := by
-  let H := imageGroup A hs hp b s hsimple K
-  let q := QuotientGroup.mk' (Subgroup.center H)
-  have hne : q (imageWeyl A hs hp b s hsimple K i)≠1 := by
-    intro h
-    exact imageWeyl_not_center A hs hp b s hsimple K i ((QuotientGroup.eq_one_iff _).mp h)
-  letI : Nontrivial (H⧸Subgroup.center H) :=
-    ⟨⟨q (imageWeyl A hs hp b s hsimple K i),1,hne⟩⟩
-  let e := CFSGSimpleProjectiveDescent.projectiveEquivOfSimple
-    (originalToImage A hs hp b s hsimple K) (originalToImage_surjective A hs hp b s hsimple K)
-  change Even (Nat.card (Model (cartan b s) K⧸Subgroup.center (Model (cartan b s) K)))
-  rw [Nat.card_congr e.toEquiv]
-  exact imageProjective_even_card A hs hp b s hsimple K i
-
-theorem original_even_card_of_cartan_eq {C : Matrix (Fin r) (Fin r) ℤ}
-    (hC : cartan b s=C) [IsSimpleGroup (Projective C K)] (i : Fin r) :
-    Even (Nat.card (Projective C K)) := by
-  subst C
-  exact original_even_card A hs hp b s hsimple K i
-
 end SymmetricSubgroupAsymptotics.CFSGNormTwoGeckModelEvenOrder

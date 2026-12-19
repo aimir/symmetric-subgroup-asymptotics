@@ -70,19 +70,4 @@ theorem sufficientSimpleIndexBounds_of_mulEquiv {G H : Type} [Group G] [Group H]
   have h := hH ell (leastProperIndex_of_mulEquiv e ell hell)
   simpa only [Nat.card_congr e.toEquiv,outer_card_congr e] using! h
 
-theorem sufficientSimpleIndexBounds_of_cfsg_and_remaining_nonclassical_models
-    (hCFSG : CFSG.CFSGClassification)
-    (remaining : ∀(i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
-      ¬IsMulCommutative i.Model → RemainingSufficientSimpleIndexModelWithoutClassicalSuzuki i →
-        ModelSufficientSimpleIndexBounds i) : SufficientSimpleIndexBounds := by
-  intro G _ _ _ hn
-  apply of_nonabelian_simple_models hCFSG
-    (fun H => ∀ ell : ℕ, LeastProperIndex H ell → ell^2 < Nat.card H ∧
-      SufficientOuterOrderBudget ell (Nat.card (Outer H)))
-    (fun e => sufficientSimpleIndexBounds_of_mulEquiv e) ?_ G hn
-  intro i _ _ hni
-  rcases sufficientSimpleIndex_model_or_remaining_without_classical_suzuki i hni with h | h
-  · exact h
-  · exact remaining i hni h
-
 end SymmetricSubgroupAsymptotics.CFSGReduction

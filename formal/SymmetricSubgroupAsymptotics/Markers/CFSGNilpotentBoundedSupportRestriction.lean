@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.Markers.CFSGNilpotentSupportRestriction
+import SymmetricSubgroupAsymptotics.Markers.CFSGOrdinarySupportNilpotentReduction
 import SymmetricSubgroupAsymptotics.Markers.CFSGPermutationOrbitRestriction
 
 /-! Delete actual fixed points WITHOUT discarding the nilpotent orbit

@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.D.CFSGOrthogonalDIndexQuadraticSubspaceEquivalence
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.D.CFSGOrthogonalDIndexQuadraticSubspaceTransport
 public import Mathlib.LinearAlgebra.Projectivization.Cardinality
 public import Mathlib.Algebra.Module.Submodule.Equiv
 

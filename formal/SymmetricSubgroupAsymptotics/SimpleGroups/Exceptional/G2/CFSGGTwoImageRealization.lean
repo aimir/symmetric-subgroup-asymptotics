@@ -59,9 +59,4 @@ open CFSG.Models.Chevalley
 
  theorem naturalLongWeyl_val (K : Type) [Field K] : (naturalLongWeyl K).val=longWeyl K := rfl
 
- theorem naturalLongWeyl_four (K : Type) [Field K] : naturalLongWeyl K^4=1 := by
-  apply Subtype.ext
-  change (naturalLongWeyl K).val^4=1
-  rw [naturalLongWeyl_val,longWeyl_four]
-
 end SymmetricSubgroupAsymptotics.CFSGGTwoSerreMatrices

@@ -1,6 +1,5 @@
 import SymmetricSubgroupAsymptotics.GroupTheory.IrreducibleAbelianSemidirectNormalGenerators
 import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7C2Wreath
-import SymmetricSubgroupAsymptotics.GroupTheory.CyclicQuotientSocles
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
 /-! The two possible scalar-and-swap upper groups have uniform normal
@@ -64,22 +63,6 @@ theorem ternary_irreducible (φ : Binary →* MulAut Ternary) :
     simp only [Ternary, Nat.card_eq_fintype_card, Fintype.card_multiplicative, ZMod.card]
     norm_num⟩
   exact S.eq_bot_or_eq_top_of_prime_card
-
-theorem normal_generating_singletons (twisted : Bool) :
-    ∀ N : Subgroup (Upper twisted), N.Normal →
-      ∃ x : Fin 1 → Upper twisted, Subgroup.normalClosure (Set.range x) = N := by
-  cases twisted
-  · let e : Upper false ≃* Ternary × Binary := SemidirectProduct.mulEquivProd
-    letI : IsCyclic (Ternary × Binary) := Group.isCyclic_prod_iff.mpr
-      ⟨inferInstance, inferInstance, by
-        simp only [Ternary, Binary, Nat.card_eq_fintype_card,
-          Fintype.card_multiplicative, ZMod.card]
-        norm_num⟩
-    exact normal_generating_tuples_of_surjective e.symm.toMonoidHom e.symm.surjective
-      normal_generating_singletons_of_isCyclic
-  · exact IrreducibleAbelianSemidirect.normal_generating_tuples inversionAction
-      inversionAction_injective (ternary_irreducible inversionAction) (by decide)
-      normal_generating_singletons_of_isCyclic
 
 end TernarySwapUpperNormalGenerators
 end SymmetricSubgroupAsymptotics

@@ -24,15 +24,4 @@ theorem model_goodSylow_or_remaining_after_twistedD (i : CFSG.Index)
     obtain ⟨s, rfl⟩ : ∃ s : ℕ, r = s + 4 := ⟨r - 4, by omega⟩
     exact Or.inl ⟨q.prime, CFSGTwistedDRelativeGoodSylow.original_goodSylowPrime s q⟩
 
-theorem aschbacherGuralnick_of_cfsg_and_remaining_after_twistedD
-    (hCFSG : CFSG.CFSGClassification)
-    (remaining : ∀ (i : CFSG.Index) [Finite i.Model] [IsSimpleGroup i.Model],
-      ¬ IsMulCommutative i.Model → RemainingGoodSylowIndexAfterTwistedD i →
-        ∃ p, GoodSylowPrime i.Model p) : MarkedC4.PublishedAschbacherGuralnickSolubleGeneration := by
-  apply aschbacherGuralnick_of_cfsg_and_remaining_after_unitary hCFSG
-  intro i _ _ hn _
-  rcases model_goodSylow_or_remaining_after_twistedD i hn with h | h
-  · exact h
-  · exact remaining i hn h
-
 end SymmetricSubgroupAsymptotics.CFSGReduction

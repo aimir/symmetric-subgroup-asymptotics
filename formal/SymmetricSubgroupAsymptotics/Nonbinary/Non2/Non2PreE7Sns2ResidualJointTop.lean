@@ -1,6 +1,6 @@
 module
 
-public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7Sns2NumericalClosure
+public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7Sns2SecondaryNumerics
 public import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7NumericalResidualJointTopData
 
 @[expose] public section
@@ -141,49 +141,6 @@ noncomputable def preE7NumericalSns2_residualChoices
       PreE7NumericalSns2ResidualChoice w U :=
   fun _ _ =>
     PreE7NumericalSns2ResidualChoice.ofNumericalResidualJointTopCells (D _ _)
-
-/-- Joint terminal cells, the numerical ordinary catalogue, and SNS2 close
-T1 through one disjoint physical recurrence. -/
-theorem T1_of_preE7_numericalSns2_jointTopCell_data
-    (hTracey : TraceyBinaryFormulaInput)
-    (hExceptional : TraceyBinaryExceptionalThreeInput)
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    (hKP : KovacsPraegerAbelianizationBound)
-    (hLMM : LucchiniMenegazzoMorigiTransitiveCountInput)
-    (D : ∀ w (U : PreE7NonPairActionClass w),
-      PreE7NumericalResidualJointTopCellSourceData w U)
-    (hcoarse : FusionCoarseEstimate (fun n => (subgroupCount n : ℝ)))
-    (hFS : FusariSpigaBinaryNormalSubgroupInput)
-    (hOuter : SemisimpleOuterFactorPermutationBound) : T1 :=
-  T1_of_preE7_numericalSns2_residual
-    (preE7NumericalSns2_residualChoices D)
-    hTracey hExceptional hChief hWeight hPrimitive h18 hKP hLMM hcoarse
-    hFS hOuter
-
-/-- The annihilator-aware Yoneda-top-family presentation gives the same
-closed T1 boundary.  The retained flag and its Yoneda fibre are still charged
-jointly before the complete quotient moment is applied. -/
-theorem T1_of_preE7_numericalSns2_yonedaTopFamily_data
-    (hTracey : TraceyBinaryFormulaInput)
-    (hExceptional : TraceyBinaryExceptionalThreeInput)
-    (hChief : PrimitiveTernaryChiefWeightBound (fun r => r / 3))
-    (hWeight : PrimitiveTernaryThreeTenthsWeightBound)
-    (hPrimitive : PrimitiveTernaryStrictHeadBound)
-    (h18 : DegreeEighteenTernaryHeadBound)
-    (hKP : KovacsPraegerAbelianizationBound)
-    (hLMM : LucchiniMenegazzoMorigiTransitiveCountInput)
-    (D : ∀ w (U : PreE7NonPairActionClass w),
-      PreE7NumericalResidualYonedaTopFamilySourceData w U)
-    (hcoarse : FusionCoarseEstimate (fun n => (subgroupCount n : ℝ)))
-    (hFS : FusariSpigaBinaryNormalSubgroupInput)
-    (hOuter : SemisimpleOuterFactorPermutationBound) : T1 :=
-  T1_of_preE7_numericalSns2_jointTopCell_data
-    hTracey hExceptional hChief hWeight hPrimitive h18 hKP hLMM
-    (fun w U => (D w U).toJointTopCellSourceData)
-    hcoarse hFS hOuter
 
 end Non2UnipotentPrefixFiniteMenu
 end SymmetricSubgroupAsymptotics

@@ -1,7 +1,10 @@
 module
 
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.Tits.ThreeGeneratorSchreierContainment
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Sporadic.Tits.CFSGTitsSevenOrdinaryGenerators
+public import SymmetricSubgroupAsymptotics.Markers.MarkedC4GeneratorNumbers
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.ReeF4.CFSGReeFFourBinaryDerivedGeneration
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.ReeF4.CFSGReeFFourBinaryOuterSaving
+public import Mathlib.Data.Fin.VecNotation
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Exceptional.ReeF4.CFSGReeFFourMiddleNegativeOuterCommute
 
 @[expose] public section

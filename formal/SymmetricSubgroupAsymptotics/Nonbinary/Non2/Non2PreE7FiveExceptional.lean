@@ -1,4 +1,4 @@
-import SymmetricSubgroupAsymptotics.Capacity.FusionFiniteComparatorListTransfer
+import Mathlib.Analysis.MeanInequalitiesPow
 import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7NumericalEarlierPackage
 
 /-!
@@ -150,100 +150,7 @@ variable {kind : PreE7FiveExceptionalKind}
 private theorem list_count_pos : (0 : ℝ) < Nat.card S.Comparator := by
   exact_mod_cast Nat.card_pos (α := S.Comparator)
 
-private theorem count_mul_statistic {b : ℕ}
-    (J : Subgroup (Equiv.Perm (Fin b))) :
-    (Nat.card S.Comparator : ℝ) *
-        finiteComparatorListStatistic S.Q J =
-      ∑ k : S.Comparator, completeQuotientWeight (R := S.Q k) J := by
-  unfold finiteComparatorListStatistic
-  field_simp
-
-private theorem source_envelope {b : ℕ}
-    (P : Subgroup
-      (preE7NonPairAction w i × Equiv.Perm (Fin b)) → Prop)
-    (hPbroad : ∀ H, P H → preE7NoPairNoC3BroadActionPredicate w i b H)
-    (J : Subgroup (Equiv.Perm (Fin b))) :
-    fusionCompleteSourceSum (preE7NonPairAction w i) P J ≤
-      (Nat.card S.Comparator : ℝ) *
-          finiteComparatorListStatistic S.Q J +
-        S.tailConstant * (2 : ℝ) ^ (kind.tailSlope * b) := by
-  have hmono :
-      fusionCompleteSourceSum (preE7NonPairAction w i) P J ≤
-        fusionCompleteSourceSum (preE7NonPairAction w i)
-          (preE7NoPairNoC3BroadActionPredicate w i b) J := by
-    unfold fusionCompleteSourceSum
-    exact Finset.sum_le_sum (fun N _ =>
-      fusionSurvivingEpiCount_mono hPbroad N J)
-  have hforget :
-      fusionCompleteSourceSum (preE7NonPairAction w i)
-          (preE7NoPairNoC3BroadActionPredicate w i b) J ≤
-        completeQuotientWeight (R := preE7NonPairAction w i) J := by
-    unfold fusionCompleteSourceSum completeQuotientWeight completeQuotientCount
-    rw [Nat.cast_sum]
-    convert Finset.sum_le_sum (s := Finset.univ) (fun N _ =>
-      fusionSurvivingEpiCount_le_groupEpimorphism_card
-        (preE7NonPairAction w i)
-        (preE7NoPairNoC3BroadActionPredicate w i b) N J)
-  calc
-    _ ≤ completeQuotientWeight (R := preE7NonPairAction w i) J :=
-      hmono.trans hforget
-    _ ≤ (∑ k : S.Comparator,
-          completeQuotientWeight (R := S.Q k) J) +
-        S.tailConstant * (2 : ℝ) ^ (kind.tailSlope * b) :=
-      S.complete_bound J
-    _ = _ := by rw [S.count_mul_statistic J]
-
-/-- The exact local physical certificate obtained from the finite-list
-moment. -/
-noncomputable def localCertificate :
-    PreE7EarlierLocalCertificate .fiveExc w i where
-  D := fun _ => Nat.card S.Comparator
-  T := fun _ => S.tailConstant
-  X := fun _ => 0
-  v := kind.degree
-  eta := 0
-  delta := kind.delta
-  cutoff := kind.cutoff
-  alpha := kind.cutoff
-  theta := kind.tailSlope
-  alpha_eq := by simp
-  D_nonneg := fun _ => Nat.cast_nonneg _
-  T_nonneg := fun _ => S.tailConstant_nonneg
-  local_bound := by
-    intro b P hP hPbroad
-    have h := fusionPhysical_finiteComparatorList_additiveTail_kernel_bound
-      (preE7NonPairAction w i) P hP S.Q
-      (Nat.card S.Comparator : ℝ) S.tailConstant kind.tailSlope
-      kind.delta kind.cutoff (Nat.cast_nonneg _) (S.source_envelope P hPbroad)
-    simpa only [zero_add, add_zero] using! h
-
-noncomputable def localPackage :
-    PreE7EarlierLocalPackage .fiveExc w i where
-  certificate := S.localCertificate
-  exceptional := fun _ =>
-    { threshold := 0
-      rate := 1
-      constant := 1
-      rate_pos := by norm_num
-      constant_pos := by norm_num
-      bound := by simp [localCertificate] }
-  exceptional_support := Or.inl rfl
-
-/-- Complete numerical fiveExc package for all three block counts. -/
-noncomputable def numericalPackage :
-    PreE7EarlierNumericalPackage .fiveExc w i where
-  package := S.localPackage
-  parameters := by
-    simpa only [localPackage, localCertificate] using!
-      (S.width_eq.symm ▸ kind.entryParameters)
-  main_total_growth := .inl S.main_menu
-  tail_total_growth := .inl S.tail_menu
-
 include S
-
-theorem numericalFamilyAction :
-    preE7NoPairNoC3EarlierNumericalFamilyAction .fiveExc w i :=
-  ⟨S.numericalPackage⟩
 
 end PreE7FiveExceptionalSource
 

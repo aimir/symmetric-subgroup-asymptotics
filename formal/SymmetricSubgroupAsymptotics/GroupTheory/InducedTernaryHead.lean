@@ -3,7 +3,8 @@ module
 public import SymmetricSubgroupAsymptotics.GroupTheory.InducedMackeyDecomposition
 public import SymmetricSubgroupAsymptotics.GroupTheory.InducedDoubleCosetIndices
 public import SymmetricSubgroupAsymptotics.GroupTheory.RepresentationCoordinateHeads
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Bounds.TraceyTernaryPrimePower
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Bounds.TraceyTernaryEnvelope
+public import SymmetricSubgroupAsymptotics.SimpleGroups.Bounds.TraceyPrimePowerInput
 
 @[expose] public section
 
@@ -114,32 +115,5 @@ theorem induced_primePowerOrbit_head_bound (p : ℕ) [Fact p.Prime]
   exact traceyPrimePower_head_bound p hTracey P hP
     (inducedOrbitStabilizer H P q.out) (j q) (hj q) (hindex q) V
     (inducedOrbitFibre H P ρ q.out) S
-
-/-- The Gaussian branch for every actual ternary induced submodule.
-The only external input is the explicit published prime-power module
-bound. The Sylow restriction, twisted Mackey pieces, arbitrary submodule
-filtration, orbit-index valuation and integer-floor sum are all proved. -/
-theorem inducedTernary_gaussian_head_bound
-    (hTracey : TraceyPrimePowerModuleInput 3)
-    {G V : Type} [Group G] [Finite G] [AddCommGroup V]
-    [Module (ZMod 3) V] [FiniteDimensional (ZMod 3) V]
-    (H : Subgroup G) (ρ : Representation (ZMod 3) H V)
-    (M : Subrepresentation (Representation.ind H.subtype ρ))
-    (hk : 0<H.index.factorization 3) :
-    Module.finrank (ZMod 3)
-      (primeActionCharacters 3 (representationGroupAction M.toRepresentation))≤
-        Module.finrank (ZMod 3) V*
-          ⌊(H.index:ℝ)/Real.sqrt (Real.pi*(H.index.factorization 3:ℝ))⌋₊ := by
-  let P : Sylow 3 G := Classical.choice inferInstance
-  letI : Finite (DoubleCoset.Quotient (H:Set G) ((P:Subgroup G):Set G)) :=
-    Finite.of_injective (inducedDoubleCosetOrbitEquiv H (P:Subgroup G))
-      (inducedDoubleCosetOrbitEquiv H (P:Subgroup G)).injective
-  letI : Fintype (DoubleCoset.Quotient (H:Set G) ((P:Subgroup G):Set G)) :=
-    Fintype.ofFinite _
-  obtain ⟨j,hj,hkj,hs⟩ := inducedMackeySylow_indices H 3 P
-  exact (induced_primePowerOrbit_head_bound 3 hTracey H (P:Subgroup G)
-    P.isPGroup' ρ M j (fun q=>hk.trans_le (hkj q)) hj).trans
-      (traceyTernaryPrimePower_weighted_sum (Module.finrank (ZMod 3) V) j
-        (H.index.factorization 3) H.index hk hkj hs)
 
 end SymmetricSubgroupAsymptotics

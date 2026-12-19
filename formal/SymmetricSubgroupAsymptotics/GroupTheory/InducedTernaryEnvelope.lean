@@ -138,24 +138,4 @@ theorem inducedTernary_coprime_head_bound
   apply (le_div_iff₀ hl).mpr
   exact_mod_cast h
 
-/-- Every actual induced ternary subrepresentation has head at most
-its original fibre dimension times the literal E(index,3). The sole
-external hypothesis is the published prime-power module theorem. -/
-theorem inducedTernary_head_le_envelope
-    (hTracey : TraceyPrimePowerModuleInput 3)
-    {G V : Type} [Group G] [Finite G] [AddCommGroup V]
-    [Module (ZMod 3) V] [FiniteDimensional (ZMod 3) V]
-    (H : Subgroup G) (ρ : Representation (ZMod 3) H V)
-    (M : Subrepresentation (Representation.ind H.subtype ρ)) :
-    (Module.finrank (ZMod 3)
-      (primeActionCharacters 3 (representationGroupAction M.toRepresentation)):ℝ)≤
-        (Module.finrank (ZMod 3) V:ℝ)*traceyTernaryEnvelope H.index := by
-  have hc := inducedTernary_coprime_head_bound H ρ M
-  unfold traceyTernaryEnvelope
-  split_ifs with hk
-  · exact hc
-  · rw [mul_min_of_nonneg _ _ (by positivity)]
-    apply le_min _ hc
-    exact_mod_cast inducedTernary_gaussian_head_bound hTracey H ρ M (Nat.pos_of_ne_zero hk)
-
 end SymmetricSubgroupAsymptotics

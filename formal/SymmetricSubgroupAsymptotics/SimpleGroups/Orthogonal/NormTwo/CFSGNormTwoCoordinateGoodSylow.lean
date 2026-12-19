@@ -1,7 +1,6 @@
 module
 
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoCoordinateNormalizerDiagonalFactor
-public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.NormTwo.CFSGNormTwoGeckSylowOfBorelNormalizer
 public import SymmetricSubgroupAsymptotics.SimpleGroups.Orthogonal.CFSGGoodSylowFromPositiveNormalizer
 
 @[expose] public section
@@ -18,7 +17,6 @@ open CFSGNormTwoGeckIntegralRealization CFSGNormTwoGeckPositivePGroup
 open CFSGNormTwoGeckWeylWordDegree CFSGNormTwoGeckWeylLatticeLinear
 open CFSGNormTwoCoordinateNormalizerDiagonalFactor CFSGNormTwoCoordinateHeight
 open CFSGNormTwoGeckBorelPowerElements CFSGNormTwoGeckHeightSupport
-open CFSGNormTwoGeckSylowOfBorelNormalizer
 variable {r : ℕ} (A : Matrix (Fin r) (Fin r) ℤ) (hd : ∀j,A j j=2)
     (hs : A.transpose=A) (hp : (rationalMatrix A).PosDef)
     (ho : ∀i j,i≠j→A i j≤0)
