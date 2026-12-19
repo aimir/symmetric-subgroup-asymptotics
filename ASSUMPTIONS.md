@@ -14,11 +14,15 @@ proves the main theorems without hypotheses:
 - `logb_subgroupCount`: log_2(s_n) = n^2/16 + (7/8) n log_2(n) + O(n).
 - `card_orbit_gt_eight_le`: all but an O(2^(-cn)) fraction of the subgroups
   of S_n have all orbits of length at most 8.
+- `card_no_orbit_eight_le`: all but an O(2^(-cn)) fraction of the subgroups
+  of S_n have an orbit of length 8.
 - `card_not_isPGroup_two_le`: for even n, all but an O(2^(-cn)) fraction of
   the subgroups of S_n are 2-groups.
 - `card_not_isPGroup_two_or_nilpotent_le`: all but an O(2^(-cn)) fraction of
   the subgroups of S_n are 2-groups or have a nilpotent normal subgroup of
   index 2.
+- `nilpotent_probability_odd`: for odd n, a subgroup of S_n is nilpotent with
+  probability 6 (48n)^(-1/4) (1 + O(n^(-1/4))).
 - `logb_subgroupConjClassCount_ge`: S_n has at least
   2^(n^2/16 - (1/8) n log_2(n) - O(n)) conjugacy classes of subgroups.
 - `erdos_1162`: Erdős problem 1162, in the statement of formal-conjectures.
@@ -57,6 +61,15 @@ it too (`card_not_le_of_T1`), because every critical subgroup has all orbits
 of length at most 8, is a 2-group when n is even, and is a 2-group or has a
 nilpotent normal subgroup of index 2 when n is odd
 ([`CriticalSubgroupStructure.lean`](formal/SymmetricSubgroupAsymptotics/GroupTheory/CriticalSubgroupStructure.lean)).
+The orbit of length 8 and the probability of being nilpotent follow from T1
+and counts of critical subgroups. The critical subgroups with no orbit of
+length 8 number O(2^(-n/96)) L_n (`card_critical_no_orbit_eight_le`, in
+[`OrbitOfLengthEight.lean`](formal/SymmetricSubgroupAsymptotics/GroupTheory/OrbitOfLengthEight.lean)).
+For odd n = 2R+1, a critical subgroup is nilpotent exactly when it has a fixed
+point. Up to O(2^(-R/32)), these are the fraction c_R/(c_R + c_(R-1)/6) of the
+critical subgroups, and the saddle point of SPEC.md, Section 3, gives
+c_(R-1)/c_R = (48n)^(1/4) + O(1)
+([`OddNilpotentProbability.lean`](formal/SymmetricSubgroupAsymptotics/GroupTheory/OddNilpotentProbability.lean)).
 The formula for log_2(s_n) follows from T3 (`logb_subgroupCount_of_T3`), and
 so does the bound for the conjugacy classes, since each class has at most n!
 subgroups (`logb_subgroupConjClassCount_ge_of_T3`).

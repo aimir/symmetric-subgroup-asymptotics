@@ -13,10 +13,14 @@ symmetric group `S_n`:
 - `logb_subgroupCount`: `log₂ s_n = n²/16 + (7/8) n log₂ n + O(n)`.
 - `card_orbit_gt_eight_le`: all but an `O(2^{-cn})` fraction of the subgroups of `S_n` have all
   orbits of length at most 8.
+- `card_no_orbit_eight_le`: all but an `O(2^{-cn})` fraction of the subgroups of `S_n` have an
+  orbit of length 8.
 - `card_not_isPGroup_two_le`: for even `n`, all but an `O(2^{-cn})` fraction of the subgroups of
   `S_n` are 2-groups.
 - `card_not_isPGroup_two_or_nilpotent_le`: all but an `O(2^{-cn})` fraction of the subgroups of
   `S_n` are 2-groups or have a nilpotent normal subgroup of index 2.
+- `nilpotent_probability_odd`: for odd `n`, a subgroup of `S_n` is nilpotent with probability
+  `6 (48n)^{-1/4} (1 + O(n^{-1/4}))`.
 - `logb_subgroupConjClassCount_ge`: `S_n` has at least `2^{n²/16 - (1/8) n log₂ n - O(n)}`
   conjugacy classes of subgroups.
 
@@ -80,17 +84,17 @@ The links `CFSG` and `Certificates` in this folder point into the AxiomMath depe
 module of ours, all of AxiomMath's proof of the classification, and the TauCeti and Mathlib modules
 they import, 250,082 Lake jobs in all. Then:
 
-1. `#print axioms` of the eight theorems of `Erdos1162Unconditional.lean`, in a file that imports
+1. `#print axioms` of the ten theorems of `Erdos1162Unconditional.lean`, in a file that imports
    it, reports `propext`, `Classical.choice`, and `Quot.sound` for each.
-2. `Checks/Erdos1162Audit.lean` prints the axioms of 90 theorems: those of `Erdos1162.lean`,
-   `criticalSubgroupCount_relative_error`, and theorems that they use. All 90 depend on the same
+2. `Checks/Erdos1162Audit.lean` prints the axioms of 94 theorems: those of `Erdos1162.lean`,
+   `criticalSubgroupCount_relative_error`, and theorems that they use. All 94 depend on the same
    three axioms.
 3. `Checks/Erdos1162UnconditionalChallenge.lean` is `Erdos1162Unconditional.lean` with
    `import Comparator.Challenge` in place of `import Comparator.Solution`. AxiomMath's
    `Comparator/Challenge.lean` states `CFSGComparator.classification` with the proof `sorry`, and
    AxiomMath's `comparator.json` names `Comparator/Solution.lean` as its proof, with the permitted
    axioms `propext`, `Quot.sound`, and `Classical.choice`.
-   `Checks/Erdos1162UnconditionalChallengeAudit.lean` reports that the eight theorems of this file
+   `Checks/Erdos1162UnconditionalChallengeAudit.lean` reports that the ten theorems of this file
    depend on `propext`, `sorryAx`, `Classical.choice`, and `Quot.sound`, with `sorryAx` from
    `Comparator.Challenge`.
 

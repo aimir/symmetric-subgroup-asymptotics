@@ -197,7 +197,7 @@ theorem isPGroup_two {n : ℕ} (hn : Even n) {H : Subgroup (Equiv.Perm (Fin n))}
   · exact absurd hn (Nat.not_even_iff_odd.mpr ⟨N, rfl⟩)
 
 /-- A critical subgroup with a fixed point instead of an orbit of length 3 is a 2-group. -/
-private theorem isPGroup_two_of_fixed {X : Type*} {q : CriticalProfile}
+theorem isPGroup_two_of_fixed {X : Type*} {q : CriticalProfile}
     {e : OrbitProfilePoints oddCriticalActionPoints (oddCriticalMultiplicity false q) ≃ X}
     {H : Subgroup (Equiv.Perm X)} (hH : OrbitProfileFullOn oddCriticalActionSubgroup e H) :
     IsPGroup 2 H := by

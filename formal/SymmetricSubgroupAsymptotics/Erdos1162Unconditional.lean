@@ -41,6 +41,14 @@ theorem card_orbit_gt_eight_le :
         K * (2 : ℝ) ^ (-c * (n : ℝ)) * subgroupCount n :=
   AxiomCFSGConditional.card_orbit_gt_eight_le_of_cfsg CFSGComparator.classification
 
+/-- All but an `O(2^{-cn})` fraction of the subgroups of `S_n` have an orbit of length 8. -/
+theorem card_no_orbit_eight_le :
+    ∃ c K : ℝ, 0 < c ∧ 0 < K ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+      (Nat.card {H : Subgroup (Equiv.Perm (Fin n)) //
+          ¬ ∃ x : Fin n, (MulAction.orbit H x).ncard = 8} : ℝ) ≤
+        K * (2 : ℝ) ^ (-c * (n : ℝ)) * subgroupCount n :=
+  AxiomCFSGConditional.card_no_orbit_eight_le_of_cfsg CFSGComparator.classification
+
 /-- For even `n`, all but an `O(2^{-cn})` fraction of the subgroups of `S_n` are 2-groups. -/
 theorem card_not_isPGroup_two_le :
     ∃ c K : ℝ, 0 < c ∧ 0 < K ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n → Even n →
@@ -56,6 +64,15 @@ theorem card_not_isPGroup_two_or_nilpotent_le :
           ∃ M : Subgroup H, M.Normal ∧ M.index = 2 ∧ Group.IsNilpotent M)} : ℝ) ≤
         K * (2 : ℝ) ^ (-c * (n : ℝ)) * subgroupCount n :=
   AxiomCFSGConditional.card_not_isPGroup_two_or_nilpotent_le_of_cfsg CFSGComparator.classification
+
+/-- For odd `n`, a subgroup of `S_n` is nilpotent with probability
+`6 (48n)^{-1/4} (1 + O(n^{-1/4}))`. -/
+theorem nilpotent_probability_odd :
+    ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n → Odd n →
+      |(Nat.card {H : Subgroup (Equiv.Perm (Fin n)) // Group.IsNilpotent H} : ℝ) /
+          subgroupCount n / (6 * (48 * (n : ℝ)) ^ (-(1 / 4 : ℝ))) - 1| ≤
+        C * (n : ℝ) ^ (-(1 / 4 : ℝ)) :=
+  AxiomCFSGConditional.nilpotent_probability_odd_of_cfsg CFSGComparator.classification
 
 /-- The number of conjugacy classes of subgroups of `S_n` is at least
 `2^{n²/16 - (1/8) n log₂ n - O(n)}`. -/

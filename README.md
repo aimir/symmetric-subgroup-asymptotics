@@ -14,10 +14,12 @@ formal-conjectures, without hypotheses: the number of subgroups of the symmetric
 group of degree `n` is asymptotic to `Erdos1162.erdos_1162.answer`. It also
 proves the targets T1, T2 and T3 of the [statement](SPEC.md), that almost all
 subgroups are critical, and that log_2(s_n) = n^2/16 + (7/8) n log_2(n) + O(n).
-Almost all subgroups have all orbits of length at most 8. For even `n` almost
-all are 2-groups, and for odd `n` almost all are 2-groups or have a nilpotent
-normal subgroup of index 2. The symmetric group has at least 2^(n^2/16 - (1/8) n log_2(n) - O(n))
-conjugacy classes of subgroups.
+Almost all subgroups have all orbits of length at most 8, and some orbit of
+length 8. For even `n` almost all are 2-groups, and for odd `n` almost all are
+2-groups or have a nilpotent normal subgroup of index 2. For odd `n` a subgroup
+is nilpotent with probability 6 (48n)^(-1/4) (1 + O(n^(-1/4))). The symmetric
+group has at least 2^(n^2/16 - (1/8) n log_2(n) - O(n)) conjugacy classes of
+subgroups.
 It is written in Lean 4.35.0, uses AxiomMath's formal proof of the
 classification of finite simple groups as a pinned dependency, and depends on
 the axioms `propext`, `Classical.choice`, and `Quot.sound` only.
