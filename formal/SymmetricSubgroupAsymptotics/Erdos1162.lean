@@ -50,6 +50,7 @@ import SymmetricSubgroupAsymptotics.GroupTheory.CriticalSubgroupStructure
 import SymmetricSubgroupAsymptotics.GroupTheory.SubgroupConjugacyClassCount
 import SymmetricSubgroupAsymptotics.GroupTheory.OrbitOfLengthEight
 import SymmetricSubgroupAsymptotics.GroupTheory.OddNilpotentProbability
+import SymmetricSubgroupAsymptotics.GroupTheory.OrderStatistics
 
 /-!
 # The main theorems from the classification of finite simple groups
@@ -72,6 +73,10 @@ is `(1 + O(2^{-cn})) · exactBenchmark n`. The other theorems of this file follo
   subgroups of `S_n` are 2-groups or have a nilpotent normal subgroup of index 2.
 - `nilpotent_probability_odd_of_cfsg`: for odd `n`, a subgroup of `S_n` is nilpotent with
   probability `6 (48n)^{-1/4} (1 + O(n^{-1/4}))`.
+- `orderLogMean_even_of_cfsg`, `orderLogMean_odd_of_cfsg`: the mean of `log₂ |H|` over the
+  subgroups `H` of `S_n` is `3n/8 + √(n/12) - (48n)^{1/4}/8 + γ_n + O(n^{-1/4})`, where
+  `γ_n = -2/3` for even `n` and `γ_n = log₂ 3 - 31/24` for odd `n`.
+- `orderLogVariance_of_cfsg`: the variance of `log₂ |H|` is `√(n/12) + O(n^{1/4})`.
 - `logb_subgroupConjClassCount_ge_of_cfsg`: the number of conjugacy classes of subgroups of `S_n`
   is at least `2^{n²/16 - (1/8) n log₂ n - O(n)}`.
 - `erdos_1162_of_cfsg_alone`: the statement `erdos_1162` of google-deepmind/formal-conjectures,
@@ -297,6 +302,36 @@ theorem nilpotent_probability_odd_of_cfsg (hCFSG : TauCeti.ClassificationStateme
           subgroupCount n / (6 * (48 * (n : ℝ)) ^ (-(1 / 4 : ℝ))) - 1| ≤
         C * (n : ℝ) ^ (-(1 / 4 : ℝ)) :=
   nilpotent_probability_odd_of_T1 (T1_of_cfsg hCFSG)
+
+/-- For even `n`, the mean of `log₂ |H|` over the subgroups `H` of `S_n` is
+`3n/8 + √(n/12) - (48n)^{1/4}/8 - 2/3 + O(n^{-1/4})`, from the classification of finite simple groups. -/
+theorem orderLogMean_even_of_cfsg (hCFSG : TauCeti.ClassificationStatement.{0}) :
+    ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n → Even n →
+      |(∑ᶠ H : Subgroup (Equiv.Perm (Fin n)), Real.logb 2 (Nat.card H)) / subgroupCount n -
+          (3 * (n : ℝ) / 8 + Real.sqrt ((n : ℝ) / 12) - (48 * (n : ℝ)) ^ (1 / 4 : ℝ) / 8 -
+            2 / 3)| ≤
+        C * (n : ℝ) ^ (-(1 / 4 : ℝ)) :=
+  orderLogMean_even_of_T1 (T1_of_cfsg hCFSG)
+
+/-- For odd `n`, the mean of `log₂ |H|` over the subgroups `H` of `S_n` is
+`3n/8 + √(n/12) - (48n)^{1/4}/8 + log₂ 3 - 31/24 + O(n^{-1/4})`, from the classification of finite simple groups. -/
+theorem orderLogMean_odd_of_cfsg (hCFSG : TauCeti.ClassificationStatement.{0}) :
+    ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n → Odd n →
+      |(∑ᶠ H : Subgroup (Equiv.Perm (Fin n)), Real.logb 2 (Nat.card H)) / subgroupCount n -
+          (3 * (n : ℝ) / 8 + Real.sqrt ((n : ℝ) / 12) - (48 * (n : ℝ)) ^ (1 / 4 : ℝ) / 8 +
+            Real.logb 2 3 - 31 / 24)| ≤
+        C * (n : ℝ) ^ (-(1 / 4 : ℝ)) :=
+  orderLogMean_odd_of_T1 (T1_of_cfsg hCFSG)
+
+/-- The variance of `log₂ |H|` over the subgroups `H` of `S_n` is
+`√(n/12) + O(n^{1/4})`, from the classification of finite simple groups. -/
+theorem orderLogVariance_of_cfsg (hCFSG : TauCeti.ClassificationStatement.{0}) :
+    ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+      |(∑ᶠ H : Subgroup (Equiv.Perm (Fin n)), (Real.logb 2 (Nat.card H) -
+            (∑ᶠ K : Subgroup (Equiv.Perm (Fin n)), Real.logb 2 (Nat.card K)) /
+              subgroupCount n) ^ 2) / subgroupCount n - Real.sqrt ((n : ℝ) / 12)| ≤
+        C * (n : ℝ) ^ (1 / 4 : ℝ) :=
+  orderLogVariance_of_T1 (T1_of_cfsg hCFSG)
 
 /-- The number of conjugacy classes of subgroups of `S_n` is at least
 `2^{n²/16 - (1/8) n log₂ n - O(n)}`, from the classification of finite simple groups. -/

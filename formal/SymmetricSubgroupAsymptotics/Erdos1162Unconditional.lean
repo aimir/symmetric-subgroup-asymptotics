@@ -74,6 +74,36 @@ theorem nilpotent_probability_odd :
         C * (n : ℝ) ^ (-(1 / 4 : ℝ)) :=
   AxiomCFSGConditional.nilpotent_probability_odd_of_cfsg CFSGComparator.classification
 
+/-- For even `n`, the mean of `log₂ |H|` over the subgroups `H` of `S_n` is
+`3n/8 + √(n/12) - (48n)^{1/4}/8 - 2/3 + O(n^{-1/4})`. -/
+theorem orderLogMean_even :
+    ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n → Even n →
+      |(∑ᶠ H : Subgroup (Equiv.Perm (Fin n)), Real.logb 2 (Nat.card H)) / subgroupCount n -
+          (3 * (n : ℝ) / 8 + Real.sqrt ((n : ℝ) / 12) - (48 * (n : ℝ)) ^ (1 / 4 : ℝ) / 8 -
+            2 / 3)| ≤
+        C * (n : ℝ) ^ (-(1 / 4 : ℝ)) :=
+  AxiomCFSGConditional.orderLogMean_even_of_cfsg CFSGComparator.classification
+
+/-- For odd `n`, the mean of `log₂ |H|` over the subgroups `H` of `S_n` is
+`3n/8 + √(n/12) - (48n)^{1/4}/8 + log₂ 3 - 31/24 + O(n^{-1/4})`. -/
+theorem orderLogMean_odd :
+    ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n → Odd n →
+      |(∑ᶠ H : Subgroup (Equiv.Perm (Fin n)), Real.logb 2 (Nat.card H)) / subgroupCount n -
+          (3 * (n : ℝ) / 8 + Real.sqrt ((n : ℝ) / 12) - (48 * (n : ℝ)) ^ (1 / 4 : ℝ) / 8 +
+            Real.logb 2 3 - 31 / 24)| ≤
+        C * (n : ℝ) ^ (-(1 / 4 : ℝ)) :=
+  AxiomCFSGConditional.orderLogMean_odd_of_cfsg CFSGComparator.classification
+
+/-- The variance of `log₂ |H|` over the subgroups `H` of `S_n` is
+`√(n/12) + O(n^{1/4})`. -/
+theorem orderLogVariance :
+    ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+      |(∑ᶠ H : Subgroup (Equiv.Perm (Fin n)), (Real.logb 2 (Nat.card H) -
+            (∑ᶠ K : Subgroup (Equiv.Perm (Fin n)), Real.logb 2 (Nat.card K)) /
+              subgroupCount n) ^ 2) / subgroupCount n - Real.sqrt ((n : ℝ) / 12)| ≤
+        C * (n : ℝ) ^ (1 / 4 : ℝ) :=
+  AxiomCFSGConditional.orderLogVariance_of_cfsg CFSGComparator.classification
+
 /-- The number of conjugacy classes of subgroups of `S_n` is at least
 `2^{n²/16 - (1/8) n log₂ n - O(n)}`. -/
 theorem logb_subgroupConjClassCount_ge :
