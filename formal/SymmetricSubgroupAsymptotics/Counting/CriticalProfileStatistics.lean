@@ -261,7 +261,7 @@ private theorem kernelRankVariance_formula (s : ℕ) :
   field_simp
   ring
 
-private theorem rho_sq_error (r : ℕ) (hr : 0 < r) :
+theorem rho_sq_error (r : ℕ) (hr : 0 < r) :
     |saddleRadius r ^ 2 + 16 - saddleScale r ^ 2| ≤ 304 / saddleScale r := by
   have hx := saddleScale_pos r hr
   have hx1 := one_le_saddleScale r hr

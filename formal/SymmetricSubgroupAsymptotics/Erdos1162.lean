@@ -51,6 +51,7 @@ import SymmetricSubgroupAsymptotics.GroupTheory.SubgroupConjugacyClassCount
 import SymmetricSubgroupAsymptotics.GroupTheory.OrbitOfLengthEight
 import SymmetricSubgroupAsymptotics.GroupTheory.OddNilpotentProbability
 import SymmetricSubgroupAsymptotics.GroupTheory.OrderStatistics
+import SymmetricSubgroupAsymptotics.GroupTheory.OrderLimitLaw
 
 /-!
 # The main theorems from the classification of finite simple groups
@@ -77,6 +78,8 @@ is `(1 + O(2^{-cn})) · exactBenchmark n`. The other theorems of this file follo
   subgroups `H` of `S_n` is `3n/8 + √(n/12) - (48n)^{1/4}/8 + γ_n + O(n^{-1/4})`, where
   `γ_n = -2/3` for even `n` and `γ_n = log₂ 3 - 31/24` for odd `n`.
 - `orderLogVariance_of_cfsg`: the variance of `log₂ |H|` is `√(n/12) + O(n^{1/4})`.
+- `orderLogLimitLaw_of_cfsg`: `(log₂ |H| - E[log₂ |H|]) / (n/12)^{1/4}` converges in distribution
+  to a standard normal variable.
 - `logb_subgroupConjClassCount_ge_of_cfsg`: the number of conjugacy classes of subgroups of `S_n`
   is at least `2^{n²/16 - (1/8) n log₂ n - O(n)}`.
 - `erdos_1162_of_cfsg_alone`: the statement `erdos_1162` of google-deepmind/formal-conjectures,
@@ -332,6 +335,19 @@ theorem orderLogVariance_of_cfsg (hCFSG : TauCeti.ClassificationStatement.{0}) :
               subgroupCount n) ^ 2) / subgroupCount n - Real.sqrt ((n : ℝ) / 12)| ≤
         C * (n : ℝ) ^ (1 / 4 : ℝ) :=
   orderLogVariance_of_T1 (T1_of_cfsg hCFSG)
+
+/-- `(log₂ |H| - E[log₂ |H|]) / (n/12)^{1/4}`, for a uniform random subgroup `H` of `S_n`,
+converges in distribution to a standard normal variable, from the classification of finite simple
+groups. -/
+theorem orderLogLimitLaw_of_cfsg (hCFSG : TauCeti.ClassificationStatement.{0}) :
+    ∃ μ : ℕ → MeasureTheory.ProbabilityMeasure ℝ,
+      (∀ n : ℕ, (μ n : MeasureTheory.Measure ℝ) = (subgroupCount n : ENNReal)⁻¹ •
+        MeasureTheory.Measure.sum (fun H : Subgroup (Equiv.Perm (Fin n)) ↦
+          MeasureTheory.Measure.dirac ((Real.logb 2 (Nat.card H) -
+              (∑ᶠ K : Subgroup (Equiv.Perm (Fin n)), Real.logb 2 (Nat.card K)) /
+                subgroupCount n) / ((n : ℝ) / 12) ^ (1 / 4 : ℝ)))) ∧
+      Tendsto μ atTop (nhds ⟨ProbabilityTheory.gaussianReal 0 1, inferInstance⟩) :=
+  orderLogLimitLaw_of_T1 (T1_of_cfsg hCFSG)
 
 /-- The number of conjugacy classes of subgroups of `S_n` is at least
 `2^{n²/16 - (1/8) n log₂ n - O(n)}`, from the classification of finite simple groups. -/

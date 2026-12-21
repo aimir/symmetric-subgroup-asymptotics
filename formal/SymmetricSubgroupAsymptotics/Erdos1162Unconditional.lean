@@ -104,6 +104,18 @@ theorem orderLogVariance :
         C * (n : ℝ) ^ (1 / 4 : ℝ) :=
   AxiomCFSGConditional.orderLogVariance_of_cfsg CFSGComparator.classification
 
+/-- `(log₂ |H| - E[log₂ |H|]) / (n/12)^{1/4}`, for a uniform random subgroup `H` of `S_n`,
+converges in distribution to a standard normal variable. -/
+theorem orderLogLimitLaw :
+    ∃ μ : ℕ → MeasureTheory.ProbabilityMeasure ℝ,
+      (∀ n : ℕ, (μ n : MeasureTheory.Measure ℝ) = (subgroupCount n : ENNReal)⁻¹ •
+        MeasureTheory.Measure.sum (fun H : Subgroup (Equiv.Perm (Fin n)) ↦
+          MeasureTheory.Measure.dirac ((Real.logb 2 (Nat.card H) -
+              (∑ᶠ K : Subgroup (Equiv.Perm (Fin n)), Real.logb 2 (Nat.card K)) /
+                subgroupCount n) / ((n : ℝ) / 12) ^ (1 / 4 : ℝ)))) ∧
+      Tendsto μ atTop (nhds ⟨ProbabilityTheory.gaussianReal 0 1, inferInstance⟩) :=
+  AxiomCFSGConditional.orderLogLimitLaw_of_cfsg CFSGComparator.classification
+
 /-- The number of conjugacy classes of subgroups of `S_n` is at least
 `2^{n²/16 - (1/8) n log₂ n - O(n)}`. -/
 theorem logb_subgroupConjClassCount_ge :

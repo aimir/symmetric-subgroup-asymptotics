@@ -15,5 +15,6 @@ standard axioms and `sorryAx`, the latter from `Comparator.Challenge` only. -/
 #print axioms SymmetricSubgroupAsymptotics.orderLogMean_even
 #print axioms SymmetricSubgroupAsymptotics.orderLogMean_odd
 #print axioms SymmetricSubgroupAsymptotics.orderLogVariance
+#print axioms SymmetricSubgroupAsymptotics.orderLogLimitLaw
 #print axioms SymmetricSubgroupAsymptotics.logb_subgroupConjClassCount_ge
 #print axioms SymmetricSubgroupAsymptotics.erdos_1162
