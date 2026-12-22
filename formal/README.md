@@ -21,6 +21,20 @@ symmetric group `S_n`:
   `S_n` are 2-groups or have a nilpotent normal subgroup of index 2.
 - `nilpotent_probability_odd`: for odd `n`, a subgroup of `S_n` is nilpotent with probability
   `6 (48n)^{-1/4} (1 + O(n^{-1/4}))`.
+- `orderLogMean_even`, `orderLogMean_odd`: the mean of `log₂ |H|` over the subgroups `H` of `S_n`
+  is `3n/8 + √(n/12) - (48n)^{1/4}/8 + γ_n + O(n^{-1/4})`, where `γ_n = -2/3` for even `n` and
+  `γ_n = log₂ 3 - 31/24` for odd `n`.
+- `orderLogVariance`: the variance of `log₂ |H|` is `√(n/12) + O(n^{1/4})`.
+- `orderLogLimitLaw`: `(log₂ |H| - E[log₂ |H|]) / (n/12)^{1/4}`, for a uniform random subgroup `H`
+  of `S_n`, converges in distribution to a standard normal variable.
+- `card_not_isCentralFrattiniTwoGroup_le`: for even `n`, all but an `O(2^{-cn})` fraction of the
+  subgroups `H` of `S_n` are 2-groups of exponent 4 and nilpotency class 2 whose derived subgroup,
+  Frattini subgroup and center are equal, with `|H| = 2^{d_2(H)} |Z(H)|`. Here `d_2(H)`
+  (`binaryQuotientRank`) is the rank of the largest elementary abelian 2-group that is a quotient
+  of `H`.
+- `binaryQuotientRankMean_even`, `centerLogMean_even`: for even `n`, the mean of `d_2(H)` is
+  `n/4 + O(2^{-cn})`, and the mean of `log₂ |Z(H)|` is
+  `n/8 + √(n/12) - (48n)^{1/4}/8 - 2/3 + O(n^{-1/4})`.
 - `logb_subgroupConjClassCount_ge`: `S_n` has at least `2^{n²/16 - (1/8) n log₂ n - O(n)}`
   conjugacy classes of subgroups.
 
@@ -84,17 +98,17 @@ The links `CFSG` and `Certificates` in this folder point into the AxiomMath depe
 module of ours, all of AxiomMath's proof of the classification, and the TauCeti and Mathlib modules
 they import, 250,082 Lake jobs in all. Then:
 
-1. `#print axioms` of the ten theorems of `Erdos1162Unconditional.lean`, in a file that imports
+1. `#print axioms` of the seventeen theorems of `Erdos1162Unconditional.lean`, in a file that imports
    it, reports `propext`, `Classical.choice`, and `Quot.sound` for each.
-2. `Checks/Erdos1162Audit.lean` prints the axioms of 94 theorems: those of `Erdos1162.lean`,
-   `criticalSubgroupCount_relative_error`, and theorems that they use. All 94 depend on the same
+2. `Checks/Erdos1162Audit.lean` prints the axioms of 108 theorems: those of `Erdos1162.lean`,
+   `criticalSubgroupCount_relative_error`, and theorems that they use. All 108 depend on the same
    three axioms.
 3. `Checks/Erdos1162UnconditionalChallenge.lean` is `Erdos1162Unconditional.lean` with
    `import Comparator.Challenge` in place of `import Comparator.Solution`. AxiomMath's
    `Comparator/Challenge.lean` states `CFSGComparator.classification` with the proof `sorry`, and
    AxiomMath's `comparator.json` names `Comparator/Solution.lean` as its proof, with the permitted
    axioms `propext`, `Quot.sound`, and `Classical.choice`.
-   `Checks/Erdos1162UnconditionalChallengeAudit.lean` reports that the ten theorems of this file
+   `Checks/Erdos1162UnconditionalChallengeAudit.lean` reports that the seventeen theorems of this file
    depend on `propext`, `sorryAx`, `Classical.choice`, and `Quot.sound`, with `sorryAx` from
    `Comparator.Challenge`.
 

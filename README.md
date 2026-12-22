@@ -17,9 +17,17 @@ subgroups are critical, and that log_2(s_n) = n^2/16 + (7/8) n log_2(n) + O(n).
 Almost all subgroups have all orbits of length at most 8, and some orbit of
 length 8. For even `n` almost all are 2-groups, and for odd `n` almost all are
 2-groups or have a nilpotent normal subgroup of index 2. For odd `n` a subgroup
-is nilpotent with probability 6 (48n)^(-1/4) (1 + O(n^(-1/4))). The symmetric
-group has at least 2^(n^2/16 - (1/8) n log_2(n) - O(n)) conjugacy classes of
-subgroups.
+is nilpotent with probability 6 (48n)^(-1/4) (1 + O(n^(-1/4))). For a uniform
+random subgroup H of S_n, the mean of log_2|H| is
+3n/8 + sqrt(n/12) - (48n)^(1/4)/8 + O(1), its variance is
+sqrt(n/12) + O(n^(1/4)), and (log_2|H| - E[log_2|H|]) / (n/12)^(1/4) converges
+in distribution to a standard normal variable. For even `n` almost all
+subgroups H are 2-groups of exponent 4 and nilpotency class 2 whose derived
+subgroup, Frattini subgroup and center are equal. The mean of d_2(H), the rank
+of the largest elementary abelian 2-group that is a quotient of H, is
+n/4 + O(2^(-cn)), and the mean of log_2|Z(H)| is
+n/8 + sqrt(n/12) - (48n)^(1/4)/8 - 2/3 + O(n^(-1/4)). The symmetric group has
+at least 2^(n^2/16 - (1/8) n log_2(n) - O(n)) conjugacy classes of subgroups.
 It is written in Lean 4.35.0, uses AxiomMath's formal proof of the
 classification of finite simple groups as a pinned dependency, and depends on
 the axioms `propext`, `Classical.choice`, and `Quot.sound` only.

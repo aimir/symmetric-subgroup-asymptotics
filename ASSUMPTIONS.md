@@ -23,6 +23,21 @@ proves the main theorems without hypotheses:
   index 2.
 - `nilpotent_probability_odd`: for odd n, a subgroup of S_n is nilpotent with
   probability 6 (48n)^(-1/4) (1 + O(n^(-1/4))).
+- `orderLogMean_even`, `orderLogMean_odd`: the mean of log_2|H| over the
+  subgroups H of S_n is 3n/8 + sqrt(n/12) - (48n)^(1/4)/8 + g_n + O(n^(-1/4)),
+  where g_n = -2/3 for even n and g_n = log_2(3) - 31/24 for odd n.
+- `orderLogVariance`: the variance of log_2|H| is sqrt(n/12) + O(n^(1/4)).
+- `orderLogLimitLaw`: (log_2|H| - E[log_2|H|]) / (n/12)^(1/4), for a uniform
+  random subgroup H of S_n, converges in distribution to a standard normal
+  variable.
+- `card_not_isCentralFrattiniTwoGroup_le`: for even n, all but an O(2^(-cn))
+  fraction of the subgroups H of S_n are 2-groups of exponent 4 and
+  nilpotency class 2 whose derived subgroup, Frattini subgroup and center are
+  equal, with |H| = 2^(d_2(H)) |Z(H)|. Here d_2(H) is the rank of the largest
+  elementary abelian 2-group that is a quotient of H.
+- `binaryQuotientRankMean_even`, `centerLogMean_even`: for even n, the mean of
+  d_2(H) is n/4 + O(2^(-cn)), and the mean of log_2|Z(H)| is
+  n/8 + sqrt(n/12) - (48n)^(1/4)/8 - 2/3 + O(n^(-1/4)).
 - `logb_subgroupConjClassCount_ge`: S_n has at least
   2^(n^2/16 - (1/8) n log_2(n) - O(n)) conjugacy classes of subgroups.
 - `erdos_1162`: Erdős problem 1162, in the statement of formal-conjectures.
@@ -73,6 +88,24 @@ c_(R-1)/c_R = (48n)^(1/4) + O(1)
 The formula for log_2(s_n) follows from T3 (`logb_subgroupCount_of_T3`), and
 so does the bound for the conjugacy classes, since each class has at most n!
 subgroups (`logb_subgroupConjClassCount_ge_of_T3`).
+
+The statistics of log_2|H| and the structure for even n follow from T1 too.
+In the model of a random subgroup of S_n, where n = 2R or 2R + 1, a profile is
+chosen with probability proportional to its weight, and a subspace W of F_2^R
+uniformly. For even n the model order is 2^(t + dim W), where t = d8 + e8. If
+|g| <= B on [1, n!], the mean of g(|H|) over the subgroups H of S_n is the
+model mean of g up to O(B 2^(-cn))
+([`OrderTransfer.lean`](formal/SymmetricSubgroupAsymptotics/GroupTheory/OrderTransfer.lean)).
+For even n the same holds for every isomorphism invariant bounded by B
+([`InvariantTransfer.lean`](formal/SymmetricSubgroupAsymptotics/GroupTheory/InvariantTransfer.lean)).
+The saddle point of SPEC.md, Section 3, gives the mean, the variance and the
+limit law of t, and so those of log_2|H|
+([`OrderStatistics.lean`](formal/SymmetricSubgroupAsymptotics/GroupTheory/OrderStatistics.lean),
+[`OrderLimitLaw.lean`](formal/SymmetricSubgroupAsymptotics/GroupTheory/OrderLimitLaw.lean)).
+For even n the model subgroup has the stated structure, with d_2 = dim W,
+except for a set of subspaces of proportion O(2^(-cR))
+([`CriticalStructureExceptions.lean`](formal/SymmetricSubgroupAsymptotics/Counting/CriticalStructureExceptions.lean),
+[`StructureStatistics.lean`](formal/SymmetricSubgroupAsymptotics/GroupTheory/StructureStatistics.lean)).
 
 The [Lean proof](formal/README.md) says how to build the whole proof, together
 with AxiomMath's, and how it is checked.
