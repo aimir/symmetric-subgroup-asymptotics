@@ -322,7 +322,7 @@ theorem transfer_algebra {A s L μ B e₁ e₂ e₃ : ℝ} (hs : 0 < s) (hL : 0 
   have h3 := abs_add_le ((A - L * μ) / s) (μ * (L / s) * (1 - s / L))
   linarith
 
-private theorem eventually_small {c K : ℝ} (hc : 0 < c) :
+theorem eventually_small {c K : ℝ} (hc : 0 < c) :
     ∃ N : ℕ, ∀ n : ℕ, N ≤ n → K * (2 : ℝ) ^ (-c * (n : ℝ)) ≤ 1 / 2 := by
   have hq0 : (0 : ℝ) ≤ (2 : ℝ) ^ (-c) := by positivity
   have hq1 : (2 : ℝ) ^ (-c) < 1 := Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) (by linarith)
@@ -336,7 +336,7 @@ private theorem eventually_small {c K : ℝ} (hc : 0 < c) :
   rw [hpow]
   exact (hN n hn).le
 
-private theorem two_rpow_mono {a b x : ℝ} (hx : 0 ≤ x) (hab : a ≤ b) :
+theorem two_rpow_mono {a b x : ℝ} (hx : 0 ≤ x) (hab : a ≤ b) :
     (2 : ℝ) ^ (-b * x) ≤ (2 : ℝ) ^ (-a * x) :=
   Real.rpow_le_rpow_of_exponent_le (by norm_num) (by nlinarith)
 

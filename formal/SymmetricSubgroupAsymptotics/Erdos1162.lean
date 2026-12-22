@@ -52,6 +52,7 @@ import SymmetricSubgroupAsymptotics.GroupTheory.OrbitOfLengthEight
 import SymmetricSubgroupAsymptotics.GroupTheory.OddNilpotentProbability
 import SymmetricSubgroupAsymptotics.GroupTheory.OrderStatistics
 import SymmetricSubgroupAsymptotics.GroupTheory.OrderLimitLaw
+import SymmetricSubgroupAsymptotics.GroupTheory.StructureStatistics
 
 /-!
 # The main theorems from the classification of finite simple groups
@@ -80,6 +81,13 @@ is `(1 + O(2^{-cn})) · exactBenchmark n`. The other theorems of this file follo
 - `orderLogVariance_of_cfsg`: the variance of `log₂ |H|` is `√(n/12) + O(n^{1/4})`.
 - `orderLogLimitLaw_of_cfsg`: `(log₂ |H| - E[log₂ |H|]) / (n/12)^{1/4}` converges in distribution
   to a standard normal variable.
+- `card_not_isCentralFrattiniTwoGroup_le_of_cfsg`: for even `n`, all but an `O(2^{-cn})` fraction
+  of the subgroups `H` of `S_n` are 2-groups of exponent 4 and nilpotency class 2 whose derived
+  subgroup, Frattini subgroup and center are equal, with `|H| = 2^{d_2(H)} |Z(H)|`. Here `d_2(H)`
+  is the rank of the largest elementary abelian 2-group that is a quotient of `H`.
+- `binaryQuotientRankMean_even_of_cfsg`, `centerLogMean_even_of_cfsg`: for even `n`, the mean of
+  `d_2(H)` is `n/4 + O(2^{-cn})`, and the mean of `log₂ |Z(H)|` is
+  `n/8 + √(n/12) - (48n)^{1/4}/8 - 2/3 + O(n^{-1/4})`.
 - `logb_subgroupConjClassCount_ge_of_cfsg`: the number of conjugacy classes of subgroups of `S_n`
   is at least `2^{n²/16 - (1/8) n log₂ n - O(n)}`.
 - `erdos_1162_of_cfsg_alone`: the statement `erdos_1162` of google-deepmind/formal-conjectures,
@@ -348,6 +356,38 @@ theorem orderLogLimitLaw_of_cfsg (hCFSG : TauCeti.ClassificationStatement.{0}) :
                 subgroupCount n) / ((n : ℝ) / 12) ^ (1 / 4 : ℝ)))) ∧
       Tendsto μ atTop (nhds ⟨ProbabilityTheory.gaussianReal 0 1, inferInstance⟩) :=
   orderLogLimitLaw_of_T1 (T1_of_cfsg hCFSG)
+
+/-- For even `n`, all but an `O(2^{-cn})` fraction of the subgroups `H` of `S_n` are 2-groups of
+exponent 4 and nilpotency class 2 whose derived subgroup, Frattini subgroup and center are equal,
+with `|H| = 2^{d_2(H)} |Z(H)|`, from the classification of finite simple groups. -/
+theorem card_not_isCentralFrattiniTwoGroup_le_of_cfsg
+    (hCFSG : TauCeti.ClassificationStatement.{0}) :
+    ∃ c K : ℝ, 0 < c ∧ 0 < K ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n → Even n →
+      (Nat.card {H : Subgroup (Equiv.Perm (Fin n)) // ¬ (IsPGroup 2 H ∧ Monoid.exponent H = 4 ∧
+          (∃ _ : Group.IsNilpotent H, Group.nilpotencyClass H = 2) ∧
+          commutator H = frattini H ∧ frattini H = Subgroup.center H ∧
+          Nat.card H = 2 ^ binaryQuotientRank H * Nat.card (Subgroup.center H))} : ℝ) ≤
+        K * (2 : ℝ) ^ (-c * (n : ℝ)) * subgroupCount n :=
+  card_not_isCentralFrattiniTwoGroup_le_of_T1 (T1_of_cfsg hCFSG)
+
+/-- For even `n`, the mean of `d_2(H)` over the subgroups `H` of `S_n` is `n/4 + O(2^{-cn})`, from
+the classification of finite simple groups. -/
+theorem binaryQuotientRankMean_even_of_cfsg (hCFSG : TauCeti.ClassificationStatement.{0}) :
+    ∃ c K : ℝ, 0 < c ∧ 0 < K ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n → Even n →
+      |(∑ᶠ H : Subgroup (Equiv.Perm (Fin n)), (binaryQuotientRank H : ℝ)) / subgroupCount n -
+          (n : ℝ) / 4| ≤ K * (2 : ℝ) ^ (-c * (n : ℝ)) :=
+  binaryQuotientRankMean_even_of_T1 (T1_of_cfsg hCFSG)
+
+/-- For even `n`, the mean of `log₂ |Z(H)|` over the subgroups `H` of `S_n` is
+`n/8 + √(n/12) - (48n)^{1/4}/8 - 2/3 + O(n^{-1/4})`, from the classification of finite simple
+groups. -/
+theorem centerLogMean_even_of_cfsg (hCFSG : TauCeti.ClassificationStatement.{0}) :
+    ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n → Even n →
+      |(∑ᶠ H : Subgroup (Equiv.Perm (Fin n)), Real.logb 2 (Nat.card (Subgroup.center H))) /
+            subgroupCount n -
+          ((n : ℝ) / 8 + Real.sqrt ((n : ℝ) / 12) - (48 * (n : ℝ)) ^ (1 / 4 : ℝ) / 8 - 2 / 3)| ≤
+        C * (n : ℝ) ^ (-(1 / 4 : ℝ)) :=
+  centerLogMean_even_of_T1 (T1_of_cfsg hCFSG)
 
 /-- The number of conjugacy classes of subgroups of `S_n` is at least
 `2^{n²/16 - (1/8) n log₂ n - O(n)}`, from the classification of finite simple groups. -/
