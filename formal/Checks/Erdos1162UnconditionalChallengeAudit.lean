@@ -11,6 +11,7 @@ standard axioms and `sorryAx`, the latter from `Comparator.Challenge` only. -/
 #print axioms SymmetricSubgroupAsymptotics.card_no_orbit_eight_le
 #print axioms SymmetricSubgroupAsymptotics.card_not_isPGroup_two_le
 #print axioms SymmetricSubgroupAsymptotics.card_not_isPGroup_two_or_nilpotent_le
+#print axioms SymmetricSubgroupAsymptotics.card_not_isPGroup_two_or_inversionSemidirect_le
 #print axioms SymmetricSubgroupAsymptotics.nilpotent_probability_odd
 #print axioms SymmetricSubgroupAsymptotics.orderLogMean_even
 #print axioms SymmetricSubgroupAsymptotics.orderLogMean_odd

@@ -47,6 +47,7 @@ import SymmetricSubgroupAsymptotics.SimpleGroups.Bounds.SimpleDataNativeLie
 import SymmetricSubgroupAsymptotics.GroupTheory.AlmostAllSubgroupsCritical
 import SymmetricSubgroupAsymptotics.Analysis.SubgroupCountLogarithm
 import SymmetricSubgroupAsymptotics.GroupTheory.CriticalSubgroupStructure
+import SymmetricSubgroupAsymptotics.GroupTheory.OddCriticalStructure
 import SymmetricSubgroupAsymptotics.GroupTheory.SubgroupConjugacyClassCount
 import SymmetricSubgroupAsymptotics.GroupTheory.OrbitOfLengthEight
 import SymmetricSubgroupAsymptotics.GroupTheory.OddNilpotentProbability
@@ -73,6 +74,11 @@ is `(1 + O(2^{-cn})) · exactBenchmark n`. The other theorems of this file follo
   subgroups of `S_n` are 2-groups.
 - `card_not_isPGroup_two_or_nilpotent_le_of_cfsg`: all but an `O(2^{-cn})` fraction of the
   subgroups of `S_n` are 2-groups or have a nilpotent normal subgroup of index 2.
+- `card_not_isPGroup_two_or_inversionSemidirect_le_of_cfsg`: all but an `O(2^{-cn})` fraction of
+  the subgroups of `S_n` are 2-groups or semidirect products `A ⋊ P` of a normal subgroup `A` of
+  order 3 and a 2-group `P`, in which some element of `P` inverts `A`. Such a semidirect product is
+  not nilpotent (`IsInversionSemidirect.not_isNilpotent`), so almost all subgroups of `S_n` that
+  are not nilpotent are such semidirect products.
 - `nilpotent_probability_odd_of_cfsg`: for odd `n`, a subgroup of `S_n` is nilpotent with
   probability `6 (48n)^{-1/4} (1 + O(n^{-1/4}))`.
 - `orderLogMean_even_of_cfsg`, `orderLogMean_odd_of_cfsg`: the mean of `log₂ |H|` over the
@@ -304,6 +310,18 @@ theorem card_not_isPGroup_two_or_nilpotent_le_of_cfsg
           ∃ M : Subgroup H, M.Normal ∧ M.index = 2 ∧ Group.IsNilpotent M)} : ℝ) ≤
         K * (2 : ℝ) ^ (-c * (n : ℝ)) * subgroupCount n :=
   card_not_isPGroup_two_or_nilpotent_le_of_T1 (T1_of_cfsg hCFSG)
+
+/-- All but an `O(2^{-cn})` fraction of the subgroups of `S_n` are 2-groups or semidirect products
+`A ⋊ P` of a normal subgroup `A` of order 3 and a 2-group `P`, in which some element of `P` inverts
+`A`, from the classification of finite simple groups. -/
+theorem card_not_isPGroup_two_or_inversionSemidirect_le_of_cfsg
+    (hCFSG : TauCeti.ClassificationStatement.{0}) :
+    ∃ c K : ℝ, 0 < c ∧ 0 < K ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+      (Nat.card {H : Subgroup (Equiv.Perm (Fin n)) // ¬ (IsPGroup 2 H ∨
+          ∃ A P : Subgroup H, A.Normal ∧ Nat.card A = 3 ∧ IsPGroup 2 P ∧ A.IsComplement' P ∧
+            ∃ p ∈ P, ∀ a ∈ A, p * a * p⁻¹ = a⁻¹)} : ℝ) ≤
+        K * (2 : ℝ) ^ (-c * (n : ℝ)) * subgroupCount n :=
+  card_not_isPGroup_two_or_isInversionSemidirect_le_of_T1 (T1_of_cfsg hCFSG)
 
 /-- For odd `n`, a subgroup of `S_n` is nilpotent with probability
 `6 (48n)^{-1/4} (1 + O(n^{-1/4}))`, from the classification of finite simple groups. -/

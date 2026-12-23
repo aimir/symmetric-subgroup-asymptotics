@@ -65,6 +65,18 @@ theorem card_not_isPGroup_two_or_nilpotent_le :
         K * (2 : ℝ) ^ (-c * (n : ℝ)) * subgroupCount n :=
   AxiomCFSGConditional.card_not_isPGroup_two_or_nilpotent_le_of_cfsg CFSGComparator.classification
 
+/-- All but an `O(2^{-cn})` fraction of the subgroups of `S_n` are 2-groups or semidirect products
+`A ⋊ P` of a normal subgroup `A` of order 3 and a 2-group `P`, in which some element of `P` inverts
+`A`. -/
+theorem card_not_isPGroup_two_or_inversionSemidirect_le :
+    ∃ c K : ℝ, 0 < c ∧ 0 < K ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+      (Nat.card {H : Subgroup (Equiv.Perm (Fin n)) // ¬ (IsPGroup 2 H ∨
+          ∃ A P : Subgroup H, A.Normal ∧ Nat.card A = 3 ∧ IsPGroup 2 P ∧ A.IsComplement' P ∧
+            ∃ p ∈ P, ∀ a ∈ A, p * a * p⁻¹ = a⁻¹)} : ℝ) ≤
+        K * (2 : ℝ) ^ (-c * (n : ℝ)) * subgroupCount n :=
+  AxiomCFSGConditional.card_not_isPGroup_two_or_inversionSemidirect_le_of_cfsg
+    CFSGComparator.classification
+
 /-- For odd `n`, a subgroup of `S_n` is nilpotent with probability
 `6 (48n)^{-1/4} (1 + O(n^{-1/4}))`. -/
 theorem nilpotent_probability_odd :
