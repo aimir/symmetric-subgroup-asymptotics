@@ -21,6 +21,10 @@ proves the main theorems without hypotheses:
 - `card_not_isPGroup_two_or_nilpotent_le`: all but an O(2^(-cn)) fraction of
   the subgroups of S_n are 2-groups or have a nilpotent normal subgroup of
   index 2.
+- `card_not_isPGroup_two_or_inversionSemidirect_le`: all but an O(2^(-cn))
+  fraction of the subgroups of S_n are 2-groups or semidirect products A ⋊ P
+  of a normal subgroup A of order 3 and a 2-group P, in which some element of
+  P inverts A.
 - `nilpotent_probability_odd`: for odd n, a subgroup of S_n is nilpotent with
   probability 6 (48n)^(-1/4) (1 + O(n^(-1/4))).
 - `orderLogMean_even`, `orderLogMean_odd`: the mean of log_2|H| over the
@@ -71,11 +75,18 @@ defines the critical subgroups through the families of
 
 T2 and T3 follow from T1 (`allTargets_iff_T1`). So do the Erdős statement
 (`Erdos1162.erdos_1162_of_T1`) and the bound for the noncritical subgroups
-(`noncriticalSubgroupCount_le_of_T1`). The three structure bounds follow from
+(`noncriticalSubgroupCount_le_of_T1`). The four structure bounds follow from
 it too (`card_not_le_of_T1`), because every critical subgroup has all orbits
 of length at most 8, is a 2-group when n is even, and is a 2-group or has a
 nilpotent normal subgroup of index 2 when n is odd
 ([`CriticalSubgroupStructure.lean`](formal/SymmetricSubgroupAsymptotics/GroupTheory/CriticalSubgroupStructure.lean)).
+A critical subgroup that is not a 2-group has an orbit of length 3, on which
+it acts as S_3. Its elements that act evenly on this orbit and trivially on
+the other orbits form a normal subgroup A of order 3. The Schur–Zassenhaus
+theorem gives a complement P, a 2-group, and an element of P that acts oddly
+on the orbit inverts A. Such a semidirect product is not nilpotent
+(`IsInversionSemidirect.not_isNilpotent`, in
+[`OddCriticalStructure.lean`](formal/SymmetricSubgroupAsymptotics/GroupTheory/OddCriticalStructure.lean)).
 The orbit of length 8 and the probability of being nilpotent follow from T1
 and counts of critical subgroups. The critical subgroups with no orbit of
 length 8 number O(2^(-n/96)) L_n (`card_critical_no_orbit_eight_le`, in

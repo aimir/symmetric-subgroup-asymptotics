@@ -19,6 +19,10 @@ symmetric group `S_n`:
   `S_n` are 2-groups.
 - `card_not_isPGroup_two_or_nilpotent_le`: all but an `O(2^{-cn})` fraction of the subgroups of
   `S_n` are 2-groups or have a nilpotent normal subgroup of index 2.
+- `card_not_isPGroup_two_or_inversionSemidirect_le`: all but an `O(2^{-cn})` fraction of the
+  subgroups of `S_n` are 2-groups or semidirect products `A ⋊ P` of a normal subgroup `A` of order
+  3 and a 2-group `P`, in which some element of `P` inverts `A`. Such a semidirect product is not
+  nilpotent (`IsInversionSemidirect.not_isNilpotent`).
 - `nilpotent_probability_odd`: for odd `n`, a subgroup of `S_n` is nilpotent with probability
   `6 (48n)^{-1/4} (1 + O(n^{-1/4}))`.
 - `orderLogMean_even`, `orderLogMean_odd`: the mean of `log₂ |H|` over the subgroups `H` of `S_n`
@@ -45,7 +49,9 @@ all. Nor does the structure of the critical subgroups, in
 `SymmetricSubgroupAsymptotics/GroupTheory/CriticalSubgroupStructure.lean`: all their orbits have
 length at most 8 (`IsCriticalSubgroup.orbit_ncard_le_eight`), they are 2-groups when `n` is even
 (`IsCriticalSubgroup.isPGroup_two`), and they are 2-groups or have a nilpotent normal subgroup of
-index 2 when `n` is odd (`IsCriticalSubgroup.isPGroup_two_or_nilpotent`).
+index 2 when `n` is odd (`IsCriticalSubgroup.isPGroup_two_or_nilpotent`). They are also 2-groups or
+semidirect products `A ⋊ P` as above (`IsCriticalSubgroup.isPGroup_two_or_isInversionSemidirect`, in
+`SymmetricSubgroupAsymptotics/GroupTheory/OddCriticalStructure.lean`).
 
 The proof has two parts. Our theorem `T1_of_cfsg` (`SymmetricSubgroupAsymptotics/Erdos1162.lean`)
 proves T1 from the classification of finite simple groups, as TauCeti states it
@@ -98,17 +104,17 @@ The links `CFSG` and `Certificates` in this folder point into the AxiomMath depe
 module of ours, all of AxiomMath's proof of the classification, and the TauCeti and Mathlib modules
 they import, 250,082 Lake jobs in all. Then:
 
-1. `#print axioms` of the seventeen theorems of `Erdos1162Unconditional.lean`, in a file that imports
+1. `#print axioms` of the eighteen theorems of `Erdos1162Unconditional.lean`, in a file that imports
    it, reports `propext`, `Classical.choice`, and `Quot.sound` for each.
-2. `Checks/Erdos1162Audit.lean` prints the axioms of 108 theorems: those of `Erdos1162.lean`,
-   `criticalSubgroupCount_relative_error`, and theorems that they use. All 108 depend on the same
+2. `Checks/Erdos1162Audit.lean` prints the axioms of 112 theorems: those of `Erdos1162.lean`,
+   `criticalSubgroupCount_relative_error`, and theorems that they use. All 112 depend on the same
    three axioms.
 3. `Checks/Erdos1162UnconditionalChallenge.lean` is `Erdos1162Unconditional.lean` with
    `import Comparator.Challenge` in place of `import Comparator.Solution`. AxiomMath's
    `Comparator/Challenge.lean` states `CFSGComparator.classification` with the proof `sorry`, and
    AxiomMath's `comparator.json` names `Comparator/Solution.lean` as its proof, with the permitted
    axioms `propext`, `Quot.sound`, and `Classical.choice`.
-   `Checks/Erdos1162UnconditionalChallengeAudit.lean` reports that the seventeen theorems of this file
+   `Checks/Erdos1162UnconditionalChallengeAudit.lean` reports that the eighteen theorems of this file
    depend on `propext`, `sorryAx`, `Classical.choice`, and `Quot.sound`, with `sorryAx` from
    `Comparator.Challenge`.
 

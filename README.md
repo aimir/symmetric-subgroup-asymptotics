@@ -16,8 +16,10 @@ proves the targets T1, T2 and T3 of the [statement](SPEC.md), that almost all
 subgroups are critical, and that log_2(s_n) = n^2/16 + (7/8) n log_2(n) + O(n).
 Almost all subgroups have all orbits of length at most 8, and some orbit of
 length 8. For even `n` almost all are 2-groups, and for odd `n` almost all are
-2-groups or have a nilpotent normal subgroup of index 2. For odd `n` a subgroup
-is nilpotent with probability 6 (48n)^(-1/4) (1 + O(n^(-1/4))). For a uniform
+2-groups or have a nilpotent normal subgroup of index 2. Almost all subgroups
+are 2-groups or semidirect products A_3 ⋊ P, where P is a 2-group and some
+element of P inverts A_3, and these semidirect products are not nilpotent. For
+odd `n` a subgroup is nilpotent with probability 6 (48n)^(-1/4) (1 + O(n^(-1/4))). For a uniform
 random subgroup H of S_n, the mean of log_2|H| is
 3n/8 + sqrt(n/12) - (48n)^(1/4)/8 + O(1), its variance is
 sqrt(n/12) + O(n^(1/4)), and (log_2|H| - E[log_2|H|]) / (n/12)^(1/4) converges
