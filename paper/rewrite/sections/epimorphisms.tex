@@ -1,6 +1,6 @@
 \section{Counting epimorphisms}\label{sec:epimorphisms}
-Theorem~\ref{thm:one-orbit} needs bounds for $w(H,K)$ of the
-form~\eqref{eq:w-bound}: sums of terms $C\,2^{d(n-k)/4}\tau(H,S_v)$,
+Theorems~\ref{thm:one-orbit} and~\ref{thm:one-orbit-general} need
+bounds for $w(H,K)$ of the form~\eqref{eq:w-bound}: sums of terms $C\,2^{d(n-k)/4}\tau(H,S_v)$,
 where $\tau(H,S_v)$ is the number of subgroups of $H\times S_v$ that
 project onto $H$. By Goursat's lemma,
 $w(H,K)\leq\sigma(H,K)=\sum_{N\lhd K}|\Epi(H,K/N)|$, so it suffices to
@@ -12,7 +12,7 @@ $B$ is a quotient of a subgroup of $S_v$, then
 $|\Epi(H,B)|\leq\tau(H,S_v)$, since distinct homomorphisms from $H$ to
 $B$ give rise to distinct subgroups of $H\times S_v$ that project onto
 $H$. For many actions $K$, this gives the bounds for $w(H,K)$ that
-Theorem~\ref{thm:one-orbit} needs.
+these theorems need.
 
 Recall that, for a prime $p$ and a group $F$, $d_p(F)$ is the rank of the
 largest elementary abelian $p$-group that is a quotient of $F$. We will see that lifting epimorphisms
@@ -30,8 +30,7 @@ $2$-group factor of the chain adds to a bound~\eqref{eq:w-bound}.
 Similarly, for $p=3$, it gives $3^{d_3(F)}\leq2^{0.53n}$, while for most
 subgroups $F$, $3^{d_3(F)}$ is at most about $2^{3n/8}$. But we
 only need a bound that holds for most subgroups $H$, since
-Theorem~\ref{thm:one-orbit} allows us to ignore a few of them when
-$\mathcal{K}$ is finite, and for most subgroups $H$, the moment bound
+Theorem~\ref{thm:one-orbit} allows us to ignore a few of them, and for most subgroups $H$, the moment bound
 of Section~\ref{subsec:moments} gives a better one. For a prime $p$,
 put
 \[
@@ -169,10 +168,9 @@ $H\leq S_{n-k}$ satisfy
  \leq\sum_{N\lhd K}C_N\,2^{(\lambda_N+\eps)(n-k)}\,\tau(H,S_{v_N}).
 \]
 This is a bound of the form~\eqref{eq:w-bound}, with one term
-$C_N2^{4(\lambda_N+\eps)(n-k)/4}\tau(H,S_{v_N})$ for each $N$.
-Conditions~(a) and~(c) of Theorem~\ref{thm:one-orbit} hold since
-$\mathcal{K}$ is finite and $4(\lambda_N+\eps)+v_N/2<\lfloor k/2\rfloor$.
-Therefore, the last statement of Theorem~\ref{thm:one-orbit} applies.
+$C_N2^{4(\lambda_N+\eps)(n-k)/4}\tau(H,S_{v_N})$ for each $N$, and
+$4(\lambda_N+\eps)+v_N/2<\lfloor k/2\rfloor$. Since $\mathcal{K}$ is
+finite, Theorem~\ref{thm:one-orbit} applies.
 \end{proof}
 
 \notyet{The general bounds for epimorphisms in the supplement move here:

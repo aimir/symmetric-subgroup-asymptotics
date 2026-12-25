@@ -185,7 +185,7 @@ multiplicative $1+\mathcal{O}(2^{-cn})$ factor
 $2^{n^2/16-\frac18n\log_2(n)+\mathcal{O}(n)}$ conjugacy classes of
 subgroups.
 
-\subsection{Random subgroups}
+\subsection{Consequences for random subgroups}
 In this subsection, $c>0$ is a constant. We start with a random
 subgroup $G$ of $S_n$, chosen uniformly among all $s_n$ subgroups.
 
@@ -263,9 +263,21 @@ Theorem~\ref{thm:almost-all-critical}, and not nilpotent by
 Corollary~\ref{cor:nilpotent}, while a critical subgroup with a fixed
 point is a $2$-group.
 
-We also determine the mean and variance of the order $|G|$ itself, up to
-a multiplicative $1+\mathcal{O}(n^{-1/4})$ factor
-(Corollary~\ref{cor:order-moments}).
+Corollary~\ref{cor:order} does not determine the mean and variance of
+the order $|G|$ itself, since they depend on the upper tail of
+$\log_2|G|$. If $\log_2|G|$ were exactly normal with variance
+$\sigma^2$, then $\mathbb E|G|$ would come from the subgroups with
+$\log_2|G|$ about $\sigma^2\ln(2)$ above its mean, that is, about
+$\sigma\ln(2)=\Theta(n^{1/4})$ standard deviations above it, where a
+central limit theorem says nothing. Corollary~\ref{cor:order-moments}
+in Appendix~\ref{sec:random} determines both up to a multiplicative
+$1+\mathcal{O}(n^{-1/4})$ factor, by running the proof of
+Theorem~\ref{thm:main} with each subgroup weighted by a power of its
+order. The answer differs from the normal approximation: for example,
+$\ln(\operatorname{Var}(|G|)/\mathbb E[|G|]^2)$ is about
+$0.60\sqrt{n/12}$, not $(\ln2)^2\sqrt{n/12}\approx0.48\sqrt{n/12}$. In
+particular, $|G|$ is far from concentrated, although $\log_2|G|$ is: the
+standard deviation of $|G|$ is $\exp(\Theta(\sqrt n))$ times its mean.
 
 Finally, we prove the analogues of these corollaries for a random
 conjugacy class of subgroups of $S_n$, chosen uniformly, and a subgroup
@@ -417,21 +429,23 @@ Theorem~\ref{thm:almost-all-critical} by induction on $n$.
 
 \subsection{Formal verification}\label{subsec:formal}
 The main results have been proved in the proof assistant
-Lean~4~\cite{Lean4}, using the mathlib library~\cite{Mathlib2020}. The formal proof has no hypotheses:
-it uses AxiomMath's formal proof of the classification of finite simple
-groups~\cite{AxiomMathCFSG}. It is available at \url{https://github.com/aimir/symmetric-subgroup-asymptotics}.
+Lean~4~\cite{Lean4}, using the mathlib library~\cite{Mathlib2020} and
+AxiomMath's formal proof of the classification of finite simple
+groups~\cite{AxiomMathCFSG}. The formal proof is available at
+\url{https://github.com/aimir/symmetric-subgroup-asymptotics}.
 
 \subsection{Organization}
 Section~\ref{sec:critical} counts the critical subgroups, proving
-Theorem~\ref{thm:critical-intro}. Section~\ref{sec:counting} defines
-recurrence bounds, states a recurrence bound for the noncritical
-subgroups, Theorem~\ref{thm:main-estimate}, and shows that this theorem
-and Theorem~\ref{thm:critical-intro} imply
-Theorems~\ref{thm:almost-all-critical} and~\ref{thm:main}. It then makes
-the counting by one orbit precise, bounds the total contribution of the
-rare groups $H$ by a moment bound, and turns bounds for the subgroups
-with an orbit of a given action into recurrence bounds. Finally, it
-sorts the noncritical subgroups into three classes.
+Theorem~\ref{thm:critical-intro}. Section~\ref{sec:counting} states
+a bound for the number of noncritical subgroups of $S_n$ in terms of the
+numbers of subgroups of smaller symmetric groups,
+Theorem~\ref{thm:main-estimate}, and shows that this theorem and
+Theorem~\ref{thm:critical-intro} imply
+Theorems~\ref{thm:almost-all-critical} and~\ref{thm:main}. It then sorts
+the noncritical subgroups into three classes, makes the counting by one
+orbit precise, bounds the total contribution of the rare groups $H$ by a
+moment bound, and turns bounds for the subgroups with a given orbit
+action into bounds of the form of Theorem~\ref{thm:main-estimate}.
 
 The rest of the proof,
 Sections~\ref{sec:epimorphisms}--\ref{sec:small-orbits}, proves
