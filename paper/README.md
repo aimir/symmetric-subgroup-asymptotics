@@ -26,23 +26,11 @@ finite certificates. The [reading guide](../docs/blueprint/MANUSCRIPT_ROUTE.md)
 describes how the parts fit together. The manuscript is a mathematical proof
 draft; the computational checks are not formal verification.
 
-The [final formal exports](../formal/README.md) now construct degree-two
-coverage, the four-pair source, marked-C₄ encodings, affine consumers, and
-quantitative socle profiles internally. Their explicit remaining mathematical
-inputs are the published theorems and structural classifications listed in
-that README. The canonical seven-input exports omit ordinary primitive normal
-generation, simple two-generation and primitive composition length. Their needed relative-head, chief-weight, affine-source and automorphism estimates follow from actual orders, original Clifford data and the retained simple-index inequalities. The current source/object and final-target axiom audits are
-described precisely in the formal README.
-This verifies the three targets relative to those explicit published inputs;
-it does not formalize the retained literature itself. The optional CFSG
-backend now proves the weak labelled transitive-count input internally.
-Its successor T1 endpoint retains three published bundles, pinned CFSG,
-and two restricted model callbacks. The shared Y-derived, original J1,
-Suz and J2 proofs leave 12 sporadic generation cases. The strongest checked
-endpoint asks for soluble Sylow normalizers with generating conjugates;
-the earlier GoodSylow condition implies this weaker requirement. The
-numerical callback retains 21 cases. A CFSG-only proof of T1
-remains open.
+The [Lean proof](../formal/README.md) proves the main results without
+hypotheses, using AxiomMath's formal proof of the classification of finite
+simple groups. It depends on the axioms `propext`, `Classical.choice`, and
+`Quot.sound` only, so every published result it uses is proved in Lean, in this
+repository or in a dependency.
 
 The exact target and normalization are also recorded in [SPEC.md](../SPEC.md).
 Preparation notes and the manuscript reconstruction record are maintained

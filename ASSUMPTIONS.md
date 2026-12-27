@@ -6,7 +6,7 @@ Read with the [mathematical statements](SPEC.md) and the
 ## The Lean proof
 
 [`Erdos1162Unconditional.lean`](formal/SymmetricSubgroupAsymptotics/Erdos1162Unconditional.lean)
-proves the main theorems without hypotheses:
+proves every main result of the paper without hypotheses:
 
 - `allTargets`: T1, T2 and T3 of [SPEC.md](SPEC.md).
 - `noncriticalSubgroupCount_le`: all but an O(2^(-cn)) fraction of the
@@ -34,6 +34,16 @@ proves the main theorems without hypotheses:
 - `orderLogLimitLaw`: (log_2|H| - E[log_2|H|]) / (n/12)^(1/4), for a uniform
   random subgroup H of S_n, converges in distribution to a standard normal
   variable.
+- `orderMean`, `orderVariance`: the mean and the variance of |H|, up to a
+  factor 1 + O(n^(-1/4)). With m = floor(n/2) and
+  theta_z = sum over integers u of 2^(-(u+z)^2), the mean is
+  (theta_(1/2)/theta_0)^((-1)^m) 2^((3m+1)/4)
+  exp((7/sqrt(2) - 4) sqrt(m/6) + ((2^(-1/4) - 1)/2) (96m)^(1/4) - 17/24), and
+  the variance is
+  2^((3m+2)/2) exp((5/2) sqrt(m/6) + ((2^(-1/2) - 1)/2) (96m)^(1/4) - 35/16),
+  times 3 * 2^(-1/4) and 9 * 2^(-1/2) respectively if n is odd.
+- `orderVarianceLogRatio`: ln(Var(|H|)/E[|H|]^2) =
+  (21/2 - 7 sqrt(2)) sqrt(n/12) + O(n^(1/4)).
 - `card_not_isCentralFrattiniTwoGroup_le`: for even n, all but an O(2^(-cn))
   fraction of the subgroups H of S_n are 2-groups of exponent 4 and
   nilpotency class 2 whose derived subgroup, Frattini subgroup and center are
@@ -44,11 +54,41 @@ proves the main theorems without hypotheses:
   n/8 + sqrt(n/12) - (48n)^(1/4)/8 - 2/3 + O(n^(-1/4)).
 - `logb_subgroupConjClassCount_ge`: S_n has at least
   2^(n^2/16 - (1/8) n log_2(n) - O(n)) conjugacy classes of subgroups.
+- `subgroupConjClassCount_asymptotic`: with n = 2m or n = 2m + 1, the number of
+  conjugacy classes of subgroups of S_n is (1 + O(2^(-cm))) G_m c~_m for even
+  n and (1 + O(2^(-cm))) G_m (c~_m + c~_(m-1)) for odd n, where G_m is the
+  finite sum of SPEC.md and c~_m is the coefficient of x^m in
+  exp(x + 7x^2/6 + x^4/12).
+- `logb_subgroupConjClassCount`: S_n has
+  2^(n^2/16 - (1/8) n log_2(n) + O(n)) conjugacy classes of subgroups.
+- `noncriticalClassCount_le`, `classCount_orbit_gt_eight_le`,
+  `classCount_no_orbit_eight_le`, `classCount_not_isPGroup_two_le`,
+  `classCount_not_isPGroup_two_or_nilpotent_le`,
+  `classCount_not_isPGroup_two_or_isInversionSemidirect_le`,
+  `classCount_not_isCentralFrattiniTwoGroup_le`: the bounds above, for
+  conjugacy classes of subgroups in place of subgroups.
+- `nilpotent_classProbability_odd`: for odd n, a subgroup G of S_n in a
+  uniform random conjugacy class is nilpotent with probability
+  (3n/2)^(-1/4) (1 + O(n^(-1/4))).
+- `classOrderLogMean_even`, `classOrderLogMean_odd`, `classOrderLogVariance`,
+  `classOrderLogLimitLaw`: the mean of log_2|G| is
+  3n/8 + (5/4) sqrt(n/6) - (3n/2)^(1/4)/4 + h_n + O(n^(-1/4)), where
+  h_n = -35/24 for even n and h_n = log_2(3) - 25/12 for odd n, its variance
+  is (7/8) sqrt(n/6) + O(n^(1/4)), and
+  (log_2|G| - E[log_2|G|]) / (49n/384)^(1/4) converges in distribution to a
+  standard normal variable.
+- `classOrderMean`, `classOrderVariance`, `classOrderVarianceLogRatio`: the
+  mean and the variance of |G| up to a factor 1 + O(n^(-1/4)), and
+  ln(Var(|G|)/E[|G|]^2) = (39 sqrt(2)/4 - 13) sqrt(n/12) + O(n^(1/4)).
+- `classBinaryQuotientRankMean_even`, `classCenterLogMean_even`: for even n,
+  the mean of d_2(G) is n/4 + O(2^(-cn)), and the mean of log_2|Z(G)| is
+  n/8 + (5/4) sqrt(n/6) - (3n/2)^(1/4)/4 - 35/24 + O(n^(-1/4)).
 - `erdos_1162`: Erdős problem 1162, in the statement of formal-conjectures.
 
 They depend on the axioms `propext`, `Classical.choice`, and `Quot.sound`
 only. Their proofs apply theorems of
-[`Erdos1162.lean`](formal/SymmetricSubgroupAsymptotics/Erdos1162.lean) to
+[`Erdos1162.lean`](formal/SymmetricSubgroupAsymptotics/Erdos1162.lean), and of
+the `Classification` files of `OrderMoments` and `ConjugacyClasses`, to
 AxiomMath's proof of the classification of finite simple groups,
 `CFSGComparator.classification`. There `T1_of_cfsg` proves T1 from the
 classification as TauCeti states it, and the other theorems follow from T1.
@@ -117,6 +157,29 @@ For even n the model subgroup has the stated structure, with d_2 = dim W,
 except for a set of subspaces of proportion O(2^(-cR))
 ([`CriticalStructureExceptions.lean`](formal/SymmetricSubgroupAsymptotics/Counting/CriticalStructureExceptions.lean),
 [`StructureStatistics.lean`](formal/SymmetricSubgroupAsymptotics/GroupTheory/StructureStatistics.lean)).
+
+The mean and the variance of |H|, and the results on conjugacy classes,
+follow from two weighted forms of T1. In the first, each subgroup H of S_n
+counts |H|^s times. In the second, it counts |N(H)| |H|^s / n! times, where
+N(H) is its normalizer in S_n. For s = 0 the second sum is the number of
+conjugacy classes, since the class of H has n!/|N(H)| members. The
+classification gives both forms, with relative error O(2^(-cn)), from the same
+inputs as T1
+([`ClassificationInputs.lean`](formal/SymmetricSubgroupAsymptotics/OrderMoments/ClassificationInputs.lean),
+[`ClassificationOrderAsymptotic.lean`](formal/SymmetricSubgroupAsymptotics/OrderMoments/ClassificationOrderAsymptotic.lean),
+[`ClassificationClassMoments.lean`](formal/SymmetricSubgroupAsymptotics/ConjugacyClasses/ClassificationClassMoments.lean)).
+The mean and the variance of |H| come from the first form with s = 0, 1, 2,
+and the saddle point gives them up to a factor 1 + O(n^(-1/4))
+([`OrderMomentCorollary.lean`](formal/SymmetricSubgroupAsymptotics/OrderMoments/OrderMomentCorollary.lean)).
+The second form with s = 0 gives the number of conjugacy classes
+([`ClassificationClassAsymptotic.lean`](formal/SymmetricSubgroupAsymptotics/ConjugacyClasses/ClassificationClassAsymptotic.lean)),
+and the class form of T1, from the same inputs, gives the results on a random
+conjugacy class
+([`ClassificationClassCorollaries.lean`](formal/SymmetricSubgroupAsymptotics/ConjugacyClasses/ClassificationClassCorollaries.lean),
+[`ClassificationClassStatistics.lean`](formal/SymmetricSubgroupAsymptotics/ConjugacyClasses/ClassificationClassStatistics.lean)).
+The constant theta_(1/2)/theta_0 in the mean of |H| is within 3 * 10^(-6) of 1
+([`ThetaRatio.lean`](formal/SymmetricSubgroupAsymptotics/OrderMoments/ThetaRatio.lean)), which needs no
+hypothesis.
 
 The [Lean proof](formal/README.md) says how to build the whole proof, together
 with AxiomMath's, and how it is checked.

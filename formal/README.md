@@ -1,8 +1,10 @@
 # Erdős problem 1162 in Lean 4.35.0
 
-`SymmetricSubgroupAsymptotics/Erdos1162Unconditional.lean` proves, without hypotheses, the following
-theorems of the namespace `SymmetricSubgroupAsymptotics`, about the number `s_n` of subgroups of the
-symmetric group `S_n`:
+`SymmetricSubgroupAsymptotics/Erdos1162Unconditional.lean` proves every main result of the paper
+without hypotheses, as the following theorems of the namespace `SymmetricSubgroupAsymptotics`. Here
+`s_n` is the number of subgroups of the symmetric group `S_n`, and `m = ⌊n/2⌋`.
+
+The number of subgroups:
 
 - `erdos_1162`: Erdős problem 1162, in the statement of formal-conjectures. The number `s_n` is
   asymptotic to `Erdos1162.erdos_1162.answer`.
@@ -11,6 +13,9 @@ symmetric group `S_n`:
 - `noncriticalSubgroupCount_le`: all but an `O(2^{-cn})` fraction of the subgroups of `S_n` are
   critical.
 - `logb_subgroupCount`: `log₂ s_n = n²/16 + (7/8) n log₂ n + O(n)`.
+
+A uniform random subgroup `H` of `S_n`:
+
 - `card_orbit_gt_eight_le`: all but an `O(2^{-cn})` fraction of the subgroups of `S_n` have all
   orbits of length at most 8.
 - `card_no_orbit_eight_le`: all but an `O(2^{-cn})` fraction of the subgroups of `S_n` have an
@@ -25,12 +30,20 @@ symmetric group `S_n`:
   nilpotent (`IsInversionSemidirect.not_isNilpotent`).
 - `nilpotent_probability_odd`: for odd `n`, a subgroup of `S_n` is nilpotent with probability
   `6 (48n)^{-1/4} (1 + O(n^{-1/4}))`.
-- `orderLogMean_even`, `orderLogMean_odd`: the mean of `log₂ |H|` over the subgroups `H` of `S_n`
-  is `3n/8 + √(n/12) - (48n)^{1/4}/8 + γ_n + O(n^{-1/4})`, where `γ_n = -2/3` for even `n` and
+- `orderLogMean_even`, `orderLogMean_odd`: the mean of `log₂ |H|` is
+  `3n/8 + √(n/12) - (48n)^{1/4}/8 + γ_n + O(n^{-1/4})`, where `γ_n = -2/3` for even `n` and
   `γ_n = log₂ 3 - 31/24` for odd `n`.
 - `orderLogVariance`: the variance of `log₂ |H|` is `√(n/12) + O(n^{1/4})`.
-- `orderLogLimitLaw`: `(log₂ |H| - E[log₂ |H|]) / (n/12)^{1/4}`, for a uniform random subgroup `H`
-  of `S_n`, converges in distribution to a standard normal variable.
+- `orderLogLimitLaw`: `(log₂ |H| - E[log₂ |H|]) / (n/12)^{1/4}` converges in distribution to a
+  standard normal variable.
+- `orderMean`: the mean of `|H|` is `(1 + O(n^{-1/4}))` times
+  `(θ_{1/2}/θ_0)^{(-1)^m} 2^{(3m+1)/4} exp((7/√2 - 4)√(m/6) + ((2^{-1/4} - 1)/2)(96m)^{1/4} - 17/24)`,
+  and times `3·2^{-1/4}` if `n` is odd. Here `θ_z = ∑_{u ∈ ℤ} 2^{-(u+z)²}`.
+- `orderVariance`: the variance of `|H|` is `(1 + O(n^{-1/4}))` times
+  `2^{(3m+2)/2} exp((5/2)√(m/6) + ((2^{-1/2} - 1)/2)(96m)^{1/4} - 35/16)`, and times `9·2^{-1/2}`
+  if `n` is odd.
+- `orderVarianceLogRatio`: `ln(Var(|H|)/E[|H|]²) = (21/2 - 7√2)√(n/12) + O(n^{1/4})`, so the
+  standard deviation of `|H|` is `exp(Θ(√n))` times its mean.
 - `card_not_isCentralFrattiniTwoGroup_le`: for even `n`, all but an `O(2^{-cn})` fraction of the
   subgroups `H` of `S_n` are 2-groups of exponent 4 and nilpotency class 2 whose derived subgroup,
   Frattini subgroup and center are equal, with `|H| = 2^{d_2(H)} |Z(H)|`. Here `d_2(H)`
@@ -39,8 +52,40 @@ symmetric group `S_n`:
 - `binaryQuotientRankMean_even`, `centerLogMean_even`: for even `n`, the mean of `d_2(H)` is
   `n/4 + O(2^{-cn})`, and the mean of `log₂ |Z(H)|` is
   `n/8 + √(n/12) - (48n)^{1/4}/8 - 2/3 + O(n^{-1/4})`.
-- `logb_subgroupConjClassCount_ge`: `S_n` has at least `2^{n²/16 - (1/8) n log₂ n - O(n)}`
-  conjugacy classes of subgroups.
+
+The conjugacy classes of subgroups, and a subgroup `G` of `S_n` in a uniform random conjugacy
+class:
+
+- `subgroupConjClassCount_asymptotic`: the number `s̃_n` of conjugacy classes of subgroups of `S_n`
+  is `(1 + O(2^{-cm})) g_m c̃_m` for `n = 2m` and `(1 + O(2^{-cm})) g_m (c̃_m + c̃_{m-1})` for
+  `n = 2m + 1`. Here `g_m = binaryGaussianSum m`, and `c̃_m = classCoefficient m` is the
+  coefficient of `x^m` in `exp(x + 7x²/6 + x⁴/12)`.
+- `logb_subgroupConjClassCount`: `log₂ s̃_n = n²/16 - (1/8) n log₂ n + O(n)`.
+  `logb_subgroupConjClassCount_ge` is its lower half, which follows from T3 alone.
+- `noncriticalClassCount_le`, `classCount_orbit_gt_eight_le`, `classCount_no_orbit_eight_le`,
+  `classCount_not_isPGroup_two_le`, `classCount_not_isPGroup_two_or_nilpotent_le`,
+  `classCount_not_isPGroup_two_or_isInversionSemidirect_le`,
+  `classCount_not_isCentralFrattiniTwoGroup_le`: the bounds above with conjugacy classes in place
+  of subgroups. For example, all but an `O(2^{-cn})` fraction of the classes consist of critical
+  subgroups.
+- `nilpotent_classProbability_odd`: for odd `n`, `G` is nilpotent with probability
+  `(3n/2)^{-1/4} (1 + O(n^{-1/4}))`.
+- `classOrderLogMean_even`, `classOrderLogMean_odd`: the mean of `log₂ |G|` is
+  `3n/8 + (5/4)√(n/6) - (3n/2)^{1/4}/4 + γ̃_n + O(n^{-1/4})`, where `γ̃_n = -35/24` for even `n`
+  and `γ̃_n = log₂ 3 - 25/12` for odd `n`.
+- `classOrderLogVariance`: the variance of `log₂ |G|` is `(7/8)√(n/6) + O(n^{1/4})`.
+- `classOrderLogLimitLaw`: `(log₂ |G| - E[log₂ |G|]) / (49n/384)^{1/4}` converges in distribution
+  to a standard normal variable.
+- `classOrderMean`: the mean of `|G|` is `(1 + O(n^{-1/4}))` times
+  `(θ_{1/2}/θ_0)^{(-1)^m} 2^{(3m+1)/4} exp((13/(6√2) - 7/6)√(3m) + (2^{-1/4} - 1)(3m)^{1/4} - 71/48)`,
+  and times `3·2^{-1/4}` if `n` is odd.
+- `classOrderVariance`: the variance of `|G|` is `(1 + O(n^{-1/4}))` times
+  `2^{(3m+2)/2} exp((11/12)√(3m) + (2^{-1/2} - 1)(3m)^{1/4} - 143/32)`, and times `9·2^{-1/2}` if
+  `n` is odd.
+- `classOrderVarianceLogRatio`: `ln(Var(|G|)/E[|G|]²) = (39√2/4 - 13)√(n/12) + O(n^{1/4})`.
+- `classBinaryQuotientRankMean_even`, `classCenterLogMean_even`: for even `n`, the mean of
+  `d_2(G)` is `n/4 + O(2^{-cn})`, and the mean of `log₂ |Z(G)|` is
+  `n/8 + (5/4)√(n/6) - (3n/2)^{1/4}/4 - 35/24 + O(n^{-1/4})`.
 
 They depend on the axioms `propext`, `Classical.choice`, and `Quot.sound` only. The count of
 critical subgroups, `criticalSubgroupCount_relative_error` in
@@ -51,13 +96,22 @@ length at most 8 (`IsCriticalSubgroup.orbit_ncard_le_eight`), they are 2-groups 
 (`IsCriticalSubgroup.isPGroup_two`), and they are 2-groups or have a nilpotent normal subgroup of
 index 2 when `n` is odd (`IsCriticalSubgroup.isPGroup_two_or_nilpotent`). They are also 2-groups or
 semidirect products `A ⋊ P` as above (`IsCriticalSubgroup.isPGroup_two_or_isInversionSemidirect`, in
-`SymmetricSubgroupAsymptotics/GroupTheory/OddCriticalStructure.lean`).
+`SymmetricSubgroupAsymptotics/GroupTheory/OddCriticalStructure.lean`). The constant `θ_{1/2}/θ_0`
+of `orderMean` and `classOrderMean` is within `3·10⁻⁶` of 1, also without hypotheses
+(`OrderMoments.abs_theta_ratio_sub_one_lt`, in
+`SymmetricSubgroupAsymptotics/OrderMoments/ThetaRatio.lean`).
 
 The proof has two parts. Our theorem `T1_of_cfsg` (`SymmetricSubgroupAsymptotics/Erdos1162.lean`)
 proves T1 from the classification of finite simple groups, as TauCeti states it
-(`TauCeti.ClassificationStatement`), and the same file derives the other theorems from T1.
+(`TauCeti.ClassificationStatement`), and the same file derives the consequences of T1. The
+classification also gives two weighted forms of T1, with the same inputs
+(`nonempty_preE7Inputs_of_cfsg`). In the first, each subgroup `H` of `S_n` counts `|H|^s` times
+(`orderMoment_asymptotic_of_cfsg`, in `OrderMoments/`), and it gives the mean and the variance of
+`|H|`. In the second, `H` counts `|N(H)| |H|^s / n!` times, where `N(H)` is its normalizer in
+`S_n` (`classMoment_asymptotic_of_cfsg`, in `ConjugacyClasses/`). For `s = 0` this sum is the number
+of conjugacy classes, and the second form gives the theorems on conjugacy classes.
 AxiomMath's `CFSGComparator.classification` (`Comparator/Solution.lean` in AxiomMath/CFSG) proves
-that statement, and `Erdos1162Unconditional.lean` applies one to the other.
+the classification in this form, and `Erdos1162Unconditional.lean` applies our theorems to it.
 
 ## Versions
 
@@ -77,7 +131,7 @@ proof from the classification. Its folder `SymmetricSubgroupAsymptotics/` contai
 | Path | Content |
 |---|---|
 | `Erdos1162Statement.lean` | The statement of formal-conjectures, copied, and its answer. |
-| `Erdos1162.lean` | `T1_of_cfsg`: T1 from the classification, and the other main theorems from T1. |
+| `Erdos1162.lean` | `T1_of_cfsg`: T1 from the classification, and the consequences of T1. |
 | `Erdos1162Unconditional.lean` | The main theorems without hypotheses. |
 | `Statements.lean` | The targets T1, T2 and T3 of [`SPEC.md`](../SPEC.md). |
 | `Counting/` | Exact counting, the critical model and its weights. |
@@ -90,6 +144,8 @@ proof from the classification. Its folder `SymmetricSubgroupAsymptotics/` contai
 | `Primitive/` | Primitive actions: `Affine/`, `Socle/`, `Wreath/`. |
 | `SimpleGroups/` | Finite simple groups by family: `Alternating/`, `Linear/`, `Unitary/`, `Symplectic/`, `Orthogonal/`, `Exceptional/`, `LieType/` (shared by the Lie families), `Sporadic/<group>/`, and `Bounds/`, the bounds the proof uses. |
 | `Assembly/` | The sufficient conditions from the classification and their assembly into T1. |
+| `OrderMoments/` | The weighted form of T1 for the moments of `|H|`, the mean and the variance of `|H|`, and the bound for `θ_{1/2}/θ_0`. |
+| `ConjugacyClasses/` | The number of conjugacy classes of subgroups and the statistics of a random conjugacy class. |
 | `GroupTheory/` | Finite group theory used throughout. |
 | `Certificates/` | Generated finite certificates: action tables, kernels and bindings. |
 | `External/` | Code from other projects, with `NOTICE`. |
@@ -102,19 +158,20 @@ The links `CFSG` and `Certificates` in this folder point into the AxiomMath depe
 
 `lake build SymmetricSubgroupAsymptotics.Erdos1162Unconditional` compiles the whole proof: every
 module of ours, all of AxiomMath's proof of the classification, and the TauCeti and Mathlib modules
-they import, 250,082 Lake jobs in all. Then:
+they import, 249,781 Lake jobs in all. Then:
 
-1. `#print axioms` of the eighteen theorems of `Erdos1162Unconditional.lean`, in a file that imports
+1. `#print axioms` of the forty theorems of `Erdos1162Unconditional.lean`, in a file that imports
    it, reports `propext`, `Classical.choice`, and `Quot.sound` for each.
-2. `Checks/Erdos1162Audit.lean` prints the axioms of 112 theorems: those of `Erdos1162.lean`,
-   `criticalSubgroupCount_relative_error`, and theorems that they use. All 112 depend on the same
-   three axioms.
+2. `Checks/Erdos1162Audit.lean` prints the axioms of 163 theorems: the main theorems from the
+   classification (in `Erdos1162.lean` and the `Classification` files of `OrderMoments` and
+   `ConjugacyClasses`), the theorems without hypotheses named above, and theorems that they use.
+   All 163 depend on the same three axioms.
 3. `Checks/Erdos1162UnconditionalChallenge.lean` is `Erdos1162Unconditional.lean` with
    `import Comparator.Challenge` in place of `import Comparator.Solution`. AxiomMath's
    `Comparator/Challenge.lean` states `CFSGComparator.classification` with the proof `sorry`, and
    AxiomMath's `comparator.json` names `Comparator/Solution.lean` as its proof, with the permitted
    axioms `propext`, `Quot.sound`, and `Classical.choice`.
-   `Checks/Erdos1162UnconditionalChallengeAudit.lean` reports that the eighteen theorems of this file
+   `Checks/Erdos1162UnconditionalChallengeAudit.lean` reports that the forty theorems of this file
    depend on `propext`, `sorryAx`, `Classical.choice`, and `Quot.sound`, with `sorryAx` from
    `Comparator.Challenge`.
 
@@ -126,8 +183,8 @@ Some of AxiomMath's modules read data files by paths relative to the working dir
 folders of the AxiomMath dependency in `.lake/packages/cfsg`, so these paths also resolve here. Run
 `lake build` from this folder, `formal/`.
 
-Of our modules and the AxiomMath modules they import, half need less than 2.6 GiB of memory and 99%
-less than 7.3 GiB. Eighteen need more than 16 GiB, the largest 26 GiB (AxiomMath's
+Of our modules and the AxiomMath modules they import, half need less than 2.5 GiB of memory and 99%
+less than 7.3 GiB. Twenty-one need more than 16 GiB, the largest 26 GiB (AxiomMath's
 `Certificates.Kernel.Sporadic.ON.TrNetChk`). The rest of AxiomMath's proof has more such modules,
 and Lake compiles some of them together, such as the 18 checks
 `CFSG.Certificates.Kernel.KDenseP.MonFiveB.R*` of up to about 20 GiB each.
