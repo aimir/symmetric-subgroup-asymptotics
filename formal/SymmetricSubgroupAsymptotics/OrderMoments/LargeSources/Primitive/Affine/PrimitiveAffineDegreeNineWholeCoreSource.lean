@@ -1,0 +1,56 @@
+
+import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineDegreeNineWholeCoreSource
+import SymmetricSubgroupAsymptotics.OrderMoments.LargeSources.Nonbinary.Non2.Non2PreE7CompleteCharacterIntervalSource
+import SymmetricSubgroupAsymptotics.OrderMoments.LargeSources.Nonbinary.Non2.Non2PreE7RankTailSourceDichotomyClosure
+
+/-!
+# Weighted sources: `PrimitiveAffineDegreeNineWholeCoreSource`
+
+The weighted large residual sector needs the classification sources of `PrimitiveAffineDegreeNineWholeCoreSource`
+with their per-source envelopes. This file repeats the declarations of `PrimitiveAffineDegreeNineWholeCoreSource`
+that build those sources, over the weighted source types. Every other declaration is
+used from `PrimitiveAffineDegreeNineWholeCoreSource`.
+-/
+
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+open scoped Classical
+namespace SymmetricSubgroupAsymptotics.OrderMoments.LargeSources
+namespace Non2UnipotentPrefixFiniteMenu
+open _root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu hiding PreE7CompleteCharacterIntervalNumerics PreE7CompleteCharacterIntervalNumerics.toRankTailSourceOrYonedaTop PreE7CompleteSourceNumericalData PreE7CompleteSourceNumericalData.toRankTailOwnerSource PreE7CompressionOrSourceOrYonedaTopData PreE7CompressionOrSourceOrYonedaTopData.toSourceOrYonedaTopData PreE7LocalCompressionOrSourceOrYonedaTopData PreE7LocalCompressionOrSourceOrYonedaTopData.imprimitive PreE7LocalCompressionOrSourceOrYonedaTopData.primitive PreE7LocalCompressionOrSourceOrYonedaTopData.source PreE7LocalCompressionOrSourceOrYonedaTopData.toCompressionOrSourceOrYonedaTopData PreE7OrdinaryNumericalSourceData PreE7OrdinaryNumericalSourceData.completeSource PreE7OrdinaryNumericalSourceData.package PreE7OrdinaryNumericalSourceData.semisimple PreE7OrdinaryNumericalSourceData.small PreE7PrimitiveAffineConsumerData PreE7PrimitiveAffineConsumerData.imprimitive PreE7PrimitiveAffineConsumerData.primitive PreE7PrimitiveComponentExhaustionData PreE7PrimitiveComponentExhaustionData.classify PreE7PrimitiveComponentExhaustionData.imprimitive PreE7PrimitiveComponentExhaustionData.primitive PreE7PrimitiveComponentExhaustionData.small PreE7PrimitiveCompressionOrSourceOrYonedaTopData PreE7PrimitiveCompressionOrSourceOrYonedaTopData.imprimitive PreE7PrimitiveCompressionOrSourceOrYonedaTopData.primitive PreE7PrimitiveCompressionOrSourceOrYonedaTopData.source PreE7PrimitiveCompressionOrSourceOrYonedaTopData.toLocalCompressionOrSourceOrYonedaTopData PreE7RankTailOwnerSourceData PreE7RankTailOwnerSourceData.b6 PreE7RankTailOwnerSourceData.f20 PreE7RankTailOwnerSourceData.ordinary PreE7RankTailOwnerSourceData.y1 PreE7RankTailSourceOrYonedaTopData PreE7SemisimpleCompleteSourceData PreE7SemisimpleCompleteSourceData.toRankTailOwnerSource PreE7SemisimpleCompressionData PreE7SemisimpleCompressionData.toRankTailOwnerSource PreE7SemisimpleDirectCompleteSourceData PreE7SemisimpleDirectCompleteSourceData.toRankTailOwnerSource PreE7SmallAdditiveData PrimitiveAffineCyclicSource.toRankTailOwnerSource PrimitiveAffineDimensionOrderTailSource.toRankTailOwnerSource PrimitiveAffineImprimitiveBlockTransfer.ComponentSource PrimitiveAffineImprimitiveBlockTransfer.PreE7PrimitiveAffineImprimitiveComponentSourceData PrimitiveAffineImprimitiveBlockTransfer.PreE7PrimitiveAffineImprimitiveComponentSourceData.source PrimitiveAffineImprimitiveBlockTransfer.degreeFiveFourTranslationSource PrimitiveAffineImprimitiveBlockTransfer.degreeNineWholeCoreCharacterIntervalSource PrimitiveAffineImprimitiveBlockTransfer.degreeThreeEightTranslationSource PrimitiveAffineImprimitiveBlockTransfer.translationLayerSource PrimitiveAffineMediumOddSource.primitiveAffineMediumOdd_rankTailOwnerSourceData PrimitiveAffineMediumOddSource.source121 PrimitiveAffineMediumOddSource.source125 PrimitiveAffineMediumOddSource.source169 PrimitiveAffineMediumOddSource.source243 PrimitiveAffineMediumOddSource.source289 PrimitiveAffineOrderTailSource.toRankTailOwnerSource PrimitiveAffineSolubleSource.toRankTailOwnerSource RelativeCompleteSourceEnvelope.toRankTailSourceOrYonedaTopOfMargin preE7WidthFourRankTailOwnerSource preE7WidthFourSourceOrYonedaTop primitiveAffineEvenSoluble_rankTailOwnerSourceData
+namespace PrimitiveAffineImprimitiveBlockTransfer
+open _root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer hiding ComponentSource PreE7PrimitiveAffineImprimitiveComponentSourceData PreE7PrimitiveAffineImprimitiveComponentSourceData.source degreeFiveFourTranslationSource degreeNineWholeCoreCharacterIntervalSource degreeThreeEightTranslationSource translationLayerSource
+private abbrev LiteralNormalAxis (G : Type) [Group G] :=
+  {N : Subgroup G // N.Normal}
+
+variable {w : ℕ} {U : PreE7NonPairActionClass w}
+  {basePoint : Fin w}
+  (block : OriginalMinimalBlock
+    (A := preE7NonPairAction w U) basePoint)
+  (P : PrimitiveAffineProfile block.Component block.Fibre)
+  [Nontrivial block.Fibre]
+/-- Counting-ready degree-nine source, with no project-owned structural
+input beyond the proved whole-kernel split. -/
+noncomputable def degreeNineWholeCoreCharacterIntervalSource
+    (hClifford : CliffordHomogeneousRestriction.Input)
+    (hTraceyHalf : TraceyAffineHalfInducedModuleInput)
+    (hTraceyPerm : TraceyPermutationGeneratorInput)
+    (hgen : PermutationSubgroupGeneratorBound)
+    (hZmud : ZmudFaithfulCharacterTupleInput)
+    (lit : PreE7CharacterLiterature)
+    (family : PreE7NoPairNoC3EarlierOwnerFamily)
+    (hr : Nat.card block.Fibre = 9)
+    (hs : Nat.card block.Points = 2 ∨ Nat.card block.Points = 3 ∨
+      Nat.card block.Points = 4 ∨ Nat.card block.Points = 6 ∨
+      Nat.card block.Points = 12)
+    (i₀ : block.Points) :
+    PreE7RankTailSourceOrYonedaTopData w U :=
+  (_root_.SymmetricSubgroupAsymptotics.OrderMoments.LargeSources.Non2UnipotentPrefixFiniteMenu.PreE7CompleteCharacterIntervalNumerics.toRankTailSourceOrYonedaTop (N := (degreeNineWholeCoreCompleteCharacterNumerics block P hClifford
+    hTraceyHalf hTraceyPerm hgen hr hs i₀ hZmud
+  ))) lit family
+
+end PrimitiveAffineImprimitiveBlockTransfer
+end Non2UnipotentPrefixFiniteMenu
+end SymmetricSubgroupAsymptotics.OrderMoments.LargeSources
+end

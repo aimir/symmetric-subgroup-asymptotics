@@ -1,0 +1,47 @@
+module
+
+public import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineDegreeSixTailSource
+public import SymmetricSubgroupAsymptotics.OrderMoments.LargeSources.Nonbinary.Non2.Non2PreE7RankTailSourceDichotomyClosure
+public import SymmetricSubgroupAsymptotics.OrderMoments.LargeSources.Nonbinary.Non2.Non2PreE7UniformQuotientTailSource
+
+@[expose] public section
+
+/-!
+# Weighted sources: `PrimitiveAffineDegreeSixTailSource`
+
+The weighted large residual sector needs the classification sources of `PrimitiveAffineDegreeSixTailSource`
+with their per-source envelopes. This file repeats the declarations of `PrimitiveAffineDegreeSixTailSource`
+that build those sources, over the weighted source types. Every other declaration is
+used from `PrimitiveAffineDegreeSixTailSource`.
+-/
+
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+open scoped BigOperators
+open scoped Classical
+namespace SymmetricSubgroupAsymptotics.OrderMoments.LargeSources
+namespace Non2UnipotentPrefixFiniteMenu
+open _root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu hiding PreE7CompleteSourceNumericalData PreE7CompleteSourceNumericalData.toRankTailOwnerSource PreE7OrdinaryNumericalSourceData PreE7OrdinaryNumericalSourceData.completeSource PreE7OrdinaryNumericalSourceData.package PreE7OrdinaryNumericalSourceData.semisimple PreE7OrdinaryNumericalSourceData.small PreE7RankTailOwnerSourceData PreE7RankTailOwnerSourceData.b6 PreE7RankTailOwnerSourceData.f20 PreE7RankTailOwnerSourceData.ordinary PreE7RankTailOwnerSourceData.y1 PreE7RankTailSourceOrYonedaTopData PreE7SemisimpleCompleteSourceData PreE7SemisimpleCompleteSourceData.toRankTailOwnerSource PreE7SemisimpleDirectCompleteSourceData PreE7SemisimpleDirectCompleteSourceData.toRankTailOwnerSource PreE7SmallAdditiveData PreE7UniformQuotientTailSourceData PreE7UniformQuotientTailSourceData.toRankTailSourceOrYonedaTop PrimitiveAffineDegreeSixOddIndexTailSource.source
+namespace PrimitiveAffineDegreeSixTailSource
+open _root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineDegreeSixTailSource
+variable (hPrimitive : PrimitiveTernaryStrictHeadBound)
+  (hKP : KovacsPraegerAbelianizationBound)
+  (U : PreE7NonPairActionClass 6)
+  (hU : C3HighAlignedAction (preE7NonPairAction 6 U))
+end PrimitiveAffineDegreeSixTailSource
+namespace PrimitiveAffineDegreeSixOddIndexTailSource
+open _root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineDegreeSixOddIndexTailSource hiding source
+variable (hKP : KovacsPraegerAbelianizationBound)
+  (U : PreE7NonPairActionClass 6)
+  (W : C1OddIndexTwoOwnerWitness (preE7NonPairAction 6 U))
+include hKP W in
+/-- Final source for a literal degree-six odd-index-two owner, with no
+high-ternary premise. -/
+noncomputable def source : PreE7RankTailSourceOrYonedaTopData 6 U :=
+  (_root_.SymmetricSubgroupAsymptotics.OrderMoments.LargeSources.Non2UnipotentPrefixFiniteMenu.PreE7UniformQuotientTailSourceData.toRankTailSourceOrYonedaTop (D := (data hKP U W)))
+
+end PrimitiveAffineDegreeSixOddIndexTailSource
+end Non2UnipotentPrefixFiniteMenu
+end SymmetricSubgroupAsymptotics.OrderMoments.LargeSources
+end

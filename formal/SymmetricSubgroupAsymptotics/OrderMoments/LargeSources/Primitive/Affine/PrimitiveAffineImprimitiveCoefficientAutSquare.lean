@@ -1,0 +1,64 @@
+
+import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineImprimitiveCoefficientAutSquare
+import SymmetricSubgroupAsymptotics.OrderMoments.LargeSources.Nonbinary.Non2.Non2PreE7RankTailSourceDichotomyClosure
+import SymmetricSubgroupAsymptotics.OrderMoments.LargeSources.Primitive.Affine.PrimitiveAffineImprimitiveComponentTransfer
+import SymmetricSubgroupAsymptotics.OrderMoments.LargeSources.Primitive.Affine.RelativeCompleteSourcePreE7Bridge
+
+/-!
+# Weighted sources: `PrimitiveAffineImprimitiveCoefficientAutSquare`
+
+The weighted large residual sector needs the classification sources of `PrimitiveAffineImprimitiveCoefficientAutSquare`
+with their per-source envelopes. This file repeats the declarations of `PrimitiveAffineImprimitiveCoefficientAutSquare`
+that build those sources, over the weighted source types. Every other declaration is
+used from `PrimitiveAffineImprimitiveCoefficientAutSquare`.
+-/
+
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
+set_option maxHeartbeats 2000000
+noncomputable section
+open scoped Classical
+namespace SymmetricSubgroupAsymptotics.OrderMoments.LargeSources.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer
+open _root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu hiding PreE7CompleteSourceNumericalData PreE7CompleteSourceNumericalData.toRankTailOwnerSource PreE7CompressionOrSourceOrYonedaTopData PreE7CompressionOrSourceOrYonedaTopData.toSourceOrYonedaTopData PreE7LocalCompressionOrSourceOrYonedaTopData PreE7LocalCompressionOrSourceOrYonedaTopData.imprimitive PreE7LocalCompressionOrSourceOrYonedaTopData.primitive PreE7LocalCompressionOrSourceOrYonedaTopData.source PreE7LocalCompressionOrSourceOrYonedaTopData.toCompressionOrSourceOrYonedaTopData PreE7OrdinaryNumericalSourceData PreE7OrdinaryNumericalSourceData.completeSource PreE7OrdinaryNumericalSourceData.package PreE7OrdinaryNumericalSourceData.semisimple PreE7OrdinaryNumericalSourceData.small PreE7PrimitiveAffineConsumerData PreE7PrimitiveAffineConsumerData.imprimitive PreE7PrimitiveAffineConsumerData.primitive PreE7PrimitiveComponentExhaustionData PreE7PrimitiveComponentExhaustionData.classify PreE7PrimitiveComponentExhaustionData.imprimitive PreE7PrimitiveComponentExhaustionData.primitive PreE7PrimitiveComponentExhaustionData.small PreE7PrimitiveCompressionOrSourceOrYonedaTopData PreE7PrimitiveCompressionOrSourceOrYonedaTopData.imprimitive PreE7PrimitiveCompressionOrSourceOrYonedaTopData.primitive PreE7PrimitiveCompressionOrSourceOrYonedaTopData.source PreE7PrimitiveCompressionOrSourceOrYonedaTopData.toLocalCompressionOrSourceOrYonedaTopData PreE7RankTailOwnerSourceData PreE7RankTailOwnerSourceData.b6 PreE7RankTailOwnerSourceData.f20 PreE7RankTailOwnerSourceData.ordinary PreE7RankTailOwnerSourceData.y1 PreE7RankTailSourceOrYonedaTopData PreE7SemisimpleCompleteSourceData PreE7SemisimpleCompleteSourceData.toRankTailOwnerSource PreE7SemisimpleCompressionData PreE7SemisimpleCompressionData.toRankTailOwnerSource PreE7SemisimpleDirectCompleteSourceData PreE7SemisimpleDirectCompleteSourceData.toRankTailOwnerSource PreE7SmallAdditiveData PrimitiveAffineImprimitiveBlockTransfer.ComponentSource PrimitiveAffineImprimitiveBlockTransfer.ComponentSource.toAmbientSource_of_autSquare PrimitiveAffineImprimitiveBlockTransfer.PreE7PrimitiveAffineImprimitiveComponentSourceData PrimitiveAffineImprimitiveBlockTransfer.PreE7PrimitiveAffineImprimitiveComponentSourceData.source PrimitiveAffineImprimitiveBlockTransfer.imprimitiveAffineComponentTransfer_of_autSquare PrimitiveAffineSolubleSource.toRankTailOwnerSource RelativeCompleteSourceEnvelope.toRankTailSourceOrYonedaTopOfMargin preE7WidthFourRankTailOwnerSource preE7WidthFourSourceOrYonedaTop
+open _root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer hiding ComponentSource ComponentSource.toAmbientSource_of_autSquare PreE7PrimitiveAffineImprimitiveComponentSourceData PreE7PrimitiveAffineImprimitiveComponentSourceData.source imprimitiveAffineComponentTransfer_of_autSquare
+namespace ComponentSource
+open _root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.ComponentSource hiding toAmbientSource_of_autSquare
+variable {w : ℕ} {U : PreE7NonPairActionClass w} {basePoint : Fin w}
+  (hTraceyHalf : TraceyAffineHalfInducedModuleInput)
+  (hTraceyLog : TraceyAffineInducedModuleInput)
+  (hTraceyRefined : TraceyRefinedInducedModuleInput)
+  (hTraceyPerm : TraceyPermutationGeneratorInput)
+  (block : OriginalMinimalBlock (A := preE7NonPairAction w U) basePoint)
+  (P : PrimitiveAffineProfile block.Component block.Fibre)
+include P
+variable (S : ComponentSource hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P)
+/-- **Imprimitive affine-component transfer.**  The component-native margin
+is transported through the actual block system; the complete coefficient
+and its subquadratic menu growth are proved rather than assumed. -/
+noncomputable def toAmbientSource_of_autSquare
+    (hAut : FiniteSimpleAutomorphismSquareBound) :
+    PreE7RankTailSourceOrYonedaTopData w U :=
+  RelativeCompleteSourceEnvelope.toRankTailSourceOrYonedaTopOfMargin
+    .acert (envelope hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P)
+      (preE7Margin_of_autSquare hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P S hAut)
+
+end ComponentSource
+/-- Function spelling used by the primitive-catalogue consumer assembly. -/
+noncomputable def imprimitiveAffineComponentTransfer_of_autSquare
+    {w : ℕ} {U : PreE7NonPairActionClass w} {basePoint : Fin w}
+    (hTraceyHalf : TraceyAffineHalfInducedModuleInput)
+    (hTraceyLog : TraceyAffineInducedModuleInput)
+    (hTraceyRefined : TraceyRefinedInducedModuleInput)
+    (hTraceyPerm : TraceyPermutationGeneratorInput)
+    (hAut : FiniteSimpleAutomorphismSquareBound)
+    (block : OriginalMinimalBlock
+      (A := preE7NonPairAction w U) basePoint)
+    (P : PrimitiveAffineProfile block.Component block.Fibre)
+    (S : ComponentSource hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P) :
+    PreE7RankTailSourceOrYonedaTopData w U :=
+  ComponentSource.toAmbientSource_of_autSquare
+    hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P S hAut
+
+end SymmetricSubgroupAsymptotics.OrderMoments.LargeSources.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer

@@ -1,0 +1,35 @@
+
+import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineDegreeSixNormalComparatorSource
+import SymmetricSubgroupAsymptotics.OrderMoments.LargeSources.Nonbinary.Non2.Non2PreE7OrdinaryNumericalInstances
+import SymmetricSubgroupAsymptotics.OrderMoments.LargeSources.Nonbinary.Non2.Non2PreE7RankTailSourceDichotomyClosure
+
+/-!
+# Weighted sources: `PrimitiveAffineDegreeSixNormalComparatorSource`
+
+The weighted large residual sector needs the classification sources of `PrimitiveAffineDegreeSixNormalComparatorSource`
+with their per-source envelopes. This file repeats the declarations of `PrimitiveAffineDegreeSixNormalComparatorSource`
+that build those sources, over the weighted source types. Every other declaration is
+used from `PrimitiveAffineDegreeSixNormalComparatorSource`.
+-/
+
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+open scoped Classical
+namespace SymmetricSubgroupAsymptotics.OrderMoments.LargeSources
+namespace Non2UnipotentPrefixFiniteMenu
+open _root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu hiding DegreeSixNormalComparatorSource.source DegreeSixSelfComparatorSource.source PreE7CompleteSourceNumericalData PreE7CompleteSourceNumericalData.toRankTailOwnerSource PreE7DegreeSixS3C2Source PreE7DegreeSixS3C2Source.source PreE7DegreeSixS3Source PreE7DegreeSixS3Source.source PreE7OrdinaryNumericalSourceData PreE7OrdinaryNumericalSourceData.completeSource PreE7OrdinaryNumericalSourceData.package PreE7OrdinaryNumericalSourceData.semisimple PreE7OrdinaryNumericalSourceData.small PreE7RankTailOwnerSourceData PreE7RankTailOwnerSourceData.b6 PreE7RankTailOwnerSourceData.f20 PreE7RankTailOwnerSourceData.ordinary PreE7RankTailOwnerSourceData.y1 PreE7RankTailSourceOrYonedaTopData PreE7SelfComparatorSource PreE7SelfComparatorSource.toRankTailSourceOrYonedaTop PreE7SemisimpleCompleteSourceData PreE7SemisimpleCompleteSourceData.toRankTailOwnerSource PreE7SemisimpleDirectCompleteSourceData PreE7SemisimpleDirectCompleteSourceData.toRankTailOwnerSource PreE7SmallAdditiveData PreE7UniformQuotientTailSourceData PreE7UniformQuotientTailSourceData.toRankTailSourceOrYonedaTop PrimitiveAffineDegreeSixOddIndexTailSource.source
+namespace DegreeSixNormalComparatorSource
+open _root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.DegreeSixNormalComparatorSource hiding source
+variable {U : PreE7NonPairActionClass 6}
+  (M : PreE7NormalComparatorModel 6 U)
+/-- Final affine exceptional-cell source. -/
+noncomputable def source
+    (htail : M.tailConstant ≤ (2 : ℝ) ^ (36 * (6 : ℝ))) :
+    PreE7RankTailSourceOrYonedaTopData 6 U :=
+  .inl (.ordinary .acert (.small (numericalData M htail)))
+
+end DegreeSixNormalComparatorSource
+end Non2UnipotentPrefixFiniteMenu
+end SymmetricSubgroupAsymptotics.OrderMoments.LargeSources
+end

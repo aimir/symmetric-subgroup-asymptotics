@@ -1,0 +1,60 @@
+
+import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineImprimitiveComponentTransfer
+import SymmetricSubgroupAsymptotics.OrderMoments.LargeSources.Nonbinary.Non2.Non2PreE7RankTailSourceDichotomyClosure
+
+/-!
+# Weighted sources: `PrimitiveAffineImprimitiveComponentTransfer`
+
+The weighted large residual sector needs the classification sources of `PrimitiveAffineImprimitiveComponentTransfer`
+with their per-source envelopes. This file repeats the declarations of `PrimitiveAffineImprimitiveComponentTransfer`
+that build those sources, over the weighted source types. Every other declaration is
+used from `PrimitiveAffineImprimitiveComponentTransfer`.
+-/
+
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+noncomputable section
+open scoped Classical
+namespace SymmetricSubgroupAsymptotics.OrderMoments.LargeSources
+namespace Non2UnipotentPrefixFiniteMenu
+open _root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu hiding PreE7CompleteSourceNumericalData PreE7CompleteSourceNumericalData.toRankTailOwnerSource PreE7CompressionOrSourceOrYonedaTopData PreE7CompressionOrSourceOrYonedaTopData.toSourceOrYonedaTopData PreE7LocalCompressionOrSourceOrYonedaTopData PreE7LocalCompressionOrSourceOrYonedaTopData.imprimitive PreE7LocalCompressionOrSourceOrYonedaTopData.primitive PreE7LocalCompressionOrSourceOrYonedaTopData.source PreE7LocalCompressionOrSourceOrYonedaTopData.toCompressionOrSourceOrYonedaTopData PreE7OrdinaryNumericalSourceData PreE7OrdinaryNumericalSourceData.completeSource PreE7OrdinaryNumericalSourceData.package PreE7OrdinaryNumericalSourceData.semisimple PreE7OrdinaryNumericalSourceData.small PreE7PrimitiveAffineConsumerData PreE7PrimitiveAffineConsumerData.imprimitive PreE7PrimitiveAffineConsumerData.primitive PreE7PrimitiveComponentExhaustionData PreE7PrimitiveComponentExhaustionData.classify PreE7PrimitiveComponentExhaustionData.imprimitive PreE7PrimitiveComponentExhaustionData.primitive PreE7PrimitiveComponentExhaustionData.small PreE7PrimitiveCompressionOrSourceOrYonedaTopData PreE7PrimitiveCompressionOrSourceOrYonedaTopData.imprimitive PreE7PrimitiveCompressionOrSourceOrYonedaTopData.primitive PreE7PrimitiveCompressionOrSourceOrYonedaTopData.source PreE7PrimitiveCompressionOrSourceOrYonedaTopData.toLocalCompressionOrSourceOrYonedaTopData PreE7RankTailOwnerSourceData PreE7RankTailOwnerSourceData.b6 PreE7RankTailOwnerSourceData.f20 PreE7RankTailOwnerSourceData.ordinary PreE7RankTailOwnerSourceData.y1 PreE7RankTailSourceOrYonedaTopData PreE7SemisimpleCompleteSourceData PreE7SemisimpleCompleteSourceData.toRankTailOwnerSource PreE7SemisimpleCompressionData PreE7SemisimpleCompressionData.toRankTailOwnerSource PreE7SemisimpleDirectCompleteSourceData PreE7SemisimpleDirectCompleteSourceData.toRankTailOwnerSource PreE7SmallAdditiveData PrimitiveAffineImprimitiveBlockTransfer.ComponentSource PrimitiveAffineImprimitiveBlockTransfer.PreE7PrimitiveAffineImprimitiveComponentSourceData PrimitiveAffineImprimitiveBlockTransfer.PreE7PrimitiveAffineImprimitiveComponentSourceData.source PrimitiveAffineSolubleSource.toRankTailOwnerSource RelativeCompleteSourceEnvelope.toRankTailSourceOrYonedaTopOfMargin preE7WidthFourRankTailOwnerSource preE7WidthFourSourceOrYonedaTop
+namespace PrimitiveAffineImprimitiveBlockTransfer
+open _root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer hiding ComponentSource PreE7PrimitiveAffineImprimitiveComponentSourceData PreE7PrimitiveAffineImprimitiveComponentSourceData.source
+variable {w : ℕ} {U : PreE7NonPairActionClass w}
+  {basePoint : Fin w}
+/-- The old type `ComponentSource`. Its weighted methods live in this namespace. -/
+abbrev ComponentSource := @_root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.ComponentSource
+
+namespace ComponentSource
+open _root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer.ComponentSource
+variable
+  (hTraceyHalf : TraceyAffineHalfInducedModuleInput)
+  (hTraceyLog : TraceyAffineInducedModuleInput)
+  (hTraceyRefined : TraceyRefinedInducedModuleInput)
+  (hTraceyPerm : TraceyPermutationGeneratorInput)
+  (block : OriginalMinimalBlock
+    (A := preE7NonPairAction w U) basePoint)
+  (P : PrimitiveAffineProfile block.Component block.Fibre)
+end ComponentSource
+/-- Correct construction target for every imprimitive affine component.
+The generic capacity alternative alone is false in the small exceptional
+block cells, so the target also permits an already integrated ambient owner.
+No literature interface is allowed to return this project-owned sum. -/
+structure PreE7PrimitiveAffineImprimitiveComponentSourceData
+    (hTraceyHalf : TraceyAffineHalfInducedModuleInput)
+    (hTraceyLog : TraceyAffineInducedModuleInput)
+    (hTraceyRefined : TraceyRefinedInducedModuleInput)
+    (hTraceyPerm : TraceyPermutationGeneratorInput) : Type 1 where
+  source : ∀ w (U : PreE7NonPairActionClass w), 5 ≤ w →
+    (basePoint : Fin w) →
+    (block : OriginalMinimalBlock
+      (A := preE7NonPairAction w U) basePoint) →
+    (P : PrimitiveAffineProfile block.Component block.Fibre) →
+    ComponentSource hTraceyHalf hTraceyLog hTraceyRefined hTraceyPerm block P ⊕
+      PreE7RankTailSourceOrYonedaTopData w U
+
+end PrimitiveAffineImprimitiveBlockTransfer
+end Non2UnipotentPrefixFiniteMenu
+end SymmetricSubgroupAsymptotics.OrderMoments.LargeSources
+end

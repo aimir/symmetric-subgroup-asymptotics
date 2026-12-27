@@ -1,0 +1,45 @@
+module
+
+public import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineCyclicSource
+public import SymmetricSubgroupAsymptotics.OrderMoments.LargeSources.Nonbinary.Non2.Non2PreE7OrdinaryNumericalInstances
+public import SymmetricSubgroupAsymptotics.OrderMoments.LargeSources.Nonbinary.Non2.Non2PreE7RankTailSourceDichotomyClosure
+
+@[expose] public section
+
+/-!
+# Weighted sources: `PrimitiveAffineCyclicSource`
+
+The weighted large residual sector needs the classification sources of `PrimitiveAffineCyclicSource`
+with their per-source envelopes. This file repeats the declarations of `PrimitiveAffineCyclicSource`
+that build those sources, over the weighted source types. Every other declaration is
+used from `PrimitiveAffineCyclicSource`.
+-/
+
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+open scoped BigOperators
+open scoped Classical
+namespace SymmetricSubgroupAsymptotics.OrderMoments.LargeSources
+namespace Non2UnipotentPrefixFiniteMenu
+open _root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu hiding PreE7CompleteSourceNumericalData PreE7CompleteSourceNumericalData.toRankTailOwnerSource PreE7CompressionOrSourceOrYonedaTopData PreE7CompressionOrSourceOrYonedaTopData.toSourceOrYonedaTopData PreE7LocalCompressionOrSourceOrYonedaTopData PreE7LocalCompressionOrSourceOrYonedaTopData.imprimitive PreE7LocalCompressionOrSourceOrYonedaTopData.primitive PreE7LocalCompressionOrSourceOrYonedaTopData.source PreE7LocalCompressionOrSourceOrYonedaTopData.toCompressionOrSourceOrYonedaTopData PreE7OrdinaryNumericalSourceData PreE7OrdinaryNumericalSourceData.completeSource PreE7OrdinaryNumericalSourceData.package PreE7OrdinaryNumericalSourceData.semisimple PreE7OrdinaryNumericalSourceData.small PreE7PrimitiveAffineConsumerData PreE7PrimitiveAffineConsumerData.imprimitive PreE7PrimitiveAffineConsumerData.primitive PreE7PrimitiveComponentExhaustionData PreE7PrimitiveComponentExhaustionData.classify PreE7PrimitiveComponentExhaustionData.imprimitive PreE7PrimitiveComponentExhaustionData.primitive PreE7PrimitiveComponentExhaustionData.small PreE7PrimitiveCompressionOrSourceOrYonedaTopData PreE7PrimitiveCompressionOrSourceOrYonedaTopData.imprimitive PreE7PrimitiveCompressionOrSourceOrYonedaTopData.primitive PreE7PrimitiveCompressionOrSourceOrYonedaTopData.source PreE7PrimitiveCompressionOrSourceOrYonedaTopData.toLocalCompressionOrSourceOrYonedaTopData PreE7RankTailOwnerSourceData PreE7RankTailOwnerSourceData.b6 PreE7RankTailOwnerSourceData.f20 PreE7RankTailOwnerSourceData.ordinary PreE7RankTailOwnerSourceData.y1 PreE7RankTailSourceOrYonedaTopData PreE7SemisimpleCompleteSourceData PreE7SemisimpleCompleteSourceData.toRankTailOwnerSource PreE7SemisimpleCompressionData PreE7SemisimpleCompressionData.toRankTailOwnerSource PreE7SemisimpleDirectCompleteSourceData PreE7SemisimpleDirectCompleteSourceData.toRankTailOwnerSource PreE7SmallAdditiveData PrimitiveAffineCyclicSource.toRankTailOwnerSource PrimitiveAffineSolubleSource.toRankTailOwnerSource preE7WidthFourRankTailOwnerSource preE7WidthFourSourceOrYonedaTop primitiveAffineEvenSoluble_rankTailOwnerSourceData
+namespace PrimitiveAffineCyclicSource
+open _root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineCyclicSource hiding toRankTailOwnerSource
+variable {w : ℕ} {U : PreE7NonPairActionClass w}
+/-- Concrete SAPRIM owner source for a cyclic-complement affine profile. -/
+noncomputable def toRankTailOwnerSource
+    (P : PrimitiveAffineProfile (preE7NonPairAction w U) (Fin w))
+    (hw6 : 6 ≤ w) (hw1024 : w < 1024)
+    (hprimitive : MulAction.IsPreprimitive
+      (preE7NonPairAction w U) (Fin w))
+    (x : Fin w) (D : SolubleDerivedLength (P.complement x))
+    (hcyclic : IsCyclic (P.complement x))
+    (hKP : KovacsPraegerAbelianizationBound) :
+    PreE7RankTailOwnerSourceData w U :=
+  .ordinary .saprim (.small
+    (numericalData P hw6 hw1024 hprimitive x D hcyclic hKP))
+
+end PrimitiveAffineCyclicSource
+end Non2UnipotentPrefixFiniteMenu
+end SymmetricSubgroupAsymptotics.OrderMoments.LargeSources
+end

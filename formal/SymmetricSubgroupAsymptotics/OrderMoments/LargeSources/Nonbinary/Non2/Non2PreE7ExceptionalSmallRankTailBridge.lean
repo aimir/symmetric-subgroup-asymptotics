@@ -1,0 +1,30 @@
+
+import SymmetricSubgroupAsymptotics.Nonbinary.Non2.Non2PreE7ExceptionalSmallRankTailBridge
+import SymmetricSubgroupAsymptotics.OrderMoments.LargeSources.Nonbinary.Non2.Non2PreE7OrdinaryNumericalInstances
+import SymmetricSubgroupAsymptotics.OrderMoments.LargeSources.Nonbinary.Non2.Non2PreE7RankTailSourceDichotomyClosure
+import SymmetricSubgroupAsymptotics.OrderMoments.LargeSources.Nonbinary.Non2.Non2PreE7S3ExceptionalEnvelope
+
+/-!
+# Weighted sources: `Non2PreE7ExceptionalSmallRankTailBridge`
+
+The weighted large residual sector needs the classification sources of `Non2PreE7ExceptionalSmallRankTailBridge`
+with their per-source envelopes. This file repeats the declarations of `Non2PreE7ExceptionalSmallRankTailBridge`
+that build those sources, over the weighted source types. Every other declaration is
+used from `Non2PreE7ExceptionalSmallRankTailBridge`.
+-/
+
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace SymmetricSubgroupAsymptotics.OrderMoments.LargeSources
+namespace Non2UnipotentPrefixFiniteMenu
+open _root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu hiding PreE7CompleteSourceNumericalData PreE7OrdinaryNumericalSourceData PreE7OrdinaryNumericalSourceData.completeSource PreE7OrdinaryNumericalSourceData.package PreE7OrdinaryNumericalSourceData.semisimple PreE7OrdinaryNumericalSourceData.small PreE7RankTailOwnerSourceData PreE7RankTailOwnerSourceData.b6 PreE7RankTailOwnerSourceData.f20 PreE7RankTailOwnerSourceData.ordinary PreE7RankTailOwnerSourceData.y1 PreE7RankTailSourceOrYonedaTopData PreE7S3ExceptionalSource PreE7S3ExceptionalSource.toRankTailOwnerSource PreE7SemisimpleCompleteSourceData PreE7SemisimpleDirectCompleteSourceData PreE7SmallAdditiveData
+noncomputable def PreE7S3ExceptionalSource.toRankTailOwnerSource
+    {w : ℕ} {i : PreE7NonPairActionClass w}
+    (S : PreE7S3ExceptionalSource w i) :
+    PreE7RankTailOwnerSourceData w i :=
+  .ordinary .s3exc (.completeSource S.numericalData)
+
+end Non2UnipotentPrefixFiniteMenu
+end SymmetricSubgroupAsymptotics.OrderMoments.LargeSources
+end

@@ -1,0 +1,70 @@
+
+import SymmetricSubgroupAsymptotics.Primitive.Affine.PrimitiveAffineDegreeSixPublishedClassification
+import SymmetricSubgroupAsymptotics.OrderMoments.LargeSources.Nonbinary.Non2.Non2PreE7RankTailSourceDichotomyClosure
+import SymmetricSubgroupAsymptotics.OrderMoments.LargeSources.Primitive.Affine.PrimitiveAffineDegreeSixBlockSource
+import SymmetricSubgroupAsymptotics.OrderMoments.LargeSources.Primitive.Affine.PrimitiveAffineDegreeSixS3ProductSource
+import SymmetricSubgroupAsymptotics.OrderMoments.LargeSources.Primitive.Affine.PrimitiveAffineDegreeSixS3WreathSource
+import SymmetricSubgroupAsymptotics.OrderMoments.LargeSources.Primitive.Affine.PrimitiveAffineDegreeSixSmallComparators
+import SymmetricSubgroupAsymptotics.OrderMoments.LargeSources.Primitive.Affine.PrimitiveAffineDegreeSixThreeSquaredC4Source
+
+/-!
+# Weighted sources: `PrimitiveAffineDegreeSixPublishedClassification`
+
+The weighted large residual sector needs the classification sources of `PrimitiveAffineDegreeSixPublishedClassification`
+with their per-source envelopes. This file repeats the declarations of `PrimitiveAffineDegreeSixPublishedClassification`
+that build those sources, over the weighted source types. Every other declaration is
+used from `PrimitiveAffineDegreeSixPublishedClassification`.
+-/
+
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+open scoped Classical
+namespace SymmetricSubgroupAsymptotics.OrderMoments.LargeSources
+namespace Non2UnipotentPrefixFiniteMenu
+open _root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu hiding DegreeSixNormalComparatorSource.source DegreeSixSelfComparatorSource.source PreE7CompleteSourceNumericalData PreE7CompleteSourceNumericalData.toRankTailOwnerSource PreE7CompressionOrSourceOrYonedaTopData PreE7CompressionOrSourceOrYonedaTopData.toSourceOrYonedaTopData PreE7DegreeSixS3C2Source PreE7DegreeSixS3C2Source.source PreE7DegreeSixS3ProductSource PreE7DegreeSixS3ProductSource.source PreE7DegreeSixS3Source PreE7DegreeSixS3Source.source PreE7DegreeSixS3WreathSource PreE7DegreeSixS3WreathSource.source PreE7DegreeSixThreeSquaredC4Source PreE7DegreeSixThreeSquaredC4Source.source PreE7LocalCompressionOrSourceOrYonedaTopData PreE7LocalCompressionOrSourceOrYonedaTopData.imprimitive PreE7LocalCompressionOrSourceOrYonedaTopData.primitive PreE7LocalCompressionOrSourceOrYonedaTopData.source PreE7LocalCompressionOrSourceOrYonedaTopData.toCompressionOrSourceOrYonedaTopData PreE7OrdinaryNumericalSourceData PreE7OrdinaryNumericalSourceData.completeSource PreE7OrdinaryNumericalSourceData.package PreE7OrdinaryNumericalSourceData.semisimple PreE7OrdinaryNumericalSourceData.small PreE7PrimitiveAffineConsumerData PreE7PrimitiveAffineConsumerData.imprimitive PreE7PrimitiveAffineConsumerData.primitive PreE7PrimitiveComponentExhaustionData PreE7PrimitiveComponentExhaustionData.classify PreE7PrimitiveComponentExhaustionData.imprimitive PreE7PrimitiveComponentExhaustionData.primitive PreE7PrimitiveComponentExhaustionData.small PreE7PrimitiveCompressionOrSourceOrYonedaTopData PreE7PrimitiveCompressionOrSourceOrYonedaTopData.imprimitive PreE7PrimitiveCompressionOrSourceOrYonedaTopData.primitive PreE7PrimitiveCompressionOrSourceOrYonedaTopData.source PreE7PrimitiveCompressionOrSourceOrYonedaTopData.toLocalCompressionOrSourceOrYonedaTopData PreE7RankTailOwnerSourceData PreE7RankTailOwnerSourceData.b6 PreE7RankTailOwnerSourceData.f20 PreE7RankTailOwnerSourceData.ordinary PreE7RankTailOwnerSourceData.y1 PreE7RankTailSourceOrYonedaTopData PreE7SelfComparatorSource PreE7SelfComparatorSource.toRankTailSourceOrYonedaTop PreE7SemisimpleCompleteSourceData PreE7SemisimpleCompleteSourceData.toRankTailOwnerSource PreE7SemisimpleCompressionData PreE7SemisimpleCompressionData.toRankTailOwnerSource PreE7SemisimpleDirectCompleteSourceData PreE7SemisimpleDirectCompleteSourceData.toRankTailOwnerSource PreE7SmallAdditiveData PreE7UniformQuotientTailSourceData PreE7UniformQuotientTailSourceData.toRankTailSourceOrYonedaTop PrimitiveAffineDegreeSixOddIndexTailSource.source PrimitiveAffineImprimitiveBlockTransfer.degreeSixSource_of_publishedClassification PrimitiveAffineImprimitiveBlockTransfer.degreeSixSource_of_three_by_two_trivialSigns PrimitiveAffineSolubleSource.toRankTailOwnerSource PublishedDegreeSixThreeByTwoAffineModel PublishedDegreeSixThreeByTwoAffineModel.source preE7WidthFourRankTailOwnerSource preE7WidthFourSourceOrYonedaTop
+private abbrev C2Local := Multiplicative (ZMod 2)
+
+/-- The old type `PublishedDegreeSixThreeByTwoAffineModel`. Its weighted methods live in this namespace. -/
+abbrev PublishedDegreeSixThreeByTwoAffineModel := @_root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PublishedDegreeSixThreeByTwoAffineModel
+
+namespace PublishedDegreeSixThreeByTwoAffineModel
+open _root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PublishedDegreeSixThreeByTwoAffineModel hiding source
+/-- Every one of the four published rows has a completed source.  No
+classification or asymptotic estimate is hidden in this dispatch. -/
+noncomputable def source
+    {U : PreE7NonPairActionClass 6}
+    (M : PublishedDegreeSixThreeByTwoAffineModel U) :
+    PreE7RankTailSourceOrYonedaTopData 6 U :=
+  match M with
+  | .s3c2 e => _root_.SymmetricSubgroupAsymptotics.OrderMoments.LargeSources.Non2UnipotentPrefixFiniteMenu.PreE7DegreeSixS3C2Source.source (S := PreE7DegreeSixS3C2Source.mk e)
+  | .s3Product S => _root_.SymmetricSubgroupAsymptotics.OrderMoments.LargeSources.Non2UnipotentPrefixFiniteMenu.PreE7DegreeSixS3ProductSource.source (S := S) DegreeSixS3Product.algebra
+  | .threeSquaredC4 S => _root_.SymmetricSubgroupAsymptotics.OrderMoments.LargeSources.Non2UnipotentPrefixFiniteMenu.PreE7DegreeSixThreeSquaredC4Source.source (S := S)
+  | .s3Wreath S => _root_.SymmetricSubgroupAsymptotics.OrderMoments.LargeSources.Non2UnipotentPrefixFiniteMenu.PreE7DegreeSixS3WreathSource.source (S := S) DegreeSixS3Wreath.algebra
+
+end PublishedDegreeSixThreeByTwoAffineModel
+namespace PrimitiveAffineImprimitiveBlockTransfer
+open _root_.SymmetricSubgroupAsymptotics.Non2UnipotentPrefixFiniteMenu.PrimitiveAffineImprimitiveBlockTransfer hiding degreeSixSource_of_publishedClassification degreeSixSource_of_three_by_two_trivialSigns
+/-- The published four-row list plus the already proved trivial-sign owner
+closes every actual three-by-two affine block cell. -/
+noncomputable def degreeSixSource_of_publishedClassification
+    (hKP : KovacsPraegerAbelianizationBound)
+    (classification : PublishedDegreeSixThreeByTwoAffineClassification)
+    (U : PreE7NonPairActionClass 6) (basePoint : Fin 6)
+    (block : OriginalMinimalBlock
+      (A := preE7NonPairAction 6 U) basePoint)
+    (P : PrimitiveAffineProfile block.Component block.Fibre)
+    (hFibre : Nat.card block.Fibre = 3)
+    (hPoints : Nat.card block.Points = 2) :
+    PreE7RankTailSourceOrYonedaTopData 6 U := by
+  by_cases hSigns : DegreeThreeBlockInversionHead.coordinateSigns
+      block.map block.map_equivariant = 1
+  · exact degreeSixSource_of_three_by_two_trivialSigns
+      block P hKP hFibre hPoints hSigns
+  · exact (_root_.SymmetricSubgroupAsymptotics.OrderMoments.LargeSources.Non2UnipotentPrefixFiniteMenu.PublishedDegreeSixThreeByTwoAffineModel.source (M := (Classical.choice
+      (classification U basePoint block P hFibre hPoints hSigns))))
+
+end PrimitiveAffineImprimitiveBlockTransfer
+end Non2UnipotentPrefixFiniteMenu
+end SymmetricSubgroupAsymptotics.OrderMoments.LargeSources
+end
