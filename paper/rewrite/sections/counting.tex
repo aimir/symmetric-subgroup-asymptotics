@@ -8,9 +8,7 @@ Theorem~\ref{thm:almost-all-critical} by induction on $n$. To prove this
 bound, we sort the noncritical subgroups into three classes, and count
 the subgroups in each class by one orbit, as in
 Section~\ref{subsec:idea}. The rest of the section makes this counting
-precise, and turns it into a criterion for the bound, which
-Sections~\ref{sec:epimorphisms}--\ref{sec:small-orbits} verify for the
-three classes.
+precise, and turns it into a criterion for the bound.
 
 \subsection{The induction on \texorpdfstring{$n$}{n}}\label{subsec:induction}
 For $n\geq0$, let $a_n=s_n/s_n^*$. Here $a_0=1$, since $s_0=s_0^*=1$.
@@ -77,10 +75,9 @@ action $S_3$;
 with action $C_3$ or $A_4$, or at least two orbits that are fixed points
 or have action $S_3$.
 \end{enumerate}
-Since the three classes contain all noncritical subgroups, it suffices
-to prove the bound of Theorem~\ref{thm:main-estimate} for each class
-separately. We prove bounds of this form for many sets of subgroups, so
-we give them a name.
+We prove bounds of the form of Theorem~\ref{thm:main-estimate} for
+each class, and for many other sets of subgroups, so we give them a
+name.
 
 \begin{definition}\label{def:inductive-bound}
 For each $n\geq1$, let $\mathcal{G}_n$ be a set of subgroups of $S_n$.
@@ -91,39 +88,17 @@ constant $c>0$ such that
 \]
 \end{definition}
 
-The name refers to the induction on $n$ in the proof of
-Proposition~\ref{prop:induction}: the bound involves only the ratios
-$a_j$ with $j<n$, which is what the induction step needs. Thus,
-Theorem~\ref{thm:main-estimate} states that the noncritical subgroups
-satisfy an inductive bound, and it suffices to show that the subgroups in
-each class satisfy one.
-
+In these terms, Theorem~\ref{thm:main-estimate} states that the
+noncritical subgroups satisfy an inductive bound. If the sets
+$\mathcal{G}_n$ and $\mathcal{G}'_n$ satisfy inductive bounds, then so do
+the sets $\mathcal{G}_n\cup\mathcal{G}'_n$. Since the three classes
+contain all noncritical subgroups, it therefore suffices to prove an
+inductive bound for each class. The rest of the paper does this: the
+rest of this section and Section~\ref{sec:epimorphisms} develop general
+tools for proving inductive bounds, and
 Sections~\ref{sec:nonbinary-alphabet}, \ref{sec:binary},
-and~\ref{sec:small-orbits} then do this for classes~$1$, $2$, and~$3$,
-respectively. Most of their bounds count the subgroups by one orbit whose
-action costs something, as in Section~\ref{subsec:idea}. The rest of this
-section makes this counting precise, and turns it into a criterion for
-an inductive bound for the subgroups with an orbit with one of a given
-set of actions.
-
-Two kinds of orbits in class~$2$ need other arguments, which
-Section~\ref{sec:binary} gives. First, consider an orbit with the
-regular action of $C_4$, so that $k=4$ and $\delta=2$ in the notation of
-Section~\ref{subsec:idea}. As shown there, $s_n^*$ is larger than
-$n!\,s_{n-4}^*/(n-4)!$ by a factor of about $2^{\delta(n-4)/4}=2^{(n-4)/2}$.
-The bound $|\Epi(H,C_4)|\leq2^{2d_2(H)}$ is typically also about
-$2^{(n-4)/2}$, so counting by this orbit with this bound gives no
-exponentially small factor. Section~\ref{sec:binary} shows that
-$|\Hom(H,C_4)|\leq2^{(1/2-\eps)(n-4)}$ for a constant $\eps>0$ and all
-groups $H\leq S_{n-4}$ outside a $2^{-\Omega(n^2)}$ fraction of them.
-Second, when $n$ is odd, a subgroup in class~$2$ has exactly one orbit
-that is a fixed point or has action $S_3$, as the critical subgroups do.
-For these two actions $K$, the factor $2^{(n-k)(\delta-d_2(K))/4}$ of
-Section~\ref{subsec:idea} is $1$, so counting by this orbit gives no
-exponentially small factor either. Instead, Section~\ref{sec:binary}
-removes the fixed point, or replaces the orbit with action $S_3$ by an
-orbit of length $2$. This reduces these subgroups to the subgroups of
-$S_{n-1}$ in class~$2$, and loses only a factor polynomial in $n$.
+and~\ref{sec:small-orbits} apply them to classes~$1$, $2$, and~$3$,
+respectively.
 
 \subsection{Subgroups with a given orbit action}\label{subsec:given-action}
 To prove an inductive bound for one of the classes, we count its

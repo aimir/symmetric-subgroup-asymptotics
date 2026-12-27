@@ -1,4 +1,32 @@
 \section{Orbit actions that are \texorpdfstring{$2$}{2}-groups}\label{sec:binary}
+For most subgroups in class~$2$, counting by one orbit gives an inductive
+bound, by Theorems~\ref{thm:one-orbit} and~\ref{thm:one-orbit-general}
+and the bounds of Section~\ref{sec:epimorphisms}. Two kinds of orbits
+need other arguments. First, consider an orbit with the regular action
+of $C_4$, so that $k=4$. Since $C_2\times C_2$ is a subgroup of $S_4$,
+the inequality~\eqref{eq:tau} gives
+\[
+ |\Epi(H,C_4)|\leq|\Hom(H,C_2\times C_2)|\leq\tau(H,S_4),
+\]
+which is a bound of the form~\eqref{eq:w-bound} with $d=0$ and $v=4$.
+Then $d+v/2=2=\lfloor k/2\rfloor$, so Theorem~\ref{thm:one-orbit} does
+not apply. We show instead that
+$|\Hom(H,C_4)|\leq2^{(1/2-\eps)(n-4)}$ for a constant $\eps>0$ and all
+groups $H\leq S_{n-4}$ outside a $2^{-\Omega(n^2)}$ fraction of them.
+This is a bound of the form~\eqref{eq:w-bound} with $d=2-4\eps$ and
+$v=0$, which leaves enough margin.
+
+Second, when $n$ is odd, a subgroup in class~$2$ has exactly one orbit
+that is a fixed point or has action $S_3$, as the critical subgroups do.
+Theorem~\ref{thm:one-orbit} cannot handle these orbits. For a fixed
+point, $k=1$, and its condition $d_i+v_i/2<\lfloor k/2\rfloor=0$ cannot
+hold. For $S_3$, $k=3$, and the epimorphisms onto the quotient $C_2$
+alone number about $2^{(n-3)/4}$ for a typical group $H$, so the
+condition $d_i+v_i/2<\lfloor k/2\rfloor=1$ fails as well. Instead, we remove the fixed point,
+or replace the orbit with action $S_3$ by an orbit of length~$2$. This
+reduces these subgroups to the subgroups of $S_{n-1}$ in class~$2$, and
+loses only a factor polynomial in $n$.
+
 \notyet{Class~2 (class~4 of the current Theorem~10.1): the current
 Theorem~8.1 and Proposition~9.3, with Sections~\ref{S-sec:cyclic-moment},
 \ref{S-sec:binary-orbits} and~\ref{S-sec:odd-binary} of the supplement,
