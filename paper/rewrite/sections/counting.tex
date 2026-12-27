@@ -12,7 +12,7 @@ precise, and turns it into a criterion for the bound, which
 Sections~\ref{sec:epimorphisms}--\ref{sec:small-orbits} verify for the
 three classes.
 
-\subsection{The induction on \texorpdfstring{$n$}{n}}\label{subsec:rb}
+\subsection{The induction on \texorpdfstring{$n$}{n}}\label{subsec:induction}
 For $n\geq0$, let $a_n=s_n/s_n^*$. Here $a_0=1$, since $s_0=s_0^*=1$.
 Theorem~\ref{thm:main} states that $a_n=1+\mathcal{O}(2^{-cn})$, and we
 prove it by induction on $n$. Recall from Section~\ref{subsec:idea} that
@@ -56,9 +56,10 @@ $\mathcal{O}(2^{-cn}s_n^*)$.
 
 Together with Theorem~\ref{thm:critical-intro}, this gives
 $s_n=\bigl(1+\mathcal{O}(2^{-cn})\bigr)s_n^*$, which is
-Theorem~\ref{thm:main}. In particular, $s_n^*=\mathcal{O}(s_n)$, so the
-noncritical subgroups are an $\mathcal{O}(2^{-cn})$ fraction of the
-subgroups of $S_n$, which is Theorem~\ref{thm:almost-all-critical}.
+Theorem~\ref{thm:main}. Since $s_n^*=\mathcal{O}(s_n)$, the bound
+$\mathcal{O}(2^{-cn}s_n^*)$ for the number of noncritical subgroups shows
+that they are an $\mathcal{O}(2^{-cn})$ fraction of the subgroups of
+$S_n$, which is Theorem~\ref{thm:almost-all-critical}.
 \end{proof}
 
 \subsection{Three classes of noncritical subgroups}\label{subsec:classes}
@@ -81,34 +82,51 @@ to prove the bound of Theorem~\ref{thm:main-estimate} for each class
 separately. We prove bounds of this form for many sets of subgroups, so
 we give them a name.
 
-\begin{definition}\label{def:rb}
+\begin{definition}\label{def:inductive-bound}
 For each $n\geq1$, let $\mathcal{G}_n$ be a set of subgroups of $S_n$.
-The sets $\mathcal{G}_n$ satisfy a \emph{recurrence bound} if there is a
+The sets $\mathcal{G}_n$ satisfy an \emph{inductive bound} if there is a
 constant $c>0$ such that
 \[
  |\mathcal{G}_n|=\mathcal{O}\bigl(2^{-cn}\max(a_0,a_1,\ldots,a_{n-1})\,s_n^*\bigr).
 \]
 \end{definition}
 
-The name refers to the recurrence $u_n\leq(1+2C2^{-cn})u_{n-1}$ that such
-a bound gives in the proof of Proposition~\ref{prop:induction}. Thus,
+The name refers to the induction on $n$ in the proof of
+Proposition~\ref{prop:induction}: the bound involves only the ratios
+$a_j$ with $j<n$, which is what the induction step needs. Thus,
 Theorem~\ref{thm:main-estimate} states that the noncritical subgroups
-satisfy a recurrence bound, and it suffices to show that the subgroups in
+satisfy an inductive bound, and it suffices to show that the subgroups in
 each class satisfy one.
 
 Sections~\ref{sec:nonbinary-alphabet}, \ref{sec:binary},
-and~\ref{sec:small-orbits} do this for classes~$1$, $2$, and~$3$. Most of
-their bounds count the subgroups by one orbit whose action costs
-something, as in Section~\ref{subsec:idea}. The rest of this section
-makes this counting precise, and turns it into a criterion for a
-recurrence bound for the subgroups with an orbit with one of a given set
-of actions. Some actions of small degree need other arguments: the
-regular action of $C_4$ leaves no margin in the simple bounds, and a
-single fixed point or orbit with action $S_3$ costs nothing when $n$ is
-odd.
+and~\ref{sec:small-orbits} then do this for classes~$1$, $2$, and~$3$,
+respectively. Most of their bounds count the subgroups by one orbit whose
+action costs something, as in Section~\ref{subsec:idea}. The rest of this
+section makes this counting precise, and turns it into a criterion for
+an inductive bound for the subgroups with an orbit with one of a given
+set of actions.
+
+Two kinds of orbits in class~$2$ need other arguments, which
+Section~\ref{sec:binary} gives. First, consider an orbit with the
+regular action of $C_4$, so that $k=4$ and $\delta=2$ in the notation of
+Section~\ref{subsec:idea}. As shown there, $s_n^*$ is larger than
+$n!\,s_{n-4}^*/(n-4)!$ by a factor of about $2^{\delta(n-4)/4}=2^{(n-4)/2}$.
+The bound $|\Epi(H,C_4)|\leq2^{2d_2(H)}$ is typically also about
+$2^{(n-4)/2}$, so counting by this orbit with this bound gives no
+exponentially small factor. Section~\ref{sec:binary} shows that
+$|\Hom(H,C_4)|\leq2^{(1/2-\eps)(n-4)}$ for a constant $\eps>0$ and all
+groups $H\leq S_{n-4}$ outside a $2^{-\Omega(n^2)}$ fraction of them.
+Second, when $n$ is odd, a subgroup in class~$2$ has exactly one orbit
+that is a fixed point or has action $S_3$, as the critical subgroups do.
+For these two actions $K$, the factor $2^{(n-k)(\delta-d_2(K))/4}$ of
+Section~\ref{subsec:idea} is $1$, so counting by this orbit gives no
+exponentially small factor either. Instead, Section~\ref{sec:binary}
+removes the fixed point, or replaces the orbit with action $S_3$ by an
+orbit of length $2$. This reduces these subgroups to the subgroups of
+$S_{n-1}$ in class~$2$, and loses only a factor polynomial in $n$.
 
 \subsection{Subgroups with a given orbit action}\label{subsec:given-action}
-To prove a recurrence bound for one of the classes, we count its
+To prove an inductive bound for one of the classes, we count its
 subgroups by one orbit with a given action. The classes are closed under
 conjugation in $S_n$, so for the rest of this section, we fix, for each
 $n\geq1$, a set $\mathcal{G}_n$ of subgroups of $S_n$ that is closed
@@ -209,8 +227,8 @@ logarithm is $\mathcal{O}(k\log(n))$, proving the lemma.
 \end{proof}
 
 Together, Lemmas~\ref{lem:one-orbit} and~\ref{lem:omega} make the
-heuristic of Section~\ref{subsec:idea} precise for the actions $K$ that
-have a uniform bound for $w(H,K)$. Suppose that $w(H,K)\leq2^{d(n-k)/4}$
+heuristic of Section~\ref{subsec:idea} precise for actions $K$ that
+have a uniform bound for $w(H,K)$. Indeed, suppose that $w(H,K)\leq2^{d(n-k)/4}$
 for every $H\leq S_{n-k}$, for some number $d$. Since there are
 $s_{n-k}=a_{n-k}s_{n-k}^*$ groups $H\leq S_{n-k}$, the subgroups in
 $\mathcal{G}_n$ with an orbit of length $k$ on which they act as a
@@ -229,7 +247,7 @@ $2^{-(\delta-d)(n-k)/4}$, and for $k>n/2$ because of the factor
 $2^{-k^2/16}$. Therefore, if every subgroup in $\mathcal{G}_n$ has an
 orbit on which it acts as a conjugate of one of finitely many such
 actions $K$, then adding their bounds shows that the sets
-$\mathcal{G}_n$ satisfy a recurrence bound. If $d=\delta$, then the bound gains nothing over
+$\mathcal{G}_n$ satisfy an inductive bound. If $d=\delta$, then the bound gains nothing over
 $a_{n-k}s_n^*$ when $k$ is small. This happens for the orbits that cost
 nothing, such as the critical orbits.
 
@@ -332,8 +350,8 @@ it determines $H$ as its projection onto $S_n$. Therefore,
 \]
 \end{proof}
 
-\subsection{From one orbit to a recurrence bound}\label{subsec:one-orbit}
-We now give the criteria for a recurrence bound. Let $\mathcal{K}$ be a
+\subsection{From one orbit to an inductive bound}\label{subsec:one-orbit}
+We now give the criteria for an inductive bound. Let $\mathcal{K}$ be a
 set of transitive groups such that, for every $n\geq1$, every subgroup in
 $\mathcal{G}_n$ has an orbit on which it acts as a conjugate of a group
 in $\mathcal{K}$. By Section~\ref{subsec:moments}, the subgroups with an
@@ -362,7 +380,7 @@ $K\in\mathcal{K}$, of degree $k$, has a bound of the
 form~\eqref{eq:w-bound}, with $d_i+v_i/2<\lfloor k/2\rfloor$ and
 $C_i=2^{o(n)}$ for every $i$, that holds for all $n\geq k$ and all but an
 $\mathcal{O}(2^{-c(n-k)^2})$ fraction of the groups $H\leq S_{n-k}$, for
-a constant $c>0$. Then the sets $\mathcal{G}_n$ satisfy a recurrence
+a constant $c>0$. Then the sets $\mathcal{G}_n$ satisfy an inductive
 bound.
 \end{theorem}
 
@@ -391,7 +409,7 @@ moreover that, for every $\gamma>0$ and all large enough $n$,
 \[
  \sum_{\substack{K\in\mathcal{K}\\\deg(K)=k}}\,\sum_i\frac{C_i}{|N_{S_k}(K)|}\leq2^{\gamma kn}\qquad\text{for }1\leq k\leq n.
 \]
-Then the sets $\mathcal{G}_n$ satisfy a recurrence bound.
+Then the sets $\mathcal{G}_n$ satisfy an inductive bound.
 \end{theorem}
 
 By a theorem of Lucchini, Menegazzo, and
@@ -412,7 +430,7 @@ to the three classes.
 
 \subsection{Proof of the criteria}
 We first prove Theorem~\ref{thm:one-orbit-general}, and then deduce
-Theorem~\ref{thm:one-orbit} from its proof. Recall that a recurrence
+Theorem~\ref{thm:one-orbit} from its proof. Recall that an inductive
 bound for the sets $\mathcal{G}_n$ means that
 $|\mathcal{G}_n|=\mathcal{O}(2^{-cn}\max(a_0,\ldots,a_{n-1})\,s_n^*)$ for
 a constant $c>0$. We prove this with $c=\rho/16$. Throughout the proof,
