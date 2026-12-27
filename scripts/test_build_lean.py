@@ -84,8 +84,8 @@ with open(lock_dir / f"lane{a.lane}.lock", "a+") as lk:
 
 
 class Env:
-    def __init__(self, spec_nodes):
-        """spec_nodes: module -> (pkg, imports, body)."""
+    def __init__(self, spec_nodes, est_mib=100.0):
+        """spec_nodes: module -> (pkg, imports, body); est_mib: each module's expected peak."""
         self.dir = Path(tempfile.mkdtemp(prefix="build-lean-test-"))
         self.project = self.dir / "proj"
         self.logs = self.dir / "logs"
@@ -102,7 +102,7 @@ class Env:
             src.parent.mkdir(parents=True, exist_ok=True)
             src.write_text(body + "\n")
             nodes[m] = {"src": str(src.relative_to(self.project)), "pkg": pkg, "imports": imps,
-                        "est_s": 1.0, "est_mib": 100.0, "hist": True}
+                        "est_s": 1.0, "est_mib": est_mib, "hist": True}
         self.graph = self.dir / "graph.json"
         self.graph.write_text(json.dumps({"project": str(self.project), "packages": ["P"], "roots": [],
                                           "nodes": nodes,
@@ -113,7 +113,7 @@ class Env:
     def cmd(self, *extra):
         return [sys.executable, "-B", str(SCHED), str(self.graph), "--log-dir", str(self.logs),
                 "--lake", "lake", "--checker", str(self.fake), "--lock-dir", str(self.locks),
-                "--min-free-gib", "0.1", *extra]
+                "--lanes", "2", "--min-available-gib", "0", "--min-free-gib", "0.1", *extra]
 
     def run(self, *extra, timeout=120):
         return subprocess.run(self.cmd(*extra), env=self.env, capture_output=True, text=True, timeout=timeout)
@@ -306,8 +306,9 @@ def test_real_checker_memory_ceiling():
 
 
 def test_monitor_reruns_alone():
+    # expected peaks of 0 let both start; their sampled RSS then passes the 1 MiB limit
     nodes = {"S.X": ("<project>", [], "SLEEP=4"), "S.Y": ("<project>", [], "SLEEP=4")}
-    env = Env(nodes)
+    env = Env(nodes, est_mib=0.0)
     r = env.run("--total-rss-limit-mib", "1")
     assert r.returncode == 0, r.stdout + r.stderr
     assert "MONITOR" in r.stdout, r.stdout
@@ -320,6 +321,64 @@ def test_monitor_reruns_alone():
     other_end = [e["t"] for e in ev if e["m"] == other and e["ev"] == "end"][-1]
     assert rerun_start >= other_end, "the stopped module must rerun alone"
     assert env.summary()["counts"]["done"] == 2
+
+
+def test_more_lanes():
+    nodes = {f"S.M{i}": ("<project>", [], "SLEEP=1.0") for i in range(10)}
+    env = Env(nodes)
+    r = env.run("--lanes", "4")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert check_order(env, nodes) == 4
+    assert {e["lane"] for e in env.events()} == {1, 2, 3, 4}
+    assert env.summary()["counts"]["done"] == 10
+    for bad in ("0", "17"):
+        r = env.run("--lanes", bad)
+        assert r.returncode == 2 and "--lanes" in r.stderr, (bad, r.stderr)
+    # the lock of each lane it would use is checked before starting
+    env.edit("S.M0", "SLEEP=0.1 edited")
+    with open(env.locks / "lane3.lock", "a+") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        n0 = len(started(env))
+        r = env.run("--lanes", "4")
+        assert r.returncode == 2 and len(started(env)) == n0, r.stderr
+        r = env.run("--lanes", "2")
+        assert r.returncode == 0 and started(env)[n0:] == ["S.M0"], r.stdout + r.stderr
+
+
+def test_memory_admission():
+    # four lanes, but three expected peaks of 400 MiB do not fit in 1000 MiB
+    nodes = {f"S.M{i}": ("<project>", [], "SLEEP=0.6") for i in range(6)}
+    env = Env(nodes, est_mib=400.0)
+    r = env.run("--lanes", "4", "--total-rss-limit-mib", "1000")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "MONITOR" not in r.stdout, r.stdout
+    assert check_order(env, nodes) == 2
+    assert env.summary()["counts"]["done"] == 6
+    # a module expected above the limit still runs, alone
+    env = Env({"S.Big": ("<project>", [], "SLEEP=0.3"), "S.Small": ("<project>", [], "SLEEP=0.3")},
+              est_mib=600.0)
+    r = env.run("--lanes", "4", "--total-rss-limit-mib", "1000")
+    assert r.returncode == 0 and check_order(env, {"S.Big": (0, []), "S.Small": (0, [])}) == 1, r.stdout
+
+
+def test_available_memory_guard():
+    if build_lean_available_gib() is None:
+        print("  (skipped: this system does not report available memory)")
+        return
+    nodes = {f"S.M{i}": ("<project>", [], "SLEEP=0.1") for i in range(3)}
+    env = Env(nodes)
+    p = env.popen("--min-available-gib", "1000000")
+    time.sleep(1.5)
+    (env.locks / "build-lean.stop").write_text("")
+    out, _ = p.communicate(timeout=30)
+    assert "PAUSED" in out and "memory available" in out and started(env) == [], out
+
+
+def build_lean_available_gib():
+    spec = importlib.util.spec_from_file_location("build_lean", SCHED)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.available_gib()
 
 
 def test_refuses_when_lane_or_scheduler_lock_held():

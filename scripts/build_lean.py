@@ -1,9 +1,9 @@
-"""Compile the Lean proof module by module, two at a time, within a memory budget.
+"""Compile the Lean proof module by module, several at a time, within a memory budget.
 
 usage: python3 -B scripts/build_lean.py <graph.json> --log-dir <dir> --lake <lake>
-           [--lanes 2] [--seconds 3600] [--long M [--long-seconds 10800]]...
+           [--lanes 8] [--seconds 3600] [--long M [--long-seconds 10800]]...
            [--target M]... [--max-modules N]
-           [--min-free-gib 6] [--total-rss-limit-mib 40960]
+           [--min-free-gib 6] [--min-available-gib 6] [--total-rss-limit-mib 40960]
            [--retry-failed] [--retry M]... [--dry-run]
 
 This is for a machine with too little memory for `lake build`: it compiles the modules of
@@ -11,17 +11,26 @@ a graph written by scripts/plan_lean.py, each by one call of scripts/check_lean.
 Lean thread, a wall timeout, allocator and RSS limits of check_lean.MAX_MB). Nothing else
 runs Lean while it runs.
 
-- At most two compilations at once: lane 1 holds formal/.lake/one-lean-compiler.lock and
-  lane 2 formal/.lake/lane2-compiler.lock, as the checker takes them. A module starts only
-  after all its imports compiled successfully in the current state (see "State" below).
+- At most --lanes compilations at once (default 8, at most the checker's MAX_LANES = 16):
+  lane k holds the checker's lock of lane k (formal/.lake/one-lean-compiler.lock for lane
+  1, formal/.lake/lane<k>-compiler.lock otherwise). A module starts only after all its
+  imports compiled successfully in the current state (see "State" below).
 - No two compilations write the same module: a module is in at most one lane at a time;
   this process is the only build (it holds formal/.lake/build-lean.lock while it runs);
   separate checks need the token it publishes, so they cannot run beside it; and it
-  refuses to start while either lane lock is held.
-- Memory: while two compilations run, it sums the RSS of their process groups every
-  0.5 s. Above --total-rss-limit-mib (default 40 GiB, for a 48 GiB machine) it stops the
-  newer compilation and reruns it later alone (nothing else starts while a module runs
-  alone). The checker holds a single compilation under its own limit.
+  refuses to start while the lock of one of its lanes is held.
+- Memory, not the number of lanes, limits how many compilations run. Every 0.5 s it
+  samples the RSS of each compilation's process group. A module starts only if the
+  running compilations, each counted at the larger of its sampled RSS and its expected
+  peak, plus the module's expected peak stay within --total-rss-limit-mib (default
+  40 GiB, for a 48 GiB machine: the rest is for the system and other programs). A
+  module's expected peak is the larger of the graph's estimate (est_mib) and its last
+  peak in the ledger. If the sampled total still passes the limit, it stops the newest
+  compilation and reruns it later alone (nothing else starts while a module runs alone).
+  The checker holds a single compilation under its own limit.
+- Memory of the machine: no compilation starts while the system has less than
+  --min-available-gib available (macOS: kern.memorystatus_level of hw.memsize; Linux:
+  MemAvailable).
 - Disk: no compilation starts while the volume has less than --min-free-gib free.
 - A failed module is not retried (unless --retry-failed, `--retry M`, or its source
   changes); the modules importing it are reported as blocked. Memory and time failures
@@ -90,6 +99,22 @@ def atomic_write(path, text):
     os.replace(tmp, path)
 
 
+def available_gib():
+    """Memory the system can still hand out, in GiB, or None where it cannot be read."""
+    try:
+        if sys.platform == "darwin":
+            out = subprocess.run(["sysctl", "-n", "kern.memorystatus_level", "hw.memsize"], check=True,
+                                 capture_output=True, text=True, timeout=10).stdout.split()
+            return int(out[0]) / 100 * int(out[1]) / 2**30
+        with open("/proc/meminfo") as f:
+            for line in f:
+                if line.startswith("MemAvailable:"):
+                    return int(line.split()[1]) / 2**20
+    except (OSError, ValueError, IndexError, subprocess.SubprocessError):
+        pass
+    return None
+
+
 def first_error(log):
     try:
         with open(log, errors="replace") as f:
@@ -123,6 +148,7 @@ class Run:
         self.module, self.lane, self.proc, self.out, self.sha, self.solo = module, lane, proc, out, sha, solo
         self.started = started
         self.stopped_by = None
+        self.rss_kib = 0
 
 
 def main():
@@ -130,13 +156,14 @@ def main():
     ap.add_argument("graph")
     ap.add_argument("--log-dir", type=Path, required=True)
     ap.add_argument("--lake", required=True)
-    ap.add_argument("--lanes", type=int, default=2, choices=(1, 2))
+    ap.add_argument("--lanes", type=int, default=8)
     ap.add_argument("--seconds", type=int, default=3600)
     ap.add_argument("--long", action="append", default=[])
     ap.add_argument("--long-seconds", type=int, default=checker.LONG_SECONDS)
     ap.add_argument("--target", action="append", default=[])
     ap.add_argument("--max-modules", type=int)
     ap.add_argument("--min-free-gib", type=float, default=6.0)
+    ap.add_argument("--min-available-gib", type=float, default=6.0)
     ap.add_argument("--total-rss-limit-mib", type=int, default=40 * 1024)
     ap.add_argument("--retry-failed", action="store_true")
     ap.add_argument("--retry", action="append", default=[])
@@ -144,6 +171,8 @@ def main():
     ap.add_argument("--checker", type=Path, default=CHECKER, help="tests only")
     ap.add_argument("--lock-dir", type=Path, default=LOCK_DIR, help="tests only")
     args = ap.parse_args()
+    if not 1 <= args.lanes <= checker.MAX_LANES:
+        ap.error(f"--lanes must be between 1 and {checker.MAX_LANES} (the checker's lanes)")
     if not 1 <= args.seconds <= 3600:
         ap.error("--seconds must be between 1 and 3600 (the checker's ceiling)")
     if not args.seconds <= args.long_seconds <= checker.LONG_SECONDS:
@@ -154,9 +183,10 @@ def main():
     if real and args.lock_dir.resolve() != LOCK_DIR.resolve():
         ap.error("the real checker reads its token from formal/.lake; --lock-dir is for tests")
     if real:
-        lane_locks, sched_lock, token_path = checker.LANE_LOCKS, checker.SCHED_LOCK, checker.SCHED_TOKEN
+        lane_locks = {k: checker.LANE_LOCKS[k] for k in range(1, args.lanes + 1)}
+        sched_lock, token_path = checker.SCHED_LOCK, checker.SCHED_TOKEN
     else:
-        lane_locks = {k: args.lock_dir / f"lane{k}.lock" for k in (1, 2)}
+        lane_locks = {k: args.lock_dir / f"lane{k}.lock" for k in range(1, args.lanes + 1)}
         sched_lock, token_path = args.lock_dir / "build-lean.lock", args.lock_dir / "build-lean.token"
     stop_file = args.lock_dir / "build-lean.stop"
 
@@ -278,6 +308,8 @@ def schedule(args, project, packages, nodes, targets, imports, users, order, cri
                 continue
         status[m] = "pending"
 
+    expected = {m: max(float(nodes[m].get("est_mib") or 0), float((last.get(m) or {}).get("peak_rss_mib") or 0))
+                for m in order}
     heap, queued = [], set()
 
     def push_if_ready(m):
@@ -327,6 +359,9 @@ def schedule(args, project, packages, nodes, targets, imports, users, order, cri
     last_status = last_monitor = 0.0
     recent = []
 
+    def reserved_mib():
+        return sum(max(r.rss_kib / 1024, expected[r.module]) for r in running.values())
+
     def start(m, lane):
         env = dict(os.environ, BUILD_LEAN_TOKEN=token)
         cmd = [sys.executable, "-B", str(args.checker), nodes[m]["src"], "--lane", str(lane),
@@ -375,6 +410,7 @@ def schedule(args, project, packages, nodes, targets, imports, users, order, cri
             rec["class"] = classify(rc, log)
         with open(ledger_path, "a") as f:
             f.write(json.dumps(rec) + "\n")
+        expected[m] = max(expected[m], float(rec["peak_rss_mib"] or 0), run.rss_kib / 1024)
         if st == "ok":
             status[m], fin[m] = "done", rec["finished"]
             solo.discard(m)
@@ -397,9 +433,14 @@ def schedule(args, project, packages, nodes, targets, imports, users, order, cri
     def write_status(final=False):
         c, b = counts()
         free = shutil.disk_usage(project).free / 2**30
+        avail = available_gib()
         st = {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "lanes": args.lanes, "counts": c,
               "ready": len(heap), "paused": paused, "disk_free_gib": round(free, 1),
-              "running": [{"module": r.module, "lane": r.lane, "solo": r.solo,
+              "available_gib": None if avail is None else round(avail, 1),
+              "rss_mib": round(sum(r.rss_kib for r in running.values()) / 1024),
+              "reserved_mib": round(reserved_mib()),
+              "running": [{"module": r.module, "lane": r.lane, "solo": r.solo, "rss_mib": round(r.rss_kib / 1024),
+                           "expected_mib": round(expected[r.module]),
                            "elapsed_s": round(time.time() - r.started)} for r in running.values()],
               "expected_remaining_hours": round(sum(nodes[m]["est_s"] for m in targets
                                                     if status[m] == "pending" and m not in b) / 3600 / args.lanes, 1),
@@ -449,7 +490,11 @@ def schedule(args, project, packages, nodes, targets, imports, users, order, cri
         if not running and not heap:
             break
         free = shutil.disk_usage(project).free / 2**30
-        new_paused = f"disk free {free:.1f} GiB < {args.min_free_gib}" if free < args.min_free_gib else None
+        reasons = [f"disk free {free:.1f} GiB < {args.min_free_gib}"] if free < args.min_free_gib else []
+        avail = available_gib()
+        if avail is not None and avail < args.min_available_gib:
+            reasons.append(f"memory available {avail:.1f} GiB < {args.min_available_gib}")
+        new_paused = "; ".join(reasons) or None
         if new_paused and not paused:
             print(time.strftime("%H:%M:%S"), "PAUSED:", new_paused, flush=True)
         if paused and not new_paused:
@@ -458,18 +503,20 @@ def schedule(args, project, packages, nodes, targets, imports, users, order, cri
         while (not draining and not paused and heap and len(running) < args.lanes
                and not any(r.solo for r in running.values())):
             m = heap[0][1]
-            if m in solo and running:
+            if status[m] != "pending":
+                heapq.heappop(heap)
+                queued.discard(m)
+                continue
+            if running and (m in solo or reserved_mib() + expected[m] > args.total_rss_limit_mib):
                 break
             heapq.heappop(heap)
             queued.discard(m)
-            if status[m] != "pending":
-                continue
             lane = next(k for k in sorted(lane_locks)[:args.lanes] if k not in running)
             start(m, lane)
             if args.max_modules is not None and finished_now + len(running) >= args.max_modules:
                 draining = True
         now = time.time()
-        if now - last_monitor >= 0.5 and len(running) > 1:
+        if now - last_monitor >= 0.5 and running:
             last_monitor = now
             total = 0
             for run in running.values():
@@ -477,10 +524,11 @@ def schedule(args, project, packages, nodes, targets, imports, users, order, cri
                 pg = rc.get("child_pgid") if rc.get("status") == "checking" else None
                 if pg:
                     try:
-                        total += checker.group_rss_kib(pg)
+                        run.rss_kib = checker.group_rss_kib(pg)
                     except Exception:
-                        pass
-            if total > args.total_rss_limit_mib * 1024:
+                        pass  # keep the last sample
+                total += run.rss_kib
+            if len(running) > 1 and total > args.total_rss_limit_mib * 1024:
                 newest = max(running.values(), key=lambda r: r.started)
                 newest.stopped_by = "monitor"
                 newest.proc.send_signal(signal.SIGTERM)

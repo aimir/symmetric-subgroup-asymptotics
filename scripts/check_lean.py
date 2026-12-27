@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check one Lean module with a compiler lock and resource limits.
 
-usage: python3 -B scripts/check_lean.py <source> --log-dir <dir> [--lane 1|2]
+usage: python3 -B scripts/check_lean.py <source> --log-dir <dir> [--lane 1..16]
            [--project-dir formal] [--package cfsg --package TauCeti]
            [--seconds 3600] [--memory-mb N] [--rss-limit-mb N]
 
@@ -14,8 +14,9 @@ a receipt (hashes of the source and of its direct imports, limits, result) go to
 --log-dir, which must be outside the repository and the project. Run it from any
 directory; <source> is relative to the project (default: formal/).
 
-- Lanes: `--lane 1` takes formal/.lake/one-lean-compiler.lock and `--lane 2`
-  formal/.lake/lane2-compiler.lock, so at most two checks compile at once.
+- Lanes: `--lane 1` takes formal/.lake/one-lean-compiler.lock and `--lane k`, for
+  2 <= k <= MAX_LANES = 16, formal/.lake/lane<k>-compiler.lock, so at most one check
+  compiles in each lane.
 - Dependencies: a source may also be a module of a compiled package
   `.lake/packages/<name>` named with `--package <name>` (AxiomMath's `cfsg` and
   `TauCeti`). Its module name is taken relative to that package (`lean -R`), its object
@@ -52,7 +53,9 @@ import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
 FORMAL = ROOT / "formal"
-LANE_LOCK_NAMES = {1: ".lake/one-lean-compiler.lock", 2: ".lake/lane2-compiler.lock"}
+MAX_LANES = 16
+LANE_LOCK_NAMES = {1: ".lake/one-lean-compiler.lock",
+                   **{k: f".lake/lane{k}-compiler.lock" for k in range(2, MAX_LANES + 1)}}
 SCHED_LOCK_NAME, SCHED_TOKEN_NAME = ".lake/build-lean.lock", ".lake/build-lean.token"
 LANE_LOCKS = {k: FORMAL / v for k, v in LANE_LOCK_NAMES.items()}
 SCHED_LOCK = FORMAL / SCHED_LOCK_NAME
@@ -353,8 +356,8 @@ def main():
     parser.add_argument("source", help="Lean source relative to the selected project")
     parser.add_argument("--project-dir", type=Path,
                         help="Isolated Lake project (default: this repository's formal/)")
-    parser.add_argument("--lane", type=int, choices=(1, 2), default=1,
-                        help="1 (default): formal/.lake/one-lean-compiler.lock; 2: the lane-2 lock")
+    parser.add_argument("--lane", type=int, choices=range(1, MAX_LANES + 1), default=1, metavar="1..16",
+                        help="1 (default): formal/.lake/one-lean-compiler.lock; k: formal/.lake/lane<k>-compiler.lock")
     parser.add_argument("--package", action="append", default=[],
                         help="Compiled dependency under .lake/packages; repeat for several")
     parser.add_argument("--execute-main", action="store_true",

@@ -149,8 +149,9 @@ lake build SymmetricSubgroupAsymptotics.Erdos1162Unconditional   # all of AxiomM
 
 `lake build` compiles one module per core, and their memory adds up. If a compilation runs out of
 memory, Lake finishes the others, and running `lake build` again compiles only what is missing. On a
-machine with too little memory for that, `../scripts/build_lean.py` compiles the same modules one or
-two at a time, each with a memory limit, and keeps both under 40 GiB together:
+machine with too little memory for that, `../scripts/build_lean.py` compiles the same modules several
+at a time (at most eight by default), each with a memory limit. It starts a module only if the
+compilations together are expected to stay under 40 GiB, and it stops one if they pass it:
 
 ```
 python3 -B ../scripts/plan_lean.py . <logs>/graph.json
