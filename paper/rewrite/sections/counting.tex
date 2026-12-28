@@ -110,60 +110,63 @@ $K\leq S_k$, where $1\leq k\leq n$. As in Section~\ref{subsec:idea}, we
 bound the number of subgroups in $\mathcal{G}_n$ with at least one orbit
 of length $k$ on which they act as a conjugate of $K$.
 
-\begin{lemma}\label{lem:one-orbit}
 For $H\leq S_{n-k}$, let $w(H,K)$ be the number of subgroups in
 $\mathcal{G}_n$ that act on the last $k$ points as $K$, and on the first
-$n-k$ points as $H$. Then the number of subgroups in $\mathcal{G}_n$ with
-an orbit of length $k$ on which they act as a conjugate of $K$ is at most
-\[
- \frac{n!}{(n-k)!\,|N_{S_k}(K)|}\sum_{H\leq S_{n-k}}w(H,K).
-\]
-\end{lemma}
-
-\begin{proof}
-As in Section~\ref{subsec:idea}, we count the pairs $(G,O)$, where
-$G\in\mathcal{G}_n$ and $O$ is an orbit of $G$ of length $k$ on which $G$
-acts as a conjugate of $K$. Each subgroup in the lemma appears in at
-least one pair. The set $O$ can be chosen in $\binom nk$ ways, and the
-action $K'$ of $G$ on $O$ is one of the $k!/|N_{S_k}(K)|$ conjugates of
-$K$ in $\Sym(O)$. Fix $O$ and $K'$, and choose $\pi\in S_n$ that maps $O$
-onto the last $k$ points and conjugates $K'$ to $K$. Since
-$\mathcal{G}_n$ is closed under conjugation, conjugation by $\pi$ maps
-the subgroups in $\mathcal{G}_n$ with the orbit $O$ and the action $K'$
-on it bijectively onto the subgroups in $\mathcal{G}_n$ that act on the
-last $k$ points as $K$. There are $\sum_{H\leq S_{n-k}}w(H,K)$ of these,
-and therefore the number of pairs is the bound in the lemma.
-\end{proof}
-
-Each subgroup counted by $w(H,K)$ is a subgroup of $H\times K$ that
+$n-k$ points as $H$. Each of them is a subgroup of $H\times K$ that
 projects onto both factors, that is, a subdirect product of $H$ and $K$.
-Recall from Section~\ref{subsec:idea} that $\sigma(H,K)$ is the number of
-subdirect products of $H$ and $K$. Hence $w(H,K)\leq\sigma(H,K)$, with
-equality if $\mathcal{G}_n$ contains all subgroups of $S_n$.
+By Goursat's lemma, recalled in Section~\ref{subsec:idea}, a subdirect
+product of $H$ and $K$ is determined by a normal subgroup $N$ of $K$ and
+an epimorphism from $H$ onto $K/N$. Therefore,
+\begin{equation}\label{eq:goursat}
+ w(H,K)\leq\sum_{N\lhd K}|\Epi(H,K/N)|,
+\end{equation}
+with equality if $\mathcal{G}_n$ contains all subgroups of $S_n$.
 
-To compare the bound of Lemma~\ref{lem:one-orbit} with the main term
-$s_n^*$, we write it as
-\[
- s_n^*\cdot\frac{\omega(n,k)}{|N_{S_k}(K)|}\cdot
- \frac1{s_{n-k}^*}\sum_{H\leq S_{n-k}}w(H,K),\qquad\text{where}\qquad
- \omega(n,k)=\frac{n!\,s_{n-k}^*}{(n-k)!\,s_n^*}.
-\]
-Section~\ref{subsec:idea} explained that $\omega(n,k)$ is at most about
-$2^{-\delta(n-k)/4}$, where $\delta=\lfloor n/2\rfloor-\lfloor(n-k)/2\rfloor$
-is the drop in the dimension of the vector space $V\cong\F_2^{\lfloor n/2\rfloor}$
-of Section~\ref{subsec:main} when $k$ points are removed. We now prove
-this, with an additional factor $2^{-k^2/16}$, which matters when $k$ is
-large.
+As in Section~\ref{subsec:idea}, counting the pairs of a subgroup and
+such an orbit bounds the number of these subgroups by
+$n!/((n-k)!\,|N_{S_k}(K)|)$ times the sum of $w(H,K)$ over the groups
+$H\leq S_{n-k}$. To compare this bound with the main term $s_n^*$, we
+compare the sum with $s_{n-k}^*$, the main term for the subgroups of
+$S_{n-k}$. Section~\ref{subsec:idea} explained that $s_n^*$ is larger
+than $n!\,s_{n-k}^*/(n-k)!$ by a factor of at least $2^{\delta(n-k)/4}$,
+up to a factor of $n^{\mathcal{O}(k)}$, where
+$\delta=\lfloor n/2\rfloor-\lfloor(n-k)/2\rfloor$ is the drop in the
+dimension of the vector space $V\cong\F_2^{\lfloor n/2\rfloor}$ of
+Section~\ref{subsec:main} when $k$ points are removed. The next lemma
+proves both bounds, with an additional factor $2^{-k^2/16}$ in the
+second, which matters when $k$ is large.
 
-\begin{lemma}\label{lem:omega}
-Let $1\leq k\leq n$ and $\delta=\lfloor n/2\rfloor-\lfloor(n-k)/2\rfloor$.
-Then, uniformly in $k$ and $n$,
-\[
- \log(\omega(n,k))\leq-\frac{\delta(n-k)}4-\frac{k^2}{16}+\mathcal{O}\bigl(k\log(n)\bigr).
-\]
+\begin{lemma}\label{lem:one-orbit}
+The number of subgroups in $\mathcal{G}_n$ with an orbit of length $k$
+on which they act as a conjugate of $K$ is at most
+\begin{align*}
+ &\frac{n!}{(n-k)!\,|N_{S_k}(K)|}\sum_{H\leq S_{n-k}}w(H,K)\\
+ &\qquad\leq2^{-\delta(n-k)/4-k^2/16+\mathcal{O}(k\log(n))}\,
+ \frac{s_n^*}{|N_{S_k}(K)|\,s_{n-k}^*}\sum_{H\leq S_{n-k}}w(H,K),
+\end{align*}
+where the implied constant does not depend on $k$, $n$, or $K$.
 \end{lemma}
 
 \begin{proof}
+We start with the first bound. As in Section~\ref{subsec:idea}, we count
+the pairs $(G,O)$, where $G\in\mathcal{G}_n$ and $O$ is an orbit of $G$
+of length $k$ on which $G$ acts as a conjugate of $K$. Each subgroup in
+the lemma appears in at least one pair. The set $O$ can be chosen in
+$\binom nk$ ways, and the action $K'$ of $G$ on $O$ is one of the
+$k!/|N_{S_k}(K)|$ conjugates of $K$ in $\Sym(O)$. Fix $O$ and $K'$, and
+choose $\pi\in S_n$ that maps $O$ onto the last $k$ points and
+conjugates $K'$ to $K$. Since $\mathcal{G}_n$ is closed under
+conjugation, conjugation by $\pi$ maps the subgroups in $\mathcal{G}_n$
+with the orbit $O$ and the action $K'$ on it bijectively onto the
+subgroups in $\mathcal{G}_n$ that act on the last $k$ points as $K$.
+There are $\sum_{H\leq S_{n-k}}w(H,K)$ of these, and therefore the
+number of pairs is the first bound in the lemma.
+
+For the second bound, it suffices to show that
+\[
+ \log\Bigl(\frac{n!\,s_{n-k}^*}{(n-k)!\,s_n^*}\Bigr)
+ \leq-\frac{\delta(n-k)}4-\frac{k^2}{16}+\mathcal{O}\bigl(k\log(n)\bigr).
+\]
 Write $m=\lfloor n/2\rfloor$ and $t=\lfloor(n-k)/2\rfloor$, so that
 $\delta=m-t$. Recall from Section~\ref{subsec:main} that $s_n^*=g_mb_n$,
 where $b_n/n!$ is $c_m$ for even $n$ and $c_m+\frac16c_{m-1}$ for odd $n$,
@@ -173,10 +176,10 @@ with $c_j$ defined by
 \]
 Hence
 \[
- \omega(n,k)=\frac{g_t}{g_m}\cdot\frac{b_{n-k}/(n-k)!}{b_n/n!}.
+ \frac{n!\,s_{n-k}^*}{(n-k)!\,s_n^*}=\frac{g_t}{g_m}\cdot\frac{b_{n-k}/(n-k)!}{b_n/n!}.
 \]
 
-We start with the first factor. Recall from Section~\ref{sec:critical}
+For the first factor, recall from Section~\ref{sec:critical}
 that $g_a=\Theta(2^{\lfloor a^2/4\rfloor})$, so
 \[
  \log\Bigl(\frac{g_t}{g_m}\Bigr)\leq\frac{t^2-m^2}4+\mathcal{O}(1)
@@ -201,7 +204,7 @@ at most $(1+t)(2m)^\delta\leq n^{k+1}$, because $\delta\leq k$. Its
 logarithm is $\mathcal{O}(k\log(n))$, proving the lemma.
 \end{proof}
 
-Together, Lemmas~\ref{lem:one-orbit} and~\ref{lem:omega} make the
+Lemma~\ref{lem:one-orbit} makes the
 heuristic of Section~\ref{subsec:idea} precise for actions $K$ that
 have a uniform bound for $w(H,K)$. Indeed, suppose that $w(H,K)\leq2^{d(n-k)/4}$
 for every $H\leq S_{n-k}$, for some number $d$. Since there are
@@ -249,8 +252,8 @@ of which projects onto $H$. Therefore,
  |\Hom(H,B)|\leq\tau(H,S_v)\qquad\text{if $B$ is a quotient of a subgroup of $S_v$.}
 \end{equation}
 
-Recall from Section~\ref{subsec:idea} that, by Goursat's lemma,
-$\sigma(H,K)=\sum_{N\lhd K}|\Epi(H,K/N)|$. Each quotient $K/N$ is a
+Recall from Section~\ref{subsec:given-action} that, by Goursat's lemma,
+$w(H,K)\leq\sum_{N\lhd K}|\Epi(H,K/N)|$. Each quotient $K/N$ is a
 quotient of $K\leq S_k$, so~\eqref{eq:tau} gives
 $|\Epi(H,K/N)|\leq\tau(H,S_k)$. We will see that this bound is too weak.
 Better bounds compare the epimorphisms onto $K/N$ with those onto a
@@ -341,7 +344,7 @@ as they are $2^{o(n)}$.
 
 Moreover, if $\mathcal{K}$ is finite, a few groups $H$ can be ignored
 altogether. For each group $H$, Goursat's lemma gives the trivial bound
-$w(H,K)\leq\sigma(H,K)\leq2^{\mathcal{O}(n\log(n))}$ when $K$ is bounded,
+$w(H,K)\leq2^{\mathcal{O}(n\log(n))}$ when $K$ is bounded,
 and if the ignored groups $H$ are an $\mathcal{O}(2^{-c(n-k)^2})$
 fraction of the subgroups of $S_{n-k}$, this bound suffices for them.
 Therefore, the bound~\eqref{eq:w-bound} only needs to hold for most
@@ -363,7 +366,7 @@ Some classes need sets $\mathcal{K}$ of unbounded degree. For example,
 class~$1$ contains the subgroups with a primitive orbit action of any
 degree $k\geq5$. For such sets, the margin
 $\lfloor k/2\rfloor-(d_i+v_i/2)$ must grow with $k$. It must absorb the
-factor $2^{\mathcal{O}(k\log(n))}$ in Lemma~\ref{lem:omega}, and the
+factor $2^{\mathcal{O}(k\log(n))}$ in Lemma~\ref{lem:one-orbit}, and the
 actions of degree $k$, which may be many, and whose factors $C_i$ may
 grow with $k$. By Lemma~\ref{lem:one-orbit}, an action $K$ of degree $k$
 contributes with the weight $1/|N_{S_k}(K)|$, so what matters is the
@@ -432,26 +435,20 @@ $\tau(H,S_v)\leq2^{(v+\rho k)(n-k)/8}$ are the typical ones, and the
 moment bound shows that the others are rare.
 
 \paragraph{The groups $H$ with small $\tau(H,S_v)$.}
-There are $s_{n-k}=a_{n-k}s_{n-k}^*$ groups $H\leq S_{n-k}$, so the
-groups $H$ with $\tau(H,S_v)\leq2^{(v+\rho k)(n-k)/8}$ contribute at most
+There are $s_{n-k}=a_{n-k}s_{n-k}^*$ groups $H\leq S_{n-k}$. Therefore,
+by the second bound of Lemma~\ref{lem:one-orbit}, the groups $H$ with
+$\tau(H,S_v)\leq2^{(v+\rho k)(n-k)/8}$ contribute at most
 \[
- \frac{n!}{(n-k)!\,|N_{S_k}(K)|}\,C\,2^{(2d+v+\rho k)(n-k)/8}\,a_{n-k}s_{n-k}^*.
+ 2^{-\delta(n-k)/4-k^2/16+\mathcal{O}(k\log(n))}\,\frac{C}{|N_{S_k}(K)|}\,
+ 2^{(2d+v+\rho k)(n-k)/8}\,a_{n-k}s_n^*,
 \]
-Recall that Section~\ref{subsec:given-action} defined
-$\omega(n,k)=n!\,s_{n-k}^*/((n-k)!\,s_n^*)$, and that
-Lemma~\ref{lem:omega} states that
-$\log(\omega(n,k))\leq-\delta(n-k)/4-k^2/16+\mathcal{O}(k\log(n))$, where
-$\delta=\lfloor n/2\rfloor-\lfloor(n-k)/2\rfloor$. So this contribution
-can be written as
+where $\delta=\lfloor n/2\rfloor-\lfloor(n-k)/2\rfloor$. Here
+$2d+v+\rho k\leq2\lfloor k/2\rfloor-\rho k\leq2\delta-\rho k$, since
+$\delta\geq\lfloor k/2\rfloor$. Therefore, the two powers of $2$
+together are at most
 \[
- \omega(n,k)\,\frac{C}{|N_{S_k}(K)|}\,2^{(2d+v+\rho k)(n-k)/8}\,a_{n-k}s_n^*.
-\]
-Here $2d+v+\rho k\leq2\lfloor k/2\rfloor-\rho k\leq2\delta-\rho k$, since
-$\delta\geq\lfloor k/2\rfloor$. Therefore,
-\[
- \log\bigl(\omega(n,k)\,2^{(2d+v+\rho k)(n-k)/8}\bigr)
- \leq-\frac{\rho k(n-k)}8-\frac{k^2}{16}+\mathcal{O}\bigl(k\log(n)\bigr)
- \leq-\frac{\rho kn}8+\mathcal{O}\bigl(k\log(n)\bigr),
+ 2^{-\rho k(n-k)/8-k^2/16+\mathcal{O}(k\log(n))}
+ \leq2^{-\rho kn/8+\mathcal{O}(k\log(n))},
 \]
 where the last step uses $\rho\leq1/2$. By the bound on the total
 weight, with $\gamma=\rho/32$,
@@ -546,20 +543,20 @@ for the groups $H$ whose contribution it bounds, so it bounds the
 contribution of the groups $H$ for which the bound holds. It remains to
 bound the contribution of the other groups $H$, which are an
 $\mathcal{O}(2^{-c(n-k)^2})$ fraction of the groups $H\leq S_{n-k}$.
-For them, we use $w(H,K)\leq\sigma(H,K)$. By
-Goursat's lemma, $\sigma(H,K)$ is a sum of numbers of epimorphisms from
-$H$ onto quotients of $K$, one for each normal subgroup of $K$. Each of
-them is at most $|K|^{n\log(n)}$, since a homomorphism is determined by
+For them, we use the bound~\eqref{eq:goursat} from Goursat's lemma,
+which bounds $w(H,K)$ by a sum of numbers of epimorphisms from $H$ onto
+quotients of $K$, one for each normal subgroup of $K$. Each of them is at most $|K|^{n\log(n)}$, since a homomorphism is determined by
 the images of a set of generators, and $H$ is generated by at most
 $\log|H|\leq n\log(n)$ elements. Since $K$ is one of finitely many
-groups, $\sigma(H,K)\leq2^{\mathcal{O}(n\log(n))}$. There are
-$\mathcal{O}(2^{-c(n-k)^2}a_{n-k}s_{n-k}^*)$ of these groups $H$, so, as
-for the groups $H$ with small $\tau(H,S_v)$, they contribute at most
+groups, $w(H,K)\leq2^{\mathcal{O}(n\log(n))}$. There are
+$\mathcal{O}(2^{-c(n-k)^2}a_{n-k}s_{n-k}^*)$ of these groups $H$, and the
+factor $2^{-\delta(n-k)/4-k^2/16+\mathcal{O}(k\log(n))}$ in the second
+bound of Lemma~\ref{lem:one-orbit} is at most $2^{\mathcal{O}(n\log(n))}$.
+Therefore, as for the groups $H$ with small $\tau(H,S_v)$, they
+contribute at most
 \[
- \omega(n,k)\,2^{-c(n-k)^2+\mathcal{O}(n\log(n))}a_{n-k}s_n^*
- \leq2^{-c(n-k)^2+\mathcal{O}(n\log(n))}a_{n-k}s_n^*,
+ 2^{-c(n-k)^2+\mathcal{O}(n\log(n))}a_{n-k}s_n^*.
 \]
-where the inequality holds since $\log(\omega(n,k))\leq\mathcal{O}(k\log(n))$
-by Lemma~\ref{lem:omega}. Since $k$ is bounded, this is
+Since $k$ is bounded, this is
 $\mathcal{O}(2^{-\rho n/16}\max(a_0,\ldots,a_{n-1})\,s_n^*)$, which proves
 Theorem~\ref{thm:one-orbit}.\qed
